@@ -1,12 +1,12 @@
 # NIST CSF 2.0 mapping for review
 
-Generated from `data/frameworks/nistcsf2.json` (revision 1) by `dev/framework-review.py`. Do not edit by hand.
+Generated from `data/frameworks/nistcsf2.json` (revision 2) by `dev/framework-review.py`. Do not edit by hand.
 
 **Scope line:** Moodle controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are marked Outside Moodle and need your own evidence.
 
 **Review:** not signed off yet
 
-106 controls: 15 checked in Moodle, 91 outside Moodle.
+106 controls: 16 checked in Moodle, 90 outside Moodle.
 
 ## Checked in Moodle
 
@@ -25,6 +25,7 @@ Generated from `data/frameworks/nistcsf2.json` (revision 1) by `dev/framework-re
 | **PR.DS-11** Backups of data are created, protected, maintained, and tested | `backupstatus` (all) | Automated course backups run and succeed. Testing restores, and backups of the server, database and data folder, need your own evidence. |
 | **PR.PS-01** Configuration management practices are established and applied | `coresecurity`, `debugdisplay`, `sessioncookies`, `webservices` (all) | Security related settings: Moodle's own security checks, debug display, session cookies and web services. |
 | **PR.PS-02** Software is maintained, replaced, and removed commensurate with risk | `availableupdates`, `corevulnerabilities`, `phpdbsupport`, `upgradeready` (all) | Moodle and plugins are kept up to date and on supported PHP and database versions. |
+| **PR.PS-04** Log records are generated and made available for continuous monitoring | `logging` (all) | At least one log store is on, so Moodle records events. Sending logs to monitoring is set up outside Moodle. |
 | **PR.IR-04** Adequate resource capacity to ensure availability is maintained | `caching`, `coreperformance` (all) | Caching and Moodle's own performance checks. Server sizing and load testing need your own evidence. |
 | **DE.CM-09** Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events | `cronstale`, `failingtasks`, `coreperformance` (all) | Cron runs, scheduled tasks do not keep failing, and Moodle's own status checks pass. |
 
@@ -144,7 +145,6 @@ Generated from `data/frameworks/nistcsf2.json` (revision 1) by `dev/framework-re
 | Control | Why outside Moodle |
 | --- | --- |
 | **PR.PS-03** Hardware is maintained, replaced, and removed commensurate with risk | Hardware is managed by whoever hosts Moodle. |
-| **PR.PS-04** Log records are generated and made available for continuous monitoring | No check yet. Moodle records events in its logs; whether they reach monitoring is set up outside Moodle. |
 | **PR.PS-05** Installation and execution of unauthorized software are prevented | Software installation on the server is controlled by whoever hosts Moodle. |
 | **PR.PS-06** Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle | Applies to software you develop; the plugin does not review code. |
 

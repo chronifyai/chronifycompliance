@@ -119,6 +119,24 @@ Visitors are signed in as guest automatically (Warning); the login page offers g
 ### Risky capabilities for everyone (`riskyroles`) · Critical
 The authenticated user, guest or default front page role is allowed capabilities with configuration, data loss or XSS risk across the site, beyond Moodle's defaults for that role. One finding per role. **Fix:** *Define roles*: reset the role or remove the capabilities.
 
+### Profiles visible without signing in (`profilevisibility`) · Warning · fixable
+*Force users to log in for profiles* is off (and the whole site does not force log in), so anyone can see user profiles: names, pictures and the details users chose to show. Matters for FERPA directory information and GDPR data protection by default. **Fix:** one click turns *Force users to log in for profiles* on (preview and undo).
+
+### Events are not logged (`logging`) · Critical
+No installed log store is on (*Manage log stores*), so Moodle records no events and there is no audit trail. **Fix:** turn on the standard log, or another log store.
+
+### Privacy officer not reachable (`privacyofficer`) · Warning or Info · fixable
+*Contact the privacy officer* is off, so users cannot reach the privacy officer from their profile (Warning, one click fix), or no role is chosen as *Privacy officer role mapping*, so data requests reach only site administrators (Info). **Fix:** *Privacy settings*.
+
+### No site policy to agree to (`sitepolicy`) · Warning
+With the core handler, no *Site policy URL* is set. With the Policies tool, no policy has an active (current, not archived) version that logged in users must accept; optional policies do not count. **Fix:** *Privacy settings* or *Manage policies*.
+
+### No data retention period (`dataretention`) · Warning
+The data registry has no default purpose (with its retention period) for the site or for users (*Data registry defaults*), or the core task *Expired retention period*, which flags data for deletion, is turned off. Each is its own finding. **Fix:** set the defaults in the data registry and turn the task on.
+
+### Data requests waiting too long (`datarequests`) · Warning
+Requests to export or delete data (privacy tool) still pending, awaiting approval, approved or processing after 30 days. GDPR asks for an answer within one month. The message gives the count and the oldest wait. **Fix:** *Data requests*.
+
 ### Debug messages shown to everyone (`debugdisplay`) · Warning or Critical · fixable
 *Display debug messages* is on, so errors appear on the page for everyone. Critical with the Developer debug level. **Fix:** one click turns the display off (undo turns it back on). When config.php sets it, the problem says so and there is no one click fix.
 

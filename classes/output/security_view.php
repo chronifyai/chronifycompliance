@@ -36,11 +36,12 @@ use renderer_base;
  */
 class security_view implements \core\output\named_templatable, \renderable {
     /** @var string[] Groups in display order. */
-    public const GROUPS = ['access', 'config', 'updates', 'server'];
+    public const GROUPS = ['access', 'privacy', 'config', 'updates', 'server'];
     /** @var string[] Check id => group; checks not listed are Configuration. */
     public const CHECK_GROUPS = [
         'adminmfa' => 'access', 'inactiveadmins' => 'access', 'passwordstrength' => 'access',
-        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access',
+        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access', 'profilevisibility' => 'access',
+        'privacyofficer' => 'privacy', 'sitepolicy' => 'privacy', 'dataretention' => 'privacy', 'datarequests' => 'privacy',
         'corevulnerabilities' => 'updates', 'availableupdates' => 'updates',
         'exposedfiles' => 'server',
     ];
