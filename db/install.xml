@@ -355,5 +355,22 @@
         <INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_fwresult" COMMENT="Status of each framework control, replaced on each evaluation.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="framework" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Framework id, the file name in data/frameworks."/>
+        <FIELD NAME="revision" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Revision of the framework file the result was made with."/>
+        <FIELD NAME="controlid" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false" COMMENT="Control id as the framework writes it."/>
+        <FIELD NAME="status" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="met, partly, notmet, outside or notchecked."/>
+        <FIELD NAME="evidence" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON map of linked check id to its state and counts."/>
+        <FIELD NAME="timeevaluated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="frameworkcontrol" UNIQUE="true" FIELDS="framework, controlid"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

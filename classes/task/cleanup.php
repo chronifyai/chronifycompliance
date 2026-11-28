@@ -16,9 +16,12 @@
 
 namespace local_chronifycompliance\task;
 
+use local_chronifycompliance\framework\loader;
+use local_chronifycompliance\framework\result_store;
 use local_chronifycompliance\links\link_scan;
 use local_chronifycompliance\local\audit_store;
 use local_chronifycompliance\local\scan_manager;
+use local_chronifycompliance\local\setup;
 use local_chronifycompliance\scorm\package_analyzer;
 
 /**
@@ -85,6 +88,12 @@ class cleanup extends \core\task\scheduled_task {
             ['version' => package_analyzer::PARSER_VERSION]
         );
         $counts['packages'] += $this->delete_orphan_packages($now - self::KEEP_ORPHAN_DAYS * DAYSECS);
+
+        // Results of frameworks that are no longer chosen or no longer shipped.
+        $counts['frameworkresults'] = result_store::delete_others(array_values(array_intersect(
+            setup::get_frameworks(),
+            array_keys(loader::get_all())
+        )));
 
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(

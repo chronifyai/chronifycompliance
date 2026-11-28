@@ -120,6 +120,12 @@
   Setting fixes now change several settings at once (`setting_fix`), and MFA factors are turned on the way the MFA
   settings page does. Weak password policy now also reports a policy that is off, so Moodle's own password policy
   check is no longer imported (`core_import_check::get_covered()`).
+- Step D1: framework engine (`framework\loader`, `framework\evaluator`, `framework\result_store`). Frameworks are
+  JSON files in `data/frameworks`, validated on load (a broken file is skipped). Each control links to checks with a
+  rule (all or any) or says why it is outside Moodle. Statuses: Met, Partly met, Not met, Not checked yet and Outside
+  Moodle; ignored problems do not meet a control, checks turned off give no evidence. Chosen frameworks are evaluated
+  after every site check and nightly (task *Evaluate compliance frameworks*) into the new table
+  `local_chronifycompliance_fwresult`; cleanup removes results of frameworks no longer chosen. See `docs/frameworks.md`.
 
 ## 0.2.3 (unreleased): QA fixes
 

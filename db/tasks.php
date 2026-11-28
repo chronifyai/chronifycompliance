@@ -63,6 +63,15 @@ $tasks = [
         'month' => '*',
     ],
     [
+        'classname' => '\local_chronifycompliance\task\evaluate_frameworks',
+        'blocking' => 0,
+        'minute' => 'R',
+        'hour' => '4',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+    ],
+    [
         'classname' => '\local_chronifycompliance\task\score_snapshot',
         'blocking' => 0,
         'minute' => 'R',
