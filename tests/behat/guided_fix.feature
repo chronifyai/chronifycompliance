@@ -14,7 +14,7 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     Given the Chronify.Compliance demo site problem "passwordstrength" exists
     And I log in as "admin"
     When I visit "/local/chronifycompliance/security.php?group=access"
-    And I click on "Start setup" "link" in the "Passwords can be as short as 6 characters" "local_chronifycompliance > Finding"
+    And I click on "Start setup" "link" in the "Weak password policy" "local_chronifycompliance > Finding"
     Then I should see "Step 1 of 3"
     And I should see "Password length and characters"
     When I set the field "Minimum length" to "4"
@@ -42,7 +42,7 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     Given the Chronify.Compliance demo site problem "passwordstrength" exists
     And I log in as "admin"
     When I visit "/local/chronifycompliance/security.php?group=access"
-    And I click on "Start setup" "link" in the "Passwords can be as short as 6 characters" "local_chronifycompliance > Finding"
+    And I click on "Start setup" "link" in the "Weak password policy" "local_chronifycompliance > Finding"
     And I press "Next"
     And I press "Next"
     And I press "Apply changes"
@@ -55,7 +55,7 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     Given the Chronify.Compliance demo site problem "adminmfa" exists
     And I log in as "admin"
     When I visit "/local/chronifycompliance/security.php?group=access"
-    And I click on "Start setup" "link" in the "Multi-factor authentication is off" "local_chronifycompliance > Finding"
+    And I click on "Start setup" "link" in the "Administrators without multi-factor authentication" "local_chronifycompliance > Finding"
     Then I should see "How people confirm a sign in"
     When I set the field "Authenticator app" to "0"
     And I set the field "Security key or passkey" to "0"
