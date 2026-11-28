@@ -181,7 +181,7 @@ class security_view implements \core\output\named_templatable, \renderable {
                 'active' => $this->filter === $key,
             ];
         }
-        $invite = invitation::for_page('security', new moodle_url('https://chronifyai.com'));
+        $invite = invitation::for_page('security', new moodle_url('https://kanonik.ai'));
 
         return [
             'nav' => $output->render(new workspace_nav('security')),
