@@ -30,6 +30,10 @@ $courseid = required_param('courseid', PARAM_INT);
 $userid = optional_param('userid', 0, PARAM_INT);
 $search = trim(optional_param('search', '', PARAM_NOTAGS));
 
+if ($courseid === (int) SITEID) {
+    // The front page is not a course; send people to the site dashboard instead of checking it.
+    redirect(new moodle_url('/local/chronifycompliance/index.php'));
+}
 $course = get_course($courseid);
 require_login($course);
 $context = context_course::instance($course->id);

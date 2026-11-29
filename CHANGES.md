@@ -225,6 +225,8 @@ The steps that built it, in order:
 - Step F7: release files. README rewritten for 1.0.0, Marketplace text and screenshots in `dev/marketplace/`, and
   `dev/build-zip.sh` builds the release ZIP without development files. Counts in reports and on the Data and refresh
   page use the language's thousands separator (7,399,582). The last "signing in" strings now say "logging in".
+  Found by installing the ZIP on a clean site: opening the course report of the front page queued a check that
+  failed; the front page now goes to the dashboard and is never queued.
 
 ## 0.2.3 (unreleased): QA fixes
 
