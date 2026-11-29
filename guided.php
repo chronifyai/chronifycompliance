@@ -30,11 +30,15 @@ use local_chronifycompliance\form\guided_form;
 use local_chronifycompliance\local\finding_store;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
 $id = required_param('id', PARAM_INT);
 $step = optional_param('step', 0, PARAM_INT);
-admin_externalpage_setup('local_chronifycompliance_security');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/guided.php'),
+    get_string('nav:security', 'local_chronifycompliance'),
+    'local/chronifycompliance:applyfix'
+);
 $component = 'local_chronifycompliance';
 $context = context_system::instance();
 require_capability('local/chronifycompliance:applyfix', $context);

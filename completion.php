@@ -27,11 +27,14 @@ use local_chronifycompliance\local\scan_controls;
 use local_chronifycompliance\reportbuilder\local\systemreports\dashboard;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
 $action = optional_param('action', '', PARAM_ALPHA);
 
-admin_externalpage_setup('local_chronifycompliance_completion');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/completion.php'),
+    get_string('nav:completion', 'local_chronifycompliance')
+);
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/completion.php');

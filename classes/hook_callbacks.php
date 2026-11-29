@@ -16,7 +16,9 @@
 
 namespace local_chronifycompliance;
 
+use core\hook\navigation\primary_extend;
 use core\hook\output\before_http_headers;
+use local_chronifycompliance\local\page;
 use local_chronifycompliance\local\finding_store;
 
 /**
@@ -65,6 +67,24 @@ class hook_callbacks {
         \core\notification::add(
             get_string('banner:message', 'local_chronifycompliance', $critical) . ' ' . $link,
             \core\output\notification::NOTIFY_ERROR
+        );
+    }
+
+    /**
+     * Add Compliance to the top menu for people who can see the plugin's site pages.
+     *
+     * @param primary_extend $hook
+     */
+    public static function primary_extend(primary_extend $hook): void {
+        if (!page::show_primary_item()) {
+            return;
+        }
+        $hook->get_primaryview()->add(
+            get_string('nav:primary', 'local_chronifycompliance'),
+            new \moodle_url('/local/chronifycompliance/index.php'),
+            \navigation_node::TYPE_CUSTOM,
+            null,
+            page::PRIMARY_KEY
         );
     }
 }

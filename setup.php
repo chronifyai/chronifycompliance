@@ -26,9 +26,13 @@ use local_chronifycompliance\form\setup_form;
 use local_chronifycompliance\local\setup;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_setup');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/setup.php'),
+    get_string('setup', 'local_chronifycompliance'),
+    'local/chronifycompliance:runscan'
+);
 require_capability('local/chronifycompliance:runscan', context_system::instance());
 
 $component = 'local_chronifycompliance';

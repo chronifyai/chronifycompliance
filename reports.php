@@ -26,9 +26,12 @@ use local_chronifycompliance\output\report_view;
 use local_chronifycompliance\report\filters;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_reports');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/reports.php'),
+    get_string('nav:reports', 'local_chronifycompliance')
+);
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
 $reportid = optional_param('report', '', PARAM_ALPHA);

@@ -751,6 +751,7 @@ $string['nav:completion'] = 'Completion';
 $string['nav:dashboard'] = 'Dashboard';
 $string['nav:data'] = 'Data processing';
 $string['nav:label'] = 'Chronify.Compliance workspaces';
+$string['nav:primary'] = 'Compliance';
 $string['nav:reports'] = 'Reports';
 $string['nav:security'] = 'Security and Compliance';
 $string['notify:body'] = 'Chronify.Compliance found new critical problems in the course "{$a->course}" (new: {$a->count}). Learners may be unable to complete it.

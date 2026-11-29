@@ -35,11 +35,12 @@ $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
 $url = new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id]);
-$PAGE->set_url($url);
 $PAGE->set_context(context_module::instance($cm->id));
 $PAGE->set_cm($cm, $course);
-$PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name());
+\local_chronifycompliance\local\page::setup_course(
+    $url,
+    get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name()
+);
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->activityheader->disable();
 

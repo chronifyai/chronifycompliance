@@ -42,10 +42,11 @@ $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
 $url = new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
-$PAGE->set_url($url);
 $PAGE->set_context($context);
-$PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname));
+\local_chronifycompliance\local\page::setup_course(
+    $url,
+    get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
+);
 $PAGE->set_heading(format_string($course->fullname));
 
 // Every action only queues work: the check runs in a background task and the page waits for it.

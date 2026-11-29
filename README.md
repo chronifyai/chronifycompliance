@@ -28,7 +28,7 @@ Version 1.0.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your si
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
-4. Open *Site administration > Reports > Chronify.Compliance*. Setup asks which packs and frameworks you
+4. Open **Compliance** in the top menu (or *Site administration > Reports > Chronify.Compliance*). Setup asks which packs and frameworks you
    want and runs a quick first pass (a sample of 20 courses and the site checks) within a few minutes.
 
 Installing starts no heavy work. Full scans, data refreshes and link checks run in the background,
@@ -36,7 +36,9 @@ at night by default, and can be paused at any time.
 
 ## Screens
 
-All screens are under *Site administration > Reports > Chronify.Compliance*, for site administrators.
+Site administrators reach the plugin from **Compliance** in Moodle's top menu; it is also listed under
+*Site administration > Reports*. The plugin's pages are its own space: the theme's header, then the plugin's own menu,
+without the Site administration tabs.
 
 | Screen | What it shows |
 | --- | --- |

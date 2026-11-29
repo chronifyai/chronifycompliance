@@ -26,9 +26,12 @@ use local_chronifycompliance\local\scan_controls;
 use local_chronifycompliance\output\main_dashboard;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_dashboard');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/index.php'),
+    get_string('dashboard:title', 'local_chronifycompliance')
+);
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/index.php');

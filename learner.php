@@ -40,10 +40,11 @@ $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewlearnerdiagnostic', $context);
 
 $url = new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $course->id]);
-$PAGE->set_url($url);
 $PAGE->set_context($context);
-$PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('learner:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname));
+\local_chronifycompliance\local\page::setup_course(
+    $url,
+    get_string('learner:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
+);
 $PAGE->set_heading(format_string($course->fullname));
 
 // Only users enrolled in the course (active or not) can be diagnosed, in separate groups only those

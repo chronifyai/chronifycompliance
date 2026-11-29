@@ -23,9 +23,12 @@
  */
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_security');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/frameworks.php'),
+    get_string('security:view:frameworks', 'local_chronifycompliance')
+);
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
 $fw = optional_param('fw', '', PARAM_ALPHANUM);
