@@ -61,7 +61,9 @@ if ($data = $form->get_data()) {
     if ($step === 1) {
         setup::save_site($data->sector, $data->country);
     } else if ($step === 2) {
-        setup::save_frameworks(array_filter(setup::FRAMEWORKS, fn($f) => !empty($data->{'fw_' . $f})));
+        // Read the boxes from the request: a box left out of it (unticked, in some clients without the hidden value)
+        // must count as unticked, not fall back to the form default.
+        setup::save_frameworks(array_filter(setup::FRAMEWORKS, fn($f) => optional_param('fw_' . $f, 0, PARAM_BOOL)));
         if ($return) {
             \local_chronifycompliance\framework\evaluator::evaluate_chosen();
             redirect(new moodle_url('/local/chronifycompliance/frameworks.php'));
