@@ -185,6 +185,11 @@
   now, Pause all and Resume (the existing load control), when the next scheduled refresh runs (inside the refresh
   window), and the refresh settings with a link to edit them. Cancel drops a Refresh now that waits for cron, stops a
   running refresh before its next batch, and ends a queued one; what was loaded stays.
+- Step F1: Fix it for me (placeholder). A finding card whose problem has no one click fix, wizard or setting to open
+  shows Fix it for me as its main action; the top actions of the dashboard show it where nothing else applies; the
+  dashboard offers Fix all criticals when there is a critical problem; the SCORM panel shows it when a package must be
+  republished or a problem has no fix. The buttons can be reached and pressed with the keyboard (not disabled, marked
+  aria-disabled), say the service is coming, and send no request.
 
 ## 0.2.3 (unreleased): QA fixes
 

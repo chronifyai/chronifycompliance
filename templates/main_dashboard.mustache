@@ -157,10 +157,7 @@
             <div class="card-body">
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
                     <h3 class="h6 mb-0">{{#str}}dashboard:actions, local_chronifycompliance{{/str}}</h3>
-                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled
-                        title="{{#str}}dashboard:fixforme:soon, local_chronifycompliance{{/str}}">
-                        {{#str}}dashboard:fixforme, local_chronifycompliance{{/str}}
-                    </button>
+                    {{#fixallcriticals}}{{> local_chronifycompliance/fix_for_me }}{{/fixallcriticals}}
                 </div>
                 {{#hasactions}}
                     <ul class="list-unstyled mb-0">
@@ -180,6 +177,7 @@
                                     </button>
                                 {{/fixid}}
                                 {{^fixid}}{{#url}}<a class="btn btn-primary btn-sm" href="{{url}}">{{linktext}}</a>{{/url}}{{/fixid}}
+                                {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
                             </li>
                         {{/actions}}
                     </ul>

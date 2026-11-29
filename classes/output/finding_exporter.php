@@ -65,6 +65,7 @@ class finding_exporter {
             'canfix' => $caps['canfix'] && $finding->fixable && $finding->is_open(),
             'canignore' => $caps['canignore'] && $finding->is_open(),
             'canreopen' => $caps['canignore'] && $finding->status === finding::STATUS_IGNORED,
+            'status' => $finding->status,
             'ignorereason' => $finding->ignorereason,
             'timeignored' => $finding->timeignored ? userdate($finding->timeignored) : null,
             'cmname' => null,
@@ -123,13 +124,29 @@ class finding_exporter {
             $main = 'scorm';
         } else if ($item['editurl']) {
             $main = 'setup';
+        } else if (($item['status'] ?? '') === finding::STATUS_OPEN) {
+            // Nothing the plugin can fix or open: the expert service (placeholder for now).
+            $main = 'fixforme';
         }
         foreach (['guided', 'fix', 'undo', 'reopen', 'scorm', 'setup'] as $action) {
             $item['main' . $action] = $main === $action;
         }
+        $item['fixforme'] = $main === 'fixforme' ? self::fix_for_me(get_string('dashboard:fixforme', 'local_chronifycompliance'))
+            : null;
         $item['menuedit'] = $item['editurl'] && $main !== 'setup';
         $item['menuscorm'] = $item['scormurl'] && $main !== 'scorm';
         return $item;
+    }
+
+    /**
+     * Context of the Fix it for me placeholder button (template fix_for_me).
+     *
+     * @param string $label
+     * @param string $classes Button classes.
+     * @return array
+     */
+    public static function fix_for_me(string $label, string $classes = 'btn-outline-secondary btn-sm'): array {
+        return ['label' => $label, 'classes' => $classes, 'uniqid' => \html_writer::random_id('ff')];
     }
 
     /**

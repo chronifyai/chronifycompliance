@@ -28,7 +28,7 @@
         "cmurl": "https://example.com/mod/quiz/view.php?id=4", "editurl": "https://example.com/course/modedit.php?update=4",
         "scormurl": null, "canfix": true, "guidedurl": null, "canignore": true, "canreopen": false, "fixlogid": null,
         "ignorereason": null, "timeignored": null, "mainfix": true, "mainundo": false, "mainreopen": false,
-        "mainscorm": false, "mainsetup": false, "menuedit": true, "menuscorm": false, "coreref": null
+        "mainscorm": false, "mainsetup": false, "fixforme": null, "menuedit": true, "menuscorm": false, "coreref": null
     }
 }}
 <div class="local-chronifycompliance-finding card mb-2" data-region="finding" data-findingid="{{id}}">
@@ -69,6 +69,7 @@
                 {{/mainreopen}}
                 {{#mainscorm}}<a class="btn btn-outline-primary btn-sm me-1" href="{{scormurl}}">{{#str}}report:scormpanel, local_chronifycompliance{{/str}}</a>{{/mainscorm}}
                 {{#mainsetup}}<a class="btn btn-outline-primary btn-sm me-1" href="{{editurl}}">{{#str}}report:setup, local_chronifycompliance{{/str}}</a>{{/mainsetup}}
+                {{#fixforme}}<span class="me-1">{{> local_chronifycompliance/fix_for_me }}</span>{{/fixforme}}
                 <div class="dropdown">
                     <button type="button" class="btn btn-link btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false" id="cd-menu-{{id}}">

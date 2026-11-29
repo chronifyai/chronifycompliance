@@ -157,8 +157,7 @@
                 {{#str}}panel:applyrecommended, local_chronifycompliance{{/str}}
             </button>
         {{/applyid}}
-        <button type="button" class="btn btn-outline-secondary btn-sm me-2 mb-1" disabled
-            title="{{#str}}dashboard:fixforme:soon, local_chronifycompliance{{/str}}">{{#str}}dashboard:fixforme, local_chronifycompliance{{/str}}</button>
+        {{#fixforme}}<span class="me-2 mb-1">{{> local_chronifycompliance/fix_for_me }}</span>{{/fixforme}}
         {{#republish}}
             <details class="small ms-md-auto">
                 <summary>{{#str}}panel:republish, local_chronifycompliance{{/str}}</summary>

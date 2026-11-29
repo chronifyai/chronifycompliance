@@ -1,0 +1,113 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_chronifycompliance\output;
+
+use local_chronifycompliance\check\check_registry;
+use local_chronifycompliance\check\finding;
+use local_chronifycompliance\check\site_auditor;
+use local_chronifycompliance\local\finding_store;
+use local_chronifycompliance\tests\demo\site_scenario;
+
+#[\PHPUnit\Framework\Attributes\CoversClass(finding_exporter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(main_dashboard::class)]
+/**
+ * Fix it for me and Fix all criticals: placeholders in the right places, focusable, sending nothing.
+ *
+ * @package    local_chronifycompliance
+ * @category   test
+ * @copyright  2026 Sebale {@link https://sebale.net}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_chronifycompliance\output\finding_exporter
+ * @covers \local_chronifycompliance\output\main_dashboard
+ */
+final class fix_for_me_test extends \advanced_testcase {
+    /**
+     * Fail site scenarios with only these checks on, and audit.
+     *
+     * @param string[] $ids
+     */
+    private function site(array $ids): void {
+        foreach (array_keys(check_registry::get_checks()) as $id) {
+            set_config('enabled_' . $id, (int) in_array($id, $ids, true), 'local_chronifycompliance');
+        }
+        check_registry::reset();
+        foreach ($ids as $id) {
+            site_scenario::get_all()[$id]->fail($this->getDataGenerator());
+        }
+        site_auditor::audit();
+    }
+
+    /**
+     * The card's main action falls back to Fix it for me only for an open problem with nothing else to do.
+     */
+    public function test_main_action(): void {
+        $this->resetAfterTest();
+        $base = ['guidedurl' => null, 'canfix' => false, 'fixlogid' => null, 'canreopen' => false, 'scormurl' => null,
+            'editurl' => null, 'status' => finding::STATUS_OPEN];
+        $item = finding_exporter::add_main_action($base);
+        $this->assertNotNull($item['fixforme']);
+        $this->assertFalse($item['mainsetup']);
+        $this->assertNull(finding_exporter::add_main_action(['canfix' => true] + $base)['fixforme'], 'Preview fix');
+        $this->assertNull(finding_exporter::add_main_action(['editurl' => '/x'] + $base)['fixforme'], 'Set up');
+        $this->assertNull(finding_exporter::add_main_action(['status' => finding::STATUS_IGNORED] + $base)['fixforme']);
+    }
+
+    /**
+     * The card of a problem the plugin cannot fix or open shows a focusable placeholder that sends nothing.
+     */
+    public function test_card(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $this->site(['inactiveadmins']);
+        $finding = array_values(finding_store::get_course_findings((int) SITEID))[0];
+        $card = finding_exporter::export($finding, null, ['canfix' => true, 'canignore' => true]);
+        // Without its settings link the card has nothing else to offer.
+        $card = finding_exporter::add_main_action(['editurl' => null] + $card);
+        $this->assertNotNull($card['fixforme']);
+        $html = $PAGE->get_renderer('core')->render_from_template('local_chronifycompliance/finding', $card);
+        $this->assertStringContainsString('data-action="cc-fixforme"', $html);
+        $this->assertStringContainsString('aria-disabled="true"', $html);
+        $this->assertStringNotContainsString(
+            ' disabled',
+            str_replace('aria-disabled', '', $html),
+            'Not disabled, so it can be reached with the keyboard'
+        );
+        $this->assertStringContainsString(get_string('dashboard:fixforme:soon', 'local_chronifycompliance'), $html);
+    }
+
+    /**
+     * The dashboard offers Fix all criticals when there is a critical problem, and Fix it for me on actions with
+     * nothing else to do.
+     */
+    public function test_dashboard(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url(new \moodle_url('/local/chronifycompliance/index.php'));
+        $this->site(['inactiveadmins']);
+        $data = (new main_dashboard())->export_for_template($PAGE->get_renderer('core'));
+        $this->assertNull($data['fixallcriticals'], 'No critical problem');
+        $action = array_values(array_filter($data['actions'], fn($a) => $a['checkid'] === 'inactiveadmins'))[0];
+        $this->assertFalse($action['hasmain']);
+        $this->assertNotNull($action['fixforme']);
+
+        $this->site(['inactiveadmins', 'exposedfiles']);
+        $data = (new main_dashboard())->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame(get_string('dashboard:fixallcriticals', 'local_chronifycompliance'), $data['fixallcriticals']['label']);
+    }
+}
