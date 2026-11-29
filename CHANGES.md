@@ -179,6 +179,12 @@
   Refresh now, filters with an Export menu beside them (CSV, Excel, PDF through Report Builder), headline cards, the
   chart, the detail table, and the Chronify invitation. Every report opens in under 1 second on the large seed site
   (0.2 to 0.6 s, see `CLAUDE.md`).
+- Step E6: Data and refresh page (`data.php`, UX screen 10). One row per dataset: last refreshed, rows read, run
+  time, status (OK, not loaded yet, waiting for cron, running now with progress, first load or continuing in the next
+  window, failed with the error in plain words while pages keep the last good data), and Refresh or Cancel. Refresh all
+  now, Pause all and Resume (the existing load control), when the next scheduled refresh runs (inside the refresh
+  window), and the refresh settings with a link to edit them. Cancel drops a Refresh now that waits for cron, stops a
+  running refresh before its next batch, and ends a queued one; what was loaded stays.
 
 ## 0.2.3 (unreleased): QA fixes
 

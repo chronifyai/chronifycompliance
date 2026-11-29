@@ -52,6 +52,13 @@ $ADMIN->add('reports', new admin_externalpage(
     true
 ));
 $ADMIN->add('reports', new admin_externalpage(
+    'local_chronifycompliance_data',
+    new lang_string('nav:data', 'local_chronifycompliance'),
+    new moodle_url('/local/chronifycompliance/data.php'),
+    'local/chronifycompliance:viewsitereport',
+    true
+));
+$ADMIN->add('reports', new admin_externalpage(
     'local_chronifycompliance_setup',
     new lang_string('setup', 'local_chronifycompliance'),
     new moodle_url('/local/chronifycompliance/setup.php'),
