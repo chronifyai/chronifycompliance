@@ -43,7 +43,7 @@ What each column means:
 ## Fixed in this pass
 
 - The "no findings" pill text was 3.1:1 on its background; now 5.6:1.
-- The invitation box used Bootstrap's light alert text (3.9:1); it now uses body text.
+- The invitation box used Bootstrap's light alert colours (text 3.9:1, link 4.1:1); it is now a plain bordered box with body text and the theme link colour.
 - Report Builder tables on Completion and Reports pushed the page to 700 px; they now scroll in place.
 - Two column rows on Reports and the SCORM panel stuck out 7 px on phones.
 - Tables on the SCORM panel, fix previews, bulk preview and Frameworks scroll in their own focusable box.
