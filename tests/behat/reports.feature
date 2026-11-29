@@ -31,13 +31,16 @@ Feature: Administrators read ready reports from the plugin's own data
     And I should see "Want to ask your own questions about this data?"
 
   Scenario Outline: Every report opens with its headlines and table
-    Given I log in as "admin"
+    Given the following "courses" exist:
+      | fullname | shortname | enablecompletion |
+      | Course 1 | C1        | 1                |
+    And I log in as "admin"
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
     When I visit "/local/chronifycompliance/reports.php"
     And I click on "<report>" "link" in the "[data-region='report-list']" "css_element"
     Then I should see "<report>" in the "[data-region='report']" "css_element"
     And I should see "<headline>" in the "[data-region='report-headlines']" "css_element"
-    And "[data-region='report-table'] table" "css_element" should exist
+    And "[data-region='report-table'] .reportbuilder-report" "css_element" should exist
 
     Examples:
       | report           | headline                         |
