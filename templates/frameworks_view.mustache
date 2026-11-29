@@ -35,7 +35,7 @@
             "problem": true}]}],
         "hasoutside": true, "outsidecount": 1, "outside": [{"id": "GV.OC-01", "title": "Mission is understood",
             "group": "Govern", "outside": "Set by leadership."}],
-        "invitation": null
+        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null
     }
 }}
 <div class="local-chronifycompliance-frameworks" data-region="frameworks-view">
@@ -127,6 +127,12 @@
                 </table>
             </details>
         {{/hasoutside}}
+
+        <div class="d-flex flex-wrap align-items-center mb-3" data-region="framework-export">
+            <a class="btn btn-primary btn-sm me-2 mb-1" href="{{exportpdfurl}}">{{#str}}export:pdf, local_chronifycompliance{{/str}}</a>
+            <a class="btn btn-secondary btn-sm me-2 mb-1" href="{{exportcsvurl}}">{{#str}}export:csv, local_chronifycompliance{{/str}}</a>
+            <span class="small text-muted mb-1">{{#str}}export:help, local_chronifycompliance{{/str}}</span>
+        </div>
 
         {{{invitation}}}
     {{/hasframeworks}}

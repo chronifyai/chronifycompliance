@@ -141,6 +141,11 @@
   organization is compliant"), when results were made and whether the mapping was reviewed. Controls checked in Moodle
   sort Not met first (or by control), each with the checks behind it and a link to their findings; controls outside
   Moodle are listed apart with the reason. Choose frameworks opens step 2 of the wizard and returns to the view.
+- Step D5: evidence export from the Frameworks view (`frameworkexport.php`, `framework\evidence_export`). PDF with
+  site, export date, framework version, mapping revision and review, Moodle version, status counts and the scope line,
+  then each control checked in Moodle with its status and the state of each check behind it, then the controls outside
+  Moodle with the reason. CSV with one row per control (framework, version and revision on every row) for spreadsheets
+  or to import into Kanonik by hand.
 
 ## 0.2.3 (unreleased): QA fixes
 

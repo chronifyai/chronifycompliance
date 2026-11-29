@@ -229,7 +229,14 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             'outside' => $outside,
             'outsidecount' => count($outside),
             'hasoutside' => (bool) $outside,
-            'exporturl' => (new moodle_url('/local/chronifycompliance/frameworkexport.php', ['fw' => $framework->id]))->out(false),
+            'exportpdfurl' => (new moodle_url(
+                '/local/chronifycompliance/frameworkexport.php',
+                ['fw' => $framework->id, 'format' => 'pdf']
+            ))->out(false),
+            'exportcsvurl' => (new moodle_url(
+                '/local/chronifycompliance/frameworkexport.php',
+                ['fw' => $framework->id, 'format' => 'csv']
+            ))->out(false),
             'invitation' => $invite ? $output->render($invite) : null,
         ];
     }

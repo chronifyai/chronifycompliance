@@ -21,6 +21,8 @@ Feature: Administrators see how their Moodle measures up against the frameworks 
     And I should see "It is not a statement that your organization is compliant." in the "[data-region='framework-scope']" "css_element"
     And I should see "problem found" in the "[data-control='PR.AA-03']" "css_element"
     And I should see "Controls outside Moodle (90)"
+    And following "Export evidence (PDF)" should download between "20000" and "2000000" bytes
+    And following "Export CSV" should download between "5000" and "500000" bytes
     When I click on "Weak password policy" "link" in the "[data-control='PR.AA-03']" "css_element"
     Then I should see "Passwords can be as short as 6 characters"
 
