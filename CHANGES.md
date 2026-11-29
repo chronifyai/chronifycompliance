@@ -190,6 +190,11 @@
   dashboard offers Fix all criticals when there is a critical problem; the SCORM panel shows it when a package must be
   republished or a problem has no fix. The buttons can be reached and pressed with the keyboard (not disabled, marked
   aria-disabled), say the service is coming, and send no request.
+- Step F2: privacy and cleanup. Every table is covered: tables with user ids are described to the Privacy API, the
+  others are listed in `provider::NO_USER_DATA`, and a test enforces both for every table in `install.xml`. Every
+  table's limit is documented in `docs/data-retention.md` (also enforced by a test). Cleanup now removes fixes older
+  than two years with their fixed findings, and learner activity of deleted users; a new `user_deleted` observer
+  removes it at once. Cleanup takes under half a second on the large seed site.
 
 ## 0.2.3 (unreleased): QA fixes
 

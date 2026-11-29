@@ -90,4 +90,18 @@ class observer {
             $DB->delete_records('local_chronifycompliance_fixplan', ['courseid' => $courseid]);
         });
     }
+
+    /**
+     * A user was deleted: remove their learner activity from the data layer.
+     *
+     * @param \core\event\user_deleted $event
+     */
+    public static function user_deleted(\core\event\user_deleted $event): void {
+        self::safely(function () use ($event): void {
+            global $DB;
+            $userid = (int) $event->objectid;
+            $DB->delete_records('local_chronifycompliance_actday', ['userid' => $userid]);
+            $DB->delete_records('local_chronifycompliance_compl', ['userid' => $userid]);
+        });
+    }
 }

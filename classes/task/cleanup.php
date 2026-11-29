@@ -36,6 +36,8 @@ use local_chronifycompliance\scorm\package_analyzer;
 class cleanup extends \core\task\scheduled_task {
     /** @var int Days finished scans, link checks and resolved findings are kept. */
     public const KEEP_DAYS = 90;
+    /** @var int Days fixes are kept in the fix log (and fixed findings with them): undo is offered for two years. */
+    public const KEEP_FIX_DAYS = 730;
     /** @var int Days an analysis of a package file that is gone is kept (the file may come back from the recycle bin). */
     public const KEEP_ORPHAN_DAYS = 7;
 
@@ -101,6 +103,26 @@ class cleanup extends \core\task\scheduled_task {
             'courseid <> :siteid AND NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)',
             ['siteid' => SITEID]
         );
+
+        // Fixes older than two years, and the fixed findings they belong to (undo is no longer offered).
+        $fixold = $now - self::KEEP_FIX_DAYS * DAYSECS;
+        $counts['fixedfindings'] = $this->delete(
+            'local_chronifycompliance_finding',
+            "status = 'fixed' AND timemodified < :old
+             AND NOT EXISTS (SELECT 1 FROM {local_chronifycompliance_fixlog} fl
+                              WHERE fl.findingid = {local_chronifycompliance_finding}.id AND fl.timecreated >= :old2)",
+            ['old' => $fixold, 'old2' => $fixold]
+        );
+        $counts['fixlogs'] = $this->delete('local_chronifycompliance_fixlog', 'timecreated < :old', ['old' => $fixold]);
+
+        // Learner activity of users Moodle has deleted (normally removed when the user is deleted).
+        foreach (['local_chronifycompliance_actday', 'local_chronifycompliance_compl'] as $table) {
+            $counts['deletedusers_' . $table] = $this->delete(
+                $table,
+                "userid IN (SELECT u.id FROM {user} u WHERE u.deleted = 1)",
+                []
+            );
+        }
 
         // Health score snapshots older than two years.
         $counts['scoresnapshots'] = \local_chronifycompliance\score\health_score::delete_old();
