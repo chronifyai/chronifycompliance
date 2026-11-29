@@ -70,5 +70,7 @@ if ($action !== '') {
 $PAGE->set_url($url);
 $PAGE->set_title(get_string('nav:data', $component));
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('data');
 echo $OUTPUT->render(new \local_chronifycompliance\output\data_view());
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

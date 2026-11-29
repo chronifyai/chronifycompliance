@@ -61,6 +61,14 @@ if (\local_chronifycompliance\local\audit_store::get_requested((int) $course->id
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name());
+echo \local_chronifycompliance\local\page::open('completion');
+echo \local_chronifycompliance\local\page::head(
+    get_string('nav:completion', 'local_chronifycompliance') . ' › ' . format_string($course->shortname)
+        . ' › ' . get_string('panel:title', 'local_chronifycompliance'),
+    $cm->get_formatted_name()
+);
+echo \local_chronifycompliance\local\page::body_start();
 echo $renderer->scorm_panel($cm, $inspection);
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

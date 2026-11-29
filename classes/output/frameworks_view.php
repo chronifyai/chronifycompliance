@@ -130,7 +130,6 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         $chooseurl = (new moodle_url('/local/chronifycompliance/setup.php', ['step' => 2, 'return' => 'frameworks']))->out(false);
         $chosen = self::get_chosen();
         $data = [
-            'nav' => $output->render(new workspace_nav('security')),
             'securityurl' => (new moodle_url('/local/chronifycompliance/security.php'))->out(false),
             'chooseurl' => $chooseurl,
             'hasframeworks' => (bool) $chosen,
@@ -213,7 +212,21 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 'url' => (new moodle_url($url, ['fw' => $framework->id, 'sort' => $sort]))->out(false)];
         }
 
+        $total = array_sum($counts);
+        $bar = [];
+        foreach (
+            [evaluator::MET => 'ink', evaluator::PARTLY => 'warn', evaluator::NOT_MET => 'crit',
+                evaluator::NOT_CHECKED => 'grey', evaluator::OUTSIDE => 'light'] as $key => $fill
+        ) {
+            $bar[] = ['fill' => $fill, 'value' => $counts[$key], 'key' => $key,
+                'label' => get_string('frameworks:legend:' . $key, $component, $counts[$key])];
+        }
+
         return $data + [
+            'headline' => get_string('frameworks:headline', $component, ['name' => $framework->name,
+                'met' => $counts[evaluator::MET], 'total' => $total]),
+            'bar' => $bar,
+            'barlabel' => $summary,
             'frameworkid' => $framework->id,
             'name' => $framework->name,
             'version' => $framework->version,

@@ -89,9 +89,16 @@ if ($step < $review) {
         redirect(new moodle_url($url, ['step' => $step + 1]));
     }
     echo $OUTPUT->header();
-    echo $OUTPUT->heading($check->get_name());
-    echo html_writer::tag('p', $finding->get_message());
+    echo \local_chronifycompliance\local\page::open('security');
+    echo \local_chronifycompliance\local\page::head(
+        get_string('nav:security', $component) . ' › ' . get_string('guided:title', $component),
+        $check->get_name(),
+        $finding->get_message()
+    );
+    echo \local_chronifycompliance\local\page::body_start();
     $form->display();
+    echo \local_chronifycompliance\local\page::body_end();
+    echo \local_chronifycompliance\local\page::close();
     echo $OUTPUT->footer();
     exit;
 }
@@ -118,7 +125,13 @@ try {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading($check->get_name());
+echo \local_chronifycompliance\local\page::open('security');
+echo \local_chronifycompliance\local\page::head(
+    get_string('nav:security', $component) . ' › ' . get_string('guided:title', $component),
+    $check->get_name(),
+    $finding->get_message()
+);
+echo \local_chronifycompliance\local\page::body_start();
 echo $OUTPUT->render_from_template('local_chronifycompliance/guided_review', [
     'stepof' => get_string('setup:stepof', $component, ['step' => $review + 1, 'steps' => $review + 1]),
     'rows' => $preview ? $preview->rows : [],
@@ -131,4 +144,6 @@ echo $OUTPUT->render_from_template('local_chronifycompliance/guided_review', [
     'cancelurl' => $security->out(false),
     'sesskey' => sesskey(),
 ]);
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

@@ -59,5 +59,7 @@ if (!empty($SESSION->local_chronifycompliance_lastfix)) {
 }
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('security');
 echo $OUTPUT->render(new \local_chronifycompliance\output\security_view($filter, $group));
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

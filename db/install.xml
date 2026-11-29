@@ -283,6 +283,7 @@
       <INDEXES>
         <INDEX NAME="courseuser" UNIQUE="true" FIELDS="courseid, userid"/>
         <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+        <INDEX NAME="timecompleted" UNIQUE="false" FIELDS="timecompleted"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_scormev" COMMENT="What each SCORM activity reported over its latest attempts (aggregates only), collected by background checks.">

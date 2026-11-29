@@ -88,6 +88,12 @@ if (!$return && $step > 1 && setup::get_sector() === '') {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('setup', $component));
+echo \local_chronifycompliance\local\page::open('');
+echo \local_chronifycompliance\local\page::head(get_string('pluginname', $component), get_string('setup', $component));
+echo \local_chronifycompliance\local\page::body_start();
+echo html_writer::start_div('lcc-form');
 $form->display();
+echo html_writer::end_div();
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

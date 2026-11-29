@@ -26,6 +26,7 @@ namespace local_chronifycompliance\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\local\page
  * @covers     \local_chronifycompliance\hook_callbacks
+ * @covers     \local_chronifycompliance\output\app_shell
  */
 final class page_test extends \advanced_testcase {
     /**
@@ -86,5 +87,24 @@ final class page_test extends \advanced_testcase {
         $PAGE = new \moodle_page();
         $this->expectException(\required_capability_exception::class);
         page::setup_site(new \moodle_url('/local/chronifycompliance/index.php'), 'Overview');
+    }
+
+    /**
+     * The frame: side menu with the current page marked, header with kicker and headline, all closed again.
+     */
+    public function test_frame(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE = new \moodle_page();
+        $PAGE->set_url('/local/chronifycompliance/reports.php');
+        $PAGE->set_context(\context_system::instance());
+        $html = page::open('reports') . page::head('Reports', 'Active users', 'Note', '<button>Go</button>')
+            . page::body_start() . page::body_end() . page::close();
+        $this->assertStringContainsString('class="lcc-side"', $html);
+        $this->assertMatchesRegularExpression('~is-active"[^>]*data-key="reports"[^>]*aria-current="page"~', $html);
+        $this->assertStringContainsString('<h1 class="lcc-h1">Active users</h1>', $html);
+        $this->assertSame(substr_count($html, '<div'), substr_count($html, '</div>'));
+        $this->assertSame(['completion' => 0, 'security' => 0], \local_chronifycompliance\output\app_shell::get_counts());
     }
 }

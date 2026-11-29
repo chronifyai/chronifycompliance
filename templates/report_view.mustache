@@ -21,86 +21,124 @@
 
     Example context (json):
     {
-        "nav": "", "reports": [{"name": "Active users", "active": true, "url": "#"}], "reportcount": 1,
+        "reports": [{"name": "Active users", "active": true, "url": "#"}], "reportcount": 1,
         "id": "activeusers", "name": "Active users", "description": "How many people use the site.",
         "dataage": "", "actionurl": "#", "hasfilters": true,
         "filters": [{"name": "period", "label": "Period", "options": [{"value": 30, "label": "Last 30 days",
             "selected": true}]}],
         "ready": true, "hasprogress": false, "progress": 0,
-        "exports": [{"label": "CSV", "url": "#"}], "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null
+        "exports": [{"label": "CSV", "url": "#"}], "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null,
+        "showtable": true, "extras": null
     }
 }}
 <div class="local-chronifycompliance-reports" data-region="reports-view" data-report="{{id}}">
-    <h2 class="h3 mb-2">{{#str}}dashboard:title, local_chronifycompliance{{/str}}</h2>
-    {{{nav}}}
-    <div class="row">
-        <nav class="col-md-3 mb-3" aria-label="{{#str}}reports:list, local_chronifycompliance{{/str}}">
-            <p class="small text-muted mb-1">{{#str}}reports:count, local_chronifycompliance, {{reportcount}}{{/str}}</p>
-            <ul class="list-group" data-region="report-list">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:reports, local_chronifycompliance{{/str}} · {{name}}</div>
+            <h1 class="lcc-h1">{{name}}</h1>
+            <p class="lcc-head-note">{{description}}</p>
+            {{{dataage}}}
+        </div>
+        {{#ready}}
+            <div class="lcc-head-actions">
+                <div class="dropdown" data-region="report-export">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="lcc-report-export"
+                        data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        {{#str}}reports:export, local_chronifycompliance{{/str}}
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-export">
+                        {{#exports}}<a class="dropdown-item" href="{{url}}">{{label}}</a>{{/exports}}
+                    </div>
+                </div>
+            </div>
+        {{/ready}}
+    </header>
+    <div class="lcc-reports">
+        <nav class="lcc-subnav" aria-label="{{#str}}reports:list, local_chronifycompliance{{/str}}">
+            <p class="lcc-kicker">{{#str}}reports:count, local_chronifycompliance, {{reportcount}}{{/str}}</p>
+            <ul data-region="report-list">
                 {{#reports}}
-                    <li class="list-group-item p-0{{#active}} active{{/active}}">
-                        <a class="d-block px-3 py-2{{#active}} text-white fw-bold{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a>
-                    </li>
+                    <li><a class="lcc-subnav-link{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a></li>
                 {{/reports}}
             </ul>
         </nav>
-        <div class="col-md-9" data-region="report">
-            <h3 class="h4 mb-1">{{name}}</h3>
-            <p class="small text-muted mb-1">{{description}}</p>
-            {{{dataage}}}
-
+        <div class="lcc-body lcc-report" data-region="report">
             {{^ready}}
                 <div class="alert alert-info" data-region="first-load">
                     <p class="mb-2">{{#str}}reports:firstload, local_chronifycompliance{{/str}}</p>
                     {{#hasprogress}}
                         <div class="progress" role="progressbar" aria-label="{{#str}}reports:loadprogress, local_chronifycompliance{{/str}}" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar" style="width: {{progress}}%">{{progress}}%</div>
+                            <div class="progress-bar" style="width: {{progress}}%"></div>
                         </div>
+                        <p class="small text-muted mt-2 mb-0">{{progress}}%</p>
                     {{/hasprogress}}
                 </div>
             {{/ready}}
 
             {{#ready}}
-                <div class="d-flex flex-wrap align-items-end justify-content-between mb-3">
                 {{#hasfilters}}
-                    <form method="get" action="{{actionurl}}" class="d-flex flex-wrap align-items-end" data-region="report-filters">
+                    <form method="get" action="{{actionurl}}" class="lcc-filters" data-region="report-filters">
                         <input type="hidden" name="report" value="{{id}}">
                         {{#filters}}
-                            <div class="me-2 mb-1">
-                                <label class="small text-muted d-block mb-0" for="lcc-filter-{{name}}">{{label}}</label>
-                                <select class="form-select form-select-sm custom-select custom-select-sm" name="{{name}}" id="lcc-filter-{{name}}">
+                            <div>
+                                <label class="lcc-filter-label" for="lcc-filter-{{name}}">{{label}}</label>
+                                <select class="form-select custom-select" name="{{name}}" id="lcc-filter-{{name}}">
                                     {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
                                 </select>
                             </div>
                         {{/filters}}
-                        <button type="submit" class="btn btn-secondary btn-sm mb-1">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button>
+                        <button type="submit" class="btn btn-secondary">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button>
                     </form>
                 {{/hasfilters}}
-                    <div class="dropdown mb-1 ms-auto" data-region="report-export">
-                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="lcc-report-export"
-                            data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{#str}}reports:export, local_chronifycompliance{{/str}}
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-export">
-                            {{#exports}}<a class="dropdown-item" href="{{url}}">{{label}}</a>{{/exports}}
-                        </div>
-                    </div>
-                </div>
 
-                <div class="lcd-tiles mb-3" data-region="report-headlines">
+                <div class="lcc-figures" data-region="report-headlines">
                     {{#headlines}}
-                        <div class="lcd-tile">
-                            <span class="small text-muted d-block">{{label}}</span>
-                            <span class="lcd-tile-value">{{value}}</span>
+                        <div class="lcc-figure">
+                            <span class="lcc-strip-label">{{label}}</span>
+                            <span class="lcc-strip-value">{{value}}</span>
                         </div>
                     {{/headlines}}
                 </div>
 
-                {{#chart}}<div class="mb-3" data-region="report-chart">{{{chart}}}</div>{{/chart}}
+                {{#chart}}<section class="lcc-panel lcc-chart" data-region="report-chart">{{{chart}}}</section>{{/chart}}
 
-                <div data-region="report-table">{{{table}}}</div>
+                {{#extras}}
+                    <div class="lcc-extras" data-region="report-extras">
+                        <section class="lcc-panel" data-region="recent">
+                            <h2>{{#str}}report:activeusers:recent, local_chronifycompliance{{/str}}</h2>
+                            {{#recent.0}}
+                                <ol class="lcc-feed">
+                                    {{#recent}}
+                                        <li><span class="lcc-mono lcc-feed-time" title="{{date}}">{{time}}</span><span><strong>{{#str}}report:activeusers:recent:item, local_chronifycompliance, {"name": {{#quote}}{{name}}{{/quote}} }{{/str}}</strong> <a href="{{url}}">{{course}}</a></span></li>
+                                    {{/recent}}
+                                </ol>
+                            {{/recent.0}}
+                            {{^recent.0}}<p class="text-muted mb-0">{{#str}}report:activeusers:recent:none, local_chronifycompliance{{/str}}</p>{{/recent.0}}
+                        </section>
+                        <div class="lcc-extras-side">
+                            {{#distributions}}
+                                <section class="lcc-panel" data-region="distribution">
+                                    <h2>{{title}}</h2>
+                                    <p class="lcc-panel-sub">{{description}}</p>
+                                    <div class="lcc-dist" role="img" aria-label="{{label}}">
+                                        {{#bars}}
+                                            <div class="lcc-dist-row" aria-hidden="true">
+                                                <span class="lcc-mono lcc-dist-label">{{label}}</span>
+                                                <span class="lcc-dist-track"><i class="lcc-fill-{{fill}}" style="width: {{width}}%;"></i></span>
+                                                <span class="lcc-mono lcc-dist-value">{{value}}</span>
+                                            </div>
+                                        {{/bars}}
+                                    </div>
+                                    {{#note}}<p class="lcc-panel-sub mb-0">{{note}}</p>{{/note}}
+                                </section>
+                            {{/distributions}}
+                        </div>
+                    </div>
+                {{/extras}}
+
+                {{#showtable}}<div data-region="report-table">{{{table}}}</div>{{/showtable}}
             {{/ready}}
+            {{{invitation}}}
         </div>
     </div>
-    {{{invitation}}}
 </div>

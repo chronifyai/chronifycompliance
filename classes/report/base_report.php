@@ -100,6 +100,25 @@ abstract class base_report {
     abstract public function get_table(filters $filters): array;
 
     /**
+     * Extra sections under the chart, for reports that have them.
+     *
+     * @param filters $filters
+     * @return array|null Template data of the extra sections, or null.
+     */
+    public function get_extras(filters $filters): ?array {
+        return null;
+    }
+
+    /**
+     * Whether the page shows the detail table (it is exported either way).
+     *
+     * @return bool
+     */
+    public function show_table(): bool {
+        return true;
+    }
+
+    /**
      * Filters the report offers: period, category, course.
      *
      * @return string[]

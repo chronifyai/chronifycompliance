@@ -46,5 +46,7 @@ $PAGE->requires->js_call_amd('local_chronifycompliance/scan_progress', 'init', [
 $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="main-dashboard"]']);
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('dashboard');
 echo $OUTPUT->render(new main_dashboard());
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

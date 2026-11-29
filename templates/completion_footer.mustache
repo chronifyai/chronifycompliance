@@ -17,7 +17,7 @@
 {{!
     @template local_chronifycompliance/completion_footer
 
-    Below the course table of the Completion workspace: SCORM strip, site checks and the invitation.
+    Below the course table of the Completion workspace: SCORM line and the invitation.
 
     Example context (json):
     {
@@ -26,13 +26,12 @@
         "invitation": null
     }
 }}
-<div class="local-chronifycompliance-dashboard mt-3">
+<div class="local-chronifycompliance-dashboard">
     {{#scorm}}
-        <div class="card mb-3" data-region="scorm-strip">
-            <div class="card-body py-2 d-flex flex-wrap justify-content-between align-items-center">
-                <span>{{text}}{{#queued}} <span class="text-muted small">({{queued}})</span>{{/queued}}</span>
-                {{#url}}<a href="{{url}}">{{#str}}completion:scorm:link, local_chronifycompliance{{/str}}</a>{{/url}}
-            </div>
+        <div class="lcc-noteline" data-region="scorm-strip">
+            <span class="lcc-kicker mb-0">SCORM</span>
+            <span>{{text}}{{#queued}} <span class="text-muted small">({{queued}})</span>{{/queued}}</span>
+            {{#url}}<a href="{{url}}" class="lcc-noteline-link">{{#str}}completion:scorm:link, local_chronifycompliance{{/str}}</a>{{/url}}
         </div>
     {{/scorm}}
     {{{invitation}}}

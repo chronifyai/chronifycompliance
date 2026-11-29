@@ -21,62 +21,65 @@
 
     Example context (json):
     {
-        "nav": "", "status": "193 of 193 courses checked", "lastscan": "Last full scan: 1:30 AM today, 193 courses",
+        "status": "193 of 193 courses checked", "lastscan": "Last full scan: 1:30 AM today, 193 courses",
         "canscan": true, "cancancel": false, "canfix": true,
         "scanurl": "https://example.com/local/chronifycompliance/completion.php", "sesskey": "abc",
         "tiles": [{"group": "critical", "label": "Courses with critical problems", "value": 38,
             "detail": "Critical findings: 39", "url": "https://example.com/?view=critical", "active": false}],
         "chips": [{"label": "All 193", "url": "https://example.com/", "active": true}],
-        "checkname": null, "clearurl": "https://example.com/"
+        "checkname": null, "clearurl": "https://example.com/",
+        "headline": "38 courses stop learners from completing"
     }
 }}
-<div class="local-chronifycompliance-dashboard local-chronifycompliance-completion mb-3">
-    <h2 class="h3 mb-2">{{#str}}dashboard:title, local_chronifycompliance{{/str}}</h2>
-    {{{nav}}}
-    <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
-        <div class="me-3 mb-2">
-            <div class="small text-muted">{{#lastscan}}{{lastscan}}. {{/lastscan}}{{status}}</div>
-            <div class="small mt-1" data-region="scan-progress" aria-live="polite"></div>
+<div class="local-chronifycompliance-dashboard local-chronifycompliance-completion">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:completion, local_chronifycompliance{{/str}} · {{status}}</div>
+            <h1 class="lcc-h1">{{headline}}</h1>
+            {{#lastscan}}<p class="lcc-head-note">{{lastscan}}</p>{{/lastscan}}
+            <div class="lcc-head-note" data-region="scan-progress" aria-live="polite"></div>
         </div>
-        <div class="d-flex flex-wrap mb-2">
+        <div class="lcc-head-actions">
             {{#canscan}}
                 <form method="post" action="{{scanurl}}">
                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                     <input type="hidden" name="action" value="scan">
-                    <button type="submit" class="btn btn-outline-secondary">{{#str}}dashboard:scanall, local_chronifycompliance{{/str}}</button>
+                    <button type="submit" class="btn btn-secondary">{{#str}}dashboard:scanall, local_chronifycompliance{{/str}}</button>
                 </form>
             {{/canscan}}
             {{#cancancel}}
-                <form method="post" action="{{scanurl}}" class="ms-2">
+                <form method="post" action="{{scanurl}}">
                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                     <input type="hidden" name="action" value="cancel">
-                    <button type="submit" class="btn btn-outline-secondary">{{#str}}dashboard:cancelscan, local_chronifycompliance{{/str}}</button>
+                    <button type="submit" class="btn btn-secondary">{{#str}}dashboard:cancelscan, local_chronifycompliance{{/str}}</button>
                 </form>
             {{/cancancel}}
         </div>
-    </div>
+    </header>
 
-    <div class="lcd-tiles lcc-tiles-3 mb-3">
+    <div class="lcc-strip">
         {{#tiles}}
-            <a class="lcd-tile lcd-tile-{{group}}{{#active}} lcd-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>
-                <span class="lcd-tile-label">{{label}}</span>
-                <span class="lcd-tile-value">{{value}}</span>
-                <span class="lcd-tile-detail">{{detail}}</span>
+            <a class="lcc-strip-item lcc-tile-{{group}}{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>
+                <span class="lcc-strip-label">{{label}}</span>
+                <span class="lcc-strip-value lcc-value-{{group}}">{{value}}</span>
+                <span class="lcc-mono lcc-strip-detail">{{detail}}</span>
             </a>
         {{/tiles}}
     </div>
 
-    <nav class="lcd-chips mb-2" aria-label="{{#str}}dashboard:courses, local_chronifycompliance{{/str}}">
-        {{#chips}}<a class="lcd-chip{{#active}} lcd-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/chips}}
-        {{#checkname}}<span class="lcd-chip lcd-active">{{checkname}} <a href="{{clearurl}}" class="ms-1" aria-label="{{#str}}dashboard:clearfilter, local_chronifycompliance{{/str}}">&times;</a></span>{{/checkname}}
-    </nav>
+    <div class="lcc-body lcc-body-top">
+        <nav class="lcd-chips" aria-label="{{#str}}dashboard:courses, local_chronifycompliance{{/str}}">
+            {{#chips}}<a class="lcd-chip{{#active}} lcd-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/chips}}
+            {{#checkname}}<span class="lcd-chip lcd-active">{{checkname}} <a href="{{clearurl}}" class="ms-1 lcc-chip-clear" aria-label="{{#str}}dashboard:clearfilter, local_chronifycompliance{{/str}}">&times;</a></span>{{/checkname}}
+        </nav>
 
-    {{#canfix}}
-        <div class="d-flex flex-wrap align-items-center mb-2" data-region="bulk-fix">
-            <button type="button" class="btn btn-primary btn-sm me-2" data-action="cc-bulk-fix">
-                {{#str}}bulk:button, local_chronifycompliance{{/str}}
-            </button>
-            <span class="small text-muted">{{#str}}bulk:help, local_chronifycompliance{{/str}}</span>
-        </div>
-    {{/canfix}}
+        {{#canfix}}
+            <div class="lcc-bulkbar" data-region="bulk-fix">
+                <span class="lcc-bulkbar-text">{{#str}}bulk:help, local_chronifycompliance{{/str}}</span>
+                <button type="button" class="btn btn-lime" data-action="cc-bulk-fix">
+                    {{#str}}bulk:button, local_chronifycompliance{{/str}}
+                </button>
+            </div>
+        {{/canfix}}
+    </div>
 </div>

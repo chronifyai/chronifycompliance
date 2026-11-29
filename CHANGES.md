@@ -14,6 +14,17 @@ First stable release, for Moodle 4.5 to 5.3. What it adds over Completion Doctor
 - Site administrators only: the capabilities are given to no role by default.
 - Nothing is sent outside the site.
 
+After testing 1.0.0 (change list items 1 to 4):
+
+- The plugin is its own space: Compliance in Moodle's top menu for site administrators, no Site administration tabs
+  on its pages (still listed under Site administration > Reports).
+- Its own visual style on all screens, the same on any theme, with bundled Geist fonts (no outside requests).
+- Overview: the score as a ruler from 0 to 100 with where healthy starts and where the site lands once the criticals
+  are fixed, pack meters, a queue of fixes ordered by points gained, frameworks and trend.
+- Reports: Active users shows recent completions and the completion and engagement distributions under a full width
+  chart; its day table stays available through Export.
+- Completion no longer shows the Site health box. Data and refresh is now Data processing.
+
 The steps that built it, in order:
 
 ## 0.3.0 (unreleased): Chronify.Compliance, step A1

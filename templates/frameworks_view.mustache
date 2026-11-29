@@ -22,7 +22,7 @@
 
     Example context (json):
     {
-        "nav": "", "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
+        "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
         "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
         "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
         "summary": "Moodle controls: 10 met, 4 partly met, 2 not met. 90 controls are outside Moodle.",
@@ -35,37 +35,58 @@
             "problem": true}]}],
         "hasoutside": true, "outsidecount": 1, "outside": [{"id": "GV.OC-01", "title": "Mission is understood",
             "group": "Govern", "outside": "Set by leadership."}],
-        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null
+        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null,
+        "headline": "NIST CSF 2.0: 10 of 106 controls met inside Moodle", "barlabel": "Summary",
+        "bar": [{"fill": "ink", "value": 10, "key": "met", "label": "10 met"}]
     }
 }}
 <div class="local-chronifycompliance-frameworks" data-region="frameworks-view">
-    <h2 class="h3 mb-2">{{#str}}dashboard:title, local_chronifycompliance{{/str}}</h2>
-    {{{nav}}}
-    <ul class="nav nav-pills mb-3" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
-        <li class="nav-item"><a class="nav-link" href="{{securityurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
-        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
-    </ul>
-
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:security, local_chronifycompliance{{/str}} · {{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-h1">{{#hasframeworks}}{{headline}}{{/hasframeworks}}{{^hasframeworks}}{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}{{/hasframeworks}}</h1>
+            {{#hasframeworks}}<p class="lcc-head-note">{{evaluated}}</p>{{/hasframeworks}}
+        </div>
+        <div class="lcc-head-actions">
+            <ul class="nav nav-tabs" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
+                <li class="nav-item"><a class="nav-link" href="{{securityurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
+            </ul>
+        </div>
+    </header>
     {{^hasframeworks}}
-        <div class="alert alert-info" data-region="frameworks-empty">
-            <p class="mb-2">{{#str}}frameworks:none, local_chronifycompliance{{/str}}</p>
-            <a class="btn btn-primary btn-sm" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+        <div class="lcc-body">
+            <div class="alert alert-info" data-region="frameworks-empty">
+                <p class="mb-2">{{#str}}frameworks:none, local_chronifycompliance{{/str}}</p>
+                <a class="btn btn-lime" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+            </div>
         </div>
     {{/hasframeworks}}
-
     {{#hasframeworks}}
-        <div class="d-flex flex-wrap justify-content-between align-items-end border-bottom mb-3">
-            <ul class="nav nav-tabs border-bottom-0" data-region="framework-tabs">
+        <div class="lcc-toolbar">
+            <ul class="nav nav-tabs" data-region="framework-tabs" aria-label="{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}">
                 {{#tabs}}
                     <li class="nav-item"><a class="nav-link{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a></li>
                 {{/tabs}}
             </ul>
-            <a class="small mb-2" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+            <a class="lcc-toolbar-link" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+            <div class="lcc-toolbar-end" data-region="framework-export">
+                <a class="btn btn-lime" href="{{exportpdfurl}}">{{#str}}export:pdf, local_chronifycompliance{{/str}}</a>
+                <a class="btn btn-secondary" href="{{exportcsvurl}}">{{#str}}export:csv, local_chronifycompliance{{/str}}</a>
+            </div>
         </div>
-
-        <p class="mb-1" data-region="framework-summary">{{summary}}</p>
-        <p class="small text-muted mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
-        <p class="small text-muted mb-3">{{evaluated}} {{review}}</p>
+        <div class="lcc-body">
+        <div class="lcc-summary-bar">
+            <div class="lcc-stack" role="img" aria-label="{{barlabel}}">
+                {{#bar}}<i class="lcc-fill-{{fill}}" style="flex: {{value}};"></i>{{/bar}}
+            </div>
+            <div class="lcc-legend lcc-mono">{{#bar}}<span><i class="lcc-fill-{{fill}}"></i>{{label}}</span>{{/bar}}</div>
+        </div>
+        <div class="lcc-scope">
+            <p class="mb-1" data-region="framework-summary">{{summary}}</p>
+            <p class="mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
+            <p class="mb-0 text-muted">{{review}}</p>
+        </div>
 
         {{#hasrows}}
             <div class="d-flex justify-content-end small mb-1">
@@ -76,7 +97,7 @@
                 {{/sorts}}
             </div>
             <div class="table-responsive" tabindex="0">
-                <table class="table table-sm align-middle" data-region="framework-controls">
+                <table class="table align-middle lcc-table" data-region="framework-controls">
                     <caption class="lcd-visually-hidden">{{#str}}frameworks:controls, local_chronifycompliance, {{name}}{{/str}}</caption>
                     <thead>
                         <tr>
@@ -89,9 +110,9 @@
                     <tbody>
                         {{#rows}}
                             <tr data-control="{{id}}" data-status="{{status}}">
-                                <th scope="row" class="text-nowrap small">{{id}}</th>
+                                <th scope="row" class="text-nowrap lcc-mono lcc-control-id">{{id}}</th>
                                 <td class="small">{{title}}{{#note}}<div class="text-muted">{{note}}</div>{{/note}}</td>
-                                <td><span class="{{pillclass}} text-nowrap">{{statuslabel}}</span></td>
+                                <td><span class="{{pillclass}} text-nowrap lcc-sev-{{status}}">{{statuslabel}}</span></td>
                                 <td class="small">
                                     <ul class="list-unstyled mb-0">
                                         {{#evidence}}
@@ -130,12 +151,8 @@
             </details>
         {{/hasoutside}}
 
-        <div class="d-flex flex-wrap align-items-center mb-3" data-region="framework-export">
-            <a class="btn btn-primary btn-sm me-2 mb-1" href="{{exportpdfurl}}">{{#str}}export:pdf, local_chronifycompliance{{/str}}</a>
-            <a class="btn btn-secondary btn-sm me-2 mb-1" href="{{exportcsvurl}}">{{#str}}export:csv, local_chronifycompliance{{/str}}</a>
-            <span class="small text-muted mb-1">{{#str}}export:help, local_chronifycompliance{{/str}}</span>
-        </div>
-
+        <p class="small text-muted mb-0">{{#str}}export:help, local_chronifycompliance{{/str}}</p>
         {{{invitation}}}
+        </div>
     {{/hasframeworks}}
 </div>

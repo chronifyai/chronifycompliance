@@ -53,9 +53,13 @@ $PAGE->requires->js_call_amd('local_chronifycompliance/scan_progress', 'init', [
 $PAGE->requires->js_call_amd('local_chronifycompliance/bulk_fix', 'init');
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('completion');
 echo $renderer->dashboard_header($view, $checkid);
 
 $report = system_report_factory::create(dashboard::class, $context, '', '', 0, ['view' => $view, 'checkid' => $checkid]);
+echo html_writer::start_div('lcc-body lcc-body-table');
 echo $report->output();
 echo $OUTPUT->render(new \local_chronifycompliance\output\dashboard_header($view, $checkid, true));
+echo html_writer::end_div();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

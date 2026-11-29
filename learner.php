@@ -64,6 +64,16 @@ if ($userid) {
 $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="learner-diagnostic"]']);
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('learner:heading', 'local_chronifycompliance'));
+echo \local_chronifycompliance\local\page::open('completion');
+echo \local_chronifycompliance\local\page::head(
+    get_string('nav:completion', 'local_chronifycompliance') . ' › '
+        . format_string($course->shortname, true, ['context' => $context])
+        . ' › ' . get_string('learner:title', 'local_chronifycompliance'),
+    $user ? fullname($user) : get_string('learner:heading', 'local_chronifycompliance'),
+    $user ? get_string('learner:heading', 'local_chronifycompliance') : ''
+);
+echo \local_chronifycompliance\local\page::body_start();
 echo $renderer->learner_report($course, $user, $explanation, array_values($matches), $search);
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

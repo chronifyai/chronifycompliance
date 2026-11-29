@@ -130,4 +130,189 @@ class activeusers extends base_report {
             'sort' => ['day', SORT_DESC],
         ];
     }
+
+    /**
+     * Under the chart: recent completions, courses by completion rate, learners by days active.
+     *
+     * @param filters $filters
+     * @return array|null
+     */
+    public function get_extras(filters $filters): ?array {
+        return [
+            'recent' => self::recent_completions(8),
+            'distributions' => [
+                self::completion_distribution(),
+                self::engagement_distribution($filters),
+            ],
+        ];
+    }
+
+    /**
+     * The detail table is long; it stays available through Export.
+     *
+     * @return bool
+     */
+    public function show_table(): bool {
+        return false;
+    }
+
+    /**
+     * The latest course completions.
+     *
+     * @param int $limit
+     * @return array
+     */
+    public static function recent_completions(int $limit): array {
+        global $DB;
+        $rows = $DB->get_records_select(
+            activity::TABLE_COMPL,
+            'timecompleted > 0',
+            [],
+            'timecompleted DESC, id DESC',
+            'id, courseid, userid, timecompleted',
+            0,
+            $limit
+        );
+        if (!$rows) {
+            return [];
+        }
+        $userids = array_unique(array_map(fn($row) => (int) $row->userid, $rows));
+        $courseids = array_unique(array_map(fn($row) => (int) $row->courseid, $rows));
+        $namefields = \core_user\fields::for_name()->get_sql('', false, '', '', false)->selects;
+        $users = $DB->get_records_list('user', 'id', $userids, '', 'id, deleted, ' . $namefields);
+        $courses = $DB->get_records_list('course', 'id', $courseids, '', 'id, fullname');
+        $items = [];
+        foreach ($rows as $row) {
+            $user = $users[$row->userid] ?? null;
+            $course = $courses[$row->courseid] ?? null;
+            if (!$user || $user->deleted || !$course) {
+                continue;
+            }
+            $items[] = [
+                'time' => userdate((int) $row->timecompleted, get_string('strftimetime', 'langconfig')),
+                'date' => userdate((int) $row->timecompleted, get_string('strftimedatetimeshort', 'langconfig')),
+                'name' => fullname($user),
+                'course' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
+                'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+            ];
+        }
+        return $items;
+    }
+
+    /**
+     * Courses with enrolments, by the share of active enrolments that are complete.
+     *
+     * @return array
+     */
+    public static function completion_distribution(): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $pass = \local_chronifycompliance\data\dataset::get_complete_pass('enrolments');
+        $enrolled = $DB->get_records_sql_menu(
+            'SELECT courseid, SUM(active) FROM {local_chronifycompliance_enrolfact} WHERE pass = :pass GROUP BY courseid',
+            ['pass' => $pass]
+        );
+        $completed = $DB->get_records_sql_menu(
+            'SELECT courseid, COUNT(1) FROM {' . activity::TABLE_COMPL . '} WHERE timecompleted > 0 GROUP BY courseid'
+        );
+        $buckets = ['0' => 0, '1-25' => 0, '26-50' => 0, '51-75' => 0, '76-99' => 0, '100' => 0];
+        foreach ($enrolled as $courseid => $active) {
+            if ((int) $active <= 0) {
+                continue;
+            }
+            $rate = min(100, (int) floor(100 * (int) ($completed[$courseid] ?? 0) / (int) $active));
+            $key = $rate === 0 ? '0' : ($rate <= 25 ? '1-25' : ($rate <= 50 ? '26-50' : ($rate <= 75 ? '51-75'
+                : ($rate < 100 ? '76-99' : '100'))));
+            $buckets[$key]++;
+        }
+        $total = array_sum($buckets);
+        return self::distribution(
+            get_string('report:activeusers:compdist', $component),
+            get_string('report:activeusers:compdist:desc', $component),
+            $buckets,
+            'report:activeusers:compdist:',
+            ['0' => 'grey', '100' => 'lime'],
+            $total ? get_string('report:activeusers:compdist:note', $component, ['done' => self::number($buckets['100']),
+                'total' => self::number($total)]) : null
+        );
+    }
+
+    /**
+     * Active accounts by the number of days they were active in the period.
+     *
+     * @param filters $filters
+     * @return array
+     */
+    public static function engagement_distribution(filters $filters): array {
+        global $DB, $CFG;
+        $component = 'local_chronifycompliance';
+        $rows = $DB->get_records_sql_menu(
+            'SELECT days, COUNT(1)
+               FROM (SELECT userid, COUNT(DISTINCT day) AS days
+                       FROM {' . activity::TABLE_ACTDAY . '}
+                      WHERE day >= :day
+                   GROUP BY userid) d
+           GROUP BY days',
+            ['day' => $filters->get_from_day()]
+        );
+        $buckets = ['0' => 0, '1-2' => 0, '3-5' => 0, '6-10' => 0, '11-20' => 0, '21plus' => 0];
+        $active = 0;
+        foreach ($rows as $days => $users) {
+            $days = (int) $days;
+            $key = $days <= 2 ? '1-2' : ($days <= 5 ? '3-5' : ($days <= 10 ? '6-10' : ($days <= 20 ? '11-20' : '21plus')));
+            $buckets[$key] += (int) $users;
+            $active += (int) $users;
+        }
+        $accounts = $DB->count_records_select(
+            'user',
+            'deleted = 0 AND suspended = 0 AND id <> :guest',
+            ['guest' => $CFG->siteguest ?? 0]
+        );
+        $buckets['0'] = max(0, $accounts - $active);
+        $top = array_keys($buckets, max(array_slice($buckets, 1, null, true)))[0] ?? null;
+        return self::distribution(
+            get_string('report:activeusers:engdist', $component),
+            get_string('report:activeusers:engdist:desc', $component, $filters->period),
+            $buckets,
+            'report:activeusers:engdist:',
+            ['0' => 'grey', '21plus' => 'lime'],
+            $active ? get_string(
+                'report:activeusers:engdist:note',
+                $component,
+                get_string('report:activeusers:engdist:' . $top, $component)
+            ) : null
+        );
+    }
+
+    /**
+     * Template data of one distribution: bars as wide as their share of the largest bucket.
+     *
+     * @param string $title
+     * @param string $description
+     * @param int[] $buckets Bucket key => count.
+     * @param string $labelprefix Language string prefix of the bucket labels.
+     * @param string[] $fills Bucket key => fill for buckets that are not ink.
+     * @param string|null $note
+     * @return array
+     */
+    private static function distribution(
+        string $title,
+        string $description,
+        array $buckets,
+        string $labelprefix,
+        array $fills,
+        ?string $note
+    ): array {
+        $max = max(1, max($buckets));
+        $bars = [];
+        $parts = [];
+        foreach ($buckets as $key => $count) {
+            $label = get_string($labelprefix . $key, 'local_chronifycompliance');
+            $bars[] = ['label' => $label, 'value' => self::number($count), 'width' => round(100 * $count / $max, 1),
+                'fill' => $fills[$key] ?? 'ink'];
+            $parts[] = $label . ' ' . self::number($count);
+        }
+        return ['title' => $title, 'description' => $description, 'bars' => $bars, 'note' => $note,
+            'label' => $title . ': ' . implode(', ', $parts)];
+    }
 }

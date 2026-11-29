@@ -43,15 +43,19 @@ without the Site administration tabs.
 | Screen | What it shows |
 | --- | --- |
 | Setup | Packs, frameworks and the quick first pass |
-| Dashboard | Health score, score per pack, trend, top problems, Fix all criticals |
+| Overview | Health score on a 0 to 100 ruler with where healthy starts, pack meters, the problems to fix first by points gained, frameworks and trend |
 | Completion | Course completion health of every course, filters, bulk fixes, export |
 | Course report | One course's findings by severity, with *Preview fix*, *Ignore* and *Undo fix* (also in the course's *More* menu as *Completion health*) |
 | Learner diagnostic | Why one learner has not completed a course |
 | SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |
 | Security and Compliance | Security findings by group, guided fixes, Moodle's own security checks |
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
-| Reports | The ten reports, each with filters, a chart and CSV, Excel or PDF export |
+| Reports | The ten reports, each with filters, a chart and CSV, Excel or PDF export; Active users adds recent completions and the completion and engagement distributions |
 | Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
+
+The plugin has its own look, the same on every theme: a side menu with counts of critical problems, a header that states
+the finding, ink on light grey, lime only for what raises the score and red-orange only for what costs points. Its
+typefaces (Geist and Geist Mono, SIL Open Font License) ship in `fonts/`, so no browser loads fonts from elsewhere.
 
 Every screen meets WCAG 2.1 AA and works on a 360 px phone: [docs/accessibility.md](docs/accessibility.md).
 

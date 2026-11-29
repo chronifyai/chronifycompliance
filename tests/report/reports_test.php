@@ -335,4 +335,33 @@ final class reports_test extends \advanced_testcase {
         $this->assertSame(['activeusers', 'courseactivity', 'completionrates', 'inactivecourses', 'enrolmenthealth', 'storage',
             'pluginusage', 'scormoverview', 'logins', 'siteload'], array_keys(report_registry::get_reports()));
     }
+
+    /**
+     * Active users shows recent completions and the two distributions instead of the day table.
+     */
+    public function test_activeusers_extras(): void {
+        $report = report_registry::get_report('activeusers');
+        $this->assertFalse($report->show_table());
+        $extras = $report->get_extras(new filters(30));
+
+        // Latest first: user 1 two days ago, then user 2 fifty days ago.
+        $this->assertCount(2, $extras['recent']);
+        $this->assertSame(fullname($this->users[1]), $extras['recent'][0]['name']);
+        $this->assertSame(fullname($this->users[2]), $extras['recent'][1]['name']);
+
+        // The busy course: 2 of 4 active enrolments complete (50%); the quiet course: none of 1.
+        [$completion, $engagement] = $extras['distributions'];
+        $values = array_column($completion['bars'], 'value', 'label');
+        $this->assertSame('1', $values['0%']);
+        $this->assertSame('1', $values['26 to 50%']);
+        $this->assertSame('0', $values['100%']);
+
+        // In the last 30 days: user 1 on 3 days, user 2 on 2 days, user 3 on 1 day; everyone else on none.
+        $values = array_column($engagement['bars'], 'value', 'label');
+        $this->assertSame('1', $values['3 to 5 days']);
+        $this->assertSame('2', $values['1 to 2 days']);
+        $this->assertSame('0', $values['21 days or more']);
+        $this->assertSame((string) (count($this->users) + 1 - 3), $values['0 days']);
+        $this->assertStringContainsString('Engagement distribution', $engagement['label']);
+    }
 }

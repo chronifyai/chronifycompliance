@@ -289,5 +289,15 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112903, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026112906) {
+        // Recent completions on the Active users report read the latest completions first.
+        $table = new xmldb_table('local_chronifycompliance_compl');
+        $index = new xmldb_index('timecompleted', XMLDB_INDEX_NOTUNIQUE, ['timecompleted']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026112906, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

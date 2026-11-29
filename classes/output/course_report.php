@@ -119,8 +119,22 @@ class course_report implements \core\output\named_templatable, \renderable {
             ];
         }
         $audit = audit_store::get($courseid);
+        $summary = self::summary($courseid);
+        $coursename = format_string($this->course->fullname, true, ['context' => $context]);
+        if (!$audit) {
+            $headline = $coursename;
+        } else if ($summary['critical']) {
+            $headline = get_string('report:headline:critical', $component, ['course' => $coursename]);
+        } else if ($summary['warning']) {
+            $headline = get_string('report:headline:warnings', $component, ['course' => $coursename]);
+        } else {
+            $headline = get_string('report:headline:fine', $component, ['course' => $coursename]);
+        }
 
         $data = [
+            'headline' => $headline,
+            'kicker' => format_string($this->course->shortname, true, ['context' => $context]),
+            'completionurl' => (new moodle_url('/local/chronifycompliance/completion.php'))->out(false),
             'courseid' => $courseid,
             'tab' => $this->tab,
             'tabs' => $tabs,
@@ -134,7 +148,7 @@ class course_report implements \core\output\named_templatable, \renderable {
                 $component,
                 data_age::format_time((int) $audit->timeaudited)
             ) : null,
-            'summary' => self::summary($courseid),
+            'summary' => $summary,
             'recheckurl' => (new moodle_url($url, ['tab' => $this->tab]))->out(false),
             'sesskey' => sesskey(),
             'groups' => $groups,

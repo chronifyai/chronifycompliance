@@ -103,4 +103,61 @@ class page {
         }
         return has_capability(self::CAPABILITY, context_system::instance());
     }
+
+    /**
+     * Opening markup of the plugin's frame: side menu and the start of the main area. Echo after the header.
+     *
+     * @param string $active Key of the current page.
+     * @return string
+     */
+    public static function open(string $active): string {
+        global $OUTPUT;
+        return \html_writer::start_div('lcc-app', ['data-region' => 'lcc-app'])
+            . $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active))
+            . \html_writer::start_div('lcc-main');
+    }
+
+    /**
+     * Closing markup of the plugin's frame. Echo before the footer.
+     *
+     * @return string
+     */
+    public static function close(): string {
+        return \local_chronifycompliance\output\app_shell::close();
+    }
+
+    /**
+     * Page header in the plugin's style: a kicker line, the headline, an optional note and actions.
+     *
+     * @param string $kicker Short context line, such as "Completion > Course".
+     * @param string $headline The finding or title, already formatted.
+     * @param string $note Optional line under the headline.
+     * @param string $actions Optional HTML of buttons.
+     * @return string
+     */
+    public static function head(string $kicker, string $headline, string $note = '', string $actions = ''): string {
+        $text = \html_writer::div(s($kicker), 'lcc-kicker')
+            . \html_writer::tag('h1', $headline, ['class' => 'lcc-h1'])
+            . ($note !== '' ? \html_writer::tag('p', $note, ['class' => 'lcc-head-note']) : '');
+        return \html_writer::tag('header', \html_writer::div($text, 'lcc-head-text')
+            . ($actions !== '' ? \html_writer::div($actions, 'lcc-head-actions') : ''), ['class' => 'lcc-head']);
+    }
+
+    /**
+     * Start of the padded content area under a header.
+     *
+     * @return string
+     */
+    public static function body_start(): string {
+        return \html_writer::start_div('lcc-body');
+    }
+
+    /**
+     * End of the padded content area.
+     *
+     * @return string
+     */
+    public static function body_end(): string {
+        return \html_writer::end_div();
+    }
 }

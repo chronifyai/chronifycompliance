@@ -13,7 +13,7 @@ Feature: Managers scan all courses and filter the Completion workspace
     Then I should see "Courses with critical problems"
     And I should see "Demo: healthy course" in the "reportbuilder-table" "table"
     And I should see "Demo: No completion conditions" in the "reportbuilder-table" "table"
-    When I click on ".lcd-tile-critical" "css_element"
+    When I click on ".lcc-tile-critical" "css_element"
     Then I should see "Demo: No completion conditions" in the "reportbuilder-table" "table"
     And I should not see "Demo: healthy course" in the "reportbuilder-table" "table"
     When I click on "Healthy 1" "link" in the ".lcd-chips" "css_element"

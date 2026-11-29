@@ -48,5 +48,7 @@ $PAGE->set_url(new moodle_url(
 $PAGE->set_title($view->get_report()->get_name());
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('reports');
 echo $OUTPUT->render($view);
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

@@ -34,7 +34,7 @@ use renderer_base;
  */
 class main_dashboard implements \core\output\named_templatable, \renderable {
     /** @var int Actions shown. */
-    public const ACTIONS = 3;
+    public const ACTIONS = 5;
     /** @var int Checks listed in the score breakdown. */
     public const BREAKDOWN = 10;
     /** @var string[] Severity number => name. */
@@ -70,7 +70,6 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $setup = !$lastaudit && !$active;
 
         $data = [
-            'nav' => $output->render(new workspace_nav('dashboard')),
             'dataage' => $output->render(new data_age(null, $lastaudit ?: null)),
             'notsetup' => $setup,
             'scanning' => $active !== null,
@@ -97,12 +96,15 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['hasbreakdown'] = (bool) $data['breakdown'];
         $data['actions'] = $this->export_actions($points);
         $data['hasactions'] = (bool) $data['actions'];
+        $data['frameworks'] = $this->export_frameworks();
+        $data['hasframeworks'] = (bool) $data['frameworks'];
         // Fix all criticals: placeholder for the expert service, shown when there is a critical problem.
         $criticals = array_sum(array_map(fn($pack) => (int) $pack->critical, (array) ($score->packs ?? [])));
         $data['fixallcriticals'] = $criticals ? finding_exporter::fix_for_me(
             get_string('dashboard:fixallcriticals', 'local_chronifycompliance'),
-            'btn-outline-secondary btn-sm'
+            'lcc-btn-lime'
         ) : null;
+        $data['score'] += $this->export_ruler($score, $points, $criticals);
         $invite = invitation::for_page('dashboard', new moodle_url('https://chronifyai.com'));
         $data['invitation'] = $invite ? $output->render($invite) : null;
         return $data;
@@ -158,6 +160,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 'score' => $result->score ?? null,
                 'url' => isset($pages[$workspace[$pack]]) ? $pages[$workspace[$pack]]->out(false) : null,
                 'severity' => 'none',
+                'meter' => self::meter($result->score ?? null),
             ];
             if ($result === null) {
                 $tile['note'] = get_string('dashboard:pack:nochecks', $component);
@@ -187,25 +190,29 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
      * @return array
      */
     private function export_trend(renderer_base $output): array {
-        $history = health_score::history(health_score::OVERALL, 12);
+        $history = array_values(health_score::history(health_score::OVERALL, 12));
         if (count($history) < 2) {
-            return ['haschart' => false, 'chart' => null];
+            return ['haschart' => false];
         }
-        $chart = new \core\chart_line();
-        $chart->set_legend_options(['display' => false]);
-        $series = new \core\chart_series(
-            get_string('dashboard:trend', 'local_chronifycompliance'),
-            array_map(fn($row) => (int) $row->score, $history)
-        );
-        $chart->add_series($series);
-        $chart->set_labels(array_map(
-            fn($row) => userdate($row->timecreated, get_string('strftimedateshort', 'langconfig')),
-            $history
-        ));
-        $axis = $chart->get_yaxis(0, true);
-        $axis->set_min(0);
-        $axis->set_max(100);
-        return ['haschart' => true, 'chart' => $output->render_chart($chart, false)];
+        $format = get_string('strftimedateshort', 'langconfig');
+        $count = count($history);
+        $points = [];
+        foreach ($history as $i => $row) {
+            $points[] = round($i * 240 / ($count - 1), 1) . ',' . round(60 - ((int) $row->score) * 56 / 100, 1);
+        }
+        $first = reset($history);
+        $last = end($history);
+        [$lastx, $lasty] = explode(',', end($points));
+        return [
+            'haschart' => true,
+            'points' => implode(' ', $points),
+            'lastx' => (float) $lastx - 4,
+            'lasty' => (float) $lasty - 4,
+            'first' => userdate($first->timecreated, $format) . ' · ' . (int) $first->score,
+            'last' => userdate($last->timecreated, $format) . ' · ' . (int) $last->score,
+            'label' => get_string('dashboard:trend:label', 'local_chronifycompliance', [
+                'from' => (int) $first->score, 'to' => (int) $last->score, 'weeks' => $count]),
+        ];
     }
 
     /**
@@ -275,6 +282,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 'severity' => $severity,
                 'severitylabel' => get_string('severity:' . $severity, $component),
                 'points' => self::format_points($lost),
+                'gain' => $lost < 0.5 ? '<1' : '+' . (int) round($lost),
                 'description' => $check->get_description(),
                 'fixid' => null,
                 'url' => null,
@@ -310,5 +318,93 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             }
         }
         return $actions;
+    }
+
+    /**
+     * The score as a ruler: where the site is, where healthy starts, and where it lands once the criticals are fixed.
+     *
+     * @param \stdClass $score
+     * @param array $points Check id => points.
+     * @param int $criticals Open critical findings.
+     * @return array
+     */
+    private function export_ruler(\stdClass $score, array $points, int $criticals): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        if ($score->overall === null) {
+            return ['ruler' => null, 'headline' => null];
+        }
+        $severity = $DB->get_records_sql_menu(
+            "SELECT checkid, MAX(severity) FROM {local_chronifycompliance_finding} WHERE status = :open GROUP BY checkid",
+            ['open' => finding::STATUS_OPEN]
+        );
+        $gain = 0.0;
+        foreach ($points as $checkid => $lost) {
+            if ((int) ($severity[$checkid] ?? 0) === base_check::SEVERITY_CRITICAL) {
+                $gain += $lost;
+            }
+        }
+        $now = (int) $score->overall;
+        $projected = min(100, (int) round($now + $gain));
+        $healthy = health_score::HEALTHY;
+        if ($criticals && $projected > $now) {
+            $headline = get_string('dashboard:headline:criticals', $component, ['count' => $criticals, 'projected' => $projected]);
+        } else if ($now >= $healthy) {
+            $headline = get_string('dashboard:headline:healthy', $component);
+        } else {
+            $headline = get_string('dashboard:headline:queue', $component);
+        }
+        return [
+            'headline' => $headline,
+            'ruler' => [
+                'now' => $now,
+                'healthy' => $healthy,
+                'projected' => $projected > $now ? $projected : null,
+                'gainwidth' => max(0, $projected - $now),
+                'label' => get_string('dashboard:ruler:label', $component, [
+                    'now' => $now, 'healthy' => $healthy, 'projected' => $projected]),
+            ],
+        ];
+    }
+
+    /**
+     * Met, partly met and not met controls of each chosen framework.
+     *
+     * @return array
+     */
+    private function export_frameworks(): array {
+        $component = 'local_chronifycompliance';
+        $rows = [];
+        foreach (frameworks_view::get_chosen() as $id => $framework) {
+            $counts = \local_chronifycompliance\framework\result_store::get_summary($id)['counts'];
+            $total = array_sum($counts);
+            if (!$total) {
+                continue;
+            }
+            $met = $counts[\local_chronifycompliance\framework\evaluator::MET];
+            $partly = $counts[\local_chronifycompliance\framework\evaluator::PARTLY];
+            $rows[] = [
+                'name' => $framework->name,
+                'met' => $met,
+                'total' => $total,
+                'partly' => $partly,
+                'rest' => $total - $met - $partly,
+                'label' => get_string('dashboard:framework:label', $component, [
+                    'name' => $framework->name, 'met' => $met, 'partly' => $partly, 'total' => $total]),
+                'url' => (new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $id]))->out(false),
+            ];
+        }
+        return $rows;
+    }
+
+    /**
+     * Ten segments for a pack meter, filled up to the score.
+     *
+     * @param int|null $score
+     * @return array
+     */
+    public static function meter(?int $score): array {
+        $on = $score === null ? 0 : (int) round($score / 10);
+        return array_map(fn($i) => ['on' => $i < $on], range(0, 9));
     }
 }

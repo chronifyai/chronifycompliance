@@ -98,5 +98,7 @@ if (audit_store::get_requested((int) $course->id)) {
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('completion');
 echo $renderer->course_report($course, $tab);
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

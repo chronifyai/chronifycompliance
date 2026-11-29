@@ -240,77 +240,6 @@ a.lcd-tile:focus {
     z-index: 1100;
 }
 
-.local-chronifycompliance-home .lcc-home-grid {
-    display: grid;
-    grid-template-columns: minmax(12rem, 1fr) 2fr;
-    gap: 1rem;
-}
-
-.local-chronifycompliance-home .lcc-packs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.local-chronifycompliance-home .lcc-pack,
-.local-chronifycompliance-home .lcc-score {
-    margin-bottom: 0;
-}
-
-.local-chronifycompliance-home a.lcc-pack:hover,
-.local-chronifycompliance-home a.lcc-pack:focus {
-    border-color: currentColor;
-}
-
-.local-chronifycompliance-home .lcc-score-number {
-    font-size: 2.75rem;
-    font-weight: 600;
-    line-height: 1.1;
-}
-
-.local-chronifycompliance-home .lcc-pack-score {
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.local-chronifycompliance-home .lcc-status-healthy {
-    background-color: #e3f1e6;
-    color: #1d5c2e;
-}
-
-.local-chronifycompliance-home .lcc-status-attention {
-    background-color: #fdf1d8;
-    color: #6b4a00;
-}
-
-.local-chronifycompliance-home .lcc-status-atrisk {
-    background-color: #f9e0de;
-    color: #8a1c13;
-}
-
-.local-chronifycompliance-home .lcc-note-critical {
-    color: #b3261e;
-}
-
-.local-chronifycompliance-home .lcc-note-warning {
-    color: #8a5a00;
-}
-
-.local-chronifycompliance-home .lcc-note-good {
-    color: #2e7d40;
-}
-
-.local-chronifycompliance-home .lcc-action + .lcc-action {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-@media (max-width: 767.98px) {
-    .local-chronifycompliance-home .lcc-home-grid,
-    .local-chronifycompliance-home .lcc-packs {
-        grid-template-columns: 1fr;
-    }
-}
-
 .local-chronifycompliance-learner .lcc-condition + .lcc-condition {
     border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -355,4 +284,1730 @@ a.lcd-tile:focus {
         padding-left: 0;
         padding-right: 0;
     }
+}
+
+/* stylelint-disable declaration-no-important */
+/* The plugin's style must win over theme utility classes, which themselves use !important. */
+/* ==========================================================================
+   Chronify.Compliance visual style ("Instrument panel, light").
+   Scoped to the plugin's pages (body class local-chronifycompliance-app), so the plugin looks the same on any theme.
+   Ink on light grey, lime only for what raises the score, red-orange only for what costs points.
+   ========================================================================== */
+@font-face {
+    font-family: "Chronify Geist";
+    src: url([[font:local_chronifycompliance|geist.woff2]]) format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Chronify Geist Mono";
+    src: url([[font:local_chronifycompliance|geistmono.woff2]]) format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+.local-chronifycompliance-app {
+    --lcc-ink: #0d1117;
+    --lcc-ink-2: #3a3f47;
+    --lcc-muted: #4a4f57;
+    --lcc-faint: #5f646c;
+    --lcc-ground: #f5f6f7;
+    --lcc-surface: #fff;
+    --lcc-line: #d5d8dd;
+    --lcc-line-2: #e3e5e9;
+    --lcc-rule: #b9bec5;
+    --lcc-lime: #c6f432;
+    --lcc-lime-soft: #eef7d2;
+    --lcc-lime-tint: #f4fadf;
+    --lcc-green: #2f6b00;
+    --lcc-green-bar: #8db600;
+    --lcc-crit: #c2300f;
+    --lcc-crit-soft: #fdf1ec;
+    --lcc-warn: #8a5a00;
+    --lcc-warn-bar: #b7791f;
+    --lcc-font: "Chronify Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --lcc-mono: "Chronify Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    background: var(--lcc-ground);
+}
+/* Moodle's own page header and drawers give way to the plugin's frame. */
+.local-chronifycompliance-app #page-header,
+.local-chronifycompliance-app .activity-header,
+.local-chronifycompliance-app .drawer-toggles,
+.local-chronifycompliance-app #theme_boost-drawers-courseindex,
+.local-chronifycompliance-app #theme_boost-drawers-blocks,
+.local-chronifycompliance-app .block-region {
+    display: none !important;
+}
+.local-chronifycompliance-app #page.drawers .main-inner,
+.local-chronifycompliance-app #page .main-inner {
+    max-width: none;
+    padding: 0;
+    margin-top: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.local-chronifycompliance-app #page,
+.local-chronifycompliance-app #page.drawers,
+.local-chronifycompliance-app #topofscroll {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0;
+    margin-right: 0;
+    background: var(--lcc-ground);
+}
+.local-chronifycompliance-app #page-content,
+.local-chronifycompliance-app #region-main-box,
+.local-chronifycompliance-app #region-main,
+.local-chronifycompliance-app #region-main > [role="main"] {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    background: transparent;
+    border: 0;
+}
+.local-chronifycompliance-app #page-footer {
+    margin-top: 0;
+}
+.lcc-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    min-height: calc(100vh - 60px);
+    font-family: var(--lcc-font);
+    color: var(--lcc-ink);
+    background: var(--lcc-ground);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: start;
+}
+.lcc-app * {
+    font-family: inherit;
+}
+.lcc-mono,
+.lcc-app .lcc-mono,
+.lcc-app code {
+    font-family: var(--lcc-mono);
+}
+.lcc-app a {
+    color: var(--lcc-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+.lcc-app a:hover,
+.lcc-app a:focus {
+    color: var(--lcc-ink-2);
+}
+.lcc-app :focus-visible {
+    outline: 3px solid var(--lcc-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--lcc-lime);
+}
+/* Side menu. */
+.lcc-side {
+    flex: 1 1 200px;
+    min-width: 0;
+    max-width: 232px;
+    background: var(--lcc-surface);
+    border-right: 1px solid var(--lcc-line);
+    padding: 22px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+.lcc-brand {
+    padding: 0 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.lcc-brand-name {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -.01em;
+}
+.lcc-brand-dot {
+    background: var(--lcc-lime);
+    padding: 0 1px;
+}
+.lcc-brand-meta,
+.lcc-side-foot {
+    font-size: 11px;
+    color: var(--lcc-faint);
+}
+.lcc-side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-app .lcc-side-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 22px;
+    color: var(--lcc-ink-2);
+    text-decoration: none;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+.lcc-app .lcc-side-link:hover {
+    background: var(--lcc-ground);
+    color: var(--lcc-ink);
+}
+.lcc-app .lcc-side-link.is-active {
+    color: var(--lcc-ink);
+    font-weight: 600;
+    background: var(--lcc-lime-soft);
+    box-shadow: inset 3px 0 0 var(--lcc-ink);
+}
+.lcc-side-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lcc-crit);
+}
+.lcc-side-foot {
+    margin-top: auto;
+    padding: 18px 22px 0;
+    border-top: 1px solid var(--lcc-line-2);
+    line-height: 1.7;
+}
+.lcc-main {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.lcc-main > div > .local-chronifycompliance-dataage,
+.lcc-main > .local-chronifycompliance-dataage {
+    margin: 0;
+}
+
+@media (max-width: 799.98px) {
+    .lcc-side {
+        max-width: none;
+        flex-basis: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--lcc-line);
+        padding: 12px 0 8px;
+    }
+    .lcc-brand {
+        padding: 0 16px 10px;
+    }
+    .lcc-side-list {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 8px;
+        min-width: 0;
+        max-width: 100%;
+    }
+    .lcc-app .lcc-side-link {
+        white-space: nowrap;
+        padding: 10px 12px;
+    }
+    .lcc-app .lcc-side-link.is-active {
+        box-shadow: inset 0 -3px 0 var(--lcc-ink);
+    }
+    .lcc-side-foot {
+        display: none;
+    }
+}
+/* Page header: kicker, the finding as a sentence, actions. */
+.lcc-head {
+    background-color: var(--lcc-surface);
+    background-image: radial-gradient(rgba(13, 17, 23, .09) 1px, transparent 1px);
+    background-size: 14px 14px;
+    border-bottom: 1px solid var(--lcc-line);
+    padding: 26px 36px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 32px;
+}
+.lcc-head-text {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+.lcc-kicker {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    color: var(--lcc-faint);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: .02em;
+}
+.lcc-app .lcc-h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    color: var(--lcc-ink);
+}
+.lcc-head .local-chronifycompliance-dataage {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted) !important;
+}
+.lcc-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.lcc-body {
+    padding: 22px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.lcc-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    background: var(--lcc-surface);
+    border-bottom: 1px solid var(--lcc-line);
+}
+.lcc-strip > * {
+    padding: 16px 22px;
+    border-right: 1px solid var(--lcc-line-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+.lcc-strip > *:last-child {
+    border-right: 0;
+}
+.lcc-strip-label {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-strip-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+}
+.lcc-app a.lcc-strip-item {
+    text-decoration: none;
+}
+.lcc-app a.lcc-strip-item:hover {
+    background: #fbfcf5;
+}
+.lcc-strip-item.is-active {
+    box-shadow: inset 0 -3px 0 var(--lcc-ink);
+    background: #fbfcf5;
+}
+
+@media (max-width: 599.98px) {
+    .lcc-head {
+        padding: 20px 16px 18px;
+    }
+    .lcc-body {
+        padding: 16px;
+    }
+    .lcc-strip > * {
+        padding: 12px 16px;
+    }
+}
+/* Severity and status words: small capitals in mono, coloured by what they mean. */
+.lcc-sev {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--lcc-muted);
+    white-space: nowrap;
+}
+.lcc-sev-critical,
+.lcc-sev-blocking,
+.lcc-sev-notmet,
+.lcc-sev-failed {
+    color: var(--lcc-crit);
+}
+.lcc-sev-warning,
+.lcc-sev-partly {
+    color: var(--lcc-warn);
+}
+.lcc-sev-ok,
+.lcc-sev-met,
+.lcc-sev-passed,
+.lcc-sev-good {
+    color: var(--lcc-green);
+}
+/* Meters: segmented and stacked bars. */
+.lcc-meter {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 2px;
+    height: 6px;
+}
+.lcc-meter > i {
+    background: var(--lcc-line);
+}
+.lcc-meter > i.is-on {
+    background: var(--lcc-ink);
+}
+.lcc-stack {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+}
+.lcc-stack > i {
+    min-width: 2px;
+}
+.lcc-fill-ink {
+    background: var(--lcc-ink);
+}
+.lcc-fill-crit {
+    background: var(--lcc-crit);
+}
+.lcc-fill-warn {
+    background: repeating-linear-gradient(135deg, var(--lcc-warn-bar) 0 3px, #f3e3c2 3px 6px);
+}
+.lcc-fill-lime {
+    background: var(--lcc-green-bar);
+}
+.lcc-fill-grey {
+    background: var(--lcc-rule);
+}
+.lcc-fill-light {
+    background: var(--lcc-line-2);
+}
+/* Bootstrap pieces inside the plugin, restyled so any theme looks the same. */
+.lcc-app .card {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+.lcc-app .card-body {
+    padding: 18px 22px;
+}
+.lcc-app h2,
+.lcc-app h3,
+.lcc-app .h3,
+.lcc-app .h4,
+.lcc-app .h5,
+.lcc-app .h6 {
+    color: var(--lcc-ink);
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.lcc-app h2,
+.lcc-app .h3 {
+    font-size: 18px;
+}
+.lcc-app .h5,
+.lcc-app .h6,
+.lcc-app h3 {
+    font-size: 16px;
+}
+.lcc-app .text-muted,
+.lcc-app .small.text-muted {
+    color: var(--lcc-muted) !important;
+}
+.lcc-app .btn {
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: none;
+}
+.lcc-app .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+.lcc-app .btn-primary {
+    background: var(--lcc-ink);
+    border: 1px solid var(--lcc-ink);
+    color: #fff;
+}
+.lcc-app .btn-primary:hover,
+.lcc-app .btn-primary:focus {
+    background: var(--lcc-ink-2);
+    border-color: var(--lcc-ink-2);
+    color: #fff;
+}
+.lcc-app .btn-secondary,
+.lcc-app .btn-outline-primary,
+.lcc-app .btn-outline-secondary,
+.lcc-app .btn-light {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-ink);
+    color: var(--lcc-ink);
+}
+.lcc-app .btn-secondary:hover,
+.lcc-app .btn-outline-primary:hover,
+.lcc-app .btn-outline-secondary:hover,
+.lcc-app .btn-light:hover {
+    background: var(--lcc-ground);
+    color: var(--lcc-ink);
+    border-color: var(--lcc-ink);
+}
+.lcc-app .btn-link {
+    color: var(--lcc-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+}
+.lcc-app .btn-lime,
+.lcc-app .btn.lcc-btn-lime {
+    background: var(--lcc-lime);
+    border: 1px solid var(--lcc-ink);
+    color: var(--lcc-ink);
+    font-weight: 700;
+}
+.lcc-app .btn-lime:hover,
+.lcc-app .btn.lcc-btn-lime:hover {
+    background: #b5e21f;
+    color: var(--lcc-ink);
+}
+.lcc-app .btn[aria-disabled="true"],
+.lcc-app .btn:disabled {
+    opacity: .55;
+}
+.lcc-app .form-control,
+.lcc-app .form-select,
+.lcc-app .custom-select,
+.lcc-app select,
+.lcc-app input[type="search"],
+.lcc-app input[type="text"] {
+    border: 1px solid var(--lcc-rule);
+    border-radius: 2px;
+    min-height: 44px;
+    font-size: 15px;
+    background-color: var(--lcc-surface);
+    color: var(--lcc-ink);
+}
+.lcc-app .form-check-input,
+.lcc-app input[type="checkbox"] {
+    accent-color: var(--lcc-ink);
+}
+.lcc-app .table {
+    color: var(--lcc-ink);
+    background: transparent;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+.lcc-app .table thead th,
+.lcc-app .table > thead > tr > th {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--lcc-muted);
+    border-top: 0;
+    border-bottom: 2px solid var(--lcc-ink);
+    background: transparent;
+    vertical-align: bottom;
+}
+.lcc-app .table td,
+.lcc-app .table th {
+    border-color: var(--lcc-line-2);
+    padding: 12px;
+    vertical-align: middle;
+}
+.lcc-app .table-striped > tbody > tr:nth-of-type(odd) > *,
+.lcc-app .table-striped tbody tr:nth-of-type(odd) {
+    background: transparent;
+    --bs-table-accent-bg: transparent;
+}
+.lcc-app .table-hover > tbody > tr:hover > * {
+    background: #fbfcf5;
+}
+.lcc-app caption {
+    caption-side: top;
+    color: var(--lcc-muted);
+    font-size: 13px;
+}
+.lcc-app .nav-tabs {
+    border: 1px solid var(--lcc-ink);
+    border-radius: 2px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 0;
+}
+.lcc-app .nav-tabs .nav-link,
+.lcc-app .nav-pills .nav-link {
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    color: var(--lcc-ink);
+    padding: 10px 16px;
+    font-size: 14px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    background: transparent;
+}
+.lcc-app .nav-tabs .nav-item + .nav-item .nav-link,
+.lcc-app .nav-pills .nav-item + .nav-item .nav-link {
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .nav-tabs .nav-link.active,
+.lcc-app .nav-pills .nav-link.active {
+    background: var(--lcc-ink);
+    color: #fff;
+    font-weight: 600;
+}
+.lcc-app .nav-pills {
+    border: 1px solid var(--lcc-ink);
+    border-radius: 2px;
+    display: inline-flex;
+    flex-wrap: wrap;
+}
+.lcc-app .alert {
+    border-radius: 0;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+}
+.lcc-app .alert-warning {
+    border-color: var(--lcc-warn-bar);
+    background: #fdf8ec;
+}
+.lcc-app .alert-danger {
+    border-color: var(--lcc-crit);
+    background: var(--lcc-crit-soft);
+}
+.lcc-app .alert-success {
+    border-color: var(--lcc-green-bar);
+    background: var(--lcc-lime-tint);
+}
+.lcc-app .progress {
+    border-radius: 0;
+    height: 8px;
+    background: var(--lcc-line);
+}
+.lcc-app .progress-bar {
+    background: var(--lcc-ink);
+}
+.lcc-app .badge {
+    border-radius: 2px;
+    font-family: var(--lcc-mono);
+    font-weight: 600;
+}
+.lcc-app .dropdown-menu {
+    border-radius: 2px;
+    border: 1px solid var(--lcc-ink);
+    box-shadow: 0 8px 24px rgba(13, 17, 23, .12);
+}
+.lcc-app details > summary {
+    cursor: pointer;
+}
+/* Pills from earlier versions become mono status words. */
+.lcc-app .lcd-pill {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    min-width: 0;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcd-pill-critical {
+    color: var(--lcc-crit);
+}
+.lcc-app .lcd-pill-warning {
+    color: var(--lcc-warn);
+}
+.lcc-app .lcd-pill-info {
+    color: var(--lcc-muted);
+}
+.lcc-app .lcd-pill-ok {
+    color: var(--lcc-green);
+}
+.lcc-app .lcd-chip {
+    border-radius: 2px;
+    border-color: var(--lcc-rule);
+    background: var(--lcc-surface);
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+}
+.lcc-app .lcd-chip.lcd-active {
+    background: var(--lcc-ink);
+    border-color: var(--lcc-ink);
+    color: #fff;
+}
+.lcc-app .lcd-tile {
+    border-radius: 0;
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    border: 1px solid var(--lcc-line);
+}
+.lcc-app .lcd-tile.lcd-active {
+    border-color: var(--lcc-ink);
+    box-shadow: inset 0 -3px 0 var(--lcc-ink);
+}
+.lcc-app .lcd-tile-value {
+    font-weight: 700;
+    letter-spacing: -.03em;
+}
+.lcc-app .lcd-tile-critical .lcd-tile-value {
+    color: var(--lcc-crit);
+}
+.lcc-app .lcd-bar {
+    border-radius: 0;
+    background: var(--lcc-line-2);
+}
+.lcc-app .lcd-bar-critical {
+    background: var(--lcc-crit);
+}
+.lcc-app .lcd-bar-warning {
+    background: var(--lcc-warn-bar);
+}
+.lcc-app .lcd-bar-info {
+    background: var(--lcc-rule);
+}
+/* Modals and toasts open on the plugin's pages but outside its frame. */
+.local-chronifycompliance-app .modal-content {
+    border-radius: 0;
+    border: 1px solid var(--lcc-ink);
+    font-family: var(--lcc-font);
+    color: var(--lcc-ink);
+}
+.local-chronifycompliance-app .modal-header {
+    background-color: var(--lcc-surface);
+    background-image: radial-gradient(rgba(13, 17, 23, .09) 1px, transparent 1px);
+    background-size: 14px 14px;
+    border-bottom: 1px solid var(--lcc-line);
+}
+.local-chronifycompliance-app .modal-title {
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.local-chronifycompliance-app .modal .btn {
+    border-radius: 2px;
+    min-height: 44px;
+    font-weight: 600;
+}
+.local-chronifycompliance-app .modal .btn-primary {
+    background: var(--lcc-ink);
+    border-color: var(--lcc-ink);
+}
+.local-chronifycompliance-app .modal .btn-secondary {
+    background: #fff;
+    color: var(--lcc-ink);
+    border-color: var(--lcc-ink);
+}
+.local-chronifycompliance-app .local-chronifycompliance-toast {
+    border-radius: 0;
+    border: 1px solid var(--lcc-ink);
+    font-family: var(--lcc-font);
+}
+/* Overview: score band with ruler, pack strip, queue and aside. */
+.lcc-scoreband {
+    display: block;
+    padding-bottom: 18px;
+}
+.lcc-scoreband-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 40px;
+}
+.lcc-score-figure {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+.lcc-app .lcc-score-number {
+    font-size: 112px;
+    font-weight: 800;
+    line-height: .8;
+    letter-spacing: -.05em;
+}
+.lcc-score-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 4px;
+}
+.lcc-score-meta .lcc-kicker {
+    margin: 0;
+}
+.lcc-score-change {
+    font-size: 12px;
+    color: var(--lcc-green);
+    font-weight: 600;
+}
+.lcc-status-atrisk {
+    color: var(--lcc-crit);
+}
+.lcc-status-attention {
+    color: var(--lcc-warn);
+}
+.lcc-status-healthy {
+    color: var(--lcc-green);
+}
+.lcc-scoreband-text {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+.lcc-app .lcc-headline {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--lcc-ink-2);
+    max-width: 40ch;
+}
+.lcc-scoreband .local-chronifycompliance-dataage {
+    margin-top: 6px;
+}
+.lcc-ruler {
+    position: relative;
+    height: 58px;
+    margin-top: 22px;
+}
+.lcc-ruler-ticks {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22px;
+    height: 10px;
+    background: repeating-linear-gradient(90deg, var(--lcc-rule) 0 1px, transparent 1px 10%);
+    border-bottom: 1px solid var(--lcc-rule);
+}
+.lcc-ruler-now {
+    position: absolute;
+    left: 0;
+    width: var(--now);
+    top: 26px;
+    height: 6px;
+    background: var(--lcc-ink);
+}
+.lcc-ruler-gain {
+    position: absolute;
+    left: var(--now);
+    width: var(--gain);
+    top: 26px;
+    height: 6px;
+    background: repeating-linear-gradient(135deg, var(--lcc-green-bar) 0 4px, #e6f7a8 4px 8px);
+}
+.lcc-ruler-healthy {
+    position: absolute;
+    left: var(--healthy);
+    top: 14px;
+    width: 2px;
+    height: 26px;
+    background: #0b7a63;
+}
+.lcc-ruler-healthy span {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0b7a63;
+    text-transform: uppercase;
+}
+.lcc-ruler-label {
+    position: absolute;
+    top: 42px;
+    font-size: 11px;
+    color: var(--lcc-faint);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.lcc-ruler-label-now {
+    left: var(--now);
+    transform: translateX(-50%);
+    color: var(--lcc-ink);
+    font-weight: 600;
+}
+.lcc-ruler-label-gain {
+    transform: translateX(-50%);
+    color: var(--lcc-green);
+    font-weight: 600;
+}
+.lcc-ruler-min {
+    left: 0;
+}
+.lcc-ruler-max {
+    right: 0;
+}
+.lcc-breakdown {
+    margin-top: 10px;
+    font-size: 14px;
+}
+.lcc-breakdown ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    max-width: 640px;
+}
+.lcc-breakdown li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid var(--lcc-line-2);
+}
+.lcc-pack-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.lcc-sev-none {
+    color: var(--lcc-faint);
+}
+.lcc-split {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+.lcc-queue {
+    flex: 999 1 520px;
+    min-width: 0;
+    padding: 24px 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+}
+.lcc-app .lcc-section-head h2,
+.lcc-app .lcc-queue h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+.lcc-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--lcc-ink);
+}
+.lcc-ledger-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    column-gap: 18px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--lcc-line);
+}
+.lcc-ledger-gain {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--lcc-ink);
+}
+.lcc-ledger-gain.lcc-sev-critical {
+    color: var(--lcc-crit);
+}
+.lcc-ledger-gain.lcc-sev-warning {
+    color: var(--lcc-ink);
+}
+.lcc-ledger-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.lcc-ledger-text .lcc-sev {
+    display: block;
+    margin-top: 4px;
+}
+.lcc-ledger-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+}
+.lcc-why {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-why p {
+    margin: 6px 0 0;
+    max-width: 70ch;
+}
+
+@media (max-width: 599.98px) {
+    .lcc-ledger-row {
+        grid-template-columns: 48px minmax(0, 1fr);
+        row-gap: 10px;
+    }
+    .lcc-ledger-action {
+        grid-column: 2;
+        justify-content: flex-start;
+    }
+    .lcc-queue {
+        padding: 18px 16px 24px;
+    }
+}
+.lcc-aside {
+    flex: 1 1 280px;
+    min-width: 0;
+    background: #f6f7f8;
+    border-left: 1px solid var(--lcc-line);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+.lcc-aside > section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-app .lcc-aside h2 {
+    margin: 0;
+    font-size: 16px;
+}
+.lcc-app a.lcc-fw {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    color: inherit;
+}
+.lcc-fw-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.lcc-fw-name {
+    font-weight: 600;
+}
+.lcc-fw .lcc-stack {
+    height: 8px;
+}
+.lcc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 11px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+.lcc-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    vertical-align: -1px;
+}
+.lcc-spark {
+    width: 100%;
+    height: 64px;
+    color: var(--lcc-ink);
+}
+.lcc-spark-dot {
+    fill: var(--lcc-lime);
+    stroke: var(--lcc-ink);
+}
+.lcc-spark-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--lcc-muted);
+}
+.lcc-scanning {
+    margin-bottom: 6px;
+}
+/* Completion. */
+.lcc-head-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-head-note:empty {
+    display: none;
+}
+.lcc-strip-detail {
+    font-size: 11px;
+    color: var(--lcc-muted);
+}
+.lcc-value-critical {
+    color: var(--lcc-crit);
+}
+.lcc-body-top {
+    padding-bottom: 0;
+}
+.lcc-body-table {
+    padding-top: 14px;
+}
+.lcc-bulkbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    background: var(--lcc-ink);
+    color: #fff;
+    padding: 10px 14px 10px 18px;
+    border-radius: 2px;
+}
+.lcc-bulkbar-text {
+    font-size: 14px;
+    color: #d7dbe0;
+    flex: 1 1 260px;
+}
+.lcc-app .lcc-bulkbar .btn {
+    margin-left: auto;
+}
+.lcc-noteline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    padding: 14px 18px;
+    margin-top: 6px;
+}
+.lcc-noteline-link {
+    margin-left: auto;
+    font-weight: 600;
+}
+.lcc-chip-clear {
+    color: inherit !important;
+}
+/* Report Builder tables inside the plugin. */
+.lcc-app .reportbuilder-report {
+    background: transparent;
+}
+.lcc-app .reportbuilder-table {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+}
+.lcc-app .reportbuilder-table thead th {
+    border-bottom: 2px solid var(--lcc-ink);
+}
+.lcc-app .reportbuilder-table thead th a,
+.lcc-app .reportbuilder-table thead th .sorticon {
+    color: var(--lcc-muted);
+}
+.lcc-app .reportbuilder-report .dropdown-toggle,
+.lcc-app .reportbuilder-report .btn {
+    min-height: 40px;
+}
+.lcc-app .reportbuilder-wrapper .pagination .page-link {
+    border-radius: 0;
+    color: var(--lcc-ink);
+}
+.lcc-app .reportbuilder-wrapper .pagination .active .page-link {
+    background: var(--lcc-ink);
+    border-color: var(--lcc-ink);
+    color: #fff;
+}
+/* Findings as ledger rows, grouped. */
+.lcc-finding {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    column-gap: 18px;
+    align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-finding:last-child {
+    border-bottom: 0;
+}
+.lcc-finding-sev {
+    padding-top: 3px !important;
+}
+.lcc-app .lcc-finding-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+.lcc-finding-where {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--lcc-muted);
+}
+.lcc-finding-note {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-finding-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+    align-items: center;
+}
+.lcc-app .lcc-more {
+    min-width: 44px;
+    padding: 6px 10px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+@media (max-width: 599.98px) {
+    .lcc-finding {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 6px;
+    }
+    .lcc-finding-actions {
+        justify-content: flex-start;
+    }
+}
+.lcc-group {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 0 22px;
+}
+.lcc-group-head {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 14px 0;
+    min-height: 44px;
+}
+.lcc-group-head::-webkit-details-marker {
+    display: none;
+}
+.lcc-group-head::after {
+    content: "+";
+    margin-left: auto;
+    font-family: var(--lcc-mono);
+    font-size: 16px;
+}
+.lcc-group[open] > .lcc-group-head::after {
+    content: "\2212";
+}
+.lcc-group-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.lcc-group-counts {
+    font-size: 12px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+.lcc-group-body {
+    border-top: 2px solid var(--lcc-ink);
+}
+.lcc-passed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-passed li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+    font-size: 14px;
+}
+.lcc-passed li:last-child {
+    border-bottom: 0;
+}
+.lcc-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 36px;
+    background: var(--lcc-surface);
+    border-bottom: 1px solid var(--lcc-line);
+    padding: 18px 36px;
+}
+.lcc-summary-score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+.lcc-summary-value {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1;
+}
+.lcc-summary-bar {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.lcc-summary-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+.lcc-app .lcc-summary-links a {
+    font-size: 12px;
+    text-decoration: none;
+    padding: 4px 0;
+}
+.lcc-app .lcc-summary-links a.is-active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+.lcc-summary-links .lcc-sev-healthy {
+    color: var(--lcc-ink);
+}
+
+@media (max-width: 599.98px) {
+    .lcc-summary {
+        padding: 16px;
+    }
+}
+.local-chronifycompliance-app [role="main"] {
+    padding: 0 !important;
+}
+.lcc-app .lcd-pill {
+    text-align: left;
+}
+/* Toolbars and tables. */
+.lcc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    background: var(--lcc-surface);
+    border-bottom: 1px solid var(--lcc-line);
+    padding: 14px 36px;
+}
+.lcc-toolbar-link {
+    font-size: 14px;
+    font-weight: 600;
+}
+.lcc-toolbar-end {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 599.98px) {
+    .lcc-toolbar {
+        padding: 12px 16px;
+    }
+    .lcc-toolbar-end {
+        margin-left: 0;
+    }
+}
+.lcc-scope {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .table-responsive,
+.lcc-app .lcc-table-box {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+}
+.lcc-control-id {
+    font-size: 13px;
+    font-weight: 600;
+}
+.lcc-fill-light {
+    background: var(--lcc-line-2);
+}
+.lcc-body > .lcc-summary-bar {
+    flex: none;
+}
+/* Reports. */
+.lcc-reports {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+.lcc-subnav {
+    flex: 1 1 190px;
+    min-width: 0;
+    max-width: 220px;
+    background: var(--lcc-surface);
+    border-right: 1px solid var(--lcc-line);
+    padding: 18px 0;
+    font-size: 14px;
+}
+.lcc-subnav .lcc-kicker {
+    padding: 0 16px;
+}
+.lcc-subnav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-app .lcc-subnav-link {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-subnav-link:hover {
+    background: var(--lcc-ground);
+}
+.lcc-app .lcc-subnav-link.is-active {
+    font-weight: 600;
+    color: var(--lcc-ink);
+    background: var(--lcc-lime-soft);
+    box-shadow: inset 3px 0 0 var(--lcc-ink);
+}
+.lcc-report {
+    flex: 999 1 520px;
+    min-width: 0;
+}
+
+@media (max-width: 799.98px) {
+    .lcc-subnav {
+        max-width: none;
+        flex-basis: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--lcc-line);
+        padding: 10px 0;
+    }
+    .lcc-subnav ul {
+        display: flex;
+        overflow-x: auto;
+    }
+    .lcc-app .lcc-subnav-link {
+        white-space: nowrap;
+    }
+    .lcc-app .lcc-subnav-link.is-active {
+        box-shadow: inset 0 -3px 0 var(--lcc-ink);
+    }
+}
+.lcc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+.lcc-filter-label {
+    display: block;
+    font-size: 12px;
+    color: var(--lcc-muted);
+    margin-bottom: 4px;
+}
+.lcc-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+}
+.lcc-figure {
+    padding: 16px 20px;
+    border-right: 1px solid var(--lcc-line-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.lcc-figure:last-child {
+    border-right: 0;
+}
+.lcc-panel {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+.lcc-app .lcc-panel h2 {
+    margin: 0;
+    font-size: 16px;
+}
+.lcc-panel-sub {
+    margin: -6px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-chart .chart-area,
+.lcc-chart canvas {
+    width: 100% !important;
+}
+.lcc-extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+.lcc-extras-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+.lcc-feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-feed li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--lcc-line-2);
+    font-size: 14px;
+    line-height: 1.4;
+}
+.lcc-feed-time {
+    font-size: 12px;
+    color: var(--lcc-muted);
+    padding-top: 2px;
+}
+.lcc-dist {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.lcc-dist-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: 10px;
+}
+.lcc-dist-label {
+    font-size: 11px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+.lcc-dist-track {
+    height: 14px;
+    background: #f0f2f4;
+}
+.lcc-dist-track i {
+    display: block;
+    height: 14px;
+}
+.lcc-dist-value {
+    font-size: 12px;
+    text-align: right;
+}
+.lcc-chart .chart-area .chart-image {
+    width: 100% !important;
+    max-width: none !important;
+    height: 300px !important;
+}
+.lcc-chart .chart-table-expand {
+    margin-top: 8px;
+    font-size: 13px;
+}
+/* Data processing: the refresh window across the day. */
+.lcc-next {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.lcc-next-value {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+.lcc-day {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.lcc-day-window {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--lcc-green);
+    text-transform: uppercase;
+}
+.lcc-day-hours {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    height: 14px;
+    border-bottom: 1px solid var(--lcc-rule);
+    background: repeating-linear-gradient(90deg, var(--lcc-rule) 0 1px, transparent 1px calc(100% / 24));
+}
+.lcc-day-hours i {
+    position: relative;
+}
+.lcc-day-hours i.is-in {
+    background: repeating-linear-gradient(135deg, var(--lcc-green-bar) 0 4px, #e6f7a8 4px 8px);
+    box-shadow: inset 0 0 0 1px var(--lcc-ink);
+}
+.lcc-day-hours i.is-now::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--lcc-ink);
+}
+.lcc-day-axis {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    font-size: 11px;
+    color: var(--lcc-faint);
+}
+.lcc-day-axis > span {
+    position: relative;
+    white-space: nowrap;
+}
+.lcc-day-axis b {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-transform: uppercase;
+}
+.lcc-day {
+    padding-bottom: 14px;
+}
+.lcc-day-axis > span:nth-last-child(-n+8) b {
+    left: auto;
+    right: 0;
+}
+.lcc-group-static {
+    padding-bottom: 4px;
+}
+.lcc-app h2.lcc-group-head {
+    margin: 0;
+    font-size: inherit;
+}
+.lcc-group-static > .lcc-group-head::after {
+    content: none;
+}
+.lcc-figure-small {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 0;
+}
+.lcc-kicker a {
+    color: inherit !important;
+}
+.local-chronifycompliance-app .header-actions-container,
+.local-chronifycompliance-app .tertiary-navigation {
+    display: none !important;
+}
+/* Moodle forms inside the plugin (setup, guided fixes). */
+.lcc-form,
+.lcc-app .mform {
+    max-width: 880px;
+}
+.lcc-app .mform fieldset {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 6px 22px 14px;
+    margin-bottom: 14px;
+}
+.lcc-app .mform fieldset legend,
+.lcc-app .mform .ftoggler {
+    font-weight: 700;
+    font-size: 17px;
+}
+.lcc-app .mform .form-group {
+    margin-bottom: 14px;
+}
+.lcc-app .mform .fdescription,
+.lcc-app .mform .form-text {
+    color: var(--lcc-muted);
+}
+.local-chronifycompliance-app #region-main-settings-menu,
+.local-chronifycompliance-app .region_main_settings_menu_proxy {
+    display: none !important;
+}
+.lcc-app .table-warning,
+.lcc-app .table-warning > td,
+.lcc-app .table-warning > th,
+.lcc-app tr.table-warning > * {
+    background: var(--lcc-lime-tint) !important;
+    --bs-table-bg: var(--lcc-lime-tint);
+    --bs-table-accent-bg: var(--lcc-lime-tint);
+    color: var(--lcc-ink);
+}
+.lcc-app .table-success > *,
+.lcc-app .table-danger > * {
+    --bs-table-accent-bg: transparent;
+}
+.lcc-app dl.row {
+    margin: 0;
+}
+.lcc-app dl.row dt {
+    font-weight: 600;
+}
+.lcc-app,
+.lcc-side-list,
+.lcc-app .lcc-side-link,
+.lcc-subnav ul {
+    position: relative;
+}
+.lcc-main > *,
+.lcc-body > *,
+.lcc-report > * {
+    min-width: 0;
+    max-width: 100%;
+}
+.lcc-app .table-responsive,
+.lcc-app .table-dynamic,
+.lcc-app .lcc-group,
+.lcc-app .lcc-panel {
+    position: relative;
+}
+
+@media (max-width: 599.98px) {
+    .lcc-app .lcc-h1 {
+        font-size: 26px;
+    }
+    .lcc-app .lcc-score-number {
+        font-size: 72px;
+    }
+    .lcc-extras {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .lcc-strip,
+    .lcc-figures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.local-chronifycompliance-app .modal .alert {
+    border-radius: 0;
+    border: 1px solid var(--lcc-warn-bar);
+    background: #fdf8ec;
+    color: var(--lcc-ink);
+}
+.local-chronifycompliance-app .modal table th {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+    border-bottom: 2px solid var(--lcc-ink);
+}
+.local-chronifycompliance-app .modal-content :focus-visible {
+    outline: 3px solid var(--lcc-ink);
+    outline-offset: 2px;
 }

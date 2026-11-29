@@ -37,5 +37,7 @@ $PAGE->set_url(new moodle_url('/local/chronifycompliance/frameworks.php', array_
 $PAGE->set_title(get_string('security:view:frameworks', 'local_chronifycompliance'));
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('security');
 echo $OUTPUT->render(new \local_chronifycompliance\output\frameworks_view($fw, $sort));
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

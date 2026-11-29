@@ -114,7 +114,6 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
                 'time' => data_age::format_time((int) $latest->timefinished), 'courses' => (int) $latest->totalitems]);
         }
         return [
-            'nav' => $output->render(new workspace_nav('completion')),
             'status' => get_string('dashboard:status', $component, ['audited' => $summary['audited'],
                 'courses' => $summary['courses']]),
             'lastscan' => $lastscan,
@@ -128,6 +127,11 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
             'chips' => $chips,
             'checkname' => $checkname,
             'clearurl' => $baseurl->out(false),
+            'headline' => $summary['critical'] ? get_string(
+                $summary['critical'] === 1 ? 'completion:headline:one' : 'completion:headline:critical',
+                $component,
+                $summary['critical']
+            ) : get_string('completion:headline:none', $component),
         ];
     }
 

@@ -112,7 +112,6 @@ class report_view implements \core\output\named_templatable, \renderable {
         $dataset = dataset_registry::get_dataset($report->get_dataset());
         $canrefresh = has_capability('local/chronifycompliance:runscan', $context);
         $data = [
-            'nav' => $output->render(new workspace_nav('reports')),
             'reports' => $list,
             'reportcount' => count($list),
             'id' => $report->get_id(),
@@ -153,8 +152,25 @@ class report_view implements \core\output\named_templatable, \renderable {
         return $data + [
             'exports' => $exports,
             'headlines' => $report->get_headlines($this->filters),
-            'chart' => $chart ? $output->render($chart) : null,
+            'chart' => $chart ? $output->render(self::style_chart($chart)) : null,
             'table' => $table->output(),
+            'showtable' => $report->show_table(),
+            'extras' => $report->get_extras($this->filters),
         ];
+    }
+
+    /**
+     * Ink lines and bars, in the plugin's style, whatever the theme's chart colours.
+     *
+     * @param \core\chart_base $chart
+     * @return \core\chart_base
+     */
+    public static function style_chart(\core\chart_base $chart): \core\chart_base {
+        $colours = ['#0d1117', '#8db600', '#c2300f', '#b9bec5'];
+        foreach (array_values($chart->get_series()) as $i => $series) {
+            $series->set_color($colours[$i % count($colours)]);
+        }
+        $chart->set_legend_options(['display' => count($chart->get_series()) > 1]);
+        return $chart;
     }
 }
