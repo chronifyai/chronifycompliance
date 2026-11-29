@@ -42,7 +42,8 @@ Feature: Every Chronify.Compliance screen is accessible and fits a phone
   Scenario: The SCORM panel meets accessibility standards on a phone
     Given I change viewport size to "360x740"
     And I am on the "cd-demo-scormstatusmismatch" "local_chronifycompliance > Course report" page logged in as "admin"
-    When I click on "SCORM analysis" "link"
+    When I click on "More" "button" in the "//div[@data-region='finding'][contains(., 'SCORM settings cannot be met')]" "xpath_element"
+    And I click on "SCORM analysis" "link"
     Then I should see "Recommended settings"
     And the page should meet accessibility standards
     And the Chronify.Compliance page should fit the screen width
