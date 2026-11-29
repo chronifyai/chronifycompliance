@@ -151,7 +151,7 @@ a.lcd-tile:focus {
 }
 .lcd-pill-zero {
     background: var(--bs-tertiary-bg, #f1efe8);
-    color: var(--bs-secondary-color, #888780);
+    color: var(--bs-secondary-color, #5f5e5a);
 }
 .lcd-health {
     display: flex;
@@ -336,4 +336,22 @@ a.lcd-tile:focus {
 
 .local-chronifycompliance-learner .lcc-verdict {
     background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Small screens: wide tables scroll inside their own box, and rows do not push the page sideways. */
+.path-local-chronifycompliance .table-dynamic,
+.path-admin-local-chronifycompliance .table-dynamic {
+    overflow-x: auto;
+}
+@media (max-width: 575.98px) {
+    .path-local-chronifycompliance #region-main .row,
+    .path-admin-local-chronifycompliance #region-main .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .path-local-chronifycompliance #region-main .row > [class*="col-"],
+    .path-admin-local-chronifycompliance #region-main .row > [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
 }

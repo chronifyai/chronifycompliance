@@ -75,7 +75,7 @@
                     {{^active}}<a class="ms-2" href="{{url}}">{{label}}</a>{{/active}}
                 {{/sorts}}
             </div>
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0">
                 <table class="table table-sm align-middle" data-region="framework-controls">
                     <caption class="lcd-visually-hidden">{{#str}}frameworks:controls, local_chronifycompliance, {{name}}{{/str}}</caption>
                     <thead>
@@ -110,6 +110,7 @@
             <details class="mb-3" data-region="framework-outside">
                 <summary>{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</summary>
                 <p class="small text-muted mt-2">{{#str}}frameworks:outside:help, local_chronifycompliance{{/str}}</p>
+                <div class="table-responsive" tabindex="0">
                 <table class="table table-sm">
                     <caption class="lcd-visually-hidden">{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</caption>
                     <thead>
@@ -125,6 +126,7 @@
                         {{/outside}}
                     </tbody>
                 </table>
+                </div>
             </details>
         {{/hasoutside}}
 

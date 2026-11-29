@@ -53,7 +53,7 @@
                 <div class="alert alert-info" data-region="first-load">
                     <p class="mb-2">{{#str}}reports:firstload, local_chronifycompliance{{/str}}</p>
                     {{#hasprogress}}
-                        <div class="progress" role="progressbar" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress" role="progressbar" aria-label="{{#str}}reports:loadprogress, local_chronifycompliance{{/str}}" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
                             <div class="progress-bar" style="width: {{progress}}%">{{progress}}%</div>
                         </div>
                     {{/hasprogress}}

@@ -27,6 +27,7 @@
 
 require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 
+use Behat\Mink\Exception\ExpectationException;
 use local_chronifycompliance\check\course_auditor;
 
 /**
@@ -139,6 +140,27 @@ class behat_local_chronifycompliance extends behat_base {
     }
 
     /**
+     * Checks that the page does not scroll sideways at the current window size.
+     *
+     * Wide tables may scroll inside their own container; the page itself must fit.
+     *
+     * @Then /^the Chronify.Compliance page should fit the screen width$/
+     */
+    public function the_chronify_compliance_page_should_fit_the_screen_width(): void {
+        $this->require_javascript();
+        $sizes = $this->evaluate_script(
+            'return [document.documentElement.scrollWidth, document.documentElement.clientWidth];'
+        );
+        [$scroll, $client] = $sizes;
+        if ($scroll > $client + 1) {
+            throw new ExpectationException(
+                "The page is {$scroll} px wide but the screen is {$client} px, so it scrolls sideways",
+                $this->getSession()
+            );
+        }
+    }
+
+    /**
      * Named pages without an identifier: "Dashboard", "Completion", "Security".
      *
      * @param string $page
@@ -151,8 +173,15 @@ class behat_local_chronifycompliance extends behat_base {
         if (strtolower($page) === 'completion') {
             return new moodle_url('/local/chronifycompliance/completion.php');
         }
-        if (strtolower($page) === 'security') {
-            return new moodle_url('/local/chronifycompliance/security.php');
+        $pages = [
+            'security' => '/local/chronifycompliance/security.php',
+            'frameworks' => '/local/chronifycompliance/frameworks.php',
+            'reports' => '/local/chronifycompliance/reports.php',
+            'data and refresh' => '/local/chronifycompliance/data.php',
+            'setup' => '/local/chronifycompliance/setup.php',
+        ];
+        if (isset($pages[strtolower($page)])) {
+            return new moodle_url($pages[strtolower($page)]);
         }
         throw new Exception("Unrecognized Chronify.Compliance page '{$page}'");
     }
