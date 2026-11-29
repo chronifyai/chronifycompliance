@@ -16,7 +16,7 @@ Generated from `data/frameworks/nistcsf2.json` (revision 2) by `dev/framework-re
 | **ID.RA-01** Vulnerabilities in assets are identified, validated, and recorded | `corevulnerabilities`, `availableupdates`, `coresecurity` (all) | Known Moodle security issues for the installed version, available updates, and Moodle's own security checks. Hosting, network and other systems need their own scans. |
 | **PR.AA-01** Identities and credentials for authorized users, services, and hardware are managed by the organization | `inactiveadmins`, `wstokens`, `selfregistration` (all) | Administrator accounts nobody uses, web service tokens with too much access or no expiry, and open self registration. |
 | **PR.AA-02** Identities are proofed and bound to credentials based on the context of interactions | `selfregistration` (all) | Self registration without email domains or reCAPTCHA lets anyone create an account. How identities are proofed elsewhere needs your own evidence. |
-| **PR.AA-03** Users, services, and hardware are authenticated | `passwordstrength`, `adminmfa`, `guestaccess`, `sessioncookies` (all) | Password policy and lockout, multi-factor authentication for administrators, automatic guest sign in, and session timeout. |
+| **PR.AA-03** Users, services, and hardware are authenticated | `passwordstrength`, `adminmfa`, `guestaccess`, `sessioncookies` (all) | Password policy and lockout, multi-factor authentication for administrators, automatic guest log in, and session timeout. |
 | **PR.AA-04** Identity assertions are protected, conveyed, and verified | `sessioncookies` (all) | Session cookies are protected (HttpOnly). Single sign on providers need their own evidence. |
 | **PR.AA-05** Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties | `riskyroles`, `guestaccess`, `webservices`, `wstokens` (all) | Risky capabilities given to everyone, guest access to courses, web services on without need, and over privileged tokens. Reviewing who has which role stays with you. |
 | **PR.DS-01** The confidentiality, integrity, and availability of data-at-rest are protected | `exposedfiles` (all) | The data folder is outside the web folder and no copies of config.php can be downloaded. Disk and database encryption are set up on the server. |
@@ -154,7 +154,7 @@ Generated from `data/frameworks/nistcsf2.json` (revision 2) by `dev/framework-re
 | --- | --- |
 | **PR.IR-01** Networks and environments are protected from unauthorized logical access and usage | Networks and firewalls are managed by whoever hosts Moodle. |
 | **PR.IR-02** The organization's technology assets are protected from environmental threats | Environmental protection of servers is the host's responsibility. |
-| **PR.IR-03** Mechanisms are implemented to achieve resilience requirements in normal and adverse situations | Resilience (redundancy, failover) is designed in the hosting setup. |
+| **PR.IR-03** Mechanisms are implemented to achieve resilience requirements in normal and adverse situations | Resilience (redundancy, failover) is delogged in the hosting setup. |
 
 ### Detect: Continuous Monitoring
 

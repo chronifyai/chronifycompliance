@@ -459,7 +459,7 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest sign in, and session timeout."
+            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest log in, and session timeout."
         },
         {
             "id": "PR.AA-04",
@@ -613,7 +613,7 @@
             "id": "PR.IR-03",
             "group": "PR.IR",
             "title": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
-            "outside": "Resilience (redundancy, failover) is designed in the hosting setup."
+            "outside": "Resilience (redundancy, failover) is delogged in the hosting setup."
         },
         {
             "id": "PR.IR-04",

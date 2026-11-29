@@ -14,9 +14,9 @@ Generated from `data/frameworks/ferpa.json` (revision 1) by `dev/framework-revie
 | --- | --- | --- |
 | **99.10** Right to inspect and review education records | `datarequests` (all) | Data export requests through the privacy tool are answered within 30 days. Requests made outside Moodle need the school's own records. |
 | **99.12** Limits on the right to inspect | `riskyroles` (all) | Capabilities to see other users' data are not given to everyone. |
-| **99.31(a)(1)** School officials with a legitimate educational interest | `riskyroles`, `guestaccess`, `adminmfa`, `passwordstrength`, `inactiveadmins`, `wstokens` (all) | Roles do not give everyone access to other users' data, guests do not get in automatically, administrator sign in is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school. |
+| **99.31(a)(1)** School officials with a legitimate educational interest | `riskyroles`, `guestaccess`, `adminmfa`, `passwordstrength`, `inactiveadmins`, `wstokens` (all) | Roles do not give everyone access to other users' data, guests do not get in automatically, administrator login is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school. |
 | **99.32** Record of disclosures | `logging` (all) | Moodle logs who viewed and changed records. Disclosures outside Moodle need the school's own record. |
-| **99.37** Directory information | `profilevisibility` (all) | Profiles, which show names and pictures, need a sign in. What counts as directory information, and opt outs, are set by the school. |
+| **99.37** Directory information | `profilevisibility` (all) | Profiles, which show names and pictures, need a login. What counts as directory information, and opt outs, are set by the school. |
 
 ## Outside Moodle
 

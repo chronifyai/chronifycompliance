@@ -15,7 +15,7 @@ Generated from `data/frameworks/gdpr.json` (revision 1) by `dev/framework-review
 | **Art. 5(1)(a)** Lawfulness, fairness and transparency | `sitepolicy` (all) | Users are told how their data is used through a site or privacy policy they agree to. The legal basis itself is the organization's decision. |
 | **Art. 5(1)(b)** Purpose limitation | `dataretention` (all) | The data registry gives the site and users a purpose. Whether the purposes are right is the organization's decision. |
 | **Art. 5(1)(e)** Storage limitation | `dataretention`, `logretention` (all) | A retention period is set in the data registry, the expired data task runs, and the standard log does not keep events for ever. |
-| **Art. 5(1)(f)** Integrity and confidentiality | `passwordstrength`, `adminmfa`, `riskyroles`, `exposedfiles`, `debugdisplay`, `sessioncookies` (all) | Sign in security, capabilities given to everyone, exposed files, debug output and session cookies. |
+| **Art. 5(1)(f)** Integrity and confidentiality | `passwordstrength`, `adminmfa`, `riskyroles`, `exposedfiles`, `debugdisplay`, `sessioncookies` (all) | Login security, capabilities given to everyone, exposed files, debug output and session cookies. |
 | **Art. 5(2)** Accountability | `logging` (all) | Moodle logs events, so changes and access can be shown later. Demonstrating compliance overall needs the organization's own records. |
 | **Art. 7** Conditions for consent | `sitepolicy` (all) | With the Policies tool, Moodle records who accepted each policy version. Consent for other purposes needs its own records. |
 | **Art. 12** Transparent information and modalities | `datarequests`, `privacyofficer` (all) | Data requests are answered within 30 days and people can reach the privacy officer. |
@@ -23,9 +23,9 @@ Generated from `data/frameworks/gdpr.json` (revision 1) by `dev/framework-review
 | **Art. 15** Right of access | `datarequests`, `privacyofficer` (all) | Export requests through the privacy tool are answered in time and people can reach the privacy officer. |
 | **Art. 17** Right to erasure | `datarequests`, `dataretention` (all) | Delete requests are answered in time and expired data is flagged for deletion. |
 | **Art. 20** Right to data portability | `datarequests` (all) | The privacy tool exports a user's data as files; requests are answered in time. |
-| **Art. 25** Data protection by design and by default | `profilevisibility`, `guestaccess`, `selfregistration` (all) | Profiles need a sign in, guests do not get in automatically, and self registration is limited. |
+| **Art. 25** Data protection by design and by default | `profilevisibility`, `guestaccess`, `selfregistration` (all) | Profiles need a login, guests do not get in automatically, and self registration is limited. |
 | **Art. 30** Records of processing activities | `dataretention` (all) | The data registry records purposes and retention for the site and users. The full record of processing is kept by the organization. |
-| **Art. 32** Security of processing | `passwordstrength`, `adminmfa`, `riskyroles`, `exposedfiles`, `debugdisplay`, `sessioncookies`, `corevulnerabilities`, `availableupdates`, `backupstatus` (all) | Sign in security, roles, exposed files, debug output, session cookies, known security issues, updates and backups. |
+| **Art. 32** Security of processing | `passwordstrength`, `adminmfa`, `riskyroles`, `exposedfiles`, `debugdisplay`, `sessioncookies`, `corevulnerabilities`, `availableupdates`, `backupstatus` (all) | Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups. |
 | **Art. 37 to 39** Data protection officer | `privacyofficer` (all) | People can contact the privacy officer from their profile and a role is chosen as privacy officer. Whether a DPO is required is the organization's decision. |
 
 ## Outside Moodle

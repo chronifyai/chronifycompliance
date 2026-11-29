@@ -105,16 +105,16 @@ Reads Moodle's own security checks (*Site administration > Reports > Security ch
 Multi-factor authentication (*Site administration > Plugins > Admin tools > Multi-factor authentication*) is off, or some site administrators have no second factor set up (an authenticator app, a security key or text messages; revoked factors do not count). With the email factor on, every administrator has a second factor. **Fix:** *Start setup* opens a two step wizard: choose the factors (authenticator app, security key or passkey, email code), then who is asked (administrators only by default, through the Non administrator factor) and how many days people have to set up (grace period, 7 days by default). The review shows every setting that changes and warns before applying; the change is logged and can be undone.
 
 ### Inactive administrator accounts (`inactiveadmins`) · Warning
-Site administrators (not suspended) who have not signed in for 90 days or more. **Fix:** remove the administrator role from accounts nobody uses, or suspend them.
+Site administrators (not suspended) who have not logged in for 90 days or more. **Fix:** remove the administrator role from accounts nobody uses, or suspend them.
 
 ### Weak password policy (`passwordstrength`) · Warning
-The password policy is off, the minimum length is below 8 characters, or accounts are never locked after failed sign ins. Moodle's own password policy check is not imported, because this check covers it. **Fix:** *Start setup* opens a two step wizard: length and character rules (12 characters suggested), then the lockout threshold (10 suggested). The review shows every setting that changes; the change turns the policy on, is logged and can be undone.
+The password policy is off, the minimum length is below 8 characters, or accounts are never locked after failed logins. Moodle's own password policy check is not imported, because this check covers it. **Fix:** *Start setup* opens a two step wizard: length and character rules (12 characters suggested), then the lockout threshold (10 suggested). The review shows every setting that changes; the change turns the policy on, is logged and can be undone.
 
 ### Open self registration (`selfregistration`) · Warning or Info
 Email based self registration is on. Warning without allowed email domains and reCAPTCHA; Info with reCAPTCHA only, or limited to email domains. **Fix:** *Manage authentication*: turn self registration off, or limit the domains and turn on reCAPTCHA.
 
 ### Guest access (`guestaccess`) · Warning or Info
-Visitors are signed in as guest automatically (Warning); the login page offers guest access, or courses let guests in without a password (Info). **Fix:** the guest settings in *Site security settings*, *Manage authentication* and the guest access enrolment method.
+Visitors are logged in as guest automatically (Warning); the login page offers guest access, or courses let guests in without a password (Info). **Fix:** the guest settings in *Site security settings*, *Manage authentication* and the guest access enrolment method.
 
 ### Risky capabilities for everyone (`riskyroles`) · Critical
 The authenticated user, guest or default front page role is allowed capabilities with configuration, data loss or XSS risk across the site, beyond Moodle's defaults for that role. One finding per role. **Fix:** *Define roles*: reset the role or remove the capabilities.
@@ -141,7 +141,7 @@ Requests to export or delete data (privacy tool) still pending, awaiting approva
 *Display debug messages* is on, so errors appear on the page for everyone. Critical with the Developer debug level. **Fix:** one click turns the display off (undo turns it back on). When config.php sets it, the problem says so and there is no one click fix.
 
 ### Session and cookie settings (`sessioncookies`) · Warning or Info · fixable
-Session cookies without HttpOnly, which only happens on old upgraded sites or when config.php turns it off (Warning; one click fix unless config.php sets it). Sessions that stay signed in for more than a day without activity (Info). **Fix:** HttpOnly by one click or in config.php; the session timeout in *Session handling*.
+Session cookies without HttpOnly, which only happens on old upgraded sites or when config.php turns it off (Warning; one click fix unless config.php sets it). Sessions that stay logged in for more than a day without activity (Info). **Fix:** HttpOnly by one click or in config.php; the session timeout in *Session handling*.
 
 ### Web services on without need (`webservices`) · Info · fixable
 Web services are on, but no protocol is enabled and the mobile app is off. **Fix:** one click turns web services off (undo turns them back on).

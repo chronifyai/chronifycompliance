@@ -92,7 +92,7 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Sign in security, capabilities given to everyone, exposed files, debug output and session cookies."
+            "note": "Login security, capabilities given to everyone, exposed files, debug output and session cookies."
         },
         {
             "id": "Art. 5(2)",
@@ -241,7 +241,7 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Profiles need a sign in, guests do not get in automatically, and self registration is limited."
+            "note": "Profiles need a login, guests do not get in automatically, and self registration is limited."
         },
         {
             "id": "Art. 28",
@@ -278,7 +278,7 @@
                 "backupstatus"
             ],
             "rule": "all",
-            "note": "Sign in security, roles, exposed files, debug output, session cookies, known security issues, updates and backups."
+            "note": "Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups."
         },
         {
             "id": "Art. 33 and 34",

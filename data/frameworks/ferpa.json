@@ -90,7 +90,7 @@
                 "wstokens"
             ],
             "rule": "all",
-            "note": "Roles do not give everyone access to other users' data, guests do not get in automatically, administrator sign in is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school."
+            "note": "Roles do not give everyone access to other users' data, guests do not get in automatically, administrator login is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school."
         },
         {
             "id": "99.32",
@@ -133,7 +133,7 @@
                 "profilevisibility"
             ],
             "rule": "all",
-            "note": "Profiles, which show names and pictures, need a sign in. What counts as directory information, and opt outs, are set by the school."
+            "note": "Profiles, which show names and pictures, need a login. What counts as directory information, and opt outs, are set by the school."
         }
     ]
 }
