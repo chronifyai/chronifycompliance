@@ -37,7 +37,18 @@ $url = new moodle_url('/local/chronifycompliance/setup.php');
 $dashboard = new moodle_url('/local/chronifycompliance/index.php');
 $PAGE->set_title(get_string('setup', $component));
 
-$form = new setup_form(new moodle_url($url, ['step' => $step]), ['step' => $step]);
+// From the Frameworks view, Choose frameworks opens step 2 only and returns there.
+$return = optional_param('return', '', PARAM_ALPHA) === 'frameworks' ? 'frameworks' : '';
+if ($return) {
+    $step = 2;
+}
+$form = new setup_form(new moodle_url($url, array_filter(['step' => $step, 'return' => $return])), [
+    'step' => $step,
+    'return' => $return,
+]);
+if ($return && $form->is_cancelled()) {
+    redirect(new moodle_url('/local/chronifycompliance/frameworks.php'));
+}
 if ($form->no_submit_button_pressed()) {
     require_sesskey();
     if (optional_param('skip', '', PARAM_RAW) !== '') {
@@ -51,6 +62,10 @@ if ($data = $form->get_data()) {
         setup::save_site($data->sector, $data->country);
     } else if ($step === 2) {
         setup::save_frameworks(array_filter(setup::FRAMEWORKS, fn($f) => !empty($data->{'fw_' . $f})));
+        if ($return) {
+            \local_chronifycompliance\framework\evaluator::evaluate_chosen();
+            redirect(new moodle_url('/local/chronifycompliance/frameworks.php'));
+        }
     } else {
         $scanid = setup::start((int) $USER->id);
         redirect(
@@ -62,7 +77,7 @@ if ($data = $form->get_data()) {
     }
     redirect(new moodle_url($url, ['step' => $step + 1]));
 }
-if ($step > 1 && setup::get_sector() === '') {
+if (!$return && $step > 1 && setup::get_sector() === '') {
     redirect(new moodle_url($url, ['step' => 1]));
 }
 

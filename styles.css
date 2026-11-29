@@ -145,6 +145,10 @@ a.lcd-tile:focus {
     background: var(--bs-info-bg-subtle, #e6f1fb);
     color: var(--bs-info-text-emphasis, #0c447c);
 }
+.lcd-pill-ok {
+    background: var(--bs-success-bg-subtle, #eaf3de);
+    color: var(--bs-success-text-emphasis, #27500a);
+}
 .lcd-pill-zero {
     background: var(--bs-tertiary-bg, #f1efe8);
     color: var(--bs-secondary-color, #888780);

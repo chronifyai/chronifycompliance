@@ -190,6 +190,7 @@ class security_view implements \core\output\named_templatable, \renderable {
                 : get_string('security:neverchecked', $component),
             'canscan' => has_capability('local/chronifycompliance:runscan', $context),
             'actionurl' => $url->out(false),
+            'frameworksurl' => (new moodle_url('/local/chronifycompliance/frameworks.php'))->out(false),
             'sesskey' => sesskey(),
             'tiles' => $tiles,
             'groups' => $groups,

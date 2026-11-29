@@ -136,6 +136,11 @@
   tables in `docs/frameworks/`. New checks the mapping needed: `privacyofficer`, `sitepolicy`, `dataretention`,
   `datarequests` (shown in a new Privacy and data protection group on the Security view), `profilevisibility` and
   `logging`. NIST CSF 2.0 PR.PS-04 now links to `logging` (revision 2).
+- Step D4: Frameworks view (`frameworks.php`, the Frameworks pill of Security and Compliance). One tab per chosen
+  framework, a summary of met, partly met and not met controls, the scope line ("It is not a statement that your
+  organization is compliant"), when results were made and whether the mapping was reviewed. Controls checked in Moodle
+  sort Not met first (or by control), each with the checks behind it and a link to their findings; controls outside
+  Moodle are listed apart with the reason. Choose frameworks opens step 2 of the wizard and returns to the view.
 
 ## 0.2.3 (unreleased): QA fixes
 

@@ -1,0 +1,133 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/frameworks_view
+
+    Frameworks view: framework tabs, summary and scope line, the controls checked in Moodle with their status and
+    evidence, then the controls outside Moodle.
+
+    Example context (json):
+    {
+        "nav": "", "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
+        "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
+        "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
+        "summary": "Moodle controls: 10 met, 4 partly met, 2 not met. 90 controls are outside Moodle.",
+        "scope": "Moodle controls checked against NIST CSF 2.0.", "review": "Mapping reviewed by A. Reviewer on 2026-12-01.",
+        "source": "https://www.nist.gov/cyberframework", "evaluated": "Evaluated 2:14 AM today.",
+        "sorts": [{"label": "Status", "active": true, "url": "#"}],
+        "hasrows": true, "rows": [{"id": "PR.AA-03", "title": "Users are authenticated", "text": "", "group": "Protect",
+            "status": "partly", "statuslabel": "Partly met", "pillclass": "lcd-pill lcd-pill-warning", "note": "What is covered.",
+            "evidence": [{"name": "Weak password policy", "url": "#", "state": "fail", "statelabel": "Problem found",
+            "problem": true}]}],
+        "hasoutside": true, "outsidecount": 1, "outside": [{"id": "GV.OC-01", "title": "Mission is understood",
+            "group": "Govern", "outside": "Set by leadership."}],
+        "invitation": null
+    }
+}}
+<div class="local-chronifycompliance-frameworks" data-region="frameworks-view">
+    <h2 class="h3 mb-2">{{#str}}dashboard:title, local_chronifycompliance{{/str}}</h2>
+    {{{nav}}}
+    <ul class="nav nav-pills mb-3" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
+        <li class="nav-item"><a class="nav-link" href="{{securityurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
+    </ul>
+
+    {{^hasframeworks}}
+        <div class="alert alert-info" data-region="frameworks-empty">
+            <p class="mb-2">{{#str}}frameworks:none, local_chronifycompliance{{/str}}</p>
+            <a class="btn btn-primary btn-sm" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+        </div>
+    {{/hasframeworks}}
+
+    {{#hasframeworks}}
+        <div class="d-flex flex-wrap justify-content-between align-items-end border-bottom mb-3">
+            <ul class="nav nav-tabs border-bottom-0" data-region="framework-tabs">
+                {{#tabs}}
+                    <li class="nav-item"><a class="nav-link{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a></li>
+                {{/tabs}}
+            </ul>
+            <a class="small mb-2" href="{{chooseurl}}">{{#str}}frameworks:choose, local_chronifycompliance{{/str}}</a>
+        </div>
+
+        <p class="mb-1" data-region="framework-summary">{{summary}}</p>
+        <p class="small text-muted mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
+        <p class="small text-muted mb-3">{{evaluated}} {{review}}</p>
+
+        {{#hasrows}}
+            <div class="d-flex justify-content-end small mb-1">
+                <span class="text-muted me-1">{{#str}}frameworks:sort, local_chronifycompliance{{/str}}</span>
+                {{#sorts}}
+                    {{#active}}<strong class="ms-2">{{label}}</strong>{{/active}}
+                    {{^active}}<a class="ms-2" href="{{url}}">{{label}}</a>{{/active}}
+                {{/sorts}}
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle" data-region="framework-controls">
+                    <caption class="lcd-visually-hidden">{{#str}}frameworks:controls, local_chronifycompliance, {{name}}{{/str}}</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}frameworks:col:control, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}frameworks:col:asks, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}frameworks:col:status, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}frameworks:col:evidence, local_chronifycompliance{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                            <tr data-control="{{id}}" data-status="{{status}}">
+                                <th scope="row" class="text-nowrap small">{{id}}</th>
+                                <td class="small">{{title}}{{#note}}<div class="text-muted">{{note}}</div>{{/note}}</td>
+                                <td><span class="{{pillclass}} text-nowrap">{{statuslabel}}</span></td>
+                                <td class="small">
+                                    <ul class="list-unstyled mb-0">
+                                        {{#evidence}}
+                                            <li><a href="{{url}}">{{name}}</a> <span class="{{#problem}}text-danger{{/problem}}{{^problem}}text-muted{{/problem}}">({{statelabel}})</span></li>
+                                        {{/evidence}}
+                                    </ul>
+                                </td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+        {{/hasrows}}
+
+        {{#hasoutside}}
+            <details class="mb-3" data-region="framework-outside">
+                <summary>{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</summary>
+                <p class="small text-muted mt-2">{{#str}}frameworks:outside:help, local_chronifycompliance{{/str}}</p>
+                <table class="table table-sm">
+                    <caption class="lcd-visually-hidden">{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}frameworks:col:control, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}frameworks:col:asks, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}frameworks:col:why, local_chronifycompliance{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#outside}}
+                            <tr data-control="{{id}}"><th scope="row" class="text-nowrap small">{{id}}</th><td class="small">{{title}}</td><td class="small text-muted">{{outside}}</td></tr>
+                        {{/outside}}
+                    </tbody>
+                </table>
+            </details>
+        {{/hasoutside}}
+
+        {{{invitation}}}
+    {{/hasframeworks}}
+</div>
