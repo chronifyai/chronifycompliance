@@ -83,6 +83,23 @@ With the default 5 seconds between batches all five fit in one 10 minute run, ne
 Reports on the same site (2026-11-28, PHP built-in server, warm cache, full page): every one of the ten reports opens
 in 0.2 to 0.6 seconds; Course activity is the slowest (distinct users per course over the period).
 
+Performance pass (step F3, 2026-11-28), `php local/chronifycompliance/dev/measure-performance.php` on the same
+site plus 10 size S and one size M course from `admin/tool/generator` (the M course has 307 activities and 1,000
+learners), queries slower than 0.5 s logged:
+
+| Work | Time | Target |
+| --- | --- | --- |
+| Site check, all site checks | 0.2 s | quick first pass within 3 minutes |
+| Quick first pass, 20 sample courses | 0.1 to 0.3 s | within 3 minutes |
+| Full scan, 311 courses (M course alone 0.04 s) | 1.2 to 1.6 s | nightly |
+| Full load of all six datasets, no pauses | 33 s (activity 27 s) | inside the 1 to 5 refresh window |
+| Framework evaluation, score snapshot, cleanup | under 0.05 s each | |
+| Each report, dashboard, Security and Frameworks views | 0.01 to 0.14 s of work | under 1 s |
+| Queries slower than 0.5 s | 0 | none |
+
+Before the pass, the first load start of activity (`MIN(id)` of the log with a time condition) took 5.3 s; it now reads
+the first row through the time index in 0.002 s (tasks the same).
+
 Building JavaScript: `dev/build-js.sh` (needs `npm ci` in the Moodle directory once). Language strings
 must stay sorted: `dev/check-lang-order.py`.
 

@@ -75,10 +75,14 @@ class activity extends dataset {
         $days = (int) get_config('local_chronifycompliance', 'refreshfirstload');
         $days = $days > 0 ? $days : self::DEFAULT_FIRSTLOAD;
         $since = time() - $days * DAYSECS;
-        $first = $DB->get_field_sql(
-            'SELECT MIN(id) FROM {logstore_standard_log} WHERE timecreated >= :since',
-            ['since' => $since]
+        // The first row of the period through the time index (MIN(id) with a time condition scans the whole log).
+        $rows = $DB->get_records_sql(
+            'SELECT id FROM {logstore_standard_log} WHERE timecreated >= :since ORDER BY timecreated, id',
+            ['since' => $since],
+            0,
+            1
         );
+        $first = $rows ? (int) array_key_first($rows) : 0;
         if ($first) {
             return (int) $first - 1;
         }

@@ -195,6 +195,11 @@
   table's limit is documented in `docs/data-retention.md` (also enforced by a test). Cleanup now removes fixes older
   than two years with their fixed findings, and learner activity of deleted users; a new `user_deleted` observer
   removes it at once. Cleanup takes under half a second on the large seed site.
+- Step F3: performance pass. New dev script `dev/measure-performance.php` times a full site and course check, a full
+  load of every dataset, framework evaluation, score, cleanup and every page, and lists slow queries. One slow query
+  found and fixed: the first load start of the activity and tasks datasets now reads the first row of the period
+  through the time index (5.3 s to 0.002 s on 10 million log rows). No query takes 0.5 s or more; results in
+  `CLAUDE.md`.
 
 ## 0.2.3 (unreleased): QA fixes
 
