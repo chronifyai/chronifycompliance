@@ -107,13 +107,15 @@ final class evidence_export {
     public function get_facts(): array {
         global $CFG, $SITE;
         $component = 'local_chronifycompliance';
+        $context = \context_system::instance();
         $summary = result_store::get_summary($this->framework->id);
         $counts = [];
         foreach (evaluator::STATUSES as $status) {
             $counts[] = get_string('framework:status:' . $status, $component) . ': ' . $summary['counts'][$status];
         }
         return [
-            get_string('export:site', $component) => format_string($SITE->fullname) . ' (' . $CFG->wwwroot . ')',
+            get_string('export:site', $component) => format_string($SITE->fullname, true, ['context' => $context])
+                . ' (' . $CFG->wwwroot . ')',
             get_string('export:date', $component) => userdate($this->now, get_string('strftimedatetime', 'langconfig')),
             get_string('export:framework', $component) => $this->framework->name . ' ' . $this->framework->version,
             get_string('export:revision', $component) => $this->framework->revision,

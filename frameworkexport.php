@@ -26,11 +26,15 @@ use local_chronifycompliance\framework\evidence_export;
 use local_chronifycompliance\output\frameworks_view;
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 require_login();
-require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+$context = context_system::instance();
+require_capability('local/chronifycompliance:viewsitereport', $context);
 $fw = required_param('fw', PARAM_ALPHANUM);
 $format = optional_param('format', 'pdf', PARAM_ALPHA) === 'csv' ? 'csv' : 'pdf';
+$PAGE->set_context($context);
+$PAGE->set_url(new moodle_url('/local/chronifycompliance/frameworkexport.php', ['fw' => $fw, 'format' => $format]));
 
 $framework = frameworks_view::get_chosen()[$fw] ?? null;
 if (!$framework) {
