@@ -154,6 +154,12 @@
   New table `local_chronifycompliance_datasum` keeps site totals per dataset and day for trends. Cleanup applies the
   retention period to every dataset; deleting a course removes its rows from every dataset. Measured on the large seed
   site: all five load in seconds (see `CLAUDE.md`). New dev script `dev/seed-large-extras.php`.
+- Step E2: report framework. `report\base_report` gives every ready report the same layout: title and description,
+  data age with Refresh now, filters (period, category, course, only what the summary tables hold), two to four
+  headline numbers, one chart, and the detail table as a Report Builder system report (`report_table`, built from
+  the report's table description, with sorting, paging and the CSV, Excel, PDF and other exports). Before the dataset's
+  first load the report shows "First load in progress" with a progress bar instead of zeros. The Reports workspace
+  (`reports.php`) lists the reports; the first one, Active users (`siteday` and `actday`), runs end to end.
 
 ## 0.2.3 (unreleased): QA fixes
 

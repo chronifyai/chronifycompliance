@@ -139,4 +139,14 @@ class tasks extends dataset {
         $DB->delete_records_select(self::TABLE, 'day < :day', ['day' => $limit]);
         return $count;
     }
+
+    /**
+     * Highest key in the source.
+     *
+     * @return int|null
+     */
+    public function get_max_key(): ?int {
+        global $DB;
+        return (int) $DB->get_field_sql('SELECT MAX(id) FROM {task_log}');
+    }
 }

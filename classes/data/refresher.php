@@ -359,6 +359,25 @@ class refresher {
     }
 
     /**
+     * How far the current or first load of a dataset is, 0 to 100, or null when unknown or not loading.
+     *
+     * @param dataset $dataset
+     * @return int|null
+     */
+    public static function get_progress(dataset $dataset): ?int {
+        $state = self::get_state($dataset->get_id());
+        $max = $dataset->get_max_key();
+        if (!$state || $max === null || !in_array($state->status, [self::STATUS_QUEUED, self::STATUS_RUNNING], true)) {
+            return null;
+        }
+        $start = $dataset->is_snapshot() ? 0 : min($dataset->get_start(), (int) $state->highwater);
+        if ($max <= $start) {
+            return 100;
+        }
+        return (int) max(0, min(100, floor(((int) $state->highwater - $start) * 100 / ($max - $start))));
+    }
+
+    /**
      * Source rows per batch (setting).
      *
      * @return int

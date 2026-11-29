@@ -127,4 +127,14 @@ class enrolments extends dataset {
         global $DB;
         $DB->delete_records(self::TABLE, ['courseid' => $courseid]);
     }
+
+    /**
+     * Highest key in the source.
+     *
+     * @return int|null
+     */
+    public function get_max_key(): ?int {
+        global $DB;
+        return (int) $DB->get_field_sql('SELECT MAX(id) FROM {user_enrolments}');
+    }
 }

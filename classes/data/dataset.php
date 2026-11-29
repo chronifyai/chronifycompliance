@@ -113,6 +113,15 @@ abstract class dataset {
     }
 
     /**
+     * Highest key in the source now, for the progress of a load; null when unknown.
+     *
+     * @return int|null
+     */
+    public function get_max_key(): ?int {
+        return null;
+    }
+
+    /**
      * Set the pass being loaded.
      *
      * @param int $pass
