@@ -130,6 +130,9 @@ final class report_framework_test extends \advanced_testcase {
         $this->assertTrue($data['reports'][0]['active']);
         $this->assertStringContainsString('Failed logins', $data['table']);
         $this->assertNotEmpty($data['chart']);
+        $this->assertCount(3, $data['exports']);
+        $this->assertStringContainsString('reportbuilder/download.php', $data['exports'][0]['url']);
+        $this->assertStringContainsString('download=csv', $data['exports'][0]['url']);
 
         $table = system_report_factory::create(
             report_table::class,

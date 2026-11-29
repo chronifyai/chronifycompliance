@@ -1012,6 +1012,7 @@ $string['reports'] = 'Reports';
 $string['reports:all'] = 'All';
 $string['reports:apply'] = 'Apply';
 $string['reports:count'] = '{$a} reports';
+$string['reports:export'] = 'Export';
 $string['reports:firstload'] = 'First load in progress. The report appears when the data is loaded; on large sites this can take a few nights within the refresh window.';
 $string['reports:list'] = 'Reports';
 $string['reports:outsidecourses'] = 'Outside courses';

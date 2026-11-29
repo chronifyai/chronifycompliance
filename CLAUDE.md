@@ -80,6 +80,9 @@ More data for the other datasets (enrolments, files, SCORM tracking, task log): 
 rows in 2 seconds, storage 500,005 files in 3 seconds, plugins and SCORM under 1 second, tasks 200,000 rows in 2 seconds.
 With the default 5 seconds between batches all five fit in one 10 minute run, next to activity's 13 minutes.
 
+Reports on the same site (2026-11-28, PHP built-in server, warm cache, full page): every one of the ten reports opens
+in 0.2 to 0.6 seconds; Course activity is the slowest (distinct users per course over the period).
+
 Building JavaScript: `dev/build-js.sh` (needs `npm ci` in the Moodle directory once). Language strings
 must stay sorted: `dev/check-lang-order.py`.
 

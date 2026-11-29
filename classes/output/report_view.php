@@ -141,7 +141,17 @@ class report_view implements \core\output\named_templatable, \renderable {
             0,
             ['report' => $report->get_id()] + $this->filters->to_array()
         );
+        $exports = [];
+        $download = new moodle_url('/reportbuilder/download.php', [
+            'id' => $table->get_report_persistent()->get('id'),
+            'parameters' => json_encode(['report' => $report->get_id()] + $this->filters->to_array()),
+        ]);
+        foreach (['csv', 'excel', 'pdf'] as $format) {
+            $exports[] = ['label' => get_string('dataformat', 'dataformat_' . $format),
+                'url' => (new moodle_url($download, ['download' => $format]))->out(false)];
+        }
         return $data + [
+            'exports' => $exports,
             'headlines' => $report->get_headlines($this->filters),
             'chart' => $chart ? $output->render($chart) : null,
             'table' => $table->output(),

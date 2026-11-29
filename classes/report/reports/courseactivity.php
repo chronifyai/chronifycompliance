@@ -65,16 +65,21 @@ class courseactivity extends base_report {
     }
 
     /**
-     * Active users and events per course in the period (course filter applied).
+     * Active users and events per course in the period (course filter applied), read once per request.
      *
      * @param filters $filters
      * @return array Course id => [users, events].
      */
     public static function per_course(filters $filters): array {
         global $DB;
+        static $cache = [];
+        $key = json_encode($filters->to_array());
+        if (isset($cache[$key]) && !PHPUNIT_TEST) {
+            return $cache[$key];
+        }
         [$where, $params] = $filters->course_sql('a.courseid');
         $params += ['from' => $filters->get_from_day(), 'site' => SITEID];
-        return $DB->get_records_sql("SELECT a.courseid, COUNT(DISTINCT a.userid) AS users, SUM(a.events) AS events
+        return $cache[$key] = $DB->get_records_sql("SELECT a.courseid, COUNT(DISTINCT a.userid) AS users, SUM(a.events) AS events
                                        FROM {" . activity::TABLE_ACTDAY . "} a
                                       WHERE a.day >= :from AND a.courseid <> :site AND {$where}
                                    GROUP BY a.courseid", $params);

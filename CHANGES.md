@@ -175,6 +175,10 @@
   busiest day, task runs and failures; events and task run time per day; per task and day). The plugins dataset now
   adds one site row per installed activity module and block, so unused plugins show with zeros. Each report matches
   direct counts on a demo site and opens in under 0.25 s on the large seed site.
+- Step E5: Reports workspace finished against UX screen 9: the list of ten reports, the open report with data age and
+  Refresh now, filters with an Export menu beside them (CSV, Excel, PDF through Report Builder), headline cards, the
+  chart, the detail table, and the Chronify invitation. Every report opens in under 1 second on the large seed site
+  (0.2 to 0.6 s, see `CLAUDE.md`).
 
 ## 0.2.3 (unreleased): QA fixes
 

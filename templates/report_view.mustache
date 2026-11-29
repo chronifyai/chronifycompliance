@@ -27,7 +27,7 @@
         "filters": [{"name": "period", "label": "Period", "options": [{"value": 30, "label": "Last 30 days",
             "selected": true}]}],
         "ready": true, "hasprogress": false, "progress": 0,
-        "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null
+        "exports": [{"label": "CSV", "url": "#"}], "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null
     }
 }}
 <div class="local-chronifycompliance-reports" data-region="reports-view" data-report="{{id}}">
@@ -61,8 +61,9 @@
             {{/ready}}
 
             {{#ready}}
+                <div class="d-flex flex-wrap align-items-end justify-content-between mb-3">
                 {{#hasfilters}}
-                    <form method="get" action="{{actionurl}}" class="d-flex flex-wrap align-items-end mb-3" data-region="report-filters">
+                    <form method="get" action="{{actionurl}}" class="d-flex flex-wrap align-items-end" data-region="report-filters">
                         <input type="hidden" name="report" value="{{id}}">
                         {{#filters}}
                             <div class="me-2 mb-1">
@@ -75,6 +76,16 @@
                         <button type="submit" class="btn btn-secondary btn-sm mb-1">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button>
                     </form>
                 {{/hasfilters}}
+                    <div class="dropdown mb-1 ms-auto" data-region="report-export">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="lcc-report-export"
+                            data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            {{#str}}reports:export, local_chronifycompliance{{/str}}
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-export">
+                            {{#exports}}<a class="dropdown-item" href="{{url}}">{{label}}</a>{{/exports}}
+                        </div>
+                    </div>
+                </div>
 
                 <div class="lcd-tiles mb-3" data-region="report-headlines">
                     {{#headlines}}
