@@ -27,10 +27,12 @@ fi
 
 python3 dev/check-lang-order.py
 
-if grep -nP '[\x{2013}\x{2014}]' lang/en/local_chronifycompliance.php; then
-    echo "The language file has an em or en dash." >&2
-    exit 1
-fi
+python3 - <<'PY'
+import sys
+for n, line in enumerate(open('lang/en/local_chronifycompliance.php', encoding='utf-8'), 1):
+    if '\u2013' in line or '\u2014' in line:
+        sys.exit(f'The language file has an em or en dash on line {n}.')
+PY
 
 mkdir -p "$out"
 zip="$out/local_chronifycompliance-$release.zip"
