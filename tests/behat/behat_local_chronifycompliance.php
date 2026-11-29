@@ -40,14 +40,15 @@ use local_chronifycompliance\check\course_auditor;
  */
 class behat_local_chronifycompliance extends behat_base {
     /**
-     * Named selectors: "Finding", the card of a finding, located by its check name.
+     * Named selectors: "Finding", the row of a finding, located by its check name or its message.
      *
      * @return behat_component_named_selector[]
      */
     public static function get_partial_named_selectors(): array {
         return [
             new behat_component_named_selector('Finding', [
-                "//div[@data-region='finding'][.//h4[contains(normalize-space(.), %locator%)]]",
+                "//div[@data-region='finding'][.//*[contains(concat(' ', @class, ' '), ' lcc-finding-where ')]" .
+                    "[contains(normalize-space(.), %locator%)] or .//h4[contains(normalize-space(.), %locator%)]]",
             ]),
         ];
     }

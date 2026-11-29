@@ -21,7 +21,8 @@ Feature: Administrators read ready reports from the plugin's own data
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
     When I visit "/local/chronifycompliance/reports.php?report=activeusers"
     Then I should see "Active in the last 7 days" in the "[data-region='report-headlines']" "css_element"
-    And I should see "Failed logins" in the "[data-region='report-table']" "css_element"
+    And I should see "Recent completions" in the "[data-region='report-extras']" "css_element"
+    And I should see "Engagement distribution" in the "[data-region='report-extras']" "css_element"
     When I set the field "Period" to "Last 7 days"
     And I press "Apply"
     Then the field "Period" matches value "Last 7 days"
@@ -30,7 +31,7 @@ Feature: Administrators read ready reports from the plugin's own data
     And following "Portable Document Format (.pdf)" should download between "1000" and "1000000" bytes
     And I should see "Want to ask your own questions about this data?"
 
-  Scenario Outline: Every report opens with its headlines and table
+  Scenario Outline: Every report opens with its headlines and its table or extra sections
     Given the following "courses" exist:
       | fullname | shortname | enablecompletion |
       | Course 1 | C1        | 1                |
@@ -38,19 +39,19 @@ Feature: Administrators read ready reports from the plugin's own data
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
     When I visit "/local/chronifycompliance/reports.php"
     And I click on "<report>" "link" in the "[data-region='report-list']" "css_element"
-    Then I should see "<report>" in the "[data-region='report']" "css_element"
+    Then I should see "<report>" in the ".lcc-head" "css_element"
     And I should see "<headline>" in the "[data-region='report-headlines']" "css_element"
-    And "[data-region='report-table'] .reportbuilder-report" "css_element" should exist
+    And "<detail>" "css_element" should exist
 
     Examples:
-      | report           | headline                         |
-      | Active users     | Active in the last 30 days       |
-      | Course activity  | Courses used                     |
-      | Completion rates | Completions recorded             |
-      | Inactive courses | Inactive but visible             |
-      | Enrolment health | New in the last 30 days          |
-      | Storage          | Size of all files                |
-      | Plugin usage     | Installed but unused             |
-      | SCORM overview   | Learners who failed              |
-      | Logins           | Most logins in a day             |
-      | Site load        | Task failures                    |
+      | report           | headline                         | detail                                           |
+      | Active users     | Active in the last 30 days       | [data-region='report-extras']                    |
+      | Course activity  | Courses used                     | [data-region='report-table'] .reportbuilder-report |
+      | Completion rates | Completions recorded             | [data-region='report-table'] .reportbuilder-report |
+      | Inactive courses | Inactive but visible             | [data-region='report-table'] .reportbuilder-report |
+      | Enrolment health | New in the last 30 days          | [data-region='report-table'] .reportbuilder-report |
+      | Storage          | Size of all files                | [data-region='report-table'] .reportbuilder-report |
+      | Plugin usage     | Installed but unused             | [data-region='report-table'] .reportbuilder-report |
+      | SCORM overview   | Learners who failed              | [data-region='report-table'] .reportbuilder-report |
+      | Logins           | Most logins in a day             | [data-region='report-table'] .reportbuilder-report |
+      | Site load        | Task failures                    | [data-region='report-table'] .reportbuilder-report |

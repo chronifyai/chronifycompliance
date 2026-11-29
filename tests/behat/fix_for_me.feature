@@ -13,8 +13,8 @@ Feature: Fix it for me and Fix all criticals show where the expert service will 
   Scenario: Fix all criticals says it is coming and stays on the page
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/index.php"
-    Then "Fix all criticals" "button" should exist in the "[data-region='top-actions']" "css_element"
+    Then "Fix all criticals" "button" should exist in the "[data-region='score']" "css_element"
     And the "aria-disabled" attribute of "Fix all criticals" "button" should contain "true"
     When I click on "Fix all criticals" "button"
-    Then I should see "Coming soon: Sebale experts will apply these fixes for you." in the "[data-region='top-actions']" "css_element"
-    And I should see "Top" in the "[data-region='top-actions']" "css_element"
+    Then I should see "Coming soon: Sebale experts will apply these fixes for you." in the "[data-region='score']" "css_element"
+    And I should see "Do these first" in the "[data-region='top-actions']" "css_element"

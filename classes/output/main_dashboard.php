@@ -361,6 +361,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 'healthy' => $healthy,
                 'projected' => $projected > $now ? $projected : null,
                 'gainwidth' => max(0, $projected - $now),
+                'nowalign' => $now >= 90 ? 'end' : ($now <= 10 ? 'start' : 'middle'),
+                'gainalign' => $projected >= 95 ? 'end' : 'middle',
                 'label' => get_string('dashboard:ruler:label', $component, [
                     'now' => $now, 'healthy' => $healthy, 'projected' => $projected]),
             ],

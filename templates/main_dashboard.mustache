@@ -28,7 +28,7 @@
         "setupurl": "https://example.com/local/chronifycompliance/setup.php",
         "score": {"value": 72, "hasvalue": true, "status": "attention", "statuslabel": "Needs attention",
             "change": "Up 4 since last week", "headline": "4 critical problems hold the score back. Clear them and the site reads 88.",
-            "ruler": {"now": 72, "healthy": 80, "projected": 88, "gainwidth": 16, "label": "Score scale"} },
+            "ruler": {"now": 72, "healthy": 80, "projected": 88, "gainwidth": 16, "label": "Score scale", "nowalign": "middle", "gainalign": "middle"} },
         "packs": [
             {"pack": "security", "name": "Security", "hasscore": false, "score": null, "url": null,
                 "severity": "none", "note": "No checks yet", "meter": [{"on": false}] },
@@ -114,8 +114,8 @@
                         <span class="lcc-ruler-now" aria-hidden="true"></span>
                         {{#projected}}<span class="lcc-ruler-gain" aria-hidden="true"></span>{{/projected}}
                         <span class="lcc-ruler-healthy" aria-hidden="true"><span class="lcc-mono">{{#str}}dashboard:ruler:healthy, local_chronifycompliance, {{healthy}}{{/str}}</span></span>
-                        <span class="lcc-ruler-label lcc-ruler-label-now lcc-mono" aria-hidden="true">{{#str}}dashboard:ruler:now, local_chronifycompliance, {{now}}{{/str}}</span>
-                        {{#projected}}<span class="lcc-ruler-label lcc-ruler-label-gain lcc-mono" aria-hidden="true" style="left: {{projected}}%;">{{projected}}</span>{{/projected}}
+                        <span class="lcc-ruler-label lcc-ruler-label-now lcc-align-{{nowalign}} lcc-mono" aria-hidden="true">{{#str}}dashboard:ruler:now, local_chronifycompliance, {{now}}{{/str}}</span>
+                        {{#projected}}<span class="lcc-ruler-label lcc-ruler-label-gain lcc-align-{{gainalign}} lcc-mono" aria-hidden="true" style="left: {{projected}}%;">{{projected}}</span>{{/projected}}
                         <span class="lcc-ruler-label lcc-ruler-min lcc-mono" aria-hidden="true">0</span>
                         <span class="lcc-ruler-label lcc-ruler-max lcc-mono" aria-hidden="true">100</span>
                     </div>

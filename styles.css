@@ -2011,3 +2011,13 @@ a.lcd-tile:focus {
     outline: 3px solid var(--lcc-ink);
     outline-offset: 2px;
 }
+.lcc-ruler-label.lcc-align-start {
+    transform: none;
+}
+.lcc-ruler-label.lcc-align-end {
+    transform: translateX(-100%);
+}
+.lcc-ruler {
+    margin-left: 4px;
+    margin-right: 4px;
+}
