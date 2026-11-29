@@ -177,6 +177,7 @@ class behat_local_chronifycompliance extends behat_base {
             'security' => '/local/chronifycompliance/security.php',
             'frameworks' => '/local/chronifycompliance/frameworks.php',
             'reports' => '/local/chronifycompliance/reports.php',
+            'data processing' => '/local/chronifycompliance/data.php',
             'data and refresh' => '/local/chronifycompliance/data.php',
             'setup' => '/local/chronifycompliance/setup.php',
         ];

@@ -143,10 +143,6 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
         $scorm = \local_chronifycompliance\local\dashboard_data::get_scorm_summary();
         $invite = invitation::for_page('completion', new moodle_url('https://chronifyai.com'));
         return [
-            'sitehealth' => array_map(
-                fn($line) => $line + ['neutral' => $line['ok'] === null],
-                \local_chronifycompliance\local\dashboard_data::get_site_health()
-            ),
             'scorm' => $scorm['analyzed'] || $scorm['attention'] || $scorm['queued'] ? [
                 'text' => get_string('completion:scorm', $component, $scorm),
                 'queued' => $scorm['queued'] ? get_string('dashboard:packagesqueued', $component, $scorm['queued']) : null,

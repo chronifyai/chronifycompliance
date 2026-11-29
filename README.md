@@ -49,7 +49,7 @@ All screens are under *Site administration > Reports > Chronify.Compliance*, for
 | Security and Compliance | Security findings by group, guided fixes, Moodle's own security checks |
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
 | Reports | The ten reports, each with filters, a chart and CSV, Excel or PDF export |
-| Data and refresh | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
+| Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
 
 Every screen meets WCAG 2.1 AA and works on a 360 px phone: [docs/accessibility.md](docs/accessibility.md).
 
@@ -77,7 +77,7 @@ Six datasets copy and summarise them into the plugin's own tables in the backgro
 - **Incremental and batched:** each refresh reads only new source rows, in batches. Each batch and the new read
   position are saved in one transaction, so an interrupted refresh goes on without duplicates.
 - **Scheduled:** the refresh task runs every 15 minutes but works only inside the refresh window (default 1 to 5,
-  server time). *Refresh now* on the Data and refresh page runs at any hour.
+  server time). *Refresh now* on the Data processing page runs at any hour.
 - **Read replica:** reads run outside transactions, so sites with a read only replica read from it.
 
 Measured on a test site with 100,000 users, 312 courses and 10 million log rows: a full load of all six
@@ -192,7 +192,7 @@ vendor/bin/behat --config <behat.yml> --tags=@local_chronifycompliance
 ```
 
 The Behat context adds the step `the Chronify.Compliance demo course "<check>" exists` and named pages with the
-prefix `local_chronifycompliance >`: Dashboard, Completion, Security, Frameworks, Reports, Data and refresh,
+prefix `local_chronifycompliance >`: Dashboard, Completion, Security, Frameworks, Reports, Data processing,
 Setup, Course report, Learner diagnostic and SCORM panel.
 
 ## License

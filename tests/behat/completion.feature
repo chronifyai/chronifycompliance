@@ -58,7 +58,7 @@ Feature: Managers scan all courses and filter the Completion workspace
     When I click on "Undo fix" "button" in the "[data-region='undo-toast']" "css_element"
     Then "[data-region='undo-toast']" "css_element" should not exist
 
-  Scenario: SCORM strip and site checks below the table
+  Scenario: SCORM strip below the table
     Given the Chronify.Compliance demo course "scormnostatus" exists
     And I am on the "local_chronifycompliance > Completion" page logged in as "admin"
     Then I should see "activities need attention" in the "[data-region='scorm-strip']" "css_element"
@@ -66,10 +66,10 @@ Feature: Managers scan all courses and filter the Completion workspace
     Then I should see "Demo: " in the "reportbuilder-table" "table"
     And I should see "SCORM problems" in the ".lcd-chips" "css_element"
 
-  Scenario: Security problems of the site are listed with a link to the setting
+  Scenario: Security problems of the site count on the dashboard, not on Completion
     Given the Chronify.Compliance demo site problem "adminmfa" exists
     When I am on the "local_chronifycompliance > Completion" page logged in as "admin"
-    Then I should see "Multi-factor authentication is off" in the "[data-region='site-checks']" "css_element"
+    Then I should not see "Multi-factor authentication is off"
     And I am on the "local_chronifycompliance > Dashboard" page
     And I should not see "No checks yet" in the "[data-pack='security']" "css_element"
     And I should see "critical" in the "[data-pack='security']" "css_element"

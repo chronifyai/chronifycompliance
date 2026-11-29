@@ -23,7 +23,6 @@
     {
         "scorm": {"text": "SCORM packages: 58 analyzed, 6 activities need attention", "queued": null,
             "url": "https://example.com/local/chronifycompliance/completion.php?view=scorm"},
-        "sitehealth": [{"ok": true, "neutral": false, "text": "Cron is running"}],
         "invitation": null
     }
 }}
@@ -36,21 +35,5 @@
             </div>
         </div>
     {{/scorm}}
-    {{#sitehealth.0}}
-        <section class="card mb-3" data-region="site-checks">
-            <div class="card-body">
-                <h3 class="h6 mb-2">{{#str}}dashboard:sitehealth, local_chronifycompliance{{/str}}</h3>
-                <ul class="list-unstyled mb-0">
-                    {{#sitehealth}}
-                        <li class="lcd-health">
-                            {{#neutral}}<span class="lcd-dot lcd-dot-neutral" aria-hidden="true"></span>{{/neutral}}
-                            {{^neutral}}{{#ok}}<span class="lcd-dot lcd-dot-ok" aria-hidden="true"></span>{{/ok}}{{^ok}}<span class="lcd-dot lcd-dot-bad" aria-hidden="true"></span>{{/ok}}{{/neutral}}
-                            <span>{{text}}</span>
-                        </li>
-                    {{/sitehealth}}
-                </ul>
-            </div>
-        </section>
-    {{/sitehealth.0}}
     {{{invitation}}}
 </div>

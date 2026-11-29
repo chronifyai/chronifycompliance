@@ -25,7 +25,7 @@ use moodle_url;
 use renderer_base;
 
 /**
- * Data and refresh: every dataset the plugin keeps, how fresh it is, its state, and Refresh or Cancel; Refresh all
+ * Data processing: every dataset the plugin keeps, how fresh it is, its state, and Refresh or Cancel; Refresh all
  * now and Pause all; the refresh settings.
  *
  * @package    local_chronifycompliance

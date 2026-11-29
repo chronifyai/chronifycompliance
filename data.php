@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Data and refresh: what each dataset holds, how fresh it is, and refresh, cancel or pause.
+ * Data processing: what each dataset holds, how fresh it is, and refresh, cancel or pause.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}

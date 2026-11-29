@@ -22,7 +22,7 @@ use local_chronifycompliance\data\refresher;
 #[\PHPUnit\Framework\Attributes\CoversClass(data_view::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(refresher::class)]
 /**
- * Tests of the Data and refresh page and of cancelling refreshes.
+ * Tests of the Data processing page and of cancelling refreshes.
  *
  * @package    local_chronifycompliance
  * @category   test

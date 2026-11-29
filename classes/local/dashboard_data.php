@@ -118,44 +118,6 @@ class dashboard_data {
     }
 
     /**
-     * Site check lines from the stored findings of the last site audit: each enabled site check with its
-     * open finding, or that it passed. Paused scans add a line.
-     *
-     * @return array[] Keys ok, text.
-     */
-    public static function get_site_health(): array {
-        global $DB;
-        $checks = check_registry::get_checks([base_check::SCOPE_SITE], true);
-        $open = [];
-        if ($checks) {
-            [$insql, $params] = $DB->get_in_or_equal(array_keys($checks), SQL_PARAMS_NAMED);
-            $params += ['siteid' => SITEID, 'open' => finding::STATUS_OPEN];
-            $records = $DB->get_records_select(
-                finding_store::TABLE,
-                "courseid = :siteid AND status = :open AND checkid {$insql}",
-                $params,
-                'severity DESC, id'
-            );
-            foreach ($records as $record) {
-                $open[$record->checkid] = $open[$record->checkid] ?? finding::from_record($record);
-            }
-        }
-        $audited = $DB->record_exists_select(audit_store::TABLE, 'courseid = :siteid AND timeaudited > 0', ['siteid' => SITEID]);
-        $lines = [];
-        foreach ($checks as $id => $check) {
-            if (isset($open[$id])) {
-                $lines[] = ['ok' => false, 'text' => $open[$id]->get_message()];
-            } else if ($audited) {
-                $lines[] = ['ok' => true, 'text' => get_string('dashboard:siteok:' . $id, 'local_chronifycompliance')];
-            }
-        }
-        if (scan_manager::is_paused()) {
-            $lines[] = ['ok' => false, 'text' => get_string('dashboard:paused', 'local_chronifycompliance')];
-        }
-        return $lines;
-    }
-
-    /**
      * SCORM figures for the strip: packages analyzed, and SCORM activities with open problems.
      *
      * @return array Keys analyzed, queued, attention.

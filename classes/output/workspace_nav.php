@@ -20,7 +20,7 @@ use moodle_url;
 use renderer_base;
 
 /**
- * Top navigation of the admin pages: Dashboard, Completion, Security and Compliance, Reports, Data and refresh.
+ * Top navigation of the admin pages: Dashboard, Completion, Security and Compliance, Reports, Data processing.
  *
  * Lists only the pages that exist in this version, so the bar grows as workspaces are added.
  *
