@@ -45,6 +45,12 @@ abstract class base_report {
     public const PERCENT = 'percent';
     /** @var string Column type: seconds. */
     public const SECONDS = 'seconds';
+    /** @var string Column type: 1 or 0, shown as Yes or No. */
+    public const YESNO = 'yesno';
+    /** @var string Column type: course id, shown as its name with a link (extra field fullname). */
+    public const COURSE = 'course';
+    /** @var string Column type: enrolment or other plugin name (component as frankenstyle prefix in extra). */
+    public const PLUGIN = 'plugin';
 
     /**
      * Report id, [a-z]+.
@@ -88,8 +94,8 @@ abstract class base_report {
      *
      * @param filters $filters
      * @return array With table (plugin table), joins (SQL with {alias} for the main table), where (SQL with {alias}),
-     *     params, columns (each: name, title, field (SQL with {alias}), type, sortable) and sort (column name,
-     *     SORT_ASC or SORT_DESC).
+     *     params, columns (each: name, title, field (SQL with {alias}), type, sortable, extra (more fields the
+     *     format needs: name => SQL)) and sort (column name, SORT_ASC or SORT_DESC).
      */
     abstract public function get_table(filters $filters): array;
 
@@ -150,6 +156,42 @@ abstract class base_report {
     public static function day_label(int $day): string {
         $date = \DateTime::createFromFormat('Ymd', (string) $day, \core_date::get_server_timezone_object());
         return $date ? userdate($date->getTimestamp(), get_string('strftimedateshort', 'langconfig')) : (string) $day;
+    }
+
+    /**
+     * Course column of a table whose course id is in a field, with the course name joined.
+     *
+     * @param string $field SQL of the course id.
+     * @param string $alias Alias of the joined course table.
+     * @return array Column description.
+     */
+    protected static function course_column(string $field, string $alias): array {
+        return ['name' => 'course', 'title' => new \lang_string('course'), 'field' => $field, 'type' => self::COURSE,
+            'extra' => ['coursename' => "{$alias}.fullname"]];
+    }
+
+    /**
+     * Course of an aggregated row, for charts: the course name or "Outside courses".
+     *
+     * @param int $courseid
+     * @param string|null $name
+     * @return string
+     */
+    protected static function course_label(int $courseid, ?string $name): string {
+        if ($courseid <= 0 || $courseid === (int) SITEID || $name === null) {
+            return get_string('reports:outsidecourses', 'local_chronifycompliance');
+        }
+        return format_string($name, true, ['context' => \context_system::instance()]);
+    }
+
+    /**
+     * Unix time at the start of the first day of the period.
+     *
+     * @param filters $filters
+     * @return int
+     */
+    protected static function from_time(filters $filters): int {
+        return usergetmidnight(time() - ($filters->period - 1) * DAYSECS, \core_date::get_server_timezone());
     }
 
     /**

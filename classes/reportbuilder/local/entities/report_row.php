@@ -69,13 +69,17 @@ class report_row extends base {
     public function initialise(): base {
         $alias = $this->get_table_alias($this->definition['table']);
         foreach ($this->definition['columns'] as $def) {
-            $type = in_array($def['type'], [base_report::TEXT], true) ? column::TYPE_TEXT : column::TYPE_INTEGER;
+            $text = in_array($def['type'], [base_report::TEXT, base_report::PLUGIN], true);
+            $type = $text ? column::TYPE_TEXT : column::TYPE_INTEGER;
             $column = (new column($def['name'], $def['title'], $this->get_entity_name()))
                 ->add_joins($this->get_joins())
                 ->set_type($type)
                 ->add_field(str_replace('{alias}', $alias, $def['field']), $def['name'])
-                ->set_is_sortable($def['sortable'] ?? true)
-                ->add_callback(static fn($value) => self::format($value, $def['type']));
+                ->set_is_sortable($def['sortable'] ?? true, $def['sortfields'] ?? [])
+                ->add_callback(static fn($value, \stdClass $row) => self::format($value, $def['type'], $row));
+            foreach ($def['extra'] ?? [] as $name => $field) {
+                $column->add_field(str_replace('{alias}', $alias, $field), $name);
+            }
             $this->add_column($column);
         }
         return $this;
@@ -86,13 +90,31 @@ class report_row extends base {
      *
      * @param mixed $value
      * @param string $type
+     * @param \stdClass|null $row All fields of the column (for extra fields).
      * @return string
      */
-    public static function format($value, string $type): string {
+    public static function format($value, string $type, ?\stdClass $row = null): string {
+        if ($type === base_report::COURSE) {
+            $courseid = (int) $value;
+            if ($courseid <= 0 || $courseid === (int) SITEID || empty($row->coursename)) {
+                return get_string('reports:outsidecourses', 'local_chronifycompliance');
+            }
+            $name = format_string($row->coursename, true, ['context' => \context_system::instance()]);
+            if (optional_param('download', '', PARAM_ALPHA) !== '') {
+                return $name;
+            }
+            return \html_writer::link(new \moodle_url('/course/view.php', ['id' => $courseid]), $name);
+        }
         if ($value === null || $value === '') {
             return '';
         }
         switch ($type) {
+            case base_report::YESNO:
+                return get_string((int) $value ? 'yes' : 'no');
+            case base_report::PLUGIN:
+                $component = (string) $value;
+                return get_string_manager()->string_exists('pluginname', $component)
+                    ? get_string('pluginname', $component) : $component;
             case base_report::DAY:
                 return base_report::day_label((int) $value);
             case base_report::TIME:

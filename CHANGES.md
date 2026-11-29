@@ -160,6 +160,13 @@
   the report's table description, with sorting, paging and the CSV, Excel, PDF and other exports). Before the dataset's
   first load the report shows "First load in progress" with a progress bar instead of zeros. The Reports workspace
   (`reports.php`) lists the reports; the first one, Active users (`siteday` and `actday`), runs end to end.
+- Step E3: reports 1 to 5. Active users (from E2), Course activity (active users, events and last activity per course,
+  top ten chart), Completion rates (active enrolments, completions in the period and in total, completion rate per
+  course, completions per day), Inactive courses (courses with no activity in the period, visible ones and ones with
+  active enrolments, used or inactive chart) and Enrolment health (active, suspended, ended and new enrolments per
+  course and method, active enrolments over time). Report columns can show a course with its link, a plugin name and
+  yes or no. Tested against direct counts on the Moodle tables of a demo site; each opens in about 0.1 s or less on
+  the large seed site.
 
 ## 0.2.3 (unreleased): QA fixes
 
