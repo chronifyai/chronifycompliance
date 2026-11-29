@@ -137,14 +137,16 @@ abstract class base_report {
     }
 
     /**
-     * Format a number for a headline.
+     * Format a number with the language's thousands separator, for headlines, tables and settings.
      *
      * @param int|float $value
      * @param int $decimals
      * @return string
      */
-    protected static function number($value, int $decimals = 0): string {
-        return format_float((float) $value, $decimals, true);
+    public static function number($value, int $decimals = 0): string {
+        $sep = get_string('thousandssep', 'langconfig');
+        $point = get_string('decsep', 'langconfig');
+        return number_format((float) $value, $decimals, $point, $sep);
     }
 
     /**

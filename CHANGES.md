@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0 (2026-11-29): first release of Chronify.Compliance
+
+First stable release, for Moodle 4.5 to 5.3. What it adds over Completion Doctor 0.2.3:
+
+- Four packs, 59 checks: Completion (17), SCORM and content (12), Site and performance (10), Security (20),
+  including Moodle's own security checks as findings and a shipped list of Moodle security announcements.
+- A health score per pack and overall, with a weekly trend.
+- Guided fixes for security settings, always previewed and confirmed; one click and bulk fixes with undo.
+- Frameworks: NIST CSF 2.0, GDPR and FERPA mapped to the checks, with a PDF and CSV evidence export.
+- Ten reports and the Data and refresh page, built on six background datasets.
+- Setup wizard, dashboard and workspaces for Completion, Security, Frameworks and Reports.
+- Site administrators only: the capabilities are given to no role by default.
+- Nothing is sent outside the site.
+
+The steps that built it, in order:
+
 ## 0.3.0 (unreleased): Chronify.Compliance, step A1
 
 - Renamed from Completion Doctor (`local_completiondoctor`) to Chronify.Compliance (`local_chronifycompliance`).
@@ -196,10 +212,19 @@
   than two years with their fixed findings, and learner activity of deleted users; a new `user_deleted` observer
   removes it at once. Cleanup takes under half a second on the large seed site.
 - Step F3: performance pass. New dev script `dev/measure-performance.php` times a full site and course check, a full
-  load of every dataset, framework evaluation, score, cleanup and every page, and lists slow queries. One slow query
-  found and fixed: the first load start of the activity and tasks datasets now reads the first row of the period
-  through the time index (5.3 s to 0.002 s on 10 million log rows). No query takes 0.5 s or more; results in
-  `CLAUDE.md`.
+  load of every dataset, framework evaluation, score, cleanup and every page, and lists slow queries. No query on a
+  page takes 0.5 s or more. The only slow query is the first load start of the activity dataset (5.3 s once, in the
+  background, on 10 million log rows); a faster version through the time index was tried and dropped because it
+  skipped restored or imported log rows. Results in `CLAUDE.md`.
+- Step F4: accessibility and mobile. Every screen passes axe (WCAG 2.1 AA) and fits a 360 px phone; a Behat
+  feature checks all 10 screens at that size and the Security filters with the keyboard alone. Fixed: two text
+  colours below 4.5:1, Report Builder tables that widened pages, rows that stuck out on phones, unnamed progress
+  bars. Checklist in `docs/accessibility.md`.
+- Step F5: text review of all 1,190 strings. "Log in" and "failed logins" replace "sign in", as in Moodle's own
+  settings; "email" replaces "e-mail".
+- Step F7: release files. README rewritten for 1.0.0, Marketplace text and screenshots in `dev/marketplace/`, and
+  `dev/build-zip.sh` builds the release ZIP without development files. Counts in reports and on the Data and refresh
+  page use the language's thousands separator (7,399,582). The last "signing in" strings now say "logging in".
 
 ## 0.2.3 (unreleased): QA fixes
 

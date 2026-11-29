@@ -119,7 +119,7 @@ Visitors are logged in as guest automatically (Warning); the login page offers g
 ### Risky capabilities for everyone (`riskyroles`) · Critical
 The authenticated user, guest or default front page role is allowed capabilities with configuration, data loss or XSS risk across the site, beyond Moodle's defaults for that role. One finding per role. **Fix:** *Define roles*: reset the role or remove the capabilities.
 
-### Profiles visible without signing in (`profilevisibility`) · Warning · fixable
+### Profiles visible without logging in (`profilevisibility`) · Warning · fixable
 *Force users to log in for profiles* is off (and the whole site does not force log in), so anyone can see user profiles: names, pictures and the details users chose to show. Matters for FERPA directory information and GDPR data protection by default. **Fix:** one click turns *Force users to log in for profiles* on (preview and undo).
 
 ### Events are not logged (`logging`) · Critical

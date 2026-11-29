@@ -126,7 +126,7 @@ class report_row extends base {
             case base_report::SECONDS:
                 return format_time((int) $value);
             case base_report::INT:
-                return format_float((float) $value, 0, true);
+                return base_report::number($value);
             default:
                 return format_string((string) $value);
         }

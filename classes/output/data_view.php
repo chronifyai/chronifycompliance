@@ -19,6 +19,7 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\datasets\activity;
 use local_chronifycompliance\data\refresher;
+use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\local\scan_manager;
 use moodle_url;
 use renderer_base;
@@ -76,7 +77,7 @@ class data_view implements \core\output\named_templatable, \renderable {
             'id' => $id,
             'name' => $dataset->get_name(),
             'last' => $state && (int) $state->timefinished ? data_age::format_time((int) $state->timefinished) : '',
-            'rows' => $state ? format_float((float) $state->rowsread, 0, true) : '',
+            'rows' => $state ? base_report::number($state->rowsread) : '',
             'runtime' => $state && (int) $state->runtime ? format_time((int) $state->runtime) : '',
             'status' => $key,
             'statuslabel' => get_string('data:status:' . $key, $component),
@@ -133,7 +134,7 @@ class data_view implements \core\output\named_templatable, \renderable {
         $firstload = (int) get_config($component, 'refreshfirstload') ?: activity::DEFAULT_FIRSTLOAD;
         $settings = [
             get_string('data:setting:window', $component, $hours === '' ? get_string('data:anytime', $component) : $hours),
-            get_string('data:setting:batch', $component, (object) ['rows' => format_float(refresher::get_batch_size(), 0, true),
+            get_string('data:setting:batch', $component, (object) ['rows' => base_report::number(refresher::get_batch_size()),
                 'pace' => refresher::get_pace()]),
             get_string('data:setting:budget', $component, (int) (refresher::get_budget() / MINSECS)),
             get_string('data:setting:firstload', $component, $firstload),

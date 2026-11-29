@@ -109,4 +109,6 @@ must stay sorted: `dev/check-lang-order.py`.
 Before each release, rebuild the vulnerability list: `php dev/build-vulnerability-list.php` (needs internet;
 `--input=page.html` for saved pages). It merges new announcements into `data/vulnerabilities.json`, which ships.
 
-Leave out `dev/`, `.github/`, `CLAUDE.md` and test fixture sources when building the ZIP (step F7).
+Build the ZIP with `dev/build-zip.sh` (writes `build/local_chronifycompliance-<release>.zip` from the last commit).
+`.gitattributes` leaves out `dev/`, `.github/`, `CLAUDE.md` and the local configuration files. Marketplace text and
+screenshots are in `dev/marketplace/`.

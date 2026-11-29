@@ -70,7 +70,7 @@ final class data_view_test extends \advanced_testcase {
         $this->state('tasks', ['status' => 'idle', 'timefinished' => time(), 'rowsread' => 1234, 'runtime' => 65]);
         $row = $this->row('tasks');
         $this->assertSame('ok', $row['status']);
-        $this->assertSame(format_float(1234, 0, true), $row['rows']);
+        $this->assertSame('1,234', $row['rows']);
         $this->assertNotEmpty($row['last']);
 
         refresher::request('tasks');
