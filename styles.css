@@ -343,6 +343,7 @@ a.lcd-tile:focus {
 .path-admin-local-chronifycompliance .table-dynamic {
     overflow-x: auto;
 }
+
 @media (max-width: 575.98px) {
     .path-local-chronifycompliance #region-main .row,
     .path-admin-local-chronifycompliance #region-main .row {
