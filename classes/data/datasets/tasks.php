@@ -48,13 +48,7 @@ class tasks extends dataset {
         global $DB;
         $days = (int) get_config('local_chronifycompliance', 'refreshfirstload');
         $since = time() - ($days > 0 ? $days : activity::DEFAULT_FIRSTLOAD) * DAYSECS;
-        $rows = $DB->get_records_sql(
-            'SELECT id FROM {task_log} WHERE timestart >= :since ORDER BY timestart, id',
-            ['since' => $since],
-            0,
-            1
-        );
-        $first = $rows ? (int) array_key_first($rows) : 0;
+        $first = $DB->get_field_sql('SELECT MIN(id) FROM {task_log} WHERE timestart >= :since', ['since' => $since]);
         if ($first) {
             return (int) $first - 1;
         }
