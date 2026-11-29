@@ -84,6 +84,29 @@ final class reports_test extends \advanced_testcase {
         $this->log('course_completed', $this->users[1]->id, $this->courses['busy']->id, $this->noon(2), $this->users[1]->id);
         $this->log('course_completed', $this->users[2]->id, $this->courses['busy']->id, $this->noon(50), $this->users[2]->id);
 
+        // Files, a SCORM activity with attempts, task runs.
+        $fs = get_file_storage();
+        $fs->create_file_from_string(['contextid' => \context_course::instance($this->courses['busy']->id)->id,
+            'component' => 'course', 'filearea' => 'overviewfiles', 'itemid' => 0, 'filepath' => '/',
+            'filename' => 'a.txt'], str_repeat('x', 2048));
+        $scorm = $gen->create_module('scorm', ['course' => $this->courses['busy']->id]);
+        $element = $DB->get_field('scorm_element', 'id', ['element' => 'cmi.core.lesson_status'])
+            ?: $DB->insert_record('scorm_element', ['element' => 'cmi.core.lesson_status']);
+        foreach ([[1, 'passed'], [2, 'failed'], [2, 'completed'], [3, 'incomplete']] as [$i, $status]) {
+            $attempt = $DB->insert_record('scorm_attempt', ['userid' => $this->users[$i]->id, 'scormid' => $scorm->id,
+                'attempt' => 1]);
+            $DB->insert_record('scorm_scoes_value', ['scoid' => 0, 'attemptid' => $attempt, 'elementid' => $element,
+                'value' => $status, 'timemodified' => time()]);
+        }
+        $DB->delete_records('task_log');
+        $log = ['type' => 0, 'component' => 'core', 'userid' => 0, 'dbreads' => 0, 'dbwrites' => 0, 'output' => '',
+            'hostname' => 'h', 'pid' => 1];
+        foreach ([[1, 0, 5], [1, 1, 30], [2, 0, 2], [40, 0, 9]] as [$ago, $result, $seconds]) {
+            $start = $this->noon($ago);
+            $DB->insert_record('task_log', $log + ['classname' => '\\core\\task\\demo', 'timestart' => $start,
+                'timeend' => $start + $seconds, 'result' => $result]);
+        }
+
         set_config('refreshfirstload', 365, 'local_chronifycompliance');
         foreach (dataset_registry::get_datasets() as $dataset) {
             refresher::reset($dataset);
@@ -233,5 +256,83 @@ final class reports_test extends \advanced_testcase {
         $html = $this->table('enrolmenthealth');
         $this->assertStringContainsString(get_string('pluginname', 'enrol_self'), $html);
         $this->assertNotNull(report_registry::get_report('enrolmenthealth')->get_chart(new filters()));
+    }
+
+    /**
+     * Storage: size and files match the files table (directories left out).
+     */
+    public function test_storage(): void {
+        global $DB;
+        $direct = $DB->get_record_sql("SELECT SUM(filesize) AS bytes, COUNT(1) AS files FROM {files} WHERE filename <> '.'");
+        $this->assertSame(
+            [display_size((int) $direct->bytes), (string) $direct->files],
+            array_slice($this->headlines('storage'), 0, 2)
+        );
+        $this->assertStringContainsString('overviewfiles', $this->table('storage'));
+    }
+
+    /**
+     * Plugin usage: plugins used match course_modules and course blocks; the rest of the installed ones are unused.
+     */
+    public function test_plugin_usage(): void {
+        global $DB;
+        $mods = $DB->get_fieldset_sql('SELECT DISTINCT m.name FROM {course_modules} cm JOIN {modules} m ON m.id = cm.module');
+        $blocks = $DB->get_fieldset_sql('SELECT DISTINCT bi.blockname FROM {block_instances} bi
+                                          JOIN {context} ctx ON ctx.id = bi.parentcontextid AND ctx.contextlevel = 50');
+        $installed = count(\core_component::get_plugin_list('mod')) + count(\core_component::get_plugin_list('block'));
+        $used = count($mods) + count($blocks);
+        $activities = $DB->count_records('course_modules');
+        $hidden = $DB->count_records('course_modules', ['visible' => 0]);
+        $this->assertSame(
+            [(string) $used, (string) ($installed - $used), (string) $activities, (string) $hidden],
+            $this->headlines('pluginusage')
+        );
+        $this->assertStringContainsString(get_string('pluginname', 'mod_scorm'), $this->table('pluginusage'));
+    }
+
+    /**
+     * SCORM overview: learners match scorm_attempt; completion rate and failures match the status values.
+     */
+    public function test_scorm_overview(): void {
+        global $DB;
+        $learners = $DB->count_records_sql('SELECT COUNT(DISTINCT userid) FROM {scorm_attempt}');
+        $this->assertSame(
+            ['1', (string) $learners, '67%', '1'],
+            $this->headlines('scormoverview'),
+            '3 learners; users 1 and 2 completed (passed, completed); user 2 also failed an attempt'
+        );
+        $this->assertStringContainsString('67%', $this->table('scormoverview'));
+    }
+
+    /**
+     * Logins: logins and failed logins match the log.
+     */
+    public function test_logins(): void {
+        global $DB;
+        $logins = $DB->count_records('logstore_standard_log', ['eventname' => '\\core\\event\\user_loggedin']);
+        $failed = $DB->count_records('logstore_standard_log', ['eventname' => '\\core\\event\\user_login_failed']);
+        $this->assertSame([(string) $logins, (string) $failed, '50%', '1'], $this->headlines('logins', ['period' => 7]));
+    }
+
+    /**
+     * Site load: task runs and failures in the period match the task log.
+     */
+    public function test_site_load(): void {
+        global $DB;
+        $from = usergetmidnight(time() - 6 * DAYSECS, \core_date::get_server_timezone());
+        $runs = $DB->count_records_select('task_log', 'timestart >= :from', ['from' => $from]);
+        $failures = $DB->count_records_select('task_log', 'timestart >= :from AND result <> 0', ['from' => $from]);
+        $this->assertSame([(string) $runs, (string) $failures], array_slice($this->headlines('siteload', ['period' => 7]), 2));
+        $html = $this->table('siteload', ['period' => 7]);
+        $this->assertStringContainsString('demo', $html);
+        $this->assertNotNull(report_registry::get_report('siteload')->get_chart(filters::from_array(['period' => 7])));
+    }
+
+    /**
+     * Ten reports, in list order.
+     */
+    public function test_ten_reports(): void {
+        $this->assertSame(['activeusers', 'courseactivity', 'completionrates', 'inactivecourses', 'enrolmenthealth', 'storage',
+            'pluginusage', 'scormoverview', 'logins', 'siteload'], array_keys(report_registry::get_reports()));
     }
 }

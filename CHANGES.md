@@ -167,6 +167,14 @@
   course and method, active enrolments over time). Report columns can show a course with its link, a plugin name and
   yes or no. Tested against direct counts on the Moodle tables of a demo site; each opens in about 0.1 s or less on
   the large seed site.
+- Step E4: reports 6 to 10. Storage (size, files and courses with files; size by component; per course, component
+  and area), Plugin usage (plugins in use, installed but unused, activities and hidden ones; plugins used in most
+  courses; per plugin: courses, instances, hidden), SCORM overview (activities, learners, completion rate, learners who
+  failed; completed and not yet per activity; per activity: learners, attempts, completed, passed, failed, rate, last
+  activity), Logins (logins, failed logins and their share, busiest day; per day) and Site load (events per day,
+  busiest day, task runs and failures; events and task run time per day; per task and day). The plugins dataset now
+  adds one site row per installed activity module and block, so unused plugins show with zeros. Each report matches
+  direct counts on a demo site and opens in under 0.25 s on the large seed site.
 
 ## 0.2.3 (unreleased): QA fixes
 

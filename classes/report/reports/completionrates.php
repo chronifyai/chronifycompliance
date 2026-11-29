@@ -150,7 +150,7 @@ class completionrates extends base_report {
                     'field' => "(SELECT COUNT(1) FROM {$compl} c WHERE c.courseid = {alias}.id AND c.timecompleted >= {$from})"],
                 ['name' => 'completions', 'title' => $title('completions'), 'type' => self::INT, 'field' => $completed],
                 ['name' => 'rate', 'title' => $title('rate'), 'type' => self::PERCENT,
-                    'field' => "CASE WHEN {$enrolled} > 0 THEN 100 * {$completed} / {$enrolled} ELSE NULL END"],
+                    'field' => "CASE WHEN {$enrolled} > 0 THEN 100.0 * {$completed} / {$enrolled} ELSE NULL END"],
             ],
             'sort' => ['completionsperiod', SORT_DESC],
         ];

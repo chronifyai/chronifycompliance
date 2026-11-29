@@ -70,7 +70,7 @@ class report_row extends base {
         $alias = $this->get_table_alias($this->definition['table']);
         foreach ($this->definition['columns'] as $def) {
             $text = in_array($def['type'], [base_report::TEXT, base_report::PLUGIN], true);
-            $type = $text ? column::TYPE_TEXT : column::TYPE_INTEGER;
+            $type = $text ? column::TYPE_TEXT : ($def['type'] === base_report::PERCENT ? column::TYPE_FLOAT : column::TYPE_INTEGER);
             $column = (new column($def['name'], $def['title'], $this->get_entity_name()))
                 ->add_joins($this->get_joins())
                 ->set_type($type)
