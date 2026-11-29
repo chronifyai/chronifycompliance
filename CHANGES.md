@@ -146,6 +146,14 @@
   then each control checked in Moodle with its status and the state of each check behind it, then the controls outside
   Moodle with the reason. CSV with one row per control (framework, version and revision on every row) for spreadsheets
   or to import into Kanonik by hand.
+- Step E1: the remaining datasets. Snapshot datasets read their whole source on each refresh into a new pass, and
+  readers use the last complete pass, so a refresh in progress is never half shown: enrolments (per course and
+  method: active, suspended, ended, new in 30 days), storage (files and bytes per course, component and area), plugins
+  (activities per course with hidden ones, blocks per course) and SCORM overview (per activity: learners, attempts,
+  completed, passed, failed). Tasks (runs, failures and run time per task and day) reads the task log incrementally.
+  New table `local_chronifycompliance_datasum` keeps site totals per dataset and day for trends. Cleanup applies the
+  retention period to every dataset; deleting a course removes its rows from every dataset. Measured on the large seed
+  site: all five load in seconds (see `CLAUDE.md`). New dev script `dev/seed-large-extras.php`.
 
 ## 0.2.3 (unreleased): QA fixes
 

@@ -109,6 +109,9 @@ class refresher {
         global $DB;
 
         $batchsize = max(1, (int) ($options['batchsize'] ?? self::get_batch_size()));
+        if ($dataset->get_max_batch() !== null) {
+            $batchsize = min($batchsize, $dataset->get_max_batch());
+        }
         $pace = max(0, (int) ($options['pace'] ?? self::get_pace()));
         $deadline = $options['deadline'] ?? null;
         $maxbatches = $options['maxbatches'] ?? null;
@@ -120,7 +123,12 @@ class refresher {
             $state->batches = 0;
             $state->runtime = 0;
             $state->timestarted = time();
+            if ($dataset->is_snapshot()) {
+                // A snapshot reads the whole source again, into a new pass.
+                $state->highwater = $dataset->get_start();
+            }
         }
+        $dataset->set_pass((int) $state->timestarted);
         $state->status = self::STATUS_RUNNING;
         self::save_state($state);
 
@@ -142,7 +150,7 @@ class refresher {
                 $start = microtime(true);
                 $rows = $dataset->read((int) $state->highwater, $batchsize);
                 if (!$rows) {
-                    self::finish($state);
+                    self::finish($dataset, $state);
                     return;
                 }
                 $highwater = self::check_keys($dataset, $rows, (int) $state->highwater);
@@ -166,7 +174,7 @@ class refresher {
 
                 if (count($rows) < $batchsize) {
                     // A short batch means the source has nothing more right now.
-                    self::finish($state);
+                    self::finish($dataset, $state);
                     return;
                 }
                 if ($pace > 0) {
@@ -205,16 +213,25 @@ class refresher {
     }
 
     /**
-     * Mark the refresh as complete.
+     * Mark the refresh as complete. A snapshot's pass is completed in the same transaction, so readers switch to it
+     * at once.
      *
+     * @param dataset $dataset
      * @param stdClass $state
      */
-    private static function finish(stdClass $state): void {
+    private static function finish(dataset $dataset, stdClass $state): void {
+        global $DB;
+        $transaction = $DB->start_delegated_transaction();
+        if ($dataset->is_snapshot()) {
+            $dataset->end_pass();
+            set_config('pass_' . $dataset->get_id(), (int) $state->timestarted, 'local_chronifycompliance');
+        }
         $state->status = self::STATUS_IDLE;
         $state->failures = 0;
         $state->lasterror = null;
         $state->timefinished = time();
         self::save_state($state);
+        $transaction->allow_commit();
     }
 
     /**
@@ -309,6 +326,8 @@ class refresher {
         $transaction = $DB->start_delegated_transaction();
         $dataset->purge();
         $DB->delete_records(self::TABLE, ['dataset' => $dataset->get_id()]);
+        $DB->delete_records(dataset::TABLE_SUM, ['dataset' => $dataset->get_id()]);
+        unset_config('pass_' . $dataset->get_id(), 'local_chronifycompliance');
         $transaction->allow_commit();
     }
 

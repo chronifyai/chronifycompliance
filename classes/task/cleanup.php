@@ -108,10 +108,16 @@ class cleanup extends \core\task\scheduled_task {
         // SCORM evidence of deleted activities.
         $counts['scormevidence'] = \local_chronifycompliance\scorm\runtime_evidence::delete_orphans();
 
-        // Daily activity older than the retention period.
+        // Daily data layer rows older than the retention period.
         $keep = (int) get_config('local_chronifycompliance', 'refreshkeep');
-        $counts['activitydays'] = (new \local_chronifycompliance\data\datasets\activity())->delete_older_than(
-            $keep > 0 ? $keep : \local_chronifycompliance\data\datasets\activity::DEFAULT_KEEP
+        $keep = $keep > 0 ? $keep : \local_chronifycompliance\data\datasets\activity::DEFAULT_KEEP;
+        foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $id => $dataset) {
+            $counts['days_' . $id] = $dataset->delete_older_than($keep);
+        }
+        $counts['datasetsums'] = $this->delete(
+            \local_chronifycompliance\data\dataset::TABLE_SUM,
+            'day < :day',
+            ['day' => \local_chronifycompliance\data\dataset::day_of(time() - $keep * DAYSECS)]
         );
 
         // State of datasets that no longer exist (removed in a newer plugin version).

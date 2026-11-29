@@ -74,6 +74,12 @@ Seeding 100,000 users, 300 courses and 10 million log rows takes about 3 minutes
 4 seconds per 100). Measured 2026-11-27 on that site: the activity dataset's first load (7.5 million rows
 in 90 days) takes 39 seconds of work, 13 minutes with the default 5 seconds between batches.
 
+More data for the other datasets (enrolments, files, SCORM tracking, task log): `php local/chronifycompliance/dev/seed-large-extras.php`
+(defaults: 1 million enrolments, 500,000 files, 300 SCORM activities with 200,000 attempts, 200,000 task log rows; about
+20 seconds). Measured 2026-11-28 with `measure-refresh.php`, work time of a full load without pauses: enrolments 983,451
+rows in 2 seconds, storage 500,005 files in 3 seconds, plugins and SCORM under 1 second, tasks 200,000 rows in 2 seconds.
+With the default 5 seconds between batches all five fit in one 10 minute run, next to activity's 13 minutes.
+
 Building JavaScript: `dev/build-js.sh` (needs `npm ci` in the Moodle directory once). Language strings
 must stay sorted: `dev/check-lang-order.py`.
 

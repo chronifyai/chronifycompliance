@@ -36,7 +36,9 @@ use core_privacy\local\request\writer;
  * record (usermodified), as an audit trail of configuration changes. Deleting a user's data
  * anonymizes these ids (sets them to 0) so the audit trail and undo information survive.
  * Notifications about new Critical findings are stored by the core message subsystem.
- * Framework results (local_chronifycompliance_fwresult) hold site-wide control statuses and no user ids.
+ * Framework results (local_chronifycompliance_fwresult) hold site-wide control statuses and no user ids. The data layer
+ * tables enrolfact, filefact, pluginfact, scormfact, taskday and datasum hold counts per course, plugin, task or day,
+ * and no user ids.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}

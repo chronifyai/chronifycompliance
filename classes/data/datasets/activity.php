@@ -269,7 +269,7 @@ class activity extends dataset {
      *
      * @param int $courseid
      */
-    public static function delete_course(int $courseid): void {
+    public function delete_course(int $courseid): void {
         global $DB;
         $DB->delete_records(self::TABLE_ACTDAY, ['courseid' => $courseid]);
         $DB->delete_records(self::TABLE_COMPL, ['courseid' => $courseid]);
