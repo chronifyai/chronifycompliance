@@ -191,7 +191,7 @@ class report_row extends base {
             case base_report::INT:
                 return base_report::number($value);
             default:
-                return format_string((string) $value);
+                return format_string((string) $value, true, ['context' => \context_system::instance()]);
         }
     }
 }

@@ -80,38 +80,38 @@
                 </select>
             </div>
             {{/hasstatus}}
+            <div class="lcc-pfilters-fields">
+                <span class="lcc-filter-label">{{#str}}filters:fields, local_chronifycompliance{{/str}}</span>
+                {{#fields}}
+                <div class="lcc-pfield" data-region="profile-field" data-key="{{key}}">
+                    <input type="hidden" name="fields[]" value="{{key}}">
+                    <label class="lcc-pfield-label" for="lcc-pf-{{key}}">{{label}}</label>
+                    <select class="form-select custom-select" name="pf_{{key}}[]" id="lcc-pf-{{key}}" multiple size="3" data-lcc-autocomplete="1"
+                        data-placeholder="{{#str}}filters:anyvalue, local_chronifycompliance{{/str}}">
+                        {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
+                    </select>
+                    <a href="{{removeurl}}" class="lcc-pfield-remove">
+                        <span aria-hidden="true">&times;</span>
+                        <span class="visually-hidden sr-only">{{#str}}filters:removefield, local_chronifycompliance, {{label}}{{/str}}</span>
+                    </a>
+                </div>
+                {{/fields}}
+                {{#canadd}}
+                <div class="lcc-pfield-add">
+                    <label class="visually-hidden sr-only" for="lcc-addfield">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</label>
+                    <select class="form-select custom-select" name="addfield" id="lcc-addfield" data-action="lcc-addfield">
+                        <option value="">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</option>
+                        {{#fieldgroups}}
+                        <optgroup label="{{label}}">
+                            {{#fields}}<option value="{{key}}">{{label}}</option>{{/fields}}
+                        </optgroup>
+                        {{/fieldgroups}}
+                    </select>
+                    <button type="submit" class="btn btn-secondary btn-sm" data-region="addfield-button">{{#str}}filters:add, local_chronifycompliance{{/str}}</button>
+                </div>
+                {{/canadd}}
+            </div>
             <button type="submit" class="btn btn-lime lcc-pfilters-run">{{#str}}filters:run, local_chronifycompliance{{/str}}</button>
-        </div>
-        <div class="lcc-pfilters-fields">
-            <span class="lcc-filter-label">{{#str}}filters:fields, local_chronifycompliance{{/str}}</span>
-            {{#fields}}
-            <div class="lcc-pfield" data-region="profile-field" data-key="{{key}}">
-                <input type="hidden" name="fields[]" value="{{key}}">
-                <label class="lcc-pfield-label" for="lcc-pf-{{key}}">{{label}}</label>
-                <select class="form-select custom-select" name="pf_{{key}}[]" id="lcc-pf-{{key}}" multiple size="3" data-lcc-autocomplete="1"
-                    data-placeholder="{{#str}}filters:anyvalue, local_chronifycompliance{{/str}}">
-                    {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
-                </select>
-                <a href="{{removeurl}}" class="lcc-pfield-remove">
-                    <span aria-hidden="true">&times;</span>
-                    <span class="visually-hidden sr-only">{{#str}}filters:removefield, local_chronifycompliance, {{label}}{{/str}}</span>
-                </a>
-            </div>
-            {{/fields}}
-            {{#canadd}}
-            <div class="lcc-pfield-add">
-                <label class="visually-hidden sr-only" for="lcc-addfield">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</label>
-                <select class="form-select custom-select" name="addfield" id="lcc-addfield" data-action="lcc-addfield">
-                    <option value="">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</option>
-                    {{#fieldgroups}}
-                    <optgroup label="{{label}}">
-                        {{#fields}}<option value="{{key}}">{{label}}</option>{{/fields}}
-                    </optgroup>
-                    {{/fieldgroups}}
-                </select>
-                <button type="submit" class="btn btn-secondary btn-sm" data-region="addfield-button">{{#str}}filters:add, local_chronifycompliance{{/str}}</button>
-            </div>
-            {{/canadd}}
         </div>
     </form>
     <div class="lcc-templates" data-region="templates">

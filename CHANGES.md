@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (2026-11-30): report fixes
+
+- Course progress and User access: moving to the next page of the table no longer stops with a coding error (profile
+  field names are now formatted without the page context, which the table's paging request does not have).
+- Profile fields sit on the same line as Search and Courses or Categories when there is room; Search gives way
+  first, and on narrow screens the profile fields move as one block to the next line.
+- Under every report table the download choice, its label and the page numbers line up on one line.
+
 ## 1.1.0 (2026-11-30): Course progress and User access reports
 
 - H1: two new datasets, refreshed nightly with the others: Course progress (one row per active enrolment, with

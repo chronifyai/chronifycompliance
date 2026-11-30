@@ -15,7 +15,7 @@ shows one health score for the site, and fixes what it finds.
   Course progress with a risk score and User access, filtered by any profile field and saved as templates. They read
   the plugin's own tables, so they open in under a second on large sites.
 
-Version 1.1.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.1.1. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Version 1.1.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your si
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.1.0.zip`.
+1. Download `local_chronifycompliance-1.1.1.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

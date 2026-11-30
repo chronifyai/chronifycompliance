@@ -721,10 +721,10 @@ a.lcd-tile:focus {
     min-width: 0;
 }
 .lcc-pfilters-search {
-    flex: 2 1 240px;
+    flex: 1 1 160px;
 }
 .lcc-pfilters-list {
-    flex: 1 1 240px;
+    flex: 1 1 180px;
 }
 .lcc-pfilters-row .lcc-filter-label,
 .lcc-pfilters-showby legend {
@@ -774,20 +774,25 @@ a.lcd-tile:focus {
     padding-right: 20px;
 }
 .lcc-pfilters-fields {
+    flex: 0 1 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-top: 14px;
+    gap: 8px;
 }
 .lcc-pfilters-fields > .lcc-filter-label {
-    font-size: 13px;
-    color: var(--lcc-muted);
+    flex: 0 0 100%;
+    margin: 0;
+}
+.lcc-app .lcc-pfilters-run {
+    margin-left: auto;
 }
 .lcc-pfield {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-height: 44px;
+    box-sizing: border-box;
     border: 1px solid var(--lcc-line);
     padding: 4px 6px 4px 10px;
     min-width: 0;
@@ -800,7 +805,7 @@ a.lcd-tile:focus {
     white-space: nowrap;
 }
 .lcc-pfield select {
-    min-width: 160px;
+    min-width: 140px;
 }
 .lcc-app .lcc-pfield-remove {
     font-size: 18px;
@@ -819,6 +824,7 @@ a.lcd-tile:focus {
     font-weight: 600;
     font-size: 13px;
     width: auto;
+    min-height: 44px;
 }
 .lcc-templates {
     display: flex;
@@ -1003,6 +1009,43 @@ a.lcd-tile:focus {
 }
 .lcc-status-ok {
     color: #2f6b00;
+}
+
+/* Report table footer: download on the left, pages and Show all on the right, on one line when they fit. */
+.lcc-app .reportbuilder-wrapper .table-dynamic {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > div:first-child {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > .dataformatselector {
+    margin: 0;
+}
+.lcc-app .reportbuilder-wrapper .dataformatselector > div {
+    /* Moodle marks this row align-items-end, which drops the label below the middle of the list. */
+    align-items: center !important;
+    gap: 6px;
+}
+.lcc-app .reportbuilder-wrapper .dataformatselector .btn {
+    min-height: 44px;
+}
+.lcc-app .reportbuilder-wrapper .dataformatselector label,
+.lcc-app .reportbuilder-wrapper .dataformatselector select {
+    margin: 0;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > .pagination {
+    margin: 0 0 0 auto;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > .pagination .pagination {
+    margin: 0;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > a {
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 /* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */

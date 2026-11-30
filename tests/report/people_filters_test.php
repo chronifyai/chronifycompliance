@@ -67,6 +67,12 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame(['DE' => 'Germany'], profile_fields::get_values('country', 7), 'Countries people have, by name');
         $this->assertSame([], profile_fields::get_values('nosuchfield', 7));
         $this->assertSame('France', profile_fields::label_value('country', 'FR'));
+
+        // The report table pages through AJAX, where $PAGE has no context yet.
+        global $PAGE;
+        $PAGE = new \moodle_page();
+        profile_fields::reset();
+        $this->assertSame('Chapter', profile_fields::get_fields()['profile_field_chapter']['label']);
     }
 
     /**
