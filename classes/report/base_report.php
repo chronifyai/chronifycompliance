@@ -110,6 +110,46 @@ abstract class base_report {
     }
 
     /**
+     * A sentence that leads the page in place of the report name, for reports that have one.
+     *
+     * @param filters $filters
+     * @return string|null
+     */
+    public function get_headline(filters $filters): ?string {
+        return null;
+    }
+
+    /**
+     * Daily values drawn as the plugin's own trend chart, in place of get_chart().
+     *
+     * @param filters $filters
+     * @return array|null ['title' => string, 'note' => string, 'label' => series name, 'days' => [day => value]], or null.
+     */
+    public function get_trend(filters $filters): ?array {
+        return null;
+    }
+
+    /**
+     * Change from the period before, as figure template data.
+     *
+     * @param float $now
+     * @param float $before
+     * @return array ['change' => string|null, 'direction' => up, down or same]
+     */
+    public static function change(float $now, float $before): array {
+        $component = 'local_chronifycompliance';
+        if ($before <= 0) {
+            return ['change' => null, 'direction' => 'same'];
+        }
+        $pct = (int) round(($now - $before) / $before * 100);
+        if ($pct === 0) {
+            return ['change' => get_string('report:change:same', $component), 'direction' => 'same'];
+        }
+        $direction = $pct > 0 ? 'up' : 'down';
+        return ['change' => get_string('report:change:' . $direction, $component, abs($pct)), 'direction' => $direction];
+    }
+
+    /**
      * Whether the page shows the detail table (it is exported either way).
      *
      * @return bool

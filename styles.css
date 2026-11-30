@@ -473,6 +473,12 @@ a.lcd-tile:focus {
     padding: 18px 22px 0;
     border-top: 1px solid var(--lcc-line-2);
     line-height: 1.7;
+    text-transform: uppercase;
+}
+.lcc-app .lcc-side-foot a {
+    color: var(--lcc-ink);
+    font-weight: 600;
+    text-transform: none;
 }
 .lcc-main {
     flex: 999 1 560px;
@@ -1697,6 +1703,104 @@ a.lcd-tile:focus {
     background: var(--lcc-ink);
     color: var(--lcc-surface);
     font-weight: 600;
+}
+.lcc-filters-form > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.lcc-filters-form .lcc-filter-label {
+    margin: 0;
+    font-size: 13px;
+}
+.lcc-figure-change {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+.lcc-figure-change.lcc-change-up {
+    color: #2f6b00;
+}
+.lcc-figure-change.lcc-change-up::before {
+    content: "\25B2  ";
+}
+.lcc-figure-change.lcc-change-down::before {
+    content: "\25BC  ";
+}
+.lcc-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+}
+.lcc-app .lcc-panel-head h2 {
+    margin: 0;
+}
+.lcc-panel-note {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcc-panel-link {
+    font-size: 13px;
+    font-weight: 600;
+}
+.lcc-trend-plot {
+    position: relative;
+    height: 240px;
+}
+.lcc-trend-plot svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.lcc-trend-grid {
+    stroke: var(--lcc-line-2);
+}
+.lcc-trend-area {
+    fill: var(--lcc-lime-soft);
+}
+.lcc-trend-line {
+    fill: none;
+    stroke: var(--lcc-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.lcc-trend-y {
+    position: absolute;
+    left: 4px;
+    transform: translateY(-110%);
+    font-size: 10px;
+    color: var(--lcc-muted);
+}
+.lcc-trend-dot {
+    position: absolute;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background: var(--lcc-lime);
+    border: 1px solid var(--lcc-ink);
+}
+.lcc-trend-x {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+.lcc-trend-data {
+    margin-top: 10px;
+    font-size: 13px;
 }
 .lcc-filters-form {
     display: flex;

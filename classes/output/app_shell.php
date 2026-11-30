@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\base_check;
+use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\score\health_score;
 use renderer_base;
 
@@ -98,11 +99,14 @@ class app_shell implements \core\output\named_templatable, \renderable {
                 'countlabel' => $count ? get_string('nav:critical', $component, $count) : null,
             ];
         }
-        $lastaudit = (int) $DB->get_field_sql('SELECT MAX(timeaudited) FROM {local_chronifycompliance_audit}');
+        $lastdata = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . refresher::TABLE . '}');
+        $canrefresh = has_capability('local/chronifycompliance:runscan', \context_system::instance());
         return [
             'items' => $items,
             'version' => \core_plugin_manager::instance()->get_plugin_info($component)->release ?? null,
-            'checked' => $lastaudit ? data_age::format_time($lastaudit) : null,
+            'data' => $lastdata ? data_age::format_time($lastdata) : null,
+            'nextrefresh' => userdate(data_view::get_next_refresh(), get_string('strftimetime', 'langconfig')),
+            'refreshurl' => $canrefresh ? (new \moodle_url('/local/chronifycompliance/data.php'))->out(false) : null,
         ];
     }
 }

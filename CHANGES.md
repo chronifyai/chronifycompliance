@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-11-29): Reports match the design
+
+- Active users leads with the last full day ("1,284 people used the site on Friday, 27 November"), shows each figure's
+  change on the period before, and draws daily active users as a line with a soft fill, with Show chart data.
+- Recent completions links to the Completion rates report. The category filter sits beside its label.
+- The side menu shows when the data was last processed, the next refresh and a Refresh now link.
+
 ## 1.0.2 (2026-11-29): report picker
 
 - Reports: choose a report from the Report menu next to Export, instead of the list on the left, so the report uses

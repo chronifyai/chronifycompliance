@@ -29,7 +29,9 @@
         "filters": [{"name": "category", "label": "Category", "options": [{"value": 0, "label": "All",
             "selected": true}]}],
         "ready": true, "hasprogress": false, "progress": 0,
-        "exports": [{"label": "CSV", "url": "#"}], "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null,
+        "exports": [{"label": "CSV", "url": "#"}], "headline": "412 people used the site on Friday",
+        "headlines": [{"label": "Daily active", "value": "412", "change": "Up 4% on the period before", "direction": "up"}],
+        "trend": null, "chart": "", "table": "", "invitation": null,
         "showtable": true, "extras": null
     }
 }}
@@ -37,7 +39,7 @@
     <header class="lcc-head">
         <div class="lcc-head-text">
             <div class="lcc-kicker">{{#str}}nav:reports, local_chronifycompliance{{/str}} · {{name}}</div>
-            <h1 class="lcc-h1">{{name}}</h1>
+            <h1 class="lcc-h1">{{#headline}}{{.}}{{/headline}}{{^headline}}{{name}}{{/headline}}</h1>
             <p class="lcc-head-note">{{description}}</p>
             {{{dataage}}}
         </div>
@@ -113,16 +115,48 @@
                         <div class="lcc-figure">
                             <span class="lcc-strip-label">{{label}}</span>
                             <span class="lcc-strip-value">{{value}}</span>
+                            {{#change}}<span class="lcc-figure-change lcc-change-{{direction}}">{{change}}</span>{{/change}}
                         </div>
                     {{/headlines}}
                 </div>
+
+                {{#trend}}
+                    <section class="lcc-panel lcc-trend" data-region="report-chart">
+                        <div class="lcc-panel-head">
+                            <h2>{{title}}</h2>
+                            <span class="lcc-mono lcc-panel-note">{{note}}</span>
+                        </div>
+                        <div class="lcc-trend-plot">
+                            <svg viewBox="{{viewbox}}" preserveAspectRatio="none" role="img" aria-label="{{summary}}" focusable="false">
+                                {{#grid}}<line x1="0" x2="1000" y1="{{y}}" y2="{{y}}" class="lcc-trend-grid" vector-effect="non-scaling-stroke"></line>{{/grid}}
+                                <polygon points="{{area}}" class="lcc-trend-area"></polygon>
+                                <polyline points="{{points}}" class="lcc-trend-line" vector-effect="non-scaling-stroke"></polyline>
+                            </svg>
+                            {{#grid}}{{#label}}<span class="lcc-mono lcc-trend-y" style="top: {{top}}%;" aria-hidden="true">{{label}}</span>{{/label}}{{/grid}}
+                            <span class="lcc-trend-dot" style="top: {{lasttop}}%;" aria-hidden="true"></span>
+                        </div>
+                        <div class="lcc-mono lcc-trend-x" aria-hidden="true">{{#labels}}<span>{{label}}</span>{{/labels}}</div>
+                        <details class="lcc-trend-data">
+                            <summary>{{#str}}report:trend:data, local_chronifycompliance{{/str}}</summary>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead><tr><th scope="col">{{#str}}report:activeusers:col:day, local_chronifycompliance{{/str}}</th><th scope="col" class="text-end">{{serieslabel}}</th></tr></thead>
+                                    <tbody>{{#rows}}<tr><td>{{day}}</td><td class="text-end">{{value}}</td></tr>{{/rows}}</tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </section>
+                {{/trend}}
 
                 {{#chart}}<section class="lcc-panel lcc-chart" data-region="report-chart">{{{chart}}}</section>{{/chart}}
 
                 {{#extras}}
                     <div class="lcc-extras" data-region="report-extras">
                         <section class="lcc-panel" data-region="recent">
-                            <h2>{{#str}}report:activeusers:recent, local_chronifycompliance{{/str}}</h2>
+                            <div class="lcc-panel-head">
+                                <h2>{{#str}}report:activeusers:recent, local_chronifycompliance{{/str}}</h2>
+                                {{#recentall}}<a href="{{recentall}}" class="lcc-panel-link">{{#str}}report:activeusers:recent:all, local_chronifycompliance{{/str}}</a>{{/recentall}}
+                            </div>
                             {{#recent.0}}
                                 <ol class="lcc-feed">
                                     {{#recent}}

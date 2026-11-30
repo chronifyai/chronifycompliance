@@ -135,7 +135,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             return $data + ['hasprogress' => $progress !== null, 'progress' => (int) $progress];
         }
 
-        $chart = $report->get_chart($this->filters);
+        $trend = $report->get_trend($this->filters);
+        $chart = $trend ? null : $report->get_chart($this->filters);
         $table = system_report_factory::create(
             report_table::class,
             $context,
@@ -156,10 +157,74 @@ class report_view implements \core\output\named_templatable, \renderable {
         return $data + [
             'exports' => $exports,
             'headlines' => $report->get_headlines($this->filters),
+            'headline' => $report->get_headline($this->filters),
+            'trend' => $trend ? self::trend($trend) : null,
             'chart' => $chart ? $output->render(self::style_chart($chart)) : null,
             'table' => $table->output(),
             'showtable' => $report->show_table(),
             'extras' => $report->get_extras($this->filters),
+        ];
+    }
+
+    /**
+     * Geometry of the trend chart: a line with a soft fill, three grid lines and five day labels.
+     *
+     * @param array $trend From base_report::get_trend().
+     * @return array Template data.
+     */
+    public static function trend(array $trend): array {
+        $width = 1000;
+        $height = 240;
+        $values = array_values($trend['days']);
+        $days = array_keys($trend['days']);
+        $count = count($values);
+        $top = max(1, max($values));
+        $magnitude = 10 ** max(0, (int) floor(log10($top / 3)));
+        foreach ([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10] as $step) {
+            if (3 * $step * $magnitude >= $top) {
+                $top = (int) (3 * $step * $magnitude);
+                break;
+            }
+        }
+        $y = fn(float $value) => round($height - $value * $height / $top, 1);
+        $points = [];
+        foreach ($values as $i => $value) {
+            $points[] = round($i * $width / ($count - 1), 1) . ',' . $y($value);
+        }
+        $grid = [];
+        foreach ([1, 2, 3] as $i) {
+            $value = $top * $i / 3;
+            $grid[] = ['y' => $y($value), 'top' => round($y($value) / $height * 100, 2),
+                'label' => $i < 3 ? base_report::number($value) : ''];
+        }
+        $labels = [];
+        foreach (
+            array_unique([0, (int) round(($count - 1) / 4), (int) round(($count - 1) / 2),
+                (int) round(3 * ($count - 1) / 4), $count - 1]) as $i
+        ) {
+            $date = \DateTime::createFromFormat('Ymd', (string) $days[$i], \core_date::get_server_timezone_object());
+            $labels[] = ['label' => userdate($date->getTimestamp(), get_string('report:trend:day', 'local_chronifycompliance'))];
+        }
+        $rows = [];
+        foreach ($days as $i => $day) {
+            $rows[] = ['day' => base_report::day_label((int) $day), 'value' => base_report::number($values[$i])];
+        }
+        $last = end($values);
+        return [
+            'title' => $trend['title'],
+            'note' => $trend['note'],
+            'serieslabel' => $trend['label'],
+            'viewbox' => "0 0 {$width} {$height}",
+            'points' => implode(' ', $points),
+            'area' => "0,{$height} " . implode(' ', $points) . " {$width},{$height}",
+            'grid' => $grid,
+            'labels' => $labels,
+            'lasttop' => round($y($last) / $height * 100, 2),
+            'summary' => get_string('report:trend:summary', 'local_chronifycompliance', (object) [
+                'title' => $trend['title'], 'min' => base_report::number(min($values)),
+                'max' => base_report::number(max($values)), 'last' => base_report::number($last),
+            ]),
+            'rows' => $rows,
         ];
     }
 
