@@ -12,6 +12,10 @@
 - H3: the filter bar of the reports about people (search, show by course or category, profile fields, status, Run
   report) and filter templates: Save as template asks for a name and lists the filters saved; templates are private
   to each administrator, shown as chips, applied with a click and deleted after a confirmation.
+- H4: the Course progress report in the Report menu: one row per enrolment with name and email, a column for each
+  profile field filtered by, course, progress, risk score with its band, enrolment and completion dates; completed
+  rows tinted green and high risk rows red; Completed, In progress, Not started and High risk above the table; Excel,
+  PDF and CSV exports with the same filters.
 
 ## 1.0.5 (2026-11-29): review fixes
 

@@ -64,6 +64,9 @@ class report_table extends system_report {
             $this->add_base_condition_sql($where, $params);
         }
         $this->add_columns_from_entities(array_map(fn($c) => 'report_row:' . $c['name'], $definition['columns']));
+        if (!empty($definition['rowclass'])) {
+            $this->add_base_fields(str_replace('{alias}', $alias, $definition['rowclass']) . ' AS lccrowclass');
+        }
         if (!empty($definition['sort'])) {
             $this->set_initial_sort_column('report_row:' . $definition['sort'][0], $definition['sort'][1]);
         }
@@ -90,7 +93,17 @@ class report_table extends system_report {
     }
 
     /**
-     * Only for users with the site report capability.
+     * Row tint: completed in green, high risk in red (reports that define one).
+     *
+     * @param \stdClass $row
+     * @return string
+     */
+    public function get_row_class(\stdClass $row): string {
+        return (string) ($row->lccrowclass ?? '');
+    }
+
+    /**
+     * Only administrators who may see site reports.
      *
      * @return bool
      */

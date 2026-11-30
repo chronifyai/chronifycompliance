@@ -35,8 +35,7 @@ import {getString} from 'core/str';
  */
 const enhanceLists = (root) => {
     root.querySelectorAll('select[data-lcc-autocomplete]').forEach((select) => {
-        Autocomplete.enhance('#' + select.id, false, false, select.dataset.placeholder || '', false, true,
-            select.dataset.placeholder || '');
+        Autocomplete.enhance('#' + select.id, false, false, select.dataset.placeholder || '', false, true, '');
     });
 };
 

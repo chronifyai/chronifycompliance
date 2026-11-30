@@ -113,7 +113,7 @@
 
                 <div class="lcc-figures" data-region="report-headlines">
                     {{#headlines}}
-                        <div class="lcc-figure">
+                        <div class="lcc-figure{{#tone}} lcc-tone-{{tone}}{{/tone}}">
                             <span class="lcc-strip-label">{{label}}</span>
                             <span class="lcc-strip-value">{{value}}</span>
                             {{#change}}<span class="lcc-figure-change lcc-change-{{direction}}">{{change}}</span>{{/change}}

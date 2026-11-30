@@ -198,4 +198,38 @@ final class people_filters_test extends \advanced_testcase {
         $this->expectException(\moodle_exception::class);
         template_store::save((int) $admin->id, 'courseprogress', 'One more', $paris);
     }
+
+    /**
+     * Course progress: headlines, headline sentence and the table definition follow the filters.
+     */
+    public function test_course_progress_report(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->chapter_field();
+        $course = $this->getDataGenerator()->create_course();
+        $anna = $this->getDataGenerator()->create_user();
+        $ben = $this->getDataGenerator()->create_user();
+        set_config('pass_progress', 5, 'local_chronifycompliance');
+        set_config('pass_people', 6, 'local_chronifycompliance');
+        foreach ([[$anna, 0, 80], [$ben, time(), null]] as [$user, $completed, $risk]) {
+            $DB->insert_record('local_chronifycompliance_progress', ['pass' => 5, 'userid' => $user->id,
+                'courseid' => $course->id, 'timeenrolled' => 1, 'timecompleted' => $completed,
+                'progress' => $completed ? 100 : 0, 'risk' => $risk]);
+        }
+        $DB->insert_record(people::TABLE_FIELDS, ['pass' => 6, 'userid' => $anna->id, 'field' => 'profile_field_chapter',
+            'value' => 'Paris Chapter']);
+
+        $report = new reports\courseprogress();
+        $all = filters::from_array([]);
+        $this->assertSame(['1', '0', '1', '1'], array_column($report->get_headlines($all), 'value'));
+        $this->assertSame('1 of 2 enrolments are at high risk', $report->get_headline($all));
+        $paris = filters::from_array(['profile' => ['profile_field_chapter' => ['Paris Chapter']]]);
+        $this->assertSame('1 of 1 enrolments are at high risk', $report->get_headline($paris));
+        $table = $report->get_table($paris);
+        $this->assertSame(
+            ['person', 'pf0', 'course', 'progress', 'risk', 'enrolled', 'completed'],
+            array_column($table['columns'], 'name')
+        );
+        $this->assertNull($report->get_headline(filters::from_array(['search' => 'nobody'])));
+    }
 }

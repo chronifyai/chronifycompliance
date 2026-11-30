@@ -51,6 +51,16 @@ abstract class base_report {
     public const COURSE = 'course';
     /** @var string Column type: enrolment or other plugin name (component as frankenstyle prefix in extra). */
     public const PLUGIN = 'plugin';
+    /** @var string Column type: a person, name and email (extras firstname, lastname, email). */
+    public const PERSON = 'person';
+    /** @var string Column type: progress 0 to 100, Completed at 100. */
+    public const PROGRESS = 'progress';
+    /** @var string Column type: risk score with its band. */
+    public const RISK = 'risk';
+    /** @var string Column type: a profile field value (column key 'profilekey'). */
+    public const PROFILE = 'profile';
+    /** @var string Column type: a date without time, unix time. */
+    public const DATE = 'date';
 
     /**
      * Report id, [a-z]+.
@@ -253,6 +263,44 @@ abstract class base_report {
      */
     protected static function from_time(filters $filters): int {
         return usergetmidnight(time() - ($filters->period - 1) * DAYSECS, \core_date::get_server_timezone());
+    }
+
+    /**
+     * Person column: name and email, sorted by last name. Needs the user table joined as lccu.
+     *
+     * @param string $field User id column.
+     * @return array
+     */
+    protected static function person_column(string $field): array {
+        return ['name' => 'person', 'title' => new \lang_string('reports:col:person', 'local_chronifycompliance'),
+            'field' => $field, 'type' => self::PERSON, 'sortfields' => ['lccu.lastname', 'lccu.firstname'],
+            'extra' => ['firstname' => 'lccu.firstname', 'lastname' => 'lccu.lastname', 'email' => 'lccu.email']];
+    }
+
+    /**
+     * One column for each profile field the filters name.
+     *
+     * @param filters $filters
+     * @param string $userfield User id column.
+     * @return array
+     */
+    protected static function profile_columns(filters $filters, string $userfield): array {
+        $known = profile_fields::get_fields();
+        $pass = dataset::get_complete_pass('people');
+        $table = '{' . \local_chronifycompliance\data\datasets\people::TABLE_FIELDS . '}';
+        $columns = [];
+        $i = 0;
+        foreach (array_keys($filters->profile) as $key) {
+            if (!isset($known[$key]) || !preg_match('/^[a-z0-9_]+$/i', $key)) {
+                continue;
+            }
+            $columns[] = ['name' => 'pf' . $i++, 'type' => self::PROFILE,
+                'title' => new \lang_string('reports:col:profile', 'local_chronifycompliance', $known[$key]['label']),
+                'profilekey' => $key,
+                'field' => "(SELECT MAX(lccpf.value) FROM {$table} lccpf
+                              WHERE lccpf.pass = {$pass} AND lccpf.userid = {$userfield} AND lccpf.field = '{$key}')"];
+        }
+        return $columns;
     }
 
     /**

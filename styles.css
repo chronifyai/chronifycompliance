@@ -910,6 +910,81 @@ a.lcd-tile:focus {
     color: var(--lcc-muted);
 }
 
+/* Reports about people: tones, person cell, progress bar, risk, row tints. */
+.lcc-tone-good .lcc-strip-value {
+    color: #2f6b00;
+}
+.lcc-tone-bad .lcc-strip-value {
+    color: var(--lcc-crit);
+}
+.lcc-app .lcc-person-name {
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-person-email {
+    font-size: 12px;
+    color: var(--lcc-muted);
+    margin-top: 2px;
+}
+.lcc-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.lcc-progress-bar {
+    display: inline-block;
+    width: 90px;
+    height: 8px;
+    background: var(--lcc-line-2);
+}
+.lcc-progress-fill {
+    display: block;
+    height: 8px;
+    background: var(--lcc-ink);
+}
+.lcc-progress-value,
+.lcc-progress-done,
+.lcc-risk-band {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+}
+.lcc-progress-done {
+    font-weight: 600;
+    color: #2f6b00;
+    text-transform: uppercase;
+}
+.lcc-risk {
+    white-space: nowrap;
+}
+.lcc-risk-band {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.lcc-risk-high {
+    color: var(--lcc-crit);
+}
+.lcc-risk-medium {
+    color: #8a5a00;
+}
+.lcc-risk-low,
+.lcc-risk-none {
+    color: var(--lcc-muted);
+}
+.lcc-app .table > tbody > tr.lcc-row-done > td {
+    background: #eef6e9;
+}
+.lcc-app .table > tbody > tr.lcc-row-risk > td {
+    background: #fbede9;
+}
+.lcc-pfilters .form-autocomplete-selection {
+    min-height: 0;
+    margin: 0;
+}
+.lcc-pfilters .form-autocomplete-selection:not(:has([role="option"])) {
+    display: none;
+}
+
 /* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */
 .lcc-invite {
     display: flex;
