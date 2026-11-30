@@ -985,6 +985,26 @@ a.lcd-tile:focus {
     display: none;
 }
 
+.lcc-never {
+    color: var(--lcc-muted);
+}
+.lcc-status {
+    display: inline-block;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border: 1px solid currentcolor;
+}
+.lcc-status-risk {
+    color: var(--lcc-crit);
+}
+.lcc-status-ok {
+    color: #2f6b00;
+}
+
 /* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */
 .lcc-invite {
     display: flex;

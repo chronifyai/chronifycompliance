@@ -46,6 +46,7 @@ Feature: Administrators read ready reports from the plugin's own data
       | report           | headline                         | detail                                           |
       | Active users     | Active in the last 30 days       | [data-region='report-extras']                    |
       | Course progress  | High risk                        | [data-region='report-table'] .reportbuilder-report |
+      | User access      | Never logged in                  | [data-region='report-table'] .reportbuilder-report |
       | Course activity  | Courses used                     | [data-region='report-table'] .reportbuilder-report |
       | Completion rates | Completions recorded             | [data-region='report-table'] .reportbuilder-report |
       | Inactive courses | Inactive but visible             | [data-region='report-table'] .reportbuilder-report |

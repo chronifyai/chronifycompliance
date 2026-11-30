@@ -332,8 +332,11 @@ final class reports_test extends \advanced_testcase {
      * The reports, in list order.
      */
     public function test_ten_reports(): void {
-        $this->assertSame(['activeusers', 'courseprogress', 'courseactivity', 'completionrates', 'inactivecourses', 'enrolmenthealth', 'storage',
-            'pluginusage', 'scormoverview', 'logins', 'siteload'], array_keys(report_registry::get_reports()));
+        $this->assertSame(
+            ['activeusers', 'courseprogress', 'useraccess', 'courseactivity', 'completionrates',
+            'inactivecourses', 'enrolmenthealth', 'storage', 'pluginusage', 'scormoverview', 'logins', 'siteload'],
+            array_keys(report_registry::get_reports())
+        );
     }
 
     /**

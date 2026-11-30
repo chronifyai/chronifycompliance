@@ -142,6 +142,18 @@ class report_row extends base {
                 'lcc-risk lcc-risk-' . $band
             );
         }
+        if ($type === base_report::ACCESS) {
+            if (!(int) $value) {
+                $never = get_string('report:useraccess:never', $component);
+                return $download ? $never : \html_writer::span($never, 'lcc-never');
+            }
+            return userdate((int) $value, get_string('strftimedate', 'langconfig'));
+        }
+        if ($type === base_report::STATUS) {
+            $atrisk = (int) $value === 1;
+            $label = get_string('filters:status:' . ($atrisk ? 'atrisk' : 'notatrisk'), $component);
+            return $download ? $label : \html_writer::span($label, 'lcc-status ' . ($atrisk ? 'lcc-status-risk' : 'lcc-status-ok'));
+        }
         if ($type === base_report::DATE) {
             return (int) $value ? userdate((int) $value, get_string('strftimedate', 'langconfig')) : ($download ? '' : '-');
         }

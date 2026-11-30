@@ -60,3 +60,12 @@ Feature: Administrators follow learners' progress and save filters as templates
     And I should see "Ben Adler" in the "[data-region='report-table']" "css_element"
     And I should see "Low" in the "[data-region='report-table']" "css_element"
     And following "Microsoft Excel (.xlsx)" should download between "1000" and "1000000" bytes
+
+  Scenario: User access shows who is at risk and filters by status
+    When I visit "/local/chronifycompliance/reports.php?report=useraccess"
+    Then I should see "Never logged in" in the "[data-region='report-table']" "css_element"
+    And I should see "At risk" in the "[data-region='report-table']" "css_element"
+    When I set the field "Status" to "Not at risk"
+    And I press "Run report"
+    Then I should see "Admin User" in the "[data-region='report-table']" "css_element"
+    And I should not see "Anna Becker" in the "[data-region='report-table']" "css_element"

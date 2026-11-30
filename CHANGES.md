@@ -16,6 +16,9 @@
   profile field filtered by, course, progress, risk score with its band, enrolment and completion dates; completed
   rows tinted green and high risk rows red; Completed, In progress, Not started and High risk above the table; Excel,
   PDF and CSV exports with the same filters.
+- H5: the User access report: one row per account with name and email, profile field columns, courses, account
+  created, last access (Never logged in), days since access and an At risk or Not at risk label; at risk rows tinted
+  red; filtered by status as well; At risk, Never logged in and Active in the last 30 days above the table.
 
 ## 1.0.5 (2026-11-29): review fixes
 

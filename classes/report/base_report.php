@@ -59,6 +59,10 @@ abstract class base_report {
     public const RISK = 'risk';
     /** @var string Column type: a profile field value (column key 'profilekey'). */
     public const PROFILE = 'profile';
+    /** @var string Column type: last access, Never logged in when 0. */
+    public const ACCESS = 'access';
+    /** @var string Column type: at risk (1) or not (0). */
+    public const STATUS = 'status';
     /** @var string Column type: a date without time, unix time. */
     public const DATE = 'date';
 
