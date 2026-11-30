@@ -26,6 +26,9 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `filefact` | Files and bytes per course, component and area (no user data) | Last complete pass only; deleted courses: at once |
 | `pluginfact` | Plugin instances per course, and per plugin (no user data) | Last complete pass only; deleted courses: at once |
 | `scormfact` | Learners and outcomes per SCORM activity (no user data) | Last complete pass only; deleted courses: at once |
+| `progress` | Progress, last access and risk score per learner and course | Last complete pass only (refreshed nightly). Deleted users and courses: at once |
+| `people` | Account created, last access and number of courses per account | Last complete pass only. Deleted users: at once |
+| `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |
 

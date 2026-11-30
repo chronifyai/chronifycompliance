@@ -80,6 +80,12 @@ More data for the other datasets (enrolments, files, SCORM tracking, task log): 
 rows in 2 seconds, storage 500,005 files in 3 seconds, plugins and SCORM under 1 second, tasks 200,000 rows in 2 seconds.
 With the default 5 seconds between batches all five fit in one 10 minute run, next to activity's 13 minutes.
 
+Course progress and People datasets (step H1, 2026-11-30), after `seed-large-extras.php` (which also adds city,
+country, three custom profile fields and course access): progress reads 281,808 active enrolments in 282 batches of
+1,000 in 10 seconds of work (about 24 minutes with the default 5 seconds between batches); people reads 101,001
+accounts and 470,000 profile field values in 51 batches of 2,000 in 9 seconds (about 4 minutes paced). Both fit the
+refresh window next to the others.
+
 Reports on the same site (2026-11-28, PHP built-in server, warm cache, full page): every one of the ten reports opens
 in 0.2 to 0.6 seconds; Course activity is the slowest (distinct users per course over the period).
 

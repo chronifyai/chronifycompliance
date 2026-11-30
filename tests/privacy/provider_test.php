@@ -127,6 +127,44 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
     }
 
     /**
+     * Course progress, account and profile field rows: found, exported and deleted with the user.
+     */
+    public function test_learner_data(): void {
+        global $DB;
+        $userid = (int) $this->user1->id;
+        $DB->insert_record('local_chronifycompliance_progress', ['pass' => 1, 'userid' => $userid,
+            'courseid' => $this->course->id, 'timeenrolled' => 1000, 'progress' => 40, 'risk' => 75]);
+        $DB->insert_record('local_chronifycompliance_people', ['pass' => 1, 'userid' => $userid, 'timecreated' => 1000,
+            'courses' => 1]);
+        $DB->insert_record('local_chronifycompliance_userfield', ['pass' => 1, 'userid' => $userid, 'field' => 'city',
+            'value' => 'Berlin']);
+        $system = \context_system::instance();
+        $course = \context_course::instance($this->course->id);
+        $this->assertContains((int) $system->id, array_map('intval', provider::get_contexts_for_userid($userid)->get_contextids()));
+
+        $this->export_context_data_for_user($userid, $course, 'local_chronifycompliance');
+        $data = writer::with_context($course)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame(75, $data->progress['risk']);
+        $this->export_context_data_for_user($userid, $system, 'local_chronifycompliance');
+        $data = writer::with_context($system)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame(1, $data->account['courses']);
+        $this->assertSame('Berlin', $data->profilefields[0]['value']);
+
+        $userlist = new userlist($system, 'local_chronifycompliance');
+        provider::get_users_in_context($userlist);
+        $this->assertContains($userid, array_map('intval', $userlist->get_userids()));
+
+        provider::delete_data_for_user(new approved_contextlist(
+            $this->user1,
+            'local_chronifycompliance',
+            [$course->id, $system->id]
+        ));
+        foreach (['progress', 'people', 'userfield'] as $table) {
+            $this->assertSame(0, $DB->count_records('local_chronifycompliance_' . $table, ['userid' => $userid]), $table);
+        }
+    }
+
+    /**
      * Dismissed invitations are exported as user preferences.
      */
     public function test_export_user_preferences(): void {

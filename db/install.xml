@@ -481,5 +481,64 @@
         <INDEX NAME="datasetday" UNIQUE="true" FIELDS="dataset, day, metric"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_progress" COMMENT="Course progress: one row per active enrolment (learner and course), per snapshot pass (dataset progress).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeenrolled" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start of the earliest active enrolment in the course."/>
+        <FIELD NAME="timecompleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course completion, 0 if not completed."/>
+        <FIELD NAME="done" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Activities with completion tracking that the learner completed."/>
+        <FIELD NAME="total" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Activities with completion tracking in the course."/>
+        <FIELD NAME="progress" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 to 100; 100 only when the course is completed."/>
+        <FIELD NAME="lastaccess" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last time the learner opened the course, 0 if never."/>
+        <FIELD NAME="lastactivity" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last change to an activity completion of the learner in the course."/>
+        <FIELD NAME="risk" TYPE="int" LENGTH="3" NOTNULL="false" SEQUENCE="false" COMMENT="Risk score 0 to 100 when the refresh ran, null when completed."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passusercourse" UNIQUE="true" FIELDS="pass, userid, courseid"/>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+        <INDEX NAME="passrisk" UNIQUE="false" FIELDS="pass, risk"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_people" COMMENT="People: one row per account, per snapshot pass (dataset people).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Account created."/>
+        <FIELD NAME="firstaccess" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="lastaccess" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last access to the site, 0 if never logged in."/>
+        <FIELD NAME="suspended" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="courses" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Courses with an active enrolment."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passuser" UNIQUE="true" FIELDS="pass, userid"/>
+        <INDEX NAME="passlastaccess" UNIQUE="false" FIELDS="pass, lastaccess"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_userfield" COMMENT="Profile field values used to filter reports, per snapshot pass (dataset people).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="field" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="department, institution, city, country, or profile_field_ and the short name of a custom field."/>
+        <FIELD NAME="value" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Value as plain text, first 100 characters."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passfieldvalue" UNIQUE="false" FIELDS="pass, field, value"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

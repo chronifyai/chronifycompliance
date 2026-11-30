@@ -60,7 +60,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_fixplan' => ['appliedby', 'usermodified'],
     ];
     /** @var string[] Data layer tables about a learner's own activity, keyed by user id and course id. */
-    private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl'];
+    private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
+        'local_chronifycompliance_progress'];
+    /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
+    private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -124,6 +127,26 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'courseid' => 'privacy:metadata:compl:courseid',
             'timecompleted' => 'privacy:metadata:compl:timecompleted',
         ], 'privacy:metadata:compl');
+        $collection->add_database_table('local_chronifycompliance_progress', [
+            'userid' => 'privacy:metadata:progress:userid',
+            'courseid' => 'privacy:metadata:progress:courseid',
+            'timeenrolled' => 'privacy:metadata:progress:timeenrolled',
+            'timecompleted' => 'privacy:metadata:progress:timecompleted',
+            'progress' => 'privacy:metadata:progress:progress',
+            'lastaccess' => 'privacy:metadata:progress:lastaccess',
+            'risk' => 'privacy:metadata:progress:risk',
+        ], 'privacy:metadata:progress');
+        $collection->add_database_table('local_chronifycompliance_people', [
+            'userid' => 'privacy:metadata:people:userid',
+            'timecreated' => 'privacy:metadata:people:timecreated',
+            'lastaccess' => 'privacy:metadata:people:lastaccess',
+            'courses' => 'privacy:metadata:people:courses',
+        ], 'privacy:metadata:people');
+        $collection->add_database_table('local_chronifycompliance_userfield', [
+            'userid' => 'privacy:metadata:userfield:userid',
+            'field' => 'privacy:metadata:userfield:field',
+            'value' => 'privacy:metadata:userfield:value',
+        ], 'privacy:metadata:userfield');
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         foreach (\local_chronifycompliance\output\invitation::KEYS as $key) {
             $collection->add_user_preference(
@@ -191,6 +214,9 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             );
             $system = $system || $DB->record_exists($table, ['userid' => $userid, 'courseid' => SITEID]);
         }
+        foreach (self::PERSON_TABLES as $table) {
+            $system = $system || $DB->record_exists($table, ['userid' => $userid]);
+        }
         if ($system) {
             $contextlist->add_system_context();
         }
@@ -230,6 +256,9 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     $userlist->add_from_sql($field, "SELECT {$field} FROM {{$table}} WHERE {$field} > 0", []);
                 }
             }
+            foreach (self::PERSON_TABLES as $table) {
+                $userlist->add_from_sql('userid', "SELECT userid FROM {{$table}}", []);
+            }
         }
     }
 
@@ -250,7 +279,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             }
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
-                'activity' => [], 'completion' => [],
+                'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
             ];
 
             $days = $DB->get_records(
@@ -269,6 +298,49 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             );
             if ($completed) {
                 $data['completion'] = ['timecompleted' => transform::datetime($completed)];
+            }
+            $progress = $DB->get_records(
+                'local_chronifycompliance_progress',
+                ['userid' => $userid, 'courseid' => $courseid],
+                'pass DESC',
+                'id, timeenrolled, timecompleted, progress, lastaccess, risk',
+                0,
+                1
+            );
+            foreach ($progress as $p) {
+                $data['progress'] = [
+                    'timeenrolled' => transform::datetime($p->timeenrolled),
+                    'timecompleted' => $p->timecompleted ? transform::datetime($p->timecompleted) : null,
+                    'progress' => (int) $p->progress,
+                    'lastaccess' => $p->lastaccess ? transform::datetime($p->lastaccess) : null,
+                    'risk' => $p->risk === null ? null : (int) $p->risk,
+                ];
+            }
+            if ($context->contextlevel == CONTEXT_SYSTEM) {
+                $people = $DB->get_records(
+                    'local_chronifycompliance_people',
+                    ['userid' => $userid],
+                    'pass DESC',
+                    'id, pass, timecreated, lastaccess, courses',
+                    0,
+                    1
+                );
+                foreach ($people as $person) {
+                    $data['account'] = [
+                        'timecreated' => transform::datetime($person->timecreated),
+                        'lastaccess' => $person->lastaccess ? transform::datetime($person->lastaccess) : null,
+                        'courses' => (int) $person->courses,
+                    ];
+                    $fields = $DB->get_records(
+                        'local_chronifycompliance_userfield',
+                        ['userid' => $userid, 'pass' => $person->pass],
+                        'field',
+                        'id, field, value'
+                    );
+                    foreach ($fields as $field) {
+                        $data['profilefields'][] = ['field' => $field->field, 'value' => $field->value];
+                    }
+                }
             }
 
             $findings = $DB->get_records(
@@ -427,6 +499,16 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 $params += $inparams;
             }
             $DB->delete_records_select($table, $where, $params);
+        }
+        if ($includesite) {
+            foreach (self::PERSON_TABLES as $table) {
+                if ($userids === null) {
+                    $DB->delete_records($table);
+                } else {
+                    [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+                    $DB->delete_records_select($table, "userid {$insql}", $inparams);
+                }
+            }
         }
         $tables = self::COURSE_TABLES + ($includesite ? self::SITE_TABLES : []);
         foreach ($tables as $table => $fields) {

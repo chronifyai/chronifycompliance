@@ -1,5 +1,11 @@
 # Changelog
 
+## Next: Course progress and User access reports (in progress)
+
+- H1: two new datasets, refreshed nightly with the others: Course progress (one row per active enrolment, with
+  progress, last access and a risk score) and People and profile fields (one row per account, plus every standard
+  and custom profile field value for filtering). Privacy API export and delete; removed with deleted users and courses.
+
 ## 1.0.5 (2026-11-29): review fixes
 
 - The logo reads Chronify.Compliance in every color setting: the dot is a period in the accent color, with no box.

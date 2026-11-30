@@ -102,6 +102,9 @@ class observer {
             $userid = (int) $event->objectid;
             $DB->delete_records('local_chronifycompliance_actday', ['userid' => $userid]);
             $DB->delete_records('local_chronifycompliance_compl', ['userid' => $userid]);
+            foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
+                $dataset->delete_user($userid);
+            }
         });
     }
 }
