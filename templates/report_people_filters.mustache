@@ -117,7 +117,7 @@
     <div class="lcc-templates" data-region="templates">
         <span class="lcc-filter-label">{{#str}}templates:mine, local_chronifycompliance{{/str}}</span>
         {{#templates}}
-        <span class="lcc-template{{#active}} is-active{{/active}}">
+        <div class="lcc-template{{#active}} is-active{{/active}}">
             <a href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{name}}</a>
             <form method="post" action="{{actionurl}}" class="lcc-template-delete" data-action="lcc-delete-template" data-name="{{name}}">
                 <input type="hidden" name="report" value="{{reportid}}">
@@ -129,7 +129,7 @@
                     <span class="visually-hidden sr-only">{{#str}}templates:delete, local_chronifycompliance, {{name}}{{/str}}</span>
                 </button>
             </form>
-        </span>
+        </div>
         {{/templates}}
         {{^hastemplates}}<span class="lcc-templates-none">{{#str}}templates:none, local_chronifycompliance{{/str}}</span>{{/hastemplates}}
         <details class="lcc-template-save" data-region="save-template">
