@@ -61,7 +61,8 @@ if (\local_chronifycompliance\local\audit_store::get_requested((int) $course->id
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('completion');
+// SCORM analysis is about one package: no side menu, the breadcrumb leads back.
+echo \local_chronifycompliance\local\page::open('completion', false);
 echo \local_chronifycompliance\local\page::head(
     get_string('nav:completion', 'local_chronifycompliance') . ' › ' . format_string($course->shortname)
         . ' › ' . get_string('panel:title', 'local_chronifycompliance'),

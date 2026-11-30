@@ -108,19 +108,20 @@ class page {
      * Opening markup of the plugin's frame: side menu and the start of the main area. Echo after the header.
      *
      * @param string $active Key of the current page.
+     * @param bool $sidemenu False for pages about one thing (SCORM analysis): no side menu, the page uses the full width.
      * @return string
      */
-    public static function open(string $active): string {
+    public static function open(string $active, bool $sidemenu = true): string {
         global $OUTPUT, $PAGE;
         $vars = palette::for_page();
-        $class = 'lcc-app';
+        $class = 'lcc-app' . ($sidemenu ? '' : ' lcc-app-focus');
         if (!$vars && palette::get_mode() === palette::MODE_THEME) {
             // The theme sets its colour only in its stylesheet: the browser reads it.
             $class .= ' lcc-colors-detect';
             $PAGE->requires->js_call_amd('local_chronifycompliance/colors', 'init');
         }
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
-            . $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active))
+            . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active)) : '')
             . \html_writer::start_div('lcc-main');
     }
 

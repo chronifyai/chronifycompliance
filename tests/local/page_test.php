@@ -107,4 +107,21 @@ final class page_test extends \advanced_testcase {
         $this->assertSame(substr_count($html, '<div'), substr_count($html, '</div>'));
         $this->assertSame(['completion' => 0, 'security' => 0], \local_chronifycompliance\output\app_shell::get_counts());
     }
+
+    /**
+     * A focused page (SCORM analysis) has no side menu.
+     */
+    public function test_frame_without_side_menu(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE = new \moodle_page();
+        $PAGE->set_url('/local/chronifycompliance/scorm.php');
+        $PAGE->set_context(\context_system::instance());
+        $html = page::open('completion', false) . page::body_start() . page::body_end() . page::close();
+        $this->assertStringNotContainsString('class="lcc-side"', $html);
+        $this->assertStringContainsString('lcc-app-focus', $html);
+        $this->assertStringContainsString('lcc-main', $html);
+        $this->assertSame(substr_count($html, '<div'), substr_count($html, '</div>'));
+    }
 }

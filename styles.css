@@ -496,6 +496,10 @@ a.lcd-tile:focus {
     display: flex;
     flex-direction: column;
 }
+/* Pages about one thing (SCORM analysis) have no side menu and use the full width. */
+.lcc-app.lcc-app-focus > .lcc-main {
+    flex: 1 1 100%;
+}
 .lcc-main > div > .local-chronifycompliance-dataage,
 .lcc-main > .local-chronifycompliance-dataage {
     margin: 0;
