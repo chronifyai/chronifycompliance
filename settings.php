@@ -373,6 +373,36 @@ if ($hassiteconfig) {
     }
     $ADMIN->add('local_chronifycompliance_category', $settings);
 
+    // Risk score of the Course progress report, and when someone is at risk in the User access report.
+    $riskpage = new admin_settingpage('local_chronifycompliance_risk', new lang_string('settings:risk', $component));
+    if ($ADMIN->fulltree) {
+        $defaults = \local_chronifycompliance\report\risk_score::DEFAULTS;
+        $groups = [
+            'riskparts' => ['risk_access_points', 'risk_access_days', 'risk_pace_points', 'risk_pace_gap',
+                'risk_notstarted_points', 'risk_quiet_points', 'risk_quiet_days'],
+            'riskbands' => ['risk_band_medium', 'risk_band_high'],
+            'riskaccess' => ['access_risk_days'],
+        ];
+        foreach ($groups as $heading => $names) {
+            $riskpage->add(new admin_setting_heading(
+                "{$component}/{$heading}",
+                new lang_string('settings:' . $heading, $component),
+                new lang_string('settings:' . $heading . '_desc', $component)
+            ));
+            foreach ($names as $name) {
+                $riskpage->add(new admin_setting_configtext(
+                    "{$component}/{$name}",
+                    new lang_string('settings:' . $name, $component),
+                    new lang_string('settings:' . $name . '_desc', $component),
+                    $defaults[$name],
+                    PARAM_INT,
+                    6
+                ));
+            }
+        }
+    }
+    $ADMIN->add('local_chronifycompliance_category', $riskpage);
+
     // Per-check settings.
     $checkspage = new admin_settingpage('local_chronifycompliance_checks', new lang_string('settings:checks', $component));
     if ($ADMIN->fulltree) {
