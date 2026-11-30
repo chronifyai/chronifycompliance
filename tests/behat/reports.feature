@@ -37,7 +37,6 @@ Feature: Administrators read ready reports from the plugin's own data
     And I log in as "admin"
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
     When I visit "/local/chronifycompliance/reports.php"
-    And I click on "#lcc-report-picker" "css_element"
     And I click on "<report>" "link" in the "[data-region='report-list']" "css_element"
     Then I should see "<report>" in the ".lcc-head" "css_element"
     And I should see "<headline>" in the "[data-region='report-headlines']" "css_element"
