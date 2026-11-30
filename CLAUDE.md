@@ -14,7 +14,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Name | Display name Chronify.Compliance, component `local_chronifycompliance` |
 | Moodle versions | 4.5 to 5.3, PHP 8.1+, PostgreSQL, MySQL, MariaDB |
 | Outbound calls | None in this build. Nothing is sent to hub.chronifyai.com or anywhere else |
-| Reports | The ten reports follow the roadmap (Phase 3). The data layer and the Data and refresh page are built now |
+| Reports | Ten site reports plus Course progress and User access (1.1.0), all in the Report menu |
 | Reserved tables | `connect` and `fixplan` are created in step A7 but nothing writes to them yet |
 | Fix it for me | A button with no action for now |
 | Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |
@@ -85,6 +85,10 @@ country, three custom profile fields and course access): progress reads 281,808 
 1,000 in 10 seconds of work (about 24 minutes with the default 5 seconds between batches); people reads 101,001
 accounts and 470,000 profile field values in 51 batches of 2,000 in 9 seconds (about 4 minutes paced). Both fit the
 refresh window next to the others.
+
+Course progress and User access on the same site (step H6, 2026-11-30, full page, warm cache): 0.24 to 0.52 seconds
+with profile field filters, search, category filter and sorting by risk; the slowest is Course progress with a
+profile field filter and a search (281,808 enrolments, 101,001 people).
 
 Reports on the same site (2026-11-28, PHP built-in server, warm cache, full page): every one of the ten reports opens
 in 0.2 to 0.6 seconds; Course activity is the slowest (distinct users per course over the period).

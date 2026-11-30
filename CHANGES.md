@@ -1,6 +1,6 @@
 # Changelog
 
-## Next: Course progress and User access reports (in progress)
+## 1.1.0 (2026-11-30): Course progress and User access reports
 
 - H1: two new datasets, refreshed nightly with the others: Course progress (one row per active enrolment, with
   progress, last access and a risk score) and People and profile fields (one row per account, plus every standard
@@ -19,6 +19,7 @@
 - H5: the User access report: one row per account with name and email, profile field columns, courses, account
   created, last access (Never logged in), days since access and an At risk or Not at risk label; at risk rows tinted
   red; filtered by status as well; At risk, Never logged in and Active in the last 30 days above the table.
+- H6: on the large test site both reports open in 0.24 to 0.52 seconds with filters, templates and sorting.
 
 ## 1.0.5 (2026-11-29): review fixes
 

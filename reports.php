@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Reports workspace: ten ready reports, all read from the plugin's own tables.
+ * Reports workspace: twelve ready reports, all read from the plugin's own tables.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}

@@ -11,10 +11,11 @@ shows one health score for the site, and fixes what it finds.
   automatically.
 - **Frameworks:** NIST CSF 2.0, GDPR and FERPA controls mapped to the checks, with an evidence export
   (PDF and CSV). See [docs/frameworks.md](docs/frameworks.md).
-- **Ten reports** on activity, logins, completion, enrolments, storage, plugins, SCORM and site load,
-  read from the plugin's own tables so they open in under a second on large sites.
+- **Twelve reports** on activity, logins, completion, enrolments, storage, plugins, SCORM and site load, plus
+  Course progress with a risk score and User access, filtered by any profile field and saved as templates. They read
+  the plugin's own tables, so they open in under a second on large sites.
 
-Version 1.0.5. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.1.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -24,7 +25,7 @@ Version 1.0.5. Built on Completion Doctor 0.2.3. Nothing is sent outside your si
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.0.5.zip`.
+1. Download `local_chronifycompliance-1.1.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
@@ -50,7 +51,7 @@ without the Site administration tabs.
 | SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |
 | Security and Compliance | Security findings by group, guided fixes, Moodle's own security checks |
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
-| Reports | The ten reports, each with filters, a chart and CSV, Excel or PDF export; Active users adds recent completions and the completion and engagement distributions |
+| Reports | Twelve reports in a Report menu, each with filters and CSV, Excel or PDF export. Active users adds recent completions and the completion and engagement distributions. Course progress and User access follow people: filters for courses or categories, search and any standard or custom profile field, a risk score, and filter templates each administrator saves for themselves |
 | Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
 
 The plugin has its own look, the same on every theme: a side menu with counts of critical problems, a header that states
@@ -74,7 +75,7 @@ Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 ## Data layer
 
 Pages, reports and checks never read the large Moodle tables (logs, SCORM tracking, files) while a page loads.
-Six datasets copy and summarise them into the plugin's own tables in the background:
+Eight datasets copy and summarise them into the plugin's own tables in the background:
 
 | Dataset | Source | Fills |
 | --- | --- | --- |
@@ -84,6 +85,8 @@ Six datasets copy and summarise them into the plugin's own tables in the backgro
 | Plugins | plugin settings and activities | add-ons, where they are used and how often |
 | SCORM | SCORM tracking | attempts and statuses per activity |
 | Tasks | task log | runs, failures and time per task and day |
+| Course progress | enrolments, activity completion, course completion and course access | one row per learner and course with progress, last access and the risk score |
+| People and profile fields | accounts and profile fields | one row per account with access dates and courses, plus every standard and custom profile field value for filtering |
 
 - **Incremental and batched:** each refresh reads only new source rows, in batches. Each batch and the new read
   position are saved in one transaction, so an interrupted refresh goes on without duplicates.
@@ -93,6 +96,12 @@ Six datasets copy and summarise them into the plugin's own tables in the backgro
 
 Measured on a test site with 100,000 users, 312 courses and 10 million log rows: a full load of all six
 datasets takes 33 seconds of work, and every report opens in 0.2 to 0.6 seconds.
+
+**Risk score.** Course progress scores each enrolment from 0 to 100: days since the learner last opened the course
+(40 points, in full at 30 days), how far behind the expected pace to the course end date (30, in full at 50% behind),
+never started (20) and no activity for 14 days (10). Bands: Medium from 40, High from 70. User access marks people
+at risk who never logged in or have not logged in for 30 days. Every number is a setting: *Site administration >
+Plugins > Local plugins > Chronify.Compliance > Risk score*.
 
 The data the plugin keeps and for how long: [docs/data-retention.md](docs/data-retention.md).
 
@@ -145,7 +154,8 @@ role if others should see or fix things.
 
 *Site administration > Plugins > Local plugins > Chronify.Compliance*: scanning, re-checks after course
 changes, SCORM analysis limits and speed targets, site check thresholds, link checks, data refresh window and
-pace, load control, display and notifications, and per check enable and severity settings.
+pace, load control, display and notifications, plugin colors, the risk score, and per check enable and severity
+settings.
 
 ## CLI
 

@@ -28,8 +28,10 @@ through each change and show it before anything is saved.
 **Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, so you can see which controls Moodle
 meets today and export the evidence as PDF or CSV. Controls that live outside Moodle are marked as such.
 
-**Ten reports** on active users, course activity, completion rates, inactive courses, enrolments, storage, plugin
-usage, SCORM, logins and site load. They read the plugin's own summary tables, so they open in under a second even
+**Twelve reports** on active users, course progress, user access, course activity, completion rates, inactive
+courses, enrolments, storage, plugin usage, SCORM, logins and site load. Course progress gives each learner a risk
+score of stalling; both reports about people filter by any standard or custom profile field, and each administrator
+can save filters as templates. They read the plugin's own summary tables, so they open in under a second even
 on sites with millions of log rows.
 
 **Built for large sites.** Installing starts no heavy work. Scans and data refreshes run in the background, in a
@@ -68,7 +70,7 @@ Moodle 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Maria
 | `screenshots/04-scorm-panel.png` | SCORM analysis: what the package reports and the settings that match |
 | `screenshots/05-security.png` | Security findings by group, with guided setup for each fix |
 | `screenshots/06-frameworks.png` | NIST CSF 2.0 controls, met or not, with the checks behind each |
-| `screenshots/07-reports.png` | Course activity, one of ten reports, with export to CSV, Excel and PDF |
+| `screenshots/07-reports.png` | Course activity, one of twelve reports, with export to CSV, Excel and PDF |
 | `screenshots/08-data-refresh.png` | When each dataset was refreshed, with Refresh now and Pause |
 | `screenshots/09-mobile-dashboard.png` | Every screen works on a phone |
 
