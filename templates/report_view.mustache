@@ -23,7 +23,7 @@
     {
         "reports": [{"name": "Active users", "active": true, "url": "#"}],
         "id": "activeusers", "name": "Active users", "description": "How many people use the site.",
-        "dataage": "", "actionurl": "#", "hascontrols": true, "period": 30,
+        "dataage": "", "actionurl": "#", "hascontrols": true, "people": null, "period": 30,
         "periods": [{"label": "7 days", "active": false, "url": "#"}, {"label": "30 days", "active": true, "url": "#"}],
         "hasfilters": true,
         "filters": [{"name": "category", "label": "Category", "options": [{"value": 0, "label": "All",
@@ -109,6 +109,7 @@
                         {{/hasfilters}}
                     </div>
                 {{/hascontrols}}
+                {{#people}}{{> local_chronifycompliance/report_people_filters }}{{/people}}
 
                 <div class="lcc-figures" data-region="report-headlines">
                     {{#headlines}}

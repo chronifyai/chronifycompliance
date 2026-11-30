@@ -540,5 +540,23 @@
         <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_template" COMMENT="Filter templates of the reports about people, private to the administrator who saved them.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who saved it; only they see it."/>
+        <FIELD NAME="report" TYPE="char" LENGTH="30" NOTNULL="true" SEQUENCE="false" COMMENT="Report id."/>
+        <FIELD NAME="name" TYPE="char" LENGTH="60" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="filters" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Filters, JSON."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userreportname" UNIQUE="true" FIELDS="userid, report, name"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

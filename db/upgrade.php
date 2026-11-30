@@ -316,5 +316,14 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112911, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026112913) {
+        // Filter templates of the reports about people.
+        $dbman = $DB->get_manager();
+        if (!$dbman->table_exists('local_chronifycompliance_template')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_template');
+        }
+        upgrade_plugin_savepoint(true, 2026112913, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

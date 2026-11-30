@@ -9,6 +9,9 @@
   points and thresholds of the four parts, the Medium and High bands, and the days without access that make someone
   at risk in User access. Defaults: 40 points full at 30 days, 30 points full at 50% behind, 20, 10 after 14 days;
   Medium from 40, High from 70; at risk after 30 days.
+- H3: the filter bar of the reports about people (search, show by course or category, profile fields, status, Run
+  report) and filter templates: Save as template asks for a name and lists the filters saved; templates are private
+  to each administrator, shown as chips, applied with a click and deleted after a confirmation.
 
 ## 1.0.5 (2026-11-29): review fixes
 

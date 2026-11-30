@@ -702,6 +702,214 @@ a.lcd-tile:focus {
 .lcc-fill-light {
     background: var(--lcc-line-2);
 }
+/* Filter bar of the reports about people. */
+.lcc-pfilters {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    margin-bottom: 18px;
+}
+.lcc-pfilters-form {
+    padding: 18px 20px 12px;
+}
+.lcc-pfilters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+.lcc-pfilters-row > * {
+    min-width: 0;
+}
+.lcc-pfilters-search {
+    flex: 2 1 240px;
+}
+.lcc-pfilters-list {
+    flex: 1 1 240px;
+}
+.lcc-pfilters-row .lcc-filter-label,
+.lcc-pfilters-showby legend {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: var(--lcc-muted);
+    float: none;
+    width: auto;
+}
+.lcc-pfilters-showby {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.lcc-seg-radio {
+    position: relative;
+}
+.lcc-seg-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.lcc-app .lcc-seg-radio .lcc-seg-item {
+    margin: 0;
+    cursor: pointer;
+}
+.lcc-app .lcc-seg-input + .lcc-seg-item {
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .lcc-seg-input:first-child + .lcc-seg-item {
+    border-left: 0;
+}
+.lcc-app .lcc-seg-input:checked + .lcc-seg-item {
+    background: var(--lcc-ink);
+    color: var(--lcc-surface);
+    font-weight: 600;
+}
+.lcc-app .lcc-seg-input:focus-visible + .lcc-seg-item {
+    outline: 3px solid var(--lcc-lime-dot);
+    outline-offset: 2px;
+}
+.lcc-app .lcc-pfilters-run {
+    min-height: 44px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.lcc-pfilters-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 14px;
+}
+.lcc-pfilters-fields > .lcc-filter-label {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-pfield {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--lcc-line);
+    padding: 4px 6px 4px 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+.lcc-app .lcc-pfield-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.lcc-pfield select {
+    min-width: 160px;
+}
+.lcc-app .lcc-pfield-remove {
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    text-decoration: none;
+    color: var(--lcc-muted);
+}
+.lcc-pfield-add {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.lcc-app .lcc-pfield-add select {
+    border: 1px dashed var(--lcc-ink);
+    font-weight: 600;
+    font-size: 13px;
+    width: auto;
+}
+.lcc-templates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--lcc-line-2);
+    background: var(--lcc-ground);
+}
+.lcc-templates > .lcc-filter-label {
+    font-size: 13px;
+    color: var(--lcc-muted);
+    margin-right: 4px;
+}
+.lcc-templates-none {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-template {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    font-size: 13px;
+}
+.lcc-template.is-active {
+    background: var(--lcc-lime-soft);
+    border-color: var(--lcc-ink);
+    font-weight: 600;
+}
+.lcc-app .lcc-template a {
+    padding: 5px 4px 5px 10px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+}
+.lcc-app .lcc-template-delete {
+    margin: 0;
+}
+.lcc-app .lcc-template-delete .btn {
+    padding: 2px 8px;
+    color: var(--lcc-muted);
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1;
+}
+.lcc-template-save {
+    margin-left: auto;
+}
+.lcc-template-save > summary {
+    list-style: none;
+}
+.lcc-template-save > summary::-webkit-details-marker {
+    display: none;
+}
+.lcc-template-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    max-width: 480px;
+}
+.lcc-template-form label {
+    font-weight: 600;
+    margin: 0;
+}
+.lcc-template-help {
+    margin: 0;
+    font-size: 12px;
+    color: var(--lcc-muted);
+}
+.lcc-template-saved dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 14px;
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+.lcc-template-saved dt {
+    font-weight: 400;
+    color: var(--lcc-muted);
+}
+.lcc-template-saved dd {
+    margin: 0;
+}
+.lcc-template-saved .lcc-mono {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+
 /* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */
 .lcc-invite {
     display: flex;

@@ -21,6 +21,7 @@ use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\report\filters;
+use local_chronifycompliance\report\profile_fields;
 use local_chronifycompliance\report\report_registry;
 use local_chronifycompliance\reportbuilder\local\systemreports\report_table;
 use moodle_url;
@@ -94,7 +95,7 @@ class report_view implements \core\output\named_templatable, \renderable {
         $filters = [];
         $periods = [];
         if (in_array('period', $offered, true)) {
-            $params = ['report' => $report->get_id()] + $this->filters->to_array();
+            $params = ['report' => $report->get_id()] + $this->filters->to_params();
             foreach (filters::PERIODS as $days) {
                 $label = $days === 365 ? get_string('reports:period:year', $component)
                     : get_string('reports:period:short', $component, $days);
@@ -111,6 +112,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             $filters[] = ['name' => 'category', 'label' => get_string('category'), 'options' => $options];
         }
 
+        $people = in_array('people', $offered, true) ? $this->export_people_filters($report, $url) : null;
+
         $dataset = dataset_registry::get_dataset($report->get_dataset());
         $canrefresh = has_capability('local/chronifycompliance:runscan', $context);
         $data = [
@@ -124,7 +127,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             'periods' => $periods,
             'filters' => $filters,
             'hasfilters' => (bool) $filters,
-            'hascontrols' => $periods || $filters,
+            'hascontrols' => ($periods || $filters) && !$people,
+            'people' => $people,
             'ready' => $report->is_ready(),
         ];
         $invite = invitation::for_page('reports', new moodle_url('https://chronifyai.com'));
@@ -143,12 +147,12 @@ class report_view implements \core\output\named_templatable, \renderable {
             $component,
             '',
             0,
-            ['report' => $report->get_id()] + $this->filters->to_array()
+            ['report' => $report->get_id(), 'filters' => json_encode($this->filters->to_array())]
         );
         $exports = [];
         $download = new moodle_url('/reportbuilder/download.php', [
             'id' => $table->get_report_persistent()->get('id'),
-            'parameters' => json_encode(['report' => $report->get_id()] + $this->filters->to_array()),
+            'parameters' => json_encode(['report' => $report->get_id(), 'filters' => json_encode($this->filters->to_array())]),
         ]);
         foreach (['csv', 'excel', 'pdf'] as $format) {
             $exports[] = ['label' => get_string('dataformat', 'dataformat_' . $format),
@@ -163,6 +167,135 @@ class report_view implements \core\output\named_templatable, \renderable {
             'table' => $table->output(),
             'showtable' => $report->show_table(),
             'extras' => $report->get_extras($this->filters),
+        ];
+    }
+
+    /**
+     * Filter bar of the reports about people: search, course or category, profile fields, status, and templates.
+     *
+     * @param \local_chronifycompliance\report\base_report $report
+     * @param moodle_url $url
+     * @return array
+     */
+    private function export_people_filters(\local_chronifycompliance\report\base_report $report, moodle_url $url): array {
+        global $DB, $USER;
+        $component = 'local_chronifycompliance';
+        $f = $this->filters;
+        $offered = $report->get_filters();
+        $base = ['report' => $report->get_id()];
+        $pass = \local_chronifycompliance\data\dataset::get_complete_pass('people');
+
+        $courses = [];
+        if (in_array('courses', $offered, true)) {
+            $records = $DB->get_records_select_menu('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname');
+            foreach ($records as $id => $name) {
+                $courses[] = ['value' => $id, 'label' => format_string($name, true, ['context' => \context_system::instance()]),
+                    'selected' => in_array((int) $id, $f->courses, true)];
+            }
+        }
+        $categories = [];
+        foreach (\core_course_category::make_categories_list() as $id => $name) {
+            $categories[] = ['value' => $id, 'label' => $name, 'selected' => in_array((int) $id, $f->categories, true)];
+        }
+
+        $known = profile_fields::get_fields();
+        $active = [];
+        foreach ($f->profile as $key => $values) {
+            $options = [];
+            foreach (profile_fields::get_values($key, $pass) as $value => $label) {
+                $options[] = ['value' => $value, 'label' => $label, 'selected' => in_array((string) $value, $values, true)];
+            }
+            foreach ($values as $value) {
+                if (!in_array($value, array_column($options, 'value'), true)) {
+                    $options[] = ['value' => $value, 'label' => s($value), 'selected' => true];
+                }
+            }
+            $params = $f->to_params();
+            $remove = new moodle_url($url, $base + $params + ['removefield' => $key]);
+            $active[] = ['key' => $key, 'label' => $known[$key]['label'], 'options' => $options,
+                'removeurl' => $remove->out(false)];
+        }
+        $groups = [];
+        foreach ([profile_fields::STANDARD, profile_fields::CUSTOM] as $group) {
+            $fields = [];
+            foreach ($known as $key => $field) {
+                if ($field['group'] === $group && !isset($f->profile[$key])) {
+                    $fields[] = ['key' => $key, 'label' => $field['label']];
+                }
+            }
+            if ($fields) {
+                $groups[] = ['label' => get_string('filters:fields:' . $group, $component), 'fields' => $fields];
+            }
+        }
+
+        $statuses = [];
+        if (in_array('status', $offered, true)) {
+            foreach (array_merge([''], \local_chronifycompliance\report\filters::STATUSES) as $status) {
+                $statuses[] = ['value' => $status, 'selected' => $status === $f->status,
+                    'label' => get_string('filters:status:' . ($status ?: 'all'), $component)];
+            }
+        }
+
+        $templates = [];
+        foreach (\local_chronifycompliance\report\template_store::get_templates((int) $USER->id, $report->get_id()) as $t) {
+            $applied = \local_chronifycompliance\report\filters::from_array($t->filters + ['period' => $f->period]);
+            $templates[] = [
+                'id' => $t->id,
+                'name' => s($t->name),
+                'url' => (new moodle_url($url, $base + $applied->to_params()))->out(false),
+                'active' => \local_chronifycompliance\report\template_store::matches($t, $f),
+            ];
+        }
+
+        $short = function (array $labels) use ($component): string {
+            $labels = array_values($labels);
+            if (count($labels) <= 2) {
+                return implode(', ', $labels);
+            }
+            return get_string('filters:andmore', $component, (object) ['first' => implode(', ', array_slice($labels, 0, 2)),
+                'more' => count($labels) - 2]);
+        };
+        $summary = [];
+        if ($courses || $f->showby === 'category') {
+            $summary[] = ['label' => get_string('filters:showby', $component),
+                'value' => get_string('filters:showby:' . $f->showby, $component)];
+            $chosen = $f->showby === 'course' ? array_filter($courses, fn($c) => $c['selected'])
+                : array_filter($categories, fn($c) => $c['selected']);
+            $summary[] = ['label' => get_string($f->showby === 'course' ? 'filters:courses' : 'filters:categories', $component),
+                'value' => $chosen ? $short(array_column($chosen, 'label')) : get_string('reports:all', $component)];
+        }
+        foreach ($active as $field) {
+            $chosen = array_filter($field['options'], fn($o) => $o['selected']);
+            $summary[] = ['label' => $field['label'],
+                'value' => $chosen ? $short(array_column($chosen, 'label')) : get_string('filters:anyvalue', $component)];
+        }
+        if ($f->search !== '') {
+            $summary[] = ['label' => get_string('filters:search', $component), 'value' => s($f->search)];
+        }
+        if ($f->status !== '') {
+            $summary[] = ['label' => get_string('filters:status', $component),
+                'value' => get_string('filters:status:' . $f->status, $component)];
+        }
+
+        return [
+            'summary' => $summary,
+            'search' => $f->search,
+            'bycourse' => $f->showby === 'course',
+            'showcourses' => (bool) $courses,
+            'courses' => $courses,
+            'categories' => $categories,
+            'fields' => $active,
+            'hasfields' => (bool) $active,
+            'fieldgroups' => $groups,
+            'canadd' => (bool) $groups,
+            'statuses' => $statuses,
+            'hasstatus' => (bool) $statuses,
+            'period' => $f->period,
+            'templates' => $templates,
+            'hastemplates' => (bool) $templates,
+            'filtersjson' => json_encode($f->get_people_filters()),
+            'sesskey' => sesskey(),
+            'reportid' => $report->get_id(),
         ];
     }
 

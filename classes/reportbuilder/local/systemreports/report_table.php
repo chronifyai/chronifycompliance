@@ -40,7 +40,8 @@ class report_table extends system_report {
         if (!$report) {
             throw new \moodle_exception('reports:unknown', 'local_chronifycompliance');
         }
-        $filters = filters::from_array([
+        $json = $this->get_parameter('filters', '', PARAM_RAW);
+        $filters = $json !== '' ? filters::from_array((array) json_decode($json, true)) : filters::from_array([
             'period' => $this->get_parameter('period', filters::DEFAULT_PERIOD, PARAM_INT),
             'category' => $this->get_parameter('category', 0, PARAM_INT),
             'course' => $this->get_parameter('course', 0, PARAM_INT),

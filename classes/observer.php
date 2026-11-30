@@ -105,6 +105,7 @@ class observer {
             foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
                 $dataset->delete_user($userid);
             }
+            $DB->delete_records(\local_chronifycompliance\report\template_store::TABLE, ['userid' => $userid]);
         });
     }
 }

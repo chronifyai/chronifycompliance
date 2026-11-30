@@ -24,6 +24,7 @@
 
 use local_chronifycompliance\output\report_view;
 use local_chronifycompliance\report\filters;
+use local_chronifycompliance\report\template_store;
 
 require(__DIR__ . '/../../config.php');
 
@@ -35,15 +36,57 @@ require_login(null, false);
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
 $reportid = optional_param('report', '', PARAM_ALPHA);
-$filters = filters::from_array([
-    'period' => optional_param('period', filters::DEFAULT_PERIOD, PARAM_INT),
-    'category' => optional_param('category', 0, PARAM_INT),
-    'course' => optional_param('course', 0, PARAM_INT),
-]);
+$action = optional_param('action', '', PARAM_ALPHA);
+$filters = filters::from_request();
 $view = new report_view($reportid, $filters);
+$report = $view->get_report();
+$back = new moodle_url('/local/chronifycompliance/reports.php', ['report' => $report->get_id()]);
+
+// Filter templates: save and delete, for the administrator's own templates only.
+if ($action === 'savetemplate') {
+    require_sesskey();
+    $saved = filters::from_array((array) json_decode(required_param('filtersjson', PARAM_RAW), true)
+        + ['period' => $filters->period]);
+    try {
+        template_store::save((int) $USER->id, $report->get_id(), required_param('name', PARAM_TEXT), $saved);
+        redirect(
+            new moodle_url($back, $saved->to_params()),
+            get_string('templates:savedmessage', 'local_chronifycompliance'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    } catch (moodle_exception $e) {
+        redirect(new moodle_url($back, $saved->to_params()), $e->getMessage(), null, \core\output\notification::NOTIFY_ERROR);
+    }
+}
+if ($action === 'deletetemplate') {
+    require_sesskey();
+    $template = template_store::get_template(required_param('template', PARAM_INT), (int) $USER->id);
+    if ($template && !optional_param('confirm', 0, PARAM_BOOL)) {
+        $PAGE->set_url($back);
+        echo $OUTPUT->header();
+        echo $OUTPUT->confirm(
+            get_string('templates:delete:question', 'local_chronifycompliance', s($template->name)),
+            new moodle_url($back, ['action' => 'deletetemplate', 'template' => $template->id, 'confirm' => 1,
+                'sesskey' => sesskey()]),
+            $back
+        );
+        echo $OUTPUT->footer();
+        die();
+    }
+    if ($template) {
+        template_store::delete((int) $template->id, (int) $USER->id);
+    }
+    redirect(
+        $back,
+        get_string('templates:deletedmessage', 'local_chronifycompliance'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
 $PAGE->set_url(new moodle_url(
     '/local/chronifycompliance/reports.php',
-    ['report' => $view->get_report()->get_id()] + $filters->to_array()
+    ['report' => $report->get_id()] + $filters->to_params()
 ));
 $PAGE->set_title($view->get_report()->get_name());
 

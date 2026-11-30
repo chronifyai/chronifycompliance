@@ -63,7 +63,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
         'local_chronifycompliance_progress'];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
-    private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield'];
+    private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
+        'local_chronifycompliance_template'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -147,6 +148,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'field' => 'privacy:metadata:userfield:field',
             'value' => 'privacy:metadata:userfield:value',
         ], 'privacy:metadata:userfield');
+        $collection->add_database_table('local_chronifycompliance_template', [
+            'userid' => 'privacy:metadata:template:userid',
+            'name' => 'privacy:metadata:template:name',
+            'filters' => 'privacy:metadata:template:filters',
+            'timecreated' => 'privacy:metadata:template:timecreated',
+        ], 'privacy:metadata:template');
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         foreach (\local_chronifycompliance\output\invitation::KEYS as $key) {
             $collection->add_user_preference(
@@ -280,6 +287,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
+                'templates' => [],
             ];
 
             $days = $DB->get_records(
@@ -340,6 +348,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     foreach ($fields as $field) {
                         $data['profilefields'][] = ['field' => $field->field, 'value' => $field->value];
                     }
+                }
+                $templates = $DB->get_records('local_chronifycompliance_template', ['userid' => $userid], 'report, name');
+                foreach ($templates as $template) {
+                    $data['templates'][] = [
+                        'report' => $template->report,
+                        'name' => $template->name,
+                        'filters' => $template->filters,
+                        'timecreated' => transform::datetime($template->timecreated),
+                    ];
                 }
             }
 
