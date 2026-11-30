@@ -299,5 +299,11 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112906, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026112910) {
+        // The Completion note was removed; its dismissal dates are no longer used.
+        $DB->delete_records('user_preferences', ['name' => 'local_chronifycompliance_invite_completion']);
+        upgrade_plugin_savepoint(true, 2026112910, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

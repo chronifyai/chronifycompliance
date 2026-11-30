@@ -3,7 +3,7 @@
 One free Moodle plugin that checks course completion, SCORM, content, security and framework controls,
 shows one health score for the site, and fixes what it finds.
 
-- **59 checks in four packs:** Completion (17), SCORM and content (12), Site and performance (10) and
+- **59 checks in four packs:** Completion (17), Content (12, SCORM included), Site and performance (10) and
   Security (20). Every check, what it means and how to fix it: [docs/checks.md](docs/checks.md).
 - **One health score** from 0 to 100, with a score per pack and a weekly trend.
 - **Fixes with preview and undo.** One click fixes for course settings, guided fixes for security settings.
@@ -14,7 +14,7 @@ shows one health score for the site, and fixes what it finds.
 - **Ten reports** on activity, logins, completion, enrolments, storage, plugins, SCORM and site load,
   read from the plugin's own tables so they open in under a second on large sites.
 
-Version 1.0.4. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.0.5. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ Version 1.0.4. Built on Completion Doctor 0.2.3. Nothing is sent outside your si
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.0.4.zip`.
+1. Download `local_chronifycompliance-1.0.5.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
@@ -69,7 +69,7 @@ Every screen meets WCAG 2.1 AA and works on a 360 px phone: [docs/accessibility.
 Per pack: 100, minus 10 per critical, 3 per warning and 0.5 per info finding (open findings of enabled
 checks; ignored findings count half), never below 0. Site wide, Completion and SCORM findings count per 100
 audited courses. The overall score is the weighted average of the packs you use: Security 35, Completion 30,
-Site 20, SCORM and content 15. Healthy from 80, needs attention from 50, at risk below.
+Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 
 ## Data layer
 

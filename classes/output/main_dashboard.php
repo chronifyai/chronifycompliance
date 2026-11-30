@@ -379,6 +379,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $rows = [];
         foreach (frameworks_view::get_chosen() as $id => $framework) {
             $counts = \local_chronifycompliance\framework\result_store::get_summary($id)['counts'];
+            // Controls outside Moodle are left out: the plugin can neither check nor fix them.
+            unset($counts[\local_chronifycompliance\framework\evaluator::OUTSIDE]);
             $total = array_sum($counts);
             if (!$total) {
                 continue;

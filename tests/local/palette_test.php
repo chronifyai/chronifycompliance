@@ -44,6 +44,7 @@ final class palette_test extends \advanced_testcase {
         $lime = palette::from_hex('#C6F432');
         $this->assertSame('#c6f432', $lime['--lcc-lime']);
         $this->assertSame('#0d1117', $lime['--lcc-lime-on'], 'Ink text on lime');
+        $this->assertSame('#79941e', $lime['--lcc-lime-dot'], 'The logo dot, darkened to show on white, as in the stylesheet');
 
         $this->assertNull(palette::from_hex('blue'));
         $this->assertSame(palette::from_hex('#fe6'), palette::from_hex('#ffee66'));

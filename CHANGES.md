@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.5 (2026-11-29): review fixes
+
+- The logo reads Chronify.Compliance in every color setting: the dot is a period in the accent color, with no box.
+- The side menu is 10% wider.
+- The SCORM and content pack is now called Content.
+- Header buttons line up with the top of the title on every screen.
+- Reports: the line above the title reads Reports only.
+- Frameworks: controls outside Moodle are no longer listed on the page, on Overview or in the PDF and CSV export;
+  totals count Moodle controls only. The Kanonik note is now a panel under the summary.
+- The Kanonik, Ask.ChronifyAI and expert review notes share one panel: heading, one line, a button and Hide for 30 days.
+  The Reports link now reads Try Ask.ChronifyAI.
+- Completion no longer shows the Tricky SCORM or completion setup note.
+- Overview: the right column is wider, so Frameworks and the trend have room.
+
 ## 1.0.4 (2026-11-29): plugin colors
 
 - New setting Plugin colors: Chronify colors (default), Match my theme, or Custom color. Only the accent changes; red,

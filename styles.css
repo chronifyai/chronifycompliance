@@ -320,6 +320,7 @@ a.lcd-tile:focus {
     --lcc-rule: #b9bec5;
     --lcc-lime: #c6f432;
     --lcc-lime-on: #0d1117;
+    --lcc-lime-dot: #79941e;
     --lcc-lime-soft: #eef7d2;
     --lcc-lime-tint: #f4fadf;
     --lcc-green: #2f6b00;
@@ -336,6 +337,7 @@ a.lcd-tile:focus {
 .lcc-app.lcc-colors-detect {
     --lcc-lime: #0d1117;
     --lcc-lime-on: #fff;
+    --lcc-lime-dot: #0d1117;
     --lcc-lime-soft: #eceef1;
     --lcc-lime-tint: #f4f5f7;
 }
@@ -415,9 +417,9 @@ a.lcd-tile:focus {
 }
 /* Side menu. */
 .lcc-side {
-    flex: 1 1 200px;
+    flex: 1 1 220px;
     min-width: 0;
-    max-width: 232px;
+    max-width: 255px;
     background: var(--lcc-surface);
     border-right: 1px solid var(--lcc-line);
     padding: 22px 0;
@@ -438,9 +440,8 @@ a.lcd-tile:focus {
     letter-spacing: -.01em;
 }
 .lcc-brand-dot {
-    background: var(--lcc-lime);
-    color: var(--lcc-lime-on);
-    padding: 0 1px;
+    color: var(--lcc-lime-dot);
+    font-weight: 900;
 }
 .lcc-brand-meta,
 .lcc-side-foot {
@@ -501,6 +502,9 @@ a.lcd-tile:focus {
 }
 
 @media (max-width: 799.98px) {
+    .lcc-head > .lcc-head-actions {
+        margin-top: 0;
+    }
     .lcc-side {
         max-width: none;
         flex-basis: 100%;
@@ -538,8 +542,12 @@ a.lcd-tile:focus {
     padding: 26px 36px 22px;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 16px 32px;
+}
+/* Actions line up with the top of the title, below the kicker. */
+.lcc-head > .lcc-head-actions {
+    margin-top: 24px;
 }
 .lcc-head-text {
     flex: 1 1 360px;
@@ -694,6 +702,55 @@ a.lcd-tile:focus {
 .lcc-fill-light {
     background: var(--lcc-line-2);
 }
+/* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */
+.lcc-invite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    border-left: 4px solid var(--lcc-lime-dot);
+    padding: 20px 24px;
+    margin: 0 0 18px;
+}
+.lcc-invite-text {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+.lcc-app .lcc-invite-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.lcc-invite-body {
+    margin: 0;
+    color: var(--lcc-ink-2);
+    max-width: 70ch;
+}
+.lcc-invite-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+.lcc-app .lcc-invite-hide {
+    padding: 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-aside .lcc-invite {
+    margin: 0;
+    padding: 18px 20px;
+}
+.lcc-aside .lcc-invite-text {
+    flex-basis: 100%;
+}
+.lcc-aside .lcc-invite-title {
+    font-size: 16px;
+}
+
 /* Bootstrap pieces inside the plugin, restyled so any theme looks the same. */
 .lcc-app .card {
     background: var(--lcc-surface);
@@ -1043,6 +1100,10 @@ a.lcd-tile:focus {
     align-items: flex-end;
     gap: 16px 40px;
 }
+.lcc-scoreband-top > .lcc-head-actions {
+    align-self: flex-start;
+    margin-top: 0;
+}
 .lcc-score-figure {
     display: flex;
     align-items: flex-end;
@@ -1197,7 +1258,7 @@ a.lcd-tile:focus {
     flex: 1;
 }
 .lcc-queue {
-    flex: 999 1 520px;
+    flex: 2 1 520px;
     min-width: 0;
     padding: 24px 36px 32px;
     display: flex;
@@ -1283,7 +1344,7 @@ a.lcd-tile:focus {
     }
 }
 .lcc-aside {
-    flex: 1 1 280px;
+    flex: 1 1 340px;
     min-width: 0;
     background: #f6f7f8;
     border-left: 1px solid var(--lcc-line);

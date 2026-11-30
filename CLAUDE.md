@@ -18,7 +18,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Reserved tables | `connect` and `fixplan` are created in step A7 but nothing writes to them yet |
 | Fix it for me | A button with no action for now |
 | Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |
-| Health score weights | Config in code (Security 35, Completion 30, Site 20, SCORM and content 15), tuned later |
+| Health score weights | Config in code (Security 35, Completion 30, Site 20, Content 15), tuned later |
 | Vulnerability list | Ships in the plugin, rebuilt by a repo script before each release |
 | Access (2026-11-27) | Site administrators only: capabilities have no archetypes. Teacher access comes later |
 

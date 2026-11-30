@@ -46,7 +46,7 @@ abstract class scorm_check extends course_check {
     }
 
     /**
-     * SCORM checks belong to the SCORM and content pack.
+     * SCORM checks belong to the Content pack.
      *
      * @return string
      */

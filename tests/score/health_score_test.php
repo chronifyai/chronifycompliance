@@ -51,7 +51,7 @@ final class health_score_test extends \advanced_testcase {
     }
 
     /**
-     * Pinned course scores of the demo scenarios: overall, Completion pack, SCORM and content pack.
+     * Pinned course scores of the demo scenarios: overall, Completion pack, Content pack.
      *
      * A change here means the checks or the formula changed: update it on purpose.
      */

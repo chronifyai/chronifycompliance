@@ -29,7 +29,7 @@ use local_chronifycompliance\check\check_registry;
 final class evidence_export {
     /** @var string[] CSV columns. */
     public const COLUMNS = ['framework', 'version', 'revision', 'group', 'control', 'title', 'status', 'evidence', 'covers',
-        'outside', 'evaluated'];
+        'evaluated'];
 
     /** @var framework Framework. */
     private framework $framework;
@@ -69,6 +69,10 @@ final class evidence_export {
         $checks = check_registry::get_checks();
         $rows = [];
         foreach ($this->framework->controls as $control) {
+            if ($control->is_outside()) {
+                // The export covers what Moodle can show; controls outside Moodle are left out.
+                continue;
+            }
             $result = $this->results[$control->id] ?? ['status' => evaluator::NOT_CHECKED, 'checks' => []];
             $evidence = [];
             foreach ($result['checks'] ?? [] as $checkid => $state) {
@@ -89,7 +93,6 @@ final class evidence_export {
                 'status' => get_string('framework:status:' . $result['status'], $component),
                 'evidence' => implode('; ', $evidence),
                 'covers' => $control->note,
-                'outside' => $control->outside,
                 'evaluated' => !empty($result['timeevaluated']) ? userdate(
                     (int) $result['timeevaluated'],
                     get_string('strftimedatetimeshort', 'langconfig')
@@ -111,7 +114,9 @@ final class evidence_export {
         $summary = result_store::get_summary($this->framework->id);
         $counts = [];
         foreach (evaluator::STATUSES as $status) {
-            $counts[] = get_string('framework:status:' . $status, $component) . ': ' . $summary['counts'][$status];
+            if ($status !== evaluator::OUTSIDE) {
+                $counts[] = get_string('framework:status:' . $status, $component) . ': ' . $summary['counts'][$status];
+            }
         }
         return [
             get_string('export:site', $component) => format_string($SITE->fullname, true, ['context' => $context])
@@ -177,8 +182,7 @@ final class evidence_export {
         $pdf->writeHTML($html);
 
         $rows = $this->get_rows();
-        $checked = array_filter($rows, fn($r) => $r['outside'] === '');
-        $outside = array_filter($rows, fn($r) => $r['outside'] !== '');
+        $checked = $rows;
         $head = '<tr style="background-color:#eeeeee"><th width="14%"><b>' . $e(get_string('frameworks:col:control', $component))
             . '</b></th><th width="38%"><b>' . $e(get_string('frameworks:col:asks', $component))
             . '</b></th><th width="13%"><b>' . $e(get_string('frameworks:col:status', $component))
@@ -191,19 +195,6 @@ final class evidence_export {
                     . ($row['covers'] !== '' ? '<br><i>' . $e($row['covers']) . '</i>' : '') . '</td><td width="13%">'
                     . $e($row['status']) . '</td><td width="35%">' . str_replace('; ', '<br>', $e($row['evidence']))
                     . '</td></tr>';
-            }
-            $pdf->writeHTML($html . '</table>');
-        }
-        if ($outside) {
-            $html = '<h2 style="font-size:12pt">' . $e(get_string('frameworks:outside', $component, count($outside))) . '</h2>';
-            $html .= '<p>' . $e(get_string('frameworks:outside:help', $component)) . '</p>';
-            $html .= '<table border="0.3" cellpadding="3"><thead><tr style="background-color:#eeeeee"><th width="14%"><b>'
-                . $e(get_string('frameworks:col:control', $component)) . '</b></th><th width="43%"><b>'
-                . $e(get_string('frameworks:col:asks', $component)) . '</b></th><th width="43%"><b>'
-                . $e(get_string('frameworks:col:why', $component)) . '</b></th></tr></thead>';
-            foreach ($outside as $row) {
-                $html .= '<tr nobr="true"><td width="14%">' . $e($row['control']) . '</td><td width="43%">' . $e($row['title'])
-                    . '</td><td width="43%">' . $e($row['outside']) . '</td></tr>';
             }
             $pdf->writeHTML($html . '</table>');
         }

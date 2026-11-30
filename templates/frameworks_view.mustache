@@ -18,14 +18,14 @@
     @template local_chronifycompliance/frameworks_view
 
     Frameworks view: framework tabs, summary and scope line, the controls checked in Moodle with their status and
-    evidence, then the controls outside Moodle.
+    evidence. Controls outside Moodle are left out; the Kanonik panel points to where they are covered.
 
     Example context (json):
     {
         "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
         "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
         "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
-        "summary": "Moodle controls: 10 met, 4 partly met, 2 not met. 90 controls are outside Moodle.",
+        "summary": "Moodle controls: 10 met, 4 partly met, 2 not met.",
         "scope": "Moodle controls checked against NIST CSF 2.0.", "review": "Mapping reviewed by A. Reviewer on 2026-12-01.",
         "source": "https://www.nist.gov/cyberframework", "evaluated": "Evaluated 2:14 AM today.",
         "sorts": [{"label": "Status", "active": true, "url": "#"}],
@@ -33,8 +33,6 @@
             "status": "partly", "statuslabel": "Partly met", "pillclass": "lcd-pill lcd-pill-warning", "note": "What is covered.",
             "evidence": [{"name": "Weak password policy", "url": "#", "state": "fail", "statelabel": "Problem found",
             "problem": true}]}],
-        "hasoutside": true, "outsidecount": 1, "outside": [{"id": "GV.OC-01", "title": "Mission is understood",
-            "group": "Govern", "outside": "Set by leadership."}],
         "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null,
         "headline": "NIST CSF 2.0: 10 of 106 controls met inside Moodle", "barlabel": "Summary",
         "bar": [{"fill": "ink", "value": 10, "key": "met", "label": "10 met"}]
@@ -87,6 +85,7 @@
             <p class="mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
             <p class="mb-0 text-muted">{{review}}</p>
         </div>
+        {{{invitation}}}
 
         {{#hasrows}}
             <div class="d-flex justify-content-end small mb-1">
@@ -127,32 +126,8 @@
             </div>
         {{/hasrows}}
 
-        {{#hasoutside}}
-            <details class="mb-3" data-region="framework-outside">
-                <summary>{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</summary>
-                <p class="small text-muted mt-2">{{#str}}frameworks:outside:help, local_chronifycompliance{{/str}}</p>
-                <div class="table-responsive" tabindex="0">
-                <table class="table table-sm">
-                    <caption class="lcd-visually-hidden">{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">{{#str}}frameworks:col:control, local_chronifycompliance{{/str}}</th>
-                            <th scope="col">{{#str}}frameworks:col:asks, local_chronifycompliance{{/str}}</th>
-                            <th scope="col">{{#str}}frameworks:col:why, local_chronifycompliance{{/str}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{#outside}}
-                            <tr data-control="{{id}}"><th scope="row" class="text-nowrap small">{{id}}</th><td class="small">{{title}}</td><td class="small text-muted">{{outside}}</td></tr>
-                        {{/outside}}
-                    </tbody>
-                </table>
-                </div>
-            </details>
-        {{/hasoutside}}
 
         <p class="small text-muted mb-0">{{#str}}export:help, local_chronifycompliance{{/str}}</p>
-        {{{invitation}}}
         </div>
     {{/hasframeworks}}
 </div>

@@ -5,7 +5,7 @@
     "version": "2.0",
     "revision": "2",
     "source": "https://www.nist.gov/cyberframework",
-    "scope": "Moodle controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are marked Outside Moodle and need your own evidence.",
+    "scope": "Moodle controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are outside Moodle, are not listed here and need your own evidence.",
     "review": {
         "reviewer": "",
         "date": "",

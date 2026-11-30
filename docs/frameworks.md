@@ -78,7 +78,7 @@ when any course has an open problem, and the evidence records how many courses.
 | Partly met | Some pass, some do not (rule `all` only) |
 | Not met | None pass |
 | Not checked yet | No linked check gave evidence |
-| Outside Moodle | The control has no checks, only `outside` |
+| Outside Moodle | The control has no checks, only `outside`. Kept in the mapping files for reviewers, but not shown on the Frameworks page, on Overview or in the PDF and CSV evidence export: the plugin can neither check nor fix them, and the Kanonik panel points to where they are covered. |
 
 ## When results are made
 

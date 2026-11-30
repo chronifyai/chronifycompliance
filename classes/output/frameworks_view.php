@@ -149,10 +149,13 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         $order = array_flip(evaluator::STATUSES);
         $counts = array_fill_keys(evaluator::STATUSES, 0);
         $rows = [];
-        $outside = [];
         $time = 0;
         $position = 0;
         foreach ($framework->controls as $control) {
+            if ($control->is_outside()) {
+                // The page shows what Moodle can show; Kanonik covers the controls outside Moodle.
+                continue;
+            }
             $result = $results[$control->id] ?? ['status' => evaluator::NOT_CHECKED, 'checks' => []];
             $time = max($time, (int) ($result['timeevaluated'] ?? 0));
             $status = $result['status'];
@@ -166,7 +169,6 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 'statuslabel' => get_string('framework:status:' . $status, $component),
                 'pillclass' => 'lcd-pill ' . self::PILLS[$status],
                 'note' => $control->note,
-                'outside' => $control->outside,
                 'evidence' => [],
                 'position' => $position++,
             ];
@@ -182,11 +184,7 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                     'problem' => in_array($state['state'], ['fail', 'ignored'], true),
                 ];
             }
-            if ($status === evaluator::OUTSIDE) {
-                $outside[] = $row;
-            } else {
-                $rows[] = $row;
-            }
+            $rows[] = $row;
         }
         if ($this->sort === 'status') {
             usort($rows, fn($a, $b) => [$order[$a['status']], $a['position']] <=> [$order[$b['status']], $b['position']]);
@@ -197,7 +195,6 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             'met' => $counts[evaluator::MET],
             'partly' => $counts[evaluator::PARTLY],
             'notmet' => $counts[evaluator::NOT_MET],
-            'outside' => $counts[evaluator::OUTSIDE],
         ]);
         if ($counts[evaluator::NOT_CHECKED]) {
             $summary .= ' ' . get_string('frameworks:summarynotchecked', $component, $counts[evaluator::NOT_CHECKED]);
@@ -216,7 +213,7 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         $bar = [];
         foreach (
             [evaluator::MET => 'ink', evaluator::PARTLY => 'warn', evaluator::NOT_MET => 'crit',
-                evaluator::NOT_CHECKED => 'grey', evaluator::OUTSIDE => 'light'] as $key => $fill
+                evaluator::NOT_CHECKED => 'grey'] as $key => $fill
         ) {
             $bar[] = ['fill' => $fill, 'value' => $counts[$key], 'key' => $key,
                 'label' => get_string('frameworks:legend:' . $key, $component, $counts[$key])];
@@ -239,9 +236,6 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             'sorts' => $sorts,
             'rows' => $rows,
             'hasrows' => (bool) $rows,
-            'outside' => $outside,
-            'outsidecount' => count($outside),
-            'hasoutside' => (bool) $outside,
             'exportpdfurl' => (new moodle_url(
                 '/local/chronifycompliance/frameworkexport.php',
                 ['fw' => $framework->id, 'format' => 'pdf']

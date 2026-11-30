@@ -50,7 +50,7 @@ abstract class base_check {
 
     /** @var string Pack of the course completion checks. */
     public const PACK_COMPLETION = 'completion';
-    /** @var string Pack of the SCORM and content checks. */
+    /** @var string Pack of the Content checks (SCORM included). */
     public const PACK_SCORM = 'scorm';
     /** @var string Pack of the security checks. */
     public const PACK_SECURITY = 'security';

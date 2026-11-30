@@ -31,7 +31,7 @@ use renderer_base;
  */
 class invitation implements \core\output\named_templatable, \renderable {
     /** @var string[] Invitation keys; each has a user preference for its dismissal. */
-    public const KEYS = ['dashboard', 'completion', 'security', 'reports'];
+    public const KEYS = ['dashboard', 'security', 'reports'];
     /** @var int Seconds an invitation stays hidden after it was dismissed. */
     public const DISMISS_FOR = 30 * DAYSECS;
 
@@ -109,6 +109,7 @@ class invitation implements \core\output\named_templatable, \renderable {
         return [
             'key' => $this->key,
             'preference' => self::preference($this->key),
+            'title' => get_string('invite:' . $this->key . ':title', 'local_chronifycompliance'),
             'message' => get_string('invite:' . $this->key, 'local_chronifycompliance'),
             'linktext' => get_string('invite:' . $this->key . ':link', 'local_chronifycompliance'),
             'url' => $this->url->out(false),
