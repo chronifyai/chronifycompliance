@@ -16,15 +16,16 @@
 
 namespace local_chronifycompliance\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(palette::class)]
 /**
  * Plugin colours: Chronify, the theme's or a custom one, always readable and never mistaken for a warning.
  *
  * @package    local_chronifycompliance
+ * @category   test
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\local\palette
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(palette::class)]
 final class palette_test extends \advanced_testcase {
     /**
      * Colours are read, the label colour is the readable one, and the shades are pale.
