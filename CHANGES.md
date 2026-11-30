@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-11-29): report picker
+
+- Reports: choose a report from the Report menu next to Export, instead of the list on the left, so the report uses
+  the full width.
+- The period is a row of buttons (7 days, 30 days, 90 days, 1 year) that apply at once.
+
 ## 1.0.1 (2026-11-29): own space and visual style
 
 - The plugin is its own space: Compliance in Moodle's top menu for site administrators, no Site administration tabs

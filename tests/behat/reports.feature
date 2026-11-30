@@ -13,7 +13,7 @@ Feature: Administrators read ready reports from the plugin's own data
   Scenario: Before the first load the report says so
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/reports.php"
-    Then I should see "Active users" in the "[data-region='report-list']" "css_element"
+    Then I should see "Active users" in the "[data-region='report-picker']" "css_element"
     And I should see "First load in progress."
 
   Scenario: Read the Active users report, filter the period and export it
@@ -23,9 +23,8 @@ Feature: Administrators read ready reports from the plugin's own data
     Then I should see "Active in the last 7 days" in the "[data-region='report-headlines']" "css_element"
     And I should see "Recent completions" in the "[data-region='report-extras']" "css_element"
     And I should see "Engagement distribution" in the "[data-region='report-extras']" "css_element"
-    When I set the field "Period" to "Last 7 days"
-    And I press "Apply"
-    Then the field "Period" matches value "Last 7 days"
+    When I click on "7 days" "link" in the "[data-region='report-period']" "css_element"
+    Then I should see "7 days" in the "[data-region='report-period'] [aria-current]" "css_element"
     And following "Comma separated values (.csv)" should download between "50" and "100000" bytes
     And following "Microsoft Excel (.xlsx)" should download between "1000" and "1000000" bytes
     And following "Portable Document Format (.pdf)" should download between "1000" and "1000000" bytes
@@ -38,6 +37,7 @@ Feature: Administrators read ready reports from the plugin's own data
     And I log in as "admin"
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
     When I visit "/local/chronifycompliance/reports.php"
+    And I click on "#lcc-report-picker" "css_element"
     And I click on "<report>" "link" in the "[data-region='report-list']" "css_element"
     Then I should see "<report>" in the ".lcc-head" "css_element"
     And I should see "<headline>" in the "[data-region='report-headlines']" "css_element"

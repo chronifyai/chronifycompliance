@@ -87,18 +87,20 @@ class report_view implements \core\output\named_templatable, \renderable {
         $list = [];
         foreach (report_registry::get_reports() as $id => $item) {
             $list[] = ['name' => $item->get_name(), 'active' => $id === $report->get_id(),
-                'url' => (new moodle_url($url, ['report' => $id]))->out(false)];
+                'url' => (new moodle_url($url, ['report' => $id, 'period' => $this->filters->period]))->out(false)];
         }
 
         $offered = $report->get_filters();
         $filters = [];
+        $periods = [];
         if (in_array('period', $offered, true)) {
-            $options = [];
+            $params = ['report' => $report->get_id()] + $this->filters->to_array();
             foreach (filters::PERIODS as $days) {
-                $options[] = ['value' => $days, 'label' => get_string('reports:period:days', $component, $days),
-                    'selected' => $days === $this->filters->period];
+                $label = $days === 365 ? get_string('reports:period:year', $component)
+                    : get_string('reports:period:short', $component, $days);
+                $periods[] = ['label' => $label, 'active' => $days === $this->filters->period,
+                    'url' => (new moodle_url($url, ['period' => $days] + $params))->out(false)];
             }
-            $filters[] = ['name' => 'period', 'label' => get_string('reports:period', $component), 'options' => $options];
         }
         if (in_array('category', $offered, true)) {
             $all = !$this->filters->categoryid;
@@ -113,14 +115,16 @@ class report_view implements \core\output\named_templatable, \renderable {
         $canrefresh = has_capability('local/chronifycompliance:runscan', $context);
         $data = [
             'reports' => $list,
-            'reportcount' => count($list),
             'id' => $report->get_id(),
             'name' => $report->get_name(),
             'description' => $report->get_description(),
             'dataage' => $output->render(new data_age($report->get_dataset(), null, $canrefresh)),
             'actionurl' => $url->out(false),
+            'period' => $this->filters->period,
+            'periods' => $periods,
             'filters' => $filters,
             'hasfilters' => (bool) $filters,
+            'hascontrols' => $periods || $filters,
             'ready' => $report->is_ready(),
         ];
         $invite = invitation::for_page('reports', new moodle_url('https://chronifyai.com'));

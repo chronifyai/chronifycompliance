@@ -17,14 +17,16 @@
 {{!
     @template local_chronifycompliance/report_view
 
-    Reports workspace: list of reports, then the open report in the common layout.
+    Reports workspace: the open report, a picker for the others next to Export, and the period as a segmented control.
 
     Example context (json):
     {
-        "reports": [{"name": "Active users", "active": true, "url": "#"}], "reportcount": 1,
+        "reports": [{"name": "Active users", "active": true, "url": "#"}],
         "id": "activeusers", "name": "Active users", "description": "How many people use the site.",
-        "dataage": "", "actionurl": "#", "hasfilters": true,
-        "filters": [{"name": "period", "label": "Period", "options": [{"value": 30, "label": "Last 30 days",
+        "dataage": "", "actionurl": "#", "hascontrols": true, "period": 30,
+        "periods": [{"label": "7 days", "active": false, "url": "#"}, {"label": "30 days", "active": true, "url": "#"}],
+        "hasfilters": true,
+        "filters": [{"name": "category", "label": "Category", "options": [{"value": 0, "label": "All",
             "selected": true}]}],
         "ready": true, "hasprogress": false, "progress": 0,
         "exports": [{"label": "CSV", "url": "#"}], "headlines": [{"label": "Daily active", "value": "412"}], "chart": "", "table": "", "invitation": null,
@@ -39,8 +41,19 @@
             <p class="lcc-head-note">{{description}}</p>
             {{{dataage}}}
         </div>
-        {{#ready}}
-            <div class="lcc-head-actions">
+        <div class="lcc-head-actions">
+            <div class="dropdown" data-region="report-picker">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="lcc-report-picker"
+                    data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="lcc-picker-label">{{#str}}reports:choose, local_chronifycompliance{{/str}}</span> {{name}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-picker" data-region="report-list">
+                    {{#reports}}
+                        <a class="dropdown-item{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a>
+                    {{/reports}}
+                </div>
+            </div>
+            {{#ready}}
                 <div class="dropdown" data-region="report-export">
                     <button class="btn btn-secondary dropdown-toggle" type="button" id="lcc-report-export"
                         data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -50,18 +63,10 @@
                         {{#exports}}<a class="dropdown-item" href="{{url}}">{{label}}</a>{{/exports}}
                     </div>
                 </div>
-            </div>
-        {{/ready}}
+            {{/ready}}
+        </div>
     </header>
     <div class="lcc-reports">
-        <nav class="lcc-subnav" aria-label="{{#str}}reports:list, local_chronifycompliance{{/str}}">
-            <p class="lcc-kicker">{{#str}}reports:count, local_chronifycompliance, {{reportcount}}{{/str}}</p>
-            <ul data-region="report-list">
-                {{#reports}}
-                    <li><a class="lcc-subnav-link{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a></li>
-                {{/reports}}
-            </ul>
-        </nav>
         <div class="lcc-body lcc-report" data-region="report">
             {{^ready}}
                 <div class="alert alert-info" data-region="first-load">
@@ -76,20 +81,32 @@
             {{/ready}}
 
             {{#ready}}
-                {{#hasfilters}}
-                    <form method="get" action="{{actionurl}}" class="lcc-filters" data-region="report-filters">
-                        <input type="hidden" name="report" value="{{id}}">
-                        {{#filters}}
-                            <div>
-                                <label class="lcc-filter-label" for="lcc-filter-{{name}}">{{label}}</label>
-                                <select class="form-select custom-select" name="{{name}}" id="lcc-filter-{{name}}">
-                                    {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
-                                </select>
+                {{#hascontrols}}
+                    <div class="lcc-filters" data-region="report-filters">
+                        {{#periods.0}}
+                            <div class="lcc-seg" role="group" aria-label="{{#str}}reports:period, local_chronifycompliance{{/str}}" data-region="report-period">
+                                {{#periods}}
+                                    <a class="lcc-seg-item{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>
+                                {{/periods}}
                             </div>
-                        {{/filters}}
-                        <button type="submit" class="btn btn-secondary">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button>
-                    </form>
-                {{/hasfilters}}
+                        {{/periods.0}}
+                        {{#hasfilters}}
+                            <form method="get" action="{{actionurl}}" class="lcc-filters-form">
+                                <input type="hidden" name="report" value="{{id}}">
+                                <input type="hidden" name="period" value="{{period}}">
+                                {{#filters}}
+                                    <div>
+                                        <label class="lcc-filter-label" for="lcc-filter-{{name}}">{{label}}</label>
+                                        <select class="form-select custom-select" name="{{name}}" id="lcc-filter-{{name}}">
+                                            {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
+                                        </select>
+                                    </div>
+                                {{/filters}}
+                                <button type="submit" class="btn btn-secondary">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button>
+                            </form>
+                        {{/hasfilters}}
+                    </div>
+                {{/hascontrols}}
 
                 <div class="lcc-figures" data-region="report-headlines">
                     {{#headlines}}

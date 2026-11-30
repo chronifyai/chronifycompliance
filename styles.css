@@ -1641,64 +1641,68 @@ a.lcd-tile:focus {
 /* Reports. */
 .lcc-reports {
     display: flex;
-    flex-wrap: wrap;
     flex: 1;
 }
-.lcc-subnav {
-    flex: 1 1 190px;
+.lcc-report {
+    flex: 1 1 auto;
     min-width: 0;
-    max-width: 220px;
-    background: var(--lcc-surface);
-    border-right: 1px solid var(--lcc-line);
-    padding: 18px 0;
-    font-size: 14px;
 }
-.lcc-subnav .lcc-kicker {
-    padding: 0 16px;
+.lcc-picker-label {
+    font-weight: 400;
+    color: var(--lcc-muted);
 }
-.lcc-subnav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.lcc-app [data-region="report-list"] {
+    max-height: 70vh;
+    overflow-y: auto;
 }
-.lcc-app .lcc-subnav-link {
-    display: block;
-    padding: 10px 16px;
-    text-decoration: none;
-    color: var(--lcc-ink-2);
+.lcc-app .dropdown-menu {
+    border-radius: 0;
+    border-color: var(--lcc-line);
 }
-.lcc-app .lcc-subnav-link:hover {
+.lcc-app .dropdown-item:hover,
+.lcc-app .dropdown-item:focus {
     background: var(--lcc-ground);
-}
-.lcc-app .lcc-subnav-link.is-active {
-    font-weight: 600;
     color: var(--lcc-ink);
+}
+.lcc-app .dropdown-item.active,
+.lcc-app .dropdown-item:active {
     background: var(--lcc-lime-soft);
+    color: var(--lcc-ink);
+    font-weight: 600;
     box-shadow: inset 3px 0 0 var(--lcc-ink);
 }
-.lcc-report {
-    flex: 999 1 520px;
-    min-width: 0;
+.lcc-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--lcc-ink);
+    background: var(--lcc-surface);
 }
-
-@media (max-width: 799.98px) {
-    .lcc-subnav {
-        max-width: none;
-        flex-basis: 100%;
-        border-right: 0;
-        border-bottom: 1px solid var(--lcc-line);
-        padding: 10px 0;
-    }
-    .lcc-subnav ul {
-        display: flex;
-        overflow-x: auto;
-    }
-    .lcc-app .lcc-subnav-link {
-        white-space: nowrap;
-    }
-    .lcc-app .lcc-subnav-link.is-active {
-        box-shadow: inset 0 -3px 0 var(--lcc-ink);
-    }
+.lcc-app .lcc-seg-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 14px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .lcc-seg-item:first-child {
+    border-left: 0;
+}
+.lcc-app .lcc-seg-item:hover {
+    background: var(--lcc-ground);
+}
+.lcc-app .lcc-seg-item.is-active {
+    background: var(--lcc-ink);
+    color: var(--lcc-surface);
+    font-weight: 600;
+}
+.lcc-filters-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
 }
 .lcc-filters {
     display: flex;
@@ -1961,8 +1965,7 @@ a.lcd-tile:focus {
 }
 .lcc-app,
 .lcc-side-list,
-.lcc-app .lcc-side-link,
-.lcc-subnav ul {
+.lcc-app .lcc-side-link {
     position: relative;
 }
 .lcc-main > *,
