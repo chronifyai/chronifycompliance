@@ -1022,9 +1022,15 @@ a.lcd-tile:focus {
     align-items: center;
     gap: 8px 16px;
 }
-.lcc-app .reportbuilder-wrapper .table-dynamic > div:first-child {
+/* Every block in the table area takes the full width: the table, and the Reset table preferences line Moodle adds
+   above it after a sort (when it was the first block, the table shrank and the footer moved beside it). */
+.lcc-app .reportbuilder-wrapper .table-dynamic > div {
     flex: 0 0 100%;
     min-width: 0;
+}
+.lcc-app .reportbuilder-wrapper .table-dynamic > .resettable {
+    text-align: right;
+    font-size: 13px;
 }
 .lcc-app .reportbuilder-wrapper .table-dynamic > .dataformatselector {
     margin: 0;
@@ -3112,4 +3118,22 @@ a.lcd-tile:focus {
     text-transform: uppercase;
     color: #2f6b00;
     background: var(--lcc-lime-tint, #f4fadf);
+}
+
+/* Every sortable column shows that it sorts: a neutral up and down arrow until it is the sorted column, which shows
+   Moodle's own arrow for the direction. The arrow is decoration; the link already says "Sort by ...". */
+.lcc-app table thead th:not(:has(> .icon)) > a[data-sortable]::after {
+    content: "\2195" / "";
+    margin-left: 4px;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--lcc-muted, #4a4f57);
+    opacity: .7;
+}
+.lcc-app table thead th > a[data-sortable] {
+    white-space: nowrap;
+}
+.lcc-app table thead th > .icon {
+    margin: 0 0 0 2px;
+    color: var(--lcc-ink, #0d1117);
 }
