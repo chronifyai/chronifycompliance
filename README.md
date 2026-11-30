@@ -14,7 +14,7 @@ shows one health score for the site, and fixes what it finds.
 - **Ten reports** on activity, logins, completion, enrolments, storage, plugins, SCORM and site load,
   read from the plugin's own tables so they open in under a second on large sites.
 
-Version 1.0.3. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.0.4. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ Version 1.0.3. Built on Completion Doctor 0.2.3. Nothing is sent outside your si
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.0.3.zip`.
+1. Download `local_chronifycompliance-1.0.4.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
@@ -56,6 +56,11 @@ without the Site administration tabs.
 The plugin has its own look, the same on every theme: a side menu with counts of critical problems, a header that states
 the finding, ink on light grey, lime only for what raises the score and red-orange only for what costs points. Its
 typefaces (Geist and Geist Mono, SIL Open Font License) ship in `fonts/`, so no browser loads fonts from elsewhere.
+
+The accent is Chronify lime by default. Under Site administration > Plugins > Local plugins > Chronify.Compliance >
+General, Plugin colors can instead match the theme (its brand color setting, or the color of its main button when the
+theme has no such setting) or use a custom color. Red, amber and green keep their meaning in every choice: a color
+close to red or orange is replaced by ink, and any color is adjusted so its text stays readable (WCAG AA).
 
 Every screen meets WCAG 2.1 AA and works on a 360 px phone: [docs/accessibility.md](docs/accessibility.md).
 

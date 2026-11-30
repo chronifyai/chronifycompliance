@@ -111,8 +111,15 @@ class page {
      * @return string
      */
     public static function open(string $active): string {
-        global $OUTPUT;
-        return \html_writer::start_div('lcc-app', ['data-region' => 'lcc-app'])
+        global $OUTPUT, $PAGE;
+        $vars = palette::for_page();
+        $class = 'lcc-app';
+        if (!$vars && palette::get_mode() === palette::MODE_THEME) {
+            // The theme sets its colour only in its stylesheet: the browser reads it.
+            $class .= ' lcc-colors-detect';
+            $PAGE->requires->js_call_amd('local_chronifycompliance/colors', 'init');
+        }
+        return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
             . $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active))
             . \html_writer::start_div('lcc-main');
     }

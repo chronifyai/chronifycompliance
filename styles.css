@@ -319,6 +319,7 @@ a.lcd-tile:focus {
     --lcc-line-2: #e3e5e9;
     --lcc-rule: #b9bec5;
     --lcc-lime: #c6f432;
+    --lcc-lime-on: #0d1117;
     --lcc-lime-soft: #eef7d2;
     --lcc-lime-tint: #f4fadf;
     --lcc-green: #2f6b00;
@@ -330,6 +331,13 @@ a.lcd-tile:focus {
     --lcc-font: "Chronify Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --lcc-mono: "Chronify Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     background: var(--lcc-ground);
+}
+/* Match my theme: neutral until the browser has read the theme's colour, so lime never flashes. */
+.lcc-app.lcc-colors-detect {
+    --lcc-lime: #0d1117;
+    --lcc-lime-on: #fff;
+    --lcc-lime-soft: #eceef1;
+    --lcc-lime-tint: #f4f5f7;
 }
 /* Moodle's own page header and drawers give way to the plugin's frame. */
 .local-chronifycompliance-app #page-header,
@@ -431,6 +439,7 @@ a.lcd-tile:focus {
 }
 .lcc-brand-dot {
     background: var(--lcc-lime);
+    color: var(--lcc-lime-on);
     padding: 0 1px;
 }
 .lcc-brand-meta,
@@ -775,13 +784,14 @@ a.lcd-tile:focus {
 .lcc-app .btn.lcc-btn-lime {
     background: var(--lcc-lime);
     border: 1px solid var(--lcc-ink);
-    color: var(--lcc-ink);
+    color: var(--lcc-lime-on);
     font-weight: 700;
 }
 .lcc-app .btn-lime:hover,
 .lcc-app .btn.lcc-btn-lime:hover {
-    background: #b5e21f;
-    color: var(--lcc-ink);
+    background: var(--lcc-lime);
+    color: var(--lcc-lime-on);
+    box-shadow: inset 0 0 0 40px rgba(13, 17, 23, .08);
 }
 .lcc-app .btn[aria-disabled="true"],
 .lcc-app .btn:disabled {

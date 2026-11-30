@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 (2026-11-29): plugin colors
+
+- New setting Plugin colors: Chronify colors (default), Match my theme, or Custom color. Only the accent changes; red,
+  amber and green keep their meaning. Colors close to red or orange become ink, and every color is adjusted for
+  readable text.
+
 ## 1.0.3 (2026-11-29): Reports match the design
 
 - Active users leads with the last full day ("1,284 people used the site on Friday, 27 November"), shows each figure's

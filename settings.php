@@ -84,6 +84,35 @@ if ($hassiteconfig) {
     $settings = new admin_settingpage('local_chronifycompliance', new lang_string('settings:general', $component));
     if ($ADMIN->fulltree) {
         $settings->add(new admin_setting_heading(
+            "{$component}/colorsheading",
+            new lang_string('settings:colors', $component),
+            ''
+        ));
+        $settings->add(new admin_setting_configselect(
+            "{$component}/colors",
+            new lang_string('settings:colors:mode', $component),
+            new lang_string('settings:colors:mode_desc', $component),
+            \local_chronifycompliance\local\palette::MODE_CHRONIFY,
+            [
+                \local_chronifycompliance\local\palette::MODE_CHRONIFY => new lang_string('settings:colors:chronify', $component),
+                \local_chronifycompliance\local\palette::MODE_THEME => new lang_string('settings:colors:theme', $component),
+                \local_chronifycompliance\local\palette::MODE_CUSTOM => new lang_string('settings:colors:custom', $component),
+            ]
+        ));
+        $settings->add(new admin_setting_configcolourpicker(
+            "{$component}/customcolor",
+            new lang_string('settings:colors:customcolor', $component),
+            new lang_string('settings:colors:customcolor_desc', $component),
+            '#c6f432'
+        ));
+        $settings->hide_if(
+            "{$component}/customcolor",
+            "{$component}/colors",
+            'neq',
+            \local_chronifycompliance\local\palette::MODE_CUSTOM
+        );
+
+        $settings->add(new admin_setting_heading(
             "{$component}/scanheading",
             new lang_string('settings:scanning', $component),
             ''
