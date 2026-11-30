@@ -58,6 +58,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_audit' => ['usermodified'],
         'local_chronifycompliance_link' => ['usermodified'],
         'local_chronifycompliance_fixplan' => ['appliedby', 'usermodified'],
+        'local_chronifycompliance_expert' => ['userid', 'usermodified'],
     ];
     /** @var string[] Data layer tables about a learner's own activity, keyed by user id and course id. */
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
@@ -85,6 +86,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'timeignored' => 'privacy:metadata:finding:timeignored',
             'usermodified' => 'privacy:metadata:usermodified',
         ], 'privacy:metadata:finding');
+        $collection->add_database_table('local_chronifycompliance_expert', [
+            'userid' => 'privacy:metadata:expert:userid',
+            'usermodified' => 'privacy:metadata:usermodified',
+            'checkid' => 'privacy:metadata:expert:checkid',
+            'timecreated' => 'privacy:metadata:expert:timecreated',
+        ], 'privacy:metadata:expert');
         $collection->add_database_table('local_chronifycompliance_fixlog', [
             'userid' => 'privacy:metadata:fixlog:userid',
             'undoneby' => 'privacy:metadata:fixlog:undoneby',
@@ -161,11 +168,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 'privacy:metadata:preference:invite'
             );
         }
+        $collection->add_user_preference(
+            \local_chronifycompliance\fixhelp\progress::PREFERENCE,
+            'privacy:metadata:preference:fixhelp'
+        );
         return $collection;
     }
 
     /**
-     * Export the user's preferences: when each invitation was dismissed.
+     * Export the user's preferences: when each invitation was dismissed, and the guided fix steps they ticked.
      *
      * @param int $userid
      */
@@ -181,6 +192,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     get_string('privacy:metadata:preference:invite', 'local_chronifycompliance')
                 );
             }
+        }
+        $progress = get_user_preferences(\local_chronifycompliance\fixhelp\progress::PREFERENCE, null, $userid);
+        if ($progress) {
+            writer::export_user_preference(
+                'local_chronifycompliance',
+                \local_chronifycompliance\fixhelp\progress::PREFERENCE,
+                $progress,
+                get_string('privacy:metadata:preference:fixhelp', 'local_chronifycompliance')
+            );
         }
     }
 
@@ -287,7 +307,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
-                'templates' => [],
+                'templates' => [], 'expertrequests' => [],
             ];
 
             $days = $DB->get_records(
@@ -390,6 +410,19 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     'timecreated' => transform::datetime($log->timecreated),
                     'undonebyyou' => transform::yesno($log->undoneby == $userid),
                     'timeundone' => $log->timeundone ? transform::datetime($log->timeundone) : null,
+                ];
+            }
+
+            $requests = $DB->get_records(
+                'local_chronifycompliance_expert',
+                ['courseid' => $courseid, 'userid' => $userid],
+                'id',
+                'id, checkid, timecreated'
+            );
+            foreach ($requests as $request) {
+                $data['expertrequests'][] = [
+                    'check' => $request->checkid,
+                    'timecreated' => transform::datetime($request->timecreated),
                 ];
             }
 

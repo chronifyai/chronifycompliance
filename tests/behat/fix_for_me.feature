@@ -1,8 +1,8 @@
 @local @local_chronifycompliance @javascript
-Feature: Fix it for me and Fix all criticals show where the expert service will be, and send nothing yet
-  In order to know that expert help is coming
+Feature: Fix all criticals asks the experts about every critical problem
+  In order to get help with all critical problems at once
   As an administrator
-  I need the buttons in their places, reachable with the keyboard, saying they are not available yet
+  I need an email to the experts that lists them, which I read and send myself
 
   Background:
     Given the following config values are set as admin:
@@ -10,11 +10,11 @@ Feature: Fix it for me and Fix all criticals show where the expert service will 
       | enabled_coresecurity | 0     | local_chronifycompliance |
     And the Chronify.Compliance demo site problem "exposedfiles" exists
 
-  Scenario: Fix all criticals says it is coming and stays on the page
+  Scenario: Fix all criticals opens Ask an expert with the critical problems ticked
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/index.php"
     Then "Fix all criticals" "button" should exist in the "[data-region='score']" "css_element"
-    And the "aria-disabled" attribute of "Fix all criticals" "button" should contain "true"
     When I click on "Fix all criticals" "button"
-    Then I should see "Coming soon: Sebale experts will apply these fixes for you." in the "[data-region='score']" "css_element"
-    And I should see "Do these first" in the "[data-region='top-actions']" "css_element"
+    Then I should see "Ask ChronifyAI Experts to fix this" in the ".lcc-drawer" "css_element"
+    And the field with xpath "//div[contains(@class,'lcc-drawer')]//input[@data-fh-problem]" matches value "1"
+    And I should see "hello@chronifyai.com" in the ".lcc-drawer" "css_element"

@@ -28,7 +28,7 @@
         "cmurl": "https://example.com/mod/quiz/view.php?id=4", "editurl": "https://example.com/course/modedit.php?update=4",
         "scormurl": null, "canfix": true, "guidedurl": null, "canignore": true, "canreopen": false, "fixlogid": null,
         "ignorereason": null, "timeignored": null, "mainfix": true, "mainundo": false, "mainreopen": false,
-        "mainscorm": false, "mainsetup": false, "fixforme": null, "menuedit": true, "menuscorm": false, "coreref": null
+        "mainscorm": false, "mainsetup": false, "fixforme": null, "menufixforme": null, "asked": null, "menuedit": true, "menuscorm": false, "coreref": null
     }
 }}
 <div class="local-chronifycompliance-finding lcc-finding" data-region="finding" data-findingid="{{id}}">
@@ -36,6 +36,7 @@
     <div class="lcc-finding-text">
         <h4 class="lcc-finding-title">{{message}}</h4>
         <p class="lcc-finding-where lcc-mono">{{checkname}}{{#cmname}} · {{#cmurl}}<a href="{{cmurl}}">{{cmname}}</a>{{/cmurl}}{{^cmurl}}{{cmname}}{{/cmurl}}{{/cmname}}</p>
+        {{#asked}}<p class="lcc-finding-asked lcc-mono" data-region="asked">{{asked}}</p>{{/asked}}
         {{#ignorereason}}
             <p class="lcc-finding-note">{{#str}}report:ignoredbecause, local_chronifycompliance, {{ignorereason}}{{/str}}</p>
         {{/ignorereason}}
@@ -79,7 +80,15 @@
                 {{/canignore}}
                 {{#menuedit}}<a class="dropdown-item" href="{{editurl}}">{{#str}}report:editsettings, local_chronifycompliance{{/str}}</a>{{/menuedit}}
                 {{#menuscorm}}<a class="dropdown-item" href="{{scormurl}}">{{#str}}report:scormpanel, local_chronifycompliance{{/str}}</a>{{/menuscorm}}
+                {{#menufixforme}}<a class="dropdown-item" href="#" role="button" data-action="cc-fixforme" data-findingid="{{findingid}}" data-contextid="{{contextid}}" aria-haspopup="dialog">{{#str}}dashboard:fixforme, local_chronifycompliance{{/str}}</a>{{/menufixforme}}
             </div>
         </div>
     </div>
 </div>
+{{#menufixforme}}
+{{#js}}
+    require(['local_chronifycompliance/fix_help'], function(fixHelp) {
+        fixHelp.init();
+    });
+{{/js}}
+{{/menufixforme}}

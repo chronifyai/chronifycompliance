@@ -145,6 +145,9 @@ class cleanup extends \core\task\scheduled_task {
         // State of datasets that no longer exist (removed in a newer plugin version).
         $counts['refreshstates'] = $this->delete_unknown_dataset_states();
 
+        // Expert requests about findings that are gone, and requests older than a year.
+        $counts['expert'] = \local_chronifycompliance\fixhelp\expert::cleanup();
+
         // Rows of deleted courses (normally removed by the course_deleted observer).
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',

@@ -30,6 +30,7 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `people` | Account created, last access and number of courses per account | Last complete pass only. Deleted users: at once |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
+| `expert` | Requests the administrator sent to the experts from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |
 

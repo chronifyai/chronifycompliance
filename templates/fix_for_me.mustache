@@ -17,21 +17,17 @@
 {{!
     @template local_chronifycompliance/fix_for_me
 
-    Placeholder for Fix it for me and Fix all criticals: a button that can be focused and pressed, says the service
-    is coming, and sends nothing.
+    Fix it for me: opens the panel with a guided fix and Ask an expert for one finding.
 
     Example context (json):
     {
-        "uniqid": "x1", "label": "Fix it for me", "classes": "btn-outline-secondary btn-sm"
+        "label": "Fix it for me", "classes": "btn-outline-secondary btn-sm", "findingid": 7, "contextid": 1, "view": null, "scope": null
     }
 }}
-<span class="lcc-fixforme d-inline-block">
-    <button type="button" class="btn {{classes}}" data-action="cc-fixforme" aria-disabled="true"
-        aria-describedby="lcc-fixforme-{{uniqid}}">{{label}}</button>
-    <span id="lcc-fixforme-{{uniqid}}" class="small text-muted d-none ms-1" data-region="fixforme-note" role="status">{{#str}}dashboard:fixforme:soon, local_chronifycompliance{{/str}}</span>
-</span>
+<button type="button" class="btn {{classes}} lcc-fixforme" data-action="cc-fixforme" data-findingid="{{findingid}}"
+    data-contextid="{{contextid}}"{{#view}} data-view="{{view}}"{{/view}}{{#scope}} data-scope="{{scope}}"{{/scope}} aria-haspopup="dialog">{{label}}</button>
 {{#js}}
-    require(['local_chronifycompliance/page_components'], function(components) {
-        components.init();
+    require(['local_chronifycompliance/fix_help'], function(fixHelp) {
+        fixHelp.init();
     });
 {{/js}}

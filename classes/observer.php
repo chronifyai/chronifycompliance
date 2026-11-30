@@ -84,6 +84,7 @@ class observer {
             fix_log::delete_course($courseid);
             link_store::delete_course($courseid);
             link_scan::delete_course($courseid);
+            $DB->delete_records('local_chronifycompliance_expert', ['courseid' => $courseid]);
             foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
                 $dataset->delete_course($courseid);
             }

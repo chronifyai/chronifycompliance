@@ -98,12 +98,14 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['hasactions'] = (bool) $data['actions'];
         $data['frameworks'] = $this->export_frameworks();
         $data['hasframeworks'] = (bool) $data['frameworks'];
-        // Fix all criticals: placeholder for the expert service, shown when there is a critical problem.
+        // Fix all criticals: Ask an expert about every open critical problem.
         $criticals = array_sum(array_map(fn($pack) => (int) $pack->critical, (array) ($score->packs ?? [])));
-        $data['fixallcriticals'] = $criticals ? finding_exporter::fix_for_me(
+        $first = $criticals ? \local_chronifycompliance\output\fix_help::get_criticals(1) : [];
+        $data['fixallcriticals'] = $first ? finding_exporter::fix_for_me(
             get_string('dashboard:fixallcriticals', 'local_chronifycompliance'),
+            (int) reset($first)->id,
             'lcc-btn-lime'
-        ) : null;
+        ) + ['view' => 'expert', 'scope' => 'criticals'] : null;
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         $invite = invitation::for_page('dashboard', new moodle_url('https://chronifyai.com'));
         $data['invitation'] = $invite ? $output->render($invite) : null;
@@ -311,7 +313,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             }
             $action['hasmain'] = $action['fixid'] || $action['url'];
             $action['fixforme'] = $action['hasmain'] ? null
-                : finding_exporter::fix_for_me(get_string('dashboard:fixforme', $component));
+                : finding_exporter::fix_for_me(get_string('dashboard:fixforme', $component), (int) $stat->firstid);
             $actions[] = $action;
             if (count($actions) === self::ACTIONS) {
                 break;

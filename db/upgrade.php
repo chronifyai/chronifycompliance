@@ -325,5 +325,14 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112913, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026120100) {
+        // Ask an expert: requests the administrator sent from their own mail app.
+        $dbman = $DB->get_manager();
+        if (!$dbman->table_exists('local_chronifycompliance_expert')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_expert');
+        }
+        upgrade_plugin_savepoint(true, 2026120100, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

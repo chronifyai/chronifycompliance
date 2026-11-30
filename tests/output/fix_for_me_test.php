@@ -25,7 +25,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(finding_exporter::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(main_dashboard::class)]
 /**
- * Fix it for me and Fix all criticals: placeholders in the right places, focusable, sending nothing.
+ * Fix it for me and Fix all criticals: in the right places, opening the panel for the right findings.
  *
  * @package    local_chronifycompliance
  * @category   test
@@ -52,22 +52,36 @@ final class fix_for_me_test extends \advanced_testcase {
     }
 
     /**
-     * The card's main action falls back to Fix it for me only for an open problem with nothing else to do.
+     * Fix it for me is the main action of SCORM package problems and of problems with nothing else to do; problems
+     * whose main action opens a setting offer it in the menu.
      */
     public function test_main_action(): void {
         $this->resetAfterTest();
-        $base = ['guidedurl' => null, 'canfix' => false, 'fixlogid' => null, 'canreopen' => false, 'scormurl' => null,
-            'editurl' => null, 'status' => finding::STATUS_OPEN];
+        $base = ['id' => 7, 'guidedurl' => null, 'canfix' => false, 'fixlogid' => null, 'canreopen' => false,
+            'scormurl' => null, 'editurl' => null, 'status' => finding::STATUS_OPEN];
         $item = finding_exporter::add_main_action($base);
-        $this->assertNotNull($item['fixforme']);
+        $this->assertSame(7, $item['fixforme']['findingid']);
         $this->assertFalse($item['mainsetup']);
+        $this->assertNull($item['menufixforme']);
+
+        $scorm = finding_exporter::add_main_action(['scormurl' => '/scorm', 'editurl' => '/x'] + $base);
+        $this->assertNotNull($scorm['fixforme'], 'SCORM package problem');
+        $this->assertTrue($scorm['menuscorm'], 'The SCORM analysis moves to the menu');
+        $this->assertTrue($scorm['menuedit']);
+
+        $setup = finding_exporter::add_main_action(['editurl' => '/x'] + $base);
+        $this->assertTrue($setup['mainsetup']);
+        $this->assertNull($setup['fixforme']);
+        $this->assertSame(7, $setup['menufixforme']['findingid'], 'In the menu');
+
         $this->assertNull(finding_exporter::add_main_action(['canfix' => true] + $base)['fixforme'], 'Preview fix');
-        $this->assertNull(finding_exporter::add_main_action(['editurl' => '/x'] + $base)['fixforme'], 'Set up');
-        $this->assertNull(finding_exporter::add_main_action(['status' => finding::STATUS_IGNORED] + $base)['fixforme']);
+        $ignored = finding_exporter::add_main_action(['status' => finding::STATUS_IGNORED, 'editurl' => '/x'] + $base);
+        $this->assertNull($ignored['fixforme']);
+        $this->assertNull($ignored['menufixforme']);
     }
 
     /**
-     * The card of a problem the plugin cannot fix or open shows a focusable placeholder that sends nothing.
+     * The card's Fix it for me button opens the panel for its finding.
      */
     public function test_card(): void {
         global $PAGE;
@@ -76,18 +90,12 @@ final class fix_for_me_test extends \advanced_testcase {
         $this->site(['inactiveadmins']);
         $finding = array_values(finding_store::get_course_findings((int) SITEID))[0];
         $card = finding_exporter::export($finding, null, ['canfix' => true, 'canignore' => true]);
-        // Without its settings link the card has nothing else to offer.
         $card = finding_exporter::add_main_action(['editurl' => null] + $card);
         $this->assertNotNull($card['fixforme']);
         $html = $PAGE->get_renderer('core')->render_from_template('local_chronifycompliance/finding', $card);
-        $this->assertStringContainsString('data-action="cc-fixforme"', $html);
-        $this->assertStringContainsString('aria-disabled="true"', $html);
-        $this->assertStringNotContainsString(
-            ' disabled',
-            str_replace('aria-disabled', '', $html),
-            'Not disabled, so it can be reached with the keyboard'
-        );
-        $this->assertStringContainsString(get_string('dashboard:fixforme:soon', 'local_chronifycompliance'), $html);
+        $this->assertStringContainsString('data-action="cc-fixforme" data-findingid="' . $finding->id . '"', $html);
+        $this->assertStringContainsString('aria-haspopup="dialog"', $html);
+        $this->assertStringNotContainsString('disabled', $html);
     }
 
     /**
@@ -109,5 +117,7 @@ final class fix_for_me_test extends \advanced_testcase {
         $this->site(['inactiveadmins', 'exposedfiles']);
         $data = (new main_dashboard())->export_for_template($PAGE->get_renderer('core'));
         $this->assertSame(get_string('dashboard:fixallcriticals', 'local_chronifycompliance'), $data['fixallcriticals']['label']);
+        $this->assertSame('expert', $data['fixallcriticals']['view']);
+        $this->assertSame('criticals', $data['fixallcriticals']['scope']);
     }
 }

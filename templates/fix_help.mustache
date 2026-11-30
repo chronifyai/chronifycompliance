@@ -1,0 +1,180 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/fix_help
+
+    The Fix it for me panel. One view at a time: choose, guided (steps), result (Check again), expert (the email
+    the administrator sends from their own mail app) and sent. The footer region moves to the modal footer.
+
+    Example context (json):
+    {
+        "findingid": 7, "message": "SCORM \"Intro\" never sends a score, but it needs 80 to pass", "severity": "critical",
+        "severitylabel": "Critical", "expertname": "ChronifyAI Experts", "expertaddress": "hello@chronifyai.com",
+        "replyhours": 24, "viewchoose": true, "intro": "A SCORM package without a quiz never sends a score.",
+        "guide": {"title": "Make \"Intro\" report to Moodle", "note": "Steps for Articulate Storyline", "minutes": 20,
+            "stepcount": 2, "done": 1, "percent": 100, "progress": "1 of 2 done", "who": "Admin + Course author",
+            "steps": [{"id": "download", "number": 1, "title": "Get the package", "text": "Download it.", "who": "Admin",
+                "whokey": "admin", "values": [], "hasvalues": false, "url": null, "urllabel": "", "copy": null,
+                "tick": true, "done": true, "current": false},
+                {"id": "check", "number": 2, "title": "Check again", "text": "Press Check again.", "who": "Admin",
+                "whokey": "admin", "values": [{"label": "Track using", "now": null, "need": "Quiz result", "same": false,
+                "hasnow": false}], "hasvalues": true, "url": "https://example.com", "urllabel": "Open settings",
+                "copy": "php admin/cli/cron.php", "tick": false, "done": false, "current": true}]},
+        "problems": [{"id": 7, "message": "SCORM never sends a score", "where": "Intro", "steps": "", "checked": true}],
+        "subject": "Fix request: SCORM requires a grade (Safety)", "emailto": "To: ChronifyAI Experts <hello@chronifyai.com>", "username": "Dana Ruiz",
+        "useremail": "dana@example.com", "siteline": "Site: https://example.com, Moodle 4.5",
+        "checkedat": "4:12 PM", "others": 2, "statefixed": true
+    }
+}}
+<div class="lcc-fh" data-region="fix-help" data-findingid="{{findingid}}"
+    data-kicker="{{#viewchoose}}{{#str}}dashboard:fixforme, local_chronifycompliance{{/str}} · {{severitylabel}}{{/viewchoose}}{{#viewguided}}{{#str}}fixhelp:guided:kicker, local_chronifycompliance, {{guide.minutes}}{{/str}}{{/viewguided}}{{#viewresult}}{{#str}}fixhelp:result:kicker, local_chronifycompliance{{/str}}{{/viewresult}}{{#viewexpert}}{{#str}}fixhelp:expert:kicker, local_chronifycompliance{{/str}}{{/viewexpert}}{{#viewsent}}{{#str}}fixhelp:expert:kicker, local_chronifycompliance{{/str}}{{/viewsent}}"
+    data-title="{{#viewchoose}}{{message}}{{/viewchoose}}{{#viewguided}}{{guide.title}}{{/viewguided}}{{#viewresult}}{{guide.title}}{{/viewresult}}{{#viewexpert}}{{#str}}fixhelp:expert:title, local_chronifycompliance, {{expertname}}{{/str}}{{/viewexpert}}{{#viewsent}}{{#str}}fixhelp:sent:title, local_chronifycompliance{{/str}}{{/viewsent}}">
+
+{{#viewchoose}}
+    {{#intro}}<p class="lcc-fh-text">{{intro}}</p>{{/intro}}
+    <section class="lcc-fh-option lcc-fh-option-first">
+        <div class="lcc-fh-option-head"><h3>{{#str}}fixhelp:option:guided, local_chronifycompliance{{/str}}</h3><span class="lcc-mono lcc-fh-tag lcc-fh-tag-free">{{#str}}fixhelp:option:guided:tag, local_chronifycompliance{{/str}}</span></div>
+        <p class="lcc-fh-text">{{#str}}fixhelp:option:guided:text, local_chronifycompliance{{/str}}</p>
+        <p class="lcc-mono lcc-fh-facts"><span>{{#str}}fixhelp:option:guided:steps, local_chronifycompliance, {{guide.stepcount}}{{/str}}</span><span>{{#str}}fixhelp:option:guided:minutes, local_chronifycompliance, {{guide.minutes}}{{/str}}</span><span>{{guide.who}}</span></p>
+        <div><button type="button" class="btn btn-primary" data-fh-view="guided">{{#str}}fixhelp:option:guided:start, local_chronifycompliance{{/str}}</button></div>
+    </section>
+    <section class="lcc-fh-option">
+        <div class="lcc-fh-option-head"><h3>{{#str}}fixhelp:option:expert, local_chronifycompliance{{/str}}</h3><span class="lcc-mono lcc-fh-tag">{{expertname}}</span></div>
+        <p class="lcc-fh-text">{{#str}}fixhelp:option:expert:text, local_chronifycompliance, {{expertname}}{{/str}}</p>
+        <p class="lcc-mono lcc-fh-facts"><span>{{#str}}fixhelp:option:expert:reply, local_chronifycompliance, {{replyhours}}{{/str}}</span></p>
+        <div><button type="button" class="btn btn-outline-secondary" data-fh-view="expert">{{#str}}fixhelp:option:expert, local_chronifycompliance{{/str}}</button></div>
+    </section>
+    <div data-region="fh-footer" hidden>
+        <button type="button" class="btn btn-outline-secondary" data-action="fh-close">{{#str}}cancel{{/str}}</button>
+    </div>
+{{/viewchoose}}
+
+{{#viewguided}}
+    <div class="lcc-fh-progress">
+        <span class="lcc-mono" data-region="fh-progress">{{guide.progress}} · {{#str}}fixhelp:guided:saved, local_chronifycompliance{{/str}}</span>
+        <button type="button" class="btn btn-link p-0" data-action="fh-copysteps">{{#str}}fixhelp:guided:copysteps, local_chronifycompliance{{/str}}</button>
+    </div>
+    <div class="lcc-fh-bar" aria-hidden="true"><span data-region="fh-bar" style="width: {{guide.percent}}%"></span></div>
+    <ol class="lcc-fh-steps" data-region="fh-steps">
+        {{#guide.steps}}
+        <li class="lcc-fh-step{{#done}} lcc-fh-done{{/done}}{{#current}} lcc-fh-current{{/current}}" data-step="{{id}}" data-number="{{number}}">
+            <span class="lcc-fh-num" aria-hidden="true">{{#done}}&#10003;{{/done}}{{^done}}{{number}}{{/done}}</span>
+            <div class="lcc-fh-stepbody">
+                <div class="lcc-fh-stephead"><h3 class="lcc-fh-steptitle">{{title}}</h3><span class="lcc-mono lcc-fh-who">{{who}}</span></div>
+                <div class="lcc-fh-stepdetail">
+                    <p class="lcc-fh-text" data-region="fh-steptext">{{text}}</p>
+                    {{#hasvalues}}<dl class="lcc-fh-values">
+                        {{#values}}<div><dt>{{label}}</dt><dd>{{#same}}<span class="lcc-mono lcc-fh-right">{{#str}}fixhelp:value:alreadyright, local_chronifycompliance{{/str}}</span>{{/same}}{{^same}}{{#hasnow}}<s>{{now}}</s> {{/hasnow}}{{/same}}<b>{{need}}</b></dd></div>{{/values}}
+                    </dl>{{/hasvalues}}
+                    {{#copy}}<div class="lcc-fh-copy"><code data-region="fh-copytext">{{copy}}</code><button type="button" class="btn btn-outline-secondary btn-sm" data-action="fh-copy">{{#str}}fixhelp:copy, local_chronifycompliance{{/str}}</button></div>{{/copy}}
+                    {{#url}}<div><a class="btn btn-outline-secondary" href="{{url}}" target="_blank" rel="noopener">{{urllabel}}</a></div>{{/url}}
+                </div>
+                {{#tick}}<label class="lcc-fh-tick"><input type="checkbox" data-action="fh-tick" value="{{id}}"{{#done}} checked{{/done}}> {{#str}}fixhelp:done, local_chronifycompliance{{/str}}</label>{{/tick}}
+            </div>
+        </li>
+        {{/guide.steps}}
+    </ol>
+    <p class="lcc-fh-small">{{#str}}fixhelp:guided:stuck, local_chronifycompliance{{/str}} <button type="button" class="btn btn-link p-0 align-baseline" data-fh-view="expert">{{#str}}fixhelp:guided:askinstead, local_chronifycompliance{{/str}}</button>. {{#str}}fixhelp:guided:stucknote, local_chronifycompliance{{/str}}</p>
+    <div data-region="fh-footer" hidden>
+        <button type="button" class="btn btn-primary" data-action="fh-check">{{#str}}fixhelp:checkagain, local_chronifycompliance{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary" data-action="fh-close">{{#str}}fixhelp:close, local_chronifycompliance{{/str}}</button>
+        {{#guide.note}}<span class="lcc-fh-footnote">{{guide.note}}</span>{{/guide.note}}
+    </div>
+{{/viewguided}}
+
+{{#viewresult}}
+    {{#statefixed}}
+        <div class="lcc-fh-result lcc-fh-result-fixed" role="status">
+            <span class="lcc-fh-num" aria-hidden="true">&#10003;</span>
+            <div><h3>{{#str}}fixhelp:result:fixed, local_chronifycompliance{{/str}}</h3><p class="lcc-fh-text">{{#str}}fixhelp:result:fixed:text, local_chronifycompliance, {{checkedat}}{{/str}}</p></div>
+        </div>
+        {{#others}}<p class="lcc-fh-text">{{#str}}fixhelp:result:others, local_chronifycompliance, {{others}}{{/str}}</p>{{/others}}
+    {{/statefixed}}
+    {{#stateopen}}
+        <div class="lcc-fh-result lcc-fh-result-open" role="status">
+            <div><h3>{{#str}}fixhelp:result:open, local_chronifycompliance{{/str}}</h3><p class="lcc-fh-text">{{#str}}fixhelp:result:open:text, local_chronifycompliance{{/str}}</p></div>
+        </div>
+        <p class="lcc-fh-text">{{message}}</p>
+    {{/stateopen}}
+    {{#statewaiting}}
+        <div class="lcc-fh-result" role="status">
+            <div><h3>{{#str}}fixhelp:result:waiting, local_chronifycompliance{{/str}}</h3><p class="lcc-fh-text">{{#str}}fixhelp:result:waiting:text, local_chronifycompliance{{/str}}</p></div>
+        </div>
+    {{/statewaiting}}
+    <div data-region="fh-footer" hidden>
+        {{#stateopen}}
+            <button type="button" class="btn btn-primary" data-fh-view="guided">{{#str}}fixhelp:result:backtosteps, local_chronifycompliance{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" data-fh-view="expert">{{#str}}fixhelp:option:expert, local_chronifycompliance{{/str}}</button>
+        {{/stateopen}}
+        {{#statewaiting}}<button type="button" class="btn btn-primary" data-action="fh-check">{{#str}}fixhelp:checkagain, local_chronifycompliance{{/str}}</button>{{/statewaiting}}
+        <button type="button" class="btn btn-outline-secondary" data-action="fh-close"{{#statefixed}} data-reload="1"{{/statefixed}}>{{#str}}fixhelp:close, local_chronifycompliance{{/str}}</button>
+    </div>
+{{/viewresult}}
+
+{{#viewexpert}}
+    <form class="lcc-fh-form" data-region="fh-expert" novalidate
+        data-to="{{emailto}}"
+        data-address="{{expertaddress}}"
+        data-subjectline="{{#str}}fixhelp:email:subjectline, local_chronifycompliance, %s{{/str}}"
+        data-subject="{{subject}}"
+        data-hello="{{#str}}fixhelp:email:hello, local_chronifycompliance{{/str}}"
+        data-contact="{{#str}}fixhelp:email:contact, local_chronifycompliance, %s{{/str}}"
+        data-note="{{#str}}fixhelp:email:note, local_chronifycompliance, %s{{/str}}"
+        data-siteline="{{siteline}}">
+        <fieldset>
+            <legend>{{#str}}fixhelp:expert:what, local_chronifycompliance{{/str}}</legend>
+            {{#problems}}
+                <label class="lcc-fh-check"><input type="checkbox" data-fh-problem value="{{id}}" data-message="{{message}}" data-where="{{where}}" data-steps="{{steps}}"{{#checked}} checked{{/checked}}><span>{{message}}</span></label>
+            {{/problems}}
+        </fieldset>
+        <div class="lcc-fh-row">
+            <label>{{#str}}fixhelp:expert:name, local_chronifycompliance{{/str}}<input type="text" class="form-control" name="name" value="{{username}}" autocomplete="name"></label>
+            <label>{{#str}}fixhelp:expert:replyto, local_chronifycompliance{{/str}}<input type="email" class="form-control" name="email" value="{{useremail}}" autocomplete="email"></label>
+        </div>
+        <label>{{#str}}fixhelp:expert:when, local_chronifycompliance{{/str}}<input type="text" class="form-control" name="when"></label>
+        <label>{{#str}}fixhelp:expert:note, local_chronifycompliance{{/str}} <span class="lcc-fh-optional">{{#str}}fixhelp:expert:optional, local_chronifycompliance{{/str}}</span><textarea class="form-control" name="note" rows="2"></textarea></label>
+        <label class="lcc-fh-check"><input type="checkbox" name="includesite" checked><span>{{#str}}fixhelp:expert:includesite, local_chronifycompliance{{/str}}<small>{{#str}}fixhelp:expert:includesite:help, local_chronifycompliance{{/str}}</small></span></label>
+        <div>
+            <p class="lcc-mono lcc-fh-label" id="lcc-fh-preview-{{findingid}}">{{#str}}fixhelp:expert:preview, local_chronifycompliance{{/str}}</p>
+            <pre class="lcc-fh-email" data-region="fh-email" aria-labelledby="lcc-fh-preview-{{findingid}}" aria-live="polite"></pre>
+        </div>
+        <p class="lcc-fh-small">{{#str}}fixhelp:expert:privacy, local_chronifycompliance{{/str}}</p>
+        <div class="alert alert-warning mb-0" data-region="fh-none" hidden>{{#str}}fixhelp:expert:none, local_chronifycompliance{{/str}}</div>
+    </form>
+    <div data-region="fh-footer" hidden>
+        <button type="button" class="btn btn-primary" data-action="fh-mail">{{#str}}fixhelp:expert:open, local_chronifycompliance{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary" data-action="fh-copyemail">{{#str}}fixhelp:expert:copy, local_chronifycompliance{{/str}}</button>
+        <span class="lcc-fh-footnote">{{#str}}fixhelp:expert:reply, local_chronifycompliance, {"name": {{#quote}}{{expertname}}{{/quote}}, "hours": {{replyhours}} }{{/str}}</span>
+    </div>
+{{/viewexpert}}
+
+{{#viewsent}}
+    <p class="lcc-fh-text lcc-fh-lead">{{#str}}fixhelp:sent:question, local_chronifycompliance{{/str}}</p>
+    <div class="lcc-fh-actions">
+        <button type="button" class="btn btn-primary" data-action="fh-sent">{{#str}}fixhelp:sent:yes, local_chronifycompliance{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary" data-fh-view="expert">{{#str}}fixhelp:sent:no, local_chronifycompliance{{/str}}</button>
+    </div>
+    <p class="lcc-fh-small">{{#str}}fixhelp:sent:text, local_chronifycompliance{{/str}}</p>
+    <div class="lcc-fh-divider">
+        <p class="lcc-mono lcc-fh-label">{{#str}}fixhelp:sent:nomail, local_chronifycompliance{{/str}}</p>
+        <p class="lcc-fh-text">{{#str}}fixhelp:sent:nomail:text, local_chronifycompliance, {{expertaddress}}{{/str}} <button type="button" class="btn btn-link p-0 align-baseline" data-action="fh-copyemail">{{#str}}fixhelp:expert:copy, local_chronifycompliance{{/str}}</button></p>
+    </div>
+    <div data-region="fh-footer" hidden>
+        <button type="button" class="btn btn-outline-secondary" data-action="fh-close">{{#str}}fixhelp:close, local_chronifycompliance{{/str}}</button>
+    </div>
+{{/viewsent}}
+</div>

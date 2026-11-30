@@ -101,3 +101,25 @@ function local_chronifycompliance_user_preferences(): array {
     }
     return $preferences;
 }
+
+/**
+ * The Fix it for me panel, one view at a time (core/fragment).
+ *
+ * @param array $args Keys findingid, view, for the result view state and others, for the email scope (criticals).
+ * @return string HTML
+ */
+function local_chronifycompliance_output_fragment_fixhelp(array $args): string {
+    global $OUTPUT;
+    $finding = \local_chronifycompliance\local\finding_store::get((int) ($args['findingid'] ?? 0));
+    \local_chronifycompliance\local\access::require_finding_capability($finding, 'viewcoursereport');
+    $view = clean_param($args['view'] ?? 'choose', PARAM_ALPHA);
+    $extra = [
+        'state' => clean_param($args['state'] ?? '', PARAM_ALPHA),
+        'others' => clean_param($args['others'] ?? 0, PARAM_INT),
+        'scope' => clean_param($args['scope'] ?? '', PARAM_ALPHA),
+    ];
+    return $OUTPUT->render_from_template(
+        'local_chronifycompliance/fix_help',
+        \local_chronifycompliance\output\fix_help::export($finding, $view, $extra)
+    );
+}

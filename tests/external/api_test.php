@@ -197,7 +197,7 @@ final class api_test extends \core_external\tests\externallib_testcase {
             [$service->id]
         );
         $plugin = $DB->get_fieldset_select('external_functions', 'name', 'component = ?', ['local_chronifycompliance']);
-        $this->assertCount(14, $plugin);
+        $this->assertCount(17, $plugin);
         foreach ($plugin as $name) {
             $this->assertContains($name, $functions);
         }
