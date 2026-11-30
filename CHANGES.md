@@ -7,6 +7,8 @@
 - Profile fields sit on the same line as Search and Courses or Categories when there is room; Search gives way
   first, and on narrow screens the profile fields move as one block to the next line.
 - Under every report table the download choice, its label and the page numbers line up on one line.
+- Report tables no longer offer Show all: a page of up to 5,000 rows is slow on large sites, and the export gives
+  every row.
 
 ## 1.1.0 (2026-11-30): Course progress and User access reports
 

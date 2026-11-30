@@ -1043,9 +1043,9 @@ a.lcd-tile:focus {
 .lcc-app .reportbuilder-wrapper .table-dynamic > .pagination .pagination {
     margin: 0;
 }
-.lcc-app .reportbuilder-wrapper .table-dynamic > a {
-    font-size: 13px;
-    white-space: nowrap;
+/* No Show all: a page of up to 5,000 rows is slow on large sites; Export gives every row instead. */
+.lcc-app .reportbuilder-wrapper [data-action="showcount"] {
+    display: none;
 }
 
 /* Invitation panel: Kanonik, Ask.ChronifyAI, expert review. */
