@@ -20,6 +20,7 @@ use local_chronifycompliance\check\finding;
 use local_chronifycompliance\check\scorm_check;
 use local_chronifycompliance\local\audit_store;
 use local_chronifycompliance\local\finding_store;
+use local_chronifycompliance\local\page;
 use local_chronifycompliance\scorm\package_analyzer;
 use moodle_url;
 use renderer_base;
@@ -73,8 +74,10 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
         $bandwidth = $package['bandwidth'] ?? [];
 
         $statuses = [];
+        $list = [];
         foreach ($evidence['values'] as $value => $count) {
-            $statuses[] = ['value' => $value, 'count' => $count];
+            $statuses[] = ['value' => $value, 'count' => $count, 'tone' => self::tone((string) $value)];
+            $list[] = $value . ' ' . $count;
         }
         $settings = [];
         if ($recommendation) {
@@ -99,16 +102,26 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
         $findings = [];
         foreach (finding_store::get_course_findings((int) $this->cm->course) as $f) {
             if ((int) $f->cmid === (int) $this->cm->id) {
-                $findings[] = finding_exporter::export($f, get_fast_modinfo($this->cm->course), $caps);
+                $item = finding_exporter::export($f, get_fast_modinfo($this->cm->course), $caps);
+                // This page is the SCORM analysis: no button that opens it again.
+                $item['mainscorm'] = false;
+                $item['menuscorm'] = false;
+                $findings[] = $item;
             }
         }
 
         $data = [
             'cmid' => (int) $this->cm->id,
             'name' => $this->cm->get_formatted_name(),
-            'courseurl' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->cm->course]))->out(false),
+            'completionurl' => (new moodle_url('/local/chronifycompliance/completion.php'))->out(false),
+            'coursename' => format_string(get_course($this->cm->course)->shortname, true, ['context' => $context]),
+            'courseurl' => page::keep_origin(
+                new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->cm->course])
+            )->out(false),
             'editurl' => (new moodle_url('/course/modedit.php', ['update' => $this->cm->id]))->out(false),
-            'refreshurl' => (new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $this->cm->id]))->out(false),
+            'refreshurl' => page::keep_origin(
+                new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $this->cm->id])
+            )->out(false),
             'sesskey' => sesskey(),
             'ok' => $ok,
             'pending' => ($package['status'] ?? '') === package_analyzer::STATUS_PENDING,
@@ -131,6 +144,10 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
                 : null,
             'statuses' => $statuses,
             'hasstatuses' => (bool) $statuses,
+            'statussummary' => get_string('panel:statussummary', $component, [
+                'total' => array_sum(array_column($statuses, 'count')),
+                'list' => implode(', ', $list),
+            ]),
             'nostatus' => $evidence['nostatus'],
             'withscore' => $evidence['withscore'],
             'hasrecommendation' => (bool) $recommendation,
@@ -156,6 +173,7 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
             'builddifferences' => $resolve($package['builds']['differences'] ?? []),
             'findings' => $findings,
             'hasfindings' => (bool) $findings,
+            'findingcount' => count($findings),
             'applyid' => null,
             'republish' => $ok && $evidence['attempts'] && !$evidence['withscore'],
         ];
@@ -169,5 +187,21 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
         $data['fixforme'] = $data['republish'] || ($findings && !$data['applyid'])
             ? finding_exporter::fix_for_me(get_string('dashboard:fixforme', 'local_chronifycompliance')) : null;
         return $data;
+    }
+
+    /**
+     * Color group of a SCORM status for the bar: finished, passed, failed or other.
+     *
+     * @param string $status Status as the package reported it.
+     * @return string
+     */
+    private static function tone(string $status): string {
+        return match (strtolower($status)) {
+            'passed' => 'passed',
+            'completed' => 'completed',
+            'failed' => 'failed',
+            'incomplete' => 'incomplete',
+            default => 'other',
+        };
     }
 }

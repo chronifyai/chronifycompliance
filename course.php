@@ -41,7 +41,9 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
-$url = new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
+$url = \local_chronifycompliance\local\page::keep_origin(
+    new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id])
+);
 $PAGE->set_context($context);
 \local_chronifycompliance\local\page::setup_course(
     $url,
@@ -98,7 +100,8 @@ if (audit_store::get_requested((int) $course->id)) {
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('completion');
+// Opened from the course (More menu or banner): no side menu, the page stays about this course.
+echo \local_chronifycompliance\local\page::open('completion', !\local_chronifycompliance\local\page::from_course());
 echo $renderer->course_report($course, $tab);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

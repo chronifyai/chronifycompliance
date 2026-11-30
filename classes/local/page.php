@@ -135,6 +135,30 @@ class page {
     }
 
     /**
+     * Whether the page was opened from a course (its More menu or the course banner), not from the plugin.
+     *
+     * Pages opened from a course show no side menu: they stay about that course.
+     *
+     * @return bool
+     */
+    public static function from_course(): bool {
+        return optional_param('from', '', PARAM_ALPHA) === 'course';
+    }
+
+    /**
+     * Keep "opened from a course" on a link between the course pages of the plugin.
+     *
+     * @param \moodle_url $url
+     * @return \moodle_url The same URL, with from=course when the current page was opened from a course.
+     */
+    public static function keep_origin(\moodle_url $url): \moodle_url {
+        if (self::from_course()) {
+            $url->param('from', 'course');
+        }
+        return $url;
+    }
+
+    /**
      * Page header in the plugin's style: a kicker line, the headline, an optional note and actions.
      *
      * @param string $kicker Short context line, such as "Completion > Course".

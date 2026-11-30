@@ -2549,3 +2549,161 @@ a.lcd-tile:focus {
     margin-left: 4px;
     margin-right: 4px;
 }
+
+/* SCORM analysis: one card per part, facts as rows, a status bar for what learners reported. */
+.lcc-head-actions form {
+    margin: 0;
+}
+.lcc-scorm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+.lcc-app .lcc-panel-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.lcc-app .lcc-panel-head-actions {
+    align-items: center;
+}
+.lcc-panel-head-actions > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+.lcc-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.lcc-panel-actions > * {
+    margin: 0 !important;
+}
+.lcc-app .lcc-facts {
+    margin: 0;
+}
+.lcc-facts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-facts > div:last-child {
+    border-bottom: 0;
+}
+.lcc-app .lcc-facts dt {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--lcc-muted);
+    flex: 0 0 auto;
+}
+.lcc-app .lcc-facts dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.lcc-facts-note {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--lcc-muted);
+}
+.lcc-statusbar {
+    display: flex;
+    gap: 2px;
+    height: 14px;
+}
+.lcc-statusbar i,
+.lcc-legend i {
+    display: block;
+    min-width: 4px;
+}
+.lcc-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-legend li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+    font-size: 14px;
+}
+.lcc-legend li > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.lcc-legend i {
+    width: 10px;
+    height: 10px;
+}
+.lcc-tone-completed {
+    background: var(--lcc-ink);
+}
+.lcc-tone-passed {
+    background: var(--lcc-lime-dot);
+}
+.lcc-tone-failed {
+    background: var(--lcc-crit);
+}
+.lcc-tone-incomplete {
+    background: #b9bec5;
+}
+.lcc-tone-other {
+    background: var(--lcc-line);
+}
+.lcc-app .lcc-panel-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-panel-small {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcc-table-plain {
+    border: 0;
+    background: transparent;
+}
+.lcc-app .table tbody th[scope="row"] {
+    font-weight: 600;
+    border-color: var(--lcc-line-2);
+}
+.lcc-app .table td.lcc-cell-changed {
+    font-weight: 600;
+    background: var(--lcc-lime-tint);
+}
+.lcc-delivery-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+.lcc-republish {
+    font-size: 14px;
+}
+.lcc-republish summary {
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 24px;
+}
+.lcc-republish ol {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}

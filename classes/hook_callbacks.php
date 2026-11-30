@@ -61,7 +61,7 @@ class hook_callbacks {
             return;
         }
         $link = \html_writer::link(
-            new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]),
+            new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id, 'from' => 'course']),
             get_string('banner:view', 'local_chronifycompliance')
         );
         \core\notification::add(

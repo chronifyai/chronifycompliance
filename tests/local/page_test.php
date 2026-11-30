@@ -124,4 +124,20 @@ final class page_test extends \advanced_testcase {
         $this->assertStringContainsString('lcc-main', $html);
         $this->assertSame(substr_count($html, '<div'), substr_count($html, '</div>'));
     }
+
+    /**
+     * Pages opened from a course keep that on their links; pages opened in the plugin do not.
+     */
+    public function test_keep_origin(): void {
+        $url = new \moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => 5]);
+        $this->assertFalse(page::from_course());
+        $this->assertNull(page::keep_origin(new \moodle_url($url))->param('from'));
+        $_GET['from'] = 'course';
+        try {
+            $this->assertTrue(page::from_course());
+            $this->assertSame('course', page::keep_origin(new \moodle_url($url))->param('from'));
+        } finally {
+            unset($_GET['from']);
+        }
+    }
 }

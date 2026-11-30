@@ -18,6 +18,7 @@ namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\scorm_check;
 use local_chronifycompliance\learner\verdict;
+use local_chronifycompliance\local\page;
 use moodle_url;
 use renderer_base;
 
@@ -101,11 +102,12 @@ class learner_report implements \core\output\named_templatable, \renderable {
         }
         $data = [
             'courseid' => (int) $this->course->id,
+            'fromcourse' => page::from_course(),
             'actionurl' => (new moodle_url('/local/chronifycompliance/learner.php'))->out(false),
             'search' => $this->search,
             'matches' => array_map(fn($u) => ['id' => (int) $u->id, 'fullname' => fullname($u),
                 'identity' => $u->identity ?? '',
-                'url' => (new moodle_url(
+                'url' => page::keep_origin(new moodle_url(
                     '/local/chronifycompliance/learner.php',
                     ['courseid' => $this->course->id, 'userid' => $u->id]
                 ))->out(false)], $this->matches),
@@ -157,7 +159,9 @@ class learner_report implements \core\output\named_templatable, \renderable {
             $data['fixid'] = $card['mainfix'] ? $card['id'] : null;
         }
         if ($data['issetup'] && !$data['fixid'] && has_capability('local/chronifycompliance:viewcoursereport', $context)) {
-            $data['reporturl'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id]))->out(false);
+            $data['reporturl'] = page::keep_origin(
+                new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id])
+            )->out(false);
         }
         return $data;
     }

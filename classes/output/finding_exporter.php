@@ -20,6 +20,7 @@ use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\check_registry;
 use local_chronifycompliance\check\finding;
 use local_chronifycompliance\fix\fix_log;
+use local_chronifycompliance\local\page;
 use moodle_url;
 
 /**
@@ -85,7 +86,9 @@ class finding_exporter {
                 $item['cmurl'] = $cm->url ? $cm->url->out(false) : null;
                 $item['editurl'] = (new moodle_url('/course/modedit.php', ['update' => $cm->id]))->out(false);
                 if ($cm->modname === 'scorm') {
-                    $item['scormurl'] = (new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id]))->out(false);
+                    $item['scormurl'] = page::keep_origin(
+                        new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id])
+                    )->out(false);
                 }
             }
         }

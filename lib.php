@@ -76,7 +76,7 @@ function local_chronifycompliance_extend_navigation_course(navigation_node $navi
     }
     $navigation->add(
         get_string('report:navigation', 'local_chronifycompliance'),
-        new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]),
+        new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id, 'from' => 'course']),
         navigation_node::TYPE_SETTING,
         null,
         'local_chronifycompliance_report',

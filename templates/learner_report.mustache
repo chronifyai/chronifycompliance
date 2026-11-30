@@ -21,7 +21,7 @@
 
     Example context (json):
     {
-        "courseid": 2, "actionurl": "https://example.com/local/chronifycompliance/learner.php", "search": "",
+        "courseid": 2, "fromcourse": false, "actionurl": "https://example.com/local/chronifycompliance/learner.php", "search": "",
         "matches": [], "hasmatches": false, "searched": false,
         "user": {"id": 5, "fullname": "Sam Learner"},
         "explanation": {
@@ -43,6 +43,7 @@
 <div class="local-chronifycompliance-learner" data-region="learner-diagnostic">
     <form method="get" action="{{actionurl}}" class="mb-3" role="search">
         <input type="hidden" name="courseid" value="{{courseid}}">
+        {{#fromcourse}}<input type="hidden" name="from" value="course">{{/fromcourse}}
         <label class="form-label" for="cd-learner-search">{{#str}}learner:search, local_chronifycompliance{{/str}}</label>
         <div class="d-flex">
             <input type="search" class="form-control me-2" id="cd-learner-search" name="search" value="{{search}}">
