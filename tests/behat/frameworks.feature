@@ -20,8 +20,8 @@ Feature: Administrators see how their Moodle measures up against the frameworks 
     And I should not see "FERPA" in the "[data-region='framework-tabs']" "css_element"
     And I should see "It is not a statement that your organization is compliant." in the "[data-region='framework-scope']" "css_element"
     And I should see "problem found" in the "[data-control='PR.AA-03']" "css_element"
-    And I should not see "Controls outside Moodle"
-    And I should see "Moodle is one part of your compliance" in the "[data-region='invitation']" "css_element"
+    And I should not see "Controls outside Moodle™"
+    And I should see "Moodle™ is one part of your compliance" in the "[data-region='invitation']" "css_element"
     And following "Export evidence (PDF)" should download between "20000" and "2000000" bytes
     And following "Export CSV" should download between "5000" and "500000" bytes
     When I click on "Weak password policy" "link" in the "[data-control='PR.AA-03']" "css_element"

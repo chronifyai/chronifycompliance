@@ -81,16 +81,18 @@
                     {{#isul}}<ul>{{#items}}<li>{{text}}</li>{{/items}}</ul>{{/isul}}
                     {{#isrelated}}<p class="lcc-help-related"><span class="lcc-mono">{{#str}}help:related, local_chronifycompliance{{/str}}</span> {{#links}}<a href="#{{anchor}}">{{title}}</a> {{/links}}</p>{{/isrelated}}
                     {{#isfigure}}
-                    <figure class="lcc-help-figure">
-                        <div class="lcc-help-shot">
-                            <img src="{{src}}" width="{{width}}" height="{{height}}" alt="{{caption}}" loading="lazy">
-                            {{#marks}}<span class="lcc-help-mark" style="left: {{left}}%; top: {{top}}%" aria-hidden="true">{{number}}</span>{{/marks}}
-                        </div>
-                        <figcaption>{{caption}}</figcaption>
+                    <div class="lcc-help-figure">
+                        <figure>
+                            <div class="lcc-help-shot">
+                                <img src="{{src}}" width="{{width}}" height="{{height}}" alt="{{caption}}" loading="lazy">
+                                {{#marks}}<span class="lcc-help-mark" style="left: {{left}}%; top: {{top}}%" aria-hidden="true">{{number}}</span>{{/marks}}
+                            </div>
+                            <figcaption>{{caption}}</figcaption>
+                        </figure>
                         <ol class="lcc-help-legend">
                             {{#legend}}<li><span class="lcc-help-num" aria-hidden="true">{{number}}</span><span><strong>{{term}}</strong> {{text}}</span></li>{{/legend}}
                         </ol>
-                    </figure>
+                    </div>
                     {{/isfigure}}
                     {{#ischecks}}
                     <div class="lcc-help-checks" data-region="help-checks">

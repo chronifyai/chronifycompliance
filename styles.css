@@ -3319,6 +3319,12 @@ a.lcd-tile:focus {
     font-weight: 800;
     line-height: 1;
 }
+.lcc-help-figure figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 .lcc-help-figure figcaption {
     font-size: 13px;
     color: var(--lcc-muted);

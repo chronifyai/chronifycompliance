@@ -16,7 +16,6 @@
 
 namespace local_chronifycompliance\help;
 
-
 /**
  * The Help as a PDF: a cover with the version, the date, the site and its Moodle™ version, the contents with page
  * numbers, then every section with its screenshots, numbered markers and legends. Each page ends with the
