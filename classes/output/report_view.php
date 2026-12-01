@@ -362,17 +362,31 @@ class report_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * Ink lines and bars, in the plugin's style, whatever the theme's chart colours.
+     * Charts in the plugin's colors, whatever the theme's chart colours: the accent of the Plugin colors setting
+     * first, then ink, red and grey. A pie gets one colour per slice, with a legend. A series that already has a
+     * colour (failures in red) keeps it.
      *
      * @param \core\chart_base $chart
      * @return \core\chart_base
      */
     public static function style_chart(\core\chart_base $chart): \core\chart_base {
-        $colours = ['#0d1117', '#8db600', '#c2300f', '#b9bec5'];
-        foreach (array_values($chart->get_series()) as $i => $series) {
-            $series->set_color($colours[$i % count($colours)]);
+        $colours = \local_chronifycompliance\local\palette::chart_colours();
+        $series = array_values($chart->get_series());
+        if ($chart instanceof \core\chart_pie) {
+            foreach ($series as $one) {
+                $count = count($one->get_values());
+                $one->set_colors(array_map(fn($i) => $colours[$i % count($colours)], range(0, max(0, $count - 1))));
+            }
+            $chart->set_legend_options(['display' => true]);
+            return $chart;
         }
-        $chart->set_legend_options(['display' => count($chart->get_series()) > 1]);
+        foreach ($series as $i => $one) {
+            // A report may give a series its own meaning colour (failures in red); the others follow the palette.
+            if ($one->get_color() === null) {
+                $one->set_color($colours[$i % count($colours)]);
+            }
+        }
+        $chart->set_legend_options(['display' => count($series) > 1]);
         return $chart;
     }
 }

@@ -69,3 +69,20 @@ Feature: Administrators follow learners' progress and save filters as templates
     And I press "Run report"
     Then I should see "Admin User" in the "[data-region='report-table']" "css_element"
     And I should not see "Anna Becker" in the "[data-region='report-table']" "css_element"
+
+  @javascript
+  Scenario: Save as template keeps filters changed in the bar without running the report
+    When I visit "/local/chronifycompliance/reports.php?report=useraccess"
+    And I set the field "Search" to "ben"
+    And I set the field "Status" to "At risk"
+    And I click on "Save as template" "text" in the "[data-region='save-template']" "css_element"
+    Then I should see "ben" in the ".modal .lcc-template-saved" "css_element"
+    And I should see "At risk" in the ".modal .lcc-template-saved" "css_element"
+    When I set the field "Template name" to "Ben at risk"
+    And I click on "Save template" "button" in the ".modal" "css_element"
+    Then I should see "Template saved."
+    And the field "Search" matches value "ben"
+    When I visit "/local/chronifycompliance/reports.php?report=useraccess"
+    And I click on "Ben at risk" "link" in the "[data-region='templates']" "css_element"
+    Then the field "Search" matches value "ben"
+    And the field "Status" matches value "At risk"

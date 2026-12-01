@@ -110,10 +110,13 @@ class logins extends base_report {
             get_string('report:logins:col:logins', $component),
             array_map(fn($r) => (int) $r->logins, array_values($rows))
         ));
-        $chart->add_series(new \core\chart_series(
+        $failed = new \core\chart_series(
             get_string('report:logins:col:failedlogins', $component),
             array_map(fn($r) => (int) $r->failedlogins, array_values($rows))
-        ));
+        );
+        // Failures read as a problem: red, whatever the plugin colors.
+        $failed->set_color(\local_chronifycompliance\local\palette::CRIT);
+        $chart->add_series($failed);
         $chart->set_labels(array_map(fn($day) => self::day_label((int) $day), array_keys($rows)));
         return $chart;
     }

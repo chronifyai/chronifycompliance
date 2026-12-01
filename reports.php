@@ -45,8 +45,11 @@ $back = new moodle_url('/local/chronifycompliance/reports.php', ['report' => $re
 // Filter templates: save and delete, for the administrator's own templates only.
 if ($action === 'savetemplate') {
     require_sesskey();
-    $saved = filters::from_array((array) json_decode(required_param('filtersjson', PARAM_RAW), true)
-        + ['period' => $filters->period]);
+    // With JavaScript the save form carries the filter bar as it is now (current=1), run or not; without it, the
+    // filters of the report on screen.
+    $saved = optional_param('current', 0, PARAM_BOOL) ? filters::from_request()
+        : filters::from_array((array) json_decode(required_param('filtersjson', PARAM_RAW), true)
+            + ['period' => $filters->period]);
     try {
         template_store::save((int) $USER->id, $report->get_id(), required_param('name', PARAM_TEXT), $saved);
         redirect(
