@@ -11,7 +11,7 @@ Feature: Fix it for me opens a guided fix and Ask an expert
     Then I should see "Guided fix" in the ".lcc-drawer" "css_element"
     And I should see "Reply within 24 hours" in the ".lcc-drawer" "css_element"
     When I click on "Show me how" "button" in the ".lcc-drawer" "css_element"
-    Then I should see "Turn on reporting to Moodle™" in the ".lcc-drawer" "css_element"
+    Then I should see "Turn on reporting to Moodle" in the ".lcc-drawer" "css_element"
     And I should see "Upload the new package" in the ".lcc-drawer" "css_element"
     When I click on "Check again" "button" in the ".lcc-drawer .modal-footer" "css_element"
     Then I should see "The problem is still there." in the ".lcc-drawer" "css_element"
