@@ -10,7 +10,7 @@ Feature: Administrators see the health of their site on the main dashboard
     Then I should see "Healthy" in the "[data-region='score']" "css_element"
     And I should see "1 critical" in the "[data-pack='completion']" "css_element"
     And I should see "requires a passing grade" in the "[data-region='top-actions']" "css_element"
-    And the "aria-haspopup" attribute of "Fix all criticals" "button" should contain "dialog"
+    And the "aria-haspopup" attribute of "Fix 1 completion critical" "button" should contain "dialog"
     When I click on "What costs the most points" "text"
     Then I should see "Pass grade missing" in the "[data-region='breakdown']" "css_element"
     When I click on "Preview fix" "button" in the "[data-region='top-actions']" "css_element"
