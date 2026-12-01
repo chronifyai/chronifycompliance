@@ -7,7 +7,7 @@ Feature: Help explains every screen and downloads as a PDF
   Scenario: Open Help from a screen, read a section and download the PDF
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/index.php"
-    And I click on "Help" "link" in the "[data-region='help-link']" "css_element"
+    And I click on "[data-region='help-link']" "css_element"
     Then I should see "How Chronify.Compliance works"
     And I should see "Overview and health score" in the "[data-region='help']" "css_element"
     And I should see "Every check, A to Z" in the "[data-region='help']" "css_element"
