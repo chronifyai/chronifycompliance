@@ -17,6 +17,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Reports | Ten site reports plus Course progress and User access (1.1.0), all in the Report menu |
 | Reserved tables | `connect` and `fixplan` are created in step A7 but nothing writes to them yet |
 | Fix it for me (2026-11-30) | Guided fix (steps per check, tool specific for SCORM, Check again) and Ask an expert: an email to ChronifyAI Experts <hello@chronifyai.com> that the administrator reads and sends from their own mail app. Reply within 24 hours. No prices anywhere in the plugin. The plugin sends nothing |
+| Expert teams (2026-12-01) | Ask an expert goes to the team of the check's pack: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM and content; Kanonik Experts <hello@kanonik.ai> for security, site checks and framework gaps. Both reply within 24 hours. Fix all criticals is one button per team on the Overview. Framework controls not met have Ask an expert (Kanonik) |
 | Help (2026-12-01) | Help page in the plugin (help.php) with screenshots, a Help link on every screen and Download as PDF. Content in `help/<lang>/*.json`, images in `pix/help/` taken by `dev/help-screenshots.py` from the demo data |
 | Trademark (2026-12-01) | Every "Moodle" in the plugin's own text (strings, Help, framework files, exports, email, Marketplace text) is written Moodle™. Code names and Moodle core text stay as they are |
 | Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |

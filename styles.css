@@ -3507,3 +3507,22 @@ a.lcd-tile:focus {
         display: block;
     }
 }
+
+/* Fix all criticals, one button per expert team, stacked beside the score. */
+.lcc-scoreband-top > .lcc-criticals-actions {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Ask Kanonik Experts about a framework control that is not met. */
+.lcc-control-expert {
+    margin-top: 8px;
+}
+
+@media (max-width: 575.98px) {
+    .lcc-criticals-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -79,6 +79,9 @@ class Panel {
         this.findingid = parseInt(button.dataset.findingid, 10);
         this.contextid = parseInt(button.dataset.contextid, 10);
         this.scope = button.dataset.scope || '';
+        this.team = button.dataset.team || '';
+        this.framework = button.dataset.framework || '';
+        this.control = button.dataset.control || '';
         this.opener = button;
         this.email = '';
         this.sentIds = [];
@@ -115,7 +118,8 @@ class Panel {
     async load(view, extra = {}) {
         const pending = new Pending('local_chronifycompliance/fix_help:load');
         try {
-            const args = Object.assign({findingid: this.findingid, view, scope: this.scope}, extra);
+            const args = Object.assign({findingid: this.findingid, view, scope: this.scope, team: this.team,
+                framework: this.framework, control: this.control}, extra);
             const html = await Fragment.loadFragment('local_chronifycompliance', 'fixhelp', this.contextid, args);
             await this.modal.setBody(html);
             await this.modal.getBodyPromise();
@@ -316,6 +320,9 @@ class Panel {
         }
         const d = form.dataset;
         const body = [d.hello, ''];
+        if (d.intro) {
+            body.push(...d.intro.split('\n'));
+        }
         let n = 0;
         form.querySelectorAll('[data-fh-problem]').forEach((box) => {
             if (!box.checked) {
@@ -349,6 +356,7 @@ class Panel {
         form.querySelector('[data-region="fh-email"]').textContent = this.email;
         form.querySelector('[data-region="fh-none"]').hidden = n > 0;
         this.address = d.address;
+        this.sentTeam = d.team;
     }
 
     /**
@@ -377,7 +385,7 @@ class Panel {
         const pending = new Pending('local_chronifycompliance/fix_help:sent');
         button.disabled = true;
         try {
-            const result = await recordExpertRequest(this.sentIds);
+            const result = await recordExpertRequest(this.sentIds, this.sentTeam || '');
             this.sentIds.forEach((id) => {
                 const row = document.querySelector(`[data-region="finding"][data-findingid="${id}"]`);
                 if (!row) {
@@ -393,7 +401,7 @@ class Panel {
                 badge.textContent = result.label;
             });
             this.modal.hide();
-            addToast(await getString('fixhelp:recorded', 'local_chronifycompliance'));
+            addToast(await getString('fixhelp:recorded', 'local_chronifycompliance', result.label));
         } catch (error) {
             button.disabled = false;
             Notification.exception(error);

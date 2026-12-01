@@ -13,11 +13,15 @@
   [
    "expert",
    "Ask an expert"
+  ],
+  [
+   "teams",
+   "Two expert teams"
   ]
  ],
  "blocks": [
   {
-   "p": "Fix it for me is on every problem the plugin cannot fix by itself. It opens a panel with two choices: a guided fix you do yourself, or a request to ChronifyAI Experts."
+   "p": "Fix it for me is on every problem the plugin cannot fix by itself. It opens a panel with two choices: a guided fix you do yourself, or a request to an expert team: ChronifyAI Experts for completion, SCORM and content, Kanonik Experts for security, site checks and frameworks."
   },
   {
    "figure": "fixhelp-choose",
@@ -39,7 +43,7 @@
     ],
     [
      "Ask an expert.",
-     "ChronifyAI Experts reply within 24 hours."
+     "The expert team for this problem replies within 24 hours."
     ]
    ]
   },
@@ -99,7 +103,8 @@
   },
   {
    "h3": "Ask an expert",
-   "id": "expert"
+   "id": "expert",
+   "caption": "The email to the expert team, shown exactly as it will be sent."
   },
   {
    "figure": "fixhelp-expert",
@@ -142,7 +147,38 @@
    ]
   },
   {
-   "p": "Open in my email starts the message in your own mail app, addressed to ChronifyAI Experts at hello@chronifyai.com. You read it and press send. The plugin itself sends nothing. When you answer Yes, I sent it, the problem shows Expert asked with the date, and stays open until a check shows it is fixed."
+   "p": "Open in my email starts the message in your own mail app, addressed to the team for the problem: ChronifyAI Experts at hello@chronifyai.com or Kanonik Experts at hello@kanonik.ai. You read it and press send. The plugin itself sends nothing. When you answer Yes, I sent it, the problem shows who was asked and the date, and stays open until a check shows it is fixed."
+  },
+  {
+   "h3": "Two expert teams",
+   "id": "teams"
+  },
+  {
+   "p": "The check decides the team, not the page that shows it. A security problem shown on the Overview still goes to Kanonik Experts. Both teams reply within 24 hours, and the guided fix is the same for every problem."
+  },
+  {
+   "dl": [
+    [
+     "ChronifyAI Experts",
+     "hello@chronifyai.com. Completion checks, SCORM packages and course content."
+    ],
+    [
+     "Kanonik Experts",
+     "hello@kanonik.ai. Security checks, site checks (cron, backups, performance, upgrades, logs) and framework gaps."
+    ]
+   ]
+  },
+  {
+   "p": "On the Overview, Fix all criticals is one button per team: Fix completion criticals writes to ChronifyAI Experts and Fix security criticals writes to Kanonik Experts, each with all of its team's critical problems ticked. A button shows only when its team has critical problems."
+  },
+  {
+   "p": "On the Frameworks view, a control that is not met or partly met has Ask an expert. The email to Kanonik Experts names the framework, the control and the problems behind it, so they can plan the whole control, including the parts outside Moodle™ such as policies and people."
+  },
+  {
+   "tip": [
+    "Which team helps",
+    "Every check, A to Z shows which team Ask an expert writes to for each check."
+   ]
   },
   {
    "related": [

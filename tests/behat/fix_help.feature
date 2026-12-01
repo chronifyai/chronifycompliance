@@ -19,3 +19,4 @@ Feature: Fix it for me opens a guided fix and Ask an expert
     Then I should see "To: ChronifyAI Experts <hello@chronifyai.com>" in the ".lcc-drawer" "css_element"
     And I should see "found by Chronify.Compliance:" in the ".lcc-drawer" "css_element"
     And I should see "The plugin sends nothing." in the ".lcc-drawer" "css_element"
+

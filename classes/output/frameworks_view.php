@@ -18,6 +18,7 @@ namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\check_registry;
+use local_chronifycompliance\check\finding;
 use local_chronifycompliance\framework\evaluator;
 use local_chronifycompliance\framework\framework;
 use local_chronifycompliance\framework\loader;
@@ -119,6 +120,94 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Open problems of the framework's checks, worst first, by check id.
+     *
+     * @param framework $framework
+     * @return array Check id => finding[].
+     */
+    public static function get_open_findings(framework $framework): array {
+        global $DB;
+        $ids = $framework->get_check_ids();
+        if (!$ids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $params['open'] = finding::STATUS_OPEN;
+        $records = $DB->get_records_select(
+            'local_chronifycompliance_finding',
+            "status = :open AND checkid {$insql}",
+            $params,
+            'severity DESC, id'
+        );
+        $byid = [];
+        foreach ($records as $record) {
+            $byid[$record->checkid][] = finding::from_record($record);
+        }
+        return $byid;
+    }
+
+    /**
+     * Open problems behind a control that is not met or partly met: those of its checks with a problem found.
+     *
+     * @param array $result Stored result of the control.
+     * @param array $open See get_open_findings().
+     * @param int $limit
+     * @return finding[]
+     */
+    public static function get_gap_findings(array $result, array $open, int $limit = 20): array {
+        if (!in_array($result['status'] ?? '', [evaluator::NOT_MET, evaluator::PARTLY], true)) {
+            return [];
+        }
+        $findings = [];
+        foreach ($result['checks'] ?? [] as $checkid => $state) {
+            if (($state['state'] ?? '') === 'fail') {
+                array_push($findings, ...($open[$checkid] ?? []));
+            }
+        }
+        return array_slice($findings, 0, $limit);
+    }
+
+    /**
+     * Everything the email about a control needs: the framework, the control, its status, how many controls are met
+     * and the open problems behind it. Null when the control has no open problem to ask about.
+     *
+     * @param string $frameworkid
+     * @param string $controlid
+     * @return array|null Keys framework, control, status, met, total, findings.
+     */
+    public static function get_gap(string $frameworkid, string $controlid): ?array {
+        $framework = loader::get($frameworkid);
+        if (!$framework) {
+            return null;
+        }
+        $results = result_store::get($framework->id);
+        $met = 0;
+        $total = 0;
+        $found = null;
+        foreach ($framework->controls as $control) {
+            if ($control->is_outside()) {
+                continue;
+            }
+            $total++;
+            $status = $results[$control->id]['status'] ?? evaluator::NOT_CHECKED;
+            $met += $status === evaluator::MET ? 1 : 0;
+            if ($control->id === $controlid) {
+                $found = $control;
+            }
+        }
+        if (!$found) {
+            return null;
+        }
+        $result = $results[$found->id] ?? [];
+        $findings = self::get_gap_findings($result, self::get_open_findings($framework));
+        if (!$findings) {
+            return null;
+        }
+        return ['framework' => $framework, 'control' => $found, 'status' => $result['status'], 'met' => $met,
+            'total' => $total, 'findings' => $findings];
+    }
+
+    /**
      * Data for the template.
      *
      * @param renderer_base $output
@@ -145,6 +234,7 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         }
 
         $results = self::get_results($framework);
+        $open = self::get_open_findings($framework);
         $checks = check_registry::get_checks();
         $order = array_flip(evaluator::STATUSES);
         $counts = array_fill_keys(evaluator::STATUSES, 0);
@@ -171,7 +261,16 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 'note' => $control->note,
                 'evidence' => [],
                 'position' => $position++,
+                'expert' => null,
             ];
+            // Ask Kanonik Experts to help close a control that is not met, starting from its worst open problem.
+            if ($gap = self::get_gap_findings($result, $open, 1)) {
+                $row['expert'] = finding_exporter::fix_for_me(
+                    get_string('fixhelp:option:expert', $component),
+                    (int) $gap[0]->id
+                ) + ['view' => 'expert', 'scope' => 'control', 'team' => null,
+                    'framework' => $framework->id, 'control' => $control->id];
+            }
             foreach ($result['checks'] ?? [] as $checkid => $state) {
                 if (!isset($checks[$checkid])) {
                     continue;

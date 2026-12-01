@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0 (2026-12-01): two expert teams
+
+- Ask an expert writes to the team for the problem: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM
+  and content, Kanonik Experts <hello@kanonik.ai> for security checks, site checks and framework gaps. The check's
+  pack decides the team, on every page. Both reply within 24 hours; the plugin still sends nothing.
+- The Overview's Fix all criticals is now one button per team, Fix completion criticals and Fix security criticals,
+  each shown only when its team has critical problems and each opening an email with only that team's problems.
+- Frameworks: controls that are not met or partly met have Ask an expert. The email to Kanonik Experts names the
+  framework, the control and the open problems behind it.
+- The problem badge names the team that was asked (for example Kanonik Experts asked 1 Dec). The request log keeps the
+  team (new column, filled in for earlier requests on upgrade) and the privacy export shows it.
+- Help: Fix it for me explains the two teams, and Every check, A to Z shows which team each check writes to.
+
 ## 1.1.1 (2026-11-30): report fixes
 
 - Course progress and User access: moving to the next page of the table no longer stops with a coding error (profile

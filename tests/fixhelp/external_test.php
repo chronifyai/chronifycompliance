@@ -59,8 +59,10 @@ final class external_test extends \advanced_testcase {
         $this->assertSame(recheck::OPEN, $result['state']);
 
         $result = record_expert_request::execute([(int) $finding->id, (int) $finding->id]);
-        $this->assertStringStartsWith(get_string('fixhelp:asked', 'local_chronifycompliance', ''), $result['label']);
+        $this->assertStringStartsWith('ChronifyAI Experts asked ', $result['label']);
         $this->assertCount(1, expert::get_asked([(int) $finding->id]));
+        $result = record_expert_request::execute([(int) $finding->id], 'kanonik');
+        $this->assertStringStartsWith('Kanonik Experts asked ', $result['label'], 'The team the email went to');
 
         // Someone without the course report (not enrolled, no capability) is refused.
         $this->setUser($this->getDataGenerator()->create_user());

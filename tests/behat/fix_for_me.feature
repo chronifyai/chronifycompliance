@@ -10,11 +10,14 @@ Feature: Fix all criticals asks the experts about every critical problem
       | enabled_coresecurity | 0     | local_chronifycompliance |
     And the Chronify.Compliance demo site problem "exposedfiles" exists
 
-  Scenario: Fix all criticals opens Ask an expert with the critical problems ticked
-    Given I log in as "admin"
+  Scenario: Fix all criticals has one button per expert team
+    Given the Chronify.Compliance demo course "nocriteria" exists
+    And I log in as "admin"
     When I visit "/local/chronifycompliance/index.php"
-    Then "Fix all criticals" "button" should exist in the "[data-region='score']" "css_element"
-    When I click on "Fix all criticals" "button"
-    Then I should see "Ask ChronifyAI Experts to fix this" in the ".lcc-drawer" "css_element"
+    Then "button[data-team='chronify']" "css_element" should exist in the "[data-region='score']" "css_element"
+    And I should see "security critical" in the "[data-region='score']" "css_element"
+    When I click on "button[data-team='kanonik']" "css_element"
+    Then I should see "Ask Kanonik Experts to fix the critical problems" in the ".lcc-drawer" "css_element"
     And the field with xpath "//div[contains(@class,'lcc-drawer')]//input[@data-fh-problem]" matches value "1"
-    And I should see "hello@chronifyai.com" in the ".lcc-drawer" "css_element"
+    And I should see "hello@kanonik.ai" in the ".lcc-drawer" "css_element"
+    And I should see "critical security problems" in the ".lcc-drawer" "css_element"

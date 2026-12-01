@@ -46,3 +46,13 @@ Feature: Administrators see how their Moodle measures up against the frameworks 
     And I log in as "admin"
     When I visit "/local/chronifycompliance/frameworks.php"
     Then I should see "No framework is chosen yet."
+
+  @javascript
+  Scenario: Ask Kanonik Experts to help close a control that is not met
+    Given I log in as "admin"
+    When I visit "/local/chronifycompliance/frameworks.php"
+    And I click on "Ask an expert" "button" in the "[data-control='PR.AA-03']" "css_element"
+    Then I should see "Ask Kanonik Experts to help close PR" in the ".lcc-drawer" "css_element"
+    And I should see "To: Kanonik Experts <hello@kanonik.ai>" in the ".lcc-drawer" "css_element"
+    And I should see "Control: PR.AA-03" in the ".lcc-drawer" "css_element"
+    And I should see "please help close this gap" in the ".lcc-drawer" "css_element"

@@ -21,11 +21,12 @@
 
     Example context (json):
     {
-        "label": "Fix it for me", "classes": "btn-outline-secondary btn-sm", "findingid": 7, "contextid": 1, "view": null, "scope": null
+        "label": "Fix it for me", "classes": "btn-outline-secondary btn-sm", "findingid": 7, "contextid": 1, "view": null, "scope": null,
+        "team": null, "framework": null, "control": null
     }
 }}
 <button type="button" class="btn {{classes}} lcc-fixforme" data-action="cc-fixforme" data-findingid="{{findingid}}"
-    data-contextid="{{contextid}}"{{#view}} data-view="{{view}}"{{/view}}{{#scope}} data-scope="{{scope}}"{{/scope}} aria-haspopup="dialog">{{label}}</button>
+    data-contextid="{{contextid}}"{{#view}} data-view="{{view}}"{{/view}}{{#scope}} data-scope="{{scope}}"{{/scope}}{{#team}} data-team="{{team}}"{{/team}}{{#framework}} data-framework="{{framework}}"{{/framework}}{{#control}} data-control="{{control}}"{{/control}} aria-haspopup="dialog">{{label}}</button>
 {{#js}}
     require(['local_chronifycompliance/fix_help'], function(fixHelp) {
         fixHelp.init();

@@ -165,8 +165,15 @@ final class fixhelp_test extends \advanced_testcase {
         expert::record([$finding], (int) $admin->id, 1000);
         expert::record([$finding], (int) $admin->id, 2000);
         $this->assertSame([(int) $finding->id => 2000], expert::get_asked([(int) $finding->id]));
+        $this->assertStringStartsWith('ChronifyAI Experts asked ', expert::get_asked_label((int) $finding->id, $finding->courseid));
+        expert::record([$finding], (int) $admin->id, 1500, expert::TEAM_KANONIK);
+        $this->assertStringStartsWith(
+            'ChronifyAI Experts asked ',
+            expert::get_asked_label((int) $finding->id, $finding->courseid),
+            'The last request decides'
+        );
         $this->assertSame(0, expert::cleanup(2000 + DAYSECS));
-        $this->assertSame(2, expert::cleanup(2000 + 400 * DAYSECS), 'Older than a year');
+        $this->assertSame(3, expert::cleanup(2000 + 400 * DAYSECS), 'Older than a year');
 
         expert::record([$finding], (int) $admin->id);
         $DB->delete_records('local_chronifycompliance_finding', ['id' => $finding->id]);

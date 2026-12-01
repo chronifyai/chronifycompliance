@@ -90,6 +90,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'userid' => 'privacy:metadata:expert:userid',
             'usermodified' => 'privacy:metadata:usermodified',
             'checkid' => 'privacy:metadata:expert:checkid',
+            'team' => 'privacy:metadata:expert:team',
             'timecreated' => 'privacy:metadata:expert:timecreated',
         ], 'privacy:metadata:expert');
         $collection->add_database_table('local_chronifycompliance_fixlog', [
@@ -417,11 +418,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 'local_chronifycompliance_expert',
                 ['courseid' => $courseid, 'userid' => $userid],
                 'id',
-                'id, checkid, timecreated'
+                'id, checkid, team, timecreated'
             );
             foreach ($requests as $request) {
                 $data['expertrequests'][] = [
                     'check' => $request->checkid,
+                    'team' => \local_chronifycompliance\fixhelp\expert::name((string) $request->team),
                     'timecreated' => transform::datetime($request->timecreated),
                 ];
             }

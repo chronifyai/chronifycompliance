@@ -334,5 +334,21 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120100, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026120300) {
+        // Ask an expert has two teams: ChronifyAI Experts and Kanonik Experts (security, site checks, frameworks).
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_expert');
+        $field = new xmldb_field('team', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'chronify', 'checkid');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $kanonik = \local_chronifycompliance\fixhelp\expert::checkids(\local_chronifycompliance\fixhelp\expert::TEAM_KANONIK);
+        if ($kanonik) {
+            [$insql, $params] = $DB->get_in_or_equal($kanonik, SQL_PARAMS_NAMED);
+            $DB->set_field_select('local_chronifycompliance_expert', 'team', 'kanonik', "checkid {$insql}", $params);
+        }
+        upgrade_plugin_savepoint(true, 2026120300, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

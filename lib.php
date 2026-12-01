@@ -105,7 +105,8 @@ function local_chronifycompliance_user_preferences(): array {
 /**
  * The Fix it for me panel, one view at a time (core/fragment).
  *
- * @param array $args Keys findingid, view, for the result view state and others, for the email scope (criticals).
+ * @param array $args Keys findingid, view, for the result view state and others, for the email scope (criticals or
+ *     control), team (criticals), framework and control (control).
  * @return string HTML
  */
 function local_chronifycompliance_output_fragment_fixhelp(array $args): string {
@@ -117,6 +118,9 @@ function local_chronifycompliance_output_fragment_fixhelp(array $args): string {
         'state' => clean_param($args['state'] ?? '', PARAM_ALPHA),
         'others' => clean_param($args['others'] ?? 0, PARAM_INT),
         'scope' => clean_param($args['scope'] ?? '', PARAM_ALPHA),
+        'team' => clean_param($args['team'] ?? '', PARAM_ALPHA),
+        'framework' => clean_param($args['framework'] ?? '', PARAM_ALPHANUMEXT),
+        'control' => clean_param($args['control'] ?? '', PARAM_TEXT),
     ];
     return $OUTPUT->render_from_template(
         'local_chronifycompliance/fix_help',

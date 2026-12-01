@@ -558,12 +558,13 @@
         <INDEX NAME="userreportname" UNIQUE="true" FIELDS="userid, report, name"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_chronifycompliance_expert" COMMENT="Requests the administrator sent to the experts from their own mail app (Ask an expert). The plugin sends nothing.">
+    <TABLE NAME="local_chronifycompliance_expert" COMMENT="Requests the administrator sent to an expert team from their own mail app (Ask an expert). The plugin sends nothing.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course of the finding, the site id for site findings."/>
         <FIELD NAME="findingid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="checkid" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="team" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="chronify" SEQUENCE="false" COMMENT="Expert team written to: chronify (ChronifyAI Experts) or kanonik (Kanonik Experts)."/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who sent the request."/>
         <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>

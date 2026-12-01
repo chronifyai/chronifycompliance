@@ -33,23 +33,23 @@
     ],
     [
      16,
-     160
+     174
     ],
     [
      12,
-     258
+     278
     ],
     [
      16,
-     368
+     390
     ],
     [
      632,
-     548
+     570
     ],
     [
      664,
-     362
+     384
     ]
    ],
    "legend": [
@@ -71,7 +71,7 @@
     ],
     [
      "Fix it for me.",
-     "Steps to fix it yourself, or an email to ChronifyAI Experts that you send yourself."
+     "Steps to fix it yourself, or an email to the expert team for the problem (ChronifyAI Experts or Kanonik Experts) that you send yourself."
     ],
     [
      "Frameworks.",
@@ -84,7 +84,7 @@
    "id": "score"
   },
   {
-   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. Fix all criticals asks ChronifyAI Experts about every critical problem at once."
+   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. Fix completion criticals asks ChronifyAI Experts and Fix security criticals asks Kanonik Experts about every critical problem of their kind at once."
   },
   {
    "h3": "Do these first",

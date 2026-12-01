@@ -19,6 +19,7 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\check_registry;
 use local_chronifycompliance\check\finding;
+use local_chronifycompliance\fixhelp\expert;
 use local_chronifycompliance\local\scan_manager;
 use local_chronifycompliance\score\health_score;
 use moodle_url;
@@ -98,14 +99,26 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['hasactions'] = (bool) $data['actions'];
         $data['frameworks'] = $this->export_frameworks();
         $data['hasframeworks'] = (bool) $data['frameworks'];
-        // Fix all criticals: Ask an expert about every open critical problem.
+        // Fix all criticals, one button per expert team: completion criticals to ChronifyAI Experts, security and
+        // site criticals to Kanonik Experts. A button shows only when its team has critical problems.
         $criticals = array_sum(array_map(fn($pack) => (int) $pack->critical, (array) ($score->packs ?? [])));
-        $first = $criticals ? \local_chronifycompliance\output\fix_help::get_criticals(1) : [];
-        $data['fixallcriticals'] = $first ? finding_exporter::fix_for_me(
-            get_string('dashboard:fixallcriticals', 'local_chronifycompliance'),
-            (int) reset($first)->id,
-            'lcc-btn-lime'
-        ) + ['view' => 'expert', 'scope' => 'criticals'] : null;
+        $data['fixallcriticals'] = [];
+        foreach ([expert::TEAM_CHRONIFY, expert::TEAM_KANONIK] as $team) {
+            $count = fix_help::count_criticals($team);
+            $first = $count ? fix_help::get_criticals(1, $team) : [];
+            if ($first) {
+                $data['fixallcriticals'][] = finding_exporter::fix_for_me(
+                    get_string(
+                        'dashboard:fixcriticals:' . $team . ($count === 1 ? ':one' : ''),
+                        'local_chronifycompliance',
+                        $count
+                    ),
+                    (int) reset($first)->id,
+                    'lcc-btn-lime'
+                ) + ['view' => 'expert', 'scope' => 'criticals', 'team' => $team];
+            }
+        }
+        $data['hasfixallcriticals'] = (bool) $data['fixallcriticals'];
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         $invite = invitation::for_page('dashboard', new moodle_url('https://chronifyai.com'));
         $data['invitation'] = $invite ? $output->render($invite) : null;

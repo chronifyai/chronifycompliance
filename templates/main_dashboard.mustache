@@ -106,7 +106,7 @@
                         {{^hasvalue}}<p class="lcc-headline">{{#str}}dashboard:score:none, local_chronifycompliance{{/str}}</p>{{/hasvalue}}
                         {{{dataage}}}
                     </div>
-                    {{#fixallcriticals}}<div class="lcc-head-actions">{{> local_chronifycompliance/fix_for_me }}</div>{{/fixallcriticals}}
+                    {{#hasfixallcriticals}}<div class="lcc-head-actions lcc-criticals-actions">{{#fixallcriticals}}{{> local_chronifycompliance/fix_for_me }}{{/fixallcriticals}}</div>{{/hasfixallcriticals}}
                 </div>
                 {{#ruler}}
                     <div class="lcc-ruler" role="img" aria-label="{{label}}" style="--now: {{now}}%; --healthy: {{healthy}}%; --gain: {{gainwidth}}%;">
