@@ -1,0 +1,164 @@
+{
+ "id": "security",
+ "title": "Security and Compliance",
+ "subs": [
+  [
+   "securitychecks",
+   "Security checks"
+  ],
+  [
+   "setup",
+   "Guided security setup"
+  ],
+  [
+   "frameworks",
+   "Frameworks"
+  ],
+  [
+   "evidence",
+   "Evidence export"
+  ],
+  [
+   "vulnerabilities",
+   "Known vulnerabilities"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "Security and Compliance checks the settings of your Moodle™ site that protect accounts, data and the server, and measures your site against the frameworks you chose."
+  },
+  {
+   "h3": "Security checks",
+   "id": "securitychecks"
+  },
+  {
+   "figure": "security",
+   "caption": "Security: problems grouped by area.",
+   "marks": [
+    [
+     812,
+     72
+    ],
+    [
+     16,
+     190
+    ],
+    [
+     18,
+     250
+    ],
+    [
+     831,
+     330
+    ]
+   ],
+   "legend": [
+    [
+     "Security and Frameworks.",
+     "Switch between the security checks and the frameworks."
+    ],
+    [
+     "Security score.",
+     "Critical problems, warnings and passed checks."
+    ],
+    [
+     "Areas.",
+     "Access and accounts, Privacy and data protection, Configuration, Server and Updates."
+    ],
+    [
+     "Start setup.",
+     "A guided setup for fixes that need a decision."
+    ]
+   ]
+  },
+  {
+   "h3": "Guided security setup",
+   "id": "setup"
+  },
+  {
+   "p": "Security changes are never applied automatically. Start setup walks you through the decision (for example the lockout threshold or the password rules), shows a preview of every setting it changes, and applies them only when you confirm. Every change can be undone from the Fixed tab."
+  },
+  {
+   "h3": "Frameworks",
+   "id": "frameworks"
+  },
+  {
+   "figure": "frameworks",
+   "caption": "NIST CSF 2.0: the controls a Moodle™ site can show.",
+   "marks": [
+    [
+     14,
+     213
+    ],
+    [
+     708,
+     213
+    ],
+    [
+     14,
+     280
+    ],
+    [
+     18,
+     505
+    ],
+    [
+     18,
+     725
+    ]
+   ],
+   "legend": [
+    [
+     "Frameworks.",
+     "NIST CSF 2.0, GDPR and FERPA. Choose frameworks picks the ones that apply to you."
+    ],
+    [
+     "Export.",
+     "Evidence as PDF or CSV, for an auditor or your compliance team."
+    ],
+    [
+     "Status.",
+     "Met, partly met, not met and not checked yet."
+    ],
+    [
+     "Beyond Moodle™.",
+     "Kanonik covers the policies, people and vendors outside your site."
+    ],
+    [
+     "Controls.",
+     "Each control, what it asks, its status, and the evidence from the checks."
+    ]
+   ]
+  },
+  {
+   "p": "The frameworks count only what a Moodle™ site can show. Most of each framework covers your whole organization; those controls are not listed and need your own evidence. A framework result is not a statement that your organization is compliant. Each framework mapping is signed off by a named reviewer before release."
+  },
+  {
+   "h3": "Evidence export",
+   "id": "evidence"
+  },
+  {
+   "p": "Export evidence (PDF) and Export CSV list the Moodle™ controls of the framework with their status, the checks behind each one and the date. They show Moodle™ controls only."
+  },
+  {
+   "h3": "Known vulnerabilities",
+   "id": "vulnerabilities"
+  },
+  {
+   "p": "The plugin ships with the list of published Moodle™ security announcements and compares it with your Moodle™ version, without going online. The list is rebuilt for every release of the plugin."
+  },
+  {
+   "related": [
+    [
+     "checks",
+     "Every check, A to Z"
+    ],
+    [
+     "privacy",
+     "Privacy and your data"
+    ]
+   ]
+  }
+ ],
+ "number": 6
+}

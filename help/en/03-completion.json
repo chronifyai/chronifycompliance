@@ -1,0 +1,208 @@
+{
+ "id": "completion",
+ "title": "Completion",
+ "subs": [
+  [
+   "list",
+   "Course list"
+  ],
+  [
+   "coursereport",
+   "Course report"
+  ],
+  [
+   "cards",
+   "Problem cards"
+  ],
+  [
+   "actions",
+   "Fix, undo, ignore, reopen"
+  ],
+  [
+   "bulk",
+   "Fix several at once"
+  ],
+  [
+   "whynot",
+   "Why hasn't a learner completed?"
+  ],
+  [
+   "links",
+   "Links"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "Completion finds the settings that stop learners from completing courses and activities, and the SCORM settings that never match what a package reports."
+  },
+  {
+   "h3": "Course list",
+   "id": "list"
+  },
+  {
+   "figure": "completion",
+   "caption": "The Completion list: every course with its critical problems and warnings.",
+   "marks": [
+    [
+     16,
+     30
+    ],
+    [
+     12,
+     85
+    ],
+    [
+     14,
+     160
+    ],
+    [
+     14,
+     200
+    ],
+    [
+     14,
+     282
+    ]
+   ],
+   "legend": [
+    [
+     "Headline.",
+     "How many courses stop learners from completing, and how many were checked."
+    ],
+    [
+     "Counts.",
+     "Courses with critical problems, with warnings, and healthy courses."
+    ],
+    [
+     "Filter by level.",
+     "Show all courses, or only those with critical problems, warnings, suggestions or none."
+    ],
+    [
+     "Fix all one click problems.",
+     "Tick courses, then preview every fix that needs no decision, in one list."
+    ],
+    [
+     "Table.",
+     "Every column sorts. Main problem names the biggest problem of each course; open a course for its report."
+    ]
+   ]
+  },
+  {
+   "h3": "Course report",
+   "id": "coursereport"
+  },
+  {
+   "figure": "course",
+   "caption": "The course report of a course with a critical problem and a warning.",
+   "marks": [
+    [
+     528,
+     72
+    ],
+    [
+     14,
+     250
+    ],
+    [
+     14,
+     335
+    ],
+    [
+     18,
+     470
+    ],
+    [
+     826,
+     540
+    ],
+    [
+     164,
+     612
+    ]
+   ],
+   "legend": [
+    [
+     "Why hasn't a learner completed? and Course completion settings.",
+     "Look up one learner, or open the Moodle™ completion settings of the course."
+    ],
+    [
+     "Tabs.",
+     "Problems, Ignored, Fixed (with undo) and Links (the link check of the course)."
+    ],
+    [
+     "Counts.",
+     "Critical problems, warnings and suggestions, and when the course was last checked. Check again checks it now."
+    ],
+    [
+     "Groups by level.",
+     "Critical first, then warnings, then suggestions."
+    ],
+    [
+     "Main action.",
+     "Preview fix when the plugin can fix it, Set up to open the setting, or Fix it for me."
+    ],
+    [
+     "Expert asked.",
+     "Shows when you sent ChronifyAI Experts a request about this problem."
+    ]
+   ]
+  },
+  {
+   "h3": "Problem cards",
+   "id": "cards"
+  },
+  {
+   "p": "Each card says what is wrong in one sentence, the check that found it and where it is. Critical means learners may never complete. Warning means a likely mistake. Info is a suggestion. The ... menu holds the other actions: open the activity settings, SCORM analysis, Ignore, and Fix it for me when the main action opens a setting."
+  },
+  {
+   "h3": "Fix, undo, ignore, reopen",
+   "id": "actions"
+  },
+  {
+   "ul": [
+    "Preview fix shows every change before it is made. Apply makes the changes in one step and records them in the fix log.",
+    "Undo, on the Fixed tab, puts the settings back as they were.",
+    "Ignore hides a problem you accept, with an optional reason. It stays on the Ignored tab and no longer costs points.",
+    "Reopen brings an ignored problem back."
+   ]
+  },
+  {
+   "h3": "Fix several at once",
+   "id": "bulk"
+  },
+  {
+   "p": "On the Completion list, tick courses and press Fix all one click problems. You see every change for every course in one preview, then apply them together. Problems that need a value from you, such as a pass grade, stay for the course report."
+  },
+  {
+   "h3": "Why hasn't a learner completed?",
+   "id": "whynot"
+  },
+  {
+   "p": "Search a learner in the course. The plugin lists every completion condition with what is still missing for that learner: an activity not viewed, a grade below the pass grade, a SCORM status that never arrived."
+  },
+  {
+   "h3": "Links",
+   "id": "links"
+  },
+  {
+   "p": "The Links tab lists the web addresses in the course content, which ones work, which redirect and which are broken. When the link check is turned on in Settings, it visits those addresses to test them; it sends no site data."
+  },
+  {
+   "related": [
+    [
+     "scorm",
+     "SCORM analysis"
+    ],
+    [
+     "fixhelp",
+     "Fix it for me"
+    ],
+    [
+     "checks",
+     "Every check, A to Z"
+    ]
+   ]
+  }
+ ],
+ "number": 3
+}

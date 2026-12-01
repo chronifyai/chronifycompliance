@@ -17,6 +17,8 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Reports | Ten site reports plus Course progress and User access (1.1.0), all in the Report menu |
 | Reserved tables | `connect` and `fixplan` are created in step A7 but nothing writes to them yet |
 | Fix it for me (2026-11-30) | Guided fix (steps per check, tool specific for SCORM, Check again) and Ask an expert: an email to ChronifyAI Experts <hello@chronifyai.com> that the administrator reads and sends from their own mail app. Reply within 24 hours. No prices anywhere in the plugin. The plugin sends nothing |
+| Help (2026-12-01) | Help page in the plugin (help.php) with screenshots, a Help link on every screen and Download as PDF. Content in `help/<lang>/*.json`, images in `pix/help/` taken by `dev/help-screenshots.py` from the demo data |
+| Trademark (2026-12-01) | Every "Moodle" in the plugin's own text (strings, Help, framework files, exports, email, Marketplace text) is written Moodle™. Code names and Moodle core text stay as they are |
 | Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |
 | Health score weights | Config in code (Security 35, Completion 30, Site 20, Content 15), tuned later |
 | Vulnerability list | Ships in the plugin, rebuilt by a repo script before each release |
@@ -41,6 +43,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo
+- `classes/help/`, `help/en/`, `pix/help/` the Help page, its content and screenshots, and the PDF
 - `classes/fixhelp/` Fix it for me: guided fix steps, progress, Check again, expert requests
 - `classes/scorm/` SCORM package analysis
 - `classes/links/` link check

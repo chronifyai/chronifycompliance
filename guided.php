@@ -89,7 +89,7 @@ if ($step < $review) {
         redirect(new moodle_url($url, ['step' => $step + 1]));
     }
     echo $OUTPUT->header();
-    echo \local_chronifycompliance\local\page::open('security');
+    echo \local_chronifycompliance\local\page::open('security', true, 'setup');
     echo \local_chronifycompliance\local\page::head(
         get_string('nav:security', $component) . ' › ' . get_string('guided:title', $component),
         $check->get_name(),
@@ -125,7 +125,7 @@ try {
 }
 
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('security');
+echo \local_chronifycompliance\local\page::open('security', true, 'setup');
 echo \local_chronifycompliance\local\page::head(
     get_string('nav:security', $component) . ' › ' . get_string('guided:title', $component),
     $check->get_name(),

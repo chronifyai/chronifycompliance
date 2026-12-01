@@ -1,4 +1,4 @@
-# Moodle plugins directory listing (draft, not submitted)
+# Moodle™ plugins directory listing (draft, not submitted)
 
 Text and screenshots for the plugin's page at moodle.org/plugins. Nothing here ships in the ZIP.
 
@@ -8,25 +8,25 @@ Chronify.Compliance
 
 ## Short description (one line)
 
-One health score for your Moodle site: completion, SCORM, security and framework checks, with fixes you preview and can undo.
+One health score for your Moodle™ site: completion, SCORM, security and framework checks, with fixes you preview and can undo.
 
 ## Description
 
-Chronify.Compliance checks the things that quietly go wrong on a Moodle site and helps you put them right.
+Chronify.Compliance checks the things that quietly go wrong on a Moodle™ site and helps you put them right.
 
 **Courses learners can finish.** 17 completion checks find courses where learners can never complete, or complete
 when they should not: missing conditions, pass grades nobody can reach, required activities learners cannot get to. The
 learner diagnostic explains why one person has not completed a course.
 
-**SCORM that reports what Moodle expects.** 12 checks read each package (version, SCOs, mastery score, authoring
-tool) and what learners' attempts actually reported, then recommend the matching Moodle settings.
+**SCORM that reports what Moodle™ expects.** 12 checks read each package (version, SCOs, mastery score, authoring
+tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
 
 **A safer site.** 20 security checks cover administrator accounts, multi-factor authentication, password policy,
-roles, exposed files, privacy settings, web services and known Moodle security issues. Guided fixes walk you
+roles, exposed files, privacy settings, web services and known Moodle™ security issues. Guided fixes walk you
 through each change and show it before anything is saved.
 
-**Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, so you can see which controls Moodle
-meets today and export the evidence as PDF or CSV. Controls that live outside Moodle are marked as such.
+**Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, so you can see which controls Moodle™
+meets today and export the evidence as PDF or CSV. Controls that live outside Moodle™ are marked as such.
 
 **Twelve reports** on active users, course progress, user access, course activity, completion rates, inactive
 courses, enrolments, storage, plugin usage, SCORM, logins and site load. Course progress gives each learner a risk
@@ -47,7 +47,7 @@ site checks, so you see your score within a few minutes.
 
 ## Supported versions
 
-Moodle 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and MariaDB.
+Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and MariaDB.
 
 ## Category and tags
 

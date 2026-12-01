@@ -36,6 +36,7 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
         'security' => 'security.php',
         'reports' => 'reports.php',
         'data' => 'data.php',
+        'help' => 'help.php',
     ];
 
     /**

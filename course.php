@@ -101,7 +101,11 @@ if (audit_store::get_requested((int) $course->id)) {
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
 // Opened from the course (More menu or banner): no side menu, the page stays about this course.
-echo \local_chronifycompliance\local\page::open('completion', !\local_chronifycompliance\local\page::from_course());
+echo \local_chronifycompliance\local\page::open(
+    'completion',
+    !\local_chronifycompliance\local\page::from_course(),
+    'coursereport'
+);
 echo $renderer->course_report($course, $tab);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

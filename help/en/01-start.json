@@ -1,0 +1,53 @@
+{
+ "id": "start",
+ "title": "Getting started",
+ "blocks": [
+  {
+   "p": "Chronify.Compliance checks your Moodle™ site for problems that stop learners from completing, SCORM packages that do not report, content that breaks, security settings that put the site at risk, and controls of the NIST CSF 2.0, GDPR and FERPA frameworks. It shows one health score, explains every problem in plain words, and fixes many of them for you."
+  },
+  {
+   "h3": "Who can see it",
+   "id": "access"
+  },
+  {
+   "p": "Only Moodle™ site administrators. Teachers and other roles do not see the plugin. Optional settings can show teachers a warning banner on their course page and send them a notification about new critical problems."
+  },
+  {
+   "h3": "The first scan",
+   "id": "firstscan"
+  },
+  {
+   "p": "Right after you install the plugin, a quick first pass checks the site settings and 20 sample courses, usually within 3 minutes. The full scan of every course follows in the background, and then runs every night. Reports need their own data: the first load runs in the refresh window at night (1 to 5 AM by default), or straight away when you press Refresh now on Data processing."
+  },
+  {
+   "h3": "Where it lives",
+   "id": "where"
+  },
+  {
+   "p": "Open Compliance in the top menu of your Moodle™ site, or Site administration, Reports, Chronify.Compliance. The side menu leads to Overview, Completion, Security and Compliance, Reports, Data processing and this Help. Every screen has a Help link at the right of its header that opens the matching section here."
+  },
+  {
+   "tip": [
+    "Your data stays on your site",
+    "The plugin sends nothing to Chronify, ChronifyAI or anyone else. Every check and report runs inside your Moodle™ site."
+   ]
+  },
+  {
+   "related": [
+    [
+     "overview",
+     "Overview and health score"
+    ],
+    [
+     "data",
+     "Data processing"
+    ],
+    [
+     "privacy",
+     "Privacy and your data"
+    ]
+   ]
+  }
+ ],
+ "number": 1
+}

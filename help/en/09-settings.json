@@ -1,0 +1,62 @@
+{
+ "id": "settings",
+ "title": "Settings",
+ "blocks": [
+  {
+   "p": "Site administration, Plugins, Local plugins, Chronify.Compliance. The settings are grouped as below."
+  },
+  {
+   "dl": [
+    [
+     "Colors",
+     "Plugin colors: Chronify (lime), Match my theme (your theme's brand color), or a custom color. Charts follow the same choice."
+    ],
+    [
+     "Scanning and load control",
+     "Re-check courses after changes, courses per scan task, seconds between batches, and Pause all scans."
+    ],
+    [
+     "Data refresh",
+     "Refresh window, rows per batch, seconds between batches, first load and how long daily data is kept."
+    ],
+    [
+     "Site checks",
+     "How old the completion task and cron may be before a check warns."
+    ],
+    [
+     "SCORM analysis",
+     "Largest package to analyze, attempts to sample, target start-up and slide times, and the heavy package threshold."
+    ],
+    [
+     "Link check",
+     "Turn it on, check new courses automatically, web addresses per check, timeout and how long results are reused."
+    ],
+    [
+     "Display and notifications",
+     "Warning banner for teachers, notifications about new critical problems, and invitations."
+    ],
+    [
+     "Checks",
+     "Turn each check on or off, and change its level."
+    ],
+    [
+     "Risk score",
+     "Every number of the risk score, and the days without access that make someone at risk on User access."
+    ]
+   ]
+  },
+  {
+   "related": [
+    [
+     "reports",
+     "Reports: risk score"
+    ],
+    [
+     "checks",
+     "Every check, A to Z"
+    ]
+   ]
+  }
+ ],
+ "number": 9
+}

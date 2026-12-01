@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\local;
 
 use context_system;
+use local_chronifycompliance\help\help_content;
 use moodle_url;
 
 /**
@@ -109,9 +110,10 @@ class page {
      *
      * @param string $active Key of the current page.
      * @param bool $sidemenu False for pages about one thing (SCORM analysis): no side menu, the page uses the full width.
+     * @param string|null $help Section of the Help that the screen's Help link opens; by default the one for $active.
      * @return string
      */
-    public static function open(string $active, bool $sidemenu = true): string {
+    public static function open(string $active, bool $sidemenu = true, ?string $help = null): string {
         global $OUTPUT, $PAGE;
         $vars = palette::for_page();
         $class = 'lcc-app' . ($sidemenu ? '' : ' lcc-app-focus');
@@ -122,7 +124,8 @@ class page {
         }
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
             . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active)) : '')
-            . \html_writer::start_div('lcc-main');
+            . \html_writer::start_div('lcc-main')
+            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)));
     }
 
     /**
@@ -132,6 +135,22 @@ class page {
      */
     public static function close(): string {
         return \local_chronifycompliance\output\app_shell::close();
+    }
+
+    /**
+     * The Help link at the top right of a screen, to the Help section about that screen.
+     *
+     * @param string $anchor Section or sub-section of the Help.
+     * @return string
+     */
+    public static function help_link(string $anchor): string {
+        $url = new \moodle_url('/local/chronifycompliance/help.php', null, clean_param($anchor, PARAM_ALPHANUMEXT));
+        return \html_writer::link(
+            $url,
+            \html_writer::span('?', 'lcc-helplink-icon', ['aria-hidden' => 'true'])
+                . get_string('help:link', 'local_chronifycompliance'),
+            ['class' => 'lcc-helplink', 'data-region' => 'help-link']
+        );
     }
 
     /**

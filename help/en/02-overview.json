@@ -1,0 +1,134 @@
+{
+ "id": "overview",
+ "title": "Overview and health score",
+ "subs": [
+  [
+   "score",
+   "Health score"
+  ],
+  [
+   "dofirst",
+   "Do these first"
+  ],
+  [
+   "frameworkscard",
+   "Frameworks"
+  ],
+  [
+   "invitations",
+   "Invitations"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is, and the list under it says what to do first to raise it."
+  },
+  {
+   "figure": "overview",
+   "caption": "The Overview of a Moodle™ site with 17 critical problems.",
+   "marks": [
+    [
+     16,
+     30
+    ],
+    [
+     16,
+     160
+    ],
+    [
+     12,
+     258
+    ],
+    [
+     16,
+     368
+    ],
+    [
+     632,
+     548
+    ],
+    [
+     664,
+     362
+    ]
+   ],
+   "legend": [
+    [
+     "Health score.",
+     "Security counts 35 points, Completion 30, Site and performance 20, Content 15. 80 or more reads Healthy."
+    ],
+    [
+     "Where the score can go.",
+     "The striped part shows the score once the critical problems are cleared. What costs the most points lists them."
+    ],
+    [
+     "Packs.",
+     "One score per pack, with its critical problems. Open a pack to see its problems."
+    ],
+    [
+     "Do these first.",
+     "Problems sorted by the points they cost. Why this matters explains each one."
+    ],
+    [
+     "Fix it for me.",
+     "Steps to fix it yourself, or an email to ChronifyAI Experts that you send yourself."
+    ],
+    [
+     "Frameworks.",
+     "How many NIST CSF 2.0, GDPR and FERPA controls your Moodle™ site meets, and the score over the last 12 weeks."
+    ]
+   ]
+  },
+  {
+   "h3": "Health score",
+   "id": "score"
+  },
+  {
+   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. Fix all criticals asks ChronifyAI Experts about every critical problem at once."
+  },
+  {
+   "h3": "Do these first",
+   "id": "dofirst"
+  },
+  {
+   "p": "The problems that cost the most points, with the main action for each: Review courses, Preview fix, Start setup or Fix it for me. Why this matters opens a short explanation."
+  },
+  {
+   "h3": "Frameworks",
+   "id": "frameworkscard"
+  },
+  {
+   "p": "Met, partly met and not met controls for each framework you chose. These count only the controls a Moodle™ site can show; see Security and Compliance."
+  },
+  {
+   "h3": "Invitations",
+   "id": "invitations"
+  },
+  {
+   "p": "Some screens end with a short invitation: Ask.ChronifyAI for your own questions about your data, Kanonik for compliance across your whole organization, or an expert review. Hide for 30 days removes one for you. The Show invitations setting turns them all off."
+  },
+  {
+   "tip": [
+    "The score changes after a check, not live",
+    "Checks run every night and when you press Check again. Data as of under the score says when."
+   ]
+  },
+  {
+   "related": [
+    [
+     "fixhelp",
+     "Fix it for me"
+    ],
+    [
+     "checks",
+     "Every check, A to Z"
+    ],
+    [
+     "settings",
+     "Settings"
+    ]
+   ]
+  }
+ ],
+ "number": 2
+}

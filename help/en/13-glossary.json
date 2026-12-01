@@ -1,0 +1,47 @@
+{
+ "id": "glossary",
+ "title": "Glossary",
+ "blocks": [
+  {
+   "dl": [
+    [
+     "Completion conditions",
+     "What a learner must do to complete a course or an activity: view it, get a grade, pass, or reach a SCORM status."
+    ],
+    [
+     "Critical, Warning, Info",
+     "Critical: learners may never complete, or the site is at risk. Warning: a likely mistake. Info: a suggestion."
+    ],
+    [
+     "Finding",
+     "One problem a check found in one place."
+    ],
+    [
+     "Mastery score",
+     "The score a SCORM package sets for passing; with Mastery score overrides status, Moodle™ marks passed or failed from it."
+    ],
+    [
+     "SCORM status",
+     "What a package reports: completed, incomplete, passed, failed or nothing."
+    ],
+    [
+     "SCO",
+     "One part of a SCORM package that reports on its own."
+    ],
+    [
+     "Pack",
+     "A group of checks with its own score: Security, Completion, Site and performance, Content."
+    ],
+    [
+     "Dataset",
+     "The plugin's own copy of the data a report needs, refreshed at night."
+    ],
+    [
+     "Risk score",
+     "From 0 to 100: how likely an enrolment is to stall."
+    ]
+   ]
+  }
+ ],
+ "number": 13
+}

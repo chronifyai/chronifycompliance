@@ -1,0 +1,112 @@
+{
+ "id": "data",
+ "title": "Data processing",
+ "blocks": [
+  {
+   "p": "Reports never read the busy Moodle™ tables while you wait. The plugin keeps its own copy of the data reports need, in eight datasets, and refreshes it in small batches at night."
+  },
+  {
+   "figure": "data",
+   "caption": "Data processing: eight datasets, all current.",
+   "marks": [
+    [
+     14,
+     150
+    ],
+    [
+     222,
+     140
+    ],
+    [
+     772,
+     72
+    ],
+    [
+     18,
+     255
+    ],
+    [
+     927,
+     322
+    ]
+   ],
+   "legend": [
+    [
+     "Next scheduled refresh.",
+     "When the next refresh starts."
+    ],
+    [
+     "Refresh window.",
+     "The hours refreshes may run, 1 to 5 AM by default."
+    ],
+    [
+     "Pause all and Refresh all now.",
+     "Stop all refreshes, or queue every dataset now."
+    ],
+    [
+     "Datasets.",
+     "Last refreshed, rows read, run time and status."
+    ],
+    [
+     "Refresh.",
+     "Queue one dataset now."
+    ]
+   ]
+  },
+  {
+   "dl": [
+    [
+     "Activity, logins and completions",
+     "Daily counts from the log: active users, events, logins and completions."
+    ],
+    [
+     "Enrolments",
+     "Enrolments per course and method, with their status."
+    ],
+    [
+     "People and profile fields",
+     "Accounts, last access and every profile field, for the filters."
+    ],
+    [
+     "Plugin usage",
+     "Activity modules and blocks per course."
+    ],
+    [
+     "Course progress",
+     "Progress of each active enrolment."
+    ],
+    [
+     "SCORM overview",
+     "Attempts and results per SCORM activity."
+    ],
+    [
+     "Files and storage",
+     "File sizes by course, component and file area."
+    ],
+    [
+     "Task run times",
+     "Runs, failures and run times of tasks per day."
+    ]
+   ]
+  },
+  {
+   "tip": [
+    "The first load takes longer",
+    "The first refresh reads the past (90 days of log by default) in small batches with pauses between them, so the site stays fast. On a site with 10 million log rows it takes about 15 minutes."
+   ]
+  },
+  {
+   "related": [
+    [
+     "reports",
+     "Reports"
+    ],
+    [
+     "settings",
+     "Settings"
+    ]
+   ]
+  }
+ ],
+ "number": 8
+}

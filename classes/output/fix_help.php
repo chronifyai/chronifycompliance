@@ -61,6 +61,7 @@ class fix_help {
             'expertname' => expert::NAME,
             'expertaddress' => expert::ADDRESS,
             'replyhours' => expert::REPLY_HOURS,
+            'helpurl' => (new \moodle_url('/local/chronifycompliance/help.php', null, 'fixhelp'))->out(false),
             'guide' => $summary,
             'view' . $view => true,
         ];

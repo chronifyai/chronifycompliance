@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+# This file is part of Moodle - https://moodle.org/
+#
+# Moodle is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Moodle is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+"""Take the Help page screenshots from the demo data of the local test site.
+
+Each image is the plugin's main area of one screen, 1060 pixels wide, saved as a 256 colour PNG in pix/help.
+For each image the script prints the boxes of the elements the Help text points at, in image pixels, so the
+markers in help/en/*.json can be placed on them.
+
+Usage (test site running, an administrator can log in at /devlogin.php):
+    python3 dev/help-screenshots.py [--base=http://localhost:8000] [--only=overview,course]
+
+Needs Playwright (pip install playwright, playwright install chromium) and Pillow.
+"""
+
+import argparse
+import io
+import json
+import os
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'pix', 'help')
+PLUGIN = '/local/chronifycompliance/'
+
+# Image name: page, steps after loading, region to keep, elements to report.
+SHOTS = {
+    'overview': ('index.php', [], '.lcc-main', ['[data-region="score"]', '.lcc-packs', '.lcc-do-first', '.lcc-frameworks-card',
+                                                '[data-action="cc-fixforme"]']),
+    'completion': ('completion.php', [], '.lcc-main', ['.lcc-head', '.lcc-stats', '.reportbuilder-wrapper', '[data-action="bulk"]']),
+    'course': ('course.php?id=315', [], '.lcc-main', ['.lcc-head', '.lcc-tabs', '.lcc-stats', '.lcc-group', '[data-region="finding"]',
+                                                    '.lcc-head-actions']),
+    'scorm': ('scorm.php?cmid=1248', [], '.lcc-main', ['.lcc-head', '[data-region="package-card"]', '[data-region="evidence-card"]',
+                                                       '[data-region="recommendation"]', '[data-region="delivery"]']),
+    'fixhelp-choose': ('course.php?id=315', [('click', '[data-action="cc-fixforme"]'), ('wait', '.lcc-drawer [data-region="fix-help"]')],
+                       '.lcc-drawer .modal-content', ['.lcc-fh-option-first', '.lcc-fh-option:not(.lcc-fh-option-first)']),
+    'fixhelp-guided': ('course.php?id=315', [('click', '[data-action="cc-fixforme"]'), ('wait', '.lcc-drawer [data-region="fix-help"]'),
+                                             ('click', '.lcc-drawer [data-fh-view="guided"]'), ('wait', '.lcc-drawer [data-region="fh-steps"]')],
+                       '.lcc-drawer .modal-content', ['.lcc-fh-progress', '.lcc-fh-current', '.lcc-fh-values', '.lcc-fh-tick',
+                                                      '.modal-footer [data-action="fh-check"]']),
+    'fixhelp-expert': ('course.php?id=315', [('click', '[data-action="cc-fixforme"]'), ('wait', '.lcc-drawer [data-region="fix-help"]'),
+                                             ('click', '.lcc-drawer [data-fh-view="expert"]'), ('wait', '.lcc-drawer [data-region="fh-email"]')],
+                       '.lcc-drawer .modal-content', ['.lcc-fh-form fieldset', '.lcc-fh-row', '.lcc-fh-email',
+                                                      '.modal-footer [data-action="fh-mail"]']),
+    'security': ('security.php', [], '.lcc-main', ['.lcc-head', '.lcc-stats', '.lcc-group', '[data-region="finding"]']),
+    'frameworks': ('frameworks.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', '.lcc-framework', '.lcc-control']),
+    'reports': ('reports.php?report=logins', [], '.lcc-main', ['.lcc-head', '.lcc-report-picker', '.lcc-seg', '[data-region="report-headlines"]',
+                                                               'canvas', '[data-region="report-table"]']),
+    'useraccess': ('reports.php?report=useraccess', [], '.lcc-main', ['.lcc-head', '[data-region="people-filters"]', '[data-region="templates"]',
+                                                                      '[data-region="report-headlines"]', '[data-region="report-table"]']),
+    'courseprogress': ('reports.php?report=courseprogress', [], '.lcc-main', ['.lcc-pfilters-showby', '[data-region="report-headlines"]',
+                                                                              '[data-region="report-table"]']),
+    'data': ('data.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', 'table', '.lcc-data-row']),
+}
+HEIGHT = 760
+
+
+def save(png: bytes, name: str) -> None:
+    image = Image.open(io.BytesIO(png)).convert('RGB')
+    image = image.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    image.save(os.path.join(OUT, name + '.png'), optimize=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--base', default='http://localhost:8000')
+    parser.add_argument('--only', default='')
+    args = parser.parse_args()
+    only = [s for s in args.only.split(',') if s]
+    os.makedirs(OUT, exist_ok=True)
+    boxes = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={'width': 1280, 'height': 1000}, device_scale_factor=1)
+        page.goto(args.base + '/devlogin.php')
+        for name, (url, steps, region, marks) in SHOTS.items():
+            if only and name not in only:
+                continue
+            page.goto(args.base + PLUGIN + url, wait_until='networkidle')
+            page.wait_for_timeout(800)
+            for action, selector in steps:
+                if action == 'click':
+                    page.locator(selector).first.click()
+                else:
+                    page.wait_for_selector(selector)
+                page.wait_for_timeout(500)
+            if steps:
+                # Let panels finish sliding in.
+                page.wait_for_timeout(1200)
+            area = page.locator(region).first
+            box = area.bounding_box()
+            clip = {'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': min(box['height'], HEIGHT)}
+            save(page.screenshot(clip=clip), name)
+            found = {}
+            for selector in marks:
+                element = page.locator(selector).first
+                if element.count():
+                    b = element.bounding_box()
+                    if b:
+                        found[selector] = [round(b['x'] - box['x']), round(b['y'] - box['y']), round(b['width']), round(b['height'])]
+            boxes[name] = {'size': [round(clip['width']), round(clip['height'])], 'elements': found}
+            print(name, json.dumps(boxes[name]))
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()

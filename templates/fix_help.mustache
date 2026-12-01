@@ -24,7 +24,7 @@
     {
         "findingid": 7, "message": "SCORM \"Intro\" never sends a score, but it needs 80 to pass", "severity": "critical",
         "severitylabel": "Critical", "expertname": "ChronifyAI Experts", "expertaddress": "hello@chronifyai.com",
-        "replyhours": 24, "viewchoose": true, "intro": "A SCORM package without a quiz never sends a score.",
+        "replyhours": 24, "viewchoose": true, "helpurl": "https://example.com/local/chronifycompliance/help.php#fixhelp", "intro": "A SCORM package without a quiz never sends a score.",
         "guide": {"title": "Make \"Intro\" report to Moodle", "note": "Steps for Articulate Storyline", "minutes": 20,
             "stepcount": 2, "done": 1, "percent": 100, "progress": "1 of 2 done", "who": "Admin + Course author",
             "steps": [{"id": "download", "number": 1, "title": "Get the package", "text": "Download it.", "who": "Admin",
@@ -58,6 +58,7 @@
         <p class="lcc-mono lcc-fh-facts"><span>{{#str}}fixhelp:option:expert:reply, local_chronifycompliance, {{replyhours}}{{/str}}</span></p>
         <div><button type="button" class="btn btn-outline-secondary" data-fh-view="expert">{{#str}}fixhelp:option:expert, local_chronifycompliance{{/str}}</button></div>
     </section>
+    <p class="lcc-fh-small"><a href="{{helpurl}}" target="_blank">{{#str}}help:fixhelp, local_chronifycompliance{{/str}}</a></p>
     <div data-region="fh-footer" hidden>
         <button type="button" class="btn btn-outline-secondary" data-action="fh-close">{{#str}}cancel{{/str}}</button>
     </div>
