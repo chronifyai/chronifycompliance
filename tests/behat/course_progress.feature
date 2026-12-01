@@ -79,7 +79,7 @@ Feature: Administrators follow learners' progress and save filters as templates
     Then I should see "ben" in the ".modal .lcc-template-saved" "css_element"
     And I should see "At risk" in the ".modal .lcc-template-saved" "css_element"
     When I set the field "Template name" to "Ben at risk"
-    And I click on "Save template" "button" in the ".modal" "css_element"
+    And I click on "Save template" "button" in the ".modal-footer" "css_element"
     Then I should see "Template saved."
     And the field "Search" matches value "ben"
     When I visit "/local/chronifycompliance/reports.php?report=useraccess"
