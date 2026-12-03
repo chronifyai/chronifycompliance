@@ -1946,6 +1946,7 @@ $string['reports:sort:look'] = 'Needs a look';
 $string['reports:sort:used'] = 'Most used';
 $string['reports:sortby'] = 'Sort by';
 $string['reports:tag:assessment'] = 'Assessment';
+$string['reports:tag:compliance'] = 'Compliance';
 $string['reports:tag:courses'] = 'Courses';
 $string['reports:tag:engagement'] = 'Engagement';
 $string['reports:tag:learners'] = 'Learners';

@@ -1,0 +1,217 @@
+{
+ "board": "RepTeacherActivity",
+ "tag": "COURSES",
+ "name": "Teacher activity",
+ "headline": "14 courses had no teacher activity in the last 14 days",
+ "description": "Whether teachers visit their courses, reply to learners and keep up with grading.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Active teachers",
+   "value": "41",
+   "sub": "OF 52 TEACHERS",
+   "tone": "info"
+  },
+  {
+   "label": "Courses without a teacher",
+   "value": "6",
+   "sub": "LEARNERS ENROLLED, NO TEACHER",
+   "tone": "crit"
+  },
+  {
+   "label": "No teacher activity in 14 days",
+   "value": "14",
+   "sub": "&#9650; UP 3",
+   "tone": "crit"
+  },
+  {
+   "label": "Median time to first forum reply",
+   "value": "9 hours",
+   "sub": "&#9660; DOWN FROM 14 HOURS",
+   "tone": "ok"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Teachers active each week",
+     "sub": "Teachers who opened at least one of their courses",
+     "note": "",
+     "chart": {
+      "type": "columns",
+      "height": 170,
+      "cols": [
+       [
+        "OCT 27",
+        38,
+        "ink"
+       ],
+       [
+        "NOV 03",
+        41,
+        "ink"
+       ],
+       [
+        "NOV 10",
+        40,
+        "ink"
+       ],
+       [
+        "NOV 17",
+        36,
+        "ink"
+       ],
+       [
+        "NOV 24",
+        39,
+        "ink"
+       ],
+       [
+        "DEC 01",
+        41,
+        "accent"
+       ]
+      ],
+      "marker": null
+     }
+    }
+   ]
+  },
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Courses without a teacher",
+     "sub": "Learners enrolled and no teacher in the course",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Statistics refresher",
+        96,
+        "96",
+        "crit"
+       ],
+       [
+        "Pivot tables basics",
+        41,
+        "41",
+        "ink"
+       ],
+       [
+        "Time management",
+        28,
+        "28",
+        "ink"
+       ],
+       [
+        "Health and safety 2025",
+        12,
+        "12",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Longest without a teacher visit",
+     "sub": "Days since a teacher last opened the course",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Leadership Foundations",
+        31,
+        "31 d",
+        "crit"
+       ],
+       [
+        "Excel for Analysts",
+        22,
+        "22 d",
+        "warn"
+       ],
+       [
+        "Code of Conduct 2026",
+        17,
+        "17 d",
+        "warn"
+       ],
+       [
+        "Fire safety refresher",
+        15,
+        "15 d",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Teacher",
+   "Course",
+   "Last access ",
+   "Active days ",
+   "First reply ",
+   "Waiting for a grade "
+  ],
+  "rows": [
+   [
+    "Chen Wei",
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "31 days ago",
+    "0",
+    "2 days",
+    "64"
+   ],
+   [
+    "Tom Becker",
+    "<a href=\"#\" style=\"color:#0D1117\">Code of Conduct 2026</a>",
+    "17 days ago",
+    "3",
+    "19 hours",
+    "51"
+   ],
+   [
+    "Priya Nair",
+    "<a href=\"#\" style=\"color:#0D1117\">Fire safety refresher</a>",
+    "2 days ago",
+    "14",
+    "6 hours",
+    "38"
+   ],
+   [
+    "Daniel Okafor",
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Today",
+    "21",
+    "3 hours",
+    "22"
+   ],
+   [
+    "Maria Lopez",
+    "<a href=\"#\" style=\"color:#0D1117\">New Starter Induction</a>",
+    "Today",
+    "26",
+    "1 hour",
+    "9"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

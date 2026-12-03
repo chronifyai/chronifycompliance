@@ -1,0 +1,174 @@
+{
+ "board": "RepNeedsGrading",
+ "tag": "ASSESSMENT",
+ "name": "Needs grading",
+ "headline": "412 pieces of work wait for a grade, the oldest for 23 days",
+ "description": "Each teacher's list of work to grade: assignments, quiz answers graded by hand and graded forums.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Teacher",
+   "value": "All teachers"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Waiting for a grade",
+   "value": "412",
+   "sub": "&#9650; UP 46 SINCE LAST WEEK",
+   "tone": "crit"
+  },
+  {
+   "label": "Waiting more than 7 days",
+   "value": "96",
+   "sub": "23% OF WAITING",
+   "tone": "crit"
+  },
+  {
+   "label": "Teachers with work waiting",
+   "value": "38",
+   "sub": "OF 52 TEACHERS",
+   "tone": "info"
+  },
+  {
+   "label": "Courses with work waiting",
+   "value": "61",
+   "sub": "OF 318 COURSES",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Waiting, by kind",
+     "sub": "Work handed in and not graded yet",
+     "note": "Quiz answers are essay and file questions that a teacher grades by hand",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Assignments",
+        286,
+        "286",
+        "ink"
+       ],
+       [
+        "Quiz answers",
+        94,
+        "94",
+        "ink"
+       ],
+       [
+        "Graded forums",
+        32,
+        "32",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Teachers with the most waiting",
+     "sub": "Pieces of work waiting, oldest first in the table",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Chen Wei",
+        64,
+        "64",
+        "crit"
+       ],
+       [
+        "Tom Becker",
+        51,
+        "51",
+        "warn"
+       ],
+       [
+        "Priya Nair",
+        38,
+        "38",
+        "ink"
+       ],
+       [
+        "Daniel Okafor",
+        22,
+        "22",
+        "ink"
+       ],
+       [
+        "Maria Lopez",
+        9,
+        "9",
+        "accent"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Teacher",
+   "Course",
+   "Assignments ",
+   "Quiz answers ",
+   "Forums ",
+   "Oldest "
+  ],
+  "rows": [
+   [
+    "Chen Wei",
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "34",
+    "22",
+    "8",
+    "23 days"
+   ],
+   [
+    "Tom Becker",
+    "<a href=\"#\" style=\"color:#0D1117\">Code of Conduct 2026</a>",
+    "28",
+    "19",
+    "4",
+    "16 days"
+   ],
+   [
+    "Priya Nair",
+    "<a href=\"#\" style=\"color:#0D1117\">Fire safety refresher</a>",
+    "21",
+    "12",
+    "5",
+    "9 days"
+   ],
+   [
+    "Daniel Okafor",
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "12",
+    "10",
+    "0",
+    "4 days"
+   ],
+   [
+    "Maria Lopez",
+    "<a href=\"#\" style=\"color:#0D1117\">New Starter Induction</a>",
+    "6",
+    "0",
+    "3",
+    "2 days"
+   ]
+  ],
+  "sortcol": 5
+ }
+}

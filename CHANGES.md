@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: Stage M boards (step M0)
+
+- Nine design boards for the Stage M reports in `dev/design/boards`, with their sample values in `dev/design/fixtures`:
+  Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution,
+  AI usage and Accessibility.
+- The catalog tag Compliance, for Overdue training.
+
 ## 1.9.1 (2026-12-03): a true Overview (step L2)
 
 - The Overview shows the whole site, laid out as its design board: the overall health score, one panel per section

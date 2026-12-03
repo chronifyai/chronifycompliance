@@ -1,0 +1,180 @@
+{
+ "board": "RepOverdueTraining",
+ "tag": "COMPLIANCE",
+ "name": "Overdue training",
+ "headline": "86 people are overdue on required training",
+ "description": "Required courses past their due date, as set on the Required training page, and renewals in Certifications that have lapsed.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Required course",
+   "value": "All required courses"
+  },
+  {
+   "label": "Profile field",
+   "value": "Department: All"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Required enrolments",
+   "value": "4,820",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Done on time",
+   "value": "87%",
+   "sub": "OF THOSE DUE",
+   "tone": "ok"
+  },
+  {
+   "label": "Overdue",
+   "value": "86",
+   "sub": "&#9650; UP 12 SINCE LAST WEEK",
+   "tone": "crit"
+  },
+  {
+   "label": "Due in the next 14 days",
+   "value": "142",
+   "sub": "REMIND THEM NOW",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Overdue, by department",
+     "sub": "People overdue on at least one required course",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Care",
+        31,
+        "31",
+        "crit"
+       ],
+       [
+        "Facilities",
+        22,
+        "22",
+        "warn"
+       ],
+       [
+        "Sales",
+        14,
+        "14",
+        "ink"
+       ],
+       [
+        "Finance",
+        11,
+        "11",
+        "ink"
+       ],
+       [
+        "Head office",
+        8,
+        "8",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Courses with the most overdue",
+     "sub": "People past the due date",
+     "note": "41 of the 86 are lapsed renewals",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Safeguarding 2026",
+        34,
+        "34",
+        "crit"
+       ],
+       [
+        "Fire safety refresher",
+        25,
+        "25",
+        "warn"
+       ],
+       [
+        "Data protection basics",
+        17,
+        "17",
+        "ink"
+       ],
+       [
+        "Code of Conduct 2026",
+        10,
+        "10",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Person",
+   "Course",
+   "Department",
+   "Due ",
+   "Days overdue ",
+   "Progress "
+  ],
+  "rows": [
+   [
+    "Lucas Martin",
+    "<a href=\"#\" style=\"color:#0D1117\">Fire safety refresher</a>",
+    "Facilities",
+    "2 Oct 2026",
+    "62",
+    "0%"
+   ],
+   [
+    "Aisha Rahman",
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Care",
+    "28 Oct 2026",
+    "36",
+    "40%"
+   ],
+   [
+    "Sofia Rossi",
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Sales",
+    "14 Nov 2026",
+    "19",
+    "75%"
+   ],
+   [
+    "Omar Haddad",
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Care",
+    "20 Nov 2026",
+    "13",
+    "10%"
+   ],
+   [
+    "Grace Kim",
+    "<a href=\"#\" style=\"color:#0D1117\">Code of Conduct 2026</a>",
+    "Finance",
+    "27 Nov 2026",
+    "6",
+    "90%"
+   ]
+  ],
+  "sortcol": 4
+ }
+}
