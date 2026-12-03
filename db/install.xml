@@ -1211,6 +1211,7 @@
         <FIELD NAME="median" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds per learner."/>
         <FIELD NAME="completers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Learners with time who completed the course."/>
         <FIELD NAME="mediancompleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds of those who completed."/>
+        <FIELD NAME="estseconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Seconds of the total that are estimates from clicks (days before time was measured)."/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>

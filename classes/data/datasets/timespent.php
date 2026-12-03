@@ -123,25 +123,26 @@ class timespent extends row_dataset {
                 continue;
             }
             $byday = [];
-            $rs = $DB->get_recordset_select(
-                sessions::TABLE,
-                'courseid = :courseid AND day >= :day AND seconds > 0',
-                ['courseid' => $courseid, 'day' => $oldest],
-                '',
-                'id, day, userid, seconds'
+            // Estimates from clicks before measuring began, measured time from then on.
+            $rs = $DB->get_recordset_sql(
+                "SELECT s.day, s.userid, s.seconds, s.est FROM " . \local_chronifycompliance\local\timetrack::days_sql() . " s
+                  WHERE s.courseid = :courseid AND s.day >= :day AND s.seconds > 0",
+                ['courseid' => $courseid, 'day' => $oldest]
             );
             foreach ($rs as $r) {
                 if (isset($completed[$r->userid])) {
-                    $byday[] = [(int) $r->day, (int) $r->userid, (int) $r->seconds];
+                    $byday[] = [(int) $r->day, (int) $r->userid, (int) $r->seconds, (int) $r->est];
                 }
             }
             $rs->close();
             foreach (self::PERIODS as $period) {
                 $from = $sessions->day($now - $period * DAYSECS);
                 $users = [];
-                foreach ($byday as [$day, $userid, $seconds]) {
+                $estimated = 0;
+                foreach ($byday as [$day, $userid, $seconds, $est]) {
                     if ($day >= $from) {
                         $users[$userid] = ($users[$userid] ?? 0) + $seconds;
+                        $estimated += $est ? $seconds : 0;
                     }
                 }
                 if (!$users) {
@@ -153,6 +154,7 @@ class timespent extends row_dataset {
                     'period' => $period,
                     'learners' => count($users),
                     'seconds' => array_sum($users),
+                    'estseconds' => $estimated,
                     'median' => self::median_of(array_values($users)),
                     'completers' => count($done),
                     'mediancompleted' => self::median_of($done),

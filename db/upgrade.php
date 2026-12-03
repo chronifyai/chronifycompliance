@@ -463,5 +463,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121500, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121600) {
+        // Stage N2: Time spent keeps how much of each total is an estimate.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_tscourse');
+        $field = new xmldb_field('estseconds', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'mediancompleted');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026121600, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

@@ -319,10 +319,44 @@ class timetrack {
         foreach ($byuser as $userid => $list) {
             self::add_to_sessions($userid, $list);
         }
+        if (!get_config('local_chronifycompliance', 'timetrackstart')) {
+            set_config('timetrackstart', min(array_column($totals, 'day')), 'local_chronifycompliance');
+        }
         $max = max(array_keys($beats));
         $DB->delete_records_select(self::TABLE_BEAT, 'id <= :max', ['max' => $max]);
         $transaction->allow_commit();
         return count($beats);
+    }
+
+    /**
+     * First day with measured time, YYYYMMDD, or 0 before the first beat was added up.
+     *
+     * @return int
+     */
+    public static function start_day(): int {
+        return (int) get_config('local_chronifycompliance', 'timetrackstart');
+    }
+
+    /**
+     * Time per person, course and day for reports: estimates from clicks (the sessions dataset) before measuring
+     * began, measured time from then on. A derived table with userid, courseid, day, seconds, sessions (a measured day
+     * counts as one visit) and est (1 for an estimate).
+     *
+     * @return string SQL to use in FROM, without an alias.
+     */
+    public static function days_sql(): string {
+        $start = self::start_day();
+        $estimate = "SELECT es.userid, es.courseid, es.day, es.seconds, es.sessions, 1 AS est
+                       FROM {" . \local_chronifycompliance\data\datasets\sessions::TABLE . "} es";
+        if (!$start) {
+            return "({$estimate})";
+        }
+        return "({$estimate} WHERE es.day < {$start}
+                 UNION ALL
+                 SELECT mt.userid, mt.courseid, mt.day, SUM(mt.seconds) AS seconds, 1 AS sessions, 0 AS est
+                   FROM {" . self::TABLE_DAY . "} mt
+                  WHERE mt.day >= {$start} AND mt.courseid > 0
+               GROUP BY mt.userid, mt.courseid, mt.day)";
     }
 
     /**

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.0 (2026-12-03): Time spent is measured (step N2)
+
+- Time spent reads measured time from the day measuring began, and the estimate from clicks before that, laid out
+  exactly as the updated board: a measured description, "Measured since" under the chart, and est. on courses whose
+  time is mostly estimated.
+- `timetrack::days_sql()` gives every report the same mix of estimate and measured time per person, course and day.
+
 ## 1.14.0 (2026-12-03): Time tracking (step N1)
 
 - Measured active time on every page: a small script counts the seconds a page is in front of someone who is using
