@@ -22,7 +22,7 @@
 
     Example context (json):
     {
-        "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
+        "sectiontabs": "", "chooseurl": "#", "hasframeworks": true,
         "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
         "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
         "summary": "Moodle controls: 10 met, 4 partly met, 2 not met.",
@@ -45,12 +45,7 @@
             <h1 class="lcc-h1">{{#hasframeworks}}{{headline}}{{/hasframeworks}}{{^hasframeworks}}{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}{{/hasframeworks}}</h1>
             {{#hasframeworks}}<p class="lcc-head-note">{{evaluated}}</p>{{/hasframeworks}}
         </div>
-        <div class="lcc-head-actions">
-            <ul class="nav nav-tabs" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
-                <li class="nav-item"><a class="nav-link" href="{{securityurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
-            </ul>
-        </div>
+        {{{sectiontabs}}}
     </header>
     {{^hasframeworks}}
         <div class="lcc-body">

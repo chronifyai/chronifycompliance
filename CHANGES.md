@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0 (2026-12-03): section dashboards (step L1)
+
+- Completion, and Security and Compliance, each open on their own dashboard, laid out as the design boards:
+  - Completion: a completion score (Completion and Content packs), Fix the completion criticals, the two pack tiles and
+    healthy courses, Do these first for completion, Where learners stall, SCORM packages and the ChronifyAI invitation.
+  - Security and Compliance: a security and site score (Security and Site and performance packs), Fix the security
+    criticals, the two pack tiles and the controls met, Do these first for security and site, Frameworks, the score
+    over 12 weeks and the Kanonik invitation.
+- Tabs under each section's header lead to its pages: Courses and SCORM packages, Security checks and Frameworks. The
+  side menu shows the same pages under the open section.
+- The side menu counts critical problems by section: Site and performance now counts under Security and Compliance.
+- Links to a filtered course list or a group of security checks keep working and open the right tab.
+
 ## 1.8.1 (2026-12-03): Stage K finished (step K4)
 
 - Fix: the Quizzes refresh stopped on sites with more than one batch of attempts (question counts are written per

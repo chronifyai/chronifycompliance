@@ -219,7 +219,7 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         $chooseurl = (new moodle_url('/local/chronifycompliance/setup.php', ['step' => 2, 'return' => 'frameworks']))->out(false);
         $chosen = self::get_chosen();
         $data = [
-            'securityurl' => (new moodle_url('/local/chronifycompliance/security.php'))->out(false),
+            'sectiontabs' => $output->render(new section_tabs(\local_chronifycompliance\local\sections::SECURITY, 'frameworks')),
             'chooseurl' => $chooseurl,
             'hasframeworks' => (bool) $chosen,
             'tabs' => [],

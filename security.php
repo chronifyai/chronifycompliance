@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Security and Compliance workspace, Security view: every security finding, grouped by area, with one action each.
+ * Security and Compliance section: its dashboard, and the Security checks tab with every security finding, grouped by
+ * area, with one action each.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -38,15 +39,16 @@ if (optional_param('action', '', PARAM_ALPHA) === 'check') {
     require_capability('local/chronifycompliance:runscan', $context);
     // The site checks are quick (under a second on large sites), so they run now.
     \local_chronifycompliance\check\site_auditor::audit(true);
-    redirect($url, get_string('security:checked', 'local_chronifycompliance'), null, \core\output\notification::NOTIFY_SUCCESS);
+    redirect(
+        new moodle_url($url, ['tab' => 'checks']),
+        get_string('security:checked', 'local_chronifycompliance'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 $filter = optional_param('filter', '', PARAM_ALPHA);
 $group = optional_param('group', '', PARAM_ALPHA);
-$PAGE->set_url(new moodle_url($url, $filter !== '' ? ['filter' => $filter] : []));
-$PAGE->set_title(get_string('nav:security', 'local_chronifycompliance'));
-$PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="security-view"]']);
-
 // A guided fix was just applied: offer Undo.
 if (!empty($SESSION->local_chronifycompliance_lastfix)) {
     $lastfix = $SESSION->local_chronifycompliance_lastfix;
@@ -58,8 +60,23 @@ if (!empty($SESSION->local_chronifycompliance_lastfix)) {
     );
 }
 
+// The section opens on its dashboard; a filter or a group opens the checks.
+$checks = optional_param('tab', '', PARAM_ALPHA) === 'checks' || $filter !== '' || $group !== '';
+if (!$checks) {
+    $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="main-dashboard"]']);
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('security', true, null, 'dashboard');
+    echo $OUTPUT->render(new \local_chronifycompliance\output\main_dashboard(\local_chronifycompliance\local\sections::SECURITY));
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
+}
+$PAGE->set_url(new moodle_url($url, array_filter(['tab' => 'checks', 'filter' => $filter])));
+$PAGE->set_title(get_string('nav:security', 'local_chronifycompliance'));
+$PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="security-view"]']);
+
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('security');
+echo \local_chronifycompliance\local\page::open('security', true, null, 'checks');
 echo $OUTPUT->render(new \local_chronifycompliance\output\security_view($filter, $group));
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

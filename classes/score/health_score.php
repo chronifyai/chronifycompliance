@@ -186,6 +186,76 @@ class health_score {
     }
 
     /**
+     * Score of a group of packs (a section of the side menu): the packs' scores weighted as in the overall score.
+     *
+     * @param string[] $packs Packs of the section.
+     * @return stdClass With 'score' (int|null), 'status', 'packs' (the section's packs, see site()), 'critical'
+     *                  (open critical findings) and 'points' (check id => points of this score, largest first).
+     */
+    public static function section(array $packs): stdClass {
+        $site = self::site();
+        $all = self::$lastpoints;
+        $present = array_intersect_key($site->packs, array_flip($packs));
+        $weights = 0;
+        $weighted = 0;
+        $critical = 0;
+        foreach ($present as $pack => $result) {
+            $weights += self::WEIGHTS[$pack];
+            $weighted += $result->score * self::WEIGHTS[$pack];
+            $critical += $result->critical;
+        }
+        $score = $weights ? (int) round($weighted / $weights) : null;
+        $allweights = array_sum(array_intersect_key(self::WEIGHTS, $site->packs));
+        $points = [];
+        if ($weights) {
+            $packofcheck = array_map(fn($check) => $check->get_pack(), check_registry::get_checks(null, true));
+            foreach ($all as $checkid => $lost) {
+                if (isset($present[$packofcheck[$checkid] ?? ''])) {
+                    // The overall points of a check, scaled from the weight of all packs to the section's.
+                    $points[$checkid] = $lost * $allweights / $weights;
+                }
+            }
+        }
+        arsort($points);
+        return (object) ['score' => $score, 'status' => self::status($score), 'packs' => $present,
+            'critical' => $critical, 'points' => $points];
+    }
+
+    /**
+     * Stored scores of a group of packs, weighted as in section(), oldest first.
+     *
+     * @param string[] $packs
+     * @param int $weeks How many of the latest snapshots.
+     * @return stdClass[] Objects with timecreated and score.
+     */
+    public static function section_history(array $packs, int $weeks = 12): array {
+        global $DB;
+        [$insql, $params] = $DB->get_in_or_equal($packs, SQL_PARAMS_NAMED);
+        $rows = $DB->get_records_select(
+            self::TABLE,
+            "pack {$insql}",
+            $params,
+            'timecreated DESC',
+            'id, timecreated, pack, score',
+            0,
+            $weeks * count($packs)
+        );
+        $snapshots = [];
+        foreach ($rows as $row) {
+            $time = (int) $row->timecreated;
+            $snapshots[$time] ??= ['weighted' => 0, 'weights' => 0];
+            $snapshots[$time]['weighted'] += (int) $row->score * self::WEIGHTS[$row->pack];
+            $snapshots[$time]['weights'] += self::WEIGHTS[$row->pack];
+        }
+        ksort($snapshots);
+        $history = [];
+        foreach ($snapshots as $time => $sum) {
+            $history[] = (object) ['timecreated' => $time, 'score' => (int) round($sum['weighted'] / $sum['weights'])];
+        }
+        return array_slice($history, -$weeks);
+    }
+
+    /**
      * The latest stored overall score from at least six days ago, for "change since last week".
      *
      * @param int|null $now

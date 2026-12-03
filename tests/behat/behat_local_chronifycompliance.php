@@ -162,7 +162,8 @@ class behat_local_chronifycompliance extends behat_base {
     }
 
     /**
-     * Named pages without an identifier: "Dashboard", "Completion", "Security".
+     * Named pages without an identifier: "Dashboard", "Completion" (its Courses tab), "Completion dashboard", "Security" (its
+     * Security checks tab), "Security dashboard".
      *
      * @param string $page
      * @return moodle_url
@@ -172,10 +173,16 @@ class behat_local_chronifycompliance extends behat_base {
             return new moodle_url('/local/chronifycompliance/index.php');
         }
         if (strtolower($page) === 'completion') {
+            return new moodle_url('/local/chronifycompliance/completion.php', ['tab' => 'courses']);
+        }
+        if (strtolower($page) === 'completion dashboard') {
             return new moodle_url('/local/chronifycompliance/completion.php');
         }
+        if (strtolower($page) === 'security') {
+            return new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
+        }
         $pages = [
-            'security' => '/local/chronifycompliance/security.php',
+            'security dashboard' => '/local/chronifycompliance/security.php',
             'frameworks' => '/local/chronifycompliance/frameworks.php',
             'reports' => '/local/chronifycompliance/reports.php',
             'data processing' => '/local/chronifycompliance/data.php',

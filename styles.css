@@ -4606,3 +4606,148 @@ a.lcd-tile:focus {
         overflow-x: auto;
     }
 }
+
+/* Sections with pages inside: the pages under the menu item, and tabs under the page header. */
+.lcc-app .lcc-side-link.is-open {
+    color: var(--lcc-ink);
+    font-weight: 600;
+}
+.lcc-side-sub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lcc-app .lcc-side-link.lcc-side-sublink {
+    padding: 8px 22px 8px 38px;
+    min-height: 36px;
+    font-size: 13px;
+}
+.lcc-head-tabs {
+    flex: 1 1 100%;
+    margin-top: 4px;
+}
+.lcc-app .lcc-tabs .lcc-seg-item {
+    padding: 10px 16px;
+    white-space: nowrap;
+}
+@media (max-width: 799.98px) {
+    .lcc-side-list > li {
+        display: contents;
+    }
+    .lcc-side-sub {
+        display: contents;
+    }
+    .lcc-app .lcc-side-link.lcc-side-sublink {
+        padding: 10px 12px;
+    }
+}
+/* Section dashboards: cards beside the queue, the section of each problem, the link to every problem. */
+.lcc-aside.lcc-aside-cards {
+    background: transparent;
+    border-left: 0;
+    gap: 20px;
+}
+.lcc-aside-cards > section {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 22px 24px;
+}
+.lcc-aside-cards > .lcc-invite {
+    border: 1px solid var(--lcc-line);
+    border-left: 4px solid var(--lcc-lime-dot);
+}
+.lcc-aside-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+.lcc-app .lcc-aside-head a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}
+.lcc-app .lcc-aside-cards h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+.lcc-aside-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--lcc-faint);
+}
+.lcc-hbars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+.lcc-hbars li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.lcc-hbars-name {
+    flex: 0 0 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.lcc-hbars-track {
+    flex: 1;
+    height: 10px;
+    background: #eef0f2;
+}
+.lcc-hbars-track i {
+    display: block;
+    height: 10px;
+    background: var(--lcc-ink);
+}
+.lcc-hbars-track i.is-first {
+    background: var(--lcc-crit);
+}
+.lcc-hbars .lcc-mono {
+    min-width: 44px;
+    text-align: right;
+    font-size: 12px;
+}
+.lcc-aside-figures {
+    display: flex;
+    gap: 28px;
+}
+.lcc-aside-figures > div {
+    display: flex;
+    flex-direction: column;
+}
+.lcc-aside-figure {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.lcc-aside-figure.lcc-sev-critical {
+    color: var(--lcc-crit);
+}
+.lcc-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 6px;
+    border: 1px solid #c9cdd3;
+    font-family: var(--lcc-mono);
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--lcc-faint);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.lcc-app .lcc-seeall {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}

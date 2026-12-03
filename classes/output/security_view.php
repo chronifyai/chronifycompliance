@@ -97,7 +97,7 @@ class security_view implements \core\output\named_templatable, \renderable {
             'canfix' => has_capability('local/chronifycompliance:applyfix', $context),
             'canignore' => has_capability('local/chronifycompliance:ignorefinding', $context),
         ];
-        $url = new moodle_url('/local/chronifycompliance/security.php');
+        $url = new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
         $checks = check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY]);
         $audit = audit_store::get((int) SITEID);
         $audited = $audit && $audit->timeaudited;
@@ -203,7 +203,7 @@ class security_view implements \core\output\named_templatable, \renderable {
                 : get_string('security:neverchecked', $component),
             'canscan' => has_capability('local/chronifycompliance:runscan', $context),
             'actionurl' => $url->out(false),
-            'frameworksurl' => (new moodle_url('/local/chronifycompliance/frameworks.php'))->out(false),
+            'sectiontabs' => $output->render(new section_tabs(\local_chronifycompliance\local\sections::SECURITY, 'checks')),
             'sesskey' => sesskey(),
             'tiles' => $tiles,
             'groups' => $groups,
