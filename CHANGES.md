@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.12.0 (2026-12-03): Course readiness and Grade distribution (step M3)
+
+- Course readiness, laid out exactly as its design board: courses starting in the next 30 days and running courses
+  with learners, checked against eight items (a teacher, learners, visible, an end date, at least 3 activities, no
+  empty sections, completion on, no broken links).
+- Seven new checks in the Completion pack for courses starting in the next 30 days, each with a demo course:
+  `readyteacher`, `readylearners`, `readyvisible`, `readyenddate`, `readyactivities`, `readysections` and
+  `readycompletion`. They count in the health score. Broken links stay with the link check.
+- Grade distribution, laid out exactly as its design board: final course grades as letters from each course's grade
+  letters, the pass rate, and the D, F and withdrawn rate by course and category.
+- New datasets: readiness (courses and their open items, no user ids) and gradebands (one row per final grade or
+  withdrawal, no user ids). Attendance keeps one row per learner and course for a faster table.
+
 ## 1.11.0 (2026-12-03): Overdue training and Attendance (step M2)
 
 - Required training page, next to Renewal periods: for each course, a number of days after enrolment or a fixed due

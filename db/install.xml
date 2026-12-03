@@ -1276,5 +1276,59 @@
         <INDEX NAME="passdate" UNIQUE="false" FIELDS="pass, sessdate"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_attuser" COMMENT="Attendance: one row per learner and course with a mark, per snapshot pass (dataset attendance), for the report table.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="lastsession" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start of the last session the learner was marked in."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_readycourse" COMMENT="Course readiness: courses that start within 30 days and running courses, with their open readiness items, per snapshot pass (dataset readiness). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="startdate" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="soon or running."/>
+        <FIELD NAME="teachers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="learners" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="gaps" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Open readiness items."/>
+        <FIELD NAME="items" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Open readiness items, comma separated."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+        <INDEX NAME="passstate" UNIQUE="false" FIELDS="pass, state"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_gband" COMMENT="Grade distribution: one row per final course grade (letter band, percent, passed) or learner who withdrew, per snapshot pass (dataset gradebands). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="band" TYPE="char" LENGTH="1" NOTNULL="true" SEQUENCE="false" COMMENT="A, B, C, D, F, or W for withdrawn."/>
+        <FIELD NAME="percent" TYPE="number" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2"/>
+        <FIELD NAME="passed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when the grade to pass was met."/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When the grade was given or the learner left."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+        <INDEX NAME="passtime" UNIQUE="false" FIELDS="pass, timemodified"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

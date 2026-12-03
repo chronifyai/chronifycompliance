@@ -39,6 +39,10 @@
    "Course progress"
   ],
   [
+   "report-coursereadiness",
+   "Course readiness"
+  ],
+  [
    "report-dropoff",
    "Drop off points"
   ],
@@ -53,6 +57,10 @@
   [
    "report-forums",
    "Forums"
+  ],
+  [
+   "report-gradedistribution",
+   "Grade distribution"
   ],
   [
    "report-grades",
@@ -308,11 +316,25 @@
    ]
   },
   {
+   "h3": "Course readiness",
+   "id": "report-coursereadiness"
+  },
+  {
+   "p": "Courses that start in the next 30 days, and running courses with learners, checked against eight things a course needs before learners arrive: a teacher, learners, visible to learners, an end date, at least 3 activities, no empty sections, completion tracking on, and no broken links found by the link check. Switch the Courses dropdown to see running courses. The same items, apart from broken links, are checks in the Completion pack for courses starting soon, so they count in the health score."
+  },
+  {
    "h3": "Enrolment health",
    "id": "report-enrolmenthealth"
   },
   {
    "p": "Active, suspended and ended enrolments per course and enrolment method, new enrolments in the last 30 days, and the trend of active enrolments."
+  },
+  {
+   "h3": "Grade distribution",
+   "id": "report-gradedistribution"
+  },
+  {
+   "p": "Final course grades as letters from each course's grade letters (A 90, B 80, C 70, D 60, F below 60 by default), and the share of learners who got a D or F or withdrew, by course and category. Withdrawn means the enrolment ended or was suspended before the learner completed, without a final grade. The pass rate counts final grades that met the course grade to pass. Grades shows the spread of final marks; this report shows letters and who is falling behind."
   },
   {
    "h3": "Inactive courses",

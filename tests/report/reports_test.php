@@ -334,10 +334,10 @@ final class reports_test extends \advanced_testcase {
     public function test_ten_reports(): void {
         $this->assertSame(
             ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'timespent', 'courseactivity', 'completionrates',
-            'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies', 'inactivecourses', 'teacheractivity',
-            'enrolmenthealth',
-            'storage', 'pluginusage', 'scormoverview', 'logins', 'siteload', 'assignments', 'needsgrading', 'grades', 'quizzes',
-            'questionbank', 'forums', 'h5p', 'feedback', 'messages'],
+            'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies', 'inactivecourses',
+            'coursereadiness', 'teacheractivity', 'enrolmenthealth', 'storage', 'pluginusage', 'scormoverview', 'logins',
+            'siteload', 'assignments', 'needsgrading', 'grades', 'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p',
+            'feedback', 'messages'],
             array_keys(report_registry::get_reports())
         );
     }

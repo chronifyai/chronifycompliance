@@ -345,10 +345,9 @@ class attendance extends designed_report {
         $l = "'" . dataset::LATE . "'";
         $x = "'" . dataset::ABSENT . "'";
         return [
-            'table' => dataset::TABLE,
+            'table' => dataset::TABLE_USER,
             'joins' => ['JOIN {user} lccu ON lccu.id = {alias}.userid', 'JOIN {course} lccc ON lccc.id = {alias}.courseid'],
-            'where' => "{alias}.pass = :pass AND {$scope} AND {$fsql} AND {alias}.sessdate >= :from
-                        AND {alias}.id = (SELECT MIN(a.id) FROM {$log} a WHERE {$same})",
+            'where' => "{alias}.pass = :pass AND {$scope} AND {$fsql} AND {alias}.lastsession >= :from",
             'params' => $params + $fparams + ['pass' => $pass, 'from' => $from],
             'columns' => [
                 ['name' => 'learner', 'title' => $title('learner'), 'type' => self::TEXT, 'field' => 'lccu.lastname',

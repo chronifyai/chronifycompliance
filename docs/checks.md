@@ -60,6 +60,31 @@ The course has completion conditions but no enabled enrolment method (guest acce
 ### Required activity deleted (`requireddeleted`) · Critical · fixable
 A completion condition refers to an activity that was deleted, is being deleted, or belongs to another course. With "all activities" nobody can complete. **Fix:** remove the condition (undo adds it back). Learners who met every other condition are marked complete the next time their progress changes; the fix does not recalculate completion.
 
+### Course readiness
+
+Seven checks look at courses that start within the next 30 days, the same items as the Course readiness report. Courses that already started, or start later, are not checked. Broken links come from the link check and are shown only in the report.
+
+### No teacher in a course starting soon (`readyteacher`) · Warning
+Nobody has a teacher role (editing teacher or non-editing teacher) in the course. **Fix:** enrol a teacher.
+
+### No learners in a course starting soon (`readylearners`) · Info
+No active learner enrolment yet. **Fix:** enrol the learners, or check the enrolment method that should add them.
+
+### Course starting soon is hidden (`readyvisible`) · Warning
+The course is hidden from learners. **Fix:** show the course, or set it to show on its start date.
+
+### No end date in a course starting soon (`readyenddate`) · Info
+The course has no end date, so it never shows as finished. **Fix:** set the course end date.
+
+### Few activities in a course starting soon (`readyactivities`) · Warning
+Fewer than three activities (text and media areas do not count). **Fix:** add the course content before it starts.
+
+### Empty sections in a course starting soon (`readysections`) · Info
+A section after the first has nothing in it. **Fix:** add content or delete the section.
+
+### Completion off in a course starting soon (`readycompletion`) · Info
+Completion tracking is off and no activity tracks completion. When activities do track completion, *Completion tracking off* reports it instead. **Fix:** turn on completion tracking and set the completion conditions.
+
 ## Site
 
 ### Completion tasks (`completiontasks`) · Critical or Warning

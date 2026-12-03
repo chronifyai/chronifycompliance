@@ -55,7 +55,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_fbresp', 'local_chronifycompliance_fbrate', 'local_chronifycompliance_fbitem',
         'local_chronifycompliance_msgcourse', 'local_chronifycompliance_gwait', 'local_chronifycompliance_tscourse',
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
-        'local_chronifycompliance_attsess',
+        'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
@@ -72,7 +72,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_progress', 'local_chronifycompliance_asub', 'local_chronifycompliance_gfact',
         'local_chronifycompliance_qatt', 'local_chronifycompliance_modview', 'local_chronifycompliance_dropuser',
         'local_chronifycompliance_ctime', 'local_chronifycompliance_fpost', 'local_chronifycompliance_hatt',
-        'local_chronifycompliance_sesday', 'local_chronifycompliance_attlog'];
+        'local_chronifycompliance_sesday', 'local_chronifycompliance_attlog', 'local_chronifycompliance_attuser'];
     /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
     private const STAFF_TABLES = [
         'local_chronifycompliance_asub' => ['graderid'],
@@ -239,6 +239,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'sessdate' => 'privacy:metadata:attlog:sessdate',
             'kind' => 'privacy:metadata:attlog:kind',
         ], 'privacy:metadata:attlog');
+        $collection->add_database_table('local_chronifycompliance_attuser', [
+            'userid' => 'privacy:metadata:attuser:userid',
+            'courseid' => 'privacy:metadata:attuser:courseid',
+            'lastsession' => 'privacy:metadata:attuser:lastsession',
+        ], 'privacy:metadata:attuser');
         $collection->add_database_table('local_chronifycompliance_bissue', [
             'userid' => 'privacy:metadata:bissue:userid',
             'badgeid' => 'privacy:metadata:bissue:badgeid',
