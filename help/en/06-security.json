@@ -3,6 +3,10 @@
  "title": "Security and Compliance",
  "subs": [
   [
+   "securitydashboard",
+   "Security and Compliance dashboard"
+  ],
+  [
    "securitychecks",
    "Security checks"
   ],
@@ -28,34 +32,97 @@
    "p": "Security and Compliance checks the settings of your Moodle™ site that protect accounts, data and the server, and measures your site against the frameworks you chose."
   },
   {
+   "h3": "Security and Compliance dashboard",
+   "id": "securitydashboard"
+  },
+  {
+   "p": "Security and Compliance opens on its dashboard. The Security checks tab lists every security finding by area, and the Frameworks tab measures your site against the frameworks you chose."
+  },
+  {
+   "figure": "securitydash",
+   "caption": "The Security and Compliance dashboard.",
+   "marks": [
+    [
+     16,
+     150
+    ],
+    [
+     16,
+     265
+    ],
+    [
+     820,
+     232
+    ],
+    [
+     8,
+     430
+    ],
+    [
+     16,
+     560
+    ],
+    [
+     690,
+     560
+    ]
+   ],
+   "legend": [
+    [
+     "Tabs.",
+     "Dashboard, Security checks and Frameworks. The side menu lists the same pages under Security and Compliance."
+    ],
+    [
+     "Security and site score.",
+     "The Security and Site and performance packs, weighted as in the overall score."
+    ],
+    [
+     "Fix security criticals.",
+     "One email to Kanonik Experts about every critical security and site problem, which you send yourself."
+    ],
+    [
+     "Packs.",
+     "The Security and Site and performance packs, and the framework controls met."
+    ],
+    [
+     "Do these first.",
+     "The security and site problems that cost the most points."
+    ],
+    [
+     "Frameworks.",
+     "Met, partly met and not met controls of each framework you chose, the score over the last 12 weeks and an invitation to Kanonik."
+    ]
+   ]
+  },
+  {
    "h3": "Security checks",
    "id": "securitychecks"
   },
   {
    "figure": "security",
-   "caption": "Security: problems grouped by area.",
+   "caption": "The Security checks tab: problems grouped by area.",
    "marks": [
     [
-     812,
-     72
+     16,
+     150
     ],
     [
      16,
-     190
+     240
     ],
     [
      18,
-     250
+     330
     ],
     [
      831,
-     330
+     395
     ]
    ],
    "legend": [
     [
-     "Security and Frameworks.",
-     "Switch between the security checks and the frameworks."
+     "Tabs.",
+     "Dashboard, Security checks and Frameworks."
     ],
     [
      "Security score.",
@@ -88,23 +155,23 @@
    "marks": [
     [
      14,
-     213
+     235
     ],
     [
      708,
-     213
+     235
     ],
     [
      14,
-     280
+     300
     ],
     [
      18,
-     505
+     525
     ],
     [
      18,
-     725
+     708
     ]
    ],
    "legend": [

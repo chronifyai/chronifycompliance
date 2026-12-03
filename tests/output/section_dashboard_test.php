@@ -121,7 +121,6 @@ final class section_dashboard_test extends \advanced_testcase {
         $this->assertSame('chronify', $data['fixallcriticals'][0]['team']);
         $this->assertNull($data['trend']);
         $this->assertFalse($data['hasframeworks']);
-        $this->assertFalse($data['hasbreakdown']);
         foreach ($data['actions'] as $action) {
             $this->assertContains(
                 \local_chronifycompliance\check\check_registry::get_check($action['checkid'])->get_pack(),

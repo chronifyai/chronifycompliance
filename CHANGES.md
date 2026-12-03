@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.9.1 (2026-12-03): a true Overview (step L2)
+
+- The Overview shows the whole site, laid out as its design board: the overall health score, one panel per section
+  (Completion, Security and Compliance, Reports, Data processing) with its main figures and a link to it, the top 3
+  problems across the site with the section each belongs to, and the score over 12 weeks.
+- The pack tiles, Fix all criticals buttons, Frameworks card and invitation moved to the section dashboards.
+- What costs the most points is gone: Do these first on each dashboard lists the same problems.
+- Help: the Overview, the Completion dashboard and the Security and Compliance dashboard, with new screenshots; the
+  Courses, Security checks and Frameworks screenshots show the tabs.
+
 ## 1.9.0 (2026-12-03): section dashboards (step L1)
 
 - Completion, and Security and Compliance, each open on their own dashboard, laid out as the design boards:

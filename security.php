@@ -65,7 +65,7 @@ $checks = optional_param('tab', '', PARAM_ALPHA) === 'checks' || $filter !== '' 
 if (!$checks) {
     $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="main-dashboard"]']);
     echo $OUTPUT->header();
-    echo \local_chronifycompliance\local\page::open('security', true, null, 'dashboard');
+    echo \local_chronifycompliance\local\page::open('security', true, 'securitydashboard', 'dashboard');
     echo $OUTPUT->render(new \local_chronifycompliance\output\main_dashboard(\local_chronifycompliance\local\sections::SECURITY));
     echo \local_chronifycompliance\local\page::close();
     echo $OUTPUT->footer();

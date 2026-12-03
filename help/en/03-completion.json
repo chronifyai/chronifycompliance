@@ -3,6 +3,10 @@
  "title": "Completion",
  "subs": [
   [
+   "completiondashboard",
+   "Completion dashboard"
+  ],
+  [
    "list",
    "Course list"
   ],
@@ -36,32 +40,95 @@
    "p": "Completion finds the settings that stop learners from completing courses and activities, and the SCORM settings that never match what a package reports."
   },
   {
+   "h3": "Completion dashboard",
+   "id": "completiondashboard"
+  },
+  {
+   "p": "Completion opens on its dashboard. The Courses tab lists every course and the SCORM packages tab the courses with SCORM problems."
+  },
+  {
+   "figure": "completiondash",
+   "caption": "The Completion dashboard.",
+   "marks": [
+    [
+     16,
+     150
+    ],
+    [
+     16,
+     265
+    ],
+    [
+     796,
+     232
+    ],
+    [
+     8,
+     430
+    ],
+    [
+     16,
+     560
+    ],
+    [
+     690,
+     560
+    ]
+   ],
+   "legend": [
+    [
+     "Tabs.",
+     "Dashboard, Courses and SCORM packages. The side menu lists the same pages under Completion."
+    ],
+    [
+     "Completion score.",
+     "The Completion and Content packs, weighted as in the overall score. The striped part shows the score once the critical problems are cleared."
+    ],
+    [
+     "Fix completion criticals.",
+     "One email to ChronifyAI Experts about every critical completion problem, which you send yourself."
+    ],
+    [
+     "Packs.",
+     "The Completion and Content packs, and how many courses are healthy."
+    ],
+    [
+     "Do these first.",
+     "The completion and content problems that cost the most points."
+    ],
+    [
+     "Where learners stall and SCORM packages.",
+     "The courses with the most learners at high risk, from Course progress, and the SCORM packages that need attention."
+    ]
+   ]
+  },
+  {
    "h3": "Course list",
    "id": "list"
   },
   {
    "figure": "completion",
-   "caption": "The Completion list: every course with its critical problems and warnings.",
+   "caption": "The Courses tab: every course with its critical problems and warnings.",
    "marks": [
     [
      16,
-     30
+     60
     ],
     [
      12,
-     85
+     215
     ],
     [
      14,
-     160
+     315
     ],
     [
      14,
-     200
+     385
     ],
     [
      14,
-     282
+     515
     ]
    ],
    "legend": [
@@ -171,7 +238,7 @@
    "id": "bulk"
   },
   {
-   "p": "On the Completion list, tick courses and press Fix all one click problems. You see every change for every course in one preview, then apply them together. Problems that need a value from you, such as a pass grade, stay for the course report."
+   "p": "On the Courses tab, tick courses and press Fix all one click problems. You see every change for every course in one preview, then apply them together. Problems that need a value from you, such as a pass grade, stay for the course report."
   },
   {
    "h3": "Why hasn't a learner completed?",

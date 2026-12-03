@@ -54,7 +54,7 @@ if (!$courses) {
     $PAGE->requires->js_call_amd('local_chronifycompliance/scan_progress', 'init', ['[data-region="scan-progress"]']);
     $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="main-dashboard"]']);
     echo $OUTPUT->header();
-    echo \local_chronifycompliance\local\page::open('completion', true, null, 'dashboard');
+    echo \local_chronifycompliance\local\page::open('completion', true, 'completiondashboard', 'dashboard');
     echo $OUTPUT->render(new \local_chronifycompliance\output\main_dashboard(\local_chronifycompliance\local\sections::COMPLETION));
     echo \local_chronifycompliance\local\page::close();
     echo $OUTPUT->footer();

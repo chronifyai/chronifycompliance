@@ -4751,3 +4751,88 @@ a.lcd-tile:focus {
     color: var(--lcc-ink);
     text-decoration: underline;
 }
+/* Overview: one panel per section, two by two. */
+.lcc-ovpanels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 28px 36px 4px;
+}
+.lcc-ovpanel {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.lcc-app .lcc-ovpanel-title {
+    margin: 6px 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.lcc-ovpanel-note {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+    line-height: 1.45;
+}
+.lcc-ovpanel-rows {
+    margin: 0;
+}
+.lcc-ovpanel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--lcc-line-2);
+}
+.lcc-app .lcc-ovpanel-row dt {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--lcc-ink-2);
+    min-width: 0;
+}
+.lcc-ovpanel-name {
+    display: block;
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-ovpanel-detail {
+    display: block;
+    color: var(--lcc-crit);
+}
+.lcc-app .lcc-ovpanel-value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--lcc-ink);
+    white-space: nowrap;
+}
+.lcc-app .lcc-ovpanel-value.lcc-sev-critical {
+    color: var(--lcc-crit);
+}
+.lcc-app .lcc-ovpanel-link {
+    margin-top: auto;
+    padding-top: 14px;
+    font-family: var(--lcc-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}
+@media (max-width: 899.98px) {
+    .lcc-ovpanels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 799.98px) {
+    .lcc-ovpanels {
+        padding: 18px 16px 4px;
+    }
+}
