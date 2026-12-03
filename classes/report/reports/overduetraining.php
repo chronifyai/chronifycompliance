@@ -331,6 +331,7 @@ class overduetraining extends designed_report {
         $columns[] = ['name' => 'progress', 'title' => $title('progress'), 'type' => self::INT, 'right' => true,
             'field' => '{alias}.progress',
             'format' => fn($v) => (int) $v < 0 ? get_string('report:overduetraining:lapsed', $component) : (int) $v . '%'];
+        $columns[] = self::person_time_column('report:overduetraining:col:time', '{alias}.userid', '{alias}.courseid');
         return [
             'table' => dataset::TABLE,
             'joins' => ['JOIN {user} lccu ON lccu.id = {alias}.userid'],

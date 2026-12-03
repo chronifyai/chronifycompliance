@@ -224,6 +224,28 @@ abstract class base_report {
     }
 
     /**
+     * Active time for tables: minutes under an hour, else hours with one decimal, and est. when most of it is an
+     * estimate from clicks.
+     *
+     * @param int|null $seconds
+     * @param int $estseconds Seconds that are estimates.
+     * @return string Empty for no value.
+     */
+    public static function active_time(?int $seconds, int $estseconds = 0): string {
+        if ($seconds === null) {
+            return '';
+        }
+        $component = 'local_chronifycompliance';
+        $text = $seconds < HOURSECS
+            ? get_string('time:minutes', $component, (int) round($seconds / MINSECS))
+            : get_string('time:hours', $component, self::number($seconds / HOURSECS, 1));
+        if ($estseconds > 0 && $estseconds * 2 > $seconds) {
+            $text = get_string('time:est', $component, $text);
+        }
+        return $text;
+    }
+
+    /**
      * Whether the report can be shown on this site, for example when the plugin it reads is installed.
      *
      * @return bool

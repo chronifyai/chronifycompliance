@@ -4914,3 +4914,26 @@ a.lcd-tile:focus {
     font-family: inherit;
     cursor: pointer;
 }
+
+.lcc-pace {
+    font-family: var(--lcc-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid currentcolor;
+    padding: 1px 4px;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.lcc-pace-fast {
+    color: var(--lcc-warn);
+}
+
+.lcc-pace-ontime {
+    color: var(--lcc-green);
+}
+
+.lcc-pace-slow {
+    color: var(--lcc-muted);
+}

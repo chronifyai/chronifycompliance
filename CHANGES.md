@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.16.0 (2026-12-03): Time columns for people and courses (step N3)
+
+- New dataset usertime: each person's time in each course, their time on the site in the last 30 days, and per course
+  the usual time of those who completed and of those who stopped.
+- Course progress: Time in course with a pace tag (Fast, On time, Slow against the usual time, once 10 have
+  completed) and a Pace filter.
+- User access: Time on site, last 30 days. Overdue training and Certifications: Time in course. Course activity:
+  Total hours. Completion rates: Median time to complete. Time to complete: Median active time. Drop off points: Time
+  before stopping. The designed boards of the last four carry the new columns.
+
 ## 1.15.0 (2026-12-03): Time spent is measured (step N2)
 
 - Time spent reads measured time from the day measuring began, and the estimate from clicks before that, laid out

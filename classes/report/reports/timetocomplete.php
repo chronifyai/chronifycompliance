@@ -287,6 +287,9 @@ class timetocomplete extends designed_report {
                 ['name' => 'completions', 'title' => $title('completions'), 'type' => self::INT, 'field' => '{alias}.completions'],
                 ['name' => 'median', 'title' => $title('median'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.median', 'format' => $days],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'right' => true,
+                    'field' => self::usual_time_sql('mediancompleted', '{alias}.courseid'),
+                    'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''],
                 ['name' => 'middle', 'title' => $title('middle'), 'type' => self::INT, 'right' => true, 'field' => '{alias}.low',
                     'extra' => ['middlehigh' => '{alias}.high'],
                     'format' => fn($v, $row) => get_string(

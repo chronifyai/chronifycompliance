@@ -56,7 +56,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_msgcourse', 'local_chronifycompliance_gwait', 'local_chronifycompliance_tscourse',
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
         'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
-        'local_chronifycompliance_acsum', 'local_chronifycompliance_acact',
+        'local_chronifycompliance_acsum', 'local_chronifycompliance_acact', 'local_chronifycompliance_timecourse',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
@@ -85,7 +85,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_template', 'local_chronifycompliance_cert', 'local_chronifycompliance_bissue',
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
-        'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess'];
+        'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
+        'local_chronifycompliance_timeuser'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -255,6 +256,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'timeend' => 'privacy:metadata:timesess:timeend',
             'seconds' => 'privacy:metadata:timesess:seconds',
         ], 'privacy:metadata:timesess');
+        $collection->add_database_table('local_chronifycompliance_timeuc', [
+            'userid' => 'privacy:metadata:timeuc:userid',
+            'courseid' => 'privacy:metadata:timeuc:courseid',
+            'seconds' => 'privacy:metadata:timeuc:seconds',
+        ], 'privacy:metadata:timeuc');
+        $collection->add_database_table('local_chronifycompliance_timeuser', [
+            'userid' => 'privacy:metadata:timeuser:userid',
+            'seconds' => 'privacy:metadata:timeuser:seconds',
+        ], 'privacy:metadata:timeuser');
         $collection->add_database_table('local_chronifycompliance_aiact', [
             'userid' => 'privacy:metadata:aiact:userid',
             'courseid' => 'privacy:metadata:aiact:courseid',

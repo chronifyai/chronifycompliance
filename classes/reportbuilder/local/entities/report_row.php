@@ -97,6 +97,11 @@ class report_row extends base {
     public static function format($value, string $type, ?\stdClass $row = null, array $def = []): string {
         $download = optional_param('download', '', PARAM_ALPHA) !== '';
         $component = 'local_chronifycompliance';
+        if (isset($def['formathtml']) && is_callable($def['formathtml'])) {
+            // Columns that build their own markup, such as a time with a pace tag; downloads get the text.
+            $html = (string) ($def['formathtml'])($value, $row);
+            return $download ? trim(html_entity_decode(strip_tags($html), ENT_QUOTES)) : $html;
+        }
         if (isset($def['format']) && is_callable($def['format'])) {
             // Designed reports format some columns themselves, as plain text.
             return s((string) ($def['format'])($value, $row));

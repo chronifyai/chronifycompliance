@@ -474,5 +474,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121600, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121700) {
+        // Stage N3: time per person and the usual time per course.
+        $dbman = $DB->get_manager();
+        foreach (['timeuc', 'timeuser', 'timecourse'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121700, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

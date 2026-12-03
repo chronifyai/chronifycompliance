@@ -321,6 +321,7 @@ class certifications extends designed_report {
                 'format' => fn($v) => self::course_text($v)],
             ['name' => 'completed', 'title' => $title('completed'), 'type' => self::INT, 'right' => true,
                 'field' => '{alias}.timecompleted', 'format' => fn($v) => self::short_date((int) $v)],
+            self::person_time_column('report:certifications:col:time', '{alias}.userid', '{alias}.courseid'),
             ['name' => 'expires', 'title' => $title('expires'), 'type' => self::INT, 'right' => true,
                 'field' => '{alias}.expires', 'format' => fn($v) => self::short_date((int) $v)],
         ];
