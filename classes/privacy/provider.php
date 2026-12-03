@@ -173,6 +173,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             \local_chronifycompliance\fixhelp\progress::PREFERENCE,
             'privacy:metadata:preference:fixhelp'
         );
+        $collection->add_user_preference(
+            \local_chronifycompliance\report\catalog_prefs::PREFERENCE,
+            'privacy:metadata:preference:reports'
+        );
         return $collection;
     }
 
@@ -201,6 +205,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 \local_chronifycompliance\fixhelp\progress::PREFERENCE,
                 $progress,
                 get_string('privacy:metadata:preference:fixhelp', 'local_chronifycompliance')
+            );
+        }
+        $reports = get_user_preferences(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, null, $userid);
+        if ($reports) {
+            writer::export_user_preference(
+                'local_chronifycompliance',
+                \local_chronifycompliance\report\catalog_prefs::PREFERENCE,
+                $reports,
+                get_string('privacy:metadata:preference:reports', 'local_chronifycompliance')
             );
         }
     }

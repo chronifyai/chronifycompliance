@@ -47,6 +47,24 @@ class courseactivity extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_COURSES;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 2, 'bad' => 'up'];
+    }
+
+    /**
      * Filled by the activity dataset.
      *
      * @return string

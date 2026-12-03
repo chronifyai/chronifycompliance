@@ -31,6 +31,15 @@ use local_chronifycompliance\data\refresher;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base_report {
+    /** @var string Tile tag: learners and their progress. */
+    public const TAG_LEARNERS = 'learners';
+    /** @var string Tile tag: courses and their content. */
+    public const TAG_COURSES = 'courses';
+    /** @var string Tile tag: the site and its capacity. */
+    public const TAG_SITE = 'site';
+    /** @var string Tile tag: sign ins and security. */
+    public const TAG_SECURITY = 'security';
+
     /** @var string Column type: whole number. */
     public const INT = 'int';
     /** @var string Column type: text. */
@@ -197,6 +206,35 @@ abstract class base_report {
      */
     public function get_description(): string {
         return get_string('report:' . $this->get_id() . ':desc', 'local_chronifycompliance');
+    }
+
+    /**
+     * The question the report answers, shown on its tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_question(): string {
+        return get_string('report:' . $this->get_id() . ':question', 'local_chronifycompliance');
+    }
+
+    /**
+     * Tag on the report's tile in the catalog: one of the TAG_* constants.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: its value is shown on the report's tile and compared with the value a week
+     * before to decide whether the report needs a look.
+     *
+     * @return array|null ['index' => position in get_headlines(), 'bad' => 'up' or 'down', the direction worth a look],
+     *     or null to show the first headline and never ask for a look.
+     */
+    public function get_watch(): ?array {
+        return null;
     }
 
     /**

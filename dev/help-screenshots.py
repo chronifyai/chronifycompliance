@@ -58,6 +58,8 @@ SHOTS = {
                                                       '.modal-footer [data-action="fh-mail"]']),
     'security': ('security.php', [], '.lcc-main', ['.lcc-head', '.lcc-stats', '.lcc-group', '[data-region="finding"]']),
     'frameworks': ('frameworks.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', '.lcc-framework', '.lcc-control']),
+    'catalog': ('reports.php', [], '.lcc-main', ['.lcc-catalog-recent', '.lcc-catalog-pinned', '[data-region="catalog-sort"]',
+                                                 '[data-region="catalog-looks"]', '[data-region="catalog-grid"]']),
     'reports': ('reports.php?report=logins', [], '.lcc-main', ['.lcc-head', '.lcc-report-picker', '.lcc-seg', '[data-region="report-headlines"]',
                                                                'canvas', '[data-region="report-table"]']),
     'useraccess': ('reports.php?report=useraccess', [], '.lcc-main', ['.lcc-head', '[data-region="people-filters"]', '[data-region="templates"]',

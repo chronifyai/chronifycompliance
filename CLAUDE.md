@@ -15,6 +15,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Moodle versions | 4.5 to 5.3, PHP 8.1+, PostgreSQL, MySQL, MariaDB |
 | Outbound calls | None in this build. Nothing is sent to hub.chronifyai.com or anywhere else |
 | Reports | Ten site reports plus Course progress and User access (1.1.0), all in the Report menu |
+| Reports catalog (2026-12-02) | Reports opens on tiles: Recently opened, pinned reports large, then one grid sorted by Needs a look (10% week on week, the worrying way), Most used or A to Z. No groups, small tags instead. Tiles read `summary_store` (daily task), never a report. Pins and sort per administrator in a user preference |
 | Reserved tables | `connect` and `fixplan` are created in step A7 but nothing writes to them yet |
 | Fix it for me (2026-11-30) | Guided fix (steps per check, tool specific for SCORM, Check again) and Ask an expert: an email to ChronifyAI Experts <hello@chronifyai.com> that the administrator reads and sends from their own mail app. Reply within 24 hours. No prices anywhere in the plugin. The plugin sends nothing |
 | Expert teams (2026-12-01) | Ask an expert goes to the team of the check's pack: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM and content; Kanonik Experts <hello@kanonik.ai> for security, site checks and framework gaps. Both reply within 24 hours. Fix all criticals is one button per team on the Overview. Framework controls not met have Ask an expert (Kanonik) |

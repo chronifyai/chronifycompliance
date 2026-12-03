@@ -72,6 +72,15 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
+        'classname' => '\local_chronifycompliance\task\report_summaries',
+        'blocking' => 0,
+        'minute' => 'R',
+        'hour' => '5',
+        'day' => '*',
+        'dayofweek' => '*',
+        'month' => '*',
+    ],
+    [
         'classname' => '\local_chronifycompliance\task\score_snapshot',
         'blocking' => 0,
         'minute' => 'R',

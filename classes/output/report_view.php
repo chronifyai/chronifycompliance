@@ -85,11 +85,17 @@ class report_view implements \core\output\named_templatable, \renderable {
         $context = \context_system::instance();
         $report = $this->report;
 
+        // The switcher lists pinned reports first, then the rest by name.
+        $pins = \local_chronifycompliance\report\catalog_prefs::get()['pins'];
         $list = [];
         foreach (report_registry::get_reports() as $id => $item) {
             $list[] = ['name' => $item->get_name(), 'active' => $id === $report->get_id(),
+                'pinned' => in_array($id, $pins, true),
                 'url' => (new moodle_url($url, ['report' => $id, 'period' => $this->filters->period]))->out(false)];
         }
+        usort($list, fn($a, $b) => [!$a['pinned'], \core_text::strtolower($a['name'])]
+            <=> [!$b['pinned'], \core_text::strtolower($b['name'])]);
+        $pinned = in_array($report->get_id(), $pins, true);
 
         $offered = $report->get_filters();
         $filters = [];
@@ -118,6 +124,12 @@ class report_view implements \core\output\named_templatable, \renderable {
         $canrefresh = has_capability('local/chronifycompliance:runscan', $context);
         $data = [
             'reports' => $list,
+            'catalogurl' => $url->out(false),
+            'tag' => get_string('reports:tag:' . $report->get_tag(), $component),
+            'pinned' => $pinned,
+            'pinlabel' => get_string($pinned ? 'reports:unpin' : 'reports:pin', $component, $report->get_name()),
+            'sesskey' => sesskey(),
+            'returnto' => 'report',
             'id' => $report->get_id(),
             'name' => $report->get_name(),
             'description' => $report->get_description(),

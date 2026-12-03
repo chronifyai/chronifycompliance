@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 (2026-12-02): reports catalog
+
+- Reports opens on a catalog of tiles: Recently opened, pinned reports as large tiles (main numbers, a small chart and
+  saved templates), then every other report with its question, tag and main number.
+- Sort by Needs a look (reports whose watched number moved 10% or more the worrying way since a week before come
+  first, with the reason on the tile), Most used or A to Z. Search finds a report by name, question or tag.
+- Pins, recently opened reports, use counts and the sort are kept per administrator in one user preference, exported
+  by the privacy provider. Course progress and User access are pinned at first.
+- The tiles read a summary saved by a new daily task (05:00) and whenever a dataset finishes loading; the catalog never
+  runs a report.
+- Each report has a Reports breadcrumb back to the catalog and a star to pin it; the Report menu lists pinned reports
+  first.
+- Help: the Reports section describes the catalog, with a new screenshot.
+
 ## 1.4.0 (2026-12-01): two expert teams
 
 - Ask an expert writes to the team for the problem: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM

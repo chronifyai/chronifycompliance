@@ -61,7 +61,61 @@
  ],
  "blocks": [
   {
-   "p": "Twelve reports about how your site is used, all on one page. Each report has a headline that answers its question, a few numbers, a chart and a table with every row."
+   "p": "Reports opens on a catalog: one tile per report, with the question it answers and its main number. Open a tile to see the report: a headline, a few numbers, a chart and a table with every row."
+  },
+  {
+   "figure": "catalog",
+   "caption": "The reports catalog.",
+   "marks": [
+    [
+     13,
+     189
+    ],
+    [
+     13,
+     250
+    ],
+    [
+     952,
+     270
+    ],
+    [
+     652,
+     498
+    ],
+    [
+     13,
+     564
+    ]
+   ],
+   "legend": [
+    [
+     "Recently opened.",
+     "The last three reports you opened, with the saved template you used."
+    ],
+    [
+     "Pinned.",
+     "Your most used reports as large tiles, with their main numbers, a small chart and your saved templates. Course progress and User access are pinned at first."
+    ],
+    [
+     "Star.",
+     "Pin or unpin a report, on its tile or on the report itself. Each administrator has their own pins."
+    ],
+    [
+     "Sort by.",
+     "Needs a look puts reports that changed since last week first. Most used follows what you open most. A to Z sorts by name. Your choice is kept."
+    ],
+    [
+     "Needs a look.",
+     "Each tile says what changed, for example Task failures up 28% on last week. A change of 10% or more the worrying way counts. The rest sit under All quiet."
+    ]
+   ]
+  },
+  {
+   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security)."
+  },
+  {
+   "p": "Each report has Reports in its breadcrumb to go back to the catalog, a star to pin it, and a Report menu to jump straight to another report, pinned reports first."
   },
   {
    "figure": "reports",
