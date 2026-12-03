@@ -234,4 +234,72 @@ abstract class designed_report extends base_report {
     public static function month_label(int $time): string {
         return \core_text::strtoupper(\core_text::substr(userdate($time, '%B'), 0, 3));
     }
+
+    /**
+     * Five day labels spread over a run of days, for example NOV 03, for line charts.
+     *
+     * @param int $from Midnight of the first day.
+     * @param int $days
+     * @return string[]
+     */
+    public static function day_ticks(int $from, int $days): array {
+        $labels = [];
+        $count = min(5, max(2, $days));
+        for ($i = 0; $i < $count; $i++) {
+            $time = $from + (int) round($i * ($days - 1) / ($count - 1)) * DAYSECS;
+            $labels[] = self::month_label($time) . ' ' . userdate($time, '%d', 99, false);
+        }
+        return $labels;
+    }
+
+    /**
+     * Values per day of a run of days from rows keyed by midnight.
+     *
+     * @param int $from Midnight of the first day.
+     * @param int $days
+     * @param array $byday Midnight => value.
+     * @return float[]
+     */
+    public static function per_day(int $from, int $days, array $byday): array {
+        $values = [];
+        $tz = \core_date::get_server_timezone();
+        for ($i = 0; $i < $days; $i++) {
+            $day = usergetmidnight($from + $i * DAYSECS + 2 * HOURSECS, $tz);
+            $values[] = (float) ($byday[$day] ?? 0);
+        }
+        return $values;
+    }
+
+    /**
+     * A length of time in plain words: minutes under an hour, hours under two days, else days.
+     *
+     * @param int $seconds
+     * @return string
+     */
+    public static function duration_text(int $seconds): string {
+        if ($seconds < HOURSECS) {
+            return self::amount(max(1, round($seconds / MINSECS)), 'minute');
+        }
+        if ($seconds < 2 * DAYSECS) {
+            return self::amount(round($seconds / HOURSECS), 'hour');
+        }
+        return self::amount(round($seconds / DAYSECS), 'day');
+    }
+
+    /**
+     * When something last happened: minutes or hours ago today, Yesterday, or the date.
+     *
+     * @param int $time
+     * @return string
+     */
+    public static function ago(int $time): string {
+        if ($time <= 0) {
+            return get_string('design:never', 'local_chronifycompliance');
+        }
+        $seconds = time() - $time;
+        if ($seconds >= 0 && $seconds < 12 * HOURSECS) {
+            return get_string('design:ago', 'local_chronifycompliance', self::duration_text(max(MINSECS, $seconds)));
+        }
+        return self::last_used($time);
+    }
 }

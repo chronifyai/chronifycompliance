@@ -43,8 +43,20 @@
    "Enrolment health"
   ],
   [
+   "report-feedback",
+   "Feedback and surveys"
+  ],
+  [
+   "report-forums",
+   "Forums"
+  ],
+  [
    "report-grades",
    "Grades"
+  ],
+  [
+   "report-h5p",
+   "H5P content"
   ],
   [
    "report-inactivecourses",
@@ -53,6 +65,10 @@
   [
    "report-logins",
    "Logins"
+  ],
+  [
+   "report-messages",
+   "Messages"
   ],
   [
    "report-pluginusage",
@@ -148,7 +164,7 @@
    ]
   },
   {
-   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security, Assessment)."
+   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security, Assessment, Engagement)."
   },
   {
    "p": "Each report has Reports in its breadcrumb to go back to the catalog, a star to pin it, and a Report menu to jump straight to another report, pinned reports first."
@@ -430,6 +446,34 @@
   },
   {
    "p": "Shows how many days learners take from enrolment to course completion, for completions in the period. The expected time of a course runs from its start date to its end date; courses without an end date have none. The chart shows the middle half of learners as a bar, the median as a tick, red when the slower learners take longer than expected, and the expected time as a dashed line. A course needs 3 completions to be the quickest or slowest."
+  },
+  {
+   "h3": "Feedback and surveys",
+   "id": "report-feedback"
+  },
+  {
+   "p": "Sums up the answers to rated multiple choice questions in feedback activities, as ratings from 1 to 5. A question with the same wording in several activities is added up as one question, so shared questions can be compared. The response rate compares responses with the learners who completed the course in the period. Who answered is never copied: named answers stay in each activity."
+  },
+  {
+   "h3": "Forums",
+   "id": "report-forums"
+  },
+  {
+   "p": "Shows the posts in the period, the discussions started, posts that start a discussion and have had no reply from someone else for more than 3 days (announcements are left out), and the median time to the first reply. The table lists each forum with posts in the period. The text of posts is never copied."
+  },
+  {
+   "h3": "H5P content",
+   "id": "report-h5p"
+  },
+  {
+   "p": "Shows H5P activities, how many people opened one in the period, the share of learners who finished what they opened and the average score. The content type is the H5P library of the activity, for example Interactive Video. Only H5P activities (mod_h5pactivity) that keep attempts count."
+  },
+  {
+   "h3": "Messages",
+   "id": "report-messages"
+  },
+  {
+   "p": "Counts the messages people sent in the period, who sent them and whether they were read within 7 days. A private message counts in a course both people share, as learner to learner, learner to teacher or teacher to learner; group conversations count in the group’s course. The report reads only who sent a message and when, never what it says, and keeps the last 365 days."
   },
   {
    "h3": "Filter templates",

@@ -48,6 +48,16 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `bitem` | One row per badge (no user data) | Last complete pass only |
 | `ucomp` | Proficient, in progress or not started per person and competency | Last complete pass only. Deleted users: at once |
 | `citem` | One row per competency with ratings (no user data) | Last complete pass only |
+| `fpost` | Forum posts with author, course and time to first reply (no text) | Last complete pass only. Deleted users and courses: at once |
+| `fitem` | One row per forum (no user data) | Last complete pass only; deleted courses: at once |
+| `fforum` | Forum figures per report period (no user data) | Last complete pass only; deleted courses: at once |
+| `hatt` | H5P attempts: finished or not, and score | Last complete pass only. Deleted users and courses: at once |
+| `hitem` | One row per H5P activity with its content type (no user data) | Last complete pass only; deleted courses: at once |
+| `fbresp` | Feedback responses, without who answered (no user data) | Last complete pass only; deleted courses: at once |
+| `fbrate` | Answers to rated feedback questions from 1 to 5, without who answered (no user data) | Last complete pass only; deleted courses: at once |
+| `fbitem` | One row per feedback activity (no user data) | Last complete pass only; deleted courses: at once |
+| `msgfact` | Messages sent per day, sender, course and kind: counts only, never the text | Last complete pass only, last 365 days. Deleted users: at once |
+| `msgcourse` | Courses with messages (no user data) | Last complete pass only |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

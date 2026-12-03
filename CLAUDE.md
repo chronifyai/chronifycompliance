@@ -24,6 +24,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |
 | Health score weights | Config in code (Security 35, Completion 30, Site 20, Content 15), tuned later |
 | Vulnerability list | Ships in the plugin, rebuilt by a repo script before each release |
+| New reports (2026-12-03) | Stage K adds 13 reports built exactly from the design boards in `dev/design/boards` (check with `dev/design-check.py`): Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys, Messages. Renewal periods are set per course on the Renewal periods page. Feedback stores no user ids; Messages stores counts only |
 | Access (2026-11-27) | Site administrators only: capabilities have no archetypes. Teacher access comes later |
 
 ## Rules for every change

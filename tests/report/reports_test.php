@@ -335,7 +335,8 @@ final class reports_test extends \advanced_testcase {
         $this->assertSame(
             ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'courseactivity', 'completionrates', 'timetocomplete',
             'certifications', 'badges', 'competencies', 'inactivecourses', 'enrolmenthealth', 'storage', 'pluginusage',
-            'scormoverview', 'logins', 'siteload', 'assignments', 'grades', 'quizzes', 'questionbank'],
+            'scormoverview', 'logins', 'siteload', 'assignments', 'grades', 'quizzes', 'questionbank', 'forums', 'h5p',
+            'feedback', 'messages'],
             array_keys(report_registry::get_reports())
         );
     }

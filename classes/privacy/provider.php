@@ -51,6 +51,9 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_taskday', 'local_chronifycompliance_datasum', 'local_chronifycompliance_qitem',
         'local_chronifycompliance_gcourse', 'local_chronifycompliance_dropstep', 'local_chronifycompliance_dropcourse',
         'local_chronifycompliance_ctcourse', 'local_chronifycompliance_bitem', 'local_chronifycompliance_citem',
+        'local_chronifycompliance_fitem', 'local_chronifycompliance_fforum', 'local_chronifycompliance_hitem',
+        'local_chronifycompliance_fbresp', 'local_chronifycompliance_fbrate', 'local_chronifycompliance_fbitem',
+        'local_chronifycompliance_msgcourse',
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
@@ -67,7 +70,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
         'local_chronifycompliance_progress', 'local_chronifycompliance_asub', 'local_chronifycompliance_gfact',
         'local_chronifycompliance_qatt', 'local_chronifycompliance_modview', 'local_chronifycompliance_dropuser',
-        'local_chronifycompliance_ctime'];
+        'local_chronifycompliance_ctime', 'local_chronifycompliance_fpost', 'local_chronifycompliance_hatt'];
     /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
     private const STAFF_TABLES = [
         'local_chronifycompliance_asub' => ['graderid'],
@@ -76,7 +79,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
         'local_chronifycompliance_template', 'local_chronifycompliance_cert', 'local_chronifycompliance_bissue',
-        'local_chronifycompliance_ucomp'];
+        'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -156,6 +159,26 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'lastaccess' => 'privacy:metadata:progress:lastaccess',
             'risk' => 'privacy:metadata:progress:risk',
         ], 'privacy:metadata:progress');
+        $collection->add_database_table('local_chronifycompliance_fpost', [
+            'userid' => 'privacy:metadata:fpost:userid',
+            'courseid' => 'privacy:metadata:fpost:courseid',
+            'created' => 'privacy:metadata:fpost:created',
+            'replytime' => 'privacy:metadata:fpost:replytime',
+        ], 'privacy:metadata:fpost');
+        $collection->add_database_table('local_chronifycompliance_hatt', [
+            'userid' => 'privacy:metadata:hatt:userid',
+            'courseid' => 'privacy:metadata:hatt:courseid',
+            'finished' => 'privacy:metadata:hatt:finished',
+            'score' => 'privacy:metadata:hatt:score',
+            'timemodified' => 'privacy:metadata:hatt:timemodified',
+        ], 'privacy:metadata:hatt');
+        $collection->add_database_table('local_chronifycompliance_msgfact', [
+            'userid' => 'privacy:metadata:msgfact:userid',
+            'courseid' => 'privacy:metadata:msgfact:courseid',
+            'day' => 'privacy:metadata:msgfact:day',
+            'messages' => 'privacy:metadata:msgfact:messages',
+            'unread' => 'privacy:metadata:msgfact:unread',
+        ], 'privacy:metadata:msgfact');
         $collection->add_database_table('local_chronifycompliance_modview', [
             'userid' => 'privacy:metadata:modview:userid',
             'courseid' => 'privacy:metadata:modview:courseid',
@@ -415,6 +438,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 'templates' => [], 'expertrequests' => [], 'submissions' => [], 'finalgrade' => [],
                 'quizattempts' => [], 'gradedbyyou' => [], 'activityviews' => [], 'furthestactivity' => [],
                 'completiontime' => [], 'certifications' => [], 'badges' => [], 'competencies' => [],
+                'forumposts' => [], 'h5pattempts' => [], 'messagessent' => [],
             ];
 
             $days = $DB->get_records(
@@ -484,7 +508,18 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 $data['completiontime'] = ['enrolled' => transform::datetime($c->timeenrolled),
                     'completed' => transform::datetime($c->timecompleted)];
             }
+            $posts = $DB->count_records('local_chronifycompliance_fpost', ['userid' => $userid, 'courseid' => $courseid]);
+            if ($posts) {
+                $data['forumposts'] = ['posts' => $posts];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_hatt', ['userid' => $userid, 'courseid' => $courseid]) as $h) {
+                $data['h5pattempts'][] = ['activity' => (int) $h->activityid, 'finished' => transform::yesno($h->finished),
+                    'score' => $h->scored ? (float) $h->score : null, 'time' => transform::datetime($h->timemodified)];
+            }
             if ($context->contextlevel == CONTEXT_SYSTEM) {
+                foreach ($DB->get_records('local_chronifycompliance_msgfact', ['userid' => $userid]) as $m) {
+                    $data['messagessent'][] = ['day' => transform::date($m->day), 'messages' => (int) $m->messages];
+                }
                 foreach ($DB->get_records('local_chronifycompliance_cert', ['userid' => $userid]) as $c) {
                     $data['certifications'][] = ['name' => $c->name, 'completed' => transform::datetime($c->timecompleted),
                         'expires' => transform::datetime($c->expires)];

@@ -41,6 +41,8 @@ abstract class base_report {
     public const TAG_SECURITY = 'security';
     /** @var string Tile tag: assignments, grades, quizzes and questions. */
     public const TAG_ASSESSMENT = 'assessment';
+    /** @var string Tile tag: forums, H5P, feedback and messages. */
+    public const TAG_ENGAGEMENT = 'engagement';
 
     /** @var string Column type: whole number. */
     public const INT = 'int';

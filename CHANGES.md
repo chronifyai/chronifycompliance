@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.0 (2026-12-03): engagement reports (step K3)
+
+- Four new reports, each laid out exactly as its design board, tagged Engagement in the catalog:
+  - Forums: posts, discussions started, posts with no reply after 3 days (announcements left out), median time to the
+    first reply, posts per day.
+  - H5P content: H5P activities, people who opened one, share finished by content type, average score, learners per
+    week.
+  - Feedback and surveys: responses, response rate against course completions, average rating out of 5 and rated
+    poor, with rated questions of the same wording added up across activities. Who answered is never stored.
+  - Messages: messages sent, people messaging, share to a teacher, unread after 7 days, per day and by who writes to
+    whom. Counts only: the text of a message is never read. The last 365 days are kept.
+- Four new datasets (forums, h5p, feedback, messages) and ten tables, with Privacy API entries, retention rules and
+  cleanup. Report ids may now contain digits.
+- `dev/seed-engagement.php` adds data for these reports to a test site.
+
 ## 1.7.0 (2026-12-03): learner reports (step K2)
 
 - Five new reports, each laid out exactly as its design board:
