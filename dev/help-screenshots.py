@@ -66,6 +66,10 @@ SHOTS = {
                                                                       '[data-region="report-headlines"]', '[data-region="report-table"]']),
     'courseprogress': ('reports.php?report=courseprogress', [], '.lcc-main', ['.lcc-pfilters-showby', '[data-region="report-headlines"]',
                                                                               '[data-region="report-table"]']),
+    'designedreport': ('reports.php?report=assignments&x%5Bscope%5D=k5', [], '.lcc-main',
+                       ['.lcc-dhead', '.lcc-dbar', '.lcc-dnums', '.lcc-dcard', '.lcc-dtable']),
+    'renewals': ('renewals.php?search=refresher', [], '.local-chronifycompliance-renewals',
+                 ['#lcc-renewals-search', '#lcc-renewals-field', '.generaltable', '.btn-primary']),
     'data': ('data.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', 'table', '.lcc-data-row']),
 }
 HEIGHT = 760

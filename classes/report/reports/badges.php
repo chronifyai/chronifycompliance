@@ -111,6 +111,16 @@ class badges extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
         [$typesql, $params] = $DB->get_in_or_equal(self::types($filters), SQL_PARAMS_NAMED, 'type');
         $params['pass'] = $this->pass();

@@ -386,5 +386,27 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120800, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026120900) {
+        // Question counts are written per batch and added up at the end of the pass: the index may not be unique.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_qques');
+        $unique = new xmldb_index('passquizq', XMLDB_INDEX_UNIQUE, ['pass', 'quizid', 'questionid']);
+        if ($dbman->index_exists($table, $unique)) {
+            $dbman->drop_index($table, $unique);
+        }
+        $index = new xmldb_index('passquizq', XMLDB_INDEX_NOTUNIQUE, ['pass', 'quizid', 'questionid']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        // Messages keep each course's figures per period and kind; the table is rebuilt by the next refresh.
+        $table = new xmldb_table('local_chronifycompliance_msgcourse');
+        if ($dbman->table_exists($table)) {
+            $dbman->drop_table($table);
+        }
+        $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_msgcourse');
+        \local_chronifycompliance\data\refresher::request('messages');
+        upgrade_plugin_savepoint(true, 2026120900, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

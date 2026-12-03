@@ -385,6 +385,49 @@
    ]
   },
   {
+   "p": "Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys and Messages share one layout. The headline says what matters most, the dropdowns narrow the report, four numbers sum it up, the charts show where it comes from and the table lists the rows behind it."
+  },
+  {
+   "figure": "designedreport",
+   "caption": "The Assignments report for the Skills category.",
+   "marks": [
+    [
+     20,
+     232
+    ],
+    [
+     20,
+     310
+    ],
+    [
+     20,
+     440
+    ],
+    [
+     20,
+     662
+    ]
+   ],
+   "legend": [
+    [
+     "Period and dropdowns.",
+     "Choose the period, then a course or category and the report’s own choice, here a teacher. Reports about today, such as Question bank, have no period."
+    ],
+    [
+     "Numbers.",
+     "Four numbers for the period, each with the change on the period before where it helps."
+    ],
+    [
+     "Charts.",
+     "Where the numbers come from. The note under a chart points at what stands out."
+    ],
+    [
+     "Table.",
+     "Click a column title to sort. 20 rows per page; Export downloads every row."
+    ]
+   ]
+  },
+  {
    "h3": "Assignments",
    "id": "report-assignments"
   },
@@ -425,6 +468,46 @@
   },
   {
    "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period: go to Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods, and enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
+  },
+  {
+   "figure": "renewals",
+   "caption": "Renewal periods, searching for refresher courses.",
+   "marks": [
+    [
+     4,
+     110
+    ],
+    [
+     4,
+     162
+    ],
+    [
+     640,
+     280
+    ],
+    [
+     4,
+     400
+    ]
+   ],
+   "legend": [
+    [
+     "Find a course.",
+     "Courses with completion tracking. Without a search, courses that have a period come first."
+    ],
+    [
+     "Profile field.",
+     "The field the report shows as a column and offers as a dropdown, Department by default."
+    ],
+    [
+     "Months valid.",
+     "How long a completion stays valid. Leave it empty to stop following the course."
+    ],
+    [
+     "Save changes.",
+     "The report is refreshed soon after you save."
+    ]
+   ]
   },
   {
    "h3": "Competencies",

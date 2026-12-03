@@ -133,6 +133,16 @@ class messages extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
         [$where, $params] = $this->where($filters, 'm');
         $from = self::from_time($filters);
@@ -238,36 +248,26 @@ class messages extends designed_report {
      */
     public function get_table(filters $filters): array {
         [$scope, $params] = design::scope_sql($filters, '{alias}.courseid');
-        $pass = $this->pass();
-        $from = self::from_time($filters);
-        $sub = "FROM {" . dataset::TABLE . "} lccm WHERE lccm.pass = {$pass} AND lccm.courseid = {alias}.courseid
-                  AND lccm.day >= {$from}";
-        if ($kind = self::KINDS[self::extra($filters, 'between')] ?? 0) {
-            $sub .= " AND lccm.kind = {$kind}";
-        }
-        $teacher = dataset::LEARNER_TEACHER;
         $title = fn(string $name) => new \lang_string('report:messages:col:' . $name, 'local_chronifycompliance');
         return [
             'table' => dataset::TABLE_COURSE,
             'joins' => ['LEFT JOIN {course} lccc ON lccc.id = {alias}.courseid',
                 'LEFT JOIN {course_categories} lcck ON lcck.id = lccc.category'],
-            'where' => "{alias}.pass = :pass AND {$scope} AND EXISTS (SELECT 1 {$sub})",
-            'params' => $params + ['pass' => $pass],
+            'where' => "{alias}.pass = :pass AND {alias}.period = :period AND {alias}.kind = :kind AND {$scope}",
+            'params' => $params + ['pass' => $this->pass(), 'period' => $filters->period,
+                'kind' => self::KINDS[self::extra($filters, 'between')] ?? 0],
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid'],
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcck.name',
                     'format' => fn($v) => self::course_text($v)],
-                ['name' => 'messages', 'title' => $title('messages'), 'type' => self::INT,
-                    'field' => "(SELECT SUM(lccm.messages) {$sub})"],
-                ['name' => 'people', 'title' => $title('people'), 'type' => self::INT,
-                    'field' => "(SELECT COUNT(DISTINCT lccm.userid) {$sub})"],
+                ['name' => 'messages', 'title' => $title('messages'), 'type' => self::INT, 'field' => '{alias}.messages'],
+                ['name' => 'people', 'title' => $title('people'), 'type' => self::INT, 'field' => '{alias}.people'],
                 ['name' => 'toteacher', 'title' => $title('toteacher'), 'type' => self::PERCENT,
-                    'field' => "(SELECT 100.0 * SUM(CASE WHEN lccm.kind = {$teacher} THEN lccm.messages ELSE 0 END)
-                                        / SUM(lccm.messages) {$sub})"],
+                    'field' => 'CASE WHEN {alias}.messages > 0 THEN 100.0 * {alias}.toteacher / {alias}.messages END'],
                 ['name' => 'unread', 'title' => $title('unread'), 'type' => self::PERCENT,
-                    'field' => "(SELECT CASE WHEN SUM(lccm.older) > 0 THEN 100.0 * SUM(lccm.unread) / SUM(lccm.older) END {$sub})"],
+                    'field' => 'CASE WHEN {alias}.older > 0 THEN 100.0 * {alias}.unread / {alias}.older END'],
             ],
             'sort' => ['messages', SORT_DESC],
         ];

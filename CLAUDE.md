@@ -118,6 +118,16 @@ The first load start of activity (`MIN(id)` of the log with a time condition) ta
 task. Reading the first row through the time index is faster but wrong: rows written with older times and higher ids
 (restored or imported logs) would be skipped, so the exact query stays.
 
+Stage K reports (step K4, 2026-12-03): `php local/chronifycompliance/dev/seed-large-stagek.php` (after the two seeds
+above; about 2 minutes, PostgreSQL) adds activities to 100 seed courses and, for 2,000 learners each, 120,225 submissions,
+180,992 final grades, 160,226 quiz attempts with 800,804 question attempts, 257,931 forum posts, 120,185 H5P attempts,
+50,115 feedback responses, 60,133 completions, 77,603 badges, 152,265 competency ratings, 499,985 messages and 780,000
+page views. Full loads without pauses: moduleviews 7.8 million log rows in 43 s (14 minutes paced), messages 20 s,
+quizzes 8 s, every other new dataset 6 s or less. Pages (warm, full page through the web server): the 13 reports open in
+0.13 to 0.77 s, Competencies the slowest; `measure-performance.php --skipdatasets` logs no query slower than 0.5 s.
+Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
+(from the Moodle directory, on a small test site).
+
 Building JavaScript: `dev/build-js.sh` (needs `npm ci` in the Moodle directory once). Language strings
 must stay sorted: `dev/check-lang-order.py`.
 

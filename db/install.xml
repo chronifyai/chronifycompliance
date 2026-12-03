@@ -710,7 +710,7 @@
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
       </KEYS>
       <INDEXES>
-        <INDEX NAME="passquizq" UNIQUE="true" FIELDS="pass, quizid, questionid"/>
+        <INDEX NAME="passquizq" UNIQUE="false" FIELDS="pass, quizid, questionid"/>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
       </INDEXES>
     </TABLE>
@@ -1112,17 +1112,24 @@
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_chronifycompliance_msgcourse" COMMENT="Messages: one row per course with messages, per snapshot pass (dataset messages).">
+    <TABLE NAME="local_chronifycompliance_msgcourse" COMMENT="Messages: figures of each course for each report period and kind, per snapshot pass (dataset messages).">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="period" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="kind" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for every kind, else as in msgfact."/>
+        <FIELD NAME="messages" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="people" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="toteacher" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Messages from a learner to a teacher."/>
+        <FIELD NAME="older" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="unread" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
       </KEYS>
       <INDEXES>
-        <INDEX NAME="passcourse" UNIQUE="true" FIELDS="pass, courseid"/>
+        <INDEX NAME="passperiod" UNIQUE="false" FIELDS="pass, period, kind, courseid"/>
       </INDEXES>
     </TABLE>
   </TABLES>

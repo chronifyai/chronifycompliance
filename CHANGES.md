@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.1 (2026-12-03): Stage K finished (step K4)
+
+- Fix: the Quizzes refresh stopped on sites with more than one batch of attempts (question counts are written per
+  batch and added up at the end; the index on them may not be unique).
+- Messages keeps each course's figures per period and kind, worked out once per refresh: the table no longer adds up
+  messages while the page opens.
+- The headline, numbers and cards of a designed report share one set of figures per page.
+- Renewal periods: a search shows only the courses that match.
+- Help: the shared layout of the new reports and the Renewal periods page, with screenshots.
+- Measured on the large test site (`dev/seed-large-stagek.php`): every new report opens in under 1 second.
+
 ## 1.8.0 (2026-12-03): engagement reports (step K3)
 
 - Four new reports, each laid out exactly as its design board, tagged Engagement in the catalog:

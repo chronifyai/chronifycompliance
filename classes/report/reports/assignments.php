@@ -146,12 +146,17 @@ class assignments extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
-        static $cache = [];
-        $key = json_encode($filters->to_array());
-        if (isset($cache[$key]) && !PHPUNIT_TEST) {
-            return $cache[$key];
-        }
         [$where, $params] = $this->where($filters, 's');
         $now = time();
         $from = self::from_time($filters);
@@ -208,7 +213,7 @@ class assignments extends designed_report {
             }
             usort($f->teachers, fn($a, $b) => $a[1] <=> $b[1]);
         }
-        return $cache[$key] = $f;
+        return $f;
     }
 
     /**

@@ -207,6 +207,23 @@ final class assessment_test extends \advanced_testcase {
     }
 
     /**
+     * Question counts written in several batches add up to one row per quiz and question.
+     */
+    public function test_quiz_questions_in_batches(): void {
+        global $DB;
+        $dataset = dataset_registry::get_dataset('quizzes');
+        refresher::reset($dataset);
+        do {
+            $outcome = refresher::refresh($dataset, ['pace' => 0, 'batchsize' => 1]);
+        } while ($outcome->result === refresher::RESULT_MORE);
+        $this->assertSame(refresher::RESULT_DONE, $outcome->result);
+        $questions = $DB->get_records(quizzes_dataset::TABLE_QUESTION);
+        $this->assertCount(1, $questions);
+        $question = reset($questions);
+        $this->assertSame([3, 2], [(int) $question->attempts, (int) $question->correct]);
+    }
+
+    /**
      * Question bank: questions, unused, categories, hidden, and the category row.
      */
     public function test_questionbank(): void {

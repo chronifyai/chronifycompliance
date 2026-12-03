@@ -27,6 +27,9 @@ namespace local_chronifycompliance\report;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class designed_report extends base_report {
+    /** @var array Values worked out once per page, see once(). */
+    private array $once = [];
+
     /**
      * Name of the design board this report is built from, for the design check (dev/design-check.py).
      *
@@ -301,5 +304,25 @@ abstract class designed_report extends base_report {
             return get_string('design:ago', 'local_chronifycompliance', self::duration_text(max(MINSECS, $seconds)));
         }
         return self::last_used($time);
+    }
+
+    /**
+     * Work out something once per page: the headline, numbers and cards of a report share their figures.
+     *
+     * @param string $name What is worked out.
+     * @param filters $filters
+     * @param callable $compute Returns the value.
+     * @return mixed
+     */
+    protected function once(string $name, filters $filters, callable $compute): mixed {
+        if (PHPUNIT_TEST) {
+            // Reports are kept between tests, and a pass can start in the same second as the one before.
+            return $compute();
+        }
+        $key = $name . '|' . $this->pass() . '|' . json_encode($filters->to_array());
+        if (!array_key_exists($key, $this->once)) {
+            $this->once[$key] = $compute();
+        }
+        return $this->once[$key];
     }
 }

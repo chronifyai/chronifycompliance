@@ -157,6 +157,17 @@ class competencies extends designed_report {
      * @return \stdClass[]
      */
     private function states(filters $filters, string $group = ''): array {
+        return $this->once('states' . $group, $filters, fn() => $this->compute_states($filters, $group));
+    }
+
+    /**
+     * Work out the ratings by state.
+     *
+     * @param filters $filters
+     * @param string $group
+     * @return \stdClass[]
+     */
+    private function compute_states(filters $filters, string $group): array {
         global $DB;
         [$where, $params] = $this->where($filters, 'r');
         $select = $group ? "r.{$group} AS grp, " : '1 AS grp, ';
