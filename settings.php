@@ -92,6 +92,12 @@ if ($hassiteconfig) {
         new moodle_url('/local/chronifycompliance/renewals.php'),
         'moodle/site:config'
     ));
+    $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
+        'local_chronifycompliance_required',
+        new lang_string('required:title', $component),
+        new moodle_url('/local/chronifycompliance/required.php'),
+        'moodle/site:config'
+    ));
 
     // General settings.
     $settings = new admin_settingpage('local_chronifycompliance', new lang_string('settings:general', $component));
@@ -230,6 +236,13 @@ if ($hassiteconfig) {
             new lang_string('settings:sessiongap', $component),
             new lang_string('settings:sessiongap_desc', $component),
             \local_chronifycompliance\data\datasets\sessions::DEFAULT_GAP,
+            PARAM_INT
+        ));
+        $settings->add(new admin_setting_configtext(
+            "{$component}/attendancethreshold",
+            new lang_string('settings:attendancethreshold', $component),
+            new lang_string('settings:attendancethreshold_desc', $component),
+            \local_chronifycompliance\data\datasets\attendance::DEFAULT_THRESHOLD,
             PARAM_INT
         ));
         $settings->add(new admin_setting_configtext(

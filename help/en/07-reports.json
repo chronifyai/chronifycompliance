@@ -11,6 +11,10 @@
    "Assignments"
   ],
   [
+   "report-attendance",
+   "Attendance"
+  ],
+  [
    "report-badges",
    "Badges"
   ],
@@ -73,6 +77,10 @@
   [
    "report-needsgrading",
    "Needs grading"
+  ],
+  [
+   "report-overduetraining",
+   "Overdue training"
   ],
   [
    "report-pluginusage",
@@ -232,6 +240,13 @@
    "p": "How many people use the site each day, and over the last week and month. Charts only: daily active users, and active in the last 7 and 30 days, compared with the period before."
   },
   {
+   "h3": "Attendance",
+   "id": "report-attendance"
+  },
+  {
+   "p": "Who is missing sessions of the Attendance activity, and past sessions with no attendance recorded yet. The report shows once the Attendance activity (mod_attendance) is installed. A status with the acronym E counts as excused and is left out of the rate, a status that gives no grade counts as absent, and the acronym L counts as late. The rate is present or late out of every learner recorded. Learners below the threshold (80% by default, set in the plugin settings) count in the headline. Remarks are never copied."
+  },
+  {
    "h3": "Completion rates",
    "id": "report-completionrates"
   },
@@ -319,6 +334,13 @@
   },
   {
    "p": "Each teacher's list of work to grade, across courses: assignment submissions with no grade after them, finished quiz attempts with answers a teacher grades by hand (essay and file questions), and learners who posted in a graded forum and have no grade yet. The table has one row per teacher and course, oldest first. Courses without a teacher show No teacher. The Assignments report goes further into assignments: late work and time to grade."
+  },
+  {
+   "h3": "Overdue training",
+   "id": "report-overduetraining"
+  },
+  {
+   "p": "Who is past the due date of a required course, and whose renewal has lapsed. Choose the required courses on the Required training page (Site administration, Plugins, Local plugins, Chronify.Compliance): for each course, a number of days after enrolment or a fixed date, and if you like a cohort whose members must take it even before they are enrolled. Lapsed renewals come from Certifications and renewals, so a lapsed renewal counts as overdue. Done on time counts the required enrolments already due that were finished by their due date. Filter by course or by the profile field chosen on the Renewal periods page."
   },
   {
    "h3": "Plugin usage",

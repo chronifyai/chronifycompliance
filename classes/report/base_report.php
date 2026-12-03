@@ -224,6 +224,15 @@ abstract class base_report {
     }
 
     /**
+     * Whether the report can be shown on this site, for example when the plugin it reads is installed.
+     *
+     * @return bool
+     */
+    public function is_available(): bool {
+        return true;
+    }
+
+    /**
      * Tag on the report's tile in the catalog: one of the TAG_* constants.
      *
      * @return string

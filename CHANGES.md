@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.11.0 (2026-12-03): Overdue training and Attendance (step M2)
+
+- Required training page, next to Renewal periods: for each course, a number of days after enrolment or a fixed due
+  date, and if you like a cohort whose members must take it even before they are enrolled.
+- Overdue training, laid out exactly as its design board: required enrolments, done on time, people overdue and due
+  in the next 14 days, overdue by profile field and by course. A lapsed renewal from Certifications counts as overdue.
+- Attendance, laid out exactly as its design board, shown when the Attendance activity (mod_attendance) is installed:
+  sessions held, attendance rate by week and course, learners below the threshold (setting Attendance threshold,
+  80% by default) and past sessions not taken. Excused marks are left out of the rate. Remarks are never copied.
+- Reports can now depend on another plugin: a report shows only when what it reads is installed.
+- New datasets: overdue (each person's required courses and lapsed renewals) and attendance (past sessions, and how
+  each learner was marked).
+
 ## 1.10.0 (2026-12-03): Needs grading, Teacher activity and Time spent (step M1)
 
 - Three reports laid out exactly as their design boards:

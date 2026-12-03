@@ -307,6 +307,52 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * The profile field dropdown (the field chosen on the Renewal periods page), or null without such a field.
+     *
+     * @param filters $filters
+     * @return array|null
+     */
+    protected static function field_select(filters $filters): ?array {
+        $component = 'local_chronifycompliance';
+        $field = \local_chronifycompliance\report\reports\certifications::field();
+        if (!$field) {
+            return null;
+        }
+        $a = ['field' => $field['label']];
+        $values = [['value' => '', 'label' => get_string('report:certifications:fieldall', $component, $a)]];
+        $pass = \local_chronifycompliance\data\dataset::get_complete_pass('people');
+        $list = array_slice(profile_fields::get_values($field['key'], $pass), 0, 200, true);
+        foreach ($list as $value => $label) {
+            $values[] = ['value' => (string) $value, 'label' => get_string(
+                'report:certifications:fieldvalue',
+                $component,
+                $a + ['value' => html_entity_decode(strip_tags($label), ENT_QUOTES)]
+            )];
+        }
+        return ['name' => 'field', 'label' => get_string('report:certifications:field', $component),
+            'options' => design::mark($values, self::extra($filters, 'field'))];
+    }
+
+    /**
+     * Condition for the profile field dropdown on a user id column.
+     *
+     * @param filters $filters
+     * @param string $column User id column.
+     * @return array [sql, params]
+     */
+    protected static function field_sql(filters $filters, string $column): array {
+        $value = self::extra($filters, 'field');
+        $field = \local_chronifycompliance\report\reports\certifications::field();
+        if ($value === '' || !$field) {
+            return ['1 = 1', []];
+        }
+        return ["EXISTS (SELECT 1 FROM {" . \local_chronifycompliance\data\datasets\people::TABLE_FIELDS . "} fpf
+                          WHERE fpf.pass = :fppass AND fpf.userid = {$column} AND fpf.field = :fpfield AND fpf.value = :fpvalue)",
+            ['fppass' => \local_chronifycompliance\data\dataset::get_complete_pass('people'), 'fpfield' => $field['key'],
+                'fpvalue' => $value]];
+    }
+
+    /**
      * Site totals a dataset recorded on the latest day at least some days ago, for "since last week".
      *
      * @param string $datasetid

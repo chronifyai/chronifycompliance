@@ -63,6 +63,9 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `gwait` | Work waiting for a grade per activity: counts only (no user data) | Last complete pass only; deleted courses: at once |
 | `gteacher` | Teachers of each course with when they last opened it | Last complete pass only. Deleted users and courses: at once |
 | `tscourse` | Time spent per course and report period: counts and medians (no user data) | Last complete pass only; deleted courses: at once |
+| `odue` | Each person's required courses (due date, when finished, progress, last access) and renewals lapsed or due in 14 days | Last complete pass only. Deleted users and courses: at once |
+| `attsess` | Past sessions of the Attendance activity and whether attendance was taken (no user data) | Last complete pass only; deleted courses: at once |
+| `attlog` | How each learner was marked in each past session: present, late, excused or absent (no remarks) | Last complete pass only. Deleted users and courses: at once |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |
