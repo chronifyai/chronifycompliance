@@ -16,7 +16,8 @@ Feature: Each section opens on its own dashboard with tabs to its pages
     Then I should see "Do these first"
 
   Scenario: Move between the Security and Compliance dashboard and its pages
-    Given I log in as "admin"
+    Given the Chronify.Compliance demo course "nopassgrade" exists
+    And I log in as "admin"
     When I am on the "local_chronifycompliance > Security dashboard" page
     Then I should see "Security and site / 100"
     When I click on "Security checks" "link" in the "[data-region='section-tabs']" "css_element"
