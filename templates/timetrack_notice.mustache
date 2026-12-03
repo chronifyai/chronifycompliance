@@ -24,7 +24,7 @@
         "dismissurl": "#", "sesskey": "x", "returnurl": "/local/chronifycompliance/index.php", "settingsurl": "#"
     }
 }}
-<aside class="lcc-timenotice" role="status" data-region="time-notice">
+<div class="lcc-timenotice" role="status" data-region="time-notice">
     <div class="lcc-timenotice-tag">{{#str}}timenotice:tag, local_chronifycompliance{{/str}}</div>
     <h2 class="lcc-timenotice-title">{{#str}}timenotice:title, local_chronifycompliance{{/str}}</h2>
     <p>{{#str}}timenotice:intro, local_chronifycompliance{{/str}}</p>
@@ -46,7 +46,7 @@
         <button type="button" class="lcc-timenotice-copy" data-action="copytoclipboard" data-clipboard-target="#lcc-timenotice-text"
             data-clipboard-success-message="{{#str}}timenotice:copied, local_chronifycompliance{{/str}}">{{#str}}timenotice:copy, local_chronifycompliance{{/str}}</button>
     </form>
-</aside>
+</div>
 {{#js}}
 require(['core/copy_to_clipboard']);
 (function() {
