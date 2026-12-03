@@ -387,6 +387,46 @@
    "p": "Who is past the due date of a required course, and whose renewal has lapsed. Choose the required courses on the Required training page (Site administration, Plugins, Local plugins, Chronify.Compliance): for each course, a number of days after enrolment or a fixed date, and if you like a cohort whose members must take it even before they are enrolled. Lapsed renewals come from Certifications and renewals, so a lapsed renewal counts as overdue. Done on time counts the required enrolments already due that were finished by their due date. Filter by course or by the profile field chosen on the Renewal periods page."
   },
   {
+   "figure": "required",
+   "caption": "Required training, searching for refresher courses.",
+   "marks": [
+    [
+     4,
+     110
+    ],
+    [
+     420,
+     165
+    ],
+    [
+     868,
+     165
+    ],
+    [
+     4,
+     350
+    ]
+   ],
+   "legend": [
+    [
+     "Find a course.",
+     "Courses with completion tracking. Without a search, required courses come first."
+    ],
+    [
+     "Days to finish, or a due date.",
+     "Each person is due this many days after they were enrolled, or by the date you pick. Leave both empty to stop following the course."
+    ],
+    [
+     "Cohort that must take it.",
+     "Its members count even before they are enrolled, from the day they joined the cohort."
+    ],
+    [
+     "Save changes.",
+     "The report is refreshed soon after you save."
+    ]
+   ]
+  },
+  {
    "h3": "Plugin usage",
    "id": "report-pluginusage"
   },

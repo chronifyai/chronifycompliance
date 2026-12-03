@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.1 (2026-12-03): Stage M measured and documented (step M5)
+
+- Help: a screenshot of the Required training page with what each part does.
+- `dev/seed-large-stagem.php` adds AI actions, Accessibility results and required courses to the large test site.
+  Measured there: every Stage M dataset loads in under 2 minutes without pauses, and the reports open in 0.10 to
+  0.65 s.
+
 ## 1.13.0 (2026-12-03): AI usage and Accessibility (step M4)
 
 - AI usage, laid out exactly as its design board: AI actions per day, people, tokens and failed actions, by provider,

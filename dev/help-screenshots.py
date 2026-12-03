@@ -77,6 +77,8 @@ SHOTS = {
                        ['.lcc-dhead', '.lcc-dbar', '.lcc-dnums', '.lcc-dcard', '.lcc-dtable']),
     'renewals': ('renewals.php?search=refresher', [], '.local-chronifycompliance-renewals',
                  ['#lcc-renewals-search', '#lcc-renewals-field', '.generaltable', '.btn-primary']),
+    'required': ('required.php?search=refresher', [], '.local-chronifycompliance-renewals',
+                 ['#lcc-required-search', '.generaltable th:nth-child(2)', '.generaltable th:nth-child(4)', '.local-chronifycompliance-renewals form[method="post"] .btn-primary']),
     'data': ('data.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', 'table', '.lcc-data-row']),
 }
 HEIGHT = 760

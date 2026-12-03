@@ -25,6 +25,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Health score weights | Config in code (Security 35, Completion 30, Site 20, Content 15), tuned later |
 | Vulnerability list | Ships in the plugin, rebuilt by a repo script before each release |
 | New reports (2026-12-03) | Stage K adds 13 reports built exactly from the design boards in `dev/design/boards` (check with `dev/design-check.py`): Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys, Messages. Renewal periods are set per course on the Renewal periods page. Feedback stores no user ids; Messages stores counts only |
+| Section dashboards (2026-12-03) | Completion and Security and Compliance each open on their own dashboard (section tabs); the Overview shows one panel per section, reports and data |
+| Stage M reports (2026-12-03) | Nine more reports from the boards in `dev/design/boards`: Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution, AI usage, Accessibility. Required courses are set on the Required training page; a lapsed renewal counts as overdue. Course readiness items are also seven `ready*` checks in the Completion pack for courses starting within 30 days. Attendance, AI usage and Accessibility show only when what they read is installed (`base_report::is_available()`). AI usage never reads prompts or answers |
+| Time tracking (2026-12-03, Stage N, planned) | Measured active time on every page: on by default with a first visit message, pause after 60 seconds without activity, teachers measured, administrators off by default with their own setting, a `completedfast` check, and a time column in 16 reports (Plan doc, Time tracking). Boards first (N0), nothing built before they are approved |
 | Access (2026-11-27) | Site administrators only: capabilities have no archetypes. Teacher access comes later |
 
 ## Rules for every change
@@ -125,6 +128,14 @@ above; about 2 minutes, PostgreSQL) adds activities to 100 seed courses and, for
 page views. Full loads without pauses: moduleviews 7.8 million log rows in 43 s (14 minutes paced), messages 20 s,
 quizzes 8 s, every other new dataset 6 s or less. Pages (warm, full page through the web server): the 13 reports open in
 0.13 to 0.77 s, Competencies the slowest; `measure-performance.php --skipdatasets` logs no query slower than 0.5 s.
+Stage M reports (step M5, 2026-12-03): `php local/chronifycompliance/dev/seed-large-stagem.php` (after the seeds above;
+a few seconds) adds 200,000 AI actions, Accessibility toolkit results for every course and three required courses. Full
+loads without pauses: sessions 7.8 million log rows in 100 s (the first time only, then incremental), aiusage 200,000
+actions in 5 s, gradebands 180,204 grades in 7 s, overdue 15,838 rows, grading, timespent, readiness and accessibility
+2 s or less. Attendance was measured with test data only (mod_attendance is not on the large site). Pages (warm, full
+page through the web server): the eight reports on the site open in 0.10 to 0.65 s, Time spent the slowest (medians of
+the period).
+
 Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
 (from the Moodle directory, on a small test site).
 
