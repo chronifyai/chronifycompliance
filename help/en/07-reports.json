@@ -11,6 +11,18 @@
    "Assignments"
   ],
   [
+   "report-badges",
+   "Badges"
+  ],
+  [
+   "report-certifications",
+   "Certifications and renewals"
+  ],
+  [
+   "report-competencies",
+   "Competencies"
+  ],
+  [
    "report-completionrates",
    "Completion rates"
   ],
@@ -21,6 +33,10 @@
   [
    "report-courseprogress",
    "Course progress"
+  ],
+  [
+   "report-dropoff",
+   "Drop off points"
   ],
   [
    "report-enrolmenthealth",
@@ -61,6 +77,10 @@
   [
    "report-storage",
    "Storage"
+  ],
+  [
+   "report-timetocomplete",
+   "Time to complete"
   ],
   [
    "report-useraccess",
@@ -375,6 +395,41 @@
   },
   {
    "p": "Shows finished quiz attempts in the period (previews are left out): the average score, the share of learners who passed at their first attempt, attempts per learner and how many attempts learners needed to pass. A quiz without a grade to pass counts 50% as a pass. The questions most people get wrong are those answered right least often, among questions with at least 20 attempts."
+  },
+  {
+   "h3": "Badges",
+   "id": "report-badges"
+  },
+  {
+   "p": "Shows the badges earned in the period, how many people earned one, the badges people can earn and those nobody has earned yet. Choose site badges, course badges or both. The table lists every badge with how often it was earned in the period and in total, when it was last earned and what earns it."
+  },
+  {
+   "h3": "Certifications and renewals",
+   "id": "report-certifications"
+  },
+  {
+   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period: go to Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods, and enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
+  },
+  {
+   "h3": "Competencies",
+   "id": "report-competencies"
+  },
+  {
+   "p": "Shows, for every competency in people’s learning plans, whether they are proficient, in progress (rated, or waiting for review) or not started. Competencies rated outside a plan count too. A completed plan keeps the ratings it had when it was completed. Choose a framework or a learning plan template. The change in the proficient share compares with a month before."
+  },
+  {
+   "h3": "Drop off points",
+   "id": "report-dropoff"
+  },
+  {
+   "p": "Shows, for one course, how many learners reached each activity in course order, and where the most stop. A learner reaches an activity by opening or completing it; views come from the standard log, from as far back as the first load setting. Learners who are not at the end and have not been back for the days you choose (14 by default) have stopped part way. The table lists every course with its starters, the share that reached the end and its biggest drop."
+  },
+  {
+   "h3": "Time to complete",
+   "id": "report-timetocomplete"
+  },
+  {
+   "p": "Shows how many days learners take from enrolment to course completion, for completions in the period. The expected time of a course runs from its start date to its end date; courses without an end date have none. The chart shows the middle half of learners as a bar, the median as a tick, red when the slower learners take longer than expected, and the expected time as a dashed line. A course needs 3 completions to be the quickest or slowest."
   },
   {
    "h3": "Filter templates",

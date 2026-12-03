@@ -115,7 +115,7 @@ class designed_table {
                 $text = report_row::format($record->{$c['name']}, $c['type'], $record, $c);
                 $link = null;
                 if (!empty($c['link']) && !empty($record->{'link_' . $c['name']})) {
-                    $param = [$c['link']['param'] => $record->{'link_' . $c['name']}];
+                    $param = [$c['link']['param'] => $record->{'link_' . $c['name']}] + ($c['link']['params'] ?? []);
                     $link = (new moodle_url($c['link']['url'], $param))->out(false);
                 }
                 $tone = null;

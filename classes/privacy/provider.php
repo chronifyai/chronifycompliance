@@ -49,7 +49,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_score', 'local_chronifycompliance_fwresult', 'local_chronifycompliance_enrolfact',
         'local_chronifycompliance_filefact', 'local_chronifycompliance_pluginfact', 'local_chronifycompliance_scormfact',
         'local_chronifycompliance_taskday', 'local_chronifycompliance_datasum', 'local_chronifycompliance_qitem',
-        'local_chronifycompliance_gcourse',
+        'local_chronifycompliance_gcourse', 'local_chronifycompliance_dropstep', 'local_chronifycompliance_dropcourse',
+        'local_chronifycompliance_ctcourse', 'local_chronifycompliance_bitem', 'local_chronifycompliance_citem',
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
@@ -65,7 +66,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     /** @var string[] Data layer tables about a learner's own activity, keyed by user id and course id. */
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
         'local_chronifycompliance_progress', 'local_chronifycompliance_asub', 'local_chronifycompliance_gfact',
-        'local_chronifycompliance_qatt'];
+        'local_chronifycompliance_qatt', 'local_chronifycompliance_modview', 'local_chronifycompliance_dropuser',
+        'local_chronifycompliance_ctime'];
     /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
     private const STAFF_TABLES = [
         'local_chronifycompliance_asub' => ['graderid'],
@@ -73,7 +75,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     ];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
-        'local_chronifycompliance_template'];
+        'local_chronifycompliance_template', 'local_chronifycompliance_cert', 'local_chronifycompliance_bissue',
+        'local_chronifycompliance_ucomp'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -153,6 +156,41 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'lastaccess' => 'privacy:metadata:progress:lastaccess',
             'risk' => 'privacy:metadata:progress:risk',
         ], 'privacy:metadata:progress');
+        $collection->add_database_table('local_chronifycompliance_modview', [
+            'userid' => 'privacy:metadata:modview:userid',
+            'courseid' => 'privacy:metadata:modview:courseid',
+            'cmid' => 'privacy:metadata:modview:cmid',
+            'timefirst' => 'privacy:metadata:modview:timefirst',
+            'timelast' => 'privacy:metadata:modview:timelast',
+        ], 'privacy:metadata:modview');
+        $collection->add_database_table('local_chronifycompliance_dropuser', [
+            'userid' => 'privacy:metadata:dropuser:userid',
+            'courseid' => 'privacy:metadata:dropuser:courseid',
+            'furthest' => 'privacy:metadata:dropuser:furthest',
+            'lastseen' => 'privacy:metadata:dropuser:lastseen',
+        ], 'privacy:metadata:dropuser');
+        $collection->add_database_table('local_chronifycompliance_ctime', [
+            'userid' => 'privacy:metadata:ctime:userid',
+            'courseid' => 'privacy:metadata:ctime:courseid',
+            'timeenrolled' => 'privacy:metadata:ctime:timeenrolled',
+            'timecompleted' => 'privacy:metadata:ctime:timecompleted',
+        ], 'privacy:metadata:ctime');
+        $collection->add_database_table('local_chronifycompliance_cert', [
+            'userid' => 'privacy:metadata:cert:userid',
+            'name' => 'privacy:metadata:cert:name',
+            'timecompleted' => 'privacy:metadata:cert:timecompleted',
+            'expires' => 'privacy:metadata:cert:expires',
+        ], 'privacy:metadata:cert');
+        $collection->add_database_table('local_chronifycompliance_bissue', [
+            'userid' => 'privacy:metadata:bissue:userid',
+            'badgeid' => 'privacy:metadata:bissue:badgeid',
+            'dateissued' => 'privacy:metadata:bissue:dateissued',
+        ], 'privacy:metadata:bissue');
+        $collection->add_database_table('local_chronifycompliance_ucomp', [
+            'userid' => 'privacy:metadata:ucomp:userid',
+            'competencyid' => 'privacy:metadata:ucomp:competencyid',
+            'state' => 'privacy:metadata:ucomp:state',
+        ], 'privacy:metadata:ucomp');
         $collection->add_database_table('local_chronifycompliance_asub', [
             'userid' => 'privacy:metadata:asub:userid',
             'courseid' => 'privacy:metadata:asub:courseid',
@@ -375,7 +413,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
                 'templates' => [], 'expertrequests' => [], 'submissions' => [], 'finalgrade' => [],
-                'quizattempts' => [], 'gradedbyyou' => [],
+                'quizattempts' => [], 'gradedbyyou' => [], 'activityviews' => [], 'furthestactivity' => [],
+                'completiontime' => [], 'certifications' => [], 'badges' => [], 'competencies' => [],
             ];
 
             $days = $DB->get_records(
@@ -432,6 +471,30 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     'timefinish' => transform::datetime($a->timefinish),
                     'duration' => (int) $a->duration,
                 ];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_modview', ['userid' => $userid, 'courseid' => $courseid]) as $v) {
+                $data['activityviews'][] = ['activity' => (int) $v->cmid, 'first' => transform::datetime($v->timefirst),
+                    'last' => transform::datetime($v->timelast)];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_dropuser', ['userid' => $userid, 'courseid' => $courseid]) as $d) {
+                $data['furthestactivity'] = ['position' => (int) $d->furthest, 'of' => (int) $d->steps,
+                    'lastseen' => $d->lastseen ? transform::datetime($d->lastseen) : null];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_ctime', ['userid' => $userid, 'courseid' => $courseid]) as $c) {
+                $data['completiontime'] = ['enrolled' => transform::datetime($c->timeenrolled),
+                    'completed' => transform::datetime($c->timecompleted)];
+            }
+            if ($context->contextlevel == CONTEXT_SYSTEM) {
+                foreach ($DB->get_records('local_chronifycompliance_cert', ['userid' => $userid]) as $c) {
+                    $data['certifications'][] = ['name' => $c->name, 'completed' => transform::datetime($c->timecompleted),
+                        'expires' => transform::datetime($c->expires)];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_bissue', ['userid' => $userid]) as $b) {
+                    $data['badges'][] = ['badge' => (int) $b->badgeid, 'earned' => transform::datetime($b->dateissued)];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_ucomp', ['userid' => $userid]) as $u) {
+                    $data['competencies'][] = ['competency' => (int) $u->competencyid, 'state' => (int) $u->state];
+                }
             }
             foreach (self::STAFF_TABLES as $table => $fields) {
                 foreach ($fields as $field) {

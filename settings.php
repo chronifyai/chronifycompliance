@@ -86,6 +86,12 @@ if ($hassiteconfig) {
         'local_chronifycompliance_category',
         new lang_string('pluginname', $component)
     ));
+    $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
+        'local_chronifycompliance_renewals',
+        new lang_string('renewals:title', $component),
+        new moodle_url('/local/chronifycompliance/renewals.php'),
+        'moodle/site:config'
+    ));
 
     // General settings.
     $settings = new admin_settingpage('local_chronifycompliance', new lang_string('settings:general', $component));

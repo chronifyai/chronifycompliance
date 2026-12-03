@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.7.0 (2026-12-03): learner reports (step K2)
+
+- Five new reports, each laid out exactly as its design board:
+  - Drop off points: for one course, learners who reached each activity in course order, where most stop, and who
+    stopped part way (away 7, 14 or 30 days). Views come from a new incremental read of the standard log.
+  - Time to complete: days from enrolment to completion, median and middle half per course against the time each
+    course expects (start to end date).
+  - Certifications and renewals: valid, expiring in 30 and 90 days, and lapsed, by month and by person. Set how many
+    months a course completion stays valid on the new Renewal periods page; certificates with an expiry from
+    tool_certificate count too.
+  - Badges: earned in the period, people with a badge, badges available and never earned, most earned and each week.
+  - Competencies: proficient, in progress and not started by framework and competency, from learning plans.
+- Six new datasets (moduleviews, dropoff, completiontime, certifications, badges, competencies) and eleven tables, with
+  Privacy API entries, retention rules and cleanup.
+- Fix: the dropdowns of designed reports without a period (Question bank) now show.
+- `dev/seed-learner-reports.php` adds data for these reports to a test site.
+
 ## 1.6.0 (2026-12-02): assessment reports (step K1)
 
 - Four new reports, each laid out exactly as its design board, tagged Assessment in the catalog:

@@ -37,6 +37,17 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `qques` | Attempts and right answers per quiz and question (no user data) | Last complete pass only; deleted courses: at once |
 | `qbq` | Questions with their type, category, whether a quiz uses them and when last answered (no user data) | Last complete pass only |
 | `qbcat` | Question categories (no user data) | Last complete pass only |
+| `modview` | First and last time each person opened each activity | Until not opened for the daily data retention period. Deleted users and courses: at once |
+| `dropuser` | Furthest activity each learner reached in a course, and when last seen | Last complete pass only. Deleted users and courses: at once |
+| `dropstep` | Learners who reached each activity of a course (no user data) | Last complete pass only; deleted courses: at once |
+| `dropcourse` | Starters, finishers and the biggest drop of each course (no user data) | Last complete pass only; deleted courses: at once |
+| `ctime` | Course completions with when the learner was enrolled | Last complete pass only. Deleted users and courses: at once |
+| `ctcourse` | Time to complete figures per course and report period (no user data) | Last complete pass only; deleted courses: at once |
+| `cert` | Latest completion or certificate with an expiry per person | Last complete pass only. Deleted users: at once |
+| `bissue` | Badges each person earned | Last complete pass only. Deleted users: at once |
+| `bitem` | One row per badge (no user data) | Last complete pass only |
+| `ucomp` | Proficient, in progress or not started per person and competency | Last complete pass only. Deleted users: at once |
+| `citem` | One row per competency with ratings (no user data) | Last complete pass only |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

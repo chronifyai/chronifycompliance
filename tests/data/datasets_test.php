@@ -89,8 +89,8 @@ final class datasets_test extends \advanced_testcase {
     public function test_registered(): void {
         $this->resetAfterTest();
         $this->assertSame(
-            ['activity', 'assignments', 'enrolments', 'grades', 'people', 'plugins', 'progress', 'questionbank', 'quizzes',
-                'scorm', 'storage', 'tasks'],
+            ['activity', 'assignments', 'badges', 'certifications', 'competencies', 'completiontime', 'dropoff', 'enrolments',
+                'grades', 'moduleviews', 'people', 'plugins', 'progress', 'questionbank', 'quizzes', 'scorm', 'storage', 'tasks'],
             array_keys(dataset_registry::get_datasets())
         );
         foreach (dataset_registry::get_datasets() as $dataset) {

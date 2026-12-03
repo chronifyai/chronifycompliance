@@ -194,4 +194,44 @@ abstract class designed_report extends base_report {
     protected static function course_text(?string $name): string {
         return $name === null ? '' : format_string($name, true, ['context' => \context_system::instance()]);
     }
+    /**
+     * Last used: today, yesterday, never, or the date.
+     *
+     * @param int $time
+     * @return string
+     */
+    public static function last_used(int $time): string {
+        $component = 'local_chronifycompliance';
+        if ($time <= 0) {
+            return get_string('design:never', $component);
+        }
+        $today = usergetmidnight(time());
+        if ($time >= $today) {
+            return get_string('design:today', $component);
+        }
+        if ($time >= $today - DAYSECS) {
+            return get_string('design:yesterday', $component);
+        }
+        return self::short_date($time);
+    }
+
+    /**
+     * A date as on the board, for example 2 Mar 2026.
+     *
+     * @param int $time
+     * @return string
+     */
+    public static function short_date(int $time): string {
+        return $time > 0 ? userdate($time, get_string('design:dateformat', 'local_chronifycompliance')) : '';
+    }
+
+    /**
+     * Short month label for charts, for example JAN.
+     *
+     * @param int $time
+     * @return string
+     */
+    public static function month_label(int $time): string {
+        return \core_text::strtoupper(\core_text::substr(userdate($time, '%B'), 0, 3));
+    }
 }

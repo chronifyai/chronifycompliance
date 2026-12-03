@@ -171,7 +171,7 @@ class report_view implements \core\output\named_templatable, \renderable {
                 'url' => (new moodle_url($download, ['download' => $format]))->out(false)];
         }
         if ($report instanceof designed_report) {
-            return $data + ['exports' => $exports] + $this->export_designed($report);
+            return array_merge($data, ['exports' => $exports], $this->export_designed($report));
         }
         $trend = $report->get_trend($this->filters);
         $chart = $trend ? null : $report->get_chart($this->filters);
