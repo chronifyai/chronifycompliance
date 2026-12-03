@@ -226,6 +226,13 @@ if ($hassiteconfig) {
             PARAM_INT
         ));
         $settings->add(new admin_setting_configtext(
+            "{$component}/sessiongap",
+            new lang_string('settings:sessiongap', $component),
+            new lang_string('settings:sessiongap_desc', $component),
+            \local_chronifycompliance\data\datasets\sessions::DEFAULT_GAP,
+            PARAM_INT
+        ));
+        $settings->add(new admin_setting_configtext(
             "{$component}/refreshbudget",
             new lang_string('settings:refreshbudget', $component),
             new lang_string('settings:refreshbudget_desc', $component),

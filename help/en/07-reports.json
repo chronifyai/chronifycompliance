@@ -71,6 +71,10 @@
    "Messages"
   ],
   [
+   "report-needsgrading",
+   "Needs grading"
+  ],
+  [
    "report-pluginusage",
    "Plugin usage"
   ],
@@ -93,6 +97,14 @@
   [
    "report-storage",
    "Storage"
+  ],
+  [
+   "report-teacheractivity",
+   "Teacher activity"
+  ],
+  [
+   "report-timespent",
+   "Time spent"
   ],
   [
    "report-timetocomplete",
@@ -302,6 +314,13 @@
    "p": "Successful and failed logins per day. A jump in failed logins can mean someone is guessing passwords."
   },
   {
+   "h3": "Needs grading",
+   "id": "report-needsgrading"
+  },
+  {
+   "p": "Each teacher's list of work to grade, across courses: assignment submissions with no grade after them, finished quiz attempts with answers a teacher grades by hand (essay and file questions), and learners who posted in a graded forum and have no grade yet. The table has one row per teacher and course, oldest first. Courses without a teacher show No teacher. The Assignments report goes further into assignments: late work and time to grade."
+  },
+  {
    "h3": "Plugin usage",
    "id": "report-pluginusage"
   },
@@ -328,6 +347,20 @@
   },
   {
    "p": "Where file storage goes, by course, component and file area. Sizes count each file before Moodle™ shares identical files, so they show where space goes rather than the size of the data folder."
+  },
+  {
+   "h3": "Teacher activity",
+   "id": "report-teacheractivity"
+  },
+  {
+   "p": "Whether teachers visit their courses: active teachers in the period, courses with learners and no teacher, courses with no teacher activity in the last 14 days, and the median time to the first reply in forums. A teacher is anyone with the Teacher or Non-editing teacher role in the course. Active days come from clicks in the standard log. First reply in the table is the average for the course."
+  },
+  {
+   "h3": "Time spent",
+   "id": "report-timespent"
+  },
+  {
+   "p": "An estimate of the time learners spend in courses. Clicks in the standard log are grouped into sessions: a session ends after the session gap without a click (30 minutes by default, set in the plugin settings), and the time between clicks counts for the course. The last page of a session adds no time, so real time is a little higher. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
   },
   {
    "h3": "User access",

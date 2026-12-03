@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased: Stage M boards (step M0)
+## 1.10.0 (2026-12-03): Needs grading, Teacher activity and Time spent (step M1)
+
+- Three reports laid out exactly as their design boards:
+  - Needs grading: each teacher's list of work to grade across assignments, quiz answers graded by hand and graded
+    forums, with what waits more than 7 days.
+  - Teacher activity: active teachers, courses without a teacher, courses with no teacher activity in 14 days, and
+    the time to the first reply in forums.
+  - Time spent: an estimate from clicks grouped into sessions (setting Session gap, 30 minutes by default), with
+    hours per day, medians per course and for those who completed.
+- New datasets: grading (counts per activity, teachers per course), sessions (seconds and sessions per person,
+  course and day, never single clicks) and timespent (figures per course and period, no user ids).
+
+## Stage M boards (step M0)
 
 - Nine design boards for the Stage M reports in `dev/design/boards`, with their sample values in `dev/design/fixtures`:
   Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution,

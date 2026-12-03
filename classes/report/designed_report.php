@@ -307,6 +307,50 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * Site totals a dataset recorded on the latest day at least some days ago, for "since last week".
+     *
+     * @param string $datasetid
+     * @param int $days
+     * @return array Metric => value, empty when there is no day that old.
+     */
+    protected static function totals_before(string $datasetid, int $days): array {
+        global $DB;
+        $table = \local_chronifycompliance\data\dataset::TABLE_SUM;
+        $day = $DB->get_field_sql(
+            "SELECT MAX(day) FROM {" . $table . "} WHERE dataset = :dataset AND day <= :day",
+            ['dataset' => $datasetid, 'day' => \local_chronifycompliance\data\dataset::day_of(time() - $days * DAYSECS)]
+        );
+        return $day ? array_map('intval', $DB->get_records_menu(
+            $table,
+            ['dataset' => $datasetid, 'day' => $day],
+            '',
+            'metric, value'
+        )) : [];
+    }
+
+    /**
+     * A change in a count as the small line under a number: up, down or the same, with its tone.
+     *
+     * @param int $now
+     * @param int|null $before Null when there is nothing to compare with.
+     * @param string $upbad Tone when the count went up (crit when more is worse, ok when more is better).
+     * @return array [sub, tone]
+     */
+    protected static function count_change(int $now, ?int $before, string $upbad = 'crit'): array {
+        $component = 'local_chronifycompliance';
+        if ($before === null) {
+            return ['', 'info'];
+        }
+        $diff = $now - $before;
+        if ($diff === 0) {
+            return [get_string('design:change:same', $component), 'info'];
+        }
+        $downtone = $upbad === 'crit' ? 'ok' : 'warn';
+        return [get_string('design:change:' . ($diff > 0 ? 'up' : 'down'), $component, self::number(abs($diff))),
+            $diff > 0 ? $upbad : $downtone];
+    }
+
+    /**
      * Work out something once per page: the headline, numbers and cards of a report share their figures.
      *
      * @param string $name What is worked out.

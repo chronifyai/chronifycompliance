@@ -58,6 +58,11 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `fbitem` | One row per feedback activity (no user data) | Last complete pass only; deleted courses: at once |
 | `msgfact` | Messages sent per day, sender, course and kind: counts only, never the text | Last complete pass only, last 365 days. Deleted users: at once |
 | `msgcourse` | Message figures per course, report period and kind (counts only, no user data) | Last complete pass only |
+| `sesday` | Estimated seconds and sessions per person, course and day, from clicks (single clicks are not stored) | The refresh keep setting (default 730 days). Deleted users and courses: at once |
+| `sesstate` | The time and course of each person's last click read, to join sessions across refreshes | Until the person has no click for the keep setting. Deleted users: at once |
+| `gwait` | Work waiting for a grade per activity: counts only (no user data) | Last complete pass only; deleted courses: at once |
+| `gteacher` | Teachers of each course with when they last opened it | Last complete pass only. Deleted users and courses: at once |
+| `tscourse` | Time spent per course and report period: counts and medians (no user data) | Last complete pass only; deleted courses: at once |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

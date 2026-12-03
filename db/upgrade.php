@@ -408,5 +408,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120900, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121100) {
+        // Stage M1: datasets of the Needs grading, Teacher activity and Time spent reports.
+        $dbman = $DB->get_manager();
+        foreach (['sesday', 'sesstate', 'gwait', 'gteacher', 'tscourse'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121100, 'local', 'chronifycompliance');
+    }
+
     return true;
 }
