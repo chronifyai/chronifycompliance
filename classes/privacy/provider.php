@@ -56,6 +56,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_msgcourse', 'local_chronifycompliance_gwait', 'local_chronifycompliance_tscourse',
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
         'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
+        'local_chronifycompliance_acsum', 'local_chronifycompliance_acact',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
@@ -83,7 +84,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
         'local_chronifycompliance_template', 'local_chronifycompliance_cert', 'local_chronifycompliance_bissue',
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
-        'local_chronifycompliance_odue'];
+        'local_chronifycompliance_odue', 'local_chronifycompliance_aiact'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -233,6 +234,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'progress' => 'privacy:metadata:odue:progress',
             'lastaccess' => 'privacy:metadata:odue:lastaccess',
         ], 'privacy:metadata:odue');
+        $collection->add_database_table('local_chronifycompliance_aiact', [
+            'userid' => 'privacy:metadata:aiact:userid',
+            'courseid' => 'privacy:metadata:aiact:courseid',
+            'action' => 'privacy:metadata:aiact:action',
+            'provider' => 'privacy:metadata:aiact:provider',
+            'success' => 'privacy:metadata:aiact:success',
+            'tokens' => 'privacy:metadata:aiact:tokens',
+            'timecreated' => 'privacy:metadata:aiact:timecreated',
+        ], 'privacy:metadata:aiact');
         $collection->add_database_table('local_chronifycompliance_attlog', [
             'userid' => 'privacy:metadata:attlog:userid',
             'courseid' => 'privacy:metadata:attlog:courseid',
@@ -575,6 +585,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($DB->get_records('local_chronifycompliance_cert', ['userid' => $userid]) as $c) {
                     $data['certifications'][] = ['name' => $c->name, 'completed' => transform::datetime($c->timecompleted),
                         'expires' => transform::datetime($c->expires)];
+                }
+                $aiactions = $DB->get_records('local_chronifycompliance_aiact', ['userid' => $userid], 'timecreated');
+                foreach ($aiactions as $a) {
+                    $data['aiactions'][] = ['action' => $a->action, 'provider' => $a->provider,
+                        'succeeded' => transform::yesno($a->success), 'tokens' => (int) $a->tokens,
+                        'time' => transform::datetime($a->timecreated)];
                 }
                 foreach ($DB->get_records('local_chronifycompliance_odue', ['userid' => $userid]) as $o) {
                     $data['requiredtraining'][] = ['name' => $o->name, 'kind' => $o->kind, 'due' => transform::datetime($o->due),

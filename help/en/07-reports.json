@@ -3,6 +3,14 @@
  "title": "Reports",
  "subs": [
   [
+   "report-aiusage",
+   "AI usage"
+  ],
+  [
+   "report-accessibility",
+   "Accessibility"
+  ],
+  [
    "report-activeusers",
    "Active users"
   ],
@@ -239,6 +247,20 @@
   },
   {
    "p": "Every column of a table sorts: press its name; the arrow shows the sorted column and its direction. Reports read the plugin's own copy of your data, so they open in under a second on large sites. Data as of says when it was refreshed."
+  },
+  {
+   "h3": "AI usage",
+   "id": "report-aiusage"
+  },
+  {
+   "p": "How the AI features are used: actions per day, people, courses, tokens and what fails, with filters by provider and action. The report reads the AI actions Moodle™ records (Moodle™ 4.5 and later) and never reads prompts or answers. Tokens come from text actions that record them. The people figure shows how many accounts accepted the AI policy."
+  },
+  {
+   "h3": "Accessibility",
+   "id": "report-accessibility"
+  },
+  {
+   "p": "Results of the Accessibility toolkit (Brickfield) that ships with Moodle™: errors in course content by kind (form, image, layout, link, media, table, text), the courses with the most errors, and the activity types that fail most. Turn the toolkit on in Site administration, Advanced features, and let it check your courses; this report then shows its results the next night."
   },
   {
    "h3": "Active users",

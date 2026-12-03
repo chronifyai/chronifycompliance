@@ -441,5 +441,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121300, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121400) {
+        // Stage M4: datasets of the AI usage and Accessibility reports.
+        $dbman = $DB->get_manager();
+        foreach (['aiact', 'acsum', 'acact'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121400, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

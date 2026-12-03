@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0 (2026-12-03): AI usage and Accessibility (step M4)
+
+- AI usage, laid out exactly as its design board: AI actions per day, people, tokens and failed actions, by provider,
+  action and course, with the most common errors. Prompts and answers are never read. Shown on Moodle™ 4.5 and later.
+- Accessibility, laid out exactly as its design board: the Accessibility toolkit's errors by kind and by course, and
+  the activity types that fail most. Shown when the toolkit is installed, with a hint to turn it on when it is off.
+- New datasets: aiusage (one row per AI action) and accessibility (results per course and activity type, no user ids).
+
 ## 1.12.0 (2026-12-03): Course readiness and Grade distribution (step M3)
 
 - Course readiness, laid out exactly as its design board: courses starting in the next 30 days and running courses
