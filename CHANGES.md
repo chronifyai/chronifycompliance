@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.14.0 (2026-12-03): Time tracking (step N1)
+
+- Measured active time on every page: a small script counts the seconds a page is in front of someone who is using
+  it, and pauses after 60 seconds without a click, key press, scroll or playing video. Beats go to the plugin's
+  `beat.php` on the same site with a signed page token (no login session, so idle tabs never keep one alive).
+- A task every minute adds the beats up into daily totals per person, course, activity and kind of page, and into
+  sessions. A person gets at most 60 seconds a minute, so two open tabs are not counted twice.
+- Settings, Time tracking: Measure time spent (on), Measure administrators (off), Keep measured time (2 years).
+- A first visit message for each site administrator, with a line to add to the site policy.
+- Only seconds are kept: no page addresses, text or links. Privacy API with export, cleanup and retention.
+
 ## 1.13.1 (2026-12-03): Stage M measured and documented (step M5)
 
 - Help: a screenshot of the Required training page with what each part does.

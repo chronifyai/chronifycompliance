@@ -130,6 +130,25 @@ class cleanup extends \core\task\scheduled_task {
             );
         }
 
+        // Measured time past its retention, and of deleted users and courses.
+        $counts['time'] = \local_chronifycompliance\local\timetrack::cleanup();
+        $timetables = [
+            \local_chronifycompliance\local\timetrack::TABLE_DAY,
+            \local_chronifycompliance\local\timetrack::TABLE_SESSION,
+        ];
+        foreach ($timetables as $table) {
+            $counts['deletedusers_' . $table] = $this->delete(
+                $table,
+                "userid IN (SELECT u.id FROM {user} u WHERE u.deleted = 1)",
+                []
+            );
+        }
+        $counts['deletedcourses_time'] = $this->delete(
+            \local_chronifycompliance\local\timetrack::TABLE_DAY,
+            'courseid > 0 AND courseid NOT IN (SELECT c.id FROM {course} c)',
+            []
+        );
+
         // Health score snapshots older than two years.
         $counts['scoresnapshots'] = \local_chronifycompliance\score\health_score::delete_old();
 

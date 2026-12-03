@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/timetrack_notice
+
+    First visit message about time tracking, shown to each site administrator until they choose Got it.
+
+    Example context (json):
+    {
+        "dismissurl": "#", "sesskey": "x", "returnurl": "/local/chronifycompliance/index.php", "settingsurl": "#"
+    }
+}}
+<aside class="lcc-timenotice" role="status" data-region="time-notice">
+    <div class="lcc-timenotice-tag">{{#str}}timenotice:tag, local_chronifycompliance{{/str}}</div>
+    <h2 class="lcc-timenotice-title">{{#str}}timenotice:title, local_chronifycompliance{{/str}}</h2>
+    <p>{{#str}}timenotice:intro, local_chronifycompliance{{/str}}</p>
+    <ul>
+        <li>{{#str}}timenotice:pause, local_chronifycompliance{{/str}}</li>
+        <li>{{#str}}timenotice:kept, local_chronifycompliance{{/str}}</li>
+        <li>{{#str}}timenotice:who, local_chronifycompliance{{/str}}</li>
+        <li>{{#str}}timenotice:before, local_chronifycompliance{{/str}}</li>
+    </ul>
+    <div class="lcc-timenotice-policy">
+        <strong>{{#str}}timenotice:policy, local_chronifycompliance{{/str}}</strong><br>
+        <span id="lcc-timenotice-text">{{#str}}timenotice:policytext, local_chronifycompliance{{/str}}</span>
+    </div>
+    <form method="post" action="{{dismissurl}}" class="lcc-timenotice-actions">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="returnurl" value="{{returnurl}}">
+        <button type="submit" class="lcc-dbtn lcc-dbtn-strong lcc-timenotice-primary">{{#str}}timenotice:gotit, local_chronifycompliance{{/str}}</button>
+        <a class="lcc-dbtn lcc-dbtn-strong" href="{{settingsurl}}">{{#str}}timenotice:settings, local_chronifycompliance{{/str}}</a>
+        <button type="button" class="lcc-timenotice-copy" data-action="copytoclipboard" data-clipboard-target="#lcc-timenotice-text"
+            data-clipboard-success-message="{{#str}}timenotice:copied, local_chronifycompliance{{/str}}">{{#str}}timenotice:copy, local_chronifycompliance{{/str}}</button>
+    </form>
+</aside>
+{{#js}}
+require(['core/copy_to_clipboard']);
+(function() {
+    // Show the message under the screen's header, as on the design board.
+    var notice = document.querySelector('[data-region="time-notice"]');
+    var header = notice ? notice.parentNode.querySelector('header') : null;
+    if (header) {
+        header.after(notice);
+    }
+})();
+{{/js}}

@@ -72,6 +72,9 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `aiact` | Each AI action: who, course, action, provider, success, tokens and the error text of a failed action; never prompts or answers | Last complete pass only. Deleted users and courses: at once |
 | `acsum` | Accessibility toolkit results per course: activities, failing activities, errors by kind (no user data) | Last complete pass only; deleted courses: at once |
 | `acact` | Accessibility toolkit activities per course and type (no user data) | Last complete pass only; deleted courses: at once |
+| `timebeat` | Time tracking beats waiting to be added up: person, course, activity, kind of page, seconds | Emptied every minute; beats older than a day are deleted |
+| `timeday` | Active seconds per person, course, activity, kind of page and day | The time tracking retention setting (2 years by default). Deleted users and courses: at once |
+| `timesess` | Sessions: start, end and active seconds | The time tracking retention setting. Deleted users: at once |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

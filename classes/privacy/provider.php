@@ -84,7 +84,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
         'local_chronifycompliance_template', 'local_chronifycompliance_cert', 'local_chronifycompliance_bissue',
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
-        'local_chronifycompliance_odue', 'local_chronifycompliance_aiact'];
+        'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
+        'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -234,6 +235,26 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'progress' => 'privacy:metadata:odue:progress',
             'lastaccess' => 'privacy:metadata:odue:lastaccess',
         ], 'privacy:metadata:odue');
+        $collection->add_database_table('local_chronifycompliance_timebeat', [
+            'userid' => 'privacy:metadata:timebeat:userid',
+            'courseid' => 'privacy:metadata:timebeat:courseid',
+            'seconds' => 'privacy:metadata:timebeat:seconds',
+            'timecreated' => 'privacy:metadata:timebeat:timecreated',
+        ], 'privacy:metadata:timebeat');
+        $collection->add_database_table('local_chronifycompliance_timeday', [
+            'userid' => 'privacy:metadata:timeday:userid',
+            'courseid' => 'privacy:metadata:timeday:courseid',
+            'cmid' => 'privacy:metadata:timeday:cmid',
+            'kind' => 'privacy:metadata:timeday:kind',
+            'day' => 'privacy:metadata:timeday:day',
+            'seconds' => 'privacy:metadata:timeday:seconds',
+        ], 'privacy:metadata:timeday');
+        $collection->add_database_table('local_chronifycompliance_timesess', [
+            'userid' => 'privacy:metadata:timesess:userid',
+            'timestart' => 'privacy:metadata:timesess:timestart',
+            'timeend' => 'privacy:metadata:timesess:timeend',
+            'seconds' => 'privacy:metadata:timesess:seconds',
+        ], 'privacy:metadata:timesess');
         $collection->add_database_table('local_chronifycompliance_aiact', [
             'userid' => 'privacy:metadata:aiact:userid',
             'courseid' => 'privacy:metadata:aiact:courseid',
@@ -585,6 +606,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($DB->get_records('local_chronifycompliance_cert', ['userid' => $userid]) as $c) {
                     $data['certifications'][] = ['name' => $c->name, 'completed' => transform::datetime($c->timecompleted),
                         'expires' => transform::datetime($c->expires)];
+                }
+                $days = $DB->get_records('local_chronifycompliance_timeday', ['userid' => $userid], 'day, courseid, cmid');
+                foreach ($days as $t) {
+                    $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
+                        'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_timesess', ['userid' => $userid], 'timestart') as $t) {
+                    $data['sessions'][] = ['start' => transform::datetime($t->timestart), 'end' => transform::datetime($t->timeend),
+                        'activeseconds' => (int) $t->seconds];
                 }
                 $aiactions = $DB->get_records('local_chronifycompliance_aiact', ['userid' => $userid], 'timecreated');
                 foreach ($aiactions as $a) {

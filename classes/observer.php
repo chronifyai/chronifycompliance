@@ -89,6 +89,7 @@ class observer {
                 $dataset->delete_course($courseid);
             }
             $DB->delete_records('local_chronifycompliance_fixplan', ['courseid' => $courseid]);
+            \local_chronifycompliance\local\timetrack::delete_course($courseid);
         });
     }
 
@@ -107,6 +108,7 @@ class observer {
                 $dataset->delete_user($userid);
             }
             $DB->delete_records(\local_chronifycompliance\report\template_store::TABLE, ['userid' => $userid]);
+            \local_chronifycompliance\local\timetrack::delete_user($userid);
         });
     }
 }
