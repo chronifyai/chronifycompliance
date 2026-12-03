@@ -28,6 +28,15 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `scormfact` | Learners and outcomes per SCORM activity (no user data) | Last complete pass only; deleted courses: at once |
 | `progress` | Progress, last access and risk score per learner and course | Last complete pass only (refreshed nightly). Deleted users and courses: at once |
 | `people` | Account created, last access and number of courses per account | Last complete pass only. Deleted users: at once |
+| `asub` | Latest submission per learner and assignment: when, late or not, when graded and by whom | Last complete pass only (refreshed nightly). Deleted users and courses: at once |
+| `aitem` | One row per assignment with the teacher who grades it most | Last complete pass only. Deleted courses: at once; deleted teachers no longer named |
+| `gfact` | Final course grade per learner as a percentage, and whether it meets the grade to pass | Last complete pass only. Deleted users and courses: at once |
+| `gcourse` | Final grade figures per course and report period (no user data) | Last complete pass only; deleted courses: at once |
+| `qatt` | Finished quiz attempts: score, passed, when and how long | Last complete pass only. Deleted users and courses: at once |
+| `qitem` | One row per quiz (no user data) | Last complete pass only; deleted courses: at once |
+| `qques` | Attempts and right answers per quiz and question (no user data) | Last complete pass only; deleted courses: at once |
+| `qbq` | Questions with their type, category, whether a quiz uses them and when last answered (no user data) | Last complete pass only |
+| `qbcat` | Question categories (no user data) | Last complete pass only |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

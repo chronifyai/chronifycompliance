@@ -48,7 +48,9 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_refresh', 'local_chronifycompliance_siteday', 'local_chronifycompliance_scormev',
         'local_chronifycompliance_score', 'local_chronifycompliance_fwresult', 'local_chronifycompliance_enrolfact',
         'local_chronifycompliance_filefact', 'local_chronifycompliance_pluginfact', 'local_chronifycompliance_scormfact',
-        'local_chronifycompliance_taskday', 'local_chronifycompliance_datasum',
+        'local_chronifycompliance_taskday', 'local_chronifycompliance_datasum', 'local_chronifycompliance_qitem',
+        'local_chronifycompliance_gcourse',
+        'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
@@ -62,7 +64,13 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
     ];
     /** @var string[] Data layer tables about a learner's own activity, keyed by user id and course id. */
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
-        'local_chronifycompliance_progress'];
+        'local_chronifycompliance_progress', 'local_chronifycompliance_asub', 'local_chronifycompliance_gfact',
+        'local_chronifycompliance_qatt'];
+    /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
+    private const STAFF_TABLES = [
+        'local_chronifycompliance_asub' => ['graderid'],
+        'local_chronifycompliance_aitem' => ['teacherid'],
+    ];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
         'local_chronifycompliance_template'];
@@ -145,6 +153,31 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'lastaccess' => 'privacy:metadata:progress:lastaccess',
             'risk' => 'privacy:metadata:progress:risk',
         ], 'privacy:metadata:progress');
+        $collection->add_database_table('local_chronifycompliance_asub', [
+            'userid' => 'privacy:metadata:asub:userid',
+            'courseid' => 'privacy:metadata:asub:courseid',
+            'timesubmitted' => 'privacy:metadata:asub:timesubmitted',
+            'late' => 'privacy:metadata:asub:late',
+            'timegraded' => 'privacy:metadata:asub:timegraded',
+            'graderid' => 'privacy:metadata:asub:graderid',
+        ], 'privacy:metadata:asub');
+        $collection->add_database_table('local_chronifycompliance_aitem', [
+            'teacherid' => 'privacy:metadata:aitem:teacherid',
+        ], 'privacy:metadata:aitem');
+        $collection->add_database_table('local_chronifycompliance_gfact', [
+            'userid' => 'privacy:metadata:gfact:userid',
+            'courseid' => 'privacy:metadata:gfact:courseid',
+            'percent' => 'privacy:metadata:gfact:percent',
+            'passed' => 'privacy:metadata:gfact:passed',
+        ], 'privacy:metadata:gfact');
+        $collection->add_database_table('local_chronifycompliance_qatt', [
+            'userid' => 'privacy:metadata:qatt:userid',
+            'courseid' => 'privacy:metadata:qatt:courseid',
+            'score' => 'privacy:metadata:qatt:score',
+            'passed' => 'privacy:metadata:qatt:passed',
+            'timefinish' => 'privacy:metadata:qatt:timefinish',
+            'duration' => 'privacy:metadata:qatt:duration',
+        ], 'privacy:metadata:qatt');
         $collection->add_database_table('local_chronifycompliance_people', [
             'userid' => 'privacy:metadata:people:userid',
             'timecreated' => 'privacy:metadata:people:timecreated',
@@ -240,6 +273,17 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 $system = $system || $DB->record_exists($table, [$field => $userid, 'courseid' => SITEID]);
             }
         }
+        foreach (self::STAFF_TABLES as $table => $fields) {
+            foreach ($fields as $field) {
+                $contextlist->add_from_sql(
+                    "SELECT ctx.id
+                       FROM {{$table}} t
+                       JOIN {context} ctx ON ctx.instanceid = t.courseid AND ctx.contextlevel = :level
+                      WHERE t.{$field} = :userid",
+                    ['userid' => $userid, 'level' => CONTEXT_COURSE]
+                );
+            }
+        }
         foreach (self::SITE_TABLES as $table => $fields) {
             foreach ($fields as $field) {
                 $system = $system || $DB->record_exists($table, [$field => $userid]);
@@ -276,6 +320,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             return;
         }
         foreach (self::COURSE_TABLES as $table => $fields) {
+            foreach ($fields as $field) {
+                $userlist->add_from_sql(
+                    $field,
+                    "SELECT {$field} FROM {{$table}} WHERE courseid = :courseid AND {$field} > 0",
+                    ['courseid' => $courseid]
+                );
+            }
+        }
+        foreach (self::STAFF_TABLES as $table => $fields) {
             foreach ($fields as $field) {
                 $userlist->add_from_sql(
                     $field,
@@ -321,7 +374,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
-                'templates' => [], 'expertrequests' => [],
+                'templates' => [], 'expertrequests' => [], 'submissions' => [], 'finalgrade' => [],
+                'quizattempts' => [], 'gradedbyyou' => [],
             ];
 
             $days = $DB->get_records(
@@ -357,6 +411,36 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     'lastaccess' => $p->lastaccess ? transform::datetime($p->lastaccess) : null,
                     'risk' => $p->risk === null ? null : (int) $p->risk,
                 ];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_asub', ['userid' => $userid, 'courseid' => $courseid]) as $sub) {
+                $data['submissions'][] = [
+                    'assignment' => (int) $sub->cmid,
+                    'timesubmitted' => transform::datetime($sub->timesubmitted),
+                    'late' => transform::yesno($sub->late),
+                    'timegraded' => $sub->timegraded ? transform::datetime($sub->timegraded) : null,
+                ];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_gfact', ['userid' => $userid, 'courseid' => $courseid]) as $g) {
+                $data['finalgrade'] = ['percent' => (float) $g->percent, 'passed' => transform::yesno($g->passed)];
+            }
+            foreach ($DB->get_records('local_chronifycompliance_qatt', ['userid' => $userid, 'courseid' => $courseid]) as $a) {
+                $data['quizattempts'][] = [
+                    'quiz' => (int) $a->cmid,
+                    'attempt' => (int) $a->attempt,
+                    'score' => (float) $a->score,
+                    'passed' => transform::yesno($a->passed),
+                    'timefinish' => transform::datetime($a->timefinish),
+                    'duration' => (int) $a->duration,
+                ];
+            }
+            foreach (self::STAFF_TABLES as $table => $fields) {
+                foreach ($fields as $field) {
+                    $count = $DB->count_records($table, [$field => $userid, 'courseid' => $courseid]);
+                    if ($count) {
+                        $data['gradedbyyou'][] = ['records' => substr($table, strlen('local_chronifycompliance_')),
+                            'count' => $count];
+                    }
+                }
             }
             if ($context->contextlevel == CONTEXT_SYSTEM) {
                 $people = $DB->get_records(
@@ -573,6 +657,18 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
                     $DB->delete_records_select($table, "userid {$insql}", $inparams);
                 }
+            }
+        }
+        foreach (self::STAFF_TABLES as $table => $fields) {
+            foreach ($fields as $field) {
+                $where = "{$field} > 0 AND courseid = :courseid";
+                $params = ['courseid' => $courseid];
+                if ($userids !== null) {
+                    [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+                    $where .= " AND {$field} {$insql}";
+                    $params += $inparams;
+                }
+                $DB->set_field_select($table, $field, 0, $where, $params);
             }
         }
         $tables = self::COURSE_TABLES + ($includesite ? self::SITE_TABLES : []);

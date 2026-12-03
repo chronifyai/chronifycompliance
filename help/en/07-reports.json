@@ -7,6 +7,10 @@
    "Active users"
   ],
   [
+   "report-assignments",
+   "Assignments"
+  ],
+  [
    "report-completionrates",
    "Completion rates"
   ],
@@ -23,6 +27,10 @@
    "Enrolment health"
   ],
   [
+   "report-grades",
+   "Grades"
+  ],
+  [
    "report-inactivecourses",
    "Inactive courses"
   ],
@@ -33,6 +41,14 @@
   [
    "report-pluginusage",
    "Plugin usage"
+  ],
+  [
+   "report-questionbank",
+   "Question bank"
+  ],
+  [
+   "report-quizzes",
+   "Quizzes"
   ],
   [
    "report-scormoverview",
@@ -112,7 +128,7 @@
    ]
   },
   {
-   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security)."
+   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security, Assessment)."
   },
   {
    "p": "Each report has Reports in its breadcrumb to go back to the catalog, a star to pin it, and a Report menu to jump straight to another report, pinned reports first."
@@ -331,6 +347,34 @@
      "One row per person, with courses, account created, last access, days since access and status."
     ]
    ]
+  },
+  {
+   "h3": "Assignments",
+   "id": "report-assignments"
+  },
+  {
+   "p": "Shows what is waiting to be graded and for how long, how many days each teacher takes to grade, and the share of submissions that came in after the due date. Choose a course or category, or one teacher. The table lists each assignment with what is waiting, the oldest waiting submission, the share that came in late in the period and the teacher who grades it most. Only the latest submission of each learner counts."
+  },
+  {
+   "h3": "Grades",
+   "id": "report-grades"
+  },
+  {
+   "p": "Shows the final course grades changed in the period: the average, the share that meets the grade to pass (half the course total when a course sets none), and how the grades spread. A course grades much higher when it averages over 92%, and much lower under 55%, once it has at least 5 graded learners. The table gives each course its graded learners, average, median and pass rate."
+  },
+  {
+   "h3": "Question bank",
+   "id": "report-questionbank"
+  },
+  {
+   "p": "Shows every question in the question banks with its type, and the questions no quiz uses, directly or through a random question from their category. Hidden questions are counted too: Moodle™ keeps them for old attempts. The table lists each question category with its questions, those not used, when a learner last answered one and when one was last edited."
+  },
+  {
+   "h3": "Quizzes",
+   "id": "report-quizzes"
+  },
+  {
+   "p": "Shows finished quiz attempts in the period (previews are left out): the average score, the share of learners who passed at their first attempt, attempts per learner and how many attempts learners needed to pass. A quiz without a grade to pass counts 50% as a pass. The questions most people get wrong are those answered right least often, among questions with at least 20 attempts."
   },
   {
    "h3": "Filter templates",

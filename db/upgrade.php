@@ -350,5 +350,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120300, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026120600) {
+        // Stage K1: datasets of the Assignments, Grades, Quizzes and Question bank reports.
+        $dbman = $DB->get_manager();
+        foreach (['asub', 'aitem', 'gfact', 'gcourse', 'qatt', 'qitem', 'qques', 'qbq', 'qbcat'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026120600, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

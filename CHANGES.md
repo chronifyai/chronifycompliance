@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0 (2026-12-02): assessment reports (step K1)
+
+- Four new reports, each laid out exactly as its design board, tagged Assessment in the catalog:
+  - Assignments: what is waiting to be graded and for how long, median time to grade by teacher, and submissions
+    that came in late. Filter by course or category and teacher.
+  - Grades: average final grade, pass rate, the spread of final grades with the pass mark, and courses grading much
+    higher (over 92%) or much lower (under 55%).
+  - Quizzes: attempts, average score, passed at the first attempt, attempts per learner, the questions most people get
+    wrong (at least 20 attempts) and attempts needed to pass. Filter by course or category and quiz.
+  - Question bank: questions by type, questions no quiz uses (directly or through a random question), categories and
+    hidden questions. Filter by course or category and question type.
+- Four new nightly snapshot datasets (assignments, grades, quizzes, questionbank) read by refresh tasks in batches;
+  the pages read only the plugin's own tables. Nine new tables, with Privacy API entries, retention rules and cleanup.
+- `dev/seed-assessment.php` adds assessment data to a test site.
+
 ## 1.5.1 (2026-12-02): designed report pages (step K0)
 
 - A report page that follows its design board exactly: breadcrumb and headline sentence, period and dropdown filters,

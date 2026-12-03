@@ -147,4 +147,51 @@ abstract class designed_report extends base_report {
         $a = self::number(round((float) $value, $decimals), $decimals);
         return get_string('design:unit:' . $unit . ((float) $value == 1.0 ? '' : 's'), 'local_chronifycompliance', $a);
     }
+
+    /**
+     * Median of an expression over the rows of a query, read with two small queries (no median function is portable).
+     *
+     * @param string $expr SQL of the value.
+     * @param string $from FROM and WHERE of the query.
+     * @param array $params
+     * @return float|null Null when there are no rows.
+     */
+    protected static function median(string $expr, string $from, array $params): ?float {
+        global $DB;
+        $n = (int) $DB->count_records_sql("SELECT COUNT(1) {$from}", $params);
+        if (!$n) {
+            return null;
+        }
+        $rs = $DB->get_recordset_sql("SELECT {$expr} AS v {$from} ORDER BY {$expr}", $params, intdiv($n - 1, 2), 2 - $n % 2);
+        $values = [];
+        foreach ($rs as $r) {
+            $values[] = (float) $r->v;
+        }
+        $rs->close();
+        return $values ? array_sum($values) / count($values) : null;
+    }
+
+    /**
+     * Name of a person for charts and tables.
+     *
+     * @param \stdClass|null $user With the name fields.
+     * @return string
+     */
+    protected static function person_name(?\stdClass $user): string {
+        if (!$user) {
+            return '';
+        }
+        return fullname((object) ['firstname' => $user->firstname ?? '', 'lastname' => $user->lastname ?? '',
+            'firstnamephonetic' => '', 'lastnamephonetic' => '', 'middlename' => '', 'alternatename' => '']);
+    }
+
+    /**
+     * Course name for tables, as plain text.
+     *
+     * @param string|null $name
+     * @return string
+     */
+    protected static function course_text(?string $name): string {
+        return $name === null ? '' : format_string($name, true, ['context' => \context_system::instance()]);
+    }
 }

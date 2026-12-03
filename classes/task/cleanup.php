@@ -116,7 +116,9 @@ class cleanup extends \core\task\scheduled_task {
         $counts['fixlogs'] = $this->delete('local_chronifycompliance_fixlog', 'timecreated < :old', ['old' => $fixold]);
 
         // Learner activity of users Moodle has deleted (normally removed when the user is deleted).
-        foreach (['local_chronifycompliance_actday', 'local_chronifycompliance_compl'] as $table) {
+        $activity = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl', 'local_chronifycompliance_asub',
+            'local_chronifycompliance_gfact', 'local_chronifycompliance_qatt'];
+        foreach ($activity as $table) {
             $counts['deletedusers_' . $table] = $this->delete(
                 $table,
                 "userid IN (SELECT u.id FROM {user} u WHERE u.deleted = 1)",

@@ -39,6 +39,8 @@ abstract class base_report {
     public const TAG_SITE = 'site';
     /** @var string Tile tag: sign ins and security. */
     public const TAG_SECURITY = 'security';
+    /** @var string Tile tag: assignments, grades, quizzes and questions. */
+    public const TAG_ASSESSMENT = 'assessment';
 
     /** @var string Column type: whole number. */
     public const INT = 'int';
