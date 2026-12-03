@@ -4827,11 +4827,13 @@ a.lcd-tile:focus {
     color: var(--lcc-ink);
     text-decoration: underline;
 }
+
 @media (max-width: 899.98px) {
     .lcc-ovpanels {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
 @media (max-width: 799.98px) {
     .lcc-ovpanels {
         padding: 18px 16px 4px;
