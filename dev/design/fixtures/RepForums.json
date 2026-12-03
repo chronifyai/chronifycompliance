@@ -1,0 +1,152 @@
+{
+ "board": "RepForums",
+ "tag": "ENGAGEMENT",
+ "name": "Forums",
+ "headline": "48 posts have had no reply for more than 3 days",
+ "description": "Busy forums, posts with no reply, and how long replies take.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Forum type",
+   "value": "All forums"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Posts",
+   "value": "3,820",
+   "sub": "&#9650; UP 8%",
+   "tone": "info"
+  },
+  {
+   "label": "Discussions started",
+   "value": "640",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "No reply after 3 days",
+   "value": "48",
+   "sub": "&#9650; UP FROM 31",
+   "tone": "crit"
+  },
+  {
+   "label": "Median time to first reply",
+   "value": "6 hours",
+   "sub": "",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Posts per day",
+     "sub": "Every forum",
+     "note": "",
+     "chart": {
+      "type": "line",
+      "values": [
+       92,
+       120,
+       110,
+       140,
+       38,
+       30,
+       130,
+       150,
+       160,
+       125,
+       140,
+       42,
+       36,
+       145,
+       170,
+       150,
+       165,
+       130,
+       40,
+       34,
+       155,
+       160,
+       175,
+       140,
+       150,
+       45,
+       38,
+       160,
+       170,
+       182
+      ],
+      "labels": [
+       "NOV 03",
+       "NOV 10",
+       "NOV 17",
+       "NOV 24",
+       "DEC 01"
+      ],
+      "height": 180
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Forum",
+   "Course",
+   "Posts ",
+   "No reply ",
+   "Median reply ",
+   "Last post "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Questions for the tutor</a>",
+    "Leadership Foundations",
+    "410",
+    "14",
+    "19 hours",
+    "2 hours ago"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Ask the trainer</a>",
+    "Excel for Analysts",
+    "388",
+    "11",
+    "9 hours",
+    "Today"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Course discussion</a>",
+    "Safeguarding 2026",
+    "620",
+    "6",
+    "4 hours",
+    "Today"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Introduce yourself</a>",
+    "New Starter Induction",
+    "940",
+    "2",
+    "1 hour",
+    "Today"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Announcements</a>",
+    "Code of Conduct 2026",
+    "24",
+    "0",
+    "",
+    "Mon"
+   ]
+  ],
+  "sortcol": 3
+ }
+}

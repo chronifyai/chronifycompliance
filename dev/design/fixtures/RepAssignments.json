@@ -1,0 +1,180 @@
+{
+ "board": "RepAssignments",
+ "tag": "ASSESSMENT",
+ "name": "Assignments",
+ "headline": "212 submissions are waiting to be graded, 38 for more than 7 days",
+ "description": "What is waiting to be graded, how fast teachers grade, and which assignments come in late.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Teacher",
+   "value": "All teachers"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Waiting to be graded",
+   "value": "212",
+   "sub": "&#9650; UP 9% ON THE PERIOD BEFORE",
+   "tone": "crit"
+  },
+  {
+   "label": "Waiting more than 7 days",
+   "value": "38",
+   "sub": "18% OF WAITING",
+   "tone": "crit"
+  },
+  {
+   "label": "Median time to grade",
+   "value": "2.4 days",
+   "sub": "&#9660; DOWN FROM 3.1 DAYS",
+   "tone": "ok"
+  },
+  {
+   "label": "Submitted late",
+   "value": "14%",
+   "sub": "OF 3,180 SUBMISSIONS",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Waiting, by age",
+     "sub": "Submissions not graded yet, by days since they came in",
+     "note": "12 submissions have waited more than two weeks",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "0 to 2 days",
+        104,
+        "104",
+        "accent"
+       ],
+       [
+        "3 to 7 days",
+        70,
+        "70",
+        "ink"
+       ],
+       [
+        "8 to 14 days",
+        26,
+        "26",
+        "warn"
+       ],
+       [
+        "15 days or more",
+        12,
+        "12",
+        "crit"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Time to grade, by teacher",
+     "sub": "Median days from submission to grade",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Maria Lopez",
+        0.9,
+        "0.9 d",
+        "accent"
+       ],
+       [
+        "Daniel Okafor",
+        1.8,
+        "1.8 d",
+        "ink"
+       ],
+       [
+        "Priya Nair",
+        2.6,
+        "2.6 d",
+        "ink"
+       ],
+       [
+        "Tom Becker",
+        4.2,
+        "4.2 d",
+        "warn"
+       ],
+       [
+        "Chen Wei",
+        6.8,
+        "6.8 d",
+        "crit"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Assignment",
+   "Course",
+   "Waiting ",
+   "Oldest ",
+   "Late ",
+   "Teacher"
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Case study 2</a>",
+    "Leadership Foundations",
+    "34",
+    "16 days",
+    "22%",
+    "Chen Wei"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Final essay</a>",
+    "Code of Conduct 2026",
+    "28",
+    "9 days",
+    "8%",
+    "Tom Becker"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Risk assessment upload</a>",
+    "Fire safety refresher",
+    "21",
+    "6 days",
+    "31%",
+    "Priya Nair"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Reflection log</a>",
+    "New Starter Induction",
+    "17",
+    "3 days",
+    "5%",
+    "Maria Lopez"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Spreadsheet task</a>",
+    "Excel for Analysts",
+    "12",
+    "2 days",
+    "12%",
+    "Daniel Okafor"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

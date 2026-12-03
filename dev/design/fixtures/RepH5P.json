@@ -1,0 +1,179 @@
+{
+ "board": "RepH5P",
+ "tag": "ENGAGEMENT",
+ "name": "H5P content",
+ "headline": "Learners finish 58% of the H5P content they open",
+ "description": "What share of learners opens and finishes each H5P activity, and how they score.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Content type",
+   "value": "All types"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "H5P activities",
+   "value": "214",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Opened by",
+   "value": "6,420",
+   "sub": "PEOPLE",
+   "tone": "info"
+  },
+  {
+   "label": "Finished",
+   "value": "58%",
+   "sub": "&#9660; DOWN 3 POINTS",
+   "tone": "warn"
+  },
+  {
+   "label": "Average score",
+   "value": "81%",
+   "sub": "",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Finished, by content type",
+     "sub": "Share of learners who finished what they opened",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 150,
+      "rows": [
+       [
+        "Interactive video",
+        41,
+        "41%",
+        "warn"
+       ],
+       [
+        "Course presentation",
+        52,
+        "52%",
+        "ink"
+       ],
+       [
+        "Branching scenario",
+        63,
+        "63%",
+        "ink"
+       ],
+       [
+        "Question set",
+        74,
+        "74%",
+        "ink"
+       ],
+       [
+        "Drag and drop",
+        86,
+        "86%",
+        "accent"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Opened and finished",
+     "sub": "Learners per week",
+     "note": "",
+     "chart": {
+      "type": "columns",
+      "height": 170,
+      "cols": [
+       [
+        "OCT 27",
+        1180,
+        "ink"
+       ],
+       [
+        "NOV 03",
+        1240,
+        "ink"
+       ],
+       [
+        "NOV 10",
+        1310,
+        "ink"
+       ],
+       [
+        "NOV 17",
+        1290,
+        "ink"
+       ],
+       [
+        "NOV 24",
+        1420,
+        "ink"
+       ],
+       [
+        "DEC 01",
+        1380,
+        "accent"
+       ]
+      ],
+      "marker": null
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Activity",
+   "Course",
+   "Type",
+   "Opened ",
+   "Finished ",
+   "Average score "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Welcome tour</a>",
+    "New Starter Induction",
+    "Interactive video",
+    "1,120",
+    "34%",
+    ""
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Spot the hazard</a>",
+    "Fire safety refresher",
+    "Branching scenario",
+    "980",
+    "66%",
+    "78%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Lawful bases</a>",
+    "Data protection basics",
+    "Question set",
+    "2,210",
+    "71%",
+    "74%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Sort the records</a>",
+    "Data protection basics",
+    "Drag and drop",
+    "1,870",
+    "88%",
+    "92%"
+   ]
+  ],
+  "sortcol": 4
+ }
+}

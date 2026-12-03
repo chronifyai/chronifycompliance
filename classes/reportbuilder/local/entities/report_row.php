@@ -97,6 +97,10 @@ class report_row extends base {
     public static function format($value, string $type, ?\stdClass $row = null, array $def = []): string {
         $download = optional_param('download', '', PARAM_ALPHA) !== '';
         $component = 'local_chronifycompliance';
+        if (isset($def['format']) && is_callable($def['format'])) {
+            // Designed reports format some columns themselves, as plain text.
+            return s((string) ($def['format'])($value, $row));
+        }
         if ($type === base_report::PERSON) {
             $name = fullname((object) ['firstname' => $row->firstname ?? '', 'lastname' => $row->lastname ?? '',
                 'firstnamephonetic' => '', 'lastnamephonetic' => '', 'middlename' => '', 'alternatename' => '']);

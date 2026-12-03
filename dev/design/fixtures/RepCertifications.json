@@ -1,0 +1,168 @@
+{
+ "board": "RepCertifications",
+ "tag": "LEARNERS",
+ "name": "Certifications and renewals",
+ "headline": "86 certifications expire in the next 30 days, and 41 have lapsed",
+ "description": "Whose completion or certificate expires soon, and who has already lapsed. Expiry comes from course completion dates and the renewal period you set, or from certificates when a certificate plugin is installed.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Certification",
+   "value": "All certifications"
+  },
+  {
+   "label": "Profile field",
+   "value": "Department: All"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Valid",
+   "value": "3,204",
+   "sub": "91% OF THOSE REQUIRED",
+   "tone": "ok"
+  },
+  {
+   "label": "Expire in 30 days",
+   "value": "86",
+   "sub": "REMIND THEM NOW",
+   "tone": "warn"
+  },
+  {
+   "label": "Expire in 90 days",
+   "value": "240",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Lapsed",
+   "value": "41",
+   "sub": "NOT RENEWED",
+   "tone": "crit"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Expiring by month",
+     "sub": "Certifications that expire in each of the next 12 months",
+     "note": "May and September are busy: annual training was rolled out then",
+     "chart": {
+      "type": "columns",
+      "height": 180,
+      "cols": [
+       [
+        "JAN",
+        86,
+        "warn"
+       ],
+       [
+        "FEB",
+        154,
+        "ink"
+       ],
+       [
+        "MAR",
+        98,
+        "ink"
+       ],
+       [
+        "APR",
+        120,
+        "ink"
+       ],
+       [
+        "MAY",
+        310,
+        "accent"
+       ],
+       [
+        "JUN",
+        140,
+        "ink"
+       ],
+       [
+        "JUL",
+        92,
+        "ink"
+       ],
+       [
+        "AUG",
+        88,
+        "ink"
+       ],
+       [
+        "SEP",
+        260,
+        "accent"
+       ],
+       [
+        "OCT",
+        110,
+        "ink"
+       ],
+       [
+        "NOV",
+        70,
+        "ink"
+       ],
+       [
+        "DEC",
+        64,
+        "ink"
+       ]
+      ],
+      "marker": null
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Person",
+   "Certification",
+   "Completed ",
+   "Expires ",
+   "Department",
+   "Status"
+  ],
+  "rows": [
+   [
+    "Aisha Rahman",
+    "Safeguarding 2026",
+    "12 Dec 2025",
+    "12 Dec 2026",
+    "Care",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">9 DAYS LEFT</span>"
+   ],
+   [
+    "Lucas Martin",
+    "Fire safety refresher",
+    "28 Nov 2025",
+    "28 Nov 2026",
+    "Facilities",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#C2300F\">LAPSED</span>"
+   ],
+   [
+    "Sofia Rossi",
+    "Data protection basics",
+    "3 Jan 2026",
+    "3 Jan 2027",
+    "Sales",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">31 DAYS LEFT</span>"
+   ],
+   [
+    "Chen Wei",
+    "Code of Conduct 2026",
+    "14 Feb 2026",
+    "14 Feb 2027",
+    "Finance",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#2F6B00\">VALID</span>"
+   ]
+  ],
+  "sortcol": 3
+ }
+}

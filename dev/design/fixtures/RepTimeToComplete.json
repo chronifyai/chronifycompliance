@@ -1,0 +1,168 @@
+{
+ "board": "RepTimeToComplete",
+ "tag": "LEARNERS",
+ "name": "Time to complete",
+ "headline": "Courses take a median of 12 days from enrolment to completion",
+ "description": "How long a course takes from enrolment to completion, and how that compares with the time each course expects.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Expected time",
+   "value": "From course end date"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Median time to complete",
+   "value": "12 days",
+   "sub": "&#9660; DOWN FROM 14 DAYS",
+   "tone": "ok"
+  },
+  {
+   "label": "Quickest course",
+   "value": "2 days",
+   "sub": "FIRE SAFETY REFRESHER",
+   "tone": "info"
+  },
+  {
+   "label": "Slowest course",
+   "value": "41 days",
+   "sub": "LEADERSHIP FOUNDATIONS",
+   "tone": "warn"
+  },
+  {
+   "label": "Finished in the expected time",
+   "value": "68%",
+   "sub": "OF 4,860 COMPLETIONS",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Time to complete, by course",
+     "sub": "Days from enrolment to completion",
+     "note": "Leadership Foundations usually takes longer than its 60 days",
+     "chart": {
+      "type": "ranges",
+      "rows": [
+       [
+        "Fire safety refresher",
+        1,
+        2,
+        4,
+        30,
+        "2 DAYS"
+       ],
+       [
+        "Code of Conduct 2026",
+        2,
+        5,
+        9,
+        30,
+        "5 DAYS"
+       ],
+       [
+        "Safeguarding 2026",
+        4,
+        9,
+        18,
+        30,
+        "9 DAYS"
+       ],
+       [
+        "Data protection basics",
+        5,
+        12,
+        24,
+        30,
+        "12 DAYS"
+       ],
+       [
+        "Excel for Analysts",
+        9,
+        21,
+        40,
+        60,
+        "21 DAYS"
+       ],
+       [
+        "Leadership Foundations",
+        18,
+        41,
+        64,
+        60,
+        "41 DAYS"
+       ]
+      ],
+      "scale": 70,
+      "ticks": [
+       "0",
+       "14",
+       "28",
+       "42",
+       "56",
+       "70 DAYS"
+      ],
+      "legend": [
+       "Middle half of learners",
+       "Median",
+       "Expected time"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Completions ",
+   "Median ",
+   "Middle half ",
+   "In expected time "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "186",
+    "41 days",
+    "18 to 64 days",
+    "42%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "412",
+    "21 days",
+    "9 to 40 days",
+    "71%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Compliance",
+    "2,310",
+    "12 days",
+    "5 to 24 days",
+    "83%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Compliance",
+    "1,204",
+    "9 days",
+    "4 to 18 days",
+    "90%"
+   ]
+  ],
+  "sortcol": 3
+ }
+}

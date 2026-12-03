@@ -1,0 +1,150 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_chronifycompliance\report;
+
+/**
+ * A report laid out exactly as its design board (dev/design/boards): headline sentence, period and dropdown filters,
+ * four numbers, one or two rows of cards with the board's charts, and a sortable table with pages. The page is drawn
+ * by the template local_chronifycompliance/report_designed from get_view(); the table and its exports come from
+ * get_table() like every other report.
+ *
+ * @package    local_chronifycompliance
+ * @copyright  2026 Sebale {@link https://sebale.net}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+abstract class designed_report extends base_report {
+    /**
+     * Name of the design board this report is built from, for the design check (dev/design-check.py).
+     *
+     * @return string For example RepAssignments.
+     */
+    abstract public function get_board(): string;
+
+    /**
+     * The four numbers under the filters.
+     *
+     * @param filters $filters
+     * @return array[] Each: label, value, sub (small line under the value, may be empty), tone (info, ok, warn, crit).
+     */
+    abstract public function get_numbers(filters $filters): array;
+
+    /**
+     * Rows of cards between the numbers and the table.
+     *
+     * @param filters $filters
+     * @return array[] Each row: ratio (CSS grid columns for two cards, null for one) and cards; each card: title, sub,
+     *     note and chart (one of the design::* charts).
+     */
+    abstract public function get_cards(filters $filters): array;
+
+    /**
+     * The dropdown filters after the period.
+     *
+     * @param filters $filters
+     * @return array[] Each: name (x[name] in the address), label, options (value, label).
+     */
+    public function get_selects(filters $filters): array {
+        return [];
+    }
+
+    /**
+     * Whether the report has the period control.
+     *
+     * @return bool
+     */
+    public function has_period(): bool {
+        return true;
+    }
+
+    /**
+     * The four numbers as headlines, for the catalog and the summaries.
+     *
+     * @param filters $filters
+     * @return array[]
+     */
+    public function get_headlines(filters $filters): array {
+        return array_map(fn($n) => ['label' => $n['label'], 'value' => $n['value']], $this->get_numbers($filters));
+    }
+
+    /**
+     * Designed reports draw their own charts.
+     *
+     * @param filters $filters
+     * @return \core\chart_base|null
+     */
+    public function get_chart(filters $filters): ?\core\chart_base {
+        return null;
+    }
+
+    /**
+     * The first chart of the cards as the tile chart in the catalog: a line, bars or a stack.
+     *
+     * @param filters $filters
+     * @return array|null ['type' => line, bar or stack, 'values' => float[]]
+     */
+    public function get_tile_chart(filters $filters): ?array {
+        foreach ($this->get_cards($filters) as $row) {
+            foreach ($row['cards'] as $card) {
+                $chart = $card['chart'] ?? [];
+                if (!empty($chart['line'])) {
+                    return ['type' => 'line', 'values' => $chart['line']['values']];
+                }
+                if (!empty($chart['columns'])) {
+                    return ['type' => 'bar', 'values' => array_column($chart['columns']['cols'], 'raw')];
+                }
+                if (!empty($chart['hbars'])) {
+                    return ['type' => 'bar', 'values' => array_column($chart['hbars']['rows'], 'raw')];
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Filters offered, for the summaries and templates: the period when the report has one.
+     *
+     * @return string[]
+     */
+    public function get_filters(): array {
+        return $this->has_period() ? ['period'] : [];
+    }
+
+    /**
+     * Value of a report specific filter.
+     *
+     * @param filters $filters
+     * @param string $name
+     * @param string $default
+     * @return string
+     */
+    protected static function extra(filters $filters, string $name, string $default = ''): string {
+        return (string) ($filters->extra[$name] ?? $default);
+    }
+
+    /**
+     * Number with a unit, for example 16 days.
+     *
+     * @param int|float $value
+     * @param string $unit day, hour or minute.
+     * @param int $decimals
+     * @return string
+     */
+    public static function amount($value, string $unit, int $decimals = 0): string {
+        $a = self::number(round((float) $value, $decimals), $decimals);
+        return get_string('design:unit:' . $unit . ((float) $value == 1.0 ? '' : 's'), 'local_chronifycompliance', $a);
+    }
+}

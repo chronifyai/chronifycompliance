@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.1 (2026-12-02): designed report pages (step K0)
+
+- A report page that follows its design board exactly: breadcrumb and headline sentence, period and dropdown filters,
+  four numbers, cards with the boards' charts (bars, columns with a marker, line, stacks, ranges and steps) and a
+  sortable table with pages. The 13 new reports of Stage K use it; the existing reports are unchanged.
+- Report specific filters (x[name] in the address), kept in templates.
+- `dev/design-check.py` compares each report, drawn with its board's sample values, with the board in
+  `dev/design/boards`.
+
 ## 1.5.0 (2026-12-02): reports catalog
 
 - Reports opens on a catalog of tiles: Recently opened, pinned reports as large tiles (main numbers, a small chart and
