@@ -32,10 +32,16 @@ use renderer_base;
 class course_view implements \core\output\named_templatable, \renderable {
     /** @var string Tab: summary. */
     public const TAB_SUMMARY = 'summary';
+    /** @var string Tab: learners and where each stands. */
+    public const TAB_LEARNERS = 'learners';
+    /** @var string Tab: activities, where learners stop. */
+    public const TAB_ACTIVITIES = 'activities';
     /** @var string Tab: health, the course's problems from the checks. */
     public const TAB_HEALTH = 'health';
     /** @var string[] Tabs in order. */
-    public const TABS = [self::TAB_SUMMARY, self::TAB_HEALTH];
+    public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_HEALTH];
+    /** @var int Learners on one page of the Learners tab. */
+    public const PER_PAGE = 50;
     /** @var string Plugin component. */
     private const C = 'local_chronifycompliance';
 
@@ -47,13 +53,22 @@ class course_view implements \core\output\named_templatable, \renderable {
      *
      * @param \stdClass $course
      * @param string $tab
+     * @param string $status Learners tab: learners with this status only, '' for everyone.
+     * @param int $page Learners tab: page, from 0.
      */
     public function __construct(
         /** @var \stdClass The course. */
         private \stdClass $course,
         /** @var string Open tab. */
-        private string $tab = self::TAB_SUMMARY
+        private string $tab = self::TAB_SUMMARY,
+        /** @var string Learners with this status only. */
+        private string $status = '',
+        /** @var int Page of learners. */
+        private int $page = 0
     ) {
+        if (!in_array($status, \local_chronifycompliance\course\learners::STATUSES, true)) {
+            $this->status = '';
+        }
         if (!in_array($tab, self::TABS, true)) {
             $this->tab = self::TAB_SUMMARY;
         }
@@ -74,12 +89,13 @@ class course_view implements \core\output\named_templatable, \renderable {
      *
      * @param int $courseid
      * @param string $tab
+     * @param array $params More parameters.
      * @return moodle_url
      */
-    public static function url(int $courseid, string $tab = self::TAB_SUMMARY): moodle_url {
+    public static function url(int $courseid, string $tab = self::TAB_SUMMARY, array $params = []): moodle_url {
         // Until the Health tab is rebuilt, it opens the problems of the course from the checks.
         $params = ['id' => $courseid] + ($tab === self::TAB_SUMMARY ? [] : ['tab' => $tab === self::TAB_HEALTH ? 'problems'
-            : $tab]);
+            : $tab]) + $params;
         return new moodle_url('/local/chronifycompliance/course.php', $params);
     }
 
@@ -119,7 +135,11 @@ class course_view implements \core\output\named_templatable, \renderable {
         $f = $this->facts();
         $tabs = [];
         foreach (self::TABS as $t) {
-            $count = $t === self::TAB_HEALTH && $f['criticals'] ? count($f['criticals']) : null;
+            $count = match ($t) {
+                self::TAB_HEALTH => count($f['criticals']) ?: null,
+                self::TAB_LEARNERS => $f['overdue']['count'] ?: null,
+                default => null,
+            };
             $tabs[] = ['label' => get_string('coursereport:tab:' . $t, self::C), 'url' => self::url($id, $t)->out(false),
                 'active' => $t === $this->tab, 'count' => $count];
         }
@@ -141,6 +161,8 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'exporturl' => self::url($id)->out(false),
                 'courseurl' => (new moodle_url('/course/view.php', ['id' => $id]))->out(false),
                 'summary' => $this->tab === self::TAB_SUMMARY ? $this->export_summary() : null,
+                'learners' => $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
+                'activities' => $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
                 'health' => null,
             ],
         ];
@@ -317,6 +339,166 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * The Learners tab: learners by status, most urgent first, a page at a time.
+     *
+     * @param renderer_base $output
+     * @return array
+     */
+    public function export_learners(renderer_base $output): array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $data = new \local_chronifycompliance\course\learners($this->course);
+        $counts = $data->counts();
+        $segments = [['label' => get_string('coursereport:lr:all', self::C), 'count' => array_sum($counts),
+            'url' => self::url($id, self::TAB_LEARNERS)->out(false), 'active' => $this->status === '']];
+        foreach (\local_chronifycompliance\course\learners::STATUSES as $status) {
+            $segments[] = ['label' => get_string('coursereport:lr:' . $status, self::C), 'count' => $counts[$status],
+                'url' => self::url($id, self::TAB_LEARNERS, ['f' => $status])->out(false),
+                'active' => $this->status === $status];
+        }
+        $all = $data->with_status($this->status);
+        $total = count($all);
+        $page = array_slice($all, $this->page * self::PER_PAGE, self::PER_PAGE, true);
+        $users = $page ? $DB->get_records_list(
+            'user',
+            'id',
+            array_keys($page),
+            '',
+            'id, department, ' . implode(', ', \core_user\fields::get_name_fields())
+        ) : [];
+        $rows = [];
+        foreach ($page as $userid => $l) {
+            $user = $users[$userid] ?? null;
+            if (!$user) {
+                continue;
+            }
+            $shade = match ($l->status) {
+                'overdue', 'stuck' => 'crit',
+                'atrisk' => 'warn',
+                default => '',
+            };
+            $rows[] = [
+                'name' => fullname($user),
+                'url' => learner_person::url($userid)->out(false),
+                'department' => (string) $user->department,
+                'status' => $l->status,
+                'statuslabel' => get_string('coursereport:lr:' . $l->status, self::C),
+                'shade' => $shade,
+                'progress' => $l->progress . '%',
+                'stopped' => $l->stopped,
+                'time' => \local_chronifycompliance\report\base_report::active_time($l->seconds, $l->estseconds),
+                'pace' => $l->pace !== '' ? get_string('time:pace:' . $l->pace, self::C) : '',
+                'lastaccess' => $l->lastaccess ? learner_person::when($l->lastaccess) : get_string('never'),
+                'due' => $l->due ? designed_report::short_date($l->due) : '',
+            ];
+        }
+        return [
+            'segments' => $segments,
+            'actions' => [],
+            'rows' => $rows,
+            'hasrows' => (bool) $rows,
+            'shown' => get_string('coursereport:lr:shown', self::C, (object) ['count' => count($rows), 'total' => $total]),
+            'paging' => $total > self::PER_PAGE ? $output->paging_bar(
+                $total,
+                $this->page,
+                self::PER_PAGE,
+                self::url($id, self::TAB_LEARNERS, $this->status === '' ? [] : ['f' => $this->status])
+            ) : '',
+            'note' => get_string('coursereport:lr:note', self::C, (object) ['learners' => summary::STUCK_LEARNERS,
+                'days' => summary::STUCK_DAYS]),
+        ];
+    }
+
+    /**
+     * The Activities tab: where learners stop and each activity with its flags.
+     *
+     * @return array
+     */
+    public function export_activities(): array {
+        $f = $this->facts();
+        $list = \local_chronifycompliance\course\activities::all($this->course, $f['learners']['learners']);
+        $drop = \local_chronifycompliance\course\activities::biggest_drop($list);
+        $bars = [];
+        foreach ($list as $a) {
+            // Where learners are stuck in red, the activity before the biggest drop in amber.
+            $tone = isset($a->flags[\local_chronifycompliance\course\activities::FLAG_STUCK]) ? 'crit'
+                : ($drop && $drop['from'] === $a ? 'warn' : 'ink');
+            $bars[] = [$a->position . '. ' . $a->name, $a->percent, $a->percent . '%', $tone];
+        }
+        $note = '';
+        if ($drop) {
+            $note = get_string('coursereport:act:drop', self::C, (object) ['from' => $drop['from']->name,
+                'to' => $drop['to']->name, 'points' => $drop['points']]);
+            if ($drop['to']->stuck) {
+                $note .= ' ' . get_string('coursereport:act:dropstuck', self::C, (object) ['count' => $drop['to']->stuck,
+                    'days' => summary::STUCK_DAYS]);
+            }
+        }
+        $order = [\local_chronifycompliance\course\activities::FLAG_STUCK => 0,
+            \local_chronifycompliance\course\activities::FLAG_REVIEW => 1,
+            \local_chronifycompliance\course\activities::FLAG_GRADE => 2,
+            \local_chronifycompliance\course\activities::FLAG_RARE => 3];
+        $rank = function (\stdClass $a) use ($order): int {
+            $ranks = array_intersect_key($order, $a->flags);
+            return $ranks ? min($ranks) : 9;
+        };
+        $sorted = $list;
+        usort($sorted, fn($a, $b) => [$rank($a), $a->position] <=> [$rank($b), $b->position]);
+        $modinfo = get_fast_modinfo($this->course);
+        $rows = [];
+        foreach ($sorted as $a) {
+            $cm = $modinfo->cms[$a->cmid] ?? null;
+            $flag = null;
+            $text = '';
+            $shade = '';
+            if (isset($a->flags['stuck'])) {
+                $flag = ['status' => 'stuck', 'label' => get_string('coursereport:act:flag:stuck', self::C)];
+                $shade = 'crit';
+            } else if (isset($a->flags['review'])) {
+                $flag = ['status' => 'review', 'label' => get_string('coursereport:act:flag:review', self::C)];
+                $shade = 'warn';
+            } else if (isset($a->flags['grade'])) {
+                $text = get_string('coursereport:act:flag:grade', self::C, $a->waiting);
+            } else if (isset($a->flags['rare'])) {
+                $text = get_string('coursereport:act:flag:rare', self::C);
+            }
+            $rows[] = [
+                'name' => $a->name,
+                'url' => $cm && $cm->url ? $cm->url->out(false) : '',
+                'type' => $cm ? get_string('modulename', 'mod_' . $cm->modname) : '',
+                'percent' => $a->percent . '%',
+                'median' => $a->median ? self::minutes($a->median) : '',
+                'expected' => $a->expected ? self::minutes($a->expected) : '',
+                'flag' => $flag,
+                'flagtext' => $text,
+                'shade' => $shade,
+            ];
+        }
+        return [
+            'stops' => $bars ? [
+                'title' => get_string('coursereport:act:stops', self::C),
+                'sub' => get_string('coursereport:act:stopssub', self::C),
+                'chart' => design::hbars($bars, 190),
+                'note' => $note,
+            ] : null,
+            'rows' => $rows,
+            'hasrows' => (bool) $rows,
+            'note' => get_string('coursereport:act:note', self::C, (object) ['times' => 2,
+                'percent' => (int) (\local_chronifycompliance\course\activities::RARE * 100)]),
+        ];
+    }
+
+    /**
+     * Seconds as whole minutes, such as "38 min", or hours past an hour.
+     *
+     * @param int $seconds
+     * @return string
+     */
+    public static function minutes(int $seconds): string {
+        return \local_chronifycompliance\report\base_report::active_time($seconds);
+    }
+
+    /**
      * Seconds as hours with one decimal, such as "2.6 h".
      *
      * @param int $seconds
@@ -352,7 +534,7 @@ class course_view implements \core\output\named_templatable, \renderable {
             $top = $f['stuck']['top'];
             $steps[] = ['critical', get_string('coursereport:next:stuck', self::C, (object) ['count' => $top['count'],
                 'name' => $top['name']]), get_string('coursereport:next:stuckwhy', self::C, summary::STUCK_DAYS),
-                $reports('dropoff'), get_string('coursereport:next:seewho', self::C)];
+                self::url($id, self::TAB_LEARNERS, ['f' => 'stuck'])->out(false), get_string('coursereport:next:seewho', self::C)];
         }
         if ($f['overdue']['count']) {
             $n = $f['overdue']['count'];
@@ -361,7 +543,8 @@ class course_view implements \core\output\named_templatable, \renderable {
                 self::C,
                 $n
             ), get_string('coursereport:next:overduewhy', self::C, designed_report::short_date($f['overdue']['due'])),
-                $reports('overduetraining'), get_string('coursereport:next:seewho', self::C)];
+                self::url($id, self::TAB_LEARNERS, ['f' => 'overdue'])->out(false),
+                get_string('coursereport:next:seewho', self::C)];
         }
         $g = $f['grading'];
         if ($g['waiting']) {

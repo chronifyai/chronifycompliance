@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_learners
+
+    Course report, Learners tab: learners by status, most urgent first, with progress, where each stopped, time in the
+    course with its pace, last access and the due date.
+
+    Example context (json):
+    {
+        "segments": [{"label": "All", "count": 212, "url": "#", "active": true}],
+        "actions": [{"label": "Prepare a reminder to 9 overdue", "url": "#", "primary": true}],
+        "rows": [{"name": "Maria Lopez", "url": "#", "department": "Care services", "status": "overdue",
+            "statuslabel": "Overdue", "shade": "crit", "progress": "35%", "stopped": "Module 3", "time": "4.9 h",
+            "pace": "Slow", "lastaccess": "2 Dec", "due": "21 Nov"}],
+        "hasrows": true, "shown": "Showing 1 of 212. Names open the learner report.", "paging": "",
+        "note": "Status: Overdue is past the due date."
+    }
+}}
+<div class="lcc-cr-segbar">
+    <div class="lcc-cr-segs" data-region="learner-segments">
+        {{#segments}}<a href="{{url}}"{{#active}} class="is-active" aria-current="true"{{/active}}>{{label}} <span class="lcc-dmono">{{count}}</span></a>{{/segments}}
+    </div>
+    {{#actions.0}}<span class="lcc-cr-segactions">{{#actions}}<a class="lcc-dbtn{{#primary}} lcc-dbtn-lime{{/primary}}" href="{{url}}">{{label}}</a>{{/actions}}</span>{{/actions.0}}
+</div>
+<div class="lcc-dtable lcc-lr-table lcc-cr-table" tabindex="0" data-region="course-learners">
+    {{#hasrows}}
+        <table>
+            <thead><tr>
+                <th scope="col">{{#str}}coursereport:lr:col:learner, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}coursereport:lr:col:status, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:lr:col:progress, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}coursereport:lr:col:stopped, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:lr:col:time, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:lr:col:lastaccess, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:lr:col:due, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#rows}}
+                    <tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
+                        <td><a href="{{url}}" class="lcc-lr-course">{{name}}</a>{{#department}}<div class="lcc-cr-sub">{{department}}</div>{{/department}}</td>
+                        <td><span class="lcc-lr-status" data-status="{{status}}">{{statuslabel}}</span></td>
+                        <td class="is-right">{{progress}}</td>
+                        <td>{{stopped}}</td>
+                        <td class="is-right">{{time}}{{#pace}} <span class="lcc-cr-pace">{{pace}}</span>{{/pace}}</td>
+                        <td class="is-right">{{lastaccess}}</td>
+                        <td class="is-right">{{due}}</td>
+                    </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+    {{/hasrows}}
+    {{^hasrows}}<p class="lcc-lr-empty">{{#str}}coursereport:lr:none, local_chronifycompliance{{/str}}</p>{{/hasrows}}
+    <div class="lcc-dtable-foot">{{shown}}</div>
+</div>
+{{{paging}}}
+<p class="lcc-cr-note">{{note}}</p>

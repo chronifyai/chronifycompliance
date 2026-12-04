@@ -64,7 +64,7 @@ final class summary {
     }
 
     /**
-     * Learners overdue on required training in this course.
+     * Learners overdue on required training in this course, a lapsed renewal included.
      *
      * @param int $courseid
      * @param int|null $now
@@ -72,11 +72,13 @@ final class summary {
      */
     public static function overdue(int $courseid, ?int $now = null): array {
         global $DB;
+        // Required training not completed, or a lapsed renewal.
         $row = $DB->get_record_sql(
-            "SELECT COUNT(1) AS n, MIN(due) AS due
+            "SELECT COUNT(DISTINCT userid) AS n, MIN(due) AS due
                FROM {local_chronifycompliance_odue}
-              WHERE pass = :pass AND courseid = :courseid AND kind = :kind AND timecompleted = 0 AND due > 0 AND due < :now",
-            ['pass' => dataset::get_complete_pass('overdue'), 'courseid' => $courseid, 'kind' => 'required',
+              WHERE pass = :pass AND courseid = :courseid AND due > 0 AND due < :now
+                    AND (kind = :renewal OR timecompleted = 0)",
+            ['pass' => dataset::get_complete_pass('overdue'), 'courseid' => $courseid, 'renewal' => 'renewal',
                 'now' => $now ?? time()]
         );
         return ['count' => (int) ($row->n ?? 0), 'due' => (int) ($row->due ?? 0)];

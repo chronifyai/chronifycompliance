@@ -31,6 +31,10 @@ require(__DIR__ . '/../../config.php');
 $courseid = required_param('id', PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
 $tab = optional_param('tab', 'summary', PARAM_ALPHA);
+if ($tab === \local_chronifycompliance\output\course_view::TAB_HEALTH) {
+    // Until the Health tab is rebuilt, it is the problems from the checks.
+    $tab = 'problems';
+}
 
 if ($courseid === (int) SITEID) {
     // The front page is not a course; send people to the site dashboard instead of checking it.
@@ -106,8 +110,13 @@ echo \local_chronifycompliance\local\page::open(
     !\local_chronifycompliance\local\page::from_course(),
     'coursereport'
 );
-if ($tab === \local_chronifycompliance\output\course_view::TAB_SUMMARY) {
-    echo $renderer->render(new \local_chronifycompliance\output\course_view($course, $tab));
+if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
+    echo $renderer->render(new \local_chronifycompliance\output\course_view(
+        $course,
+        $tab,
+        optional_param('f', '', PARAM_ALPHA),
+        optional_param('page', 0, PARAM_INT)
+    ));
 } else {
     echo $renderer->course_report($course, $tab);
 }

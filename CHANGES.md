@@ -13,6 +13,12 @@
   grading backlog and a question most get wrong, most urgent first), the forecast to the due date and a comparison with
   the category and site. Teachers are left out of learner counts. The Health tab still opens the problems from the
   checks until R6.
+- R3: Learners and Activities tabs, built from the CRLearners and CRActivities boards. Learners by status (Overdue,
+  including a lapsed renewal; Stuck, 3 or more learners stopped at the same activity for 7 days; At risk; Not started;
+  In progress; Completed) with progress, where each stopped, time with its pace, last access and due date, 50 a page.
+  Activities: where learners stop (biggest drop and stuck activity marked) and each activity's reach, median time,
+  expected time (the usual time for its type on the site) and flags (Stuck, Review, to grade, Rarely opened). The
+  Summary's stuck and overdue steps open the Learners tab.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

@@ -6151,6 +6151,7 @@ a.lcd-tile:focus {
 
 .lcc-cr-stepshead {
     padding-top: 10px;
+    line-height: 21px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .04em;
@@ -6204,6 +6205,8 @@ a.lcd-tile:focus {
 }
 
 .lcc-cr-steps li a.lcc-dbtn {
+    padding: 10px 16px;
+    line-height: normal;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -6242,4 +6245,101 @@ a.lcd-tile:focus {
     .lcc-cr-steps li {
         grid-template-columns: 28px minmax(0, 1fr);
     }
+}
+
+.lcc-cr-segbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.lcc-cr-segs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lcc-cr-segs a {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    padding: 7px 11px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lcc-cr-segs a.is-active {
+    border-color: var(--lcc-ink);
+    background: var(--lcc-ink);
+    color: #fff;
+}
+
+.lcc-cr-table {
+    overflow-x: auto;
+}
+
+.lcc-cr-table table {
+    min-width: 760px;
+}
+
+.lcc-cr-table td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.lcc-cr-table th:first-child,
+.lcc-cr-table td:first-child {
+    padding-left: 16px;
+}
+
+.lcc-cr-sub {
+    font-size: 12px;
+    color: var(--lcc-muted);
+    margin-top: 2px;
+}
+
+.lcc-cr-pace {
+    font-family: var(--lcc-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+    border: 1px solid var(--lcc-muted);
+    padding: 1px 4px;
+    margin-left: 4px;
+}
+
+.lcc-lr-status[data-status="stuck"] {
+    color: var(--lcc-crit);
+    border-color: var(--lcc-crit);
+    background: var(--lcc-crit-soft);
+}
+
+.lcc-lr-status[data-status="review"] {
+    color: var(--lcc-warn);
+    border-color: var(--lcc-warn);
+    background: #fbf2dc;
+}
+
+.lcc-cr .lcc-lr-find input {
+    width: 200px;
+    min-height: 0;
+    height: 37px;
+}
+
+.lcc-cr-segactions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.lcc-cr-segactions .lcc-dbtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
 }

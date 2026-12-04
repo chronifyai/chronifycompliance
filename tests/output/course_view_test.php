@@ -23,6 +23,8 @@ use local_chronifycompliance\local\required;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(course_view::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(summary::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\learners::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\activities::class)]
 /**
  * Tests for the course report's header and Summary tab.
  *
@@ -32,6 +34,8 @@ use local_chronifycompliance\local\required;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\output\course_view
  * @covers     \local_chronifycompliance\course\summary
+ * @covers     \local_chronifycompliance\course\learners
+ * @covers     \local_chronifycompliance\course\activities
  */
 final class course_view_test extends \advanced_testcase {
     /**
@@ -119,6 +123,38 @@ final class course_view_test extends \advanced_testcase {
         ) {
             $this->assertStringContainsString($text, $html);
         }
+
+        // Learners: the teacher is left out, overdue first, completed last.
+        $data = new \local_chronifycompliance\course\learners($fire);
+        $counts = $data->counts();
+        $this->assertSame(3, $counts['overdue']);
+        $this->assertSame(1, $counts['completed']);
+        $this->assertSame(4, count($data->all()));
+        $all = $data->all();
+        $this->assertSame('overdue', reset($all)->status);
+        $this->assertSame((int) $learners[0]->id, array_key_last($data->all()));
+        $this->assertCount(1, $data->with_status('completed'));
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render(new course_view($fire, 'learners', 'overdue'));
+        $this->assertStringContainsString('data-region="course-learners"', $html);
+        $this->assertStringContainsString('Showing 3 of 3.', $html);
+        $this->assertStringContainsString(fullname($learners[1]), $html);
+        $this->assertStringNotContainsString(fullname($learners[0]), $html);
+        $this->assertStringNotContainsString('Tom Becker</a>', $html);
+
+        // Activities: none read yet.
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render(new course_view($fire, 'activities'));
+        $this->assertStringContainsString('No activities with learners yet.', $html);
+    }
+
+    /**
+     * The biggest drop between activities next to each other.
+     */
+    public function test_biggest_drop(): void {
+        $a = fn($name, $percent) => (object) ['name' => $name, 'percent' => $percent];
+        $list = [$a('Welcome', 98), $a('Module 1', 94), $a('Module 2', 76), $a('Module 3', 61), $a('Final', 70)];
+        $drop = \local_chronifycompliance\course\activities::biggest_drop($list);
+        $this->assertSame(['Module 1', 'Module 2', 18], [$drop['from']->name, $drop['to']->name, $drop['points']]);
+        $this->assertNull(\local_chronifycompliance\course\activities::biggest_drop([$a('Only', 50)]));
     }
 
     /**
