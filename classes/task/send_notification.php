@@ -28,6 +28,15 @@ use local_chronifycompliance\notify\sender;
  */
 class send_notification extends \core\task\adhoc_task {
     /**
+     * Task name.
+     *
+     * @return string
+     */
+    public function get_name(): string {
+        return get_string('task:sendnotification', 'local_chronifycompliance');
+    }
+
+    /**
      * Send it.
      */
     public function execute(): void {
