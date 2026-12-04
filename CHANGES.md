@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18.0 (2026-12-03): Completed too fast (step N5)
+
+- New check in the Completion pack, Completed in a fraction of the usual time (`completedfast`, Warning): in the last
+  90 days at least 3 learners completed the course in under a quarter of the usual active time, once 10 have
+  completed. The finding links to Course progress filtered to Fast. Demo scenario, PHPUnit test, docs entry.
+- A finding can name its own link label (`urlstr` in its details).
+
 ## 1.17.0 (2026-12-03): Time columns for activities and the site (step N4)
 
 - New dataset cmtime: the median measured time per activity. New dataset sitetime: measured time on the site per day

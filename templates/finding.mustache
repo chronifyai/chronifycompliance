@@ -25,7 +25,7 @@
         "id": 12, "checkname": "Pass grade missing", "checkdesc": "A passing grade is required but none is set.",
         "message": "Quiz \"Final test\" requires a passing grade, but its grade to pass is 0.",
         "severitylabel": "Critical", "badgeclass": "lcd-pill lcd-pill-critical", "cmname": "Final test",
-        "cmurl": "https://example.com/mod/quiz/view.php?id=4", "editurl": "https://example.com/course/modedit.php?update=4",
+        "cmurl": "https://example.com/mod/quiz/view.php?id=4", "editurl": "https://example.com/course/modedit.php?update=4", "editlabel": null,
         "scormurl": null, "canfix": true, "guidedurl": null, "canignore": true, "canreopen": false, "fixlogid": null,
         "ignorereason": null, "timeignored": null, "mainfix": true, "mainundo": false, "mainreopen": false,
         "mainscorm": false, "mainsetup": false, "fixforme": null, "menufixforme": null, "asked": null, "menuedit": true, "menuscorm": false, "coreref": null
@@ -65,7 +65,7 @@
             </button>
         {{/mainreopen}}
         {{#mainscorm}}<a class="btn btn-outline-primary" href="{{scormurl}}">{{#str}}report:scormpanel, local_chronifycompliance{{/str}}</a>{{/mainscorm}}
-        {{#mainsetup}}<a class="btn btn-outline-primary" href="{{editurl}}">{{#str}}report:setup, local_chronifycompliance{{/str}}</a>{{/mainsetup}}
+        {{#mainsetup}}<a class="btn btn-outline-primary" href="{{editurl}}">{{#editlabel}}{{.}}{{/editlabel}}{{^editlabel}}{{#str}}report:setup, local_chronifycompliance{{/str}}{{/editlabel}}</a>{{/mainsetup}}
         {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
         <div class="dropdown">
             <button type="button" class="btn btn-secondary lcc-more" data-toggle="dropdown" data-bs-toggle="dropdown"

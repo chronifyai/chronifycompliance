@@ -21,6 +21,9 @@ A graded or key activity (quiz, SCORM, assignment, H5P, lesson) tracks completio
 ### Activity added after completion was set up (`addedaftercriteria`) · Warning · fixable
 A key activity (quiz, SCORM, assignment, H5P, lesson) or an activity with a grade or submission rule was added after the completion settings were last saved, and is not required. Moodle does not add new activities to the conditions by itself. The save time comes from the plugin's own record, so a course is checked once its completion settings have been saved after the plugin was installed. Logs are not read. **Fix:** add the activity to the conditions.
 
+### Completed in a fraction of the usual time (`completedfast`) · Warning
+In the last 90 days at least 3 learners completed the course in under a quarter of the usual active time: the median time of everyone who completed it, once at least 10 have. They may have clicked through without taking the content in. Time comes from time tracking, with the estimate from clicks for days before measuring began; the check is skipped when time tracking is off. The same rule gives the Fast tag on Course progress, and the finding links to Course progress filtered to the course and to Fast. **Fix:** look at those learners and at whether the course can be completed without the content, for example by requiring a passing grade.
+
 ### Weak completion condition (`weakcondition`) · Info
 A required activity completes just by opening it, or by the learner ticking it. Completion then does not show that the work was done. SCORM activities are covered by "SCORM completes on view". **Fix:** use a stronger rule (grade, submission, passing grade) where it matters.
 

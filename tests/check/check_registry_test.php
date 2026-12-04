@@ -108,7 +108,7 @@ final class check_registry_test extends \advanced_testcase {
     public function test_builtin_check_packs(): void {
         $expected = [
             base_check::PACK_COMPLETION => [
-                'activityrules', 'addedaftercriteria', 'circular', 'datecriteria', 'enrolment', 'manualrole',
+                'activityrules', 'addedaftercriteria', 'circular', 'completedfast', 'datecriteria', 'enrolment', 'manualrole',
                 'nocriteria', 'nopassgrade', 'overlapgrade', 'passgradeunreachable', 'prereqbroken', 'readyactivities',
                 'readycompletion', 'readyenddate', 'readylearners', 'readysections', 'readyteacher', 'readyvisible',
                 'requireddeleted', 'selfcompletionblock', 'trackednotrequired', 'trackingoff', 'unreachable', 'weakcondition',
@@ -129,7 +129,7 @@ final class check_registry_test extends \advanced_testcase {
         foreach ($expected as $pack => $ids) {
             $this->assertSame($ids, $actual[$pack], "Checks of pack {$pack}");
         }
-        $this->assertCount(66, check_registry::get_checks());
+        $this->assertCount(67, check_registry::get_checks());
     }
 
     /**
@@ -142,7 +142,7 @@ final class check_registry_test extends \advanced_testcase {
             $this->assertSame(base_check::PACK_SCORM, $check->get_pack());
         }
         $both = check_registry::get_checks(null, false, [base_check::PACK_SITE, base_check::PACK_COMPLETION]);
-        $this->assertCount(34, $both);
+        $this->assertCount(35, $both);
         $this->assertCount(20, check_registry::get_checks(null, false, [base_check::PACK_SECURITY]));
         foreach (base_check::get_packs() as $pack) {
             $this->assertNotEmpty(base_check::get_pack_name($pack));
