@@ -163,6 +163,7 @@ role if others should see or fix things.
 | `local/chronifycompliance:applyfix` | Course |
 | `local/chronifycompliance:checklinks` | Course |
 | `local/chronifycompliance:sendcoursemessage` | Course |
+| `local/chronifycompliance:managenotifications` | System (notifications that reach learners also need site configuration) |
 | `local/chronifycompliance:viewsitereport` | System |
 | `local/chronifycompliance:runscan` | System |
 

@@ -112,6 +112,33 @@ class fixture_notification extends notification {
     }
 
     /**
+     * Name.
+     *
+     * @return string
+     */
+    public function get_name(): string {
+        return 'Fixture';
+    }
+
+    /**
+     * Who.
+     *
+     * @return string
+     */
+    public function get_who(): string {
+        return 'Teachers of the course';
+    }
+
+    /**
+     * Standard text.
+     *
+     * @return string
+     */
+    public function get_standard_text(): string {
+        return 'Hello {firstname}';
+    }
+
+    /**
      * Words, without language strings.
      *
      * @param item $item
