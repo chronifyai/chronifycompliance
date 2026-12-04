@@ -31,7 +31,8 @@
     }
 }}
 <div class="lcc-cr-msgback" data-region="course-message">
-    <form class="lcc-cr-msg" role="dialog" aria-modal="true" aria-labelledby="lcc-cr-msgtitle" method="post" action="{{actionurl}}">
+    <div class="lcc-cr-msg" role="dialog" aria-modal="true" aria-labelledby="lcc-cr-msgtitle">
+    <form class="lcc-cr-msgform" method="post" action="{{actionurl}}">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="action" value="sendmessage">
         <input type="hidden" name="id" value="{{courseid}}">
@@ -63,4 +64,5 @@
             <a class="lcc-cr-msgcancel" href="{{cancelurl}}">{{#str}}coursereport:msg:cancel, local_chronifycompliance{{/str}}</a>
         </div>
     </form>
+    </div>
 </div>
