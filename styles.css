@@ -6506,7 +6506,8 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
 }
 
 .lcc-cr-msg {
-    width: min(600px, 100%);
+    width: 600px;
+    max-width: 100%;
     background: var(--lcc-surface);
     border-left: 1px solid var(--lcc-ink);
     display: flex;
