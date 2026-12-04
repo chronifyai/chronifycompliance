@@ -57,6 +57,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
         'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
         'local_chronifycompliance_acsum', 'local_chronifycompliance_acact', 'local_chronifycompliance_timecourse',
+        'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [

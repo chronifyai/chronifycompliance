@@ -485,5 +485,21 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121700, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121800) {
+        // Stage N4: time per activity and per day, and an index for time per activity.
+        $dbman = $DB->get_manager();
+        foreach (['timecm', 'timesite'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        $table = new xmldb_table('local_chronifycompliance_timeday');
+        $index = new xmldb_index('cmday', XMLDB_INDEX_NOTUNIQUE, ['cmid', 'day']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026121800, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

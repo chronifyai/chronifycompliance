@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.17.0 (2026-12-03): Time columns for activities and the site (step N4)
+
+- New dataset cmtime: the median measured time per activity. New dataset sitetime: measured time on the site per day
+  and the median visit.
+- Assignments: Median time in assignment. H5P content: Median time. SCORM overview: Median time. Forums: Hours in
+  forum. Teacher activity: Hours in course. Needs grading: Hours grading, last 7 days. Active users: Active hours.
+  Logins: Median visit. The designed boards carry the new columns.
+
 ## 1.16.0 (2026-12-03): Time columns for people and courses (step N3)
 
 - New dataset usertime: each person's time in each course, their time on the site in the last 30 days, and per course

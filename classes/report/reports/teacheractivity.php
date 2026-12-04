@@ -20,6 +20,7 @@ use local_chronifycompliance\data\dataset as basedataset;
 use local_chronifycompliance\data\datasets\forums;
 use local_chronifycompliance\data\datasets\grading as dataset;
 use local_chronifycompliance\data\datasets\sessions;
+use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\design;
 use local_chronifycompliance\report\designed_report;
 use local_chronifycompliance\report\filters;
@@ -347,6 +348,10 @@ class teacheractivity extends designed_report {
                 ['name' => 'days', 'title' => $title('days'), 'type' => self::INT,
                     'field' => "(SELECT COUNT(DISTINCT ds.day) FROM {" . sessions::TABLE . "} ds
                                  WHERE ds.userid = {alias}.teacherid AND ds.courseid = {alias}.courseid AND ds.day >= {$from})"],
+                ['name' => 'hours', 'title' => $title('hours'), 'type' => self::INT, 'right' => true,
+                    'field' => "(SELECT COALESCE(SUM(dt2.seconds), 0) FROM " . timetrack::days_sql() . " dt2
+                                  WHERE dt2.userid = {alias}.teacherid AND dt2.courseid = {alias}.courseid AND dt2.day >= {$from})",
+                    'format' => fn($v) => self::active_time((int) $v)],
                 ['name' => 'reply', 'title' => $title('reply'), 'type' => self::INT, 'right' => true,
                     'field' => "COALESCE((SELECT AVG(fp.replytime) FROM {" . forums::TABLE . "} fp WHERE fp.pass = {$fpass}
                                 AND fp.courseid = {alias}.courseid AND fp.isstart = 1 AND fp.replytime > 0

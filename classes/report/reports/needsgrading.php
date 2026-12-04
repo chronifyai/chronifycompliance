@@ -313,6 +313,7 @@ class needsgrading extends designed_report {
             $params['teacher'] = $teacher;
         }
         $now = time();
+        $weekday = \local_chronifycompliance\local\timetrack::day($now - 6 * DAYSECS);
         $sum = fn(string $kind) => "COALESCE((SELECT SUM(kw.waiting) FROM {$wait} kw WHERE kw.pass = {$pass}
                                      AND kw.courseid = {alias}.courseid AND kw.kind = '{$kind}'), 0)";
         $title = fn(string $name) => new \lang_string('report:needsgrading:col:' . $name, $component);
@@ -341,6 +342,10 @@ class needsgrading extends designed_report {
                     'field' => "COALESCE((SELECT {$now} - MIN(ow.oldest) FROM {$wait} ow WHERE ow.pass = {$pass}
                                 AND ow.courseid = {alias}.courseid AND ow.waiting > 0 AND ow.oldest > 0), 0)",
                     'format' => fn($v) => (int) $v > 0 ? self::amount(floor((int) $v / DAYSECS), 'day') : '-'],
+                ['name' => 'grading', 'title' => $title('grading'), 'type' => self::INT, 'right' => true,
+                    'field' => self::time_sum_sql("td.userid = {alias}.teacherid AND td.courseid = {alias}.courseid
+                                                   AND td.kind = 'grading' AND td.day >= {$weekday}"),
+                    'format' => fn($v) => self::active_time((int) $v)],
             ],
             'sort' => ['oldest', SORT_DESC],
         ];

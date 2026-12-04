@@ -1428,6 +1428,7 @@
         <INDEX NAME="userday" UNIQUE="true" FIELDS="userid, courseid, cmid, kind, day"/>
         <INDEX NAME="day" UNIQUE="false" FIELDS="day"/>
         <INDEX NAME="coursedate" UNIQUE="false" FIELDS="courseid, day"/>
+        <INDEX NAME="cmday" UNIQUE="false" FIELDS="cmid, day"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_timesess" COMMENT="Time tracking: sessions, from the first to the last beat with no gap over 30 minutes, with their active seconds.">
@@ -1493,6 +1494,42 @@
       </KEYS>
       <INDEXES>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timecm" COMMENT="Time per activity: people with measured time and their median seconds, per snapshot pass (dataset cmtime). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="modname" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Activity type."/>
+        <FIELD NAME="instance" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Activity instance id."/>
+        <FIELD NAME="people" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="median" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds per person."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcm" UNIQUE="false" FIELDS="pass, cmid"/>
+        <INDEX NAME="passmod" UNIQUE="false" FIELDS="pass, modname, instance"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timesite" COMMENT="Time on the site per day: active seconds of everyone and the median visit, per snapshot pass (dataset sitetime). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="day" TYPE="int" LENGTH="8" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="YYYYMMDD."/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="est" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when the day is an estimate from clicks."/>
+        <FIELD NAME="visits" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Visits that ended that day (measured only)."/>
+        <FIELD NAME="mediansession" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median active seconds of those visits."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passday" UNIQUE="false" FIELDS="pass, day"/>
       </INDEXES>
     </TABLE>
   </TABLES>

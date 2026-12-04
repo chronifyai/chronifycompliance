@@ -78,6 +78,8 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `timeuc` | Each person's time in each course, measured or estimated | Last complete pass only. Deleted users and courses: at once |
 | `timeuser` | Each person's time on the site in the last 30 days | Last complete pass only. Deleted users: at once |
 | `timecourse` | Usual times per course: medians of those who completed and who stopped (no user data) | Last complete pass only; deleted courses: at once |
+| `timecm` | Time per activity: people with measured time and their median (no user data) | Last complete pass only; deleted courses: at once |
+| `timesite` | Time on the site per day and the median visit, the last year (no user data) | Last complete pass only |
 | `userfield` | Profile field values used to filter reports | Last complete pass only. Deleted users: at once |
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |

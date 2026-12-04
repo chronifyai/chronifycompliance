@@ -90,9 +90,9 @@ final class datasets_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->assertSame(
             ['accessibility', 'activity', 'aiusage', 'assignments', 'attendance', 'badges', 'certifications',
-                'competencies', 'completiontime', 'dropoff', 'enrolments', 'feedback', 'forums', 'gradebands', 'grades',
+                'cmtime', 'competencies', 'completiontime', 'dropoff', 'enrolments', 'feedback', 'forums', 'gradebands', 'grades',
                 'grading', 'h5p', 'messages', 'moduleviews', 'overdue', 'people', 'plugins', 'progress', 'questionbank',
-                'quizzes', 'readiness', 'scorm', 'sessions', 'storage', 'tasks', 'timespent', 'usertime'],
+                'quizzes', 'readiness', 'scorm', 'sessions', 'sitetime', 'storage', 'tasks', 'timespent', 'usertime'],
             array_keys(dataset_registry::get_datasets())
         );
         foreach (dataset_registry::get_datasets() as $dataset) {
