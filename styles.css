@@ -6515,6 +6515,13 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     margin: 0;
 }
 
+.lcc-cr-msgform {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin: 0;
+}
+
 .lcc-cr-msghead {
     position: relative;
     padding: 22px 28px 18px;
