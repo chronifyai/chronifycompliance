@@ -6682,7 +6682,7 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     background: var(--lcc-surface);
     border: 1px solid var(--lcc-line);
     padding: 16px 20px 6px;
-    margin-bottom: 16px;
+    margin: 22px 36px 0;
 }
 
 .lcc-week-head {
@@ -6752,4 +6752,26 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     font-size: 13px;
     color: var(--lcc-muted);
     margin: 10px 0;
+}
+
+.lcc-findmode {
+    align-self: flex-start;
+}
+
+.lcc-findmode button {
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--lcc-ink);
+    font-size: 14px;
+}
+
+.lcc-findmode button + button {
+    border-left: 1px solid var(--lcc-ink);
+}
+
+.lcc-findmode button.is-active {
+    background: var(--lcc-ink);
+    color: #fff;
+    font-weight: 600;
 }

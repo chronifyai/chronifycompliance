@@ -48,7 +48,7 @@ without the Site administration tabs.
 | Setup | Your site, frameworks and the quick first pass |
 | Overview | Health score, one panel per section, the problems to fix first by points gained, frameworks and trend |
 | Completion | A dashboard, then every course's completion health with filters, bulk fixes and export, and the SCORM packages |
-| Course report | One course at a glance: how complete, who is overdue or stuck, what to do next, the forecast and how it compares; then its findings by severity, with *Preview fix*, *Ignore* and *Undo fix*, and its links (also in the course's *More* menu as *Completion health*) |
+| Course report | One course at a glance: how complete, who is overdue or stuck, what to do next, the forecast and how it compares; then its findings by severity, with *Preview fix*, *Ignore* and *Undo fix*, and its links (also in the course's *More* menu as *Course report*) |
 | Learner diagnostic | Why one learner has not completed one course, with their time |
 | Learner report | One person across every course they learn in or teach, in tabs: Summary, Training, Time, Assessment, Engagement, Timeline, with a PDF for an audit file |
 | SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |

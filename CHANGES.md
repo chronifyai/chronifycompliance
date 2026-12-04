@@ -52,6 +52,12 @@
   once with its most urgent reason, into the new table `cweek` (no user data). The first five show on the Completion
   dashboard and the Overview, each opening the course report at the right tab; See all lists up to 50. Large site:
   106 courses ranked in under 1.3 s.
+- R10: export and ways in. Export on the course report: a PDF for an audit file with the tabs you tick and a signature
+  block, or a CSV of the learners, the activities or the quiz questions, with a preview of the first page; each export
+  is logged (event `course_report_exported`). Find a learner becomes Find a learner or a course on the Reports page
+  (Learner and Course switch, suggestions as you type); `course.php` without a course is Find a course, and the course
+  search in the tab bar uses it. Course names in the reports open the course report. The course's More menu link is
+  now called Course report.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 
