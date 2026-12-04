@@ -30,6 +30,13 @@ final class registry {
     /** @var string Setting: pause every notification, critical alerts too. */
     public const PAUSED = 'notifypaused';
 
+    /** @var string[] Order in the list, most urgent first in each receiver. */
+    public const ORDER = ['critsecurity', 'tasksfailing', 'weeklydigest', 'healthdrop', 'fwnotmet', 'mappingupdated',
+        'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners', 'quizquestion',
+        'scormstopped', 'brokenlinks', 'duesoon', 'overdue', 'certlapse', 'stuck', 'inactive', 'enrolledrequired', 'startsoon',
+        'welcomeback', 'completionconfirmed', 'teamsummary', 'teamoverdue', 'teamlapsing', 'teamcompletion', 'datarequests',
+        'controlchanged', 'quarterlyreview'];
+
     /** @var notification[]|null Notifications by id. */
     private static ?array $all = null;
     /** @var notification[] Notifications added by tests. */
@@ -58,8 +65,9 @@ final class registry {
                 $list[$n->get_id()] = $n;
             }
             $order = array_flip(notification::AUDIENCES);
-            uasort($list, fn($a, $b) => [$order[$a->get_audience()], $a->get_id()]
-                <=> [$order[$b->get_audience()], $b->get_id()]);
+            $position = array_flip(self::ORDER);
+            uasort($list, fn($a, $b) => [$order[$a->get_audience()], $position[$a->get_id()] ?? 99, $a->get_id()]
+                <=> [$order[$b->get_audience()], $position[$b->get_id()] ?? 99, $b->get_id()]);
             self::$all = $list;
         }
         return self::$all;

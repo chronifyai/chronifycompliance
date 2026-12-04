@@ -61,7 +61,7 @@ final class notifications_view_test extends \advanced_testcase {
     }
 
     public function test_list_and_filters(): void {
-        $data = $this->export();
+        $data = $this->export('teacher');
         $this->assertCount(1, $data['groups']);
         $this->assertSame('Teachers', $data['groups'][0]['name']);
         $this->assertFalse($data['groups'][0]['rows'][0]['on']);
@@ -69,12 +69,15 @@ final class notifications_view_test extends \advanced_testcase {
         $this->assertSame('Once per problem', $data['groups'][0]['rows'][0]['limit']);
         $this->assertNull($data['drawer']);
 
-        // Nothing is on yet.
-        $this->assertSame([], $this->export('on')['groups']);
-        $this->assertSame([], $this->export('admin')['groups']);
+        // Only the two critical alerts to administrators are on.
+        $on = $this->export('on')['groups'];
+        $this->assertCount(1, $on);
+        $this->assertSame('Administrators', $on[0]['name']);
+        $this->assertCount(2, $on[0]['rows']);
         registry::save($this->n, ['enabled' => true]);
-        $this->assertCount(1, $this->export('on')['groups']);
-        $this->assertSame('1 notifications, 1 on', $this->export()['heading']);
+        $this->assertCount(2, $this->export('on')['groups']);
+        $total = count(registry::all());
+        $this->assertSame("{$total} notifications, 3 on", $this->export()['heading']);
     }
 
     public function test_drawer_previews_a_real_person(): void {

@@ -73,6 +73,9 @@ if ($action !== '' && confirm_sesskey()) {
     $settings['limit'] = in_array($limit, $n->get_limit_choices(), true) ? $limit : $settings['limit'];
     $settings['weekends'] = !optional_param('noweekends', 0, PARAM_BOOL);
     $settings['stop'] = optional_param('stop', 0, PARAM_BOOL);
+    foreach (array_keys($n->get_options()) as $key) {
+        $settings[$key] = optional_param('opt_' . $key, 0, PARAM_BOOL);
+    }
     $text = optional_param('message', null, PARAM_RAW);
     if ($text !== null) {
         $text = trim(str_replace("\r\n", "\n", $text));

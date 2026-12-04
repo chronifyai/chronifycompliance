@@ -1877,6 +1877,14 @@ $string['links:unverified_help'] = 'The site refused the check, timed out or ret
 $string['links:where'] = 'Where: {$a}';
 $string['messageprovider:coursemessage'] = 'Prepared messages from the course report';
 $string['messageprovider:criticalfinding'] = 'New critical completion problems in a course';
+$string['messageprovider:ncritsecurity'] = 'Chronify.Compliance: critical security problem found';
+$string['messageprovider:nfwnotmet'] = 'Chronify.Compliance: a framework control is now Not met';
+$string['messageprovider:nhealthdrop'] = 'Chronify.Compliance: health score dropped';
+$string['messageprovider:nmappingupdated'] = 'Chronify.Compliance: a framework mapping was updated';
+$string['messageprovider:nmonthlysummary'] = 'Chronify.Compliance: monthly summary';
+$string['messageprovider:nrefreshfailed'] = 'Chronify.Compliance: data refresh failed';
+$string['messageprovider:ntasksfailing'] = 'Chronify.Compliance: cron, backups or scheduled tasks failing';
+$string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
 $string['nav:dashboard'] = 'Overview';
@@ -1909,6 +1917,17 @@ $string['notify:col:sent'] = 'Sent, 30 days';
 $string['notify:col:when'] = 'When';
 $string['notify:col:who'] = 'Who gets it';
 $string['notify:compliancenote'] = 'Compliance notifications (data requests waiting, a framework control changed, a mapping to review) go to people you choose on Coverage.';
+$string['notify:critsecurity:example'] = 'Debug messages are shown to everyone';
+$string['notify:critsecurity:name'] = 'Critical security problem found';
+$string['notify:critsecurity:subject'] = 'Critical security problem: {$a->problem}';
+$string['notify:critsecurity:text'] = 'Hi {$a->firstname},
+
+Chronify.Compliance found a critical security problem on {$a->site}: {$a->problem}.
+
+See what it means and how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:critsecurity:who'] = 'Site administrators';
 $string['notify:defaulton'] = 'On by default';
 $string['notify:edit'] = 'Edit';
 $string['notify:edit:allcourses'] = 'Every course';
@@ -1949,24 +1968,150 @@ $string['notify:edit:when'] = 'When';
 $string['notify:edit:who'] = 'Who gets it';
 $string['notify:filter:all'] = 'All {$a}';
 $string['notify:filter:on'] = 'On {$a}';
+$string['notify:fwnotmet:example'] = 'PR.AA-01 Identities and credentials are managed';
+$string['notify:fwnotmet:limit'] = 'Once per control';
+$string['notify:fwnotmet:name'] = 'Framework control now Not met';
+$string['notify:fwnotmet:subject'] = '{$a->framework}: {$a->control} is now Not met';
+$string['notify:fwnotmet:text'] = 'Hi {$a->firstname},
+
+After last night\'s check, {$a->control} in {$a->framework} is Not met on {$a->site}.
+
+See what is missing and how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:fwnotmet:when'] = 'After the nightly framework check';
+$string['notify:fwnotmet:who'] = 'Site administrators';
 $string['notify:heading'] = '{$a->total} notifications, {$a->on} on';
+$string['notify:healthdrop:limit'] = 'Weekly';
+$string['notify:healthdrop:name'] = 'Health score dropped';
+$string['notify:healthdrop:subject'] = 'Health score dropped to {$a->score}';
+$string['notify:healthdrop:text'] = 'Hi {$a->firstname},
+
+The health score of {$a->site} is {$a->score}, down from {$a->before} a week ago.
+
+See what changed and what to fix first: {$a->link}
+
+{$a->site}';
+$string['notify:healthdrop:when'] = 'After the nightly scan';
+$string['notify:healthdrop:whendetail'] = 'After the nightly scan, when the score is 5 points or more below a week ago';
+$string['notify:healthdrop:who'] = 'Site administrators';
 $string['notify:kicker'] = 'Notifications';
 $string['notify:kicker:all'] = 'All notifications';
 $string['notify:kicker:on'] = 'On';
 $string['notify:learnernote'] = 'Reaches learners directly. Only an administrator can turn it on.';
 $string['notify:limit:once'] = 'Once per problem';
 $string['notify:limit:times'] = 'Up to {$a} times per problem';
+$string['notify:mappingupdated:limit'] = 'Once per update';
+$string['notify:mappingupdated:name'] = 'Framework mapping updated';
+$string['notify:mappingupdated:subject'] = '{$a->framework} mapping was updated since your review';
+$string['notify:mappingupdated:text'] = 'Hi {$a->firstname},
+
+The {$a->framework} mapping in Chronify.Compliance was updated since your organization reviewed it. {$a->changed} controls changed.
+
+See the changes and mark it as reviewed: {$a->link}
+
+{$a->site}';
+$string['notify:mappingupdated:when'] = 'Daily, after a plugin update';
+$string['notify:mappingupdated:who'] = 'Site administrators';
+$string['notify:monthlysummary:limit'] = 'Monthly';
+$string['notify:monthlysummary:name'] = 'Monthly summary';
+$string['notify:monthlysummary:subject'] = '{$a->month} on {$a->site}: health {$a->score}';
+$string['notify:monthlysummary:text'] = 'Hi {$a->firstname},
+
+Here is {$a->month} on {$a->site}.
+
+Health score: {$a->score}
+Open critical problems: {$a->critical}
+Fixes applied: {$a->fixed}
+Notifications sent: {$a->sent}
+
+See the details: {$a->link}
+
+{$a->site}';
+$string['notify:monthlysummary:who'] = 'Site administrators';
 $string['notify:none'] = 'No notifications to show.';
 $string['notify:ofon'] = '{$a->on} of {$a->total} on';
+$string['notify:ph:before'] = 'score a week ago';
+$string['notify:ph:changed'] = 'changed controls';
+$string['notify:ph:control'] = 'control';
+$string['notify:ph:count'] = 'number of courses';
+$string['notify:ph:critical'] = 'open critical problems';
+$string['notify:ph:dataset'] = 'dataset';
+$string['notify:ph:error'] = 'error';
 $string['notify:ph:firstname'] = 'first name';
+$string['notify:ph:fixed'] = 'fixes applied';
+$string['notify:ph:framework'] = 'framework';
+$string['notify:ph:lastweek'] = 'last week';
 $string['notify:ph:link'] = 'link';
+$string['notify:ph:list'] = 'courses';
+$string['notify:ph:month'] = 'month';
+$string['notify:ph:problem'] = 'problem';
+$string['notify:ph:score'] = 'health score';
+$string['notify:ph:sent'] = 'notifications sent';
+$string['notify:refreshfailed:example'] = 'Database connection lost';
+$string['notify:refreshfailed:name'] = 'Data refresh failed';
+$string['notify:refreshfailed:subject'] = 'Data refresh failed: {$a->dataset}';
+$string['notify:refreshfailed:text'] = 'Hi {$a->firstname},
+
+The {$a->dataset} data of Chronify.Compliance could not be refreshed on {$a->site}, so reports that use it show older data.
+
+The error: {$a->error}
+
+See Data processing: {$a->link}
+
+{$a->site}';
+$string['notify:refreshfailed:who'] = 'Site administrators';
 $string['notify:subject'] = 'New critical completion problems in {$a->course}: {$a->count}';
 $string['notify:tab:coverage'] = 'Coverage';
 $string['notify:tab:dashboard'] = 'Dashboard';
 $string['notify:tab:list'] = 'Notifications';
 $string['notify:tab:log'] = 'Sent log';
+$string['notify:tasksfailing:example'] = 'Cron has not run for 2 hours';
+$string['notify:tasksfailing:name'] = 'Cron, backups or scheduled tasks failing';
+$string['notify:tasksfailing:subject'] = 'Needs a look on {$a->site}: {$a->problem}';
+$string['notify:tasksfailing:text'] = 'Hi {$a->firstname},
+
+Chronify.Compliance found a problem with cron, backups or scheduled tasks on {$a->site}: {$a->problem}. Until it is fixed, completions, reports and notifications can stop updating.
+
+See how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:tasksfailing:who'] = 'Site administrators';
 $string['notify:testsubject'] = 'Test: {$a}';
 $string['notify:title'] = 'Notifications';
+$string['notify:weeklydigest:down'] = 'down {$a}';
+$string['notify:weeklydigest:examplecourse1'] = 'Safeguarding 2027';
+$string['notify:weeklydigest:examplecourse2'] = 'Fire safety refresher';
+$string['notify:weeklydigest:examplecourse3'] = 'Moving and handling';
+$string['notify:weeklydigest:exampledetail1'] = 'starts in 12 days, 3 items not ready';
+$string['notify:weeklydigest:exampledetail2'] = '14 learners stuck at Module 3';
+$string['notify:weeklydigest:exampledetail3'] = '23 submissions waiting for a grade';
+$string['notify:weeklydigest:headline'] = 'Your courses this week: {$a} need a look';
+$string['notify:weeklydigest:hi'] = 'Hi {$a},';
+$string['notify:weeklydigest:lastweek'] = 'Last week: {$a->completions} completions, health {$a->score} ({$a->change}).';
+$string['notify:weeklydigest:lastweeknochange'] = 'Last week: {$a->completions} completions, health {$a->score}.';
+$string['notify:weeklydigest:lastweeknoscore'] = 'Last week: {$a} completions.';
+$string['notify:weeklydigest:limit'] = 'Weekly';
+$string['notify:weeklydigest:more'] = '{$a} more';
+$string['notify:weeklydigest:name'] = 'Weekly course digest';
+$string['notify:weeklydigest:nothing'] = 'Nothing needs a look this week.';
+$string['notify:weeklydigest:open'] = 'Open Courses that need a look';
+$string['notify:weeklydigest:skipempty'] = 'Skip the week when nothing needs a look';
+$string['notify:weeklydigest:subject'] = 'Your courses this week: {$a->count} need a look';
+$string['notify:weeklydigest:text'] = 'Hi {$a->firstname},
+
+Your courses this week: {$a->count} need a look.
+
+{$a->list}
+
+{$a->lastweek}
+
+Open Courses that need a look: {$a->link}
+
+{$a->site}';
+$string['notify:weeklydigest:up'] = 'up {$a}';
+$string['notify:weeklydigest:who'] = 'Site administrators';
+$string['notify:weeklydigest:whodetail'] = 'Site administrators. Teachers of each course can be added when teacher access ships.';
 $string['notify:when:daily'] = 'Daily {$a}';
 $string['notify:when:monthly'] = 'First day of the month, {$a}';
 $string['notify:when:now'] = 'Right away';

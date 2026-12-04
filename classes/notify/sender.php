@@ -194,7 +194,7 @@ final class sender {
             : $words['subject'];
         $message->fullmessage = $words['text'];
         $message->fullmessageformat = FORMAT_PLAIN;
-        $message->fullmessagehtml = text_to_html(s($words['text']), false, false, true);
+        $message->fullmessagehtml = $words['html'] ?? text_to_html(s($words['text']), false, false, true);
         $message->smallmessage = $words['subject'];
         $message->notification = 1;
         $message->contexturl = $words['url']->out(false);

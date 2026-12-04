@@ -695,5 +695,17 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123107, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123109) {
+        // The two critical alerts to administrators start on, noted as turned on now for Did it help?
+        $now = time();
+        foreach (['critsecurity', 'tasksfailing'] as $notification) {
+            if (!$DB->record_exists('local_chronifycompliance_nrule', ['notification' => $notification])) {
+                $DB->insert_record('local_chronifycompliance_nrule', ['notification' => $notification, 'enabled' => 1,
+                    'settings' => '[]', 'lastrun' => 0, 'enabledtime' => $now, 'timemodified' => $now, 'usermodified' => 0]);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026123109, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

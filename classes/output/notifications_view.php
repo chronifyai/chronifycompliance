@@ -310,6 +310,8 @@ class notifications_view implements \core\output\named_templatable, \renderable 
             'coursesurl' => $url(['courses' => 1]),
             'courseoptions' => $n->uses_courses() && !empty($this->options['courses']) ? self::course_options($chosen) : [],
             'weekends' => !$settings['weekends'],
+            'options' => array_map(fn($key, $string) => ['key' => $key, 'label' => get_string($string, self::C),
+                'checked' => !empty($settings[$key])], array_keys($n->get_options()), $n->get_options()),
             'showstop' => $n->get_audience() === notification::LEARNER,
             'stop' => !empty($settings['stop']),
             'message' => $owntext ? get_string('notify:edit:owntext', self::C)
