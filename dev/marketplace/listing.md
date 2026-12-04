@@ -79,6 +79,6 @@ Screenshots were taken on a test site with 100,000 users and 312 courses of gene
 ## Before submitting
 
 - Rebuild the vulnerability list: `php dev/build-vulnerability-list.php` (needs internet).
-- Reviewer sign off on `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
+- Kanonik confirms the revision of `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
 - Tune the score on 5 sites (step F6).
 - Build the ZIP with `dev/build-zip.sh` and install it on a clean site.

@@ -6,8 +6,9 @@ against NIST CSF 2.0".
 
 ## Files
 
-Each framework is one JSON file in `data/frameworks/<id>.json`, shipped with the plugin. A named reviewer signs
-off each file before it ships (`review`). A file that does not validate is skipped with a developer message, so a
+Each framework is one JSON file in `data/frameworks/<id>.json`, shipped with the plugin. Kanonik prepares each
+mapping from the official text. Someone at the organization that runs the site reviews it for their site and records
+that on the Frameworks page; the plugin never names a reviewer of its own. A file that does not validate is skipped with a developer message, so a
 broken file never shows results. The wording of controls stays in the file, in English, so the whole mapping can be
 reviewed as one document.
 
