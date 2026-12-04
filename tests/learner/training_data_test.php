@@ -21,6 +21,7 @@ use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\local\renewals;
 use local_chronifycompliance\local\required;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(training_data::class)]
 /**
  * Tests for one person's required training, certificates and what comes up.
  *
@@ -30,7 +31,6 @@ use local_chronifycompliance\local\required;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\learner\training_data
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(training_data::class)]
 final class training_data_test extends \advanced_testcase {
     /**
      * Required courses, a lapsed certificate, a valid one and the Training tab.
