@@ -5753,3 +5753,73 @@ a.lcd-tile:focus {
     background: #fff;
     text-transform: uppercase;
 }
+
+.lcc-lr-findcat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 480px;
+    font-size: 12px;
+    color: var(--lcc-muted);
+}
+
+.lcc-lr-findcat label {
+    margin: 0;
+}
+
+.lcc-lr-findcat input {
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--lcc-ink);
+    border-radius: 2px;
+}
+
+.lcc-lr-suggest {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    box-shadow: 0 8px 24px rgba(13, 17, 23, .12);
+}
+
+.lcc-lr-suggestitem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--lcc-line-2);
+    color: var(--lcc-ink);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.lcc-lr-suggestitem:first-child {
+    border-top: 0;
+}
+
+.lcc-lr-suggestitem:hover,
+.lcc-lr-suggestitem:focus {
+    background: var(--lcc-lime-soft);
+    color: var(--lcc-ink);
+}
+
+.lcc-lr-suggestemail {
+    color: var(--lcc-muted);
+    font-size: 13px;
+}
+
+.lcc-learner-fulllink {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+.lcc-learner-fulllink a {
+    font-weight: 600;
+}

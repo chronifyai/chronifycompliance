@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.28.0 (2026-12-04): Learner report, ways in (step P8)
+
+- Find a learner on the Reports page: suggestions as you type, by name, email or ID number, each with Overdue, Up to
+  date or Teacher.
+- Every person's name in Course progress, User access, Overdue training, Certifications, Attendance, Assignments,
+  Needs grading and Teacher activity opens their learner report.
+- The one course diagnostic links to the full learner report.
+
 ## 1.27.0 (2026-12-04): Learner report, Export (step P7)
 
 - Export, as the board LRExport: a PDF for an audit file with the tabs you tick and a signature block (prepared by,

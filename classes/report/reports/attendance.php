@@ -351,6 +351,7 @@ class attendance extends designed_report {
             'params' => $params + $fparams + ['pass' => $pass, 'from' => $from],
             'columns' => [
                 ['name' => 'learner', 'title' => $title('learner'), 'type' => self::TEXT, 'field' => 'lccu.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lccu.id'],
                     'extra' => ['pfirstname' => 'lccu.firstname'],
                     'format' => fn($v, $row) => self::person_name((object) ['firstname' => $row->pfirstname ?? '',
                         'lastname' => $v])],

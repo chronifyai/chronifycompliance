@@ -238,12 +238,14 @@ class learner_person implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * People whose name or email matches, for the learner search.
+     * People whose name or email matches, for the learner search, with where each person stands: overdue required
+     * training, teaching, or up to date.
      *
      * @param string $search
-     * @return array[]
+     * @param int $limit
+     * @return array[] name, email, url, status (status, label)
      */
-    public static function matches(string $search): array {
+    public static function matches(string $search, int $limit = self::MAX_MATCHES): array {
         global $DB;
         $like = '%' . $DB->sql_like_escape($search) . '%';
         $fullname = $DB->sql_fullname('u.firstname', 'u.lastname');
@@ -256,10 +258,33 @@ class learner_person implements \core\output\named_templatable, \renderable {
            ORDER BY u.lastname, u.firstname",
             ['guest' => guest_user()->id, 'name' => $like, 'email' => $like, 'idnumber' => $search],
             0,
-            self::MAX_MATCHES
+            $limit
         );
-        return array_values(array_map(fn($u) => ['name' => fullname($u), 'email' => $u->email,
-            'url' => self::url((int) $u->id)->out(false)], $users));
+        if (!$users) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_keys($users), SQL_PARAMS_NAMED);
+        $now = time();
+        $overdue = $DB->get_records_sql_menu(
+            "SELECT userid, COUNT(1) FROM {" . \local_chronifycompliance\data\datasets\overdue::TABLE . "}
+              WHERE pass = :pass AND userid {$insql} AND kind = :kind AND timecompleted = 0 AND due > 0 AND due < :now
+           GROUP BY userid",
+            $params + ['pass' => \local_chronifycompliance\data\dataset::get_complete_pass('overdue'),
+                'kind' => \local_chronifycompliance\data\datasets\overdue::KIND_REQUIRED, 'now' => $now]
+        );
+        $teachers = $DB->get_records_sql_menu(
+            "SELECT teacherid, COUNT(1) FROM {" . \local_chronifycompliance\data\datasets\grading::TABLE_TEACHER . "}
+              WHERE pass = :pass AND teacherid {$insql} GROUP BY teacherid",
+            $params + ['pass' => \local_chronifycompliance\data\dataset::get_complete_pass('grading')]
+        );
+        $out = [];
+        foreach ($users as $u) {
+            $status = isset($overdue[$u->id]) ? 'overdue' : (isset($teachers[$u->id]) ? 'teacher' : 'uptodate');
+            $out[] = ['name' => fullname($u), 'email' => $u->email, 'url' => self::url((int) $u->id)->out(false),
+                'status' => $status, 'label' => get_string($status === 'teacher' ? 'learnerreport:role:teacher'
+                    : 'learnerreport:status:' . $status, 'local_chronifycompliance')];
+        }
+        return $out;
     }
 
     /**

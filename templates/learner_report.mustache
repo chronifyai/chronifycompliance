@@ -56,6 +56,7 @@
     {{#searched}}{{^hasmatches}}<p class="text-muted">{{#str}}learner:nomatches, local_chronifycompliance{{/str}}</p>{{/hasmatches}}{{/searched}}
 
     {{#user}}<h3 class="h5">{{fullname}}</h3>{{/user}}
+    {{#fullreporturl}}<div class="lcc-learner-fulllink mb-3" data-region="learner-fullreport"><a href="{{fullreporturl}}">{{#str}}learnerreport:openfull, local_chronifycompliance, {{user.fullname}}{{/str}}</a> &rarr;</div>{{/fullreporturl}}
     {{#explanation}}
         {{^enabled}}<div class="alert alert-warning">{{#str}}learner:completionoff, local_chronifycompliance{{/str}}</div>{{/enabled}}
         {{^enrolled}}<div class="alert alert-warning">{{#str}}learner:notenrolled, local_chronifycompliance{{/str}}</div>{{/enrolled}}

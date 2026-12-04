@@ -337,6 +337,7 @@ class teacheractivity extends designed_report {
             'params' => $params,
             'columns' => [
                 ['name' => 'teacher', 'title' => $title('teacher'), 'type' => self::TEXT, 'field' => 'lcct.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lcct.id'],
                     'extra' => ['tfirstname' => 'lcct.firstname', 'tlastname' => 'lcct.lastname'],
                     'format' => fn($v, $row) => $row ? self::person_name((object) ['firstname' => $row->tfirstname,
                         'lastname' => $row->tlastname]) : ''],

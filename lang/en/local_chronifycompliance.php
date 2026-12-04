@@ -1157,6 +1157,7 @@ $string['learnerreport:num:overduesub'] = 'Required training';
 $string['learnerreport:num:site'] = 'Time on site, 30 days';
 $string['learnerreport:num:visits'] = '{$a} visits';
 $string['learnerreport:opencompletion'] = 'Open in Completion';
+$string['learnerreport:openfull'] = 'Open the full learner report for {$a}';
 $string['learnerreport:pdf:courses'] = 'Courses';
 $string['learnerreport:pdf:dataasof'] = 'Data as of';
 $string['learnerreport:pdf:date'] = 'Date';
