@@ -15,6 +15,10 @@
 - Q4: ignoring a problem that counts things (tokens that never expire, administrator tokens, known security issues,
   courses open to guests, failing tasks) covers what was there when it was ignored. A new token, issue, course or
   failing task shows it again; removing one does not. Ignores made before this keep covering what is there now.
+- Q5: the administrator MFA and password checks see sign in through a provider (OAuth 2, SAML2, Shibboleth, CAS,
+  OpenID Connect, LTI, MNet) and the MFA plugin's Authentication type factor. Those administrators are not counted;
+  when all sign in that way the checks give Info, and frameworks show the check as handled by your sign in provider
+  (no evidence either way) instead of a false Critical.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 

@@ -167,6 +167,16 @@ abstract class base_check {
     }
 
     /**
+     * Message keys of info findings that say the control is handled outside Moodle, for example by a sign in
+     * provider. Frameworks then count the check as no evidence either way, rather than as passing.
+     *
+     * @return string[]
+     */
+    public function get_external_messages(): array {
+        return [];
+    }
+
+    /**
      * Severity the administrator set for every finding of this check, if any.
      *
      * @return int|null
