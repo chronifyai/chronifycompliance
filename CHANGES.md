@@ -7,6 +7,12 @@
   tells strong from weak learners (point biserial correlation, judged from 20 answers). The weekly score task also
   stores each checked course's health score for its trend. Expected time per activity comes from the median measured
   time (`cmtime`). New tables `cchange` and `cscore`.
+- R2: the course report opens on its Summary tab, built from the CRSummary board: a headline (how complete, how
+  many overdue, where learners are stuck), status, learners, teachers and the last change, chips for category, format,
+  dates and renewal, six numbers, What to do next (critical problems, stuck learners, overdue required training, the
+  grading backlog and a question most get wrong, most urgent first), the forecast to the due date and a comparison with
+  the category and site. Teachers are left out of learner counts. The Health tab still opens the problems from the
+  checks until R6.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

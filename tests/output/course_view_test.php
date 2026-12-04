@@ -1,0 +1,140 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_chronifycompliance\output;
+
+use local_chronifycompliance\course\summary;
+use local_chronifycompliance\data\dataset_registry;
+use local_chronifycompliance\data\refresher;
+use local_chronifycompliance\local\required;
+
+#[\PHPUnit\Framework\Attributes\CoversClass(course_view::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(summary::class)]
+/**
+ * Tests for the course report's header and Summary tab.
+ *
+ * @package    local_chronifycompliance
+ * @category   test
+ * @copyright  2026 Sebale {@link https://sebale.net}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_chronifycompliance\output\course_view
+ * @covers     \local_chronifycompliance\course\summary
+ */
+final class course_view_test extends \advanced_testcase {
+    /**
+     * Refresh datasets to the end.
+     *
+     * @param string[] $ids
+     */
+    private function refresh(array $ids): void {
+        set_config('refreshfirstload', 400, 'local_chronifycompliance');
+        foreach ($ids as $id) {
+            $dataset = dataset_registry::get_dataset($id);
+            refresher::reset($dataset);
+            do {
+                $outcome = refresher::refresh($dataset, ['pace' => 0]);
+            } while ($outcome->result === refresher::RESULT_MORE);
+            $this->assertSame(refresher::RESULT_DONE, $outcome->result, $id);
+        }
+    }
+
+    /**
+     * Numbers, headline, next steps, comparison and the rendered Summary tab.
+     */
+    public function test_summary(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $gen = $this->getDataGenerator();
+        $category = $gen->create_category(['name' => 'Health and safety']);
+        $now = time();
+        $fire = $gen->create_course(['fullname' => 'Fire safety refresher', 'category' => $category->id,
+            'enablecompletion' => 1, 'startdate' => $now - 30 * DAYSECS, 'enddate' => $now + 60 * DAYSECS]);
+        $other = $gen->create_course(['fullname' => 'Manual handling', 'category' => $category->id, 'enablecompletion' => 1]);
+        $teacher = $gen->create_user(['firstname' => 'Tom', 'lastname' => 'Becker']);
+        $gen->enrol_user($teacher->id, $fire->id, 'editingteacher');
+        $old = $now - 40 * DAYSECS;
+        $learners = [];
+        for ($i = 0; $i < 4; $i++) {
+            $learners[] = $user = $gen->create_user();
+            $gen->enrol_user($user->id, $fire->id, 'student', 'manual', $old);
+            $gen->enrol_user($user->id, $other->id, 'student', 'manual', $old);
+            $DB->insert_record('course_completions', ['course' => $other->id, 'userid' => $user->id, 'timeenrolled' => $old,
+                'timestarted' => $old, 'timecompleted' => $now - DAYSECS, 'reaggregate' => 0]);
+        }
+        $DB->insert_record('course_completions', ['course' => $fire->id, 'userid' => $learners[0]->id, 'timeenrolled' => $old,
+            'timestarted' => $old, 'timecompleted' => $now - DAYSECS, 'reaggregate' => 0]);
+        required::set([$fire->id => ['days' => 30]]);
+        $DB->insert_record('local_chronifycompliance_finding', ['courseid' => $fire->id, 'cmid' => 0, 'checkid' => 'nocriteria',
+            'component' => 'local_chronifycompliance', 'severity' => 3, 'baseseverity' => 3, 'fingerprint' => 'x',
+            'status' => 'open', 'messagekey' => 'check:nocriteria:message', 'messageparams' => '{}', 'details' => '{}',
+            'fixable' => 0, 'timecreated' => $now, 'timemodified' => $now, 'lastseen' => $now, 'usermodified' => 2]);
+        $this->refresh(['people', 'progress', 'grading', 'overdue']);
+
+        $this->assertSame(
+            ['learners' => 4, 'completed' => 1, 'active' => 0, 'percent' => 25],
+            summary::learners((int) $fire->id)
+        );
+        $this->assertSame(3, summary::overdue((int) $fire->id)['count']);
+        $compare = summary::compare($fire);
+        $this->assertSame([25, 100, 100, 1], [$compare['percent'], $compare['category'], $compare['site'], $compare['peers']]);
+        $forecast = summary::forecast($fire, 4, $now);
+        $this->assertSame(95, $forecast['target']);
+        $this->assertSame(3, $forecast['needed']);
+        $this->assertNotNull($forecast['projected']);
+
+        $this->setAdminUser();
+        $view = new course_view($fire);
+        $this->assertSame(
+            'Fire safety refresher is 25% complete. 3 learners are overdue.',
+            $view->headline('Fire safety refresher')
+        );
+        $steps = $view->steps();
+        $this->assertSame(['critical', 'critical'], array_column($steps, 'severity'));
+        $this->assertSame('1 critical problem in this course', $steps[0]['text']);
+        $this->assertSame('3 learners are overdue on required training', $steps[1]['text']);
+        $this->assertTrue($steps[0]['primary']);
+        $this->assertSame(['Tom Becker'], course_view::teachers($fire));
+
+        $PAGE->set_url('/local/chronifycompliance/course.php', ['id' => $fire->id]);
+        $PAGE->set_context(\context_course::instance($fire->id));
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render($view);
+        foreach (
+            ['data-region="course-view"', 'data-region="course-steps"', 'What to do next, most urgent first',
+                'Compared with similar courses', 'Category median', '1 teacher: Tom Becker', 'Health and safety',
+                'data-status="running"'] as $text
+        ) {
+            $this->assertStringContainsString($text, $html);
+        }
+    }
+
+    /**
+     * Medians, hours and the empty course.
+     */
+    public function test_small_parts(): void {
+        $this->resetAfterTest();
+        $this->assertEquals(0, summary::median([]));
+        $this->assertEquals(2, summary::median([3, 1, 2]));
+        $this->assertEquals(2.5, summary::median([4, 1, 2, 3]));
+        $this->assertSame('2.5 h', course_view::hours(9000));
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Empty']);
+        $this->setAdminUser();
+        $view = new course_view($course);
+        $this->assertSame('Empty has no learners yet.', $view->headline('Empty'));
+        $this->assertSame([], $view->steps());
+        $this->assertSame(['count' => 0, 'steps' => [], 'top' => null], summary::stuck((int) $course->id));
+    }
+}

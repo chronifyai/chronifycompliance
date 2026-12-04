@@ -6129,3 +6129,117 @@ a.lcd-tile:focus {
     font-size: 13px;
     font-weight: 600;
 }
+
+/* Course report. */
+.lcc-cr-open {
+    text-decoration: underline;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 6px;
+    color: var(--lcc-ink);
+}
+
+.lcc-cr .lcc-lr-tabs a {
+    padding: 12px 14px;
+}
+
+.lcc-cr-steps {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 6px 20px 4px;
+}
+
+.lcc-cr-stepshead {
+    padding-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--lcc-ink);
+}
+
+.lcc-cr-steps ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lcc-cr-steps li {
+    display: grid;
+    grid-template-columns: 28px 88px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+
+.lcc-cr-n {
+    font-size: 14px;
+}
+
+.lcc-cr-sev {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--lcc-muted);
+}
+
+.lcc-cr-sev[data-severity="critical"] {
+    color: var(--lcc-crit);
+}
+
+.lcc-cr-sev[data-severity="warning"] {
+    color: var(--lcc-warn);
+}
+
+.lcc-cr-steptext {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.lcc-cr-stepwhy {
+    font-size: 13px;
+    color: var(--lcc-muted);
+    margin-top: 2px;
+}
+
+.lcc-cr-steps li a.lcc-dbtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.lcc-cr-steps li a.lcc-dbtn-ink,
+.lcc-cr-steps li a.lcc-dbtn-ink:hover {
+    color: #fff;
+}
+
+.lcc-cr-none {
+    margin: 14px 0;
+    font-size: 14px;
+    color: var(--lcc-muted);
+}
+
+.lcc-cr-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.lcc-cr-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 799.98px) {
+    .lcc-cr-two {
+        grid-template-columns: 1fr;
+    }
+
+    .lcc-cr-steps li {
+        grid-template-columns: 28px minmax(0, 1fr);
+    }
+}

@@ -354,7 +354,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             } else if ($single && (int) $stat->fixable) {
                 $action['fixid'] = (int) $stat->firstid;
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && (int) $stat->courses === 1) {
-                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid]))->out(false);
+                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid,
+                    'tab' => 'problems']))->out(false);
                 $action['linktext'] = get_string('dashboard:action:opencourse', $component);
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && isset($pages['completion'])) {
                 $action['url'] = (new moodle_url($pages['completion'], ['checkid' => $checkid]))->out(false);

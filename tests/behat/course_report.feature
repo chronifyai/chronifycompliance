@@ -76,6 +76,8 @@ Feature: Teachers fix and ignore completion problems in the course report
     And I log out
     And I am on the "cd-demo-nopassgrade" "Course" page logged in as "teacher1"
     And I navigate to "Completion health" in current page administration
+    And I should see "What to do next, most urgent first"
+    And I click on "Health" "link" in the "[role=tablist]" "css_element"
     And I should see "Pass grade missing"
 
   Scenario: Teachers who may not apply fixes see where to set things up instead

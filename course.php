@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Course completion health report.
+ * Course report: the summary of one course, and its problems from the checks.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -30,7 +30,7 @@ require(__DIR__ . '/../../config.php');
 
 $courseid = required_param('id', PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
-$tab = optional_param('tab', 'problems', PARAM_ALPHA);
+$tab = optional_param('tab', 'summary', PARAM_ALPHA);
 
 if ($courseid === (int) SITEID) {
     // The front page is not a course; send people to the site dashboard instead of checking it.
@@ -106,6 +106,10 @@ echo \local_chronifycompliance\local\page::open(
     !\local_chronifycompliance\local\page::from_course(),
     'coursereport'
 );
-echo $renderer->course_report($course, $tab);
+if ($tab === \local_chronifycompliance\output\course_view::TAB_SUMMARY) {
+    echo $renderer->render(new \local_chronifycompliance\output\course_view($course, $tab));
+} else {
+    echo $renderer->course_report($course, $tab);
+}
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();
