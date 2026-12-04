@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: Stage Q, frameworks you can trust
+## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 
 - Q1: the Overview headline is Your Learning Environment at a glance. Mappings are described as prepared by Kanonik
   from the official text and reviewed for the site by the organization. The README is rewritten from the code and a
@@ -34,6 +34,7 @@
   SOC 2, HIPAA, WCAG 2.2, Other), contact details, when you need it, and the email exactly as it will be sent to
   Kanonik Experts, with Open in my email and Copy text. The plugin sends nothing; the card then shows Asked Kanonik
   on the date.
+- Q9: Help screenshot of the Frameworks page with About this framework and the review; release 1.30.0.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 

@@ -85,7 +85,8 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         $data = [
             'desc' => $manager->string_exists('framework:' . $framework->id . ':desc', $component)
                 ? get_string('framework:' . $framework->id . ':desc', $component) : '',
-            'heading' => trim($framework->name . ', ' . $framework->version, ', '),
+            'heading' => str_contains($framework->name, $framework->version) || $framework->version === ''
+                ? $framework->name : $framework->name . ', ' . $framework->version,
             'scope' => $framework->scope,
             'officialurl' => $framework->source,
             'kanonikurl' => 'https://kanonik.ai',
