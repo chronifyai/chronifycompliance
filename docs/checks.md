@@ -112,7 +112,7 @@ The language string cache or the template cache is off (Warning; one click turns
 PHP, PostgreSQL, MySQL or MariaDB versions whose makers no longer give security updates (Warning), or stop within 90 days (Info). The end dates are kept in the check (`PHP_END`, `DB_END`) and updated with the plugin. Unknown versions are not reported. **Fix:** plan the upgrade with the server team.
 
 ### Backup status (`backupstatus`) · Warning or Info
-Automated course backups are off (Info: many sites back up the whole server), or courses failed their last automated backup (Warning). **Fix:** *Automated backup setup* and the *Backups* report.
+Automated course backups are off (Info: many sites back up the whole server, so it costs the health score little), or courses failed their last automated backup (Warning). For frameworks, backups off still counts as a gap: NIST CSF 2.0 PR.DS-11 is Not met until automated backups run, or you show your own server backups as evidence. **Fix:** *Automated backup setup* and the *Backups* report.
 
 ### Log table keeps growing (`logretention`) · Warning
 The standard log keeps events for ever while the site logs 10,000 or more events a day on average over 30 days. The counts come from the plugin's activity data (`siteday`), not from the log table. **Fix:** set *Keep logs for* in the standard log settings, after checking what your reports need.
@@ -147,6 +147,9 @@ Visitors are logged in as guest automatically (Warning); the login page offers g
 ### Risky capabilities for everyone (`riskyroles`) · Critical
 The authenticated user, guest or default front page role is allowed capabilities with configuration, data loss or XSS risk across the site, beyond Moodle's defaults for that role. One finding per role. **Fix:** *Define roles*: reset the role or remove the capabilities.
 
+
+### Personal data shown to everyone (`personaldata`) · Critical
+The roles everyone gets (authenticated user, guest and the default front page role) are allowed capabilities that show other people's personal data across the site, such as *View all grades* (`moodle/grade:viewall`) or full user details, beyond what Moodle gives them by default. Every learner could then see every other learner's grades. Capabilities that also risk configuration, data loss or scripts are reported by `riskyroles` instead. Counts toward FERPA 99.12 and 99.31(a)(1), GDPR Art. 5(1)(f) and 32, and NIST CSF 2.0 PR.AA-05. **Fix:** *Define roles*, remove the capability from the role (Prohibit or Not set).
 ### Profiles visible without logging in (`profilevisibility`) · Warning · fixable
 *Force users to log in for profiles* is off (and the whole site does not force log in), so anyone can see user profiles: names, pictures and the details users chose to show. Matters for FERPA directory information and GDPR data protection by default. **Fix:** one click turns *Force users to log in for profiles* on (preview and undo).
 

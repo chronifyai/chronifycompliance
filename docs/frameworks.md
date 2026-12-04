@@ -65,7 +65,7 @@ The engine reads only the plugin's stored findings. Each linked check is in one 
 
 | State | When | Counts as |
 | --- | --- | --- |
-| pass | Enabled, has run, no open warning or critical finding (info findings do not count against it) | Passing |
+| pass | Enabled, has run, no open warning or critical finding (info findings do not count against it, except those the check names as a gap in `get_gap_messages()`, such as automated backups off) | Passing |
 | fail | An open warning or critical finding | Not passing |
 | ignored | Only ignored warning or critical findings | Not passing: ignoring a problem does not meet a control |
 | off, notrun, error, missing | Turned off, not run yet, failed on its last run, or no longer exists | No evidence, left out |

@@ -28,6 +28,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(selfregistration::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(guestaccess::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(riskyroles::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(personaldata::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\check\security_check::class)]
 /**
  * Tests of the access and account checks of the Security pack, through their demo site scenarios.
@@ -42,11 +43,13 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * @covers \local_chronifycompliance\check\security\selfregistration
  * @covers \local_chronifycompliance\check\security\guestaccess
  * @covers \local_chronifycompliance\check\security\riskyroles
+ * @covers \local_chronifycompliance\check\security\personaldata
  * @covers \local_chronifycompliance\check\security_check
  */
 final class access_checks_test extends \advanced_testcase {
     /** @var string[] Checks of this step, each with a site scenario. */
-    private const CHECKS = ['adminmfa', 'guestaccess', 'inactiveadmins', 'passwordstrength', 'riskyroles', 'selfregistration'];
+    private const CHECKS = ['adminmfa', 'guestaccess', 'inactiveadmins', 'passwordstrength', 'personaldata', 'riskyroles',
+        'selfregistration'];
 
     /**
      * Run one check.

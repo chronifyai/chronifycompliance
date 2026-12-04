@@ -121,15 +121,15 @@ final class check_registry_test extends \advanced_testcase {
                 'cronstale', 'failingtasks', 'logretention', 'phpdbsupport', 'upgradeready'],
             base_check::PACK_SECURITY => ['adminmfa', 'availableupdates', 'coresecurity', 'corevulnerabilities', 'datarequests',
                 'dataretention', 'debugdisplay', 'exposedfiles', 'guestaccess', 'inactiveadmins', 'logging', 'passwordstrength',
-                'privacyofficer', 'profilevisibility', 'riskyroles', 'selfregistration', 'sessioncookies', 'sitepolicy',
-                'webservices', 'wstokens'],
+                'personaldata', 'privacyofficer', 'profilevisibility', 'riskyroles', 'selfregistration', 'sessioncookies',
+                'sitepolicy', 'webservices', 'wstokens'],
         ];
         $actual = array_map(fn(array $checks): array => array_keys($checks), check_registry::get_checks_by_pack());
         $this->assertSame(base_check::get_packs(), array_keys($actual), 'Every pack is listed, in display order.');
         foreach ($expected as $pack => $ids) {
             $this->assertSame($ids, $actual[$pack], "Checks of pack {$pack}");
         }
-        $this->assertCount(67, check_registry::get_checks());
+        $this->assertCount(68, check_registry::get_checks());
     }
 
     /**
@@ -143,7 +143,7 @@ final class check_registry_test extends \advanced_testcase {
         }
         $both = check_registry::get_checks(null, false, [base_check::PACK_SITE, base_check::PACK_COMPLETION]);
         $this->assertCount(35, $both);
-        $this->assertCount(20, check_registry::get_checks(null, false, [base_check::PACK_SECURITY]));
+        $this->assertCount(21, check_registry::get_checks(null, false, [base_check::PACK_SECURITY]));
         foreach (base_check::get_packs() as $pack) {
             $this->assertNotEmpty(base_check::get_pack_name($pack));
         }

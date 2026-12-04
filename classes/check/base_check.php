@@ -155,6 +155,18 @@ abstract class base_check {
     }
 
     /**
+     * Message keys of info findings that still mean a framework control is not met.
+     *
+     * An info finding is a suggestion for the health score, but some are a real gap for a framework: automated
+     * backups off is fine for a site backed up another way, yet it is no evidence that backups run.
+     *
+     * @return string[]
+     */
+    public function get_gap_messages(): array {
+        return [];
+    }
+
+    /**
      * Severity the administrator set for every finding of this check, if any.
      *
      * @return int|null

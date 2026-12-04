@@ -198,7 +198,7 @@
    ]
   },
   {
-   "p": "The frameworks count only what a Moodle™ site can show. Most of each framework covers your whole organization; those controls are not listed and need your own evidence. A framework result is not a statement that your organization is compliant. Each mapping is prepared by Kanonik from the official text. Someone at your organization reviews it for your site and records it on the Frameworks page."
+   "p": "The frameworks count only what a Moodle™ site can show. Most of each framework covers your whole organization; those controls are not listed and need your own evidence. Some Info findings are still a gap for a framework: with automated backups off, NIST CSF 2.0 PR.DS-11 stays Not met, though it costs the health score little. A framework result is not a statement that your organization is compliant. Each mapping is prepared by Kanonik from the official text. Someone at your organization reviews it for your site and records it on the Frameworks page."
   },
   {
    "h3": "Evidence export",

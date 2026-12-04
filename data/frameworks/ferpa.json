@@ -3,7 +3,7 @@
     "id": "ferpa",
     "name": "FERPA",
     "version": "34 CFR Part 99",
-    "revision": "1",
+    "revision": "2",
     "source": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99",
     "scope": "Moodle™ controls checked against FERPA (34 CFR Part 99, Subparts B to D). Notices, consent and hearings are handled by your school outside Moodle™ and need your own evidence.",
     "review": {
@@ -50,10 +50,10 @@
             "title": "Limits on the right to inspect",
             "text": "Records about other students are not shown to a parent or student.",
             "checks": [
-                "riskyroles"
+                "personaldata"
             ],
             "rule": "all",
-            "note": "Capabilities to see other users' data are not given to everyone."
+            "note": "Capabilities that show other people's records, such as every learner's grades or full profile details, are not given to everyone."
         },
         {
             "id": "99.20",
@@ -83,6 +83,7 @@
             "text": "Staff see records only when they have a legitimate educational interest, and the school uses reasonable methods to make sure of it.",
             "checks": [
                 "riskyroles",
+                "personaldata",
                 "guestaccess",
                 "adminmfa",
                 "passwordstrength",

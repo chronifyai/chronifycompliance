@@ -3,7 +3,7 @@
     "id": "nistcsf2",
     "name": "NIST CSF 2.0",
     "version": "2.0",
-    "revision": "2",
+    "revision": "3",
     "source": "https://www.nist.gov/cyberframework",
     "scope": "Moodle™ controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are outside Moodle™, are not listed here and need your own evidence.",
     "review": {
@@ -477,6 +477,7 @@
             "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
             "checks": [
                 "riskyroles",
+                "personaldata",
                 "guestaccess",
                 "webservices",
                 "wstokens"
@@ -541,7 +542,7 @@
                 "backupstatus"
             ],
             "rule": "all",
-            "note": "Automated course backups run and succeed. Testing restores, and backups of the server, database and data folder, need your own evidence."
+            "note": "Moodle™ automated course backups are on and the last runs succeeded. While they are off this is Not met, even if you back up another way: then the server, database and data folder backups, and restore tests, are your own evidence."
         },
         {
             "id": "PR.PS-01",

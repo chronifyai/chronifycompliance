@@ -207,6 +207,39 @@ final class framework_engine_test extends \advanced_testcase {
     }
 
     /**
+     * The shipped frameworks: backups off is a gap for NIST PR.DS-11 though only Info for the score, and grades shown to
+     * everyone fail FERPA 99.12 through the personal data check.
+     */
+    public function test_gap_and_personal_data(): void {
+        global $CFG;
+        loader::$paths = null;
+        loader::reset();
+        $this->only_checks(['backupstatus', 'riskyroles', 'personaldata']);
+        set_config('backup_auto_active', 0, 'backup');
+        assign_capability('moodle/grade:viewall', CAP_ALLOW, $CFG->defaultuserroleid, \context_system::instance()->id, true);
+        site_auditor::audit();
+
+        $states = evaluator::get_check_states();
+        $this->assertSame('fail', $states['backupstatus']['state'], 'Backups off is a gap');
+        $this->assertSame(base_check::SEVERITY_INFO, $states['backupstatus']['severity'], 'Still Info for the score');
+        $this->assertSame('pass', $states['riskyroles']['state'], 'Viewing grades is not a configuration risk');
+        $this->assertSame('fail', $states['personaldata']['state']);
+
+        $nist = evaluator::evaluate(loader::get('nistcsf2'), $states);
+        $this->assertSame(evaluator::NOT_MET, $nist['PR.DS-11']['status']);
+        $ferpa = evaluator::evaluate(loader::get('ferpa'), $states);
+        $this->assertSame(evaluator::NOT_MET, $ferpa['99.12']['status']);
+
+        // Backups on with no failures, and the capability removed: both controls are met.
+        set_config('backup_auto_active', 1, 'backup');
+        unassign_capability('moodle/grade:viewall', $CFG->defaultuserroleid, \context_system::instance()->id);
+        site_auditor::audit();
+        $states = evaluator::get_check_states();
+        $this->assertSame(evaluator::MET, evaluator::evaluate(loader::get('nistcsf2'), $states)['PR.DS-11']['status']);
+        $this->assertSame(evaluator::MET, evaluator::evaluate(loader::get('ferpa'), $states)['99.12']['status']);
+    }
+
+    /**
      * Course checks: a failing course fails the check across the site, and passes once fixed.
      */
     public function test_course_scenario(): void {

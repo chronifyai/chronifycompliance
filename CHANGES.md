@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: Stage Q, frameworks you can trust
+
+- Q1: the Overview headline is Your Learning Environment at a glance. Mappings are described as prepared by Kanonik
+  from the official text and reviewed for the site by the organization. The README is rewritten from the code and a
+  test keeps its numbers in step.
+- Q2: new check `personaldata` (Personal data shown to everyone): the roles everyone gets can see other people's
+  grades or details across the site. FERPA 99.12 now uses it, and it counts toward FERPA 99.31(a)(1), GDPR Art. 5(1)(f)
+  and 32, and NIST CSF 2.0 PR.AA-05. Info findings that are a real gap (automated backups off, updates not checked,
+  no privacy officer role) count as Not met in frameworks while staying Info in the health score. PR.DS-11 reworded.
+  Framework files: FERPA and GDPR revision 2, NIST CSF 2.0 revision 3.
+
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 
 - Measured on the large site: every tab of the learner report opens in 0.12 to 0.35 s, the PDF is made in under

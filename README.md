@@ -3,7 +3,7 @@
 One free Moodle plugin that checks course completion, SCORM, content, security and framework controls,
 shows one health score for the site, reports on learning across the whole site, and fixes what it finds.
 
-- **67 checks in four packs:** Completion (25), Content and SCORM (12), Site and performance (10) and Security (20).
+- **68 checks in four packs:** Completion (25), Content and SCORM (12), Site and performance (10) and Security (21).
   Every check, what it means and how to fix it: [docs/checks.md](docs/checks.md).
 - **One health score** from 0 to 100, with a score per pack and a weekly trend.
 - **Fixes with preview and undo.** One click fixes for course settings, guided fixes with steps and Check again for
