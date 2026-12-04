@@ -6491,3 +6491,187 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
         grid-template-columns: 28px minmax(0, 1fr);
     }
 }
+
+.lcc-cr {
+    position: relative;
+}
+
+.lcc-cr-msgback {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 17, 23, .38);
+    display: flex;
+    justify-content: flex-end;
+    z-index: 5;
+}
+
+.lcc-cr-msg {
+    width: min(600px, 100%);
+    background: var(--lcc-surface);
+    border-left: 1px solid var(--lcc-ink);
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.lcc-cr-msghead {
+    position: relative;
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--lcc-line);
+    background-color: #fff;
+    background-image: radial-gradient(rgba(13, 17, 23, .09) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+.lcc-cr-msgclose {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+}
+
+.lcc-cr-msgkicker {
+    line-height: normal;
+    font-size: 11px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+
+.lcc-designed .lcc-cr-msghead h2 {
+    margin: 6px 48px 0 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+.lcc-cr-msgbody {
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lcc-cr-msgbody p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+    line-height: 1.5;
+}
+
+.lcc-cr-msgfield {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.lcc-cr-msgbox {
+    box-sizing: content-box;
+    border: 1px solid #8a8f97;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    min-height: 20px;
+}
+
+.lcc-cr-msghint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--lcc-muted);
+}
+
+.lcc-cr-msghint a {
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}
+
+.lcc-cr-msgtextwrap {
+    background: #f5f6f7;
+    border: 1px solid var(--lcc-line);
+    padding: 14px 16px;
+}
+
+.lcc-cr-msgboxlabel {
+    line-height: 17px;
+    font-size: 11px;
+    color: var(--lcc-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.lcc-cr-msgtextwrap textarea {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 0;
+    resize: vertical;
+    color: var(--lcc-ink);
+}
+
+.lcc-cr-msgcheck {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 32px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.lcc-cr-msgcheck input {
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--lcc-ink);
+}
+
+.lcc-cr-msghow {
+    border: 1px solid var(--lcc-line);
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.lcc-cr-msghow .lcc-dmono {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.lcc-cr-msgfoot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 16px 28px;
+    border-top: 1px solid var(--lcc-line);
+}
+
+.lcc-cr-msgfoot .lcc-dbtn {
+    padding: 10px 16px;
+    line-height: normal;
+    font-weight: 600;
+}
+
+.lcc-cr-msgcancel {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}

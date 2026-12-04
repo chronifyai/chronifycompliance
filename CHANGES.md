@@ -40,6 +40,12 @@
   a headline with the days to the start. Two new checks in the Completion pack: `readyenrolment` (self enrolment
   closes before the start or opens after it, Info) and `readyduedates` (an assignment or quiz due outside the course
   dates, Warning), each with a demo scenario. 70 checks.
+- R7: prepared messages, built from the CRMessage board. From the Learners tab (overdue, stuck or at risk), the
+  Teachers tab (one teacher or every teacher with work waiting) and the Summary's steps, a panel shows who gets it and a
+  prepared text to edit; Send delivers it through Moodle™ messaging from your account (a notification for people who
+  do not accept messages from you), lists over 50 in a background task. An optional copy goes to each learner's manager
+  (new setting: Manager profile field). Only the kind, counts and date are stored (new table `msglog`), shown on the
+  course timeline; event `course_message_sent`. New capability `sendcoursemessage` (no archetypes).
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

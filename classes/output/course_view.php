@@ -70,6 +70,8 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @param int $page Learners tab: page, from 0.
      * @param int $period Timeline tab: days.
      * @param string[]|null $kinds Timeline tab: kinds of events, null for all.
+     * @param string $message A prepared message to show (one of course\\message::KINDS), '' for none.
+     * @param int $teacherid The teacher of a prepared note, 0 for every teacher with work waiting.
      */
     public function __construct(
         /** @var \stdClass The course. */
@@ -83,8 +85,15 @@ class course_view implements \core\output\named_templatable, \renderable {
         /** @var int Timeline period in days. */
         private int $period = \local_chronifycompliance\course\timeline::DEFAULT_PERIOD,
         /** @var string[]|null Timeline kinds, null for all. */
-        private ?array $kinds = null
+        private ?array $kinds = null,
+        /** @var string Prepared message to show. */
+        private string $message = '',
+        /** @var int Teacher of a prepared note. */
+        private int $teacherid = 0
     ) {
+        if (!in_array($message, \local_chronifycompliance\course\message::KINDS, true) || !$this->can_message()) {
+            $this->message = '';
+        }
         if (!in_array($period, \local_chronifycompliance\course\timeline::PERIODS, true)) {
             $this->period = \local_chronifycompliance\course\timeline::DEFAULT_PERIOD;
         }
@@ -207,6 +216,7 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'teachers' => $this->tab === self::TAB_TEACHERS ? $this->export_teachers() : null,
                 'health' => $this->tab === self::TAB_HEALTH ? $this->export_health() : null,
                 'timeline' => $this->tab === self::TAB_TIMELINE ? $this->export_timeline() : null,
+                'message' => $this->message !== '' ? $this->export_message() : null,
             ],
         ];
     }
@@ -448,7 +458,7 @@ class course_view implements \core\output\named_templatable, \renderable {
         }
         return [
             'segments' => $segments,
-            'actions' => [],
+            'actions' => $this->learner_actions($counts),
             'rows' => $rows,
             'hasrows' => (bool) $rows,
             'shown' => get_string('coursereport:lr:shown', self::C, (object) ['count' => count($rows), 'total' => $total]),
@@ -935,7 +945,7 @@ class course_view implements \core\output\named_templatable, \renderable {
         return [
             'rows' => $rows,
             'hasrows' => (bool) $rows,
-            'actions' => [],
+            'actions' => $this->teacher_actions($list, $users),
             'changes' => $crows,
             'haschanges' => (bool) $crows,
             'changesnote' => $note,
@@ -1176,6 +1186,17 @@ class course_view implements \core\output\named_templatable, \renderable {
                         'subject' => $subject]);
                     $sub = $e['unanswered'] ? get_string('coursereport:tl:unanswered', self::C, $e['unanswered']) : '';
                     break;
+                case 'message':
+                    $text = get_string('coursereport:tl:message', self::C, (object) ['what' => get_string(
+                        'coursereport:tl:what:' . $e['extra']['kind'],
+                        self::C
+                    ), 'count' => $e['extra']['count']]);
+                    $sub = $e['extra']['managers'] ? get_string(
+                        'coursereport:tl:messagemanagers',
+                        self::C,
+                        $e['extra']['managers']
+                    ) : '';
+                    break;
                 case 'health':
                     $text = get_string($e['extra']['to'] < $e['extra']['from'] ? 'coursereport:tl:healthdown'
                         : 'coursereport:tl:healthup', self::C, (object) $e['extra']);
@@ -1234,6 +1255,108 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Whether the person may send prepared messages from this course.
+     *
+     * @return bool
+     */
+    public function can_message(): bool {
+        return has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($this->course->id));
+    }
+
+    /**
+     * Prepare a reminder buttons of the Learners tab: for the chosen status, or overdue learners when all are shown.
+     *
+     * @param int[] $counts Status => learners.
+     * @return array[] label, url, primary
+     */
+    private function learner_actions(array $counts): array {
+        if (!$this->can_message()) {
+            return [];
+        }
+        $kind = $this->status === '' ? \local_chronifycompliance\course\message::OVERDUE : $this->status;
+        if (
+            !in_array($kind, [\local_chronifycompliance\course\message::OVERDUE, \local_chronifycompliance\course\message::STUCK,
+                \local_chronifycompliance\course\message::AT_RISK], true) || empty($counts[$kind])
+        ) {
+            return [];
+        }
+        $params = ['message' => $kind] + ($this->status === '' ? [] : ['f' => $this->status]);
+        return [['label' => get_string('coursereport:msg:prepare:' . $kind, self::C, $counts[$kind]),
+            'url' => self::url((int) $this->course->id, self::TAB_LEARNERS, $params)->out(false), 'primary' => true]];
+    }
+
+    /**
+     * Prepare a note buttons of the Teachers tab: one per teacher with work waiting, and one to all of them.
+     *
+     * @param \stdClass[] $list From course\\teachers::all().
+     * @param \stdClass[] $users Users by id.
+     * @return array[] label, url
+     */
+    private function teacher_actions(array $list, array $users): array {
+        if (!$this->can_message()) {
+            return [];
+        }
+        $id = (int) $this->course->id;
+        $out = [];
+        foreach ($list as $t) {
+            if ($t->waiting && isset($users[$t->userid])) {
+                $out[] = ['label' => get_string('coursereport:msg:prepare:teacher', self::C, fullname($users[$t->userid])),
+                    'url' => self::url($id, self::TAB_TEACHERS, ['message' => 'teacher', 'teacher' => $t->userid])->out(false)];
+            }
+        }
+        if (count($out) > 1) {
+            $out[] = ['label' => get_string('coursereport:msg:prepare:teachers', self::C),
+                'url' => self::url($id, self::TAB_TEACHERS, ['message' => 'teacher'])->out(false)];
+        }
+        return $out;
+    }
+
+    /**
+     * The prepared message panel: who gets it, the text to edit, the copy to managers and how it is sent.
+     *
+     * @return array
+     */
+    public function export_message(): array {
+        global $USER;
+        $kind = $this->message;
+        $recipients = \local_chronifycompliance\course\message::recipients($this->course, $kind, $this->teacherid);
+        $count = count($recipients);
+        $names = array_map(fn($r) => fullname($r->user), array_slice($recipients, 0, 2, true));
+        $back = self::url((int) $this->course->id, $this->tab, array_filter(['f' => $this->status,
+            'page' => $this->page ?: null]));
+        $field = $kind === \local_chronifycompliance\course\message::TEACHER ? null
+            : \local_chronifycompliance\course\message::manager_field();
+        $waiting = array_sum(array_map(fn($r) => $r->waiting, $recipients));
+        return [
+            'kind' => $kind,
+            'toteachers' => $kind === \local_chronifycompliance\course\message::TEACHER,
+            'courseid' => (int) $this->course->id,
+            'tab' => $this->tab,
+            'status' => $this->status,
+            'teacherid' => $this->teacherid,
+            'sesskey' => sesskey(),
+            'actionurl' => (new moodle_url('/local/chronifycompliance/course.php'))->out(false),
+            'title' => get_string('coursereport:msg:title:' . $kind, self::C, $kind === 'teacher' ? $waiting : $count),
+            'intro' => get_string('coursereport:msg:intro:' . $kind, self::C, $count),
+            'to' => $count > 2 ? get_string('coursereport:msg:tolistmore', self::C, (object) ['count' => $count,
+                'names' => implode(', ', $names), 'more' => $count - 2]) : get_string(
+                    'coursereport:msg:tolist',
+                    self::C,
+                    (object) ['count' => $count, 'names' => implode(', ', $names)]
+                ),
+            'changeurl' => $kind === 'teacher' ? self::url((int) $this->course->id, self::TAB_TEACHERS)->out(false)
+                : self::url((int) $this->course->id, self::TAB_LEARNERS, ['f' => $kind])->out(false),
+            'text' => \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER),
+            'managers' => $field ? get_string('coursereport:msg:managers', self::C, format_string($field->name)) : '',
+            'hasrecipients' => $count > 0,
+            'how' => get_string('coursereport:msg:howtext', self::C, get_string('coursereport:tl:message', self::C, (object) [
+                'what' => get_string('coursereport:tl:what:' . $kind, self::C), 'count' => $count])),
+            'send' => get_string($count === 1 ? 'coursereport:msg:send1' : 'coursereport:msg:send', self::C, $count),
+            'cancelurl' => $back->out(false),
+        ];
+    }
+
+    /**
      * Seconds as whole minutes, such as "38 min", or hours past an hour.
      *
      * @param int $seconds
@@ -1288,8 +1411,9 @@ class course_view implements \core\output\named_templatable, \renderable {
                 self::C,
                 $n
             ), get_string('coursereport:next:overduewhy', self::C, designed_report::short_date($f['overdue']['due'])),
-                self::url($id, self::TAB_LEARNERS, ['f' => 'overdue'])->out(false),
-                get_string('coursereport:next:seewho', self::C)];
+                $this->can_message() ? self::url($id, self::TAB_LEARNERS, ['f' => 'overdue', 'message' => 'overdue'])->out(false)
+                    : self::url($id, self::TAB_LEARNERS, ['f' => 'overdue'])->out(false),
+                get_string($this->can_message() ? 'coursereport:msg:prepare:reminder' : 'coursereport:next:seewho', self::C)];
         }
         $g = $f['grading'];
         if ($g['waiting']) {
@@ -1299,8 +1423,12 @@ class course_view implements \core\output\named_templatable, \renderable {
                 array_slice($teachers, 0, 2)
             )) : '');
             $steps[] = [$g['week'] ? 'warning' : 'info', get_string('coursereport:next:grading', self::C, (object) [
-                'count' => $g['waiting'], 'days' => $g['oldestdays']]), $why, self::url($id, self::TAB_TEACHERS)->out(false),
-                get_string('coursereport:next:seework', self::C)];
+                'count' => $g['waiting'], 'days' => $g['oldestdays']]), $why, self::url(
+                    $id,
+                    self::TAB_TEACHERS,
+                    $this->can_message() ? ['message' => 'teacher'] : []
+                )->out(false),
+                get_string($this->can_message() ? 'coursereport:msg:prepare:noteteacher' : 'coursereport:next:seework', self::C)];
         }
         $q = $f['question'];
         if ($q) {

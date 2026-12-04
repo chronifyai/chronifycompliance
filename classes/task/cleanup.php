@@ -160,6 +160,13 @@ class cleanup extends \core\task\scheduled_task {
         // Health score snapshots older than two years.
         $counts['scoresnapshots'] = \local_chronifycompliance\score\health_score::delete_old();
 
+        // Prepared message counts older than two years.
+        $counts['messages'] = $this->delete(
+            \local_chronifycompliance\course\message::TABLE,
+            'timecreated < :old',
+            ['old' => $now - 2 * 365 * DAYSECS]
+        );
+
         // SCORM evidence of deleted activities.
         $counts['scormevidence'] = \local_chronifycompliance\scorm\runtime_evidence::delete_orphans();
 
@@ -184,7 +191,7 @@ class cleanup extends \core\task\scheduled_task {
         // Rows of deleted courses (normally removed by the course_deleted observer).
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',
-                'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck'] as $table
+                'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck', 'local_chronifycompliance_msglog'] as $table
         ) {
             $counts[$table] = $this->delete(
                 $table,

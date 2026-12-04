@@ -34,4 +34,12 @@ $messageproviders = [
             'airnotifier' => MESSAGE_DISALLOWED,
         ],
     ],
+    // A prepared message from the course report to someone who does not accept messages from the sender.
+    'coursemessage' => [
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_DISALLOWED,
+            'airnotifier' => MESSAGE_DISALLOWED,
+        ],
+    ],
 ];

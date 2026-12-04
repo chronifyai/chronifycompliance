@@ -344,6 +344,7 @@ $string['chronifycompliance:applyfix'] = 'Apply and undo Chronify.Compliance fix
 $string['chronifycompliance:checklinks'] = 'Check the links of a course with Chronify.Compliance';
 $string['chronifycompliance:ignorefinding'] = 'Ignore Chronify.Compliance findings';
 $string['chronifycompliance:runscan'] = 'Run Chronify.Compliance site scans';
+$string['chronifycompliance:sendcoursemessage'] = 'Send prepared messages from the Chronify.Compliance course report';
 $string['chronifycompliance:viewcoursereport'] = 'View the Chronify.Compliance course report';
 $string['chronifycompliance:viewlearnerdiagnostic'] = 'View the Chronify.Compliance learner diagnostic';
 $string['chronifycompliance:viewsitereport'] = 'View the Chronify.Compliance site dashboard';
@@ -569,6 +570,75 @@ $string['coursereport:lr:notstarted'] = 'Not started';
 $string['coursereport:lr:overdue'] = 'Overdue';
 $string['coursereport:lr:shown'] = 'Showing {$a->count} of {$a->total}. Names open the learner report.';
 $string['coursereport:lr:stuck'] = 'Stuck';
+$string['coursereport:msg:boxlabel'] = 'Moodle™ message, from you, to each learner';
+$string['coursereport:msg:boxlabelteacher'] = 'Moodle™ message, from you, to each teacher';
+$string['coursereport:msg:cancel'] = 'Cancel';
+$string['coursereport:msg:change'] = 'Change who gets it';
+$string['coursereport:msg:close'] = 'Close';
+$string['coursereport:msg:copy'] = 'A copy of a message {$a->sender} sent to your team ({$a->names}):';
+$string['coursereport:msg:copytext'] = 'Copy text';
+$string['coursereport:msg:edit'] = 'Edit the text below';
+$string['coursereport:msg:how'] = 'How it is sent';
+$string['coursereport:msg:howtext'] = 'Sent through Moodle™ messaging from your account, so replies come to you. People who turned off messages get it as a notification. Recorded on the course timeline: {$a}.';
+$string['coursereport:msg:intro:atrisk'] = 'A nudge to the {$a} learners at risk of stalling. Read it, change anything, then send it. Nothing is sent until you press Send.';
+$string['coursereport:msg:intro:overdue'] = 'A reminder to the {$a} overdue learners. Read it, change anything, then send it. Nothing is sent until you press Send.';
+$string['coursereport:msg:intro:stuck'] = 'A note to the {$a} learners who stopped at the same activity. Read it, change anything, then send it. Nothing is sent until you press Send.';
+$string['coursereport:msg:intro:teacher'] = 'A note about work waiting for a grade. Read it, change anything, then send it. Nothing is sent until you press Send.';
+$string['coursereport:msg:kicker'] = 'Course report · Prepared message';
+$string['coursereport:msg:managers'] = 'Also send a copy to their managers (profile field {$a})';
+$string['coursereport:msg:message'] = 'Message';
+$string['coursereport:msg:nobody'] = 'Nobody gets this message right now.';
+$string['coursereport:msg:prepare:atrisk'] = 'Prepare a note to {$a} at risk';
+$string['coursereport:msg:prepare:noteteacher'] = 'Prepare a note to the teacher';
+$string['coursereport:msg:prepare:overdue'] = 'Prepare a reminder to {$a} overdue';
+$string['coursereport:msg:prepare:reminder'] = 'Prepare a reminder';
+$string['coursereport:msg:prepare:stuck'] = 'Prepare a note to {$a} stuck';
+$string['coursereport:msg:prepare:teacher'] = 'Prepare a note to {$a}';
+$string['coursereport:msg:prepare:teachers'] = 'Prepare a note to every teacher with work waiting';
+$string['coursereport:msg:queued'] = 'Message queued for {$a} people. A background task sends it in the next few minutes.';
+$string['coursereport:msg:send'] = 'Send to {$a} people';
+$string['coursereport:msg:send1'] = 'Send to 1 person';
+$string['coursereport:msg:sent'] = 'Message sent to {$a} people.';
+$string['coursereport:msg:subject'] = 'A message about {$a}';
+$string['coursereport:msg:text:atrisk'] = 'Hi {firstname},
+
+Just checking in on {$a->course}. You are {progress} through. A little time this week keeps you on track.
+
+Open the course: {courselink}
+
+Thank you,
+{$a->sender}';
+$string['coursereport:msg:text:overdue'] = 'Hi {firstname},
+
+{$a->course} was due on {due} and is required for your role. You are {progress} through, so you can carry on where you stopped.
+
+Open the course: {courselink}
+
+Thank you,
+{$a->sender}';
+$string['coursereport:msg:text:stuck'] = 'Hi {firstname},
+
+I noticed you stopped at {$a->activity} in {$a->course}. If something is not working or is unclear, reply to this message and I will help.
+
+Open the course: {courselink}
+
+Thank you,
+{$a->sender}';
+$string['coursereport:msg:text:teacher'] = 'Hi {firstname},
+
+{waiting} submissions in {$a->course} are waiting for a grade. Learners cannot complete the course until they are graded. Could you take a look this week?
+
+Open the course: {courselink}
+
+Thank you,
+{$a->sender}';
+$string['coursereport:msg:title:atrisk'] = 'Encourage {$a} learners at risk';
+$string['coursereport:msg:title:overdue'] = 'Remind {$a} overdue learners';
+$string['coursereport:msg:title:stuck'] = 'Help {$a} stuck learners';
+$string['coursereport:msg:title:teacher'] = 'A note about {$a} submissions waiting';
+$string['coursereport:msg:to'] = 'To';
+$string['coursereport:msg:tolist'] = '{$a->count} people: {$a->names}';
+$string['coursereport:msg:tolistmore'] = '{$a->count} people: {$a->names} and {$a->more} more';
 $string['coursereport:next'] = 'What to do next, most urgent first';
 $string['coursereport:next:critical'] = '{$a} critical problems in this course';
 $string['coursereport:next:critical1'] = '1 critical problem in this course';
@@ -674,6 +744,7 @@ $string['coursereport:tl:filter:due'] = 'Due dates and renewals';
 $string['coursereport:tl:filter:enrolments'] = 'Enrolments';
 $string['coursereport:tl:filter:forums'] = 'Forums';
 $string['coursereport:tl:filter:health'] = 'Health';
+$string['coursereport:tl:filter:messages'] = 'Messages';
 $string['coursereport:tl:filter:teacher'] = 'Teacher changes';
 $string['coursereport:tl:forum'] = '{$a->name} asked: {$a->subject}';
 $string['coursereport:tl:healthdown'] = 'Health fell from {$a->from} to {$a->to}';
@@ -684,12 +755,19 @@ $string['coursereport:tl:kind:edit'] = 'Teacher edit';
 $string['coursereport:tl:kind:enrolled'] = 'Enrolled';
 $string['coursereport:tl:kind:forum'] = 'Forum';
 $string['coursereport:tl:kind:health'] = 'Health';
+$string['coursereport:tl:kind:message'] = 'Message';
 $string['coursereport:tl:kind:overdue'] = 'Overdue';
+$string['coursereport:tl:message'] = '{$a->what} sent to {$a->count} people';
+$string['coursereport:tl:messagemanagers'] = '{$a} copies to managers';
 $string['coursereport:tl:overdue'] = '{$a} learners became overdue';
 $string['coursereport:tl:overdue1'] = '1 learner became overdue';
 $string['coursereport:tl:someone'] = 'Someone';
 $string['coursereport:tl:today'] = 'Today {$a}';
 $string['coursereport:tl:unanswered'] = 'Unanswered for {$a} days';
+$string['coursereport:tl:what:atrisk'] = 'Note to learners at risk';
+$string['coursereport:tl:what:overdue'] = 'Reminder';
+$string['coursereport:tl:what:stuck'] = 'Note to stuck learners';
+$string['coursereport:tl:what:teacher'] = 'Note to teachers';
 $string['coursereport:today'] = 'Today';
 $string['coursereport:tr:by'] = 'by {$a}';
 $string['coursereport:tr:certificates'] = 'Certificates';
@@ -965,6 +1043,7 @@ $string['error:packagetoolarge'] = 'This package is too large to analyze here (l
 $string['error:toomanyusers'] = 'This site has {$a} users. The demo seeder only runs on test sites with at most 100 users.';
 $string['error:undochanged'] = 'This setting was changed after the fix, so the fix cannot be undone automatically. Check the setting in the course.';
 $string['event:coursecheckrequested'] = 'Chronify.Compliance course check requested';
+$string['event:coursemessagesent'] = 'Prepared message sent from the course report';
 $string['event:coursereportviewed'] = 'Completion health report viewed';
 $string['event:dashboardviewed'] = 'Chronify.Compliance dashboard viewed';
 $string['event:findingignored'] = 'Chronify.Compliance finding ignored';
@@ -1781,6 +1860,7 @@ $string['links:truncated'] = 'This course has more links than one check covers; 
 $string['links:unverified'] = 'Could not verify';
 $string['links:unverified_help'] = 'The site refused the check, timed out or returned an error. Open the link to check it yourself.';
 $string['links:where'] = 'Where: {$a}';
+$string['messageprovider:coursemessage'] = 'Prepared messages from the course report';
 $string['messageprovider:criticalfinding'] = 'New critical completion problems in a course';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
@@ -1943,7 +2023,7 @@ $string['privacy:metadata:compl:userid'] = 'The user who completed the course.';
 $string['privacy:metadata:connect'] = 'Reserved for a later release: the consent given to share anonymous site totals. Nothing is stored yet.';
 $string['privacy:metadata:connect:timeconsented'] = 'When consent was given.';
 $string['privacy:metadata:connect:usermodified'] = 'The administrator who gave or withdrew consent.';
-$string['privacy:metadata:core_message'] = 'Popup notifications about new critical problems are sent to teachers when the site enables them.';
+$string['privacy:metadata:core_message'] = 'Popup notifications about new critical problems are sent to teachers when the site enables them, and prepared messages from the course report are sent from the administrator\'s account through Moodle™ messaging.';
 $string['privacy:metadata:ctime'] = 'Each course completion with when the learner was enrolled, copied nightly for the Time to complete report.';
 $string['privacy:metadata:ctime:courseid'] = 'The course.';
 $string['privacy:metadata:ctime:timecompleted'] = 'When the learner completed the course.';
@@ -3252,6 +3332,9 @@ $string['settings:linktimeout'] = 'Timeout (seconds)';
 $string['settings:linktimeout_desc'] = 'How long to wait for an outside site before reporting that it could not be verified.';
 $string['settings:load'] = 'Load control';
 $string['settings:load_desc'] = 'Keep scans light on large sites. On a large site, run the first full scan at night.';
+$string['settings:managerfield'] = 'Manager profile field';
+$string['settings:managerfield_desc'] = 'The custom profile field that holds each person\'s manager, as an email address or a username. When it is set, prepared reminders in the course report can also send a copy to each learner\'s manager.';
+$string['settings:managerfield_none'] = 'None';
 $string['settings:maxpackagesize'] = 'Largest package to analyze (MB)';
 $string['settings:maxpackagesize_desc'] = 'Uncompressed size above which a SCORM package is not analyzed.';
 $string['settings:nochecks'] = 'No checks are available.';
@@ -3372,6 +3455,7 @@ $string['task:reportsummaries'] = 'Chronify.Compliance: summaries for the report
 $string['task:scansite'] = 'Chronify.Compliance: scan all courses';
 $string['task:schedulelinkchecks'] = 'Chronify.Compliance: check links of new courses';
 $string['task:scoresnapshot'] = 'Store the weekly Chronify.Compliance health score';
+$string['task:sendcoursemessage'] = 'Chronify.Compliance: send a prepared message from the course report';
 $string['task:timeflush'] = 'Add up measured time';
 $string['template:noname'] = 'Give the template a name.';
 $string['template:toomany'] = 'You can keep up to {$a} templates per report. Delete one to save another.';

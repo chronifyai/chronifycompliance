@@ -25,7 +25,7 @@ use local_chronifycompliance\score\health_score;
 
 /**
  * What happened in one course, newest first: completions and enrolments by day, due dates and learners who became
- * overdue, teacher changes, new forum discussions and changes in health. Reads the plugin's own tables.
+ * overdue, teacher changes, new forum discussions, changes in health and prepared messages sent. Reads the plugin's own tables.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -44,8 +44,11 @@ final class timeline {
     public const FORUMS = 'forums';
     /** @var string Kind: health. */
     public const HEALTH = 'health';
+    /** @var string Kind: prepared messages sent from the course report. */
+    public const MESSAGES = 'messages';
     /** @var string[] Kinds, in filter order. */
-    public const KINDS = [self::COMPLETIONS, self::ENROLMENTS, self::DUE, self::TEACHER, self::FORUMS, self::HEALTH];
+    public const KINDS = [self::COMPLETIONS, self::ENROLMENTS, self::DUE, self::TEACHER, self::FORUMS, self::HEALTH,
+        self::MESSAGES];
     /** @var int[] Periods, in days. */
     public const PERIODS = [7, 30, 90, 365];
     /** @var int Default period. */
@@ -176,6 +179,12 @@ final class timeline {
                         'extra' => ['from' => $previous, 'to' => (int) $row->score]];
                 }
                 $previous = (int) $row->score;
+            }
+        }
+        if (isset($want[self::MESSAGES])) {
+            foreach (message::sent($id, $from) as $m) {
+                $events[] = ['time' => (int) $m->timecreated, 'kind' => self::MESSAGES, 'type' => 'message', 'tone' => 'white',
+                    'extra' => ['kind' => $m->kind, 'count' => (int) $m->recipients, 'managers' => (int) $m->managers]];
             }
         }
         usort($events, fn($a, $b) => $b['time'] <=> $a['time']);
