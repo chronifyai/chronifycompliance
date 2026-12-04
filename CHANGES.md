@@ -25,6 +25,10 @@
   review with the controls a later revision changed. The evidence export carries both lines. Each control shows
   How we check it. Framework files: `prepared`, `changes`, `clauseprefix` and a `clause` link per control replace
   `review`. New table `fwreview`.
+- Q7: links between the frameworks and the plugin. Each control links to its clause in the official text (Read
+  §99.12), Setup step 2 links each framework's official text, and every finding shows Counts toward with the controls
+  of your chosen frameworks it moves, each opening that control on the Frameworks page. The same list is in Help
+  (Every check, A to Z) and in the Ask an expert email.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 

@@ -6001,3 +6001,33 @@ a.lcd-tile:focus {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Links between frameworks and the plugin (step Q7). */
+.lcc-fw-clause {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-finding-counts {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-finding-counts .lcc-mono {
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-right: 4px;
+}
+.lcc-finding-counts a {
+    color: var(--lcc-ink);
+    font-weight: 600;
+}
+.lcc-finding-counts .lcc-counts-sep:last-child {
+    display: none;
+}
+.lcc-setup-official {
+    font-size: 13px;
+    font-weight: 600;
+}

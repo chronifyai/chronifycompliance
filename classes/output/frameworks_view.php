@@ -332,6 +332,10 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 'statuslabel' => get_string('framework:status:' . $status, $component),
                 'pillclass' => 'lcd-pill ' . self::PILLS[$status],
                 'note' => $control->note,
+                'anchor' => \local_chronifycompliance\framework\counts_toward::anchor($control->id),
+                'clause' => $control->clause,
+                'clauselabel' => $control->clause
+                    ? get_string('frameworks:clause', $component, $framework->clauseprefix . $control->id) : '',
                 'evidence' => [],
                 'position' => $position++,
                 'expert' => null,
