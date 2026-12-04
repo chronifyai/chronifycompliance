@@ -20,6 +20,7 @@ use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\local\timetrack;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(time_data::class)]
 /**
  * Tests for one person's time on the learner diagnostic.
  *
@@ -30,7 +31,6 @@ use local_chronifycompliance\local\timetrack;
  * @covers     \local_chronifycompliance\learner\time_data
  * @covers     \local_chronifycompliance\output\learner_report
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(time_data::class)]
 final class time_data_test extends \advanced_testcase {
     /**
      * Refresh datasets to the end.
