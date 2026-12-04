@@ -80,7 +80,7 @@ Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 ## Data layer
 
 Pages, reports and checks never read the large Moodle tables (logs, SCORM tracking, files) while a page loads.
-34 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
+35 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
 
 | Dataset | Source | Fills |
 | --- | --- | --- |
