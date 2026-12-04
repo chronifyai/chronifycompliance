@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: Stage R, the course report
+## 1.31.0 (2026-12-04): The course report (Stage R)
 
 - R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
   changed or deleted, and who did it, from the standard log). The quizzes dataset now works out how well each question
@@ -58,6 +58,8 @@
   (Learner and Course switch, suggestions as you type); `course.php` without a course is Find a course, and the course
   search in the tab bar uses it. Course names in the reports open the course report. The course's More menu link is
   now called Course report.
+- R11: measured on the large site; Help section Course report with two screenshots (Summary and a prepared message);
+  All problems of a course in the Completion section of Help; release 1.31.0.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 
