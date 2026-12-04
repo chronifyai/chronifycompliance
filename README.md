@@ -146,6 +146,7 @@ SCORM tracking rows.
 | Fill the report tiles | daily at 5:00 |
 | Rank the courses that need a look this week | daily at 5:00 |
 | Store the health score for the trend | weekly, Monday at 6:00 |
+| Send notifications (nothing until one is turned on, except the two critical alerts) | every 5 minutes |
 | Add up measured time | every minute |
 | Clean up | hourly |
 

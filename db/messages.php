@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Message providers. Popup notifications only: e-mail and mobile push are not allowed.
+ * Message providers. The two of the course report are popup notifications only. Each notification on the
+ * Notifications page has its own provider, so every person can choose how they get it in their preferences.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -43,3 +44,9 @@ $messageproviders = [
         ],
     ],
 ];
+
+foreach (\local_chronifycompliance\notify\registry::all() as $notification) {
+    if ($notification->get_provider() === 'n' . $notification->get_id()) {
+        $messageproviders[$notification->get_provider()] = $notification->get_provider_definition();
+    }
+}
