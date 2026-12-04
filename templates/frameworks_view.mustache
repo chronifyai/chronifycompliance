@@ -30,7 +30,7 @@
         "about": {"heading": "NIST CSF 2.0, 2.0", "desc": "A widely used security framework.", "scope": "Moodle controls.",
             "officialurl": "#", "kanonikurl": "#", "mapping": "Mapping prepared by Kanonik from the official text, revision 3.",
             "none": true, "tag": "Not yet reviewed for your site", "text": "Someone at your organization can record a review.",
-            "form": {"actionurl": "#", "sesskey": "x", "frameworkid": "nistcsf2", "title": "Mark the NIST CSF 2.0 mapping as reviewed",
+            "form": {"actionurl": "#", "reviewurl": "#", "sesskey": "x", "frameworkid": "nistcsf2", "title": "Mark the NIST CSF 2.0 mapping as reviewed",
             "kicker": "Frameworks", "name": "Dana Ruiz", "role": "", "note": "", "checked": false, "open": false,
             "mapping": "Mapping prepared by Kanonik.", "exportreview": "Reviewed for this site by Dana Ruiz."
         }
@@ -106,8 +106,8 @@
                 </div>
                 <div class="lcc-fw-review-actions">
                     {{#updated}}{{#changed}}<button type="button" class="btn btn-secondary" data-action="lcc-show-changed">{{#str}}frameworks:review:changed, local_chronifycompliance{{/str}}</button>{{/changed}}{{/updated}}
-                    {{#done}}<a class="btn btn-link lcc-fw-again" href="{{form.actionurl}}&amp;review=1#lcc-fw-review-form" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:again, local_chronifycompliance{{/str}}</a>{{/done}}
-                    {{^done}}<a class="btn btn-secondary" href="{{form.actionurl}}&amp;review=1#lcc-fw-review-form" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:mark, local_chronifycompliance{{/str}}</a>{{/done}}
+                    {{#done}}<a class="btn btn-link lcc-fw-again" href="{{form.reviewurl}}" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:again, local_chronifycompliance{{/str}}</a>{{/done}}
+                    {{^done}}<a class="btn btn-secondary" href="{{form.reviewurl}}" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:mark, local_chronifycompliance{{/str}}</a>{{/done}}
                 </div>
             </div>
         </section>
