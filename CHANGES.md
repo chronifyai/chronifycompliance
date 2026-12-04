@@ -31,6 +31,15 @@
   certificates that lapse in 60 days, the renewal period and renewals month by month. Teachers: graded in 30 days,
   waiting, median days to grade, forum replies, last edit, time and last access for each teacher, and recent changes
   to the course from the logs. The Summary's grading step opens the Teachers tab.
+- R6: Health, Timeline and Ready to launch, built from the CRHealth, CRTimeline and CRReadiness boards. Health: the
+  weekly health trend (with the change to the course behind the biggest drop), the latest scan and every open problem
+  with what to do, plus broken links; the full problems view with fixes, ignored and fixed stays one link away.
+  Timeline: completions and enrolments by day, due dates and learners who became overdue, teacher changes, new forum
+  questions and changes in health, for 7, 30, 90 days or a year, with filters. Ready to launch replaces the Summary for
+  a course that starts within 30 days: each readiness item marked Not ready, Check or Ready, with where to fix it, and
+  a headline with the days to the start. Two new checks in the Completion pack: `readyenrolment` (self enrolment
+  closes before the start or opens after it, Info) and `readyduedates` (an assignment or quiz due outside the course
+  dates, Warning), each with a demo scenario. 70 checks.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

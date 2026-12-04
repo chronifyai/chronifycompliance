@@ -6237,16 +6237,6 @@ a.lcd-tile:focus {
     line-height: 1.5;
 }
 
-@media (max-width: 799.98px) {
-    .lcc-cr-two {
-        grid-template-columns: 1fr;
-    }
-
-    .lcc-cr-steps li {
-        grid-template-columns: 28px minmax(0, 1fr);
-    }
-}
-
 .lcc-cr-segbar {
     display: flex;
     flex-wrap: wrap;
@@ -6406,4 +6396,98 @@ a.lcd-tile:focus {
 
 .lcc-cr-when {
     white-space: nowrap;
+}
+
+.lcc-cr-launch {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 16px 22px 8px;
+}
+
+.lcc-cr-launchhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+}
+
+.lcc-cr-launchhead b {
+    font-size: 44px;
+    letter-spacing: -.04em;
+}
+
+.lcc-cr-launchhead > span {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.lcc-cr-launchhead .lcc-cr-launchstate {
+    margin-left: auto;
+}
+
+.lcc-cr-launch ol {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.lcc-cr-launch li {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+
+.lcc-cr-launch li a.lcc-dbtn,
+.lcc-cr-rowbtn {
+    padding: 10px 16px;
+    line-height: normal;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.lcc-cr-launchlabel {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lcc-cr-launchlabel[data-state="notready"] {
+    color: var(--lcc-crit);
+}
+
+.lcc-cr-launchlabel[data-state="check"] {
+    color: var(--lcc-warn);
+}
+
+.lcc-cr-launchlabel[data-state="ready"] {
+    color: var(--lcc-green);
+}
+
+.lcc-dtable td a.lcc-cr-rowbtn {
+    text-decoration: none;
+}
+
+.lcc-cr-two-wide {
+    grid-template-columns: 2fr 1fr;
+}
+
+a.lcc-dbtn-ink.lcc-cr-rowbtn,
+a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
+    color: #fff;
+}
+
+@media (max-width: 799.98px) {
+    .lcc-cr-two,
+    .lcc-cr-two-wide {
+        grid-template-columns: 1fr;
+    }
+
+    .lcc-cr-steps li {
+        grid-template-columns: 28px minmax(0, 1fr);
+    }
 }

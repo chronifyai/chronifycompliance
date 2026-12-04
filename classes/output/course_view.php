@@ -48,9 +48,11 @@ class course_view implements \core\output\named_templatable, \renderable {
     public const TAB_TEACHERS = 'teachers';
     /** @var string Tab: health, the course's problems from the checks. */
     public const TAB_HEALTH = 'health';
+    /** @var string Tab: what happened, newest first. */
+    public const TAB_TIMELINE = 'timeline';
     /** @var string[] Tabs in order. */
     public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_ASSESSMENT,
-        self::TAB_ENGAGEMENT, self::TAB_TIME, self::TAB_TRAINING, self::TAB_TEACHERS, self::TAB_HEALTH];
+        self::TAB_ENGAGEMENT, self::TAB_TIME, self::TAB_TRAINING, self::TAB_TEACHERS, self::TAB_HEALTH, self::TAB_TIMELINE];
     /** @var int Learners on one page of the Learners tab. */
     public const PER_PAGE = 50;
     /** @var string Plugin component. */
@@ -66,6 +68,8 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @param string $tab
      * @param string $status Learners tab: learners with this status only, '' for everyone.
      * @param int $page Learners tab: page, from 0.
+     * @param int $period Timeline tab: days.
+     * @param string[]|null $kinds Timeline tab: kinds of events, null for all.
      */
     public function __construct(
         /** @var \stdClass The course. */
@@ -75,8 +79,17 @@ class course_view implements \core\output\named_templatable, \renderable {
         /** @var string Learners with this status only. */
         private string $status = '',
         /** @var int Page of learners. */
-        private int $page = 0
+        private int $page = 0,
+        /** @var int Timeline period in days. */
+        private int $period = \local_chronifycompliance\course\timeline::DEFAULT_PERIOD,
+        /** @var string[]|null Timeline kinds, null for all. */
+        private ?array $kinds = null
     ) {
+        if (!in_array($period, \local_chronifycompliance\course\timeline::PERIODS, true)) {
+            $this->period = \local_chronifycompliance\course\timeline::DEFAULT_PERIOD;
+        }
+        $this->kinds = $kinds === null ? \local_chronifycompliance\course\timeline::KINDS
+            : array_values(array_intersect(\local_chronifycompliance\course\timeline::KINDS, $kinds));
         if (!in_array($status, \local_chronifycompliance\course\learners::STATUSES, true)) {
             $this->status = '';
         }
@@ -116,9 +129,7 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @return moodle_url
      */
     public static function url(int $courseid, string $tab = self::TAB_SUMMARY, array $params = []): moodle_url {
-        // Until the Health tab is rebuilt, it opens the problems of the course from the checks.
-        $params = ['id' => $courseid] + ($tab === self::TAB_SUMMARY ? [] : ['tab' => $tab === self::TAB_HEALTH ? 'problems'
-            : $tab]) + $params;
+        $params = ['id' => $courseid] + ($tab === self::TAB_SUMMARY ? [] : ['tab' => $tab]) + $params;
         return new moodle_url('/local/chronifycompliance/course.php', $params);
     }
 
@@ -184,7 +195,9 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'summarytext' => $this->summary_text($name),
                 'exporturl' => self::url($id)->out(false),
                 'courseurl' => (new moodle_url('/course/view.php', ['id' => $id]))->out(false),
-                'summary' => $this->tab === self::TAB_SUMMARY ? $this->export_summary() : null,
+                'launch' => $this->starts_soon() && in_array($this->tab, [self::TAB_SUMMARY, self::TAB_HEALTH], true)
+                    ? $this->export_launch() : null,
+                'summary' => $this->tab === self::TAB_SUMMARY && !$this->starts_soon() ? $this->export_summary() : null,
                 'learners' => $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
                 'activities' => $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
                 'assessment' => $this->tab === self::TAB_ASSESSMENT ? $this->export_assessment() : null,
@@ -192,7 +205,8 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'time' => $this->tab === self::TAB_TIME ? $this->export_time() : null,
                 'training' => $this->tab === self::TAB_TRAINING ? $this->export_training() : null,
                 'teachers' => $this->tab === self::TAB_TEACHERS ? $this->export_teachers() : null,
-                'health' => null,
+                'health' => $this->tab === self::TAB_HEALTH ? $this->export_health() : null,
+                'timeline' => $this->tab === self::TAB_TIMELINE ? $this->export_timeline() : null,
             ],
         ];
     }
@@ -204,6 +218,13 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @return string
      */
     public function headline(string $name): string {
+        if ($this->starts_soon()) {
+            $days = max(1, (int) ceil(((int) $this->course->startdate - time()) / DAYSECS));
+            $notready = count(array_filter($this->launch_items(), fn($i) => $i['state'] === 'notready'));
+            return get_string('coursereport:head:starts', self::C, (object) ['course' => $name, 'days' => $days]) . ' '
+                . ($notready ? get_string($notready === 1 ? 'coursereport:head:fix1' : 'coursereport:head:fix', self::C, $notready)
+                    : get_string('coursereport:head:ready', self::C));
+        }
         $f = $this->facts();
         if (!$f['learners']['learners']) {
             return get_string('coursereport:head:nolearners', self::C, $name);
@@ -237,7 +258,11 @@ class course_view implements \core\output\named_templatable, \renderable {
         if (!$this->course->visible) {
             $status = 'hidden';
         } else if ((int) $this->course->startdate > $now) {
-            $status = 'notstarted';
+            return ['status' => 'notstarted', 'label' => get_string(
+                'coursereport:status:starts',
+                self::C,
+                designed_report::short_date((int) $this->course->startdate)
+            )];
         } else if ((int) $this->course->enddate && (int) $this->course->enddate < $now) {
             $status = 'ended';
         } else {
@@ -915,6 +940,297 @@ class course_view implements \core\output\named_templatable, \renderable {
             'haschanges' => (bool) $crows,
             'changesnote' => $note,
         ];
+    }
+
+    /** @var array|null Ready to launch items, read once. */
+    private ?array $launch = null;
+
+    /**
+     * Whether the course starts within the next 30 days.
+     *
+     * @return bool
+     */
+    public function starts_soon(): bool {
+        return \local_chronifycompliance\local\readiness::starts_soon($this->course);
+    }
+
+    /**
+     * Ready to launch items, once per page.
+     *
+     * @return array[]
+     */
+    private function launch_items(): array {
+        return $this->launch ??= \local_chronifycompliance\course\launch::items($this->course);
+    }
+
+    /**
+     * Ready to launch: days to the start and each item, not ready first.
+     *
+     * @return array
+     */
+    public function export_launch(): array {
+        $items = $this->launch_items();
+        $notready = count(array_filter($items, fn($i) => $i['state'] === 'notready'));
+        $rows = [];
+        foreach ($items as $i) {
+            $rows[] = [
+                'state' => $i['state'],
+                'statelabel' => get_string('coursereport:launch:' . $i['state'], self::C),
+                'text' => get_string('coursereport:launch:' . $i['key'], self::C, (object) $i['a']),
+                'why' => $i['message'] ?? get_string('coursereport:launch:' . $i['key'] . 'why', self::C, (object) $i['a']),
+                'url' => $i['url'],
+                'action' => $i['url'] ? get_string('coursereport:launch:how', self::C) : '',
+            ];
+        }
+        return [
+            'days' => max(1, (int) ceil(((int) $this->course->startdate - time()) / DAYSECS)),
+            'summary' => get_string(
+                $notready === 1 ? 'coursereport:launch:days1' : 'coursereport:launch:days',
+                self::C,
+                $notready
+            ),
+            'ready' => !$notready,
+            'readylabel' => get_string($notready ? 'coursereport:launch:notready' : 'coursereport:launch:ready', self::C),
+            'items' => $rows,
+            'note' => get_string('coursereport:launch:note', self::C, \local_chronifycompliance\local\readiness::SOON_DAYS),
+        ];
+    }
+
+    /**
+     * The Health tab: the health trend, the latest scan and the problems found.
+     *
+     * @return array
+     */
+    public function export_health(): array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $f = $this->facts();
+        $history = $f['health']['history'];
+        $labels = [];
+        $month = '';
+        foreach ($history as $i => $row) {
+            $label = \core_text::strtoupper(userdate((int) $row->timecreated, '%b'));
+            $labels[] = $i === count($history) - 1 ? get_string('coursereport:en:now', self::C) : ($label !== $month ? $label : '');
+            $month = $label;
+        }
+        $note = get_string('coursereport:he:nohistory', self::C);
+        if (count($history) > 1) {
+            $first = (int) $history[0]->score;
+            $last = (int) end($history)->score;
+            // The biggest weekly drop, and the change to the course just before it.
+            $drop = null;
+            for ($i = 1; $i < count($history); $i++) {
+                $d = (int) $history[$i - 1]->score - (int) $history[$i]->score;
+                if ($d > 0 && (!$drop || $d > $drop[0])) {
+                    $drop = [$d, (int) $history[$i - 1]->timecreated, (int) $history[$i]->timecreated];
+                }
+            }
+            if ($last < $first && $drop) {
+                $note = get_string('coursereport:he:down', self::C, (object) ['points' => $first - $last,
+                    'since' => designed_report::short_date($drop[1])]);
+                $change = $DB->get_records_select(
+                    \local_chronifycompliance\data\datasets\coursechanges::TABLE,
+                    "courseid = :courseid AND target = 'module' AND timecreated > :from AND timecreated <= :to",
+                    ['courseid' => $id, 'from' => $drop[1], 'to' => $drop[2]],
+                    'timecreated DESC',
+                    'id, name, timecreated',
+                    0,
+                    1
+                );
+                if ($change) {
+                    $c = reset($change);
+                    $note = get_string('coursereport:he:downchange', self::C, (object) ['points' => $first - $last,
+                        'since' => designed_report::short_date((int) $c->timecreated), 'name' => $c->name]);
+                }
+            } else if ($last > $first) {
+                $note = get_string('coursereport:he:up', self::C, $last - $first);
+            } else {
+                $note = get_string('coursereport:he:steady', self::C);
+            }
+        }
+        $findings = \local_chronifycompliance\local\finding_store::get_course_findings($id);
+        $bysev = array_count_values(array_map(fn($x) => $x->severity, $findings));
+        $critical = $bysev[\local_chronifycompliance\check\base_check::SEVERITY_CRITICAL] ?? 0;
+        $warnings = $bysev[\local_chronifycompliance\check\base_check::SEVERITY_WARNING] ?? 0;
+        usort($findings, fn($a, $b) => $b->severity <=> $a->severity);
+        $modinfo = get_fast_modinfo($this->course);
+        $problemsurl = new moodle_url('/local/chronifycompliance/course.php', ['id' => $id, 'tab' => 'problems']);
+        $rows = [];
+        foreach ($findings as $x) {
+            $check = \local_chronifycompliance\check\check_registry::get_check($x->checkid);
+            $cm = $x->cmid ? ($modinfo->cms[$x->cmid] ?? null) : null;
+            $severity = match ($x->severity) {
+                \local_chronifycompliance\check\base_check::SEVERITY_CRITICAL => 'critical',
+                \local_chronifycompliance\check\base_check::SEVERITY_WARNING => 'warning',
+                default => 'info',
+            };
+            $guided = $check instanceof \local_chronifycompliance\check\guided_fix;
+            $rows[] = [
+                'name' => $check ? $check->get_name() : $x->checkid,
+                'where' => $cm ? $cm->get_formatted_name() : $x->get_message(),
+                'severity' => $severity,
+                'severitylabel' => get_string('severity:' . $severity, self::C),
+                'url' => $x->fixable && $guided && !empty($x->id)
+                    ? (new moodle_url('/local/chronifycompliance/guided.php', ['id' => $x->id]))->out(false)
+                    : (new moodle_url($problemsurl, [], 'finding-' . ($x->id ?? 0)))->out(false),
+                'action' => get_string($x->fixable ? ($guided ? 'dashboard:fixforme' : 'coursereport:he:preview')
+                    : 'coursereport:launch:how', self::C),
+                'primary' => $x->fixable && $guided,
+            ];
+        }
+        $broken = \local_chronifycompliance\links\link_scan::is_enabled() ? $DB->count_records(
+            'local_chronifycompliance_link',
+            ['courseid' => $id, 'status' => 1]
+        ) : 0;
+        if ($broken) {
+            $rows[] = ['name' => get_string($broken === 1 ? 'coursereport:he:link1' : 'coursereport:he:links', self::C, $broken),
+                'where' => get_string('coursereport:he:linkswhere', self::C), 'severity' => 'warning',
+                'severitylabel' => get_string('severity:warning', self::C),
+                'url' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $id, 'tab' => 'links']))->out(false),
+                'action' => get_string('coursereport:he:seelinks', self::C), 'primary' => false];
+        }
+        $score = $f['health']['score'];
+        return [
+            'trend' => [
+                'title' => get_string('coursereport:he:trend', self::C),
+                'sub' => get_string('coursereport:he:trendsub', self::C),
+                'chart' => design::line(
+                    $history ? array_map(fn($r) => (int) $r->score, $history) : [0, 0],
+                    $labels ?: ['', ''],
+                    140
+                ),
+                'note' => $note,
+            ],
+            'now' => [
+                'title' => get_string('coursereport:he:now', self::C),
+                'sub' => get_string('coursereport:he:nowsub', self::C),
+                'chart' => ['nums' => ['count' => 3, 'numbers' => [
+                    ['label' => get_string('coursereport:num:health', self::C), 'value' => $score ?? '-',
+                        'suffix' => $score === null ? '' : '/100', 'tone' => $score !== null && $score < 70 ? 'warn' : 'info'],
+                    ['label' => get_string('severity:critical', self::C), 'value' => $critical],
+                    ['label' => get_string('coursereport:he:warnings', self::C), 'value' => $warnings],
+                ]]],
+                'note' => '',
+            ],
+            'problems' => $rows,
+            'hasproblems' => (bool) $rows,
+            'problemcount' => get_string('coursereport:he:count', self::C, (object) ['critical' => $critical,
+                'warnings' => $warnings]),
+            'foot' => get_string('coursereport:he:foot', self::C, $problemsurl->out()),
+            'note' => (int) $this->course->startdate > time() ? '' : get_string('coursereport:he:note', self::C),
+        ];
+    }
+
+    /**
+     * The Timeline tab: what happened in the course, newest first, with the period and kinds chosen.
+     *
+     * @return array
+     */
+    public function export_timeline(): array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $events = \local_chronifycompliance\course\timeline::events($this->course, $this->period, $this->kinds);
+        $userids = array_filter(array_unique(array_map(fn($e) => (int) ($e['userid'] ?? 0), $events)));
+        $users = $userids ? $DB->get_records_list('user', 'id', $userids, '', 'id, '
+            . implode(', ', \core_user\fields::get_name_fields())) : [];
+        $discussionids = array_filter(array_map(fn($e) => (int) ($e['discussionid'] ?? 0), $events));
+        $subjects = $discussionids ? $DB->get_records_list('forum_discussions', 'id', $discussionids, '', 'id, name') : [];
+        $name = fn(int $userid) => isset($users[$userid]) ? fullname($users[$userid]) : get_string(
+            'coursereport:tl:someone',
+            self::C
+        );
+        $rows = [];
+        foreach ($events as $e) {
+            $text = '';
+            $sub = '';
+            switch ($e['type']) {
+                case 'completed':
+                    $text = $e['count'] === 1 ? get_string('coursereport:tl:completed1', self::C, $name($e['userid']))
+                        : get_string('coursereport:tl:completed', self::C, $e['count']);
+                    break;
+                case 'enrolled':
+                    $text = get_string(
+                        $e['count'] === 1 ? 'coursereport:tl:enrolled1' : 'coursereport:tl:enrolled',
+                        self::C,
+                        $e['count']
+                    );
+                    break;
+                case 'overdue':
+                    $text = get_string(
+                        $e['count'] === 1 ? 'coursereport:tl:overdue1' : 'coursereport:tl:overdue',
+                        self::C,
+                        $e['count']
+                    );
+                    $sub = get_string('coursereport:num:required', self::C);
+                    break;
+                case 'due':
+                    $text = get_string('coursereport:tl:due', self::C, $e['name']);
+                    $sub = get_string('coursereport:tl:duesub', self::C, (object) $e['extra']);
+                    break;
+                case 'edit':
+                    $text = $name($e['userid']) . ': ' . \local_chronifycompliance\course\teachers::describe($e['change']);
+                    break;
+                case 'forum':
+                    $subject = isset($subjects[$e['discussionid']]) ? format_string($subjects[$e['discussionid']]->name) : '';
+                    $text = get_string('coursereport:tl:forum', self::C, (object) ['name' => $name($e['userid']),
+                        'subject' => $subject]);
+                    $sub = $e['unanswered'] ? get_string('coursereport:tl:unanswered', self::C, $e['unanswered']) : '';
+                    break;
+                case 'health':
+                    $text = get_string($e['extra']['to'] < $e['extra']['from'] ? 'coursereport:tl:healthdown'
+                        : 'coursereport:tl:healthup', self::C, (object) $e['extra']);
+                    break;
+            }
+            $today = $e['time'] >= usergetmidnight(time());
+            $rows[] = [
+                'when' => \core_text::strtoupper($today ? get_string('coursereport:tl:today', self::C, userdate(
+                    $e['time'],
+                    get_string('strftimetime', 'langconfig')
+                )) : userdate($e['time'], get_string(
+                    'learnerreport:tl:dateformat',
+                    self::C
+                ))),
+                'kind' => get_string('coursereport:tl:kind:' . $e['type'], self::C),
+                'tone' => $e['tone'],
+                'text' => $text,
+                'sub' => $sub,
+            ];
+        }
+        $periods = [];
+        foreach (\local_chronifycompliance\course\timeline::PERIODS as $days) {
+            $periods[] = ['label' => get_string('learnerreport:tl:period:' . $days, self::C), 'active' => $days === $this->period,
+                'url' => self::url($id, self::TAB_TIMELINE, ['period' => $days] + $this->kind_params())->out(false)];
+        }
+        $filters = [];
+        foreach (\local_chronifycompliance\course\timeline::KINDS as $kind) {
+            $filters[] = ['value' => $kind, 'label' => get_string('coursereport:tl:filter:' . $kind, self::C),
+                'checked' => in_array($kind, $this->kinds, true)];
+        }
+        return [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/course.php'))->out(false),
+            'courseid' => $id,
+            'period' => $this->period,
+            'periods' => $periods,
+            'filters' => $filters,
+            'events' => $rows,
+            'hasevents' => (bool) $rows,
+        ];
+    }
+
+    /**
+     * URL parameters for the chosen kinds, none when every kind is chosen.
+     *
+     * @return array
+     */
+    private function kind_params(): array {
+        if (count($this->kinds) === count(\local_chronifycompliance\course\timeline::KINDS)) {
+            return [];
+        }
+        $params = [];
+        foreach ($this->kinds as $i => $kind) {
+            $params['k[' . $i . ']'] = $kind;
+        }
+        return $params;
     }
 
     /**
