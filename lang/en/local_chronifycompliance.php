@@ -1880,7 +1880,9 @@ $string['messageprovider:criticalfinding'] = 'New critical completion problems i
 $string['messageprovider:nbrokenlinks'] = 'Chronify.Compliance: broken links in your course';
 $string['messageprovider:ncertlapse'] = 'Chronify.Compliance: your certificate lapses soon';
 $string['messageprovider:ncompletionconfirmed'] = 'Chronify.Compliance: your course completion is recorded';
+$string['messageprovider:ncontrolchanged'] = 'Chronify.Compliance: a framework control changed';
 $string['messageprovider:ncritsecurity'] = 'Chronify.Compliance: critical security problem found';
+$string['messageprovider:ndatarequests'] = 'Chronify.Compliance: data requests waiting';
 $string['messageprovider:nduesoon'] = 'Chronify.Compliance: required training due soon';
 $string['messageprovider:nenrolledrequired'] = 'Chronify.Compliance: you have new required training';
 $string['messageprovider:nfwnotmet'] = 'Chronify.Compliance: a framework control is now Not met';
@@ -1891,6 +1893,7 @@ $string['messageprovider:nmappingupdated'] = 'Chronify.Compliance: a framework m
 $string['messageprovider:nmonthlysummary'] = 'Chronify.Compliance: monthly summary';
 $string['messageprovider:nnotready'] = 'Chronify.Compliance: course starts soon and is not ready';
 $string['messageprovider:noverdue'] = 'Chronify.Compliance: overdue required training';
+$string['messageprovider:nquarterlyreview'] = 'Chronify.Compliance: quarterly framework review';
 $string['messageprovider:nquizquestion'] = 'Chronify.Compliance: a quiz question most learners get wrong';
 $string['messageprovider:nrefreshfailed'] = 'Chronify.Compliance: data refresh failed';
 $string['messageprovider:nscormstopped'] = 'Chronify.Compliance: SCORM activities not recording progress';
@@ -1898,6 +1901,10 @@ $string['messageprovider:nstartsoon'] = 'Chronify.Compliance: your course starts
 $string['messageprovider:nstuck'] = 'Chronify.Compliance: continue where you stopped';
 $string['messageprovider:nstucklearners'] = 'Chronify.Compliance: learners stuck in your course';
 $string['messageprovider:ntasksfailing'] = 'Chronify.Compliance: cron, backups or scheduled tasks failing';
+$string['messageprovider:nteamcompletion'] = 'Chronify.Compliance: your team\'s completions last month';
+$string['messageprovider:nteamlapsing'] = 'Chronify.Compliance: certificates lapsing in your team';
+$string['messageprovider:nteamoverdue'] = 'Chronify.Compliance: overdue training in your team';
+$string['messageprovider:nteamsummary'] = 'Chronify.Compliance: team summary';
 $string['messageprovider:nunansweredforum'] = 'Chronify.Compliance: unanswered forum questions';
 $string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
 $string['messageprovider:nwelcomeback'] = 'Chronify.Compliance: welcome back to your course';
@@ -1967,6 +1974,18 @@ Open the course: {$a->link}
 {$a->site}';
 $string['notify:completionconfirmed:who'] = 'Learners who finish a course';
 $string['notify:compliancenote'] = 'Compliance notifications (data requests waiting, a framework control changed, a mapping to review) go to people you choose on Coverage.';
+$string['notify:controlchanged:example'] = 'Art. 30 Records of processing activities';
+$string['notify:controlchanged:limit'] = 'Once per change';
+$string['notify:controlchanged:name'] = 'A framework control changed';
+$string['notify:controlchanged:subject'] = '{$a->framework}: {$a->control} is now {$a->status}';
+$string['notify:controlchanged:text'] = 'Hi {$a->firstname},
+
+After last night\'s check, {$a->control} in {$a->framework} is now {$a->status} on {$a->site}.
+
+See the evidence: {$a->link}
+
+{$a->site}';
+$string['notify:controlchanged:when'] = 'After the nightly framework check';
 $string['notify:critsecurity:example'] = 'Debug messages are shown to everyone';
 $string['notify:critsecurity:name'] = 'Critical security problem found';
 $string['notify:critsecurity:subject'] = 'Critical security problem: {$a->problem}';
@@ -1978,6 +1997,17 @@ See what it means and how to fix it: {$a->link}
 
 {$a->site}';
 $string['notify:critsecurity:who'] = 'Site administrators';
+$string['notify:datarequests:limit'] = 'Again when more wait';
+$string['notify:datarequests:name'] = 'Data requests waiting';
+$string['notify:datarequests:subject'] = '{$a->count} data requests wait for a decision';
+$string['notify:datarequests:text'] = 'Hi {$a->firstname},
+
+{$a->count} requests to export or delete personal data on {$a->site} have waited more than 3 days for a decision. Privacy laws set time limits for an answer.
+
+Open the data requests: {$a->link}
+
+{$a->site}';
+$string['notify:datarequests:when'] = 'Requests over 3 days';
 $string['notify:defaulton'] = 'On by default';
 $string['notify:duesoon:indays'] = 'in {$a} days';
 $string['notify:duesoon:limit'] = '{$a} per course';
@@ -2168,21 +2198,36 @@ $string['notify:ph:dataset'] = 'dataset';
 $string['notify:ph:days'] = 'days';
 $string['notify:ph:duedate'] = 'date';
 $string['notify:ph:duein'] = 'when it is due';
+$string['notify:ph:duesoon'] = 'due soon';
 $string['notify:ph:error'] = 'error';
 $string['notify:ph:firstname'] = 'first name';
 $string['notify:ph:fixed'] = 'fixes applied';
 $string['notify:ph:framework'] = 'framework';
+$string['notify:ph:frameworks'] = 'frameworks';
 $string['notify:ph:gaps'] = 'items not ready';
 $string['notify:ph:lastweek'] = 'last week';
 $string['notify:ph:link'] = 'link';
 $string['notify:ph:list'] = 'courses';
 $string['notify:ph:month'] = 'month';
+$string['notify:ph:notmet'] = 'controls not met';
+$string['notify:ph:overdue'] = 'overdue';
 $string['notify:ph:problem'] = 'problem';
 $string['notify:ph:progress'] = 'progress';
 $string['notify:ph:question'] = 'question';
 $string['notify:ph:right'] = 'share of right answers';
 $string['notify:ph:score'] = 'health score';
 $string['notify:ph:sent'] = 'notifications sent';
+$string['notify:ph:status'] = 'status';
+$string['notify:quarterlyreview:limit'] = 'Once a quarter';
+$string['notify:quarterlyreview:name'] = 'Quarterly framework review';
+$string['notify:quarterlyreview:subject'] = 'Time for the quarterly framework review';
+$string['notify:quarterlyreview:text'] = 'Hi {$a->firstname},
+
+A new quarter has started. {$a->frameworks} frameworks are checked on {$a->site} and {$a->notmet} controls are not met.
+
+Review them and record your review: {$a->link}
+
+{$a->site}';
 $string['notify:quizquestion:example'] = 'Which extinguisher is used on electrical fires?';
 $string['notify:quizquestion:limit'] = 'Once per question';
 $string['notify:quizquestion:name'] = 'A quiz question most get wrong';
@@ -2231,6 +2276,9 @@ Open the course: {$a->link}
 {$a->site}';
 $string['notify:startsoon:when'] = '3 days before the start';
 $string['notify:startsoon:who'] = 'Learners of the course';
+$string['notify:status:met'] = 'Met';
+$string['notify:status:notmet'] = 'Not met';
+$string['notify:status:partly'] = 'Partly met';
 $string['notify:stuck:limit'] = 'Once per activity';
 $string['notify:stuck:name'] = 'Stopped at an activity';
 $string['notify:stuck:subject'] = 'Continue {$a->course} where you stopped';
@@ -2270,6 +2318,48 @@ See how to fix it: {$a->link}
 
 {$a->site}';
 $string['notify:tasksfailing:who'] = 'Site administrators';
+$string['notify:teamcompletion:limit'] = 'Monthly';
+$string['notify:teamcompletion:name'] = 'Team completions';
+$string['notify:teamcompletion:subject'] = 'Your team completed {$a->count} courses in {$a->month}';
+$string['notify:teamcompletion:text'] = 'Hi {$a->firstname},
+
+Your team completed {$a->count} courses in {$a->month}.
+
+See the progress: {$a->link}
+
+{$a->site}';
+$string['notify:teamlapsing:limit'] = 'Weekly';
+$string['notify:teamlapsing:name'] = 'Team certificates lapsing';
+$string['notify:teamlapsing:subject'] = '{$a->count} certificates in your team lapse within 30 days';
+$string['notify:teamlapsing:text'] = 'Hi {$a->firstname},
+
+{$a->count} certificates held by people in your team lapse within 30 days.
+
+See who needs to renew: {$a->link}
+
+{$a->site}';
+$string['notify:teamoverdue:limit'] = 'Again when more are overdue';
+$string['notify:teamoverdue:name'] = 'Team overdue';
+$string['notify:teamoverdue:subject'] = '{$a->overdue} people in your team are overdue';
+$string['notify:teamoverdue:text'] = 'Hi {$a->firstname},
+
+{$a->overdue} people in your team are overdue on required training.
+
+See who: {$a->link}
+
+{$a->site}';
+$string['notify:teamoverdue:when'] = 'Daily {$a->hour}, when more are overdue';
+$string['notify:teamsummary:limit'] = 'Weekly';
+$string['notify:teamsummary:name'] = 'Team summary: overdue and due soon';
+$string['notify:teamsummary:subject'] = 'Your team: {$a->overdue} overdue, {$a->duesoon} due soon';
+$string['notify:teamsummary:text'] = 'Hi {$a->firstname},
+
+This week in your team: {$a->overdue} required courses are overdue and {$a->duesoon} are due within 14 days.
+
+See who: {$a->link}
+
+{$a->site}';
+$string['notify:teamsummary:whodetail'] = 'People with the Manager role in a category get a summary of its courses, subcategories included. Managers for the whole site get every course.';
 $string['notify:testsubject'] = 'Test: {$a}';
 $string['notify:title'] = 'Notifications';
 $string['notify:unansweredforum:limit'] = 'Once per question';
@@ -2333,6 +2423,8 @@ $string['notify:when:monthly'] = 'First day of the month, {$a}';
 $string['notify:when:now'] = 'Right away';
 $string['notify:when:quarterly'] = 'First day of each quarter, {$a}';
 $string['notify:when:weekly'] = '{$a->day} {$a->hour}';
+$string['notify:who:compliance'] = 'Compliance contact';
+$string['notify:who:managers'] = 'Manager role, by category';
 $string['notify:who:teachers'] = 'Teachers of the course';
 $string['overview:completion:critical'] = 'Courses with critical problems';
 $string['overview:completion:done'] = 'Completions, last 30 days';
