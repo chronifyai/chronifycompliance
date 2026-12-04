@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.23.0 (2026-12-04): Learner report, Training (step P3)
+
+- Training tab, as the board LRTraining: required courses, up to date, due in 30 days and overdue; the required
+  courses with why they are required, status, due, completed, renewal period and certificate; certificates with
+  their state; and Coming up: overdue and lapsed first, then due dates and renewals.
+
 ## 1.22.0 (2026-12-04): Learner report, Summary (step P2)
 
 - New page person.php: the learner report of one person. Header with email, Active or Suspended, last access,

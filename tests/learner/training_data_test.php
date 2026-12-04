@@ -49,10 +49,11 @@ final class training_data_test extends \advanced_testcase {
         $gen->enrol_user($user->id, $data->id, 'student', 'manual', $now - 20 * DAYSECS);
         $gen->enrol_user($user->id, $safe->id, 'student', 'manual', $now - 10 * DAYSECS);
         // Fire safety was completed 13 months ago and renews every year: lapsed.
-        $DB->insert_record('course_completions', ['course' => $fire->id, 'userid' => $user->id, 'timeenrolled' => $now - 400 * DAYSECS,
-            'timestarted' => 0, 'timecompleted' => $now - 395 * DAYSECS, 'reaggregate' => 0]);
-        $DB->insert_record('course_completions', ['course' => $data->id, 'userid' => $user->id, 'timeenrolled' => $now - 20 * DAYSECS,
-            'timestarted' => 0, 'timecompleted' => $now - 5 * DAYSECS, 'reaggregate' => 0]);
+        $DB->insert_record('course_completions', ['course' => $fire->id, 'userid' => $user->id,
+            'timeenrolled' => $now - 400 * DAYSECS, 'timestarted' => 0, 'timecompleted' => $now - 395 * DAYSECS,
+            'reaggregate' => 0]);
+        $DB->insert_record('course_completions', ['course' => $data->id, 'userid' => $user->id,
+            'timeenrolled' => $now - 20 * DAYSECS, 'timestarted' => 0, 'timecompleted' => $now - 5 * DAYSECS, 'reaggregate' => 0]);
         renewals::set([$fire->id => 12, $data->id => 12]);
         required::set([$data->id => ['days' => 30], $safe->id => ['days' => 30]]);
         set_config('refreshfirstload', 400, 'local_chronifycompliance');
