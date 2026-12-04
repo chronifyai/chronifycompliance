@@ -142,6 +142,7 @@ SCORM tracking rows.
 | Refresh the data | every 15 minutes, inside the refresh window |
 | Evaluate frameworks | daily at 4:00 |
 | Fill the report tiles | daily at 5:00 |
+| Rank the courses that need a look this week | daily at 5:00 |
 | Store the health score for the trend | weekly, Monday at 6:00 |
 | Add up measured time | every minute |
 | Clean up | hourly |
@@ -158,6 +159,7 @@ role if others should see or fix things.
 | `local/chronifycompliance:ignorefinding` | Course |
 | `local/chronifycompliance:applyfix` | Course |
 | `local/chronifycompliance:checklinks` | Course |
+| `local/chronifycompliance:sendcoursemessage` | Course |
 | `local/chronifycompliance:viewsitereport` | System |
 | `local/chronifycompliance:runscan` | System |
 

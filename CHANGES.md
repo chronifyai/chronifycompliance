@@ -46,6 +46,12 @@
   do not accept messages from you), lists over 50 in a background task. An optional copy goes to each learner's manager
   (new setting: Manager profile field). Only the kind, counts and date are stored (new table `msglog`), shown on the
   course timeline; event `course_message_sent`. New capability `sendcoursemessage` (no archetypes).
+- R8: Courses that need a look this week, from the CoursesThisWeek board. A nightly task (`rank_courses`, 5:00) ranks
+  the courses by urgency (not ready and starting within 14 days, stuck learners, required training due within 7 days
+  and less than half done, 5 or more submissions waiting over a week, health down 10 points in 4 weeks), each course
+  once with its most urgent reason, into the new table `cweek` (no user data). The first five show on the Completion
+  dashboard and the Overview, each opening the course report at the right tab; See all lists up to 50. Large site:
+  106 courses ranked in under 1.3 s.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

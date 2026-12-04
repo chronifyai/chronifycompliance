@@ -154,6 +154,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         if ($overview) {
             $data['overview'] = section_dashboard::export_overview($score, $output);
+            $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
             $invite = invitation::for_page($invitekey, new moodle_url($inviteurl));

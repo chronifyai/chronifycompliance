@@ -6676,3 +6676,80 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     color: var(--lcc-ink);
     text-decoration: underline;
 }
+
+/* Courses that need a look this week. */
+.lcc-week {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 16px 20px 6px;
+    margin-bottom: 16px;
+}
+
+.lcc-week-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.lcc-week-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.lcc-week-head span {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+
+.lcc-week ol {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.lcc-week li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+
+.lcc-week-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+
+.lcc-week-tag {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: var(--lcc-crit);
+    background: var(--lcc-crit-soft);
+    border: 1px solid var(--lcc-crit);
+}
+
+.lcc-week-tag[data-reason="atrisk"],
+.lcc-week-tag[data-reason="behind"] {
+    color: var(--lcc-warn);
+    background: #fbf2dc;
+    border-color: var(--lcc-warn);
+}
+
+.lcc-week-detail {
+    font-size: 13px;
+    color: var(--lcc-muted);
+    margin-top: 2px;
+}
+
+.lcc-week-note {
+    font-size: 13px;
+    color: var(--lcc-muted);
+    margin: 10px 0;
+}
