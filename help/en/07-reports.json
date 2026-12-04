@@ -63,6 +63,10 @@
    "Feedback and surveys"
   ],
   [
+   "templates",
+   "Filter templates"
+  ],
+  [
    "report-forums",
    "Forums"
   ],
@@ -81,6 +85,10 @@
   [
    "report-inactivecourses",
    "Inactive courses"
+  ],
+  [
+   "learnerreport",
+   "Learner report"
   ],
   [
    "report-logins",
@@ -111,6 +119,10 @@
    "Quizzes"
   ],
   [
+   "risk",
+   "Risk score"
+  ],
+  [
    "report-scormoverview",
    "SCORM overview"
   ],
@@ -137,14 +149,6 @@
   [
    "report-useraccess",
    "User access"
-  ],
-  [
-   "templates",
-   "Filter templates"
-  ],
-  [
-   "risk",
-   "Risk score"
   ]
  ],
  "blocks": [
@@ -353,6 +357,96 @@
     [
      "Time in course.",
      "Active time in the course, with its pace tag once 10 learners have completed it."
+    ]
+   ]
+  },
+  {
+   "h3": "Learner report",
+   "id": "learnerreport"
+  },
+  {
+   "p": "One person across every course they learn in or teach. Open it from Find a learner on the Reports page, from any person's name in a report, or from the one course diagnostic. The header shows their email, Active or Suspended, last access, account created and their profile fields. Copy summary for a manager puts a short plain text summary on the clipboard."
+  },
+  {
+   "figure": "learnerreport",
+   "caption": "The learner report of one person, Summary tab.",
+   "marks": [
+    [
+     16,
+     195
+    ],
+    [
+     982,
+     90
+    ],
+    [
+     650,
+     323
+    ],
+    [
+     16,
+     400
+    ],
+    [
+     16,
+     590
+    ],
+    [
+     228,
+     716
+    ]
+   ],
+   "legend": [
+    [
+     "Profile fields.",
+     "Every standard and custom field the person has a value for."
+    ],
+    [
+     "Export.",
+     "A PDF for an audit file or a CSV of their courses or timeline."
+    ],
+    [
+     "Tabs.",
+     "Summary, Training, Time, Assessment, Engagement and Timeline. Training shows a red count when required training is overdue. Time shows only while time tracking is on."
+    ],
+    [
+     "Where they stand.",
+     "One or two sentences from rules, with what would help and a button to explain the course that most needs a look."
+    ],
+    [
+     "Numbers.",
+     "Courses as a learner and as a teacher, completed, overdue, the highest risk score and time on the site."
+    ],
+    [
+     "Learning and Teaching.",
+     "Each course with its role and status: Overdue, At risk, In progress, Not started or Completed; Needs grading or Up to date for courses they teach."
+    ]
+   ]
+  },
+  {
+   "p": "Training lists the courses required for them with why, the due date, the last completion, the renewal period and the certificate, then their certificates and what comes up next. Time shows a calendar of active days, time per course, active time per week, the hours they are most active and their visits. Assessment lists course grades against the course average, quiz attempts and assignments that are missing, late, submitted or graded. Engagement lists forum posts, badges, competencies and how many messages they sent, never what they wrote. Timeline lists what happened, newest first, from the plugin's own data: enrolments, completions, due dates passed, certificates lapsed, attempts, submissions, badges and grading done as a teacher."
+  },
+  {
+   "figure": "learnerexport",
+   "caption": "Export: what to download and a preview of the first page of the PDF.",
+   "marks": [
+    [
+     16,
+     400
+    ],
+    [
+     380,
+     400
+    ]
+   ],
+   "legend": [
+    [
+     "Choices.",
+     "A PDF with the tabs you tick and a signature block, or a CSV of their courses or of their timeline."
+    ],
+    [
+     "Preview.",
+     "The first page of the PDF. The PDF is made on your site and each export is logged."
     ]
    ]
   },

@@ -28,6 +28,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Section dashboards (2026-12-03) | Completion and Security and Compliance each open on their own dashboard (section tabs); the Overview shows one panel per section, reports and data |
 | Stage M reports (2026-12-03) | Nine more reports from the boards in `dev/design/boards`: Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution, AI usage, Accessibility. Required courses are set on the Required training page; a lapsed renewal counts as overdue. Course readiness items are also seven `ready*` checks in the Completion pack for courses starting within 30 days. Attendance, AI usage and Accessibility show only when what they read is installed (`base_report::is_available()`). AI usage never reads prompts or answers |
 | Time tracking (2026-12-03, Stage N) | Measured active time on every page: on by default with a first visit message, pause after 60 seconds without activity, teachers measured, administrators off by default with their own setting. Beats go to `beat.php` (signed page token, no session) and the minute task `time_flush` adds them up into `timeday` and `timesess`. Reports read it through `timetrack::days_sql()` (estimate from clicks before the start day) and the datasets `timespent`, `usertime`, `cmtime` and `sitetime`. Time columns in 16 reports, pace tags (Fast under 0.25 of the usual time, Slow over 2) with a Pace filter on Course progress, and the `completedfast` check. The learner page has no time yet: it needs a board first |
+| Learner report (2026-12-04, Stage P) | `person.php?id=`: one person across every course, in tabs (Summary, Training, Time, Assessment, Engagement, Timeline), built exactly from the boards LR* in `dev/design/boards` (`dev/design-check.py` renders their fixtures through `dev/learner-preview.php`). Courses they learn in and teach, with role tags and coloured statuses. Export: PDF for an audit file with chosen tabs and a signature block, CSV of courses and timeline; each view and export logged as an event. Ways in: Find a learner on the Reports page, person names in reports, the one course diagnostic. Reads the plugin's tables (indexed by pass and userid); a few small reads of the person's own Moodle rows fill in due dates, grades, allowed attempts and badge expiry. The one course diagnostic shows time (step N7) |
 | Access (2026-11-27) | Site administrators only: capabilities have no archetypes. Teacher access comes later |
 
 ## Rules for every change
@@ -142,6 +143,10 @@ on one PHP worker). The minute task, with one beat per open tab a minute: 10,000
 in 0.6 s, 50,000 (75,000 beats) in 8 s. Daily rows and each person's latest session are read in one query per 1,000
 people and updated with one CASE update per 500 rows. On the same site `usertime` loads 101,047 rows in 25 s (5 minutes
 paced), `sitetime` 366 days in 2 s; the eight reports with new columns in N4 open in 0.13 to 0.42 s.
+
+Learner report (step P9, 2026-12-04, warm, full page through the web server): every tab opens in 0.12 to 0.35 s on the
+large site, for a learner enrolled in 57 courses, a teacher of 11 courses, a learner with 26 quiz attempts and one with
+632 forum posts; the export page in 0.15 to 0.33 s; the full PDF with every tab is made in 0.13 to 0.25 s (about 160 KB).
 
 Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
 (from the Moodle directory, on a small test site).

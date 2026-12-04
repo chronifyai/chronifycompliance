@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
+
+- Measured on the large site: every tab of the learner report opens in 0.12 to 0.35 s, the PDF is made in under
+  0.3 s.
+- Help: a Learner report section with screenshots of the Summary tab and the export.
+
 ## 1.28.0 (2026-12-04): Learner report, ways in (step P8)
 
 - Find a learner on the Reports page: suggestions as you type, by name, email or ID number, each with Overdue, Up to

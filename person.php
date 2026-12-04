@@ -93,7 +93,7 @@ if ($userid) {
 }
 
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports', true, 'reports');
+echo \local_chronifycompliance\local\page::open('reports', true, 'learnerreport');
 echo $OUTPUT->render($view);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();
