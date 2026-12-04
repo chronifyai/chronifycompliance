@@ -25,6 +25,8 @@ use local_chronifycompliance\local\required;
 #[\PHPUnit\Framework\Attributes\CoversClass(summary::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\learners::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\activities::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\assessment::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\engagement::class)]
 /**
  * Tests for the course report's header and Summary tab.
  *
@@ -36,6 +38,8 @@ use local_chronifycompliance\local\required;
  * @covers     \local_chronifycompliance\course\summary
  * @covers     \local_chronifycompliance\course\learners
  * @covers     \local_chronifycompliance\course\activities
+ * @covers     \local_chronifycompliance\course\assessment
+ * @covers     \local_chronifycompliance\course\engagement
  */
 final class course_view_test extends \advanced_testcase {
     /**
@@ -172,5 +176,51 @@ final class course_view_test extends \advanced_testcase {
         $this->assertSame('Empty has no learners yet.', $view->headline('Empty'));
         $this->assertSame([], $view->steps());
         $this->assertSame(['count' => 0, 'steps' => [], 'top' => null], summary::stuck((int) $course->id));
+    }
+
+    /**
+     * Question suggestions, grade bands, the weekly trend and the Assessment and Engagement tabs of a course.
+     */
+    public function test_assessment_and_engagement(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $assessment = \local_chronifycompliance\course\assessment::class;
+        $this->assertSame('key', $assessment::suggestion(12, 5));
+        $this->assertSame('reversed', $assessment::suggestion(60, -10));
+        $this->assertSame('easy', $assessment::suggestion(99, 5));
+        $this->assertSame('fair', $assessment::suggestion(41, 35));
+        $this->assertSame('', $assessment::suggestion(83, 30));
+        $this->assertSame('', $assessment::suggestion(12, null));
+        $bands = $assessment::bands([5, 72, 79.9, 80, 100]);
+        $this->assertSame([1, 2, 2], [$bands[0], $bands[70], $bands[80]]);
+        $engagement = \local_chronifycompliance\course\engagement::class;
+        $this->assertSame(5, $engagement::trend([0, 82, 118, 96, 88, 71, 66, 64]));
+        $this->assertSame(1, $engagement::trend([96, 88, 71, 66, 70, 64]));
+        $this->assertSame(-2, $engagement::trend([5, 4, 6, 8]));
+        $this->assertSame(0, $engagement::trend([5, 5]));
+
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course(['fullname' => 'Fire safety']);
+        $user = $gen->create_user();
+        $gen->enrol_user($user->id, $course->id, 'student');
+        $today = (int) date('Ymd');
+        $DB->insert_record('local_chronifycompliance_actday', ['day' => $today, 'userid' => $user->id,
+            'courseid' => $course->id, 'events' => 3]);
+        $weeks = $engagement::weekly_active((int) $course->id);
+        $this->assertCount(13, $weeks);
+        $this->assertSame(1, end($weeks)['count']);
+
+        $this->setAdminUser();
+        $PAGE->set_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
+        $PAGE->set_context(\context_course::instance($course->id));
+        $renderer = $PAGE->get_renderer('local_chronifycompliance');
+        $html = $renderer->render(new course_view($course, 'assessment'));
+        foreach (['data-region="course-assignments"', 'No final grades in this course yet.', 'Question analysis'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $html = $renderer->render(new course_view($course, 'engagement'));
+        foreach (['Active learners per week', 'Every forum question has an answer.', 'Badges issued'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
     }
 }

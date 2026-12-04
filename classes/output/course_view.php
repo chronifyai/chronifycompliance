@@ -36,10 +36,15 @@ class course_view implements \core\output\named_templatable, \renderable {
     public const TAB_LEARNERS = 'learners';
     /** @var string Tab: activities, where learners stop. */
     public const TAB_ACTIVITIES = 'activities';
+    /** @var string Tab: grades, quizzes, assignments and questions. */
+    public const TAB_ASSESSMENT = 'assessment';
+    /** @var string Tab: active learners, forums, H5P, feedback and badges. */
+    public const TAB_ENGAGEMENT = 'engagement';
     /** @var string Tab: health, the course's problems from the checks. */
     public const TAB_HEALTH = 'health';
     /** @var string[] Tabs in order. */
-    public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_HEALTH];
+    public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_ASSESSMENT,
+        self::TAB_ENGAGEMENT, self::TAB_HEALTH];
     /** @var int Learners on one page of the Learners tab. */
     public const PER_PAGE = 50;
     /** @var string Plugin component. */
@@ -163,6 +168,8 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'summary' => $this->tab === self::TAB_SUMMARY ? $this->export_summary() : null,
                 'learners' => $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
                 'activities' => $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
+                'assessment' => $this->tab === self::TAB_ASSESSMENT ? $this->export_assessment() : null,
+                'engagement' => $this->tab === self::TAB_ENGAGEMENT ? $this->export_engagement() : null,
                 'health' => null,
             ],
         ];
@@ -489,6 +496,199 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * The Assessment tab: grades, quiz attempts, assignments and question analysis.
+     *
+     * @return array
+     */
+    public function export_assessment(): array {
+        $id = (int) $this->course->id;
+        $f = $this->facts();
+        $grades = \local_chronifycompliance\course\assessment::grades($id);
+        $category = \local_chronifycompliance\course\assessment::category_median($this->course);
+        $attempts = \local_chronifycompliance\course\assessment::quiz_attempts($id);
+        $assignments = \local_chronifycompliance\course\assessment::assignments($id);
+        $submitted = array_sum(array_column($assignments, 'submitted'));
+        $late = array_sum(array_column($assignments, 'late'));
+        $learners = $f['learners']['learners'];
+        $g = $f['grading'];
+        $numbers = [
+            ['label' => get_string('coursereport:as:median', self::C), 'value' => $grades['median'] === null ? '-'
+                : round($grades['median']) . '%', 'sub' => $category === null ? '' : get_string(
+                    'coursereport:as:category',
+                    self::C,
+                    round($category)
+                ), 'tone' => 'info'],
+            ['label' => get_string('coursereport:as:attempts', self::C), 'value' => $attempts,
+                'sub' => $learners ? get_string('coursereport:as:perlearner', self::C, format_float($attempts / $learners, 1))
+                    : '', 'tone' => 'info'],
+            ['label' => get_string('coursereport:as:waiting', self::C), 'value' => $g['waiting'],
+                'sub' => $g['waiting'] ? get_string('coursereport:as:oldest', self::C, $g['oldestdays']) : '',
+                'tone' => $g['week'] ? 'warn' : 'info'],
+            ['label' => get_string('coursereport:as:late', self::C), 'value' => $late,
+                'sub' => $submitted ? round($late / $submitted * 100) . '%' : '', 'tone' => 'info'],
+        ];
+        $pass = $grades['gradepass'];
+        $cols = [];
+        foreach (\local_chronifycompliance\course\assessment::bands($grades['percents']) as $band => $count) {
+            $cols[] = [$band === 80 ? '80+' : (string) $band, $count, $pass > 0 && $band + 10 <= $pass ? 'crit' : 'ink'];
+        }
+        $gradecard = $grades['percents'] ? [
+            'title' => get_string('coursereport:as:grades', self::C),
+            'sub' => $pass > 0 ? get_string('coursereport:as:gradessub', self::C, (object) ['count' => count($grades['percents']),
+                'pass' => round($pass)]) : get_string('coursereport:as:gradesnopass', self::C, count($grades['percents'])),
+            'chart' => design::columns(
+                $cols,
+                150,
+                $pass > 0 ? [min(100, $pass / 90 * 100), get_string('coursereport:as:passmark', self::C, round($pass))] : null
+            ),
+            'note' => $pass > 0 ? get_string('coursereport:as:gradesnote', self::C, (object) ['median' => round($grades['median']),
+                'below' => $grades['below']]) : get_string(
+                    'coursereport:as:gradesnotenopass',
+                    self::C,
+                    round($grades['median'])
+                ),
+        ] : null;
+        $modinfo = get_fast_modinfo($this->course);
+        $arows = [];
+        foreach ($assignments as $a) {
+            $cm = $modinfo->cms[$a->cmid] ?? null;
+            $arows[] = ['name' => $a->name, 'url' => $cm && $cm->url ? $cm->url->out(false) : '',
+                'due' => $a->due ? designed_report::short_date($a->due) : '', 'submitted' => $a->submitted, 'late' => $a->late,
+                'waiting' => $a->waiting, 'oldest' => $a->waiting ? get_string('coursereport:as:days', self::C, $a->oldestdays)
+                    : ''];
+        }
+        $q = \local_chronifycompliance\course\assessment::questions($id);
+        $qrows = [];
+        foreach ($q['questions'] as $question) {
+            $qrows[] = ['name' => $question->name, 'quiz' => $question->quiz, 'correct' => $question->correct . '%',
+                'tells' => get_string($question->tells ? 'yes' : 'no'),
+                'tellstone' => match ($question->suggestion) {
+                    'key', 'reversed' => 'crit',
+                    'fair' => 'ok',
+                    default => '',
+                },
+                'shade' => match ($question->suggestion) {
+                    'key', 'reversed' => 'crit',
+                    'easy' => 'warn',
+                    default => '',
+                },
+                'suggestion' => $question->suggestion === '' ? '' : get_string(
+                    'coursereport:as:q:' . $question->suggestion,
+                    self::C
+                )];
+        }
+        return [
+            'numbers' => $numbers,
+            'numbercount' => count($numbers),
+            'grades' => $gradecard,
+            'assignments' => $arows,
+            'hasassignments' => (bool) $arows,
+            'assignmentcount' => get_string(
+                count($arows) === 1 ? 'coursereport:as:assignment1' : 'coursereport:as:assignmentn',
+                self::C,
+                count($arows)
+            ),
+            'questions' => $qrows,
+            'hasquestions' => (bool) $qrows,
+            'questionsnote' => get_string('coursereport:as:qnote', self::C, (object) [
+                'attempts' => \local_chronifycompliance\report\base_report::number($q['attempts']),
+                'min' => \local_chronifycompliance\data\datasets\quizzes::MIN_JUDGED]),
+        ];
+    }
+
+    /**
+     * The Engagement tab: active learners, forums, H5P, feedback and badges.
+     *
+     * @return array
+     */
+    public function export_engagement(): array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $f = $this->facts();
+        $c = \local_chronifycompliance\course\engagement::counts($id);
+        $weeks = \local_chronifycompliance\course\engagement::weekly_active($id);
+        $active = end($weeks)['count'];
+        $learners = $f['learners']['learners'];
+        $numbers = [
+            ['label' => get_string('coursereport:en:active', self::C), 'value' => $active,
+                'sub' => $learners ? get_string('coursereport:en:ofenrolled', self::C, round(min(1, $active / $learners) * 100))
+                    : '', 'tone' => 'info'],
+            ['label' => get_string('coursereport:en:posts', self::C), 'value' => $c['posts'],
+                'sub' => $c['unanswered'] ? get_string('coursereport:en:unansweredn', self::C, $c['unanswered']) : '',
+                'tone' => $c['unanswered'] ? 'warn' : 'info'],
+            ['label' => get_string('coursereport:en:h5p', self::C), 'value' => $c['h5p'], 'sub' => '', 'tone' => 'info'],
+            ['label' => get_string('coursereport:en:responses', self::C), 'value' => $c['responses'],
+                'sub' => $c['rating'] === null ? '' : get_string('coursereport:en:average', self::C, format_float($c['rating'], 1)),
+                'tone' => 'info'],
+            ['label' => get_string('coursereport:en:badges', self::C), 'value' => $c['badges'], 'sub' => '', 'tone' => 'info'],
+        ];
+        $cols = [];
+        $month = '';
+        foreach ($weeks as $i => $w) {
+            $label = \core_text::strtoupper(userdate($w['start'], '%b'));
+            $last = $i === count($weeks) - 1;
+            $cols[] = [$last ? get_string('coursereport:en:now', self::C) : ($label !== $month ? $label : ''), $w['count']];
+            $month = $label;
+        }
+        $trend = \local_chronifycompliance\course\engagement::trend(array_column($weeks, 'count'));
+        if ($trend >= 2) {
+            $since = $weeks[count($weeks) - 1 - $trend]['start'];
+            $trendnote = get_string('coursereport:en:down', self::C, (object) ['weeks' => $trend,
+                'since' => designed_report::short_date($since)]);
+        } else if ($trend <= -2) {
+            $trendnote = get_string('coursereport:en:up', self::C, -$trend);
+        } else {
+            $trendnote = get_string('coursereport:en:steady', self::C);
+        }
+        $legend = [[get_string('coursereport:en:fb5', self::C), 'ink'], [get_string('coursereport:en:fb4', self::C), 'accent'],
+            [get_string('coursereport:en:fb3', self::C), 'pale'], [get_string('coursereport:en:fb12', self::C), 'crit']];
+        $fb = \local_chronifycompliance\course\engagement::feedback($id);
+        $feedback = $fb ? [
+            'title' => get_string('coursereport:en:feedback', self::C),
+            'sub' => get_string('coursereport:en:feedbacksub', self::C, $c['responses']),
+            'chart' => design::stack(array_map(fn($q) => [$q['question'], $q['counts']], $fb), $legend),
+            'note' => get_string('coursereport:en:feedbacknote', self::C),
+        ] : null;
+        $un = \local_chronifycompliance\course\engagement::unanswered($id);
+        $rows = [];
+        if ($un['list']) {
+            $discussionids = array_map(fn($r) => (int) $r->discussionid, $un['list']);
+            $subjects = $DB->get_records_list('forum_discussions', 'id', $discussionids, '', 'id, name');
+            $users = $DB->get_records_list(
+                'user',
+                'id',
+                array_unique(array_map(fn($r) => (int) $r->userid, $un['list'])),
+                '',
+                'id, ' . implode(', ', \core_user\fields::get_name_fields())
+            );
+            foreach ($un['list'] as $r) {
+                $rows[] = [
+                    'name' => isset($subjects[$r->discussionid]) ? format_string($subjects[$r->discussionid]->name) : '',
+                    'url' => (new moodle_url('/mod/forum/discuss.php', ['d' => $r->discussionid]))->out(false),
+                    'forum' => (string) $r->forum,
+                    'by' => isset($users[$r->userid]) ? fullname($users[$r->userid]) : '',
+                    'waiting' => get_string('coursereport:as:days', self::C, (int) floor((time() - (int) $r->created) / DAYSECS)),
+                ];
+            }
+        }
+        return [
+            'numbers' => $numbers,
+            'numbercount' => count($numbers),
+            'weekly' => [
+                'title' => get_string('coursereport:en:weekly', self::C),
+                'sub' => get_string('coursereport:en:weeklysub', self::C, \local_chronifycompliance\course\engagement::WEEKS),
+                'chart' => design::columns($cols, 150),
+                'note' => $trendnote,
+            ],
+            'feedback' => $feedback,
+            'unanswered' => $rows,
+            'hasunanswered' => (bool) $rows,
+            'unansweredfoot' => get_string('coursereport:en:shown', self::C, (object) ['total' => $un['total'],
+                'count' => count($rows)]),
+        ];
+    }
+
+    /**
      * Seconds as whole minutes, such as "38 min", or hours past an hour.
      *
      * @param int $seconds
@@ -559,10 +759,14 @@ class course_view implements \core\output\named_templatable, \renderable {
         }
         $q = $f['question'];
         if ($q) {
+            // Opens the question analysis.
             $steps[] = ['warning', get_string('coursereport:next:question', self::C, (object) ['name' => $q->name,
                 'quiz' => (string) $q->quiz, 'percent' => $q->wrongpercent]), get_string($q->discrim !== null
                 && (int) $q->discrim < 0 ? 'coursereport:next:questionstrong' : 'coursereport:next:questionwhy', self::C),
-                $reports('quizzes'), get_string('coursereport:next:review', self::C)];
+                self::url($id, self::TAB_ASSESSMENT)->out(false) . '#lcc-cr-questions', get_string(
+                    'coursereport:next:review',
+                    self::C
+                )];
         }
         $out = [];
         foreach ($steps as $i => [$severity, $text, $why, $url, $action]) {

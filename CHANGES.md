@@ -19,6 +19,12 @@
   Activities: where learners stop (biggest drop and stuck activity marked) and each activity's reach, median time,
   expected time (the usual time for its type on the site) and flags (Stuck, Review, to grade, Rarely opened). The
   Summary's stuck and overdue steps open the Learners tab.
+- R4: Assessment and Engagement tabs, built from the CRAssessment and CREngagement boards. Assessment: median grade
+  next to the category, quiz attempts, work waiting for a grade, late submissions, course grades in bands against the
+  pass mark, assignments, and question analysis (share correct, whether the question tells strong from weak learners,
+  and what it suggests: check the answer key, too easy, hard but fair). Engagement: active learners in 7 days and per
+  week for 13 weeks with the trend, forum posts and questions waiting 3 days for an answer, H5P attempts, feedback
+  ratings (counts only) and badges. Measured on the large site: every tab renders in 0.06 to 0.2 s (warm).
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

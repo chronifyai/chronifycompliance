@@ -6343,3 +6343,19 @@ a.lcd-tile:focus {
     display: inline-flex;
     align-items: center;
 }
+
+.lcc-cr-table-narrow table {
+    min-width: 600px;
+}
+
+.lcc-cr-table-assign table {
+    min-width: 640px;
+}
+
+.lcc-cr-two > .lcc-lr-section {
+    min-width: auto;
+}
+
+.lcc-cr-tells {
+    font-weight: 600;
+}

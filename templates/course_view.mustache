@@ -26,7 +26,8 @@
             "status": {"status": "running", "label": "Running"}, "who": ["212 learners", "2 teachers: Tom Becker"],
             "facts": [{"label": "Category", "value": "Health and safety"}], "dataage": "",
             "tabs": [{"label": "Summary", "url": "#", "active": true, "count": null}], "summarytext": "",
-            "exporturl": "#", "courseurl": "#", "summary": null, "learners": null, "activities": null,
+            "exporturl": "#", "courseurl": "#", "summary": null, "learners": null, "activities": null, "assessment": null,
+            "engagement": null,
             "health": null}
     }
 }}
@@ -64,6 +65,8 @@
             {{#summary}}{{> local_chronifycompliance/course_view_summary }}{{/summary}}
             {{#learners}}{{> local_chronifycompliance/course_view_learners }}{{/learners}}
             {{#activities}}{{> local_chronifycompliance/course_view_activities }}{{/activities}}
+            {{#assessment}}{{> local_chronifycompliance/course_view_assessment }}{{/assessment}}
+            {{#engagement}}{{> local_chronifycompliance/course_view_engagement }}{{/engagement}}
             {{#health}}{{{health}}}{{/health}}
         </section>
     {{/course}}
