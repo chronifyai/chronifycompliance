@@ -1877,13 +1877,20 @@ $string['links:unverified_help'] = 'The site refused the check, timed out or ret
 $string['links:where'] = 'Where: {$a}';
 $string['messageprovider:coursemessage'] = 'Prepared messages from the course report';
 $string['messageprovider:criticalfinding'] = 'New critical completion problems in a course';
+$string['messageprovider:nbrokenlinks'] = 'Chronify.Compliance: broken links in your course';
 $string['messageprovider:ncritsecurity'] = 'Chronify.Compliance: critical security problem found';
 $string['messageprovider:nfwnotmet'] = 'Chronify.Compliance: a framework control is now Not met';
+$string['messageprovider:ngradingbacklog'] = 'Chronify.Compliance: grading backlog';
 $string['messageprovider:nhealthdrop'] = 'Chronify.Compliance: health score dropped';
 $string['messageprovider:nmappingupdated'] = 'Chronify.Compliance: a framework mapping was updated';
 $string['messageprovider:nmonthlysummary'] = 'Chronify.Compliance: monthly summary';
+$string['messageprovider:nnotready'] = 'Chronify.Compliance: course starts soon and is not ready';
+$string['messageprovider:nquizquestion'] = 'Chronify.Compliance: a quiz question most learners get wrong';
 $string['messageprovider:nrefreshfailed'] = 'Chronify.Compliance: data refresh failed';
+$string['messageprovider:nscormstopped'] = 'Chronify.Compliance: SCORM activities not recording progress';
+$string['messageprovider:nstucklearners'] = 'Chronify.Compliance: learners stuck in your course';
 $string['messageprovider:ntasksfailing'] = 'Chronify.Compliance: cron, backups or scheduled tasks failing';
+$string['messageprovider:nunansweredforum'] = 'Chronify.Compliance: unanswered forum questions';
 $string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
@@ -1906,6 +1913,17 @@ $string['notify:audience:teacher'] = 'Teachers';
 $string['notify:body'] = 'Chronify.Compliance found new critical problems in the course "{$a->course}" (new: {$a->count}). Learners may be unable to complete it.
 
 {$a->problems}';
+$string['notify:brokenlinks:limit'] = 'Again when more break';
+$string['notify:brokenlinks:name'] = 'Broken links in the course';
+$string['notify:brokenlinks:subject'] = '{$a->count} links do not work in {$a->course}';
+$string['notify:brokenlinks:text'] = 'Hi {$a->firstname},
+
+The link check found {$a->count} links in {$a->course} that do not work. Learners who follow them get an error or a missing page.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:brokenlinks:when'] = 'After a link check';
 $string['notify:channel:airnotifier'] = 'App';
 $string['notify:channel:email'] = 'Email';
 $string['notify:channel:none'] = 'Turned off';
@@ -1966,6 +1984,8 @@ $string['notify:edit:timezone'] = '{$a}, site time zone';
 $string['notify:edit:weekends'] = 'Not on Saturday or Sunday';
 $string['notify:edit:when'] = 'When';
 $string['notify:edit:who'] = 'Who gets it';
+$string['notify:exampleactivity'] = 'Module 3';
+$string['notify:examplecourse'] = 'Fire safety refresher';
 $string['notify:filter:all'] = 'All {$a}';
 $string['notify:filter:on'] = 'On {$a}';
 $string['notify:fwnotmet:example'] = 'PR.AA-01 Identities and credentials are managed';
@@ -1981,6 +2001,17 @@ See what is missing and how to fix it: {$a->link}
 {$a->site}';
 $string['notify:fwnotmet:when'] = 'After the nightly framework check';
 $string['notify:fwnotmet:who'] = 'Site administrators';
+$string['notify:gradingbacklog:limit'] = 'Once a week per course';
+$string['notify:gradingbacklog:name'] = 'Grading backlog';
+$string['notify:gradingbacklog:subject'] = '{$a->count} submissions in {$a->course} wait over a week for a grade';
+$string['notify:gradingbacklog:text'] = 'Hi {$a->firstname},
+
+{$a->count} submissions in {$a->course} have waited more than a week for a grade. Learners are waiting to see how they did.
+
+Open the grades: {$a->link}
+
+{$a->site}';
+$string['notify:gradingbacklog:when'] = 'Daily {$a->hour}, work over 7 days';
 $string['notify:heading'] = '{$a->total} notifications, {$a->on} on';
 $string['notify:healthdrop:limit'] = 'Weekly';
 $string['notify:healthdrop:name'] = 'Health score dropped';
@@ -2030,24 +2061,54 @@ See the details: {$a->link}
 {$a->site}';
 $string['notify:monthlysummary:who'] = 'Site administrators';
 $string['notify:none'] = 'No notifications to show.';
+$string['notify:notready:limit'] = 'Once';
+$string['notify:notready:name'] = 'Course starts soon and is not ready';
+$string['notify:notready:subject'] = '{$a->course} starts in {$a->days} days and is not ready';
+$string['notify:notready:text'] = 'Hi {$a->firstname},
+
+{$a->course} starts in {$a->days} days and {$a->gaps} things are not ready yet, for example teachers, learners, dates or activities.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:notready:when'] = '7 days before the start';
+$string['notify:notready:who'] = 'Teachers and course creators';
 $string['notify:ofon'] = '{$a->on} of {$a->total} on';
+$string['notify:ph:activity'] = 'activity';
 $string['notify:ph:before'] = 'score a week ago';
 $string['notify:ph:changed'] = 'changed controls';
 $string['notify:ph:control'] = 'control';
 $string['notify:ph:count'] = 'number of courses';
+$string['notify:ph:course'] = 'course';
 $string['notify:ph:critical'] = 'open critical problems';
 $string['notify:ph:dataset'] = 'dataset';
+$string['notify:ph:days'] = 'days';
 $string['notify:ph:error'] = 'error';
 $string['notify:ph:firstname'] = 'first name';
 $string['notify:ph:fixed'] = 'fixes applied';
 $string['notify:ph:framework'] = 'framework';
+$string['notify:ph:gaps'] = 'items not ready';
 $string['notify:ph:lastweek'] = 'last week';
 $string['notify:ph:link'] = 'link';
 $string['notify:ph:list'] = 'courses';
 $string['notify:ph:month'] = 'month';
 $string['notify:ph:problem'] = 'problem';
+$string['notify:ph:question'] = 'question';
+$string['notify:ph:right'] = 'share of right answers';
 $string['notify:ph:score'] = 'health score';
 $string['notify:ph:sent'] = 'notifications sent';
+$string['notify:quizquestion:example'] = 'Which extinguisher is used on electrical fires?';
+$string['notify:quizquestion:limit'] = 'Once per question';
+$string['notify:quizquestion:name'] = 'A quiz question most get wrong';
+$string['notify:quizquestion:subject'] = 'Most learners get a question wrong in {$a->course}';
+$string['notify:quizquestion:text'] = 'Hi {$a->firstname},
+
+Only {$a->right}% of answers to this question in {$a->course} are right: {$a->question}
+
+It may be unclear, or the answer may be marked wrong. See the quiz statistics: {$a->link}
+
+{$a->site}';
+$string['notify:quizquestion:when'] = 'Daily {$a->hour}, after 10 answers';
 $string['notify:refreshfailed:example'] = 'Database connection lost';
 $string['notify:refreshfailed:name'] = 'Data refresh failed';
 $string['notify:refreshfailed:subject'] = 'Data refresh failed: {$a->dataset}';
@@ -2061,6 +2122,28 @@ See Data processing: {$a->link}
 
 {$a->site}';
 $string['notify:refreshfailed:who'] = 'Site administrators';
+$string['notify:scormstopped:limit'] = 'Again when more are found';
+$string['notify:scormstopped:name'] = 'SCORM not recording progress';
+$string['notify:scormstopped:subject'] = 'SCORM activities in {$a->course} need a look';
+$string['notify:scormstopped:text'] = 'Hi {$a->firstname},
+
+{$a->count} problems were found with SCORM activities in {$a->course}. Learners\' progress or completion may not be recorded as it should.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:scormstopped:when'] = 'After the nightly scan';
+$string['notify:stucklearners:limit'] = 'Once per activity';
+$string['notify:stucklearners:name'] = 'Learners stuck';
+$string['notify:stucklearners:subject'] = '{$a->count} learners stuck at {$a->activity} in {$a->course}';
+$string['notify:stucklearners:text'] = 'Hi {$a->firstname},
+
+{$a->count} learners in {$a->course} stopped at {$a->activity} and have not moved on for a week or more. A note from you can help them continue.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:stucklearners:when'] = 'Daily {$a->hour}, after 7 days stuck';
 $string['notify:subject'] = 'New critical completion problems in {$a->course}: {$a->count}';
 $string['notify:tab:coverage'] = 'Coverage';
 $string['notify:tab:dashboard'] = 'Dashboard';
@@ -2079,6 +2162,17 @@ See how to fix it: {$a->link}
 $string['notify:tasksfailing:who'] = 'Site administrators';
 $string['notify:testsubject'] = 'Test: {$a}';
 $string['notify:title'] = 'Notifications';
+$string['notify:unansweredforum:limit'] = 'Once per question';
+$string['notify:unansweredforum:name'] = 'Unanswered forum questions';
+$string['notify:unansweredforum:subject'] = '{$a->count} forum questions wait for an answer in {$a->course}';
+$string['notify:unansweredforum:text'] = 'Hi {$a->firstname},
+
+{$a->count} questions in the forums of {$a->course} have had no answer for 3 days or more.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:unansweredforum:when'] = 'Questions over 3 days';
 $string['notify:weeklydigest:down'] = 'down {$a}';
 $string['notify:weeklydigest:examplecourse1'] = 'Safeguarding 2027';
 $string['notify:weeklydigest:examplecourse2'] = 'Fire safety refresher';
@@ -2117,6 +2211,7 @@ $string['notify:when:monthly'] = 'First day of the month, {$a}';
 $string['notify:when:now'] = 'Right away';
 $string['notify:when:quarterly'] = 'First day of each quarter, {$a}';
 $string['notify:when:weekly'] = '{$a->day} {$a->hour}';
+$string['notify:who:teachers'] = 'Teachers of the course';
 $string['overview:completion:critical'] = 'Courses with critical problems';
 $string['overview:completion:done'] = 'Completions, last 30 days';
 $string['overview:completion:note'] = 'Completion score {$a}, with course content.';
