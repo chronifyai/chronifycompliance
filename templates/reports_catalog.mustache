@@ -121,7 +121,9 @@
     </div>
 </div>
 {{#js}}
-require(['local_chronifycompliance/learner_find'], function(f) { f.init('[data-region="learner-find"]'); });
+require(['local_chronifycompliance/learner_find'], function(f) {
+    f.init('[data-region="learner-find"]');
+});
 require(['local_chronifycompliance/reports_catalog'], function(c) {
     c.init();
 });
