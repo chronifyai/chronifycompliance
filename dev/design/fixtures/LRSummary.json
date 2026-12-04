@@ -1,0 +1,234 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "summary": {
+   "standing": "Fire safety refresher is 12 days overdue and is required for her job. Everything else is on track or done.",
+   "help": "She is 35% through Fire safety and has spent 4.9 h, twice the usual time. A short check in with her manager may unblock it.",
+   "explainurl": "#",
+   "explainlabel": "Explain Fire safety refresher",
+   "numbers": [
+    {
+     "label": "Enrolled",
+     "value": "6",
+     "sub": "4 learner · 2 teacher",
+     "tone": "info"
+    },
+    {
+     "label": "Completed",
+     "value": "2",
+     "sub": "Of 4 as a learner",
+     "tone": "ok"
+    },
+    {
+     "label": "Overdue",
+     "value": "1",
+     "sub": "Required training",
+     "tone": "crit"
+    },
+    {
+     "label": "Highest risk",
+     "value": "64",
+     "sub": "Fire safety refresher",
+     "tone": "warn"
+    },
+    {
+     "label": "Time on site, 30 days",
+     "value": "7.6 h",
+     "sub": "14 visits",
+     "tone": "info"
+    }
+   ],
+   "numbercount": 5,
+   "tracking": true,
+   "learning": [
+    {
+     "course": "Fire safety refresher",
+     "url": "#",
+     "sub": "Required · Health and safety",
+     "status": {
+      "status": "overdue",
+      "label": "Overdue"
+     },
+     "progress": "35%",
+     "risk": 64,
+     "time": "4.9 h <span class=\"lcc-pace lcc-pace-slow\">Slow</span>",
+     "due": "21 Nov 2026",
+     "completed": "",
+     "shade": "crit"
+    },
+    {
+     "course": "Safeguarding 2026",
+     "url": "#",
+     "sub": "Required · Care",
+     "status": {
+      "status": "inprogress",
+      "label": "In progress"
+     },
+     "progress": "80%",
+     "risk": 22,
+     "time": "2.1 h <span class=\"lcc-pace lcc-pace-ontime\">On time</span>",
+     "due": "15 Dec 2026",
+     "completed": "",
+     "shade": ""
+    },
+    {
+     "course": "Data protection basics",
+     "url": "#",
+     "sub": "Required · Compliance",
+     "status": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "progress": "100%",
+     "risk": 0,
+     "time": "0.2 h <span class=\"lcc-pace lcc-pace-fast\">Fast</span>",
+     "due": "",
+     "completed": "1 Oct 2026",
+     "shade": ""
+    },
+    {
+     "course": "New Starter Induction",
+     "url": "#",
+     "sub": "",
+     "status": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "progress": "100%",
+     "risk": 0,
+     "time": "3.2 h <span class=\"lcc-pace lcc-pace-ontime\">On time</span>",
+     "due": "",
+     "completed": "12 Sep 2026",
+     "shade": ""
+    }
+   ],
+   "haslearning": true,
+   "learningcount": "4 courses",
+   "learningpages": [],
+   "togglecompleted": "#",
+   "togglelabel": "Show completed",
+   "teaching": [
+    {
+     "course": "Moving and handling",
+     "url": "#",
+     "sub": "Care",
+     "status": {
+      "status": "needsgrading",
+      "label": "Needs grading"
+     },
+     "learners": 48,
+     "waiting": 9,
+     "oldest": "6 days",
+     "time": "11.2 h",
+     "last": "Today"
+    },
+    {
+     "course": "Dementia awareness",
+     "url": "#",
+     "sub": "Care",
+     "status": {
+      "status": "uptodate",
+      "label": "Up to date"
+     },
+     "learners": 31,
+     "waiting": 0,
+     "oldest": "",
+     "time": "6.4 h",
+     "last": "2 Dec"
+    }
+   ],
+   "hasteaching": true,
+   "teachingcount": "2 courses",
+   "problems": [
+    {
+     "name": "SCORM package does not report completion",
+     "course": "Fire safety refresher",
+     "effect": "Her module 3 shows as not started even after she opened it",
+     "severity": "critical",
+     "severitylabel": "CRITICAL"
+    },
+    {
+     "name": "Completed in a fraction of the usual time",
+     "course": "Data protection basics",
+     "effect": "She was one of 4 who finished in under 15 minutes",
+     "severity": "warning",
+     "severitylabel": "WARNING"
+    }
+   ],
+   "hasproblems": true,
+   "problemcount": "2 from checks in her courses",
+   "completionurl": "#"
+  }
+ }
+}

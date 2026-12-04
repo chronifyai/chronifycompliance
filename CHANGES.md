@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.22.0 (2026-12-04): Learner report, Summary (step P2)
+
+- New page person.php: the learner report of one person. Header with email, Active or Suspended, last access,
+  account created, profile fields and data age; Copy summary for a manager and Export; tabs with the overdue count;
+  a Learner search.
+- Summary tab, exactly as the board LRSummary: where they stand and what would help with an Explain button; the
+  numbers; Learning and Teaching tables with role tags and coloured statuses, time with pace, paged after 25 rows and
+  Hide completed; problems from checks in their courses.
+- `dev/learner-preview.php` draws a learner report board's fixture for `dev/design-check.py` (LRSummary 3.65%).
+
 ## 1.21.0 (2026-12-04): Learner report data (step P1)
 
 - `learner\person`: one person across every course, from the plugin's own tables: profile fields, the courses they
