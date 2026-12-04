@@ -114,6 +114,11 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         }
         $data['form'] = [
             'actionurl' => (new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $framework->id]))->out(false),
+            'reviewurl' => (new moodle_url(
+                '/local/chronifycompliance/frameworks.php',
+                ['fw' => $framework->id, 'review' => 1],
+                'lcc-fw-review-form'
+            ))->out(false),
             'sesskey' => sesskey(),
             'frameworkid' => $framework->id,
             'title' => get_string('frameworks:review:title', $component, $framework->name),
