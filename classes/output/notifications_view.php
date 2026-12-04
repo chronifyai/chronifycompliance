@@ -170,7 +170,7 @@ class notifications_view implements \core\output\named_templatable, \renderable 
                     'who' => $n->get_who(),
                     'when' => $n->get_when($settings),
                     'limit' => $n->get_limit($settings),
-                    'sent' => !empty($sent[$id]) ? format_float($sent[$id], 0) : '',
+                    'sent' => !empty($sent[$id]) ? \local_chronifycompliance\report\base_report::number($sent[$id]) : '',
                     'editurl' => self::url(['f' => $this->filter, 'edit' => $id])->out(false),
                 ];
             }
