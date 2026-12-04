@@ -229,7 +229,7 @@
    "ul": [
     "Preview fix shows every change before it is made. Apply makes the changes in one step and records them in the fix log.",
     "Undo, on the Fixed tab, puts the settings back as they were.",
-    "Ignore hides a problem you accept, with an optional reason. It stays on the Ignored tab and no longer costs points.",
+    "Ignore hides a problem you accept, with an optional reason. It stays on the Ignored tab and no longer costs points. When a problem counts things, such as tokens that never expire or courses open to guests, the ignore covers what was there at the time: a new one shows the problem again.",
     "Reopen brings an ignored problem back."
    ]
   },

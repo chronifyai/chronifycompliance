@@ -12,6 +12,9 @@
   Framework files: FERPA and GDPR revision 2, NIST CSF 2.0 revision 3.
 - Q3: the nightly full scan (Scan all courses, 3:00) is on by default, as Help says. An upgrade turns it on unless the
   administrator changed or turned off the task themselves.
+- Q4: ignoring a problem that counts things (tokens that never expire, administrator tokens, known security issues,
+  courses open to guests, failing tasks) covers what was there when it was ignored. A new token, issue, course or
+  failing task shows it again; removing one does not. Ignores made before this keep covering what is there now.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 
