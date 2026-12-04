@@ -7007,7 +7007,7 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     vertical-align: middle;
 }
 
-.lcc-nt-switch[aria-checked="true"] {
+.lcc-nt-switch[aria-pressed="true"] {
     background: #c6f432;
     justify-content: flex-end;
 }
