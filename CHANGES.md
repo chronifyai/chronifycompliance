@@ -10,6 +10,8 @@
   and 32, and NIST CSF 2.0 PR.AA-05. Info findings that are a real gap (automated backups off, updates not checked,
   no privacy officer role) count as Not met in frameworks while staying Info in the health score. PR.DS-11 reworded.
   Framework files: FERPA and GDPR revision 2, NIST CSF 2.0 revision 3.
+- Q3: the nightly full scan (Scan all courses, 3:00) is on by default, as Help says. An upgrade turns it on unless the
+  administrator changed or turned off the task themselves.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 

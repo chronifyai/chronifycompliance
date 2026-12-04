@@ -525,5 +525,15 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122600, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123100) {
+        // Stage Q3: the nightly full scan is on by default. Turn it on where the administrator never changed the task;
+        // a schedule they changed or a task they turned off themselves stays as they set it.
+        $DB->set_field('task_scheduled', 'disabled', 0, [
+            'classname' => '\\local_chronifycompliance\\task\\scan_site',
+            'customised' => 0,
+        ]);
+        upgrade_plugin_savepoint(true, 2026123100, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

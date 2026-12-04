@@ -33,7 +33,6 @@ $tasks = [
         'day' => '*',
         'dayofweek' => '*',
         'month' => '*',
-        'disabled' => 1,
     ],
     [
         'classname' => '\local_chronifycompliance\task\analyze_queue',

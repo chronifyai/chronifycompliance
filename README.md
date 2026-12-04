@@ -136,7 +136,7 @@ SCORM tracking rows.
 
 | Task | Default schedule |
 | --- | --- |
-| Scan all courses (disabled until you enable it under *Scheduled tasks*) | daily at 3:00 |
+| Scan all courses | daily at 3:00 |
 | Analyze queued SCORM packages | every 5 minutes |
 | Check links of new courses (does nothing until turned on in settings) | every 10 minutes |
 | Refresh the data | every 15 minutes, inside the refresh window |

@@ -70,4 +70,14 @@ final class install_test extends \advanced_testcase {
             }
         }
     }
+
+    /**
+     * The nightly full scan is on by default, so findings stay current as Help says.
+     */
+    public function test_nightly_scan_enabled(): void {
+        $task = \core\task\manager::get_scheduled_task(\local_chronifycompliance\task\scan_site::class);
+        $this->assertNotNull($task);
+        $this->assertFalse($task->get_disabled());
+        $this->assertSame('3', $task->get_hour());
+    }
 }
