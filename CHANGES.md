@@ -25,6 +25,12 @@
   and what it suggests: check the answer key, too easy, hard but fair). Engagement: active learners in 7 days and per
   week for 13 weeks with the trend, forum posts and questions waiting 3 days for an answer, H5P attempts, feedback
   ratings (counts only) and badges. Measured on the large site: every tab renders in 0.06 to 0.2 s (warm).
+- R5: Time, Training and Teachers tabs, built from the CRTime, CRTraining and CRTeachers boards. Time (only while
+  time tracking is on): total, median next to the usual time, fastest and slowest 10%, time per week and time to
+  complete in bands. Training: who must take the course (the Required training rule), overdue, due in 30 days,
+  certificates that lapse in 60 days, the renewal period and renewals month by month. Teachers: graded in 30 days,
+  waiting, median days to grade, forum replies, last edit, time and last access for each teacher, and recent changes
+  to the course from the logs. The Summary's grading step opens the Teachers tab.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

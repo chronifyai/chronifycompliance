@@ -27,7 +27,7 @@
             "facts": [{"label": "Category", "value": "Health and safety"}], "dataage": "",
             "tabs": [{"label": "Summary", "url": "#", "active": true, "count": null}], "summarytext": "",
             "exporturl": "#", "courseurl": "#", "summary": null, "learners": null, "activities": null, "assessment": null,
-            "engagement": null,
+            "engagement": null, "time": null, "training": null, "teachers": null,
             "health": null}
     }
 }}
@@ -67,6 +67,9 @@
             {{#activities}}{{> local_chronifycompliance/course_view_activities }}{{/activities}}
             {{#assessment}}{{> local_chronifycompliance/course_view_assessment }}{{/assessment}}
             {{#engagement}}{{> local_chronifycompliance/course_view_engagement }}{{/engagement}}
+            {{#time}}{{> local_chronifycompliance/course_view_time }}{{/time}}
+            {{#training}}{{> local_chronifycompliance/course_view_training }}{{/training}}
+            {{#teachers}}{{> local_chronifycompliance/course_view_teachers }}{{/teachers}}
             {{#health}}{{{health}}}{{/health}}
         </section>
     {{/course}}

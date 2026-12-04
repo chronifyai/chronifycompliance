@@ -6359,3 +6359,51 @@ a.lcd-tile:focus {
 .lcc-cr-tells {
     font-weight: 600;
 }
+
+.lcc-cr-table-wide table {
+    min-width: 900px;
+}
+
+.lcc-cr-table-rules table {
+    min-width: 600px;
+}
+
+.lcc-cr-tablefoot {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--lcc-muted);
+    border-top: 1px solid var(--lcc-line-2);
+}
+
+.lcc-cr-tablefoot a {
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+
+.lcc-cr-role {
+    font-family: var(--lcc-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--lcc-ink);
+    padding: 3px 6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.lcc-cr-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lcc-cr-actions .lcc-dbtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.lcc-cr-when {
+    white-space: nowrap;
+}

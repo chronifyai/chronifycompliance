@@ -27,6 +27,9 @@ use local_chronifycompliance\local\required;
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\activities::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\assessment::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\engagement::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\timing::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\training::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\teachers::class)]
 /**
  * Tests for the course report's header and Summary tab.
  *
@@ -40,6 +43,9 @@ use local_chronifycompliance\local\required;
  * @covers     \local_chronifycompliance\course\activities
  * @covers     \local_chronifycompliance\course\assessment
  * @covers     \local_chronifycompliance\course\engagement
+ * @covers     \local_chronifycompliance\course\timing
+ * @covers     \local_chronifycompliance\course\training
+ * @covers     \local_chronifycompliance\course\teachers
  */
 final class course_view_test extends \advanced_testcase {
     /**
@@ -222,5 +228,61 @@ final class course_view_test extends \advanced_testcase {
         foreach (['Active learners per week', 'Every forum question has an answer.', 'Badges issued'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
+    }
+
+    /**
+     * Time spread and bands, required training figures, teachers and changes, and the three tabs.
+     */
+    public function test_time_training_teachers(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $timing = \local_chronifycompliance\course\timing::class;
+        $this->assertSame(0, $timing::percentile([], 0.1));
+        $this->assertSame(1, $timing::percentile([5, 1, 9, 3, 7], 0.1));
+        $this->assertSame(9, $timing::percentile([5, 1, 9, 3, 7], 0.9));
+        $this->assertSame([1, 1, 0, 0, 0, 0, 1], $timing::bands([600, 2700, 5 * HOURSECS]));
+
+        $gen = $this->getDataGenerator();
+        $now = time();
+        $course = $gen->create_course(['fullname' => 'Fire safety', 'enablecompletion' => 1]);
+        $teacher = $gen->create_user(['firstname' => 'Ana', 'lastname' => 'Ruiz']);
+        $gen->enrol_user($teacher->id, $course->id, 'editingteacher');
+        $learner = $gen->create_user();
+        $gen->enrol_user($learner->id, $course->id, 'student', 'manual', $now - 40 * DAYSECS);
+        \local_chronifycompliance\local\required::set([$course->id => ['days' => 30]]);
+        \local_chronifycompliance\local\renewals::set([$course->id => 12]);
+        $DB->insert_record('local_chronifycompliance_cchange', ['courseid' => $course->id, 'userid' => $teacher->id,
+            'target' => 'module', 'action' => 'created', 'cmid' => 0, 'objectid' => 1, 'modname' => 'page',
+            'name' => 'Welcome', 'timecreated' => $now - DAYSECS]);
+        $this->refresh(['people', 'progress', 'grading', 'overdue']);
+
+        $t = \local_chronifycompliance\course\training::figures((int) $course->id);
+        $this->assertSame([1, 0, 1, 12], [$t['people'], $t['completed'], $t['overdue'], $t['months']]);
+        $this->assertCount(6, \local_chronifycompliance\course\training::lapses((int) $course->id));
+        $teachers = \local_chronifycompliance\course\teachers::all((int) $course->id);
+        $this->assertSame([(int) $teacher->id], array_map(fn($x) => $x->userid, $teachers));
+        $this->assertGreaterThan(0, $teachers[0]->lastedit);
+        $changes = \local_chronifycompliance\course\teachers::changes((int) $course->id);
+        $this->assertSame('Added Welcome', \local_chronifycompliance\course\teachers::describe($changes[0]));
+
+        set_config('timetracking', 1, 'local_chronifycompliance');
+        $this->setAdminUser();
+        $PAGE->set_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
+        $PAGE->set_context(\context_course::instance($course->id));
+        $renderer = $PAGE->get_renderer('local_chronifycompliance');
+        $this->assertContains('time', course_view::visible_tabs());
+        $html = $renderer->render(new course_view($course, 'time'));
+        $this->assertStringContainsString('Time to complete', $html);
+        $html = $renderer->render(new course_view($course, 'training'));
+        foreach (['Everyone enrolled, within 30 days', 'Renewals coming up', '1 year'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $html = $renderer->render(new course_view($course, 'teachers'));
+        foreach (['Ana Ruiz', 'Added Welcome', 'data-region="course-changes"'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
+        set_config('timetracking', 0, 'local_chronifycompliance');
+        $this->assertNotContains('time', course_view::visible_tabs());
     }
 }
