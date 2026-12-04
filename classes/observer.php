@@ -89,6 +89,7 @@ class observer {
                 $dataset->delete_course($courseid);
             }
             $DB->delete_records('local_chronifycompliance_fixplan', ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\score\health_score::TABLE_COURSE, ['courseid' => $courseid]);
             \local_chronifycompliance\local\timetrack::delete_course($courseid);
         });
     }

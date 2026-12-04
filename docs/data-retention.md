@@ -34,9 +34,11 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `gcourse` | Final grade figures per course and report period (no user data) | Last complete pass only; deleted courses: at once |
 | `qatt` | Finished quiz attempts: score, passed, when and how long | Last complete pass only. Deleted users and courses: at once |
 | `qitem` | One row per quiz (no user data) | Last complete pass only; deleted courses: at once |
-| `qques` | Attempts and right answers per quiz and question (no user data) | Last complete pass only; deleted courses: at once |
+| `qques` | Attempts and right answers per quiz and question, with sums for how well each question tells strong from weak learners (no user data) | Last complete pass only; deleted courses: at once |
 | `qbq` | Questions with their type, category, whether a quiz uses them and when last answered (no user data) | Last complete pass only |
 | `qbcat` | Question categories (no user data) | Last complete pass only |
+| `cchange` | Changes to courses, sections and activities from the standard log, and who made them | Daily data retention. Deleted users: their id is removed. Deleted courses: at once |
+| `cscore` | Weekly health score of each checked course (no user data) | Two years. Deleted courses: at once |
 | `modview` | First and last time each person opened each activity | Until not opened for the daily data retention period. Deleted users and courses: at once |
 | `dropuser` | Furthest activity each learner reached in a course, and when last seen | Last complete pass only. Deleted users and courses: at once |
 | `dropstep` | Learners who reached each activity of a course (no user data) | Last complete pass only; deleted courses: at once |

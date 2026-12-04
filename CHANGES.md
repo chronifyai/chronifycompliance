@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: Stage R, the course report
+
+- R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
+  changed or deleted, and who did it, from the standard log). The quizzes dataset now works out how well each question
+  tells strong from weak learners (point biserial correlation, judged from 20 answers). The weekly score task also
+  stores each checked course's health score for its trend. Expected time per activity comes from the median measured
+  time (`cmtime`). New tables `cchange` and `cscore`.
+
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 
 - Q1: the Overview headline is Your Learning Environment at a glance. Mappings are described as prepared by Kanonik

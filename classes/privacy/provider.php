@@ -57,7 +57,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_qques', 'local_chronifycompliance_qbq', 'local_chronifycompliance_qbcat',
         'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
         'local_chronifycompliance_acsum', 'local_chronifycompliance_acact', 'local_chronifycompliance_timecourse',
-        'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite',
+        'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite', 'local_chronifycompliance_cscore',
     ];
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
@@ -68,6 +68,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_link' => ['usermodified'],
         'local_chronifycompliance_fixplan' => ['appliedby', 'usermodified'],
         'local_chronifycompliance_expert' => ['userid', 'usermodified'],
+        'local_chronifycompliance_cchange' => ['userid'],
     ];
     /** @var string[] Data layer tables about a learner's own activity, keyed by user id and course id. */
     private const ACTIVITY_TABLES = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl',
@@ -115,6 +116,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'team' => 'privacy:metadata:expert:team',
             'timecreated' => 'privacy:metadata:expert:timecreated',
         ], 'privacy:metadata:expert');
+        $collection->add_database_table('local_chronifycompliance_cchange', [
+            'userid' => 'privacy:metadata:cchange:userid',
+            'target' => 'privacy:metadata:cchange:target',
+            'name' => 'privacy:metadata:cchange:name',
+            'timecreated' => 'privacy:metadata:cchange:timecreated',
+        ], 'privacy:metadata:cchange');
         $collection->add_database_table('local_chronifycompliance_fixlog', [
             'userid' => 'privacy:metadata:fixlog:userid',
             'undoneby' => 'privacy:metadata:fixlog:undoneby',
@@ -524,7 +531,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
-                'templates' => [], 'expertrequests' => [], 'frameworkreviews' => [], 'submissions' => [],
+                'templates' => [], 'expertrequests' => [], 'frameworkreviews' => [], 'coursechanges' => [],
+                'submissions' => [],
                 'finalgrade' => [],
                 'quizattempts' => [], 'gradedbyyou' => [], 'activityviews' => [], 'furthestactivity' => [],
                 'completiontime' => [], 'certifications' => [], 'badges' => [], 'competencies' => [],
@@ -731,6 +739,20 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 ];
             }
 
+            $changes = $DB->get_records(
+                'local_chronifycompliance_cchange',
+                ['courseid' => $courseid, 'userid' => $userid],
+                'id',
+                'id, target, action, name, timecreated'
+            );
+            foreach ($changes as $change) {
+                $data['coursechanges'][] = [
+                    'what' => $change->target . ' ' . $change->action,
+                    'name' => $change->name,
+                    'timecreated' => transform::datetime($change->timecreated),
+                ];
+            }
+
             $requests = $DB->get_records(
                 'local_chronifycompliance_expert',
                 ['courseid' => $courseid, 'userid' => $userid],
@@ -791,7 +813,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     ];
                 }
             }
-            foreach (array_keys($tables) as $table) {
+            foreach ($tables as $table => $fields) {
+                if (!in_array('usermodified', $fields, true)) {
+                    continue;
+                }
                 $params = ['usermodified' => $userid];
                 if (isset(self::COURSE_TABLES[$table])) {
                     $params['courseid'] = $courseid;

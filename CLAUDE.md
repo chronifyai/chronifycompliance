@@ -21,7 +21,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | Expert teams (2026-12-01) | Ask an expert goes to the team of the check's pack: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM and content; Kanonik Experts <hello@kanonik.ai> for security, site checks and framework gaps. Both reply within 24 hours. Fix all criticals is one button per team on the Overview. Framework controls not met have Ask an expert (Kanonik) |
 | Help (2026-12-01) | Help page in the plugin (help.php) with screenshots, a Help link on every screen and Download as PDF. Content in `help/<lang>/*.json`, images in `pix/help/` taken by `dev/help-screenshots.py` from the demo data |
 | Trademark (2026-12-01) | Every "Moodle" in the plugin's own text (strings, Help, framework files, exports, email, Marketplace text) is written Moodle™. Code names and Moodle core text stay as they are |
-| Launch frameworks | NIST CSF 2.0, GDPR, FERPA. A named reviewer signs off each framework file |
+| Launch frameworks | NIST CSF 2.0, GDPR, FERPA. Kanonik prepares each framework file; each site records its own review (Stage Q) |
 | Health score weights | Config in code (Security 35, Completion 30, Site 20, Content 15), tuned later |
 | Vulnerability list | Ships in the plugin, rebuilt by a repo script before each release |
 | New reports (2026-12-03) | Stage K adds 13 reports built exactly from the design boards in `dev/design/boards` (check with `dev/design-check.py`): Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys, Messages. Renewal periods are set per course on the Renewal periods page. Feedback stores no user ids; Messages stores counts only |
@@ -148,6 +148,10 @@ paced), `sitetime` 366 days in 2 s; the eight reports with new columns in N4 ope
 Learner report (step P9, 2026-12-04, warm, full page through the web server): every tab opens in 0.12 to 0.35 s on the
 large site, for a learner enrolled in 57 courses, a teacher of 11 courses, a learner with 26 quiz attempts and one with
 632 forum posts; the export page in 0.15 to 0.33 s; the full PDF with every tab is made in 0.13 to 0.25 s (about 160 KB).
+
+Course report data (step R1, 2026-12-04): `coursechanges` reads 7.7 million log rows in 38 s (13.6 minutes paced) and keeps
+2,566 changes; `quizzes` with question discrimination loads 160,226 attempts in 15 s and judges 424 of 524 questions; the
+weekly course health of 318 courses takes 0.16 s.
 
 Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
 (from the Moodle directory, on a small test site).
