@@ -501,5 +501,18 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121800, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026122200) {
+        // Stage P1: the learner report reads one person's rows from these tables.
+        $dbman = $DB->get_manager();
+        foreach (['asub', 'gfact', 'qatt', 'bissue', 'ucomp', 'fpost', 'msgfact', 'cert', 'hatt'] as $name) {
+            $table = new xmldb_table('local_chronifycompliance_' . $name);
+            $index = new xmldb_index('passuser', XMLDB_INDEX_NOTUNIQUE, ['pass', 'userid']);
+            if ($dbman->table_exists($table) && !$dbman->index_exists($table, $index)) {
+                $dbman->add_index($table, $index);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026122200, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

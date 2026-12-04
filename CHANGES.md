@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.21.0 (2026-12-04): Learner report data (step P1)
+
+- `learner\person`: one person across every course, from the plugin's own tables: profile fields, the courses they
+  learn in with status (completed, overdue, at risk, not started, in progress), the courses they teach (needs grading,
+  up to date), problems from checks in their courses, the numbers, the headline, where they stand and what would help.
+- Indexes on (pass, userid) for submissions, grades, quiz attempts, badges, competencies, forum posts, messages,
+  certificates and H5P attempts, so one person's rows come back fast.
+- Events: learner report viewed and exported.
+
 ## 1.20.0 (2026-12-04): Time on the learner diagnostic (step N7)
 
 - The learner diagnostic shows time, as on the approved board: time in the course with its pace tag and the usual
