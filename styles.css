@@ -5364,8 +5364,20 @@ a.lcd-tile:focus {
     line-height: 12px;
 }
 
-.lcc-lr-two .lcc-dtable table {
+[data-region="learner-certificates"] table {
     min-width: 640px;
+}
+
+[data-region="learner-badges"] table {
+    min-width: 520px;
+}
+
+[data-region="learner-competencies"] table {
+    min-width: 360px;
+}
+
+.lcc-lr-muted {
+    color: var(--lcc-muted);
 }
 
 .lcc-lr-coming {

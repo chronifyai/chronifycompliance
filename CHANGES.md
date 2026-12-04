@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.25.0 (2026-12-04): Learner report, Assessment and Engagement (step P5)
+
+- Assessment tab, as the board LRAssessment: average grade against the course average, quiz attempts, assignments
+  and what waits for a grade; course grades; quizzes with attempts of those allowed, best score and pass mark;
+  assignments missing, late, submitted or graded.
+- Engagement tab, as the board LREngagement: forum posts in 90 days with the replies they got, badges, competencies
+  in their learning plans, and messages sent (counts only).
+- Index (pass, discussionid) on forum posts.
+
 ## 1.24.0 (2026-12-04): Learner report, Time (step P4)
 
 - Time tab, as the board LRTime: time on site, learning and teaching time and active days in 30 days; a calendar of

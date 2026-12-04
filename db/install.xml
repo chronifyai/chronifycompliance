@@ -975,6 +975,7 @@
         <INDEX NAME="passcreated" UNIQUE="false" FIELDS="pass, created"/>
         <INDEX NAME="passforum" UNIQUE="false" FIELDS="pass, forumid"/>
         <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
+        <INDEX NAME="passdiscussion" UNIQUE="false" FIELDS="pass, discussionid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_fitem" COMMENT="Forums: one row per forum, per snapshot pass (dataset forums).">

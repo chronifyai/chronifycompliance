@@ -514,5 +514,16 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122200, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026122600) {
+        // Stage P5: replies in the discussions one person started.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_fpost');
+        $index = new xmldb_index('passdiscussion', XMLDB_INDEX_NOTUNIQUE, ['pass', 'discussionid']);
+        if ($dbman->table_exists($table) && !$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026122600, 'local', 'chronifycompliance');
+    }
+
     return true;
 }
