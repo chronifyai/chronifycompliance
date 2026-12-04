@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.0 (2026-12-04): Learner report, Timeline (step P6)
+
+- Timeline tab, as the board LRTimeline: enrolments and completions, required courses that became overdue and
+  certificates that lapsed, quiz attempts and submissions, badges, and grading done as a teacher, newest first. A
+  period (7 days to 1 year), filters and Show earlier. Built from the plugin's own data, not the log.
+
 ## 1.25.0 (2026-12-04): Learner report, Assessment and Engagement (step P5)
 
 - Assessment tab, as the board LRAssessment: average grade against the course average, quiz attempts, assignments

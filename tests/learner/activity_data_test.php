@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\learner;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(activity_data::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(timeline_data::class)]
 /**
  * Tests for one person's grades, quizzes, assignments, forums, badges, competencies and messages.
  *
@@ -25,6 +26,7 @@ namespace local_chronifycompliance\learner;
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\learner\activity_data
+ * @covers     \local_chronifycompliance\learner\timeline_data
  */
 final class activity_data_test extends \advanced_testcase {
     /**
@@ -97,6 +99,17 @@ final class activity_data_test extends \advanced_testcase {
         $this->assertSame(2, activity_data::competencies((int) $user->id)[0]->state);
         $this->assertSame(12, activity_data::messages_sent((int) $user->id, time() - DAYSECS));
 
+        $events = timeline_data::events(new person((int) $user->id), time() - 90 * DAYSECS);
+        $kinds = array_column($events, 'kind');
+        foreach (['quiz', 'submittedlate', 'badge'] as $kind) {
+            $this->assertContains($kind, $kinds);
+        }
+        $this->assertSame([], timeline_data::events(
+            new person((int) $user->id),
+            time() - 90 * DAYSECS,
+            [timeline_data::TEACHING]
+        ));
+
         $this->setAdminUser();
         $PAGE->set_url('/local/chronifycompliance/person.php');
         $PAGE->set_context(\context_system::instance());
@@ -107,6 +120,11 @@ final class activity_data_test extends \advanced_testcase {
         }
         $html = $renderer->render(new \local_chronifycompliance\output\learner_person((int) $user->id, 'engagement'));
         foreach (['Questions', 'Helpful reply', 'Site badge', 'Infection control', 'Proficient', '1 of 1'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $this->assertStringNotContainsString('[[', $html);
+        $html = $renderer->render(new \local_chronifycompliance\output\learner_person((int) $user->id, 'timeline'));
+        foreach (['Final check, attempt 2: 60%', 'Reflection log submitted late', 'Earned the badge Helpful reply'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
         $this->assertStringNotContainsString('[[', $html);
