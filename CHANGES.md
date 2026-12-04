@@ -29,6 +29,11 @@
   §99.12), Setup step 2 links each framework's official text, and every finding shows Counts toward with the controls
   of your chosen frameworks it moves, each opening that control on the Frameworks page. The same list is in Help
   (Every check, A to Z) and in the Ask an expert email.
+- Q8: Coming soon is replaced by Need another framework?, on Setup, at the bottom of the Frameworks page and as a
+  link on the Overview frameworks panel. Contact Kanonik opens a drawer: frameworks to ask about (ISO/IEC 27001,
+  SOC 2, HIPAA, WCAG 2.2, Other), contact details, when you need it, and the email exactly as it will be sent to
+  Kanonik Experts, with Open in my email and Copy text. The plugin sends nothing; the card then shows Asked Kanonik
+  on the date.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 

@@ -6031,3 +6031,101 @@ a.lcd-tile:focus {
     font-size: 13px;
     font-weight: 600;
 }
+
+/* Need another framework? Contact Kanonik (step Q8). */
+.lcc-kanonik-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    border-left: 4px solid var(--lcc-ink);
+    padding: 20px 24px;
+    margin: 18px 0;
+}
+.lcc-kanonik-text {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+.lcc-kanonik-h {
+    margin: 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.lcc-kanonik-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.lcc-kanonik-chip {
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--lcc-ink);
+    padding: 4px 8px;
+}
+.lcc-kanonik-p {
+    margin: 0;
+    color: var(--lcc-ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.lcc-kanonik-asked {
+    margin: 8px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--lcc-green);
+    text-transform: uppercase;
+}
+.lcc-kanonik-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+.lcc-kanonik-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-kanonik-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.lcc-kanonik-fieldset legend {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.lcc-kanonik-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-kanonik-pre {
+    margin: 6px 0 0;
+    white-space: pre-wrap;
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    background: var(--lcc-ground);
+    border: 1px solid var(--lcc-line);
+    padding: 12px 14px;
+    color: var(--lcc-ink);
+}
+.lcc-kanonik-hours {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-kanonik-more {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+}

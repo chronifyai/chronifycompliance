@@ -41,7 +41,7 @@
             "status": "partly", "statuslabel": "Partly met", "pillclass": "lcd-pill lcd-pill-warning", "note": "What is covered.",
             "evidence": [{"name": "Weak password policy", "url": "#", "state": "fail", "statelabel": "Problem found",
             "problem": true}], "expert": null}],
-        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null,
+        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null, "kanonik": "",
         "headline": "NIST CSF 2.0: 10 of 106 controls met inside Moodle", "barlabel": "Summary",
         "bar": [{"fill": "ink", "value": 10, "key": "met", "label": "10 met"}]
     }
@@ -157,6 +157,7 @@
                 </table>
             </div>
         {{/hasrows}}
+        {{{kanonik}}}
         {{#js}}
         require(['local_chronifycompliance/drawer'], function(drawer) {
             drawer.init();

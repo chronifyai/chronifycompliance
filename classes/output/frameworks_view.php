@@ -51,6 +51,8 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
     protected string $sort;
     /** @var array Values and errors of the review form after a failed submit. */
     protected array $reviewform = [];
+    /** @var bool Whether Contact Kanonik shows in the page (no JavaScript). */
+    protected bool $contact = false;
 
     /**
      * Constructor.
@@ -58,11 +60,13 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
      * @param string $frameworkid Framework to show; the first chosen one when empty or not chosen.
      * @param string $sort status (Not met first) or control (framework order).
      * @param array $reviewform Values and errors of the review form after a failed submit, or open => true.
+     * @param bool $contact Show Contact Kanonik in the page.
      */
-    public function __construct(string $frameworkid = '', string $sort = 'status', array $reviewform = []) {
+    public function __construct(string $frameworkid = '', string $sort = 'status', array $reviewform = [], bool $contact = false) {
         $this->frameworkid = $frameworkid;
         $this->sort = in_array($sort, self::SORTS, true) ? $sort : 'status';
         $this->reviewform = $reviewform;
+        $this->contact = $contact;
     }
 
     /**
@@ -404,6 +408,11 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             'checkedcount' => $checked,
             'scope' => $framework->scope,
             'about' => self::export_about($framework, $this->reviewform),
+            'kanonik' => $output->render(new kanonik_contact(
+                'frameworks',
+                new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $framework->id]),
+                $this->contact
+            )),
             'source' => $framework->source,
             'evaluated' => $time ? get_string('frameworks:evaluated', $component, data_age::format_time($time)) : '',
             'sorts' => $sorts,

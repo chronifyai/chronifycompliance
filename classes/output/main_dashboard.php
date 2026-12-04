@@ -98,6 +98,11 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             'scanurl' => (new moodle_url('/local/chronifycompliance/index.php'))->out(false),
             'issection' => $this->section !== null,
             'frameworksurl' => (new moodle_url('/local/chronifycompliance/frameworks.php'))->out(false),
+            'kanonikcontacturl' => (new moodle_url(
+                '/local/chronifycompliance/frameworks.php',
+                ['contact' => 1],
+                'lcc-kanonik-form'
+            ))->out(false),
             'sesskey' => sesskey(),
             'invitation' => null,
             'setupdone' => \local_chronifycompliance\local\setup::is_done(),

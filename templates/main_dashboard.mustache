@@ -27,7 +27,7 @@
         "sesskey": "abc", "invitation": null, "setupdone": false,
         "setupurl": "https://example.com/local/chronifycompliance/setup.php",
         "issection": false, "sectionhead": null, "overview": null, "sectiontile": null, "seeall": null, "stall": null, "scormcard": null,
-        "frameworksurl": "#",
+        "frameworksurl": "#", "kanonikcontacturl": "#",
         "score": {"label": "Overall health", "value": 72, "hasvalue": true, "status": "attention", "statuslabel": "Needs attention",
             "change": "Up 4 since last week", "headline": "4 critical problems hold the score back. Clear them and the site reads 88.",
             "ruler": {"now": 72, "healthy": 80, "projected": 88, "gainwidth": 16, "label": "Score scale", "nowalign": "middle", "gainalign": "middle", "hidemax": false} },
@@ -260,6 +260,7 @@
                             </a>
                         {{/frameworks}}
                         <div class="lcc-legend lcc-mono"><span><i class="lcc-fill-ink"></i>{{#str}}framework:status:met, local_chronifycompliance{{/str}}</span><span><i class="lcc-fill-grey"></i>{{#str}}framework:status:partly, local_chronifycompliance{{/str}}</span><span><i class="lcc-fill-light"></i>{{#str}}dashboard:framework:rest, local_chronifycompliance{{/str}}</span></div>
+                        <p class="lcc-kanonik-more"><a href="{{kanonikcontacturl}}">{{#str}}kanonik:need, local_chronifycompliance{{/str}} {{#str}}kanonik:contact, local_chronifycompliance{{/str}}</a></p>
                     </section>
                 {{/hasframeworks}}
                 {{#trend}}
