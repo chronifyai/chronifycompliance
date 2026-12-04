@@ -65,7 +65,7 @@ export const init = (selector) => {
                 .then((response) => response.json())
                 .then((people) => {
                     if (q !== last) {
-                        return;
+                        return null;
                     }
                     const tag = (p) => (p.status === 'teacher' ? '<span class="lcc-lr-role" data-role="teacher">'
                         : '<span class="lcc-lr-status" data-status="' + esc(p.status) + '">') + esc(p.label) + '</span>';
