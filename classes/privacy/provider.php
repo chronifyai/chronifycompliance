@@ -87,7 +87,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
-        'local_chronifycompliance_timeuser'];
+        'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -321,6 +321,13 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'timefinish' => 'privacy:metadata:qatt:timefinish',
             'duration' => 'privacy:metadata:qatt:duration',
         ], 'privacy:metadata:qatt');
+        $collection->add_database_table('local_chronifycompliance_fwreview', [
+            'userid' => 'privacy:metadata:fwreview:userid',
+            'name' => 'privacy:metadata:fwreview:name',
+            'role' => 'privacy:metadata:fwreview:role',
+            'note' => 'privacy:metadata:fwreview:note',
+            'timecreated' => 'privacy:metadata:fwreview:timecreated',
+        ], 'privacy:metadata:fwreview');
         $collection->add_database_table('local_chronifycompliance_people', [
             'userid' => 'privacy:metadata:people:userid',
             'timecreated' => 'privacy:metadata:people:timecreated',
@@ -517,7 +524,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
-                'templates' => [], 'expertrequests' => [], 'submissions' => [], 'finalgrade' => [],
+                'templates' => [], 'expertrequests' => [], 'frameworkreviews' => [], 'submissions' => [],
+                'finalgrade' => [],
                 'quizattempts' => [], 'gradedbyyou' => [], 'activityviews' => [], 'furthestactivity' => [],
                 'completiontime' => [], 'certifications' => [], 'badges' => [], 'competencies' => [],
                 'forumposts' => [], 'h5pattempts' => [], 'messagessent' => [], 'timespent' => [],
@@ -766,6 +774,22 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     ];
                 }
                 $tables += self::SITE_TABLES;
+                $reviews = $DB->get_records(
+                    'local_chronifycompliance_fwreview',
+                    ['userid' => $userid],
+                    'id',
+                    'id, framework, revision, name, role, note, timecreated'
+                );
+                foreach ($reviews as $review) {
+                    $data['frameworkreviews'][] = [
+                        'framework' => $review->framework,
+                        'revision' => $review->revision,
+                        'name' => $review->name,
+                        'role' => $review->role,
+                        'note' => $review->note,
+                        'timecreated' => transform::datetime($review->timecreated),
+                    ];
+                }
             }
             foreach (array_keys($tables) as $table) {
                 $params = ['usermodified' => $userid];

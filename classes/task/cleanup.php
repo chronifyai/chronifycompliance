@@ -97,6 +97,14 @@ class cleanup extends \core\task\scheduled_task {
             array_keys(loader::get_all())
         )));
 
+        // Reviews of frameworks the plugin no longer ships.
+        $shipped = array_keys(loader::get_all());
+        if ($shipped) {
+            global $DB;
+            [$notin, $params] = $DB->get_in_or_equal($shipped, SQL_PARAMS_NAMED, 'fw', false);
+            $counts['frameworkreviews'] = $this->delete('local_chronifycompliance_fwreview', "framework {$notin}", $params);
+        }
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',

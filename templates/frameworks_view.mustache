@@ -26,7 +26,15 @@
         "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
         "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
         "summary": "Moodle controls: 10 met, 4 partly met, 2 not met.",
-        "scope": "Moodle controls checked against NIST CSF 2.0.", "review": "Mapping reviewed by A. Reviewer on 2026-12-01.",
+        "scope": "Moodle controls checked against NIST CSF 2.0.",
+        "about": {"heading": "NIST CSF 2.0, 2.0", "desc": "A widely used security framework.", "scope": "Moodle controls.",
+            "officialurl": "#", "kanonikurl": "#", "mapping": "Mapping prepared by Kanonik from the official text, revision 3.",
+            "none": true, "tag": "Not yet reviewed for your site", "text": "Someone at your organization can record a review.",
+            "form": {"actionurl": "#", "sesskey": "x", "frameworkid": "nistcsf2", "title": "Mark the NIST CSF 2.0 mapping as reviewed",
+            "kicker": "Frameworks", "name": "Dana Ruiz", "role": "", "note": "", "checked": false, "open": false,
+            "mapping": "Mapping prepared by Kanonik.", "exportreview": "Reviewed for this site by Dana Ruiz."
+        }
+        },
         "source": "https://www.nist.gov/cyberframework", "evaluated": "Evaluated 2:14 AM today.",
         "sorts": [{"label": "Status", "active": true, "url": "#"}],
         "hasrows": true, "rows": [{"id": "PR.AA-03", "title": "Users are authenticated", "text": "", "group": "Protect",
@@ -75,11 +83,39 @@
             </div>
             <div class="lcc-legend lcc-mono">{{#bar}}<span><i class="lcc-fill-{{fill}}"></i>{{label}}</span>{{/bar}}</div>
         </div>
-        <div class="lcc-scope">
-            <p class="mb-1" data-region="framework-summary">{{summary}}</p>
-            <p class="mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
-            <p class="mb-0 text-muted">{{review}}</p>
-        </div>
+        {{#about}}
+        <section class="lcc-fw-about" aria-labelledby="lcc-fw-about-h" data-region="framework-about">
+            <div class="lcc-fw-about-top">
+                <div class="lcc-fw-about-text">
+                    <div class="lcc-mono lcc-fw-kicker">{{#str}}frameworks:about, local_chronifycompliance{{/str}}</div>
+                    <h2 id="lcc-fw-about-h" class="lcc-fw-about-h">{{heading}}</h2>
+                    <p class="lcc-fw-about-p" data-region="framework-summary">{{desc}} {{summary}}</p>
+                    <p class="lcc-fw-about-p" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
+                </div>
+                <div class="lcc-fw-about-links">
+                    <a href="{{officialurl}}" target="_blank" rel="noopener">{{#str}}frameworks:about:official, local_chronifycompliance{{/str}} <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>
+                    <a href="{{kanonikurl}}" target="_blank" rel="noopener">{{#str}}frameworks:about:kanonik, local_chronifycompliance{{/str}} <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>
+                </div>
+            </div>
+            <p class="lcc-fw-about-p lcc-fw-mapping"><span class="lcc-mono lcc-fw-maplabel">{{#str}}frameworks:mappinglabel, local_chronifycompliance{{/str}}</span> {{mapping}}</p>
+            <div class="lcc-fw-review lcc-fw-review-{{state}}" data-region="framework-review">
+                <div class="lcc-fw-review-text">
+                    <div class="lcc-mono lcc-fw-review-tag">{{tag}}</div>
+                    <p class="lcc-fw-about-p">{{{text}}}{{#note}} {{{note}}}{{/note}}</p>
+                    {{#changed}}<p class="lcc-fw-about-p" data-region="framework-changed" hidden>{{changed}}</p>{{/changed}}
+                </div>
+                <div class="lcc-fw-review-actions">
+                    {{#updated}}{{#changed}}<button type="button" class="btn btn-secondary" data-action="lcc-show-changed">{{#str}}frameworks:review:changed, local_chronifycompliance{{/str}}</button>{{/changed}}{{/updated}}
+                    {{#done}}<a class="btn btn-link lcc-fw-again" href="{{form.actionurl}}&amp;review=1#lcc-fw-review-form" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:again, local_chronifycompliance{{/str}}</a>{{/done}}
+                    {{^done}}<a class="btn btn-secondary" href="{{form.actionurl}}&amp;review=1#lcc-fw-review-form" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:mark, local_chronifycompliance{{/str}}</a>{{/done}}
+                </div>
+            </div>
+        </section>
+        {{#form}}
+            {{#open}}<div class="lcc-fw-inline" data-region="framework-review-inline">{{> local_chronifycompliance/framework_review }}</div>{{/open}}
+            <template id="lcc-fw-review-tpl">{{> local_chronifycompliance/framework_review }}</template>
+        {{/form}}
+        {{/about}}
         {{{invitation}}}
 
         {{#hasrows}}
@@ -105,7 +141,7 @@
                         {{#rows}}
                             <tr data-control="{{id}}" data-status="{{status}}">
                                 <th scope="row" class="text-nowrap lcc-mono lcc-control-id">{{id}}</th>
-                                <td class="small">{{title}}{{#note}}<div class="text-muted">{{note}}</div>{{/note}}</td>
+                                <td class="small">{{title}}{{#note}}<div class="text-muted lcc-fw-how"><strong>{{#str}}frameworks:how, local_chronifycompliance{{/str}}</strong> {{note}}</div>{{/note}}</td>
                                 <td><span class="{{pillclass}} text-nowrap lcc-sev-{{status}}">{{statuslabel}}</span></td>
                                 <td class="small">
                                     <ul class="list-unstyled mb-0">
@@ -121,7 +157,11 @@
                 </table>
             </div>
         {{/hasrows}}
-
+        {{#js}}
+        require(['local_chronifycompliance/drawer'], function(drawer) {
+            drawer.init();
+        });
+        {{/js}}
 
         <p class="small text-muted mb-0">{{#str}}export:help, local_chronifycompliance{{/str}}</p>
         </div>

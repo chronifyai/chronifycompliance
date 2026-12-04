@@ -6,10 +6,16 @@
     "revision": "2",
     "source": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99",
     "scope": "Moodle™ controls checked against FERPA (34 CFR Part 99, Subparts B to D). Notices, consent and hearings are handled by your school outside Moodle™ and need your own evidence.",
-    "review": {
-        "reviewer": "",
-        "date": "",
-        "note": "Drafted from 34 CFR Part 99, Subparts B to D. Awaiting sign off."
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "clauseprefix": "§",
+    "changes": {
+        "2": [
+            "99.12",
+            "99.31(a)(1)"
+        ]
     },
     "groups": [
         {
@@ -42,7 +48,8 @@
                 "datarequests"
             ],
             "rule": "all",
-            "note": "Data export requests through the privacy tool are answered within 30 days. Requests made outside Moodle™ need the school's own records."
+            "note": "Data export requests through the privacy tool are answered within 30 days. Requests made outside Moodle™ need the school's own records.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.10"
         },
         {
             "id": "99.12",
@@ -53,7 +60,8 @@
                 "personaldata"
             ],
             "rule": "all",
-            "note": "Capabilities that show other people's records, such as every learner's grades or full profile details, are not given to everyone."
+            "note": "Capabilities that show other people's records, such as every learner's grades or full profile details, are not given to everyone.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.12"
         },
         {
             "id": "99.20",
@@ -91,7 +99,8 @@
                 "wstokens"
             ],
             "rule": "all",
-            "note": "Roles do not give everyone access to other users' data, guests do not get in automatically, administrator login is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school."
+            "note": "Roles do not give everyone access to other users' data, guests do not get in automatically, administrator login is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.31"
         },
         {
             "id": "99.32",
@@ -102,7 +111,8 @@
                 "logging"
             ],
             "rule": "all",
-            "note": "Moodle™ logs who viewed and changed records. Disclosures outside Moodle™ need the school's own record."
+            "note": "Moodle™ logs who viewed and changed records. Disclosures outside Moodle™ need the school's own record.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.32"
         },
         {
             "id": "99.33",
@@ -134,7 +144,8 @@
                 "profilevisibility"
             ],
             "rule": "all",
-            "note": "Profiles, which show names and pictures, need a login. What counts as directory information, and opt outs, are set by the school."
+            "note": "Profiles, which show names and pictures, need a login. What counts as directory information, and opt outs, are set by the school.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.37"
         }
     ]
 }

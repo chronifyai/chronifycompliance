@@ -1542,5 +1542,24 @@
         <INDEX NAME="passday" UNIQUE="false" FIELDS="pass, day"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_fwreview" COMMENT="Reviews of a framework mapping recorded on this site: who checked how a revision applies to the site, and when.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="framework" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Framework id, for example ferpa."/>
+        <FIELD NAME="revision" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="Revision of the mapping file that was reviewed."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Account that recorded the review."/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Name of the reviewer as entered."/>
+        <FIELD NAME="role" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Their role, optional."/>
+        <FIELD NAME="note" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Optional note shown on the Frameworks page and in the evidence export."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="frameworktime" UNIQUE="false" FIELDS="framework, timecreated"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

@@ -19,6 +19,12 @@
   OpenID Connect, LTI, MNet) and the MFA plugin's Authentication type factor. Those administrators are not counted;
   when all sign in that way the checks give Info, and frameworks show the check as handled by your sign in provider
   (no evidence either way) instead of a false Critical.
+- Q6: each framework page opens with About this framework: what it is, Read the official text, who prepared the
+  mapping (Kanonik, revision and month) and the review for your site. Mark as reviewed records who checked the
+  mapping, with an optional role and note, and logs it; the page shows Reviewed for your site, or Updated since your
+  review with the controls a later revision changed. The evidence export carries both lines. Each control shows
+  How we check it. Framework files: `prepared`, `changes`, `clauseprefix` and a `clause` link per control replace
+  `review`. New table `fwreview`.
 
 ## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
 
