@@ -18,6 +18,7 @@ namespace local_chronifycompliance\learner;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(activity_data::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(timeline_data::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(report_export::class)]
 /**
  * Tests for one person's grades, quizzes, assignments, forums, badges, competencies and messages.
  *
@@ -27,6 +28,7 @@ namespace local_chronifycompliance\learner;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\learner\activity_data
  * @covers     \local_chronifycompliance\learner\timeline_data
+ * @covers     \local_chronifycompliance\learner\report_export
  */
 final class activity_data_test extends \advanced_testcase {
     /**
@@ -123,6 +125,21 @@ final class activity_data_test extends \advanced_testcase {
             $this->assertStringContainsString($text, $html);
         }
         $this->assertStringNotContainsString('[[', $html);
+        // Exports: the PDF, its preview and the two CSV files.
+        $export = new report_export(new person((int) $user->id), $renderer);
+        $preview = $export->html(report_export::DEFAULT_TABS, true);
+        foreach (['Safeguarding', 'Final check', 'Risk upload', 'Manager signature and date'] as $text) {
+            $this->assertStringContainsString(\core_text::strtoupper($text), \core_text::strtoupper($preview));
+        }
+        $this->assertStringStartsWith('%PDF', $export->pdf(report_export::DEFAULT_TABS, true));
+        [$columns, $rows] = $export->courses_rows();
+        $this->assertSame('Safeguarding', $rows[0][0]);
+        $this->assertCount(count($columns), $rows[0]);
+        [, $rows] = $export->timeline_rows();
+        $this->assertContains('Reflection log submitted late', array_column($rows, 2));
+        $html = $renderer->render(new \local_chronifycompliance\output\learner_person((int) $user->id, 'summary', '', true));
+        $this->assertStringContainsString('data-region="learner-export-form"', $html);
+
         $html = $renderer->render(new \local_chronifycompliance\output\learner_person((int) $user->id, 'timeline'));
         foreach (['Final check, attempt 2: 60%', 'Reflection log submitted late', 'Earned the badge Helpful reply'] as $text) {
             $this->assertStringContainsString($text, $html);

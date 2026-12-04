@@ -35,7 +35,43 @@ $url = new moodle_url('/local/chronifycompliance/person.php', array_filter(['id'
 \local_chronifycompliance\local\page::setup_site($url, get_string('learnerreport:title', 'local_chronifycompliance'));
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
-$view = new learner_person($userid, $tab, $search);
+$export = optional_param('export', 0, PARAM_BOOL);
+if ($userid && $export && optional_param('download', 0, PARAM_BOOL)) {
+    require_sesskey();
+    $format = optional_param('format', \local_chronifycompliance\learner\report_export::PDF, PARAM_ALPHA);
+    $tabs = array_values(array_intersect(learner_person::visible_tabs(), optional_param_array('tabs', [], PARAM_ALPHA)));
+    $exporter = new \local_chronifycompliance\learner\report_export(
+        new \local_chronifycompliance\learner\person($userid),
+        $PAGE->get_renderer('local_chronifycompliance')
+    );
+    \local_chronifycompliance\event\learner_report_exported::create([
+        'context' => context_system::instance(),
+        'relateduserid' => $userid,
+        'other' => ['format' => $format],
+    ])->trigger();
+    \core\session\manager::write_close();
+    if (
+        $format === \local_chronifycompliance\learner\report_export::CSV_COURSES
+            || $format === \local_chronifycompliance\learner\report_export::CSV_TIMELINE
+    ) {
+        [$columns, $rows] = $format === \local_chronifycompliance\learner\report_export::CSV_COURSES
+            ? $exporter->courses_rows() : $exporter->timeline_rows();
+        \core\dataformat::download_data($exporter->filename($format), 'csv', $columns, new ArrayIterator($rows));
+        die();
+    }
+    send_file(
+        $exporter->pdf($tabs ?: [learner_person::TAB_SUMMARY], optional_param('signature', 0, PARAM_BOOL)),
+        $exporter->filename('report') . '.pdf',
+        0,
+        0,
+        true,
+        true,
+        'application/pdf'
+    );
+    die();
+}
+
+$view = new learner_person($userid, $tab, $search, $export);
 if ($userid) {
     \local_chronifycompliance\event\learner_report_viewed::create([
         'context' => context_system::instance(),

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.27.0 (2026-12-04): Learner report, Export (step P7)
+
+- Export, as the board LRExport: a PDF for an audit file with the tabs you tick and a signature block (prepared by,
+  date, a line for the manager), a CSV of their courses and a CSV of their timeline. A preview of the PDF's first
+  page. Made on the site; each export is logged.
+
 ## 1.26.0 (2026-12-04): Learner report, Timeline (step P6)
 
 - Timeline tab, as the board LRTimeline: enrolments and completions, required courses that became overdue and
