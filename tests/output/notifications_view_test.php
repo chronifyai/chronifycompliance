@@ -20,14 +20,16 @@ use local_chronifycompliance\notify\item;
 use local_chronifycompliance\notify\registry;
 use local_chronifycompliance\tests\notify\fixture_notification;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications_view::class)]
 /**
  * Tests for the Notifications page: the list, filters, the edit panel and the preview as a real person.
  *
  * @package    local_chronifycompliance
+ * @category   test
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_chronifycompliance\output\notifications_view
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications_view::class)]
 final class notifications_view_test extends \advanced_testcase {
     /** @var fixture_notification */
     private fixture_notification $n;
