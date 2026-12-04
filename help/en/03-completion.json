@@ -248,6 +248,9 @@
    "p": "Search a learner in the course. The plugin lists every completion condition with what is still missing for that learner: an activity not viewed, a grade below the pass grade, a SCORM status that never arrived."
   },
   {
+   "p": "With time tracking on, the page also shows the learner's time: in the course with its pace tag, active days, their median visit and time on the site. Each activity condition shows the time spent in it, a table lists time per activity next to the usual time, and Their courses lists every course they are enrolled in, each opening this page for that course."
+  },
+  {
    "h3": "Links",
    "id": "links"
   },

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.20.0 (2026-12-04): Time on the learner diagnostic (step N7)
+
+- The learner diagnostic shows time, as on the approved board: time in the course with its pace tag and the usual
+  time, active days, the median visit, time on the site; the time in each activity condition; time per activity with
+  the usual time; and the learner's courses, each opening the diagnostic for that course. Hidden when time tracking
+  is off.
+- The board's Visits column per activity shows Active days: visits are counted for the site, not per activity.
+- A learner with nothing left to do no longer sees a placeholder in the verdict.
+
 ## 1.19.0 (2026-12-03): Time tracking at scale, Help (step N6)
 
 - The minute task adds up beats in batches: one read of daily rows and latest sessions per 1,000 people and one update

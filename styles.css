@@ -4937,3 +4937,48 @@ a.lcd-tile:focus {
 .lcc-pace-slow {
     color: var(--lcc-muted);
 }
+
+/* Learner diagnostic: time (step N7). */
+.lcc-learner-time-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+}
+
+.lcc-learner-time-head .lcc-dcard-title {
+    font-size: 18px;
+    margin: 0;
+}
+
+.lcc-learner-time-head span {
+    font-size: 13px;
+    color: #3a3f47;
+}
+
+.lcc-dnums-strong {
+    border-color: #0d1117;
+}
+
+.lcc-learner-time-label {
+    font-size: 11px;
+    color: #4a4f57;
+}
+
+.lcc-learner-time-sub {
+    font-size: 13px;
+    color: #3a3f47;
+    margin-top: 2px;
+}
+
+.lcc-condition-time {
+    font-weight: 400;
+    font-size: 13px;
+    color: #3a3f47;
+    margin-left: 8px;
+}
+
+.lcc-learner-section .lcc-dtable tr.is-current {
+    background: #f4f5f7;
+}

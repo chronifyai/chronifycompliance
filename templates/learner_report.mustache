@@ -67,6 +67,20 @@
                 <span>{{status}}</span>
             </p>
         {{/completed}}
+        {{#time}}
+            <section class="lcc-learner-time mb-3" data-region="learner-time">
+                <div class="lcc-learner-time-head"><h3 class="lcc-dcard-title">{{#str}}learner:time:title, local_chronifycompliance{{/str}}</h3><span>{{note}}</span></div>
+                <div class="lcc-dnums lcc-dnums-strong" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+                    {{#numbers}}
+                        <div class="lcc-dnum">
+                            <div class="lcc-dmono lcc-learner-time-label">{{label}}</div>
+                            <b class="lcc-dnum-value">{{value}}</b>{{#pacetag}} {{{pacetag}}}{{/pacetag}}
+                            {{#sub}}<div class="lcc-learner-time-sub">{{sub}}</div>{{/sub}}
+                        </div>
+                    {{/numbers}}
+                </div>
+            </section>
+        {{/time}}
         {{#hascriteria}}
             <p class="small text-muted mb-2">{{aggregation}}</p>
             <ul class="list-unstyled mb-3" data-region="conditions">
@@ -75,7 +89,7 @@
                         <div class="d-flex align-items-start">
                             <span class="lcd-pill lcc-state-{{state}} me-2 text-nowrap">{{statelabel}}</span>
                             <div>
-                                <div{{#isblocking}} class="fw-bold"{{/isblocking}}>{{typetitle}}: {{title}}</div>
+                                <div{{#isblocking}} class="fw-bold"{{/isblocking}}>{{typetitle}}: {{title}}{{#timetext}} <span class="lcc-condition-time" data-region="condition-time">{{#str}}learner:time:condition, local_chronifycompliance, {{timetext}}{{/str}}</span>{{/timetext}}</div>
                                 {{#timemet}}<div class="small text-muted">{{#str}}learner:metat, local_chronifycompliance, {{timemet}}{{/str}}</div>{{/timemet}}
                                 {{#activity}}
                                     <div class="small">{{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}} ({{modname}}): {{statelabel}}</div>
@@ -120,6 +134,45 @@
             <textarea class="form-control mt-2" id="cd-learner-summary" rows="8" readonly>{{summary}}</textarea>
         </details>
     {{/verdict}}
+    {{#time}}
+        <section class="lcc-learner-section mb-3" data-region="learner-activities">
+            <div class="lcc-learner-time-head"><h3 class="lcc-dcard-title">{{#str}}learner:time:peractivity, local_chronifycompliance{{/str}}</h3><span>{{#str}}learner:time:peractivitynote, local_chronifycompliance{{/str}}</span></div>
+            {{#hasactivities}}
+                <div class="lcc-dtable"><table>
+                    <thead><tr>
+                        <th scope="col">{{#str}}learner:time:col:activity, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}learner:time:col:type, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}learner:time:col:time, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}learner:time:col:usual, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}learner:time:col:days, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}learner:time:col:last, local_chronifycompliance{{/str}}</th>
+                    </tr></thead>
+                    <tbody>{{#activities}}<tr>
+                        <td>{{#url}}<a href="{{url}}"><b>{{name}}</b></a>{{/url}}{{^url}}<b>{{name}}</b>{{/url}}</td>
+                        <td>{{type}}</td><td class="is-right"><b>{{time}}</b></td><td class="is-right">{{usual}}</td>
+                        <td class="is-right">{{days}}</td><td class="is-right">{{last}}</td>
+                    </tr>{{/activities}}</tbody>
+                </table></div>
+            {{/hasactivities}}
+            {{^hasactivities}}<p class="text-muted">{{#str}}learner:time:noactivities, local_chronifycompliance{{/str}}</p>{{/hasactivities}}
+        </section>
+        <section class="lcc-learner-section mb-3" data-region="learner-courses">
+            <div class="lcc-learner-time-head"><h3 class="lcc-dcard-title">{{#str}}learner:time:theircourses, local_chronifycompliance{{/str}}</h3><span>{{#str}}learner:time:theircoursesnote, local_chronifycompliance{{/str}}</span></div>
+            <div class="lcc-dtable"><table>
+                <thead><tr>
+                    <th scope="col">{{#str}}learner:time:col:course, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learner:time:col:progress, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learner:time:col:timeincourse, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learner:time:col:state, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#courses}}<tr{{#current}} class="is-current"{{/current}}>
+                    <td>{{#url}}<a href="{{url}}"><b>{{name}}</b></a>{{/url}}{{^url}}<b>{{name}}</b>{{/url}}</td>
+                    <td class="is-right">{{progress}}</td><td class="is-right"><b>{{time}}</b>{{#pacetag}} {{{pacetag}}}{{/pacetag}}</td>
+                    <td class="is-right">{{state}}</td>
+                </tr>{{/courses}}</tbody>
+            </table></div>
+        </section>
+    {{/time}}
 </div>
 {{#js}}
     require(['core/copy_to_clipboard']);
