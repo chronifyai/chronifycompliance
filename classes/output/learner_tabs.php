@@ -19,6 +19,7 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\learner\person;
 use local_chronifycompliance\learner\time_data;
+use local_chronifycompliance\learner\training_data;
 use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\report\designed_report;
@@ -194,6 +195,105 @@ class learner_tabs {
             'problemcount' => get_string('learnerreport:problemcount', self::C, count($problems)),
             'completionurl' => (new moodle_url('/local/chronifycompliance/completion.php'))->out(false),
         ];
+    }
+
+    /**
+     * Training: required courses, certificates and what comes up.
+     *
+     * @return array
+     */
+    private function export_training(): array {
+        $userid = (int) $this->person->user->id;
+        $now = time();
+        $required = training_data::required($userid, $now);
+        $count = fn($status) => array_values(array_filter($required, fn($r) => $r->status === $status));
+        $done = array_values(array_filter($required, fn($r) => $r->status === person::COMPLETED));
+        $soon = $count(training_data::DUE_SOON);
+        $overdue = $count(person::OVERDUE);
+        $numbers = [
+            ['label' => get_string('learnerreport:tr:required', self::C), 'value' => count($required),
+                'sub' => get_string('learnerreport:tr:requiredsub', self::C), 'tone' => 'info'],
+            ['label' => get_string('learnerreport:tr:uptodate', self::C), 'value' => count($done),
+                'sub' => $done[0]->name ?? '', 'tone' => 'ok'],
+            ['label' => get_string('learnerreport:tr:soon', self::C), 'value' => count($soon),
+                'sub' => $soon[0]->name ?? '', 'tone' => 'warn'],
+            ['label' => get_string('learnerreport:tr:overdue', self::C), 'value' => count($overdue),
+                'sub' => $overdue ? get_string('learnerreport:days', self::C, max(array_column($overdue, 'overdue'))) : '',
+                'tone' => 'crit'],
+        ];
+        $rows = [];
+        foreach ($required as $r) {
+            $completed = designed_report::short_date($r->timecompleted);
+            $rows[] = [
+                'course' => $r->name,
+                'url' => (new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $r->courseid,
+                    'userid' => $userid]))->out(false),
+                'why' => $r->why,
+                'status' => self::status($r->status === training_data::DUE_SOON ? 'duesoon' : $r->status),
+                'due' => designed_report::short_date($r->due),
+                'completed' => $completed && $r->lastonly ? get_string('learnerreport:tr:last', self::C, $completed) : $completed,
+                'renews' => self::every($r->months),
+                'cert' => $r->certstate ? self::status($r->certstate) : null,
+                'shade' => $r->status === person::OVERDUE ? 'crit' : ($r->status === training_data::DUE_SOON ? 'warn' : ''),
+            ];
+        }
+        $certs = [];
+        foreach (training_data::certificates($userid, $now) as $c) {
+            $certs[] = ['name' => $c->name, 'course' => $c->course, 'issued' => designed_report::short_date($c->timecompleted),
+                'expires' => $c->expires ? designed_report::short_date($c->expires) : get_string('learnerreport:tr:never', self::C),
+                'state' => self::status($c->state)];
+        }
+        $coming = [];
+        foreach (training_data::coming_up($userid, 5, $now) as $item) {
+            $a = (object) ['course' => s($item->course), 'date' => designed_report::short_date($item->time)];
+            $past = $item->time < $now;
+            $days = (int) ceil(abs($item->time - $now) / DAYSECS);
+            $coming[] = [
+                'label' => $past ? get_string('learnerreport:status:overdue', self::C) : self::in_time($days),
+                'tone' => $past ? 'crit' : ($days <= training_data::SOON_DAYS ? 'warn' : 'ok'),
+                'text' => get_string('learnerreport:coming:' . $item->kind, self::C, $a),
+            ];
+        }
+        return [
+            'numbers' => $numbers,
+            'required' => $rows,
+            'hasrequired' => (bool) $rows,
+            'certificates' => $certs,
+            'hascertificates' => (bool) $certs,
+            'certcount' => get_string('learnerreport:tr:issued', self::C, count($certs)),
+            'coming' => $coming,
+            'hascoming' => (bool) $coming,
+        ];
+    }
+
+    /**
+     * A renewal period in words.
+     *
+     * @param int $months
+     * @return string
+     */
+    public static function every(int $months): string {
+        if ($months <= 0) {
+            return '';
+        }
+        if ($months % 12 === 0) {
+            return $months === 12 ? get_string('learnerreport:every:year', self::C)
+                : get_string('learnerreport:every:years', self::C, $months / 12);
+        }
+        return get_string('learnerreport:every:months', self::C, $months);
+    }
+
+    /**
+     * How far ahead, as "in 12 days" or "in 10 months".
+     *
+     * @param int $days
+     * @return string
+     */
+    public static function in_time(int $days): string {
+        if ($days < 60) {
+            return get_string('learnerreport:in:days', self::C, $days);
+        }
+        return get_string('learnerreport:in:months', self::C, (int) round($days / 30.4));
     }
 
     /**

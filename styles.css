@@ -4998,11 +4998,6 @@ a.lcd-tile:focus {
     color: var(--lcc-ink-2);
 }
 
-.lcc-lr-who .lcc-lr-status {
-    display: inline;
-    line-height: normal;
-}
-
 .lcc-lr-chips {
     line-height: normal;
     display: flex;
@@ -5054,8 +5049,8 @@ a.lcd-tile:focus {
 }
 
 .lcc-lr-status {
-    display: inline-block;
-    line-height: 12px;
+    display: inline;
+    line-height: normal;
     font-family: var(--lcc-mono);
     font-size: 11px;
     font-weight: 700;
@@ -5137,6 +5132,7 @@ a.lcd-tile:focus {
 }
 
 .lcc-lr-tabs a {
+    line-height: normal;
     padding: 12px 18px;
     text-decoration: none;
     font-size: 14px;
@@ -5180,6 +5176,7 @@ a.lcd-tile:focus {
 
 .lcc-lr-find input,
 .lcc-lr-findbox input {
+    line-height: normal;
     font-size: 14px;
     padding: 9px 12px;
     border: 1px solid var(--lcc-rule);
@@ -5352,4 +5349,59 @@ a.lcd-tile:focus {
     margin: 0;
     font-size: 14px;
     color: var(--lcc-muted);
+}
+
+.lcc-lr-two {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: start;
+}
+
+[data-region="learner-learning"] .lcc-lr-status,
+[data-region="learner-teaching"] .lcc-lr-status {
+    display: inline-block;
+    line-height: 12px;
+}
+
+.lcc-lr-two .lcc-dtable table {
+    min-width: 640px;
+}
+
+.lcc-lr-coming {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 4px 18px 8px;
+}
+
+.lcc-lr-comingitem {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+
+.lcc-lr-cominglabel {
+    font-size: 16px;
+}
+
+.lcc-lr-comingitem .lcc-dmono {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.lcc-lr-comingitem > div + div {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 3px;
+}
+
+.lcc-lr-coming .lcc-lr-empty {
+    padding: 12px 0;
+}
+
+@media (max-width: 900px) {
+    .lcc-lr-two {
+        grid-template-columns: 1fr;
+    }
 }
