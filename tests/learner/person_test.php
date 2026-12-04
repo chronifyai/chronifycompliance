@@ -20,6 +20,7 @@ use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\local\required;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(person::class)]
 /**
  * Tests for one person across every course (learner report data).
  *
@@ -29,7 +30,6 @@ use local_chronifycompliance\local\required;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\learner\person
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(person::class)]
 final class person_test extends \advanced_testcase {
     /**
      * Refresh datasets to the end.
