@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 (2026-12-04): Learner report, Time (step P4)
+
+- Time tab, as the board LRTime: time on site, learning and teaching time and active days in 30 days; a calendar of
+  active days over 13 weeks; time per course over 90 days (teaching black, learning green, slow amber); active time
+  per week; when they are active by hour; visits. Shown only while time tracking is on.
+- The cards of designed reports are a partial template (`design_card`) shared with the learner report, with two new
+  charts: a calendar of days and numbers in a card.
+
 ## 1.23.0 (2026-12-04): Learner report, Training (step P3)
 
 - Training tab, as the board LRTraining: required courses, up to date, due in 30 days and overdue; the required

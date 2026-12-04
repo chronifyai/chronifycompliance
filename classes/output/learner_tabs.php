@@ -22,6 +22,7 @@ use local_chronifycompliance\learner\time_data;
 use local_chronifycompliance\learner\training_data;
 use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\base_report;
+use local_chronifycompliance\report\design;
 use local_chronifycompliance\report\designed_report;
 use moodle_url;
 use renderer_base;
@@ -264,6 +265,176 @@ class learner_tabs {
             'coming' => $coming,
             'hascoming' => (bool) $coming,
         ];
+    }
+
+    /**
+     * Time: the numbers, active days, time per course, per week, by hour of the day, and visits.
+     *
+     * @return array
+     */
+    private function export_time(): array {
+        $userid = (int) $this->person->user->id;
+        $now = time();
+        $from30 = timetrack::day($now - 30 * DAYSECS);
+        $from90 = timetrack::day($now - 91 * DAYSECS);
+        $learning = $this->person->learning();
+        $teaching = $this->person->teaching();
+        $site = time_data::site($userid);
+        $percourse30 = time_data::per_course($userid, $from30);
+        $sum = fn($courses) => array_sum(array_intersect_key($percourse30, $courses));
+        $days30 = time_data::active_days($userid, 0, $from30);
+        $start = timetrack::start_day();
+        $numbers = [
+            ['label' => get_string('learnerreport:num:site', self::C), 'value' => base_report::active_time(
+                $site->seconds ?? 0,
+                $site->est
+            ), 'sub' => get_string($site->est * 2 > (int) $site->seconds ? 'learnerreport:time:estimated'
+                : 'learnerreport:time:measured', self::C), 'tone' => 'info'],
+            ['label' => get_string('learnerreport:learning', self::C), 'value' => base_report::active_time($sum($learning)),
+                'sub' => get_string('learnerreport:coursecount', self::C, count($learning)), 'tone' => 'info'],
+            ['label' => get_string('learnerreport:teaching', self::C), 'value' => base_report::active_time($sum($teaching)),
+                'sub' => get_string('learnerreport:coursecount', self::C, count($teaching)), 'tone' => 'info'],
+            ['label' => get_string('learnerreport:time:activedays30', self::C), 'value' => $days30->days, 'sub' => '',
+                'tone' => 'info'],
+        ];
+
+        // Active days: 13 weeks, Monday first, today last.
+        $byday = time_data::site_days($userid, $from90);
+        $values = array_values(array_filter($byday));
+        sort($values);
+        $q = fn($f) => $values ? $values[(int) floor((count($values) - 1) * $f)] : 0;
+        $cuts = [$q(.25), $q(.5), $q(.75)];
+        $date = (new \DateTime('@' . $now))->setTimezone(\core_date::get_server_timezone_object());
+        $today = (int) $date->format('Ymd');
+        $date->modify('-' . ((int) $date->format('N') - 1 + 12 * 7) . ' days');
+        $weeks = [];
+        $months = [];
+        $active = 0;
+        for ($w = 0; $w < 13; $w++) {
+            $days = [];
+            for ($d = 0; $d < 7; $d++) {
+                $key = (int) $date->format('Ymd');
+                $seconds = $byday[$key] ?? 0;
+                $level = $key > $today ? 'x' : (!$seconds ? 0 : 1 + count(array_filter($cuts, fn($c) => $seconds > $c)));
+                $active += (int) ($seconds > 0 && $key <= $today);
+                $days[] = ['level' => $level, 'title' => userdate($date->getTimestamp(), get_string(
+                    'strftimedateshort',
+                    'langconfig'
+                )) . ($seconds ? ': ' . base_report::active_time($seconds) : '')];
+                if ($date->format('j') === '1' || ($w === 0 && $d === 0)) {
+                    $months[$w] = \core_text::strtoupper(userdate($date->getTimestamp(), '%b'));
+                }
+                $date->modify('+1 day');
+            }
+            $weeks[] = ['days' => $days];
+        }
+        $calendar = ['calendar' => [
+            'weeks' => $weeks,
+            'daylabels' => [get_string('learnerreport:cal:mon', self::C), '', get_string('learnerreport:cal:wed', self::C), '',
+                get_string('learnerreport:cal:fri', self::C), '', ''],
+            'months' => array_values(array_unique($months)),
+            'less' => get_string('learnerreport:cal:less', self::C),
+            'more' => get_string('learnerreport:cal:more', self::C),
+        ]];
+
+        // Time per course, last 90 days.
+        $times = time_data::courses($userid);
+        $rows = [];
+        foreach (time_data::per_course($userid, $from90) as $courseid => $seconds) {
+            if (isset($teaching[$courseid])) {
+                $name = $teaching[$courseid]->fullname;
+                $tone = 'ink';
+            } else if (isset($learning[$courseid])) {
+                $name = $learning[$courseid]->fullname;
+                $tone = ($times[$courseid]->pace ?? '') === \local_chronifycompliance\data\datasets\usertime::PACE_SLOW
+                    ? 'warn' : 'accent';
+            } else {
+                continue;
+            }
+            $rows[] = [$name, round($seconds / HOURSECS, 2), base_report::active_time($seconds), $tone];
+        }
+        usort($rows, fn($a, $b) => $b[1] <=> $a[1]);
+
+        // Per week, last 13 weeks.
+        $weekly = array_fill(0, 13, 0);
+        $labels = array_fill(0, 13, '');
+        $date = (new \DateTime('@' . $now))->setTimezone(\core_date::get_server_timezone_object());
+        $date->modify('-' . ((int) $date->format('N') - 1 + 12 * 7) . ' days');
+        for ($w = 0; $w < 13; $w++) {
+            if ($w % 3 === 0) {
+                $labels[$w] = \core_text::strtoupper(userdate($date->getTimestamp(), '%b %d'));
+            }
+            for ($d = 0; $d < 7; $d++) {
+                $weekly[$w] += $byday[(int) $date->format('Ymd')] ?? 0;
+                $date->modify('+1 day');
+            }
+        }
+
+        // By hour of the day: the 12 hours around the busiest time.
+        $hours = time_data::hours($userid, $now - 91 * DAYSECS);
+        $total = array_sum($hours) ?: 1;
+        $first = 6;
+        $best = -1;
+        for ($h = 0; $h <= 12; $h++) {
+            $window = array_sum(array_slice($hours, $h, 12));
+            if ($window > $best) {
+                $best = $window;
+                $first = $h;
+            }
+        }
+        $cols = [];
+        foreach (array_slice($hours, $first, 12, true) as $h => $seconds) {
+            $cols[] = [(string) $h, (int) round($seconds / $total * 100), 'ink'];
+        }
+        $peak = 0;
+        for ($h = 1; $h < 24; $h++) {
+            if ($hours[$h - 1] + $hours[$h] > $hours[$peak] + $hours[($peak + 1) % 24]) {
+                $peak = $h - 1;
+            }
+        }
+        $visits = time_data::visits($userid);
+        return [
+            'note' => $start ? get_string('learnerreport:time:note', self::C, time_data::day_date($start))
+                : get_string('learner:time:noteestimate', self::C),
+            'numbers' => $numbers,
+            'row1' => [
+                ['title' => get_string('learnerreport:time:activedays', self::C),
+                    'sub' => get_string('learnerreport:time:activedayssub', self::C, $active), 'chart' => $calendar,
+                    'note' => get_string('learnerreport:time:activedaysnote', self::C)],
+                ['title' => get_string('learnerreport:time:percourse', self::C),
+                    'sub' => get_string('learnerreport:time:last90', self::C), 'chart' => design::hbars($rows, 170),
+                    'note' => get_string('learnerreport:time:percoursenote', self::C)],
+            ],
+            'row2' => [
+                ['title' => get_string('learnerreport:time:perweek', self::C),
+                    'sub' => get_string('learnerreport:time:last13', self::C),
+                    'chart' => design::line(array_map(fn($v) => round($v / HOURSECS, 2), $weekly), $labels, 170), 'note' => ''],
+                ['title' => get_string('learnerreport:time:hours', self::C),
+                    'sub' => get_string('learnerreport:time:hourssub', self::C), 'chart' => design::columns($cols, 150),
+                    'note' => array_sum($hours) ? get_string('learnerreport:time:peak', self::C, (object) [
+                        'from' => self::hour_label($peak), 'to' => self::hour_label(($peak + 2) % 24)]) : ''],
+            ],
+            'visits' => ['title' => get_string('learnerreport:time:visits', self::C),
+                'sub' => get_string('learnerreport:time:last30', self::C),
+                'chart' => ['nums' => ['count' => 3, 'numbers' => [
+                    ['label' => get_string('learnerreport:time:visitcount', self::C), 'value' => $visits->count],
+                    ['label' => get_string('learnerreport:time:medianvisit', self::C),
+                        'value' => base_report::active_time($visits->median)],
+                    ['label' => get_string('learnerreport:time:longest', self::C),
+                        'value' => base_report::active_time($visits->longest)],
+                ]]],
+                'note' => get_string('learnerreport:time:visitnote', self::C)],
+        ];
+    }
+
+    /**
+     * An hour of the day as on a clock, for example 8 AM.
+     *
+     * @param int $hour
+     * @return string
+     */
+    public static function hour_label(int $hour): string {
+        return userdate(make_timestamp(2026, 1, 1, $hour, 0, 0), get_string('learnerreport:hourformat', self::C));
     }
 
     /**
