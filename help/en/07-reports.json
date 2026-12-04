@@ -249,6 +249,9 @@
    "p": "Every column of a table sorts: press its name; the arrow shows the sorted column and its direction. Reports read the plugin's own copy of your data, so they open in under a second on large sites. Data as of says when it was refreshed."
   },
   {
+   "p": "With time tracking on, many reports also show time: Time in course on Course progress, Overdue training and Certifications, Time on site on User access, Total hours on Course activity, the median time to complete on Completion rates and Time to complete, Time before stopping on Drop off points, the median time in an activity on Assignments, H5P content and SCORM overview, Hours in forum on Forums, Hours in course and Hours grading on Teacher activity and Needs grading, Active hours on Active users and the median visit on Logins. Time comes from the plugin's own copy, refreshed every night, so it reads up to yesterday."
+  },
+  {
    "h3": "AI usage",
    "id": "report-aiusage"
   },
@@ -295,33 +298,45 @@
    "id": "report-courseprogress"
   },
   {
-   "p": "Where each learner stands in each course: progress, the risk score, when they enrolled and completed. Show by Course or Category, search, and filter by any profile field."
+   "p": "Where each learner stands in each course: progress, the risk score, their active time in the course, when they enrolled and completed. Show by Course or Category, search, and filter by any profile field. Time in course carries a pace tag once 10 learners have completed the course: Fast under a quarter of the usual time (the median of those who completed), On time up to twice it, Slow over twice it. Learners still in progress get Slow once they pass twice the usual time. The Pace filter lists one group, for example everyone who finished Fast."
   },
   {
    "figure": "courseprogress",
-   "caption": "Course progress with its filter bar and risk scores.",
+   "caption": "Course progress with its filter bar, risk scores and time in course.",
    "marks": [
     [
-     40,
-     280
+     38,
+     308
     ],
     [
-     632,
-     300
+     700,
+     250
+    ],
+    [
+     862,
+     250
     ],
     [
      18,
-     450
+     540
     ],
     [
-     607,
-     580
+     616,
+     690
+    ],
+    [
+     724,
+     690
     ]
    ],
    "legend": [
     [
      "Show by.",
      "Filter by courses or by categories."
+    ],
+    [
+     "Pace.",
+     "List the learners who were Fast, On time or Slow against the usual time."
     ],
     [
      "Profile fields.",
@@ -334,6 +349,10 @@
     [
      "Risk score.",
      "From 0 to 100, with its band: Low, Medium or High."
+    ],
+    [
+     "Time in course.",
+     "Active time in the course, with its pace tag once 10 learners have completed it."
     ]
    ]
   },
@@ -466,7 +485,7 @@
    "id": "report-timespent"
   },
   {
-   "p": "An estimate of the time learners spend in courses. Clicks in the standard log are grouped into sessions: a session ends after the session gap without a click (30 minutes by default, set in the plugin settings), and the time between clicks counts for the course. The last page of a session adds no time, so real time is a little higher. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
+   "p": "The time learners spend in courses. From the day time tracking began it is measured: time counts while a page is in front of someone who is active, and pauses after 60 seconds without a key press, click, scroll or playing media. Before that day it is an estimate from clicks in the standard log, and est. marks courses whose time is mostly estimated. Measured since under the chart shows the day measuring began. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
   },
   {
    "h3": "User access",

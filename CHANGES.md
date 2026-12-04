@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.19.0 (2026-12-03): Time tracking at scale, Help (step N6)
+
+- The minute task adds up beats in batches: one read of daily rows and latest sessions per 1,000 people and one update
+  per 500 rows. 10,000 active people take 0.6 s a minute instead of 8 s; 50,000 take 8 s.
+- `dev/measure-timetrack.php`: load test of the beat endpoint and the minute task.
+- Help: time in Course progress, the pace tags and Pace filter, measured Time spent, the time columns of the other
+  reports, and Active time, Usual time and Pace in the glossary. New Course progress screenshot.
+
 ## 1.18.0 (2026-12-03): Completed too fast (step N5)
 
 - New check in the Completion pack, Completed in a fraction of the usual time (`completedfast`, Warning): in the last

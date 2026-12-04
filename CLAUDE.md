@@ -27,7 +27,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 | New reports (2026-12-03) | Stage K adds 13 reports built exactly from the design boards in `dev/design/boards` (check with `dev/design-check.py`): Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys, Messages. Renewal periods are set per course on the Renewal periods page. Feedback stores no user ids; Messages stores counts only |
 | Section dashboards (2026-12-03) | Completion and Security and Compliance each open on their own dashboard (section tabs); the Overview shows one panel per section, reports and data |
 | Stage M reports (2026-12-03) | Nine more reports from the boards in `dev/design/boards`: Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution, AI usage, Accessibility. Required courses are set on the Required training page; a lapsed renewal counts as overdue. Course readiness items are also seven `ready*` checks in the Completion pack for courses starting within 30 days. Attendance, AI usage and Accessibility show only when what they read is installed (`base_report::is_available()`). AI usage never reads prompts or answers |
-| Time tracking (2026-12-03, Stage N, planned) | Measured active time on every page: on by default with a first visit message, pause after 60 seconds without activity, teachers measured, administrators off by default with their own setting, a `completedfast` check, and a time column in 16 reports (Plan doc, Time tracking). Boards first (N0), nothing built before they are approved |
+| Time tracking (2026-12-03, Stage N) | Measured active time on every page: on by default with a first visit message, pause after 60 seconds without activity, teachers measured, administrators off by default with their own setting. Beats go to `beat.php` (signed page token, no session) and the minute task `time_flush` adds them up into `timeday` and `timesess`. Reports read it through `timetrack::days_sql()` (estimate from clicks before the start day) and the datasets `timespent`, `usertime`, `cmtime` and `sitetime`. Time columns in 16 reports, pace tags (Fast under 0.25 of the usual time, Slow over 2) with a Pace filter on Course progress, and the `completedfast` check. The learner page has no time yet: it needs a board first |
 | Access (2026-11-27) | Site administrators only: capabilities have no archetypes. Teacher access comes later |
 
 ## Rules for every change
@@ -135,6 +135,13 @@ actions in 5 s, gradebands 180,204 grades in 7 s, overdue 15,838 rows, grading, 
 2 s or less. Attendance was measured with test data only (mod_attendance is not on the large site). Pages (warm, full
 page through the web server): the eight reports on the site open in 0.10 to 0.65 s, Time spent the slowest (medians of
 the period).
+
+Time tracking (step N6, 2026-12-03): `php local/chronifycompliance/dev/measure-timetrack.php --users=10000 --minutes=3 --tabs=1.5`
+works on a day a year ahead and removes its rows. The beat endpoint's work is 0.25 to 0.3 ms a beat (about 3,500 a second
+on one PHP worker). The minute task, with one beat per open tab a minute: 10,000 active people with 1.5 tabs (15,000 beats)
+in 0.6 s, 50,000 (75,000 beats) in 8 s. Daily rows and each person's latest session are read in one query per 1,000
+people and updated with one CASE update per 500 rows. On the same site `usertime` loads 101,047 rows in 25 s (5 minutes
+paced), `sitetime` 366 days in 2 s; the eight reports with new columns in N4 open in 0.13 to 0.42 s.
 
 Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
 (from the Moodle directory, on a small test site).
