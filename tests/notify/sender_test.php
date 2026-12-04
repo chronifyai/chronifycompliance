@@ -18,17 +18,21 @@ namespace local_chronifycompliance\notify;
 
 use local_chronifycompliance\tests\notify\fixture_notification;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(sender::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(registry::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(schedule::class)]
 /**
  * Tests for the notification engine: once per problem, levels and limits, the reason gone, weekends, pause, people who
  * cannot be reached, change notifications and the scheduled task.
  *
  * @package    local_chronifycompliance
+ * @category   test
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_chronifycompliance\notify\sender
+ * @covers     \local_chronifycompliance\notify\registry
+ * @covers     \local_chronifycompliance\notify\schedule
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(sender::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(registry::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(schedule::class)]
 final class sender_test extends \advanced_testcase {
     /** @var fixture_notification */
     private fixture_notification $n;
