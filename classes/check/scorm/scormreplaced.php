@@ -92,4 +92,13 @@ class scormreplaced extends scorm_check {
         }
         return $findings;
     }
+
+    /**
+     * The check recommends activity settings, which Preview fix applies.
+     *
+     * @return bool
+     */
+    public function recommends_settings(): bool {
+        return true;
+    }
 }

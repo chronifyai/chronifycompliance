@@ -150,12 +150,13 @@ export const recheckFinding = (findingid) => fetchMany([{
 }])[0];
 
 /**
- * Record that the administrator sent a request to the experts from their own mail app.
+ * Record that the administrator sent a request to an expert team from their own mail app.
  *
  * @param {Number[]} findingids
+ * @param {String} team The team written to (chronify or kanonik); empty for the team of each problem's check.
  * @returns {Promise}
  */
-export const recordExpertRequest = (findingids) => fetchMany([{
+export const recordExpertRequest = (findingids, team = '') => fetchMany([{
     methodname: 'local_chronifycompliance_record_expert_request',
-    args: {findingids},
+    args: {findingids, team},
 }])[0];

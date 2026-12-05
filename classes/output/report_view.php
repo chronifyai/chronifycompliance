@@ -20,6 +20,7 @@ use core_reportbuilder\system_report_factory;
 use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\report\base_report;
+use local_chronifycompliance\report\designed_report;
 use local_chronifycompliance\report\filters;
 use local_chronifycompliance\report\profile_fields;
 use local_chronifycompliance\report\report_registry;
@@ -69,7 +70,8 @@ class report_view implements \core\output\named_templatable, \renderable {
      * @return string
      */
     public function get_template_name(renderer_base $renderer): string {
-        return 'local_chronifycompliance/report_view';
+        return $this->report instanceof designed_report ? 'local_chronifycompliance/report_designed'
+            : 'local_chronifycompliance/report_view';
     }
 
     /**
@@ -85,11 +87,17 @@ class report_view implements \core\output\named_templatable, \renderable {
         $context = \context_system::instance();
         $report = $this->report;
 
+        // The switcher lists pinned reports first, then the rest by name.
+        $pins = \local_chronifycompliance\report\catalog_prefs::get()['pins'];
         $list = [];
         foreach (report_registry::get_reports() as $id => $item) {
             $list[] = ['name' => $item->get_name(), 'active' => $id === $report->get_id(),
+                'pinned' => in_array($id, $pins, true),
                 'url' => (new moodle_url($url, ['report' => $id, 'period' => $this->filters->period]))->out(false)];
         }
+        usort($list, fn($a, $b) => [!$a['pinned'], \core_text::strtolower($a['name'])]
+            <=> [!$b['pinned'], \core_text::strtolower($b['name'])]);
+        $pinned = in_array($report->get_id(), $pins, true);
 
         $offered = $report->get_filters();
         $filters = [];
@@ -118,6 +126,12 @@ class report_view implements \core\output\named_templatable, \renderable {
         $canrefresh = has_capability('local/chronifycompliance:runscan', $context);
         $data = [
             'reports' => $list,
+            'catalogurl' => $url->out(false),
+            'tag' => get_string('reports:tag:' . $report->get_tag(), $component),
+            'pinned' => $pinned,
+            'pinlabel' => get_string($pinned ? 'reports:unpin' : 'reports:pin', $component, $report->get_name()),
+            'sesskey' => sesskey(),
+            'returnto' => 'report',
             'id' => $report->get_id(),
             'name' => $report->get_name(),
             'description' => $report->get_description(),
@@ -139,8 +153,6 @@ class report_view implements \core\output\named_templatable, \renderable {
             return $data + ['hasprogress' => $progress !== null, 'progress' => (int) $progress];
         }
 
-        $trend = $report->get_trend($this->filters);
-        $chart = $trend ? null : $report->get_chart($this->filters);
         $table = system_report_factory::create(
             report_table::class,
             $context,
@@ -158,6 +170,11 @@ class report_view implements \core\output\named_templatable, \renderable {
             $exports[] = ['label' => get_string('dataformat', 'dataformat_' . $format),
                 'url' => (new moodle_url($download, ['download' => $format]))->out(false)];
         }
+        if ($report instanceof designed_report) {
+            return array_merge($data, ['exports' => $exports], $this->export_designed($report));
+        }
+        $trend = $report->get_trend($this->filters);
+        $chart = $trend ? null : $report->get_chart($this->filters);
         return $data + [
             'exports' => $exports,
             'headlines' => $report->get_headlines($this->filters),
@@ -168,6 +185,72 @@ class report_view implements \core\output\named_templatable, \renderable {
             'showtable' => $report->show_table(),
             'extras' => $report->get_extras($this->filters),
         ];
+    }
+
+    /**
+     * The page of a designed report, as its design board: headline sentence, dropdown filters, four numbers, cards
+     * and the table.
+     *
+     * @param designed_report $report
+     * @return array
+     */
+    private function export_designed(designed_report $report): array {
+        $f = $this->filters;
+        $url = new moodle_url('/local/chronifycompliance/reports.php', ['report' => $report->get_id()] + $f->to_params());
+        $selects = [];
+        foreach ($report->get_selects($f) as $select) {
+            $selects[] = $select + ['id' => 'lcc-dsel-' . $select['name'], 'field' => 'x[' . $select['name'] . ']'];
+        }
+        // The dropdowns submit the other filters as they are.
+        $hidden = [];
+        foreach ($f->to_params() as $name => $value) {
+            $chosen = array_map(fn($s) => 'x[' . $s['name'] . ']', $selects);
+            if (!in_array($name, $chosen, true)) {
+                $hidden[] = ['name' => $name, 'value' => $value];
+            }
+        }
+        $rows = [];
+        foreach ($report->get_cards($f) as $row) {
+            $rows[] = ['ratio' => $row['ratio'] ?? null, 'two' => count($row['cards']) > 1, 'cards' => $row['cards']];
+        }
+        return [
+            'headline' => $report->get_headline($f),
+            'periods' => $report->has_period() ? $this->periods($report) : [],
+            'selects' => $selects,
+            'hidden' => $hidden,
+            'hascontrols' => $report->has_period() || $selects,
+            'numbers' => $numbers = $report->get_numbers($f),
+            'numbercount' => count($numbers),
+            'cardrows' => $rows,
+            'designedtable' => designed_table::export(
+                $report,
+                $f,
+                $url,
+                optional_param('tsort', '', PARAM_ALPHANUMEXT),
+                optional_param('tdir', '', PARAM_ALPHA),
+                optional_param('tpage', 0, PARAM_INT)
+            ),
+        ];
+    }
+
+    /**
+     * Period choices of a report.
+     *
+     * @param base_report $report
+     * @return array[]
+     */
+    private function periods(base_report $report): array {
+        $component = 'local_chronifycompliance';
+        $url = new moodle_url('/local/chronifycompliance/reports.php');
+        $params = ['report' => $report->get_id()] + $this->filters->to_params();
+        $periods = [];
+        foreach (filters::PERIODS as $days) {
+            $label = $days === 365 ? get_string('reports:period:year', $component)
+                : get_string('reports:period:short', $component, $days);
+            $periods[] = ['label' => $label, 'active' => $days === $this->filters->period,
+                'url' => (new moodle_url($url, ['period' => $days] + $params))->out(false)];
+        }
+        return $periods;
     }
 
     /**
@@ -236,6 +319,16 @@ class report_view implements \core\output\named_templatable, \renderable {
             }
         }
 
+        $paces = [];
+        if (in_array('pace', $offered, true)) {
+            $current = (string) ($f->extra['pace'] ?? '');
+            $paces[] = ['value' => '', 'label' => get_string('filters:pace:all', $component), 'selected' => $current === ''];
+            foreach (['fast', 'ontime', 'slow'] as $pace) {
+                $paces[] = ['value' => $pace, 'label' => get_string('time:pace:' . $pace, $component),
+                    'selected' => $current === $pace];
+            }
+        }
+
         $templates = [];
         foreach (\local_chronifycompliance\report\template_store::get_templates((int) $USER->id, $report->get_id()) as $t) {
             $applied = \local_chronifycompliance\report\filters::from_array($t->filters + ['period' => $f->period]);
@@ -272,6 +365,10 @@ class report_view implements \core\output\named_templatable, \renderable {
         if ($f->search !== '') {
             $summary[] = ['label' => get_string('filters:search', $component), 'value' => s($f->search)];
         }
+        if (!empty($f->extra['pace'])) {
+            $summary[] = ['label' => get_string('filters:pace', $component),
+                'value' => get_string('time:pace:' . clean_param($f->extra['pace'], PARAM_ALPHA), $component)];
+        }
         if ($f->status !== '') {
             $summary[] = ['label' => get_string('filters:status', $component),
                 'value' => get_string('filters:status:' . $f->status, $component)];
@@ -290,6 +387,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             'canadd' => (bool) $groups,
             'statuses' => $statuses,
             'hasstatus' => (bool) $statuses,
+            'paces' => $paces,
+            'haspace' => (bool) $paces,
             'period' => $f->period,
             'templates' => $templates,
             'hastemplates' => (bool) $templates,
@@ -362,17 +461,31 @@ class report_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * Ink lines and bars, in the plugin's style, whatever the theme's chart colours.
+     * Charts in the plugin's colors, whatever the theme's chart colours: the accent of the Plugin colors setting
+     * first, then ink, red and grey. A pie gets one colour per slice, with a legend. A series that already has a
+     * colour (failures in red) keeps it.
      *
      * @param \core\chart_base $chart
      * @return \core\chart_base
      */
     public static function style_chart(\core\chart_base $chart): \core\chart_base {
-        $colours = ['#0d1117', '#8db600', '#c2300f', '#b9bec5'];
-        foreach (array_values($chart->get_series()) as $i => $series) {
-            $series->set_color($colours[$i % count($colours)]);
+        $colours = \local_chronifycompliance\local\palette::chart_colours();
+        $series = array_values($chart->get_series());
+        if ($chart instanceof \core\chart_pie) {
+            foreach ($series as $one) {
+                $count = count($one->get_values());
+                $one->set_colors(array_map(fn($i) => $colours[$i % count($colours)], range(0, max(0, $count - 1))));
+            }
+            $chart->set_legend_options(['display' => true]);
+            return $chart;
         }
-        $chart->set_legend_options(['display' => count($chart->get_series()) > 1]);
+        foreach ($series as $i => $one) {
+            // A report may give a series its own meaning colour (failures in red); the others follow the palette.
+            if ($one->get_color() === null) {
+                $one->set_color($colours[$i % count($colours)]);
+            }
+        }
+        $chart->set_legend_options(['display' => count($series) > 1]);
         return $chart;
     }
 }

@@ -1,0 +1,965 @@
+{
+ "id": "reports",
+ "title": "Reports",
+ "subs": [
+  [
+   "report-aiusage",
+   "AI usage"
+  ],
+  [
+   "report-accessibility",
+   "Accessibility"
+  ],
+  [
+   "report-activeusers",
+   "Active users"
+  ],
+  [
+   "report-assignments",
+   "Assignments"
+  ],
+  [
+   "report-attendance",
+   "Attendance"
+  ],
+  [
+   "report-badges",
+   "Badges"
+  ],
+  [
+   "report-certifications",
+   "Certifications and renewals"
+  ],
+  [
+   "report-competencies",
+   "Competencies"
+  ],
+  [
+   "report-completionrates",
+   "Completion rates"
+  ],
+  [
+   "report-courseactivity",
+   "Course activity"
+  ],
+  [
+   "report-courseprogress",
+   "Course progress"
+  ],
+  [
+   "report-coursereadiness",
+   "Course readiness"
+  ],
+  [
+   "courseview",
+   "Course report"
+  ],
+  [
+   "report-dropoff",
+   "Drop off points"
+  ],
+  [
+   "report-enrolmenthealth",
+   "Enrolment health"
+  ],
+  [
+   "report-feedback",
+   "Feedback and surveys"
+  ],
+  [
+   "templates",
+   "Filter templates"
+  ],
+  [
+   "report-forums",
+   "Forums"
+  ],
+  [
+   "report-gradedistribution",
+   "Grade distribution"
+  ],
+  [
+   "report-grades",
+   "Grades"
+  ],
+  [
+   "report-h5p",
+   "H5P content"
+  ],
+  [
+   "report-inactivecourses",
+   "Inactive courses"
+  ],
+  [
+   "learnerreport",
+   "Learner report"
+  ],
+  [
+   "report-logins",
+   "Logins"
+  ],
+  [
+   "report-messages",
+   "Messages"
+  ],
+  [
+   "report-needsgrading",
+   "Needs grading"
+  ],
+  [
+   "report-overduetraining",
+   "Overdue training"
+  ],
+  [
+   "report-pluginusage",
+   "Plugin usage"
+  ],
+  [
+   "report-questionbank",
+   "Question bank"
+  ],
+  [
+   "report-quizzes",
+   "Quizzes"
+  ],
+  [
+   "risk",
+   "Risk score"
+  ],
+  [
+   "report-scormoverview",
+   "SCORM overview"
+  ],
+  [
+   "report-siteload",
+   "Site load"
+  ],
+  [
+   "report-storage",
+   "Storage"
+  ],
+  [
+   "report-teacheractivity",
+   "Teacher activity"
+  ],
+  [
+   "report-timespent",
+   "Time spent"
+  ],
+  [
+   "report-timetocomplete",
+   "Time to complete"
+  ],
+  [
+   "report-useraccess",
+   "User access"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "Reports opens on a catalog: one tile per report, with the question it answers and its main number. Open a tile to see the report: a headline, a few numbers, a chart and a table with every row."
+  },
+  {
+   "figure": "catalog",
+   "caption": "The reports catalog.",
+   "marks": [
+    [
+     13,
+     189
+    ],
+    [
+     13,
+     250
+    ],
+    [
+     952,
+     270
+    ],
+    [
+     652,
+     498
+    ],
+    [
+     13,
+     564
+    ]
+   ],
+   "legend": [
+    [
+     "Recently opened.",
+     "The last three reports you opened, with the saved template you used."
+    ],
+    [
+     "Pinned.",
+     "Your most used reports as large tiles, with their main numbers, a small chart and your saved templates. Course progress and User access are pinned at first."
+    ],
+    [
+     "Star.",
+     "Pin or unpin a report, on its tile or on the report itself. Each administrator has their own pins."
+    ],
+    [
+     "Sort by.",
+     "Needs a look puts reports that changed since last week first. Most used follows what you open most. A to Z sorts by name. Your choice is kept."
+    ],
+    [
+     "Needs a look.",
+     "Each tile says what changed, for example Task failures up 28% on last week. A change of 10% or more the worrying way counts. The rest sit under All quiet."
+    ]
+   ]
+  },
+  {
+   "p": "The numbers on the tiles come from a summary the plugin saves every morning after the data refresh, and again when a dataset finishes loading, so the catalog opens quickly on any site. Needs a look compares with the summary of a week before, so it starts a week after the plugin is installed. Search finds a report by name, question or tag (Learners, Courses, Site, Security, Assessment, Engagement)."
+  },
+  {
+   "p": "Each report has Reports in its breadcrumb to go back to the catalog, a star to pin it, and a Report menu to jump straight to another report, pinned reports first."
+  },
+  {
+   "figure": "reports",
+   "caption": "The Logins report.",
+   "marks": [
+    [
+     748,
+     72
+    ],
+    [
+     18,
+     212
+    ],
+    [
+     18,
+     272
+    ],
+    [
+     40,
+     395
+    ]
+   ],
+   "legend": [
+    [
+     "Report and Export.",
+     "Switch to any report. Export downloads every row as CSV, Excel, PDF and more."
+    ],
+    [
+     "Period.",
+     "7 days, 30 days, 90 days or 1 year."
+    ],
+    [
+     "Numbers.",
+     "The headline numbers of the report, for the period."
+    ],
+    [
+     "Chart.",
+     "In the plugin colors. Show chart data lists the numbers behind it."
+    ]
+   ]
+  },
+  {
+   "p": "Every column of a table sorts: press its name; the arrow shows the sorted column and its direction. Reports read the plugin's own copy of your data, so they open in under a second on large sites. Data as of says when it was refreshed."
+  },
+  {
+   "p": "With time tracking on, many reports also show time: Time in course on Course progress, Overdue training and Certifications, Time on site on User access, Total hours on Course activity, the median time to complete on Completion rates and Time to complete, Time before stopping on Drop off points, the median time in an activity on Assignments, H5P content and SCORM overview, Hours in forum on Forums, Hours in course and Hours grading on Teacher activity and Needs grading, Active hours on Active users and the median visit on Logins. Time comes from the plugin's own copy, refreshed every night, so it reads up to yesterday."
+  },
+  {
+   "h3": "AI usage",
+   "id": "report-aiusage"
+  },
+  {
+   "p": "How the AI features are used: actions per day, people, courses, tokens and what fails, with filters by provider and action. The report reads the AI actions Moodle™ records (Moodle™ 4.5 and later) and never reads prompts or answers. Tokens come from text actions that record them. The people figure shows how many accounts accepted the AI policy."
+  },
+  {
+   "h3": "Accessibility",
+   "id": "report-accessibility"
+  },
+  {
+   "p": "Results of the Accessibility toolkit (Brickfield) that ships with Moodle™: errors in course content by kind (form, image, layout, link, media, table, text), the courses with the most errors, and the activity types that fail most. Turn the toolkit on in Site administration, Advanced features, and let it check your courses; this report then shows its results the next night."
+  },
+  {
+   "h3": "Active users",
+   "id": "report-activeusers"
+  },
+  {
+   "p": "How many people use the site each day, and over the last week and month. Charts only: daily active users, and active in the last 7 and 30 days, compared with the period before."
+  },
+  {
+   "h3": "Attendance",
+   "id": "report-attendance"
+  },
+  {
+   "p": "Who is missing sessions of the Attendance activity, and past sessions with no attendance recorded yet. The report shows once the Attendance activity (mod_attendance) is installed. A status with the acronym E counts as excused and is left out of the rate, a status that gives no grade counts as absent, and the acronym L counts as late. The rate is present or late out of every learner recorded. Learners below the threshold (80% by default, set in the plugin settings) count in the headline. Remarks are never copied."
+  },
+  {
+   "h3": "Completion rates",
+   "id": "report-completionrates"
+  },
+  {
+   "p": "Per course with completion turned on: enrolled learners, completions in the period and in total, and the share that completed."
+  },
+  {
+   "h3": "Course activity",
+   "id": "report-courseactivity"
+  },
+  {
+   "p": "Which courses people use: active users and events per course in the period, by category."
+  },
+  {
+   "h3": "Course progress",
+   "id": "report-courseprogress"
+  },
+  {
+   "p": "Where each learner stands in each course: progress, the risk score, their active time in the course, when they enrolled and completed. Show by Course or Category, search, and filter by any profile field. Time in course carries a pace tag once 10 learners have completed the course: Fast under a quarter of the usual time (the median of those who completed), On time up to twice it, Slow over twice it. Learners still in progress get Slow once they pass twice the usual time. The Pace filter lists one group, for example everyone who finished Fast."
+  },
+  {
+   "figure": "courseprogress",
+   "caption": "Course progress with its filter bar, risk scores and time in course.",
+   "marks": [
+    [
+     38,
+     308
+    ],
+    [
+     700,
+     250
+    ],
+    [
+     862,
+     250
+    ],
+    [
+     18,
+     540
+    ],
+    [
+     616,
+     690
+    ],
+    [
+     724,
+     690
+    ]
+   ],
+   "legend": [
+    [
+     "Show by.",
+     "Filter by courses or by categories."
+    ],
+    [
+     "Pace.",
+     "List the learners who were Fast, On time or Slow against the usual time."
+    ],
+    [
+     "Profile fields.",
+     "Add any standard or custom profile field as a filter; it also becomes a column."
+    ],
+    [
+     "Numbers.",
+     "Completed, in progress, not started and high risk enrolments."
+    ],
+    [
+     "Risk score.",
+     "From 0 to 100, with its band: Low, Medium or High."
+    ],
+    [
+     "Time in course.",
+     "Active time in the course, with its pace tag once 10 learners have completed it."
+    ]
+   ]
+  },
+  {
+   "h3": "Course report",
+   "id": "courseview"
+  },
+  {
+   "p": "One course in ten tabs. Open it from Find a learner or a course on the Reports page, from any course name in a report, from Courses that need a look this week, or from Course report in the course's More menu. The header says how complete the course is, who is overdue and where learners are stuck, with its teachers, the last change, its category, format, dates and renewal period. Copy summary for a manager puts a short plain text summary on the clipboard."
+  },
+  {
+   "figure": "coursereport",
+   "caption": "The course report of one course, Summary tab.",
+   "marks": [
+    [
+     16,
+     171
+    ],
+    [
+     321,
+     292
+    ],
+    [
+     946,
+     328
+    ],
+    [
+     16,
+     452
+    ],
+    [
+     16,
+     610
+    ]
+   ],
+   "legend": [
+    [
+     "Course facts.",
+     "Category, format, start and due dates, and the renewal period."
+    ],
+    [
+     "Export.",
+     "A PDF for an audit file with the tabs you tick and a signature block, or a CSV of the learners, the activities or the quiz questions. Each export is logged."
+    ],
+    [
+     "Tabs.",
+     "Summary, Learners, Activities, Assessment, Engagement, Time, Training, Teachers, Health and Timeline. Learners shows a red count of overdue learners, Health of critical problems. Time shows only while time tracking is on."
+    ],
+    [
+     "Numbers.",
+     "Learners and active learners, completed, overdue on required training, stuck at one activity, median time next to the usual time, and health next to a month ago."
+    ],
+    [
+     "What to do next.",
+     "Most urgent first: critical problems, stuck learners, overdue learners, work waiting for a grade and a quiz question most get wrong. Each step opens what it needs."
+    ]
+   ]
+  },
+  {
+   "p": "Below the steps, Forecast shows completion week by week and where this pace ends by the course end date against your target (95% unless you set another), and Compared with similar courses puts the course next to the middle of its category and of the site. A course that starts within 30 days shows Ready to launch instead: each thing it needs, marked Not ready, Check or Ready, with Show me how."
+  },
+  {
+   "p": "Learners lists everyone by status: Overdue (past the due date on required training, or a lapsed renewal), Stuck (3 or more learners stopped at the same activity for 7 days), At risk (the risk score), Not started, In progress and Completed, with progress, where each stopped, time in the course with its pace, last access and due date. Activities shows where learners stop and each activity's reach, median and expected time and a flag. Assessment shows grades against the pass mark, assignments and the question analysis: the share correct, whether a question tells strong from weak learners, and what it suggests. Engagement shows active learners week by week, forum questions waiting for an answer, H5P, feedback ratings (counts only) and badges. Training shows who must take the course, renewals coming up and the renewal period. Teachers shows each teacher's grading, forum replies, edits and time, and the recent changes to the course. Health shows the weekly trend and every open problem with what to do; All problems keeps fixes, ignored and fixed problems and links. Timeline lists what happened, newest first."
+  },
+  {
+   "p": "Prepare a reminder (Learners, for overdue, stuck or at risk learners) and Prepare a note (Teachers, for work waiting for a grade) open a prepared message. Read it, change anything, then send it: it goes through Moodle™ messaging from your account, so replies come to you, and people who do not accept messages from you get a notification. Lists over 50 people are sent by a background task. An optional copy goes to each learner's manager when Manager profile field is set in the plugin settings. Only the kind of message, the number of people and the date are kept, and they show on the course timeline. Sending needs the capability Send prepared messages from the course report."
+  },
+  {
+   "figure": "coursemessage",
+   "caption": "A prepared reminder to overdue learners.",
+   "marks": [
+    [
+     472,
+     200
+    ],
+    [
+     472,
+     362
+    ],
+    [
+     472,
+     640
+    ]
+   ],
+   "legend": [
+    [
+     "Who gets it.",
+     "Worked out again when you press Send. Change who gets it opens the list."
+    ],
+    [
+     "The message.",
+     "Edit it freely. {firstname}, {progress}, {due} and {courselink} are filled in for each person."
+    ],
+    [
+     "Managers.",
+     "A copy to each learner's manager, from the Manager profile field."
+    ]
+   ]
+  },
+  {
+   "h3": "Learner report",
+   "id": "learnerreport"
+  },
+  {
+   "p": "One person across every course they learn in or teach. Open it from Find a learner on the Reports page, from any person's name in a report, or from the one course diagnostic. The header shows their email, Active or Suspended, last access, account created and their profile fields. Copy summary for a manager puts a short plain text summary on the clipboard."
+  },
+  {
+   "figure": "learnerreport",
+   "caption": "The learner report of one person, Summary tab.",
+   "marks": [
+    [
+     16,
+     195
+    ],
+    [
+     982,
+     90
+    ],
+    [
+     650,
+     323
+    ],
+    [
+     16,
+     400
+    ],
+    [
+     16,
+     590
+    ],
+    [
+     228,
+     716
+    ]
+   ],
+   "legend": [
+    [
+     "Profile fields.",
+     "Every standard and custom field the person has a value for."
+    ],
+    [
+     "Export.",
+     "A PDF for an audit file or a CSV of their courses or timeline."
+    ],
+    [
+     "Tabs.",
+     "Summary, Training, Time, Assessment, Engagement and Timeline. Training shows a red count when required training is overdue. Time shows only while time tracking is on."
+    ],
+    [
+     "Where they stand.",
+     "One or two sentences from rules, with what would help and a button to explain the course that most needs a look."
+    ],
+    [
+     "Numbers.",
+     "Courses as a learner and as a teacher, completed, overdue, the highest risk score and time on the site."
+    ],
+    [
+     "Learning and Teaching.",
+     "Each course with its role and status: Overdue, At risk, In progress, Not started or Completed; Needs grading or Up to date for courses they teach."
+    ]
+   ]
+  },
+  {
+   "p": "Training lists the courses required for them with why, the due date, the last completion, the renewal period and the certificate, then their certificates and what comes up next. Time shows a calendar of active days, time per course, active time per week, the hours they are most active and their visits. Assessment lists course grades against the course average, quiz attempts and assignments that are missing, late, submitted or graded. Engagement lists forum posts, badges, competencies and how many messages they sent, never what they wrote. Timeline lists what happened, newest first, from the plugin's own data: enrolments, completions, due dates passed, certificates lapsed, attempts, submissions, badges and grading done as a teacher."
+  },
+  {
+   "figure": "learnerexport",
+   "caption": "Export: what to download and a preview of the first page of the PDF.",
+   "marks": [
+    [
+     16,
+     400
+    ],
+    [
+     380,
+     400
+    ]
+   ],
+   "legend": [
+    [
+     "Choices.",
+     "A PDF with the tabs you tick and a signature block, or a CSV of their courses or of their timeline."
+    ],
+    [
+     "Preview.",
+     "The first page of the PDF. The PDF is made on your site and each export is logged."
+    ]
+   ]
+  },
+  {
+   "h3": "Course readiness",
+   "id": "report-coursereadiness"
+  },
+  {
+   "p": "Courses that start in the next 30 days, and running courses with learners, checked against eight things a course needs before learners arrive: a teacher, learners, visible to learners, an end date, at least 3 activities, no empty sections, completion tracking on, and no broken links found by the link check. Switch the Courses dropdown to see running courses. The same items, apart from broken links, are checks in the Completion pack for courses starting soon, so they count in the health score."
+  },
+  {
+   "h3": "Enrolment health",
+   "id": "report-enrolmenthealth"
+  },
+  {
+   "p": "Active, suspended and ended enrolments per course and enrolment method, new enrolments in the last 30 days, and the trend of active enrolments."
+  },
+  {
+   "h3": "Grade distribution",
+   "id": "report-gradedistribution"
+  },
+  {
+   "p": "Final course grades as letters from each course's grade letters (A 90, B 80, C 70, D 60, F below 60 by default), and the share of learners who got a D or F or withdrew, by course and category. Withdrawn means the enrolment ended or was suspended before the learner completed, without a final grade. The pass rate counts final grades that met the course grade to pass. Grades shows the spread of final marks; this report shows letters and who is falling behind."
+  },
+  {
+   "h3": "Inactive courses",
+   "id": "report-inactivecourses"
+  },
+  {
+   "p": "Courses nobody used in the period, with their enrolments and last activity, to tidy up or archive. The pie compares used and inactive courses."
+  },
+  {
+   "h3": "Logins",
+   "id": "report-logins"
+  },
+  {
+   "p": "Successful and failed logins per day. A jump in failed logins can mean someone is guessing passwords."
+  },
+  {
+   "h3": "Needs grading",
+   "id": "report-needsgrading"
+  },
+  {
+   "p": "Each teacher's list of work to grade, across courses: assignment submissions with no grade after them, finished quiz attempts with answers a teacher grades by hand (essay and file questions), and learners who posted in a graded forum and have no grade yet. The table has one row per teacher and course, oldest first. Courses without a teacher show No teacher. The Assignments report goes further into assignments: late work and time to grade."
+  },
+  {
+   "h3": "Overdue training",
+   "id": "report-overduetraining"
+  },
+  {
+   "p": "Who is past the due date of a required course, and whose renewal has lapsed. Choose the required courses on the Required training page (Site administration, Plugins, Local plugins, Chronify.Compliance): for each course, a number of days after enrolment or a fixed date, and if you like a cohort whose members must take it even before they are enrolled. Lapsed renewals come from Certifications and renewals, so a lapsed renewal counts as overdue. Done on time counts the required enrolments already due that were finished by their due date. Filter by course or by the profile field chosen on the Renewal periods page."
+  },
+  {
+   "figure": "required",
+   "caption": "Required training, searching for refresher courses.",
+   "marks": [
+    [
+     4,
+     110
+    ],
+    [
+     420,
+     165
+    ],
+    [
+     868,
+     165
+    ],
+    [
+     4,
+     350
+    ]
+   ],
+   "legend": [
+    [
+     "Find a course.",
+     "Courses with completion tracking. Without a search, required courses come first."
+    ],
+    [
+     "Days to finish, or a due date.",
+     "Each person is due this many days after they were enrolled, or by the date you pick. Leave both empty to stop following the course."
+    ],
+    [
+     "Cohort that must take it.",
+     "Its members count even before they are enrolled, from the day they joined the cohort."
+    ],
+    [
+     "Save changes.",
+     "The report is refreshed soon after you save."
+    ]
+   ]
+  },
+  {
+   "h3": "Plugin usage",
+   "id": "report-pluginusage"
+  },
+  {
+   "p": "Which activity modules and blocks are used, in how many courses, and which installed ones nobody uses."
+  },
+  {
+   "h3": "SCORM overview",
+   "id": "report-scormoverview"
+  },
+  {
+   "p": "Per SCORM activity: learners who started it, attempts, and how many completed, passed or failed."
+  },
+  {
+   "h3": "Site load",
+   "id": "report-siteload"
+  },
+  {
+   "p": "Events per day, and the scheduled and ad hoc tasks that run most, fail or take longest."
+  },
+  {
+   "h3": "Storage",
+   "id": "report-storage"
+  },
+  {
+   "p": "Where file storage goes, by course, component and file area. Sizes count each file before Moodle™ shares identical files, so they show where space goes rather than the size of the data folder."
+  },
+  {
+   "h3": "Teacher activity",
+   "id": "report-teacheractivity"
+  },
+  {
+   "p": "Whether teachers visit their courses: active teachers in the period, courses with learners and no teacher, courses with no teacher activity in the last 14 days, and the median time to the first reply in forums. A teacher is anyone with the Teacher or Non-editing teacher role in the course. Active days come from clicks in the standard log. First reply in the table is the average for the course."
+  },
+  {
+   "h3": "Time spent",
+   "id": "report-timespent"
+  },
+  {
+   "p": "The time learners spend in courses. From the day time tracking began it is measured: time counts while a page is in front of someone who is active, and pauses after 60 seconds without a key press, click, scroll or playing media. Before that day it is an estimate from clicks in the standard log, and est. marks courses whose time is mostly estimated. Measured since under the chart shows the day measuring began. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
+  },
+  {
+   "h3": "User access",
+   "id": "report-useraccess"
+  },
+  {
+   "p": "Who logs in, who stopped, and who never started. At risk: never logged in, or no access for the number of days set in Settings (30 by default)."
+  },
+  {
+   "figure": "useraccess",
+   "caption": "User access on a site with 101,001 accounts.",
+   "marks": [
+    [
+     1046,
+     108
+    ],
+    [
+     18,
+     230
+    ],
+    [
+     18,
+     334
+    ],
+    [
+     18,
+     425
+    ],
+    [
+     18,
+     540
+    ]
+   ],
+   "legend": [
+    [
+     "Report and Export.",
+     "Switch report, or download every row."
+    ],
+    [
+     "Filter bar.",
+     "Search a name or email, pick a status, add any profile field, including custom ones, then Run report."
+    ],
+    [
+     "My templates.",
+     "Save as template keeps the filters in the bar now. Templates are yours; other administrators do not see them."
+    ],
+    [
+     "Headline numbers.",
+     "At risk, never logged in, and active in the last 30 days, for the filters you chose."
+    ],
+    [
+     "Table.",
+     "One row per person, with courses, account created, last access, days since access and status."
+    ]
+   ]
+  },
+  {
+   "p": "Assignments, Grades, Quizzes, Question bank, Drop off points, Time to complete, Certifications and renewals, Badges, Competencies, Forums, H5P content, Feedback and surveys and Messages share one layout. The headline says what matters most, the dropdowns narrow the report, four numbers sum it up, the charts show where it comes from and the table lists the rows behind it."
+  },
+  {
+   "figure": "designedreport",
+   "caption": "The Assignments report for the Skills category.",
+   "marks": [
+    [
+     20,
+     232
+    ],
+    [
+     20,
+     310
+    ],
+    [
+     20,
+     440
+    ],
+    [
+     20,
+     662
+    ]
+   ],
+   "legend": [
+    [
+     "Period and dropdowns.",
+     "Choose the period, then a course or category and the report’s own choice, here a teacher. Reports about today, such as Question bank, have no period."
+    ],
+    [
+     "Numbers.",
+     "Four numbers for the period, each with the change on the period before where it helps."
+    ],
+    [
+     "Charts.",
+     "Where the numbers come from. The note under a chart points at what stands out."
+    ],
+    [
+     "Table.",
+     "Click a column title to sort. 20 rows per page; Export downloads every row."
+    ]
+   ]
+  },
+  {
+   "h3": "Assignments",
+   "id": "report-assignments"
+  },
+  {
+   "p": "Shows what is waiting to be graded and for how long, how many days each teacher takes to grade, and the share of submissions that came in after the due date. Choose a course or category, or one teacher. The table lists each assignment with what is waiting, the oldest waiting submission, the share that came in late in the period and the teacher who grades it most. Only the latest submission of each learner counts."
+  },
+  {
+   "h3": "Grades",
+   "id": "report-grades"
+  },
+  {
+   "p": "Shows the final course grades changed in the period: the average, the share that meets the grade to pass (half the course total when a course sets none), and how the grades spread. A course grades much higher when it averages over 92%, and much lower under 55%, once it has at least 5 graded learners. The table gives each course its graded learners, average, median and pass rate."
+  },
+  {
+   "h3": "Question bank",
+   "id": "report-questionbank"
+  },
+  {
+   "p": "Shows every question in the question banks with its type, and the questions no quiz uses, directly or through a random question from their category. Hidden questions are counted too: Moodle™ keeps them for old attempts. The table lists each question category with its questions, those not used, when a learner last answered one and when one was last edited."
+  },
+  {
+   "h3": "Quizzes",
+   "id": "report-quizzes"
+  },
+  {
+   "p": "Shows finished quiz attempts in the period (previews are left out): the average score, the share of learners who passed at their first attempt, attempts per learner and how many attempts learners needed to pass. A quiz without a grade to pass counts 50% as a pass. The questions most people get wrong are those answered right least often, among questions with at least 20 attempts."
+  },
+  {
+   "h3": "Badges",
+   "id": "report-badges"
+  },
+  {
+   "p": "Shows the badges earned in the period, how many people earned one, the badges people can earn and those nobody has earned yet. Choose site badges, course badges or both. The table lists every badge with how often it was earned in the period and in total, when it was last earned and what earns it."
+  },
+  {
+   "h3": "Certifications and renewals",
+   "id": "report-certifications"
+  },
+  {
+   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period: go to Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods, and enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
+  },
+  {
+   "figure": "renewals",
+   "caption": "Renewal periods, searching for refresher courses.",
+   "marks": [
+    [
+     4,
+     110
+    ],
+    [
+     4,
+     162
+    ],
+    [
+     640,
+     280
+    ],
+    [
+     4,
+     400
+    ]
+   ],
+   "legend": [
+    [
+     "Find a course.",
+     "Courses with completion tracking. Without a search, courses that have a period come first."
+    ],
+    [
+     "Profile field.",
+     "The field the report shows as a column and offers as a dropdown, Department by default."
+    ],
+    [
+     "Months valid.",
+     "How long a completion stays valid. Leave it empty to stop following the course."
+    ],
+    [
+     "Save changes.",
+     "The report is refreshed soon after you save."
+    ]
+   ]
+  },
+  {
+   "h3": "Competencies",
+   "id": "report-competencies"
+  },
+  {
+   "p": "Shows, for every competency in people’s learning plans, whether they are proficient, in progress (rated, or waiting for review) or not started. Competencies rated outside a plan count too. A completed plan keeps the ratings it had when it was completed. Choose a framework or a learning plan template. The change in the proficient share compares with a month before."
+  },
+  {
+   "h3": "Drop off points",
+   "id": "report-dropoff"
+  },
+  {
+   "p": "Shows, for one course, how many learners reached each activity in course order, and where the most stop. A learner reaches an activity by opening or completing it; views come from the standard log, from as far back as the first load setting. Learners who are not at the end and have not been back for the days you choose (14 by default) have stopped part way. The table lists every course with its starters, the share that reached the end and its biggest drop."
+  },
+  {
+   "h3": "Time to complete",
+   "id": "report-timetocomplete"
+  },
+  {
+   "p": "Shows how many days learners take from enrolment to course completion, for completions in the period. The expected time of a course runs from its start date to its end date; courses without an end date have none. The chart shows the middle half of learners as a bar, the median as a tick, red when the slower learners take longer than expected, and the expected time as a dashed line. A course needs 3 completions to be the quickest or slowest."
+  },
+  {
+   "h3": "Feedback and surveys",
+   "id": "report-feedback"
+  },
+  {
+   "p": "Sums up the answers to rated multiple choice questions in feedback activities, as ratings from 1 to 5. A question with the same wording in several activities is added up as one question, so shared questions can be compared. The response rate compares responses with the learners who completed the course in the period. Who answered is never copied: named answers stay in each activity."
+  },
+  {
+   "h3": "Forums",
+   "id": "report-forums"
+  },
+  {
+   "p": "Shows the posts in the period, the discussions started, posts that start a discussion and have had no reply from someone else for more than 3 days (announcements are left out), and the median time to the first reply. The table lists each forum with posts in the period. The text of posts is never copied."
+  },
+  {
+   "h3": "H5P content",
+   "id": "report-h5p"
+  },
+  {
+   "p": "Shows H5P activities, how many people opened one in the period, the share of learners who finished what they opened and the average score. The content type is the H5P library of the activity, for example Interactive Video. Only H5P activities (mod_h5pactivity) that keep attempts count."
+  },
+  {
+   "h3": "Messages",
+   "id": "report-messages"
+  },
+  {
+   "p": "Counts the messages people sent in the period, who sent them and whether they were read within 7 days. A private message counts in a course both people share, as learner to learner, learner to teacher or teacher to learner; group conversations count in the group’s course. The report reads only who sent a message and when, never what it says, and keeps the last 365 days."
+  },
+  {
+   "h3": "Filter templates",
+   "id": "templates"
+  },
+  {
+   "p": "On Course progress and User access, set the filters, press Save as template and name it. The template keeps the filters in the bar as they are, run or not. Press a template to apply it; the x deletes it after asking. Templates are private to each administrator."
+  },
+  {
+   "h3": "Risk score",
+   "id": "risk"
+  },
+  {
+   "p": "The risk score of an enrolment adds up to 100 points, from four signals. Completed enrolments have no score. You can change every number on the risk score settings page."
+  },
+  {
+   "dl": [
+    [
+     "No access",
+     "Up to 40 points, growing to the full 40 after 30 days without opening the course."
+    ],
+    [
+     "Behind pace",
+     "Up to 30 points when progress is 50 points or more behind where it should be by now, given the course start and end dates."
+    ],
+    [
+     "Never started",
+     "20 points when the learner never opened the course."
+    ],
+    [
+     "Quiet",
+     "10 points when there was no activity in the course for 14 days."
+    ],
+    [
+     "Bands",
+     "Low below 40, Medium from 40, High from 70."
+    ]
+   ]
+  },
+  {
+   "related": [
+    [
+     "data",
+     "Data processing"
+    ],
+    [
+     "settings",
+     "Settings"
+    ]
+   ]
+  }
+ ],
+ "number": 7
+}

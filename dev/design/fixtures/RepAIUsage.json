@@ -1,0 +1,213 @@
+{
+ "board": "RepAIUsage",
+ "tag": "SITE",
+ "name": "AI usage",
+ "headline": "1,240 AI actions in the last 30 days, and 4% failed",
+ "description": "How the AI features of Moodle&#8482; are used: actions, people, courses and tokens. Prompts and answers are never read.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Provider",
+   "value": "All providers"
+  },
+  {
+   "label": "Action",
+   "value": "All actions"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "AI actions",
+   "value": "1,240",
+   "sub": "&#9650; UP 31%",
+   "tone": "info"
+  },
+  {
+   "label": "People",
+   "value": "214",
+   "sub": "16% ACCEPTED THE AI POLICY",
+   "tone": "info"
+  },
+  {
+   "label": "Tokens",
+   "value": "1.9 M",
+   "sub": "PROMPTS AND ANSWERS",
+   "tone": "info"
+  },
+  {
+   "label": "Failed",
+   "value": "4%",
+   "sub": "52 ACTIONS",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Actions per day",
+     "sub": "Every provider",
+     "note": "",
+     "chart": {
+      "type": "line",
+      "values": [
+       22,
+       30,
+       28,
+       41,
+       12,
+       8,
+       38,
+       44,
+       40,
+       47,
+       52,
+       15,
+       10,
+       49,
+       55,
+       50,
+       58,
+       54,
+       18,
+       12,
+       57,
+       61,
+       59,
+       63,
+       60,
+       20,
+       14,
+       62,
+       66,
+       70
+      ],
+      "labels": [
+       "NOV 03",
+       "NOV 10",
+       "NOV 17",
+       "NOV 24",
+       "DEC 01"
+      ],
+      "height": 170
+     }
+    }
+   ]
+  },
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Actions by type",
+     "sub": "In the period",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 130,
+      "rows": [
+       [
+        "Generate text",
+        820,
+        "820",
+        "ink"
+       ],
+       [
+        "Summarise text",
+        310,
+        "310",
+        "ink"
+       ],
+       [
+        "Generate image",
+        72,
+        "72",
+        "ink"
+       ],
+       [
+        "Explain text",
+        38,
+        "38",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Most common errors",
+     "sub": "Failed actions, by error",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 150,
+      "rows": [
+       [
+        "Rate limit reached",
+        31,
+        "31",
+        "warn"
+       ],
+       [
+        "Request timed out",
+        14,
+        "14",
+        "ink"
+       ],
+       [
+        "Content refused",
+        7,
+        "7",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Actions ",
+   "People ",
+   "Tokens ",
+   "Failed "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "310",
+    "48",
+    "512,000",
+    "3%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "240",
+    "61",
+    "380,000",
+    "6%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Compliance",
+    "190",
+    "72",
+    "260,000",
+    "2%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">New Starter Induction</a>",
+    "Onboarding",
+    "96",
+    "30",
+    "120,000",
+    "1%"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

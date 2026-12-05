@@ -141,7 +141,8 @@ final class report_framework_test extends \advanced_testcase {
         $data = (new report_view('activeusers', $week))->export_for_template($PAGE->get_renderer('core'));
         $this->assertTrue($data['ready']);
         $this->assertSame('Active users', $data['name']);
-        $this->assertTrue($data['reports'][0]['active']);
+        $active = array_values(array_filter($data['reports'], fn($r) => $r['active']));
+        $this->assertSame('Active users', $active[0]['name']);
         $this->assertStringContainsString('Failed logins', $data['table']);
         $this->assertNotEmpty($data['trend'], 'Active users draws its own trend chart');
         $this->assertNull($data['chart']);

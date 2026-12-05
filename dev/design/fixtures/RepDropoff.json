@@ -1,0 +1,145 @@
+{
+ "board": "RepDropoff",
+ "tag": "LEARNERS",
+ "name": "Drop off points",
+ "headline": "In Safeguarding 2026, 28% of learners stop at Module 3 quiz",
+ "description": "The activity where learners stop before going quiet, per course. A learner has stopped when they have not been back for 14 days.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Course",
+   "value": "Safeguarding 2026"
+  },
+  {
+   "label": "Stopped after",
+   "value": "14 days away"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Started the course",
+   "value": "1,204",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Reached the end",
+   "value": "540",
+   "sub": "45% OF STARTERS",
+   "tone": "info"
+  },
+  {
+   "label": "Stopped part way",
+   "value": "664",
+   "sub": "55% OF STARTERS",
+   "tone": "crit"
+  },
+  {
+   "label": "Biggest drop",
+   "value": "Module 3 quiz",
+   "sub": "342 STOPPED THERE",
+   "tone": "crit"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Where learners stop",
+     "sub": "Learners who reached each activity, in course order",
+     "note": "Module 3 quiz loses more learners than every other step together",
+     "chart": {
+      "type": "steps",
+      "rows": [
+       [
+        "Welcome video",
+        1204
+       ],
+       [
+        "Module 1 reading",
+        1150
+       ],
+       [
+        "Module 1 quiz",
+        1092
+       ],
+       [
+        "Module 2 reading",
+        1010
+       ],
+       [
+        "Module 3 quiz",
+        668
+       ],
+       [
+        "Module 4 case study",
+        610
+       ],
+       [
+        "Final assessment",
+        572
+       ],
+       [
+        "Course feedback",
+        540
+       ]
+      ],
+      "started": "STARTED",
+      "stopped": "−{$a} STOPPED"
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Started ",
+   "Finished ",
+   "Biggest drop",
+   "Stopped there ",
+   "Time before stopping "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Compliance",
+    "1,204",
+    "45%",
+    "Module 3 quiz",
+    "342",
+    "1.1 h"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "412",
+    "38%",
+    "Case study 2",
+    "118",
+    "6.3 h"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Compliance",
+    "2,310",
+    "61%",
+    "Module 3 check",
+    "296",
+    "48 min"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "640",
+    "52%",
+    "Pivot tables video",
+    "104",
+    "2.6 h"
+   ]
+  ],
+  "sortcol": 5
+ }
+}
