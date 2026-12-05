@@ -17,8 +17,10 @@
 namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\base_check;
+use local_chronifycompliance\learner\activity_data;
 use local_chronifycompliance\learner\person;
 use local_chronifycompliance\learner\time_data;
+use local_chronifycompliance\learner\timeline_data;
 use local_chronifycompliance\learner\training_data;
 use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\base_report;
@@ -424,6 +426,243 @@ class learner_tabs {
                         'value' => base_report::active_time($visits->longest)],
                 ]]],
                 'note' => get_string('learnerreport:time:visitnote', self::C)],
+        ];
+    }
+
+    /**
+     * Course names by id, formatted.
+     *
+     * @param int[] $ids
+     * @return string[]
+     */
+    private static function course_names(array $ids): array {
+        global $DB;
+        $ids = array_values(array_unique(array_filter($ids)));
+        if (!$ids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ids);
+        $names = $DB->get_records_select_menu('course', "id {$insql}", $params, '', 'id, fullname');
+        return array_map(fn($n) => format_string($n, true, ['context' => \context_system::instance()]), $names);
+    }
+
+    /**
+     * A percentage as on the board.
+     *
+     * @param float $value
+     * @return string
+     */
+    private static function percent(float $value): string {
+        return round($value) . '%';
+    }
+
+    /**
+     * Assessment: course grades, quizzes and assignments.
+     *
+     * @return array
+     */
+    private function export_assessment(): array {
+        $userid = (int) $this->person->user->id;
+        $learning = $this->person->learning();
+        $grades = activity_data::grades($userid, array_keys($learning));
+        $quizzes = activity_data::quizzes($userid);
+        $assigns = activity_data::assignments($userid, array_keys($learning));
+        $names = self::course_names(array_merge(array_column($quizzes, 'courseid'), array_column($assigns, 'courseid')));
+
+        $graderows = [];
+        foreach ($grades as $g) {
+            $c = $learning[$g->courseid];
+            $state = $c->status === person::COMPLETED ? person::COMPLETED
+                : ($g->percent < $g->gradepass ? person::AT_RISK : person::IN_PROGRESS);
+            $graderows[] = ['course' => $c->fullname, 'url' => (new moodle_url(
+                '/local/chronifycompliance/learner.php',
+                ['courseid' => $g->courseid, 'userid' => $userid]
+            ))->out(false), 'grade' => self::percent($g->percent),
+                'pass' => self::percent($g->gradepass), 'average' => self::percent($g->average), 'state' => self::status($state),
+                'shade' => $state === person::AT_RISK ? 'warn' : '', 'sort' => [$state === person::COMPLETED, -$g->percent]];
+        }
+        usort($graderows, fn($a, $b) => $a['sort'] <=> $b['sort']);
+        $of = fn($percent, $max) => get_string('learnerreport:as:of', self::C, (object) [
+            'value' => format_float($percent / 100 * $max, $max >= 20 ? 0 : 1, true, true), 'max' => format_float($max, 0)]);
+        $quizrows = [];
+        $passedquizzes = 0;
+        foreach ($quizzes as $q) {
+            $passedquizzes += (int) $q->passed;
+            $state = $q->passed ? person::COMPLETED : person::AT_RISK;
+            $quizrows[] = [
+                'name' => $q->name,
+                'url' => (new moodle_url('/mod/quiz/view.php', ['id' => $q->cmid]))->out(false),
+                'course' => $names[$q->courseid] ?? '',
+                'attempts' => $q->allowed ? get_string('learnerreport:as:attemptsof', self::C, (object) ['done' => $q->attempts,
+                    'allowed' => $q->allowed]) : $q->attempts,
+                'best' => $q->grademax ? $of($q->best, $q->grademax) : self::percent($q->best),
+                'pass' => $q->grademax && $q->gradepass ? $of($q->gradepass, $q->grademax) : '',
+                'last' => designed_report::short_date($q->last),
+                'state' => self::status($state),
+                'shade' => $state === person::AT_RISK ? 'warn' : '',
+            ];
+        }
+        $assignrows = [];
+        $missing = 0;
+        $waiting = [];
+        foreach ($assigns as $a) {
+            $missing += (int) ($a->state === activity_data::MISSING);
+            if ($a->waiting) {
+                $waiting[] = $a->name;
+            }
+            $assignrows[] = [
+                'name' => $a->name,
+                'url' => (new moodle_url('/mod/assign/index.php', ['id' => $a->courseid]))->out(false),
+                'course' => $names[$a->courseid] ?? '',
+                'due' => designed_report::short_date($a->due),
+                'submitted' => designed_report::short_date($a->submitted),
+                'grade' => $a->grade,
+                'state' => self::status($a->state),
+                'shade' => $a->state === activity_data::MISSING ? 'crit' : '',
+            ];
+        }
+        $mine = count($grades) ? array_sum(array_column($grades, 'percent')) / count($grades) : null;
+        $average = count($grades) ? array_sum(array_column($grades, 'average')) / count($grades) : null;
+        return [
+            'numbers' => [
+                ['label' => get_string('learnerreport:as:average', self::C), 'value' => $mine === null ? '' : self::percent($mine),
+                    'sub' => $average === null ? ''
+                        : get_string('learnerreport:as:courseaverage', self::C, self::percent($average)),
+                    'tone' => $mine !== null && $mine < $average ? 'warn' : 'info'],
+                ['label' => get_string('learnerreport:as:attempts', self::C),
+                    'value' => array_sum(array_column($quizzes, 'attempts')),
+                    'sub' => get_string('learnerreport:as:passed', self::C, $passedquizzes), 'tone' => 'info'],
+                ['label' => get_string('learnerreport:as:assignments', self::C), 'value' => count($assigns),
+                    'sub' => get_string('learnerreport:as:missing', self::C, $missing), 'tone' => $missing ? 'crit' : 'info'],
+                ['label' => get_string('learnerreport:as:waiting', self::C), 'value' => count($waiting),
+                    'sub' => $waiting[0] ?? '', 'tone' => 'info'],
+            ],
+            'grades' => $graderows, 'hasgrades' => (bool) $graderows,
+            'quizzes' => $quizrows, 'hasquizzes' => (bool) $quizrows,
+            'quizcount' => get_string('learnerreport:as:quizcount', self::C, count($quizrows)),
+            'assignments' => $assignrows, 'hasassignments' => (bool) $assignrows,
+            'assigncount' => get_string('learnerreport:as:assigncount', self::C, count($assignrows)),
+        ];
+    }
+
+    /**
+     * Engagement: forum posts, badges, competencies and message counts.
+     *
+     * @return array
+     */
+    private function export_engagement(): array {
+        $userid = (int) $this->person->user->id;
+        $now = time();
+        $teaching = $this->person->teaching();
+        $forums = activity_data::forums($userid, $now - 90 * DAYSECS);
+        $badges = activity_data::badges($userid);
+        $comps = activity_data::competencies($userid);
+        $names = self::course_names(array_merge(array_column($forums, 'courseid'), array_column($badges, 'courseid')));
+        $forumrows = [];
+        foreach ($forums as $f) {
+            $teacher = isset($teaching[$f->courseid]);
+            $forumrows[] = ['name' => $f->name, 'url' => (new moodle_url('/mod/forum/view.php', ['f' => $f->forumid]))->out(false),
+                'course' => $names[$f->courseid] ?? '', 'teacher' => $teacher, 'posts' => $f->posts,
+                'replies' => $teacher ? '' : $f->replies, 'last' => designed_report::last_used($f->last)];
+        }
+        $badgerows = [];
+        foreach ($badges as $b) {
+            $badgerows[] = ['name' => $b->name, 'from' => $b->courseid ? ($names[$b->courseid] ?? '')
+                : get_string('learnerreport:en:sitebadge', self::C), 'issued' => designed_report::short_date($b->issued),
+                'expires' => designed_report::short_date($b->expires)];
+        }
+        $comprows = [];
+        $proficient = 0;
+        $frameworks = [];
+        foreach ($comps as $c) {
+            $proficient += (int) ($c->state === \local_chronifycompliance\data\datasets\competencies::PROFICIENT);
+            $frameworks[$c->framework] = true;
+            $status = [2 => 'proficient', 1 => 'inprogress', 0 => 'notrated'][$c->state] ?? 'notrated';
+            $comprows[] = ['name' => $c->name, 'state' => ['status' => $status === 'proficient' ? 'completed' : $status,
+                'label' => get_string('learnerreport:en:rating:' . $status, self::C)]];
+        }
+        $started = array_sum(array_column($forums, 'started'));
+        return [
+            'numbers' => [
+                ['label' => get_string('learnerreport:en:posts', self::C), 'value' => array_sum(array_column($forums, 'posts')),
+                    'sub' => get_string('learnerreport:en:started', self::C, $started), 'tone' => 'info'],
+                ['label' => get_string('learnerreport:en:badges', self::C), 'value' => count($badges), 'sub' => '',
+                    'tone' => 'info'],
+                ['label' => get_string('learnerreport:en:proficient', self::C), 'value' => get_string(
+                    'learnerreport:en:of',
+                    self::C,
+                    (object) ['done' => $proficient, 'total' => count($comps)]
+                ), 'sub' => '', 'tone' => 'info'],
+                ['label' => get_string('learnerreport:en:messages', self::C),
+                    'value' => activity_data::messages_sent($userid, $now - 30 * DAYSECS),
+                    'sub' => get_string('learnerreport:en:countonly', self::C), 'tone' => 'info'],
+            ],
+            'forums' => $forumrows, 'hasforums' => (bool) $forumrows,
+            'badges' => $badgerows, 'hasbadges' => (bool) $badgerows,
+            'badgecount' => get_string('learnerreport:tr:issued', self::C, count($badgerows)),
+            'competencies' => $comprows, 'hascompetencies' => (bool) $comprows,
+            'compsub' => get_string('learnerreport:en:compsub', self::C, (object) [
+                'framework' => implode(', ', array_keys($frameworks)),
+                'done' => $proficient, 'total' => count($comps)]),
+        ];
+    }
+
+    /**
+     * Timeline: events from the plugin's data, with filters, a period and Show earlier.
+     *
+     * @return array
+     */
+    private function export_timeline(): array {
+        $userid = (int) $this->person->user->id;
+        $now = time();
+        $period = optional_param('period', 90, PARAM_INT);
+        $period = in_array($period, [7, 30, 90, 365], true) ? $period : 90;
+        $chosen = optional_param_array('f', [], PARAM_ALPHA);
+        $filters = $chosen ? array_values(array_intersect(timeline_data::FILTERS, $chosen)) : timeline_data::FILTERS;
+        $limit = max(30, min(1000, optional_param('limit', 30, PARAM_INT)));
+        $events = timeline_data::events($this->person, $now - $period * DAYSECS, $filters, $now);
+        $base = ['id' => $userid, 'tab' => learner_person::TAB_TIMELINE, 'period' => $period];
+        foreach ($filters as $i => $f) {
+            $base["f[{$i}]"] = $f;
+        }
+        $today = usergetmidnight($now);
+        $tones = ['graded' => 'ink', 'quiz' => 'amber', 'submitted' => 'amber', 'submittedlate' => 'amber', 'overdue' => 'crit',
+            'lapsed' => 'crit', 'enrolled' => 'white', 'completed' => 'lime', 'badge' => 'lime'];
+        $rows = [];
+        foreach (array_slice($events, 0, $limit) as $e) {
+            $a = $e->a;
+            $rows[] = [
+                'when' => \core_text::strtoupper($e->time >= $today
+                    ? get_string('learnerreport:todayat', self::C, userdate($e->time, get_string('strftimetime24', 'langconfig')))
+                    : userdate($e->time, get_string('learnerreport:tl:dateformat', self::C))),
+                'kind' => get_string('learnerreport:tl:kind:' . $e->kind, self::C),
+                'tone' => $tones[$e->kind],
+                'text' => get_string('learnerreport:tl:' . $e->kind, self::C, $a),
+                'sub' => $e->kind === 'completed' || $e->kind === 'enrolled' ? ($a->sub ?? '') : ($a->course ?? ''),
+            ];
+        }
+        $periods = [];
+        foreach ([7, 30, 90, 365] as $p) {
+            $periods[] = ['label' => get_string('learnerreport:tl:period:' . $p, self::C), 'active' => $p === $period,
+                'url' => (new moodle_url('/local/chronifycompliance/person.php', ['period' => $p] + $base))->out(false)];
+        }
+        $boxes = [];
+        foreach (timeline_data::FILTERS as $f) {
+            $boxes[] = ['value' => $f, 'label' => get_string('learnerreport:tl:filter:' . $f, self::C),
+                'checked' => in_array($f, $filters, true)];
+        }
+        return [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/person.php'))->out(false),
+            'userid' => $userid,
+            'period' => $period,
+            'periods' => $periods,
+            'filters' => $boxes,
+            'events' => $rows,
+            'hasevents' => (bool) $rows,
+            'earlierurl' => count($events) > $limit ? (new moodle_url(
+                '/local/chronifycompliance/person.php',
+                ['limit' => $limit + 30] + $base
+            ))->out(false) : null,
         ];
     }
 

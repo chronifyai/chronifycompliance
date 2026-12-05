@@ -295,7 +295,7 @@ class accessibility extends designed_report {
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'checked', 'title' => $title('checked'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.checked', 'format' => fn($v) => (int) $v ? self::short_date((int) $v) : '-'],
                 ['name' => 'activities', 'title' => $title('activities'), 'type' => self::INT, 'right' => true,

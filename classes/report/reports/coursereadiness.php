@@ -273,7 +273,7 @@ class coursereadiness extends designed_report {
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'starts', 'title' => $title('starts'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.startdate', 'format' => fn($v) => self::short_date((int) $v)],
                 ['name' => 'teachers', 'title' => $title('teachers'), 'type' => self::INT, 'right' => true,
