@@ -109,7 +109,82 @@ const deleteTemplates = (root) => {
 };
 
 /**
- * Save as template opens a dialog with the name and the filters it saves.
+ * Copy the filters as they are in the filter bar now (run or not) into the save form, so the template keeps them.
+ *
+ * @param {HTMLFormElement} filterForm
+ * @param {HTMLFormElement} saveForm
+ */
+const copyFilters = (filterForm, saveForm) => {
+    saveForm.querySelectorAll('[data-copied]').forEach((input) => input.remove());
+    const add = (name, value) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        input.dataset.copied = '1';
+        saveForm.appendChild(input);
+    };
+    new FormData(filterForm).forEach((value, name) => {
+        if (name !== 'report' && name !== 'addfield') {
+            add(name, value);
+        }
+    });
+    add('current', '1');
+};
+
+/**
+ * The text of a filter control's label.
+ *
+ * @param {HTMLElement} control
+ * @returns {String}
+ */
+const labelOf = (control) => {
+    // An autocomplete list moves its label to its own input, so fall back to the label inside the filter's box.
+    const label = (control.id ? document.querySelector(`label[for="${control.id}"]`) : null)
+        || control.closest('[data-region="profile-field"], .lcc-pfilters-list, .lcc-pfilters-search, div')
+            ?.querySelector('.lcc-pfield-label, .lcc-filter-label');
+    return label ? label.textContent.trim() : '';
+};
+
+/**
+ * List the filters as they are in the filter bar now, for the dialog.
+ *
+ * @param {HTMLFormElement} filterForm
+ * @param {HTMLElement} list The dl of the dialog.
+ */
+const listFilters = (filterForm, list) => {
+    const rows = [];
+    const showby = filterForm.querySelector('input[name="showby"]:checked');
+    if (showby) {
+        rows.push([filterForm.querySelector('.lcc-pfilters-showby legend').textContent.trim(), labelOf(showby)]);
+    }
+    const search = filterForm.querySelector('input[name="search"]');
+    if (search && search.value.trim() !== '') {
+        rows.push([labelOf(search), search.value.trim()]);
+    }
+    filterForm.querySelectorAll('select').forEach((select) => {
+        if (select.name === 'addfield' || select.closest('[hidden]')) {
+            return;
+        }
+        const chosen = [...select.selectedOptions].filter((o) => o.value !== '').map((o) => o.textContent.trim());
+        const field = select.closest('[data-region="profile-field"]');
+        if (chosen.length || field) {
+            const any = select.dataset.placeholder || '';
+            rows.push([labelOf(select), chosen.length ? chosen.join(', ') : any]);
+        }
+    });
+    list.textContent = '';
+    rows.forEach(([label, value]) => {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        list.append(dt, dd);
+    });
+};
+
+/**
+ * Save as template opens a dialog with the name and the filters it saves: the ones in the filter bar now.
  *
  * @param {HTMLElement} root
  */
@@ -120,8 +195,16 @@ const saveTemplate = (root) => {
     }
     const form = details.querySelector('form');
     const summary = details.querySelector('summary');
+    const filterForm = root.querySelector('#lcc-report-form');
     summary.addEventListener('click', async(e) => {
         e.preventDefault();
+        if (filterForm) {
+            copyFilters(filterForm, form);
+            const list = form.querySelector('.lcc-template-saved dl');
+            if (list) {
+                listFilters(filterForm, list);
+            }
+        }
         const modal = await ModalSaveCancel.create({
             title: getString('templates:save', 'local_chronifycompliance'),
             body: '',

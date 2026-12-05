@@ -183,9 +183,20 @@ class scorm_panel implements \core\output\named_templatable, \renderable {
                 break;
             }
         }
-        // Fix it for me (placeholder) when the package must be republished or a problem has no one click fix.
-        $data['fixforme'] = $data['republish'] || ($findings && !$data['applyid'])
-            ? finding_exporter::fix_for_me(get_string('dashboard:fixforme', 'local_chronifycompliance')) : null;
+        // Fix it for me for the first problem the plugin cannot fix by itself: a guided fix or an expert.
+        $data['fixforme'] = null;
+        if (!$data['applyid']) {
+            foreach ($findings as $finding) {
+                if (!empty($finding['fixforme'])) {
+                    $data['fixforme'] = finding_exporter::fix_for_me(
+                        get_string('dashboard:fixforme', 'local_chronifycompliance'),
+                        (int) $finding['id'],
+                        'btn-outline-secondary'
+                    );
+                    break;
+                }
+            }
+        }
         return $data;
     }
 

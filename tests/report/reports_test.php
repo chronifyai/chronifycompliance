@@ -332,11 +332,20 @@ final class reports_test extends \advanced_testcase {
      * The reports, in list order.
      */
     public function test_ten_reports(): void {
-        $this->assertSame(
-            ['activeusers', 'courseprogress', 'useraccess', 'courseactivity', 'completionrates',
-            'inactivecourses', 'enrolmenthealth', 'storage', 'pluginusage', 'scormoverview', 'logins', 'siteload'],
-            array_keys(report_registry::get_reports())
-        );
+        $expected = ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'timespent', 'courseactivity',
+            'completionrates', 'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies',
+            'inactivecourses', 'coursereadiness', 'teacheractivity', 'accessibility', 'enrolmenthealth', 'storage',
+            'pluginusage', 'scormoverview', 'logins', 'aiusage', 'siteload', 'assignments', 'needsgrading', 'grades',
+            'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p', 'feedback', 'messages'];
+        // Reports that read another plugin show only when it is there (the Accessibility toolkit left Moodle 5).
+        $missing = [];
+        if (!\local_chronifycompliance\data\datasets\accessibility::is_installed()) {
+            $missing[] = 'accessibility';
+        }
+        if (!\local_chronifycompliance\data\datasets\aiusage::is_installed()) {
+            $missing[] = 'aiusage';
+        }
+        $this->assertSame(array_values(array_diff($expected, $missing)), array_keys(report_registry::get_reports()));
     }
 
     /**
@@ -366,5 +375,25 @@ final class reports_test extends \advanced_testcase {
         $this->assertSame('0', $values['21 days or more']);
         $this->assertSame((string) (count($this->users) + 1 - 3), $values['0 days']);
         $this->assertStringContainsString('Engagement distribution', $engagement['label']);
+    }
+
+    /**
+     * The catalog's summaries come from the same headlines as the reports, with the watched headline first.
+     */
+    public function test_summaries(): void {
+        $data = summary_store::build(1767225600);
+        $filters = filters::from_array([]);
+        foreach (report_registry::get_reports() as $id => $report) {
+            $summary = $data['reports'][$id];
+            $this->assertTrue($summary['ready'], $id);
+            $headlines = array_values($report->get_headlines($filters));
+            $index = $report->get_watch()['index'] ?? 0;
+            $this->assertSame($headlines[$index]['value'], $summary['value'], $id);
+            $this->assertSame($headlines[$index]['label'], $summary['stats'][0]['label'], $id);
+            $this->assertLessThanOrEqual(3, count($summary['stats']));
+        }
+        $this->assertSame('line', $data['reports']['logins']['chart']['type']);
+        $this->assertArrayHasKey('20260101', $data['history']);
+        $this->assertEquals($data, summary_store::get());
     }
 }

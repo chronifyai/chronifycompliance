@@ -72,9 +72,12 @@ class finding_exporter {
             'cmname' => null,
             'cmurl' => null,
             'editurl' => null,
+            'editlabel' => null,
             'scormurl' => null,
             'fixlogid' => null,
             'guidedurl' => null,
+            'asked' => null,
+            'countstoward' => \local_chronifycompliance\framework\counts_toward::for_check($finding->checkid),
             'coreref' => $check instanceof \local_chronifycompliance\check\core_import_check
                 ? (string) ($finding->details['ref'] ?? '') : null,
         ];
@@ -95,9 +98,17 @@ class finding_exporter {
         // Site findings can point at the Moodle setting that fixes them.
         if (!$item['editurl'] && !empty($finding->details['url'])) {
             $item['editurl'] = (string) $finding->details['url'];
+            // A finding may name its own link, for example a report filtered to the people it is about.
+            $urlstr = (string) ($finding->details['urlstr'] ?? '');
+            if ($urlstr !== '' && get_string_manager()->string_exists($urlstr, $finding->component)) {
+                $item['editlabel'] = get_string($urlstr, $finding->component);
+            }
         }
         if ($item['canfix'] && $check instanceof \local_chronifycompliance\check\guided_fix) {
             $item['guidedurl'] = (new moodle_url('/local/chronifycompliance/guided.php', ['id' => $finding->id]))->out(false);
+        }
+        if ($finding->status === finding::STATUS_OPEN) {
+            $item['asked'] = \local_chronifycompliance\fixhelp\expert::get_asked_label((int) $finding->id, $finding->courseid);
         }
         if ($finding->status === finding::STATUS_FIXED && $caps['canfix']) {
             $log = fix_log::get_latest_active((int) $finding->id);
@@ -107,14 +118,16 @@ class finding_exporter {
     }
 
     /**
-     * One main action per card, by fix level: Preview fix (or Start setup for a guided fix), Undo, Reopen, Set up
-     * (activity settings) or the SCORM analysis. The other actions go in the card's menu.
+     * One main action per card, by fix level: Preview fix (or Start setup for a guided fix), Undo, Reopen, Fix it for
+     * me (SCORM package problems), Set up (activity settings), the SCORM analysis, or Fix it for me when there is
+     * nothing else. The other actions go in the card's menu.
      *
      * @param array $item
      * @return array
      */
     public static function add_main_action(array $item): array {
         $main = null;
+        $open = ($item['status'] ?? '') === finding::STATUS_OPEN && !empty($item['id']);
         if (!empty($item['guidedurl'])) {
             $main = 'guided';
         } else if ($item['canfix']) {
@@ -123,33 +136,40 @@ class finding_exporter {
             $main = 'undo';
         } else if ($item['canreopen']) {
             $main = 'reopen';
+        } else if ($open && $item['scormurl']) {
+            // A package problem the plugin cannot fix: a guided fix or an expert; the SCORM analysis goes in the menu.
+            $main = 'fixforme';
         } else if ($item['scormurl']) {
             $main = 'scorm';
         } else if ($item['editurl']) {
             $main = 'setup';
-        } else if (($item['status'] ?? '') === finding::STATUS_OPEN) {
-            // Nothing the plugin can fix or open: the expert service (placeholder for now).
+        } else if ($open) {
             $main = 'fixforme';
         }
         foreach (['guided', 'fix', 'undo', 'reopen', 'scorm', 'setup'] as $action) {
             $item['main' . $action] = $main === $action;
         }
-        $item['fixforme'] = $main === 'fixforme' ? self::fix_for_me(get_string('dashboard:fixforme', 'local_chronifycompliance'))
+        $item['fixforme'] = $main === 'fixforme'
+            ? self::fix_for_me(get_string('dashboard:fixforme', 'local_chronifycompliance'), (int) $item['id'], 'btn-primary')
             : null;
+        // A problem whose main action opens a setting also offers the guided fix and an expert, in the menu.
+        $item['menufixforme'] = $open && $main === 'setup' ? self::fix_for_me('', (int) $item['id']) : null;
         $item['menuedit'] = $item['editurl'] && $main !== 'setup';
         $item['menuscorm'] = $item['scormurl'] && $main !== 'scorm';
         return $item;
     }
 
     /**
-     * Context of the Fix it for me placeholder button (template fix_for_me).
+     * Context of the Fix it for me button (template fix_for_me), which opens the guided fix and Ask an expert.
      *
      * @param string $label
+     * @param int $findingid Finding the panel is about.
      * @param string $classes Button classes.
      * @return array
      */
-    public static function fix_for_me(string $label, string $classes = 'btn-outline-secondary btn-sm'): array {
-        return ['label' => $label, 'classes' => $classes, 'uniqid' => \html_writer::random_id('ff')];
+    public static function fix_for_me(string $label, int $findingid, string $classes = 'btn-outline-secondary btn-sm'): array {
+        return ['label' => $label, 'classes' => $classes, 'findingid' => $findingid,
+            'contextid' => \context_system::instance()->id];
     }
 
     /**

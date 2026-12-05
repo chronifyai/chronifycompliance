@@ -1,0 +1,130 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_edit
+
+    Notifications: the edit panel of one notification. On and off, who gets it, when, the limit, courses, weekends, the
+    text, a preview as a real person, Send me a test, Save and Cancel.
+
+    Example context (json):
+    {
+        "id": "duesoon", "kicker": "Notifications · Learners", "title": "Required training due soon", "on": true,
+        "canswitch": true, "learnernote": true, "critical": false, "who": "Learners who must take a required course",
+        "weekly": false, "days": [], "when": "14 days, 7 days and on the due date", "scheduled": true,
+        "hours": [{"value": 8, "label": "8:00 AM, site time zone", "selected": true}], "whennow": "Right away",
+        "limits": [], "limit": "3 per course per person", "usescourses": true, "courses": "Every required course",
+        "choosecourses": false, "coursesurl": "#", "courseoptions": [], "weekends": true, "showstop": true,
+        "stop": true, "message": "Due soon, standard text", "edittext": false, "text": "Hi {firstname},",
+        "textopen": false, "texturl": "#", "placeholders": "first name, course", "previewlabel": "Preview as Maria Lopez · Email",
+        "subject": "Fire safety refresher is due in 7 days", "bodyhtml": "Hi Maria,", "chooseurl": "#",
+        "choosing": false, "people": [], "options": [], "previewuser": 5, "how": "Sent with Moodle notifications.", "cancelurl": "#",
+        "actionurl": "#", "sesskey": "abc"
+    }
+}}
+<div class="lcc-nt-back" data-region="notification-edit">
+    <div class="lcc-nt-drawer" role="dialog" aria-modal="true" aria-labelledby="lcc-nt-title">
+    <form class="lcc-nt-form" method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="id" value="{{id}}">
+        <input type="hidden" name="previewuser" value="{{previewuser}}">
+        <div class="lcc-nt-dhead">
+            <a class="lcc-nt-close" href="{{cancelurl}}" aria-label="{{#str}}notify:edit:close, local_chronifycompliance{{/str}}">&times;</a>
+            <div class="lcc-nt-dkicker">{{kicker}}</div>
+            <h2 id="lcc-nt-title">{{title}}</h2>
+        </div>
+        <div class="lcc-nt-dbody">
+            <div class="lcc-nt-onrow">
+                <input type="checkbox" class="lcc-nt-toggle" role="switch" name="enabled" value="1" id="lcc-nt-enabled"{{#on}} checked{{/on}}{{^canswitch}} disabled{{/canswitch}}>
+                <label for="lcc-nt-enabled">{{#str}}notify:edit:on, local_chronifycompliance{{/str}}</label>
+                {{#learnernote}}<span class="lcc-nt-warnnote">{{#str}}notify:learnernote, local_chronifycompliance{{/str}}</span>{{/learnernote}}
+                {{#critical}}<span class="lcc-nt-warnnote">{{#str}}notify:edit:criticalnote, local_chronifycompliance{{/str}}</span>{{/critical}}
+            </div>
+            <div class="lcc-nt-field">{{#str}}notify:edit:who, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{who}}</span></div>
+            <div class="lcc-nt-pair">
+                {{#weekly}}
+                <label class="lcc-nt-field">{{#str}}notify:edit:when, local_chronifycompliance{{/str}}
+                    <select class="lcc-nt-box" name="weekday">{{#days}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/days}}</select>
+                </label>
+                {{/weekly}}
+                {{^weekly}}<div class="lcc-nt-field">{{#str}}notify:edit:when, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{when}}</span></div>{{/weekly}}
+                {{#scheduled}}
+                <label class="lcc-nt-field">{{#str}}notify:edit:time, local_chronifycompliance{{/str}}
+                    <select class="lcc-nt-box" name="hour">{{#hours}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/hours}}</select>
+                </label>
+                {{/scheduled}}
+                {{^scheduled}}<div class="lcc-nt-field">{{#str}}notify:edit:time, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{whennow}}</span></div>{{/scheduled}}
+            </div>
+            <div class="lcc-nt-pair">
+                {{#limits.0}}
+                <label class="lcc-nt-field">{{#str}}notify:edit:limit, local_chronifycompliance{{/str}}
+                    <select class="lcc-nt-box" name="limit">{{#limits}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/limits}}</select>
+                </label>
+                {{/limits.0}}
+                {{^limits.0}}<div class="lcc-nt-field">{{#str}}notify:edit:limit, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{limit}}</span></div>{{/limits.0}}
+                {{#usescourses}}
+                {{#choosecourses}}
+                <label class="lcc-nt-field">{{#str}}notify:edit:courses, local_chronifycompliance{{/str}}
+                    <input type="hidden" name="chosecourses" value="1">
+                    <select class="lcc-nt-box" name="courseids[]" multiple size="6" data-region="notification-courses">{{#courseoptions}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/courseoptions}}</select>
+                    <span class="lcc-nt-hint">{{#str}}notify:edit:coursesnone, local_chronifycompliance{{/str}}</span>
+                </label>
+                {{/choosecourses}}
+                {{^choosecourses}}
+                <div class="lcc-nt-field">{{#str}}notify:edit:courses, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{courses}}</span>
+                    <span class="lcc-nt-hint"><a href="{{coursesurl}}">{{#str}}notify:edit:choosecourses, local_chronifycompliance{{/str}}</a></span>
+                </div>
+                {{/choosecourses}}
+                {{/usescourses}}
+            </div>
+            <label class="lcc-nt-check"><input type="checkbox" name="noweekends" value="1"{{#weekends}} checked{{/weekends}}{{#critical}} disabled{{/critical}}><span>{{#str}}notify:edit:weekends, local_chronifycompliance{{/str}}</span></label>
+            {{#options}}<label class="lcc-nt-check"><input type="hidden" name="opt_{{key}}" value="0"><input type="checkbox" name="opt_{{key}}" value="1"{{#checked}} checked{{/checked}}><span>{{label}}</span></label>{{/options}}
+            {{#showstop}}<label class="lcc-nt-check"><input type="checkbox" name="stop" value="1"{{#stop}} checked{{/stop}}><span>{{#str}}notify:edit:stop, local_chronifycompliance{{/str}}</span></label>{{/showstop}}
+            {{#edittext}}
+            <label class="lcc-nt-field" for="lcc-nt-message">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}
+                <textarea class="lcc-nt-box" id="lcc-nt-message" name="message" rows="9" maxlength="5000">{{text}}</textarea>
+                <span class="lcc-nt-hint">{{#str}}notify:edit:placeholders, local_chronifycompliance, {{placeholders}}{{/str}}</span>
+            </label>
+            {{/edittext}}
+            {{^edittext}}
+            <div class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{message}}</span>
+                <span class="lcc-nt-hint"><a href="{{texturl}}">{{#str}}notify:edit:edittext, local_chronifycompliance{{/str}}</a>. {{#str}}notify:edit:placeholders, local_chronifycompliance, {{placeholders}}{{/str}}</span>
+            </div>
+            {{/edittext}}
+            <div class="lcc-nt-preview">
+                <div class="lcc-nt-previewlabel">{{previewlabel}}</div>
+                <b>{{#str}}notify:edit:subject, local_chronifycompliance, {{subject}}{{/str}}</b><br><br>{{{bodyhtml}}}
+            </div>
+            {{#choosing}}
+            <div class="lcc-nt-people">
+                {{#people.0}}<span>{{#str}}notify:edit:peoplenow, local_chronifycompliance{{/str}}</span>
+                <ul>{{#people}}<li><a href="{{url}}">{{name}}</a></li>{{/people}}</ul>{{/people.0}}
+                {{^people.0}}<span>{{#str}}notify:edit:nobodynow, local_chronifycompliance{{/str}}</span>{{/people.0}}
+            </div>
+            {{/choosing}}
+            <div class="lcc-nt-buttons">
+                <a class="lcc-nt-btn" href="{{chooseurl}}">{{#str}}notify:edit:previewother, local_chronifycompliance{{/str}}</a>
+                <button type="submit" class="lcc-nt-btn" name="action" value="test">{{#str}}notify:edit:sendtest, local_chronifycompliance{{/str}}</button>
+            </div>
+            <p class="lcc-nt-how">{{how}}</p>
+        </div>
+        <div class="lcc-nt-dfoot">
+            <button type="submit" class="lcc-nt-btn lcc-nt-btn-ink" name="action" value="save">{{#str}}notify:edit:save, local_chronifycompliance{{/str}}</button>
+            <a class="lcc-nt-cancel" href="{{cancelurl}}">{{#str}}notify:edit:cancel, local_chronifycompliance{{/str}}</a>
+        </div>
+    </form>
+    </div>
+</div>

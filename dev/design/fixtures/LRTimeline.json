@@ -1,0 +1,190 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": true,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "timeline": {
+   "actionurl": "#",
+   "userid": 5,
+   "period": 90,
+   "periods": [
+    {
+     "label": "7 days",
+     "active": false,
+     "url": "#"
+    },
+    {
+     "label": "30 days",
+     "active": false,
+     "url": "#"
+    },
+    {
+     "label": "90 days",
+     "active": true,
+     "url": "#"
+    },
+    {
+     "label": "1 year",
+     "active": false,
+     "url": "#"
+    }
+   ],
+   "filters": [
+    {
+     "value": "completions",
+     "label": "Completions",
+     "checked": true
+    },
+    {
+     "value": "enrolments",
+     "label": "Enrolments",
+     "checked": true
+    },
+    {
+     "value": "due",
+     "label": "Due dates and renewals",
+     "checked": true
+    },
+    {
+     "value": "attempts",
+     "label": "Grades and attempts",
+     "checked": true
+    },
+    {
+     "value": "teaching",
+     "label": "Teaching",
+     "checked": true
+    }
+   ],
+   "events": [
+    {
+     "when": "TODAY 9:12",
+     "kind": "GRADED",
+     "tone": "ink",
+     "text": "Graded 3 submissions as a teacher",
+     "sub": "Moving and handling"
+    },
+    {
+     "when": "3 DEC",
+     "kind": "QUIZ",
+     "tone": "amber",
+     "text": "Final check, attempt 2: 6 of 10, needs 8",
+     "sub": "Safeguarding 2026"
+    },
+    {
+     "when": "30 NOV",
+     "kind": "SUBMITTED",
+     "tone": "amber",
+     "text": "Reflection log submitted 2 days late",
+     "sub": "Safeguarding 2026"
+    },
+    {
+     "when": "21 NOV",
+     "kind": "OVERDUE",
+     "tone": "crit",
+     "text": "Fire safety refresher became overdue",
+     "sub": "Required training"
+    },
+    {
+     "when": "19 NOV",
+     "kind": "LAPSED",
+     "tone": "crit",
+     "text": "Fire safety 2025 certificate lapsed",
+     "sub": "Fire safety refresher"
+    },
+    {
+     "when": "3 NOV",
+     "kind": "ENROLLED",
+     "tone": "white",
+     "text": "Enrolled in Fire safety refresher for renewal",
+     "sub": "Self enrolment"
+    },
+    {
+     "when": "1 OCT",
+     "kind": "COMPLETED",
+     "tone": "lime",
+     "text": "Completed Data protection basics in 12 minutes",
+     "sub": "Certificate and badge issued"
+    },
+    {
+     "when": "12 SEP",
+     "kind": "COMPLETED",
+     "tone": "lime",
+     "text": "Completed New Starter Induction",
+     "sub": "Certificate issued"
+    }
+   ],
+   "hasevents": true,
+   "earlierurl": "#"
+  }
+ }
+}
