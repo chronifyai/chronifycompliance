@@ -64,6 +64,7 @@ class notifications_view implements \core\output\named_templatable, \renderable 
      * @return moodle_url
      */
     public static function url(array $params = []): moodle_url {
+        $params += ['tab' => 'list'];
         return new moodle_url('/local/chronifycompliance/notifications.php', array_filter(
             $params,
             fn($v) => $v !== '' && $v !== 0 && $v !== null && $v !== 'all'
@@ -81,7 +82,7 @@ class notifications_view implements \core\output\named_templatable, \renderable 
         foreach (self::TABS as $key) {
             if ($key === 'list' || class_exists('\\local_chronifycompliance\\output\\notifications_' . $key)) {
                 $tabs[] = ['label' => get_string('notify:tab:' . $key, self::C), 'active' => $key === $active,
-                    'url' => self::url($key === 'list' ? [] : ['tab' => $key])->out(false)];
+                    'url' => self::url(['tab' => $key])->out(false)];
             }
         }
         return $tabs;

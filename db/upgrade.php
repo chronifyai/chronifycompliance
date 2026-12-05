@@ -707,5 +707,15 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123109, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123113) {
+        // Sent log: people whose reason went away within a week of being told, for Did it help?
+        $table = new xmldb_table('local_chronifycompliance_nlog');
+        $field = new xmldb_field('resolved', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'people');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026123113, 'local', 'chronifycompliance');
+    }
+
     return true;
 }
