@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_find
+
+    Find a course: search by name, short name or ID number, and the matches, each opening the course report.
+
+    Example context (json):
+    {
+        "catalogurl": "#", "searchaction": "#", "search": "fire", "searched": true, "hasmatches": true,
+        "matches": [{"name": "Fire safety refresher", "detail": "Health and safety · 212 learners", "url": "#"}]
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-lr" data-region="course-find">
+    <header class="lcc-dhead">
+        <div class="lcc-dhead-text">
+            <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{#str}}coursereport:title, local_chronifycompliance{{/str}}</nav>
+            <h1 class="lcc-dh1">{{#str}}coursereport:find, local_chronifycompliance{{/str}}</h1>
+        </div>
+    </header>
+    <section class="lcc-dbody">
+        <form class="lcc-lr-findbox" method="get" action="{{searchaction}}" role="search">
+            <label for="lcc-cr-findq">{{#str}}coursereport:findhelp, local_chronifycompliance{{/str}}</label>
+            <div class="d-flex"><input type="search" id="lcc-cr-findq" name="q" value="{{search}}"><button type="submit" class="lcc-dbtn">{{#str}}search{{/str}}</button></div>
+        </form>
+        {{#hasmatches}}
+            <div class="lcc-dtable"><table><tbody>{{#matches}}<tr><td><a href="{{url}}"><b>{{name}}</b></a></td><td>{{detail}}</td></tr>{{/matches}}</tbody></table></div>
+        {{/hasmatches}}
+        {{#searched}}{{^hasmatches}}<p>{{#str}}coursereport:find:none, local_chronifycompliance{{/str}}</p>{{/hasmatches}}{{/searched}}
+    </section>
+</div>

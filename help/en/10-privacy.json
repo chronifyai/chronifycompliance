@@ -1,0 +1,30 @@
+{
+ "id": "privacy",
+ "title": "Privacy and your data",
+ "blocks": [
+  {
+   "p": "Everything runs inside your Moodle™ site. The plugin makes no calls to Chronify, ChronifyAI or anyone else. Ask an expert opens an email in your own mail app; you decide whether to send it."
+  },
+  {
+   "ul": [
+    "The plugin stores its findings, fix log, scan results, report datasets, filter templates and requests to the experts in its own tables.",
+    "Report datasets keep daily data for the period set in Settings; findings and fix logs follow the cleanup task.",
+    "The Moodle™ Privacy API exports and deletes what the plugin holds about a person, like the rest of the site.",
+    "The link check, when you turn it on, visits the web addresses in course content to see whether they work. It sends no site data."
+   ]
+  },
+  {
+   "related": [
+    [
+     "security",
+     "Security and Compliance"
+    ],
+    [
+     "data",
+     "Data processing"
+    ]
+   ]
+  }
+ ],
+ "number": 11
+}

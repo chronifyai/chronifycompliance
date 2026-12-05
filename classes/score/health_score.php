@@ -41,6 +41,8 @@ use stdClass;
 class health_score {
     /** @var string Table holding the weekly snapshots. */
     public const TABLE = 'local_chronifycompliance_score';
+    /** @var string Weekly score of each course, for its trend on the course report. */
+    public const TABLE_COURSE = 'local_chronifycompliance_cscore';
     /** @var string Pack name used for the overall score in snapshots. */
     public const OVERALL = 'overall';
 
@@ -186,6 +188,76 @@ class health_score {
     }
 
     /**
+     * Score of a group of packs (a section of the side menu): the packs' scores weighted as in the overall score.
+     *
+     * @param string[] $packs Packs of the section.
+     * @return stdClass With 'score' (int|null), 'status', 'packs' (the section's packs, see site()), 'critical'
+     *                  (open critical findings) and 'points' (check id => points of this score, largest first).
+     */
+    public static function section(array $packs): stdClass {
+        $site = self::site();
+        $all = self::$lastpoints;
+        $present = array_intersect_key($site->packs, array_flip($packs));
+        $weights = 0;
+        $weighted = 0;
+        $critical = 0;
+        foreach ($present as $pack => $result) {
+            $weights += self::WEIGHTS[$pack];
+            $weighted += $result->score * self::WEIGHTS[$pack];
+            $critical += $result->critical;
+        }
+        $score = $weights ? (int) round($weighted / $weights) : null;
+        $allweights = array_sum(array_intersect_key(self::WEIGHTS, $site->packs));
+        $points = [];
+        if ($weights) {
+            $packofcheck = array_map(fn($check) => $check->get_pack(), check_registry::get_checks(null, true));
+            foreach ($all as $checkid => $lost) {
+                if (isset($present[$packofcheck[$checkid] ?? ''])) {
+                    // The overall points of a check, scaled from the weight of all packs to the section's.
+                    $points[$checkid] = $lost * $allweights / $weights;
+                }
+            }
+        }
+        arsort($points);
+        return (object) ['score' => $score, 'status' => self::status($score), 'packs' => $present,
+            'critical' => $critical, 'points' => $points];
+    }
+
+    /**
+     * Stored scores of a group of packs, weighted as in section(), oldest first.
+     *
+     * @param string[] $packs
+     * @param int $weeks How many of the latest snapshots.
+     * @return stdClass[] Objects with timecreated and score.
+     */
+    public static function section_history(array $packs, int $weeks = 12): array {
+        global $DB;
+        [$insql, $params] = $DB->get_in_or_equal($packs, SQL_PARAMS_NAMED);
+        $rows = $DB->get_records_select(
+            self::TABLE,
+            "pack {$insql}",
+            $params,
+            'timecreated DESC',
+            'id, timecreated, pack, score',
+            0,
+            $weeks * count($packs)
+        );
+        $snapshots = [];
+        foreach ($rows as $row) {
+            $time = (int) $row->timecreated;
+            $snapshots[$time] ??= ['weighted' => 0, 'weights' => 0];
+            $snapshots[$time]['weighted'] += (int) $row->score * self::WEIGHTS[$row->pack];
+            $snapshots[$time]['weights'] += self::WEIGHTS[$row->pack];
+        }
+        ksort($snapshots);
+        $history = [];
+        foreach ($snapshots as $time => $sum) {
+            $history[] = (object) ['timecreated' => $time, 'score' => (int) round($sum['weighted'] / $sum['weights'])];
+        }
+        return array_slice($history, -$weeks);
+    }
+
+    /**
      * The latest stored overall score from at least six days ago, for "change since last week".
      *
      * @param int|null $now
@@ -249,6 +321,65 @@ class health_score {
     }
 
     /**
+     * Store this week's score of every course that has been checked, for the trend on the course report.
+     *
+     * @param int|null $time
+     * @return int Courses stored.
+     */
+    public static function course_snapshot(?int $time = null): int {
+        global $DB;
+        $time = $time ?? time();
+        $courseids = $DB->get_fieldset_select(
+            'local_chronifycompliance_audit',
+            'courseid',
+            'courseid <> :site AND timeaudited > 0 AND EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)',
+            ['site' => SITEID]
+        );
+        $rows = [];
+        foreach ($courseids as $courseid) {
+            $score = self::course((int) $courseid);
+            if ($score->overall === null) {
+                continue;
+            }
+            $counts = ['critical' => 0, 'warning' => 0, 'info' => 0];
+            foreach ($score->packs as $result) {
+                foreach ($counts as $key => $value) {
+                    $counts[$key] = $value + $result->{$key};
+                }
+            }
+            $rows[] = ['courseid' => (int) $courseid, 'timecreated' => $time, 'score' => $score->overall] + $counts;
+            if (count($rows) >= 500) {
+                $DB->insert_records(self::TABLE_COURSE, $rows);
+                $rows = [];
+            }
+        }
+        if ($rows) {
+            $DB->insert_records(self::TABLE_COURSE, $rows);
+        }
+        return count($courseids);
+    }
+
+    /**
+     * Weekly scores of one course, oldest first.
+     *
+     * @param int $courseid
+     * @param int $weeks How many of the latest snapshots.
+     * @return stdClass[] Objects with timecreated, score, critical and warning.
+     */
+    public static function course_history(int $courseid, int $weeks = 13): array {
+        global $DB;
+        $rows = $DB->get_records(
+            self::TABLE_COURSE,
+            ['courseid' => $courseid],
+            'timecreated DESC',
+            'id, timecreated, score, critical, warning',
+            0,
+            $weeks
+        );
+        return array_reverse(array_values($rows));
+    }
+
+    /**
      * Stored scores of a pack (or the overall score), oldest first.
      *
      * @param string $pack A pack, or OVERALL.
@@ -269,10 +400,20 @@ class health_score {
     public static function delete_old(): int {
         global $DB;
         $before = time() - 2 * YEARSECS;
-        $count = $DB->count_records_select(self::TABLE, 'timecreated < :before', ['before' => $before]);
-        if ($count) {
-            $DB->delete_records_select(self::TABLE, 'timecreated < :before', ['before' => $before]);
+        $count = 0;
+        foreach ([self::TABLE, self::TABLE_COURSE] as $table) {
+            $old = $DB->count_records_select($table, 'timecreated < :before', ['before' => $before]);
+            if ($old) {
+                $DB->delete_records_select($table, 'timecreated < :before', ['before' => $before]);
+            }
+            $count += $old;
         }
+        // Courses that no longer exist.
+        $count += $DB->count_records_select(
+            self::TABLE_COURSE,
+            'NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)'
+        );
+        $DB->delete_records_select(self::TABLE_COURSE, 'NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)');
         return $count;
     }
 }

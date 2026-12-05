@@ -1,0 +1,220 @@
+{
+ "board": "RepAccessibility",
+ "tag": "COURSES",
+ "name": "Accessibility",
+ "headline": "1,032 accessibility errors in 48 courses",
+ "description": "Results of the Accessibility toolkit (Brickfield) that ships with Moodle&#8482;: errors in course content, by kind and by course.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Courses checked",
+   "value": "126",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Courses with errors",
+   "value": "48",
+   "sub": "38% OF CHECKED",
+   "tone": "warn"
+  },
+  {
+   "label": "Errors",
+   "value": "1,032",
+   "sub": "&#9660; DOWN 6% SINCE LAST WEEK",
+   "tone": "ok"
+  },
+  {
+   "label": "Activities that fail",
+   "value": "14%",
+   "sub": "OF 3,940 ACTIVITIES",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Errors by kind",
+     "sub": "Every checked course",
+     "note": "Most image errors are pictures with no description",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Image",
+        412,
+        "412",
+        "crit"
+       ],
+       [
+        "Link",
+        236,
+        "236",
+        "warn"
+       ],
+       [
+        "Text",
+        160,
+        "160",
+        "ink"
+       ],
+       [
+        "Table",
+        98,
+        "98",
+        "ink"
+       ],
+       [
+        "Layout",
+        64,
+        "64",
+        "ink"
+       ],
+       [
+        "Media",
+        40,
+        "40",
+        "ink"
+       ],
+       [
+        "Form",
+        22,
+        "22",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Courses with the most errors",
+     "sub": "Errors found in the course content",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Leadership Foundations",
+        142,
+        "142",
+        "crit"
+       ],
+       [
+        "Excel for Analysts",
+        98,
+        "98",
+        "ink"
+       ],
+       [
+        "Safeguarding 2026",
+        61,
+        "61",
+        "ink"
+       ],
+       [
+        "Fire safety refresher",
+        24,
+        "24",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Activity types that fail most",
+     "sub": "Share of activities with at least one error",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Page",
+        31,
+        "31%",
+        "warn"
+       ],
+       [
+        "Book",
+        24,
+        "24%",
+        "ink"
+       ],
+       [
+        "Label",
+        18,
+        "18%",
+        "ink"
+       ],
+       [
+        "Forum",
+        6,
+        "6%",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Checked ",
+   "Activities ",
+   "Failing ",
+   "Errors ",
+   "Most common"
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "2 Dec 2026",
+    "64",
+    "21",
+    "142",
+    "Image"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "2 Dec 2026",
+    "48",
+    "12",
+    "98",
+    "Table"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "1 Dec 2026",
+    "72",
+    "9",
+    "61",
+    "Link"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Fire safety refresher</a>",
+    "28 Nov 2026",
+    "18",
+    "3",
+    "24",
+    "Image"
+   ]
+  ],
+  "sortcol": 4
+ }
+}
