@@ -1,0 +1,68 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_message
+
+    Course report: a prepared message in a panel over the page. Who gets it, the text to read and change, a copy to
+    managers and how it is sent. Nothing is sent until Send is pressed.
+
+    Example context (json):
+    {
+        "kind": "overdue", "courseid": 5, "tab": "learners", "status": "overdue", "teacherid": 0, "sesskey": "abc",
+        "actionurl": "#", "title": "Remind 9 overdue learners", "intro": "A reminder to the 9 overdue learners.",
+        "to": "9 people: Maria Lopez, James Okafor and 7 more", "changeurl": "#", "text": "Hi {firstname},",
+        "managers": "Also send a copy to their managers (profile field Manager)", "hasrecipients": true,
+        "send": "Send to 9 people", "cancelurl": "#", "toteachers": false,
+        "how": "Sent through Moodle messaging from your account."
+    }
+}}
+<div class="lcc-cr-msgback" data-region="course-message">
+    <div class="lcc-cr-msg" role="dialog" aria-modal="true" aria-labelledby="lcc-cr-msgtitle">
+    <form class="lcc-cr-msgform" method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="sendmessage">
+        <input type="hidden" name="id" value="{{courseid}}">
+        <input type="hidden" name="kind" value="{{kind}}">
+        <input type="hidden" name="teacher" value="{{teacherid}}">
+        <input type="hidden" name="return" value="{{tab}}">
+        <input type="hidden" name="f" value="{{status}}">
+        <div class="lcc-cr-msghead">
+            <a class="lcc-cr-msgclose" href="{{cancelurl}}" aria-label="{{#str}}coursereport:msg:close, local_chronifycompliance{{/str}}">&times;</a>
+            <div class="lcc-dmono lcc-cr-msgkicker">{{#str}}coursereport:msg:kicker, local_chronifycompliance{{/str}}</div>
+            <h2 id="lcc-cr-msgtitle">{{title}}</h2>
+        </div>
+        <div class="lcc-cr-msgbody">
+            <p>{{intro}}</p>
+            <div class="lcc-cr-msgfield">{{#str}}coursereport:msg:to, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{to}}</span><span class="lcc-cr-msghint"><a href="{{changeurl}}">{{#str}}coursereport:msg:change, local_chronifycompliance{{/str}}</a></span></div>
+            <label class="lcc-cr-msgfield" for="lcc-cr-msgtext">{{#str}}coursereport:msg:message, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{#str}}coursereport:msg:edit, local_chronifycompliance{{/str}}</span></label>
+            <div class="lcc-cr-msgtextwrap">
+                <div class="lcc-dmono lcc-cr-msgboxlabel">{{#toteachers}}{{#str}}coursereport:msg:boxlabelteacher, local_chronifycompliance{{/str}}{{/toteachers}}{{^toteachers}}{{#str}}coursereport:msg:boxlabel, local_chronifycompliance{{/str}}{{/toteachers}}</div>
+                <textarea id="lcc-cr-msgtext" name="text" rows="10" maxlength="5000">{{text}}</textarea>
+            </div>
+            {{#managers}}<label class="lcc-cr-msgcheck"><input type="checkbox" name="managers" value="1"><span>{{managers}}</span></label>{{/managers}}
+            <div class="lcc-cr-msghow"><span class="lcc-dmono">{{#str}}coursereport:msg:how, local_chronifycompliance{{/str}}</span><br>{{how}}</div>
+        </div>
+        <div class="lcc-cr-msgfoot">
+            {{#hasrecipients}}<button type="submit" class="lcc-dbtn lcc-dbtn-ink">{{send}}</button>{{/hasrecipients}}
+            {{^hasrecipients}}<span class="lcc-cr-msghint">{{#str}}coursereport:msg:nobody, local_chronifycompliance{{/str}}</span>{{/hasrecipients}}
+            <button type="button" class="lcc-dbtn" data-action="copytoclipboard" data-clipboard-target="#lcc-cr-msgtext"
+                data-clipboard-success-message="{{#str}}learner:copied, local_chronifycompliance{{/str}}">{{#str}}coursereport:msg:copytext, local_chronifycompliance{{/str}}</button>
+            <a class="lcc-cr-msgcancel" href="{{cancelurl}}">{{#str}}coursereport:msg:cancel, local_chronifycompliance{{/str}}</a>
+        </div>
+    </form>
+    </div>
+</div>

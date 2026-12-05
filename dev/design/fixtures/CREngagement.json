@@ -1,0 +1,380 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Fire safety refresher",
+        "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+        "status": {
+            "status": "running",
+            "label": "Running"
+        },
+        "who": [
+            "212 learners",
+            "2 teachers: Tom Becker, Ana Ruiz",
+            "Last edited 28 Nov by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Health and safety"
+            },
+            {
+                "label": "Format",
+                "value": "Self paced"
+            },
+            {
+                "label": "Started",
+                "value": "3 Nov 2026"
+            },
+            {
+                "label": "Due",
+                "value": "31 Jan 2027"
+            },
+            {
+                "label": "Renews",
+                "value": "Every year"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": 9
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": true,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": false,
+                "count": 2
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": false,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": null,
+        "summary": null,
+        "engagement": {
+            "numbers": [
+                {
+                    "label": "Active learners, 7 days",
+                    "value": "64",
+                    "sub": "30% of enrolled",
+                    "tone": "info"
+                },
+                {
+                    "label": "Forum posts, 90 days",
+                    "value": "87",
+                    "sub": "6 unanswered",
+                    "tone": "warn"
+                },
+                {
+                    "label": "H5P attempts",
+                    "value": "402",
+                    "sub": "",
+                    "tone": "info"
+                },
+                {
+                    "label": "Feedback responses",
+                    "value": "71",
+                    "sub": "Average 3.8 of 5",
+                    "tone": "info"
+                },
+                {
+                    "label": "Badges issued",
+                    "value": "144",
+                    "sub": "",
+                    "tone": "info"
+                }
+            ],
+            "numbercount": 5,
+            "weekly": {
+                "title": "Active learners per week",
+                "sub": "Last 13 weeks",
+                "chart": {
+                    "columns": {
+                        "height": 150,
+                        "cols": [
+                            {
+                                "label": "SEP",
+                                "raw": 0,
+                                "display": "0",
+                                "bar": 0,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 0,
+                                "display": "0",
+                                "bar": 0,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 0,
+                                "display": "0",
+                                "bar": 0,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 0,
+                                "display": "0",
+                                "bar": 0,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "OCT",
+                                "raw": 0,
+                                "display": "0",
+                                "bar": 0,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 82,
+                                "display": "82",
+                                "bar": 88,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "NOV",
+                                "raw": 118,
+                                "display": "118",
+                                "bar": 126,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 96,
+                                "display": "96",
+                                "bar": 103,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 88,
+                                "display": "88",
+                                "bar": 94,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 71,
+                                "display": "71",
+                                "bar": 76,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "DEC",
+                                "raw": 66,
+                                "display": "66",
+                                "bar": 70,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "",
+                                "raw": 70,
+                                "display": "70",
+                                "bar": 75,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "NOW",
+                                "raw": 64,
+                                "display": "64",
+                                "bar": 68,
+                                "tone": "ink"
+                            }
+                        ],
+                        "marker": null
+                    }
+                },
+                "note": "Down for 4 weeks in a row since 17 Nov."
+            },
+            "feedback": {
+                "title": "Feedback",
+                "sub": "71 responses, counts only",
+                "chart": {
+                    "stack": {
+                        "rows": [
+                            {
+                                "label": "The course was clear",
+                                "segments": [
+                                    {
+                                        "width": 43.66,
+                                        "tone": "ink",
+                                        "name": "Very good (5)"
+                                    },
+                                    {
+                                        "width": 33.8,
+                                        "tone": "accent",
+                                        "name": "Good (4)"
+                                    },
+                                    {
+                                        "width": 15.49,
+                                        "tone": "pale",
+                                        "name": "Fair (3)"
+                                    },
+                                    {
+                                        "width": 7.04,
+                                        "tone": "crit",
+                                        "name": "Poor (1 to 2)"
+                                    }
+                                ],
+                                "share": "44%"
+                            },
+                            {
+                                "label": "Module 3 worked well",
+                                "segments": [
+                                    {
+                                        "width": 12.68,
+                                        "tone": "ink",
+                                        "name": "Very good (5)"
+                                    },
+                                    {
+                                        "width": 19.72,
+                                        "tone": "accent",
+                                        "name": "Good (4)"
+                                    },
+                                    {
+                                        "width": 32.39,
+                                        "tone": "pale",
+                                        "name": "Fair (3)"
+                                    },
+                                    {
+                                        "width": 35.21,
+                                        "tone": "crit",
+                                        "name": "Poor (1 to 2)"
+                                    }
+                                ],
+                                "share": "13%"
+                            },
+                            {
+                                "label": "I can use this at work",
+                                "segments": [
+                                    {
+                                        "width": 53.52,
+                                        "tone": "ink",
+                                        "name": "Very good (5)"
+                                    },
+                                    {
+                                        "width": 30.99,
+                                        "tone": "accent",
+                                        "name": "Good (4)"
+                                    },
+                                    {
+                                        "width": 11.27,
+                                        "tone": "pale",
+                                        "name": "Fair (3)"
+                                    },
+                                    {
+                                        "width": 4.23,
+                                        "tone": "crit",
+                                        "name": "Poor (1 to 2)"
+                                    }
+                                ],
+                                "share": "54%"
+                            }
+                        ],
+                        "legend": [
+                            {
+                                "name": "Very good (5)",
+                                "tone": "ink"
+                            },
+                            {
+                                "name": "Good (4)",
+                                "tone": "accent"
+                            },
+                            {
+                                "name": "Fair (3)",
+                                "tone": "pale"
+                            },
+                            {
+                                "name": "Poor (1 to 2)",
+                                "tone": "crit"
+                            }
+                        ]
+                    }
+                },
+                "note": "Feedback stores no user ids."
+            },
+            "unanswered": [
+                {
+                    "name": "Is the module 3 video broken?",
+                    "url": "#",
+                    "forum": "Questions for the tutor",
+                    "by": "Priya Shah",
+                    "waiting": "6 days"
+                },
+                {
+                    "name": "Can I redo the Module 2 check?",
+                    "url": "#",
+                    "forum": "Questions for the tutor",
+                    "by": "Leo Martin",
+                    "waiting": "4 days"
+                },
+                {
+                    "name": "Upload fails on my phone",
+                    "url": "#",
+                    "forum": "Questions for the tutor",
+                    "by": "James Okafor",
+                    "waiting": "3 days"
+                }
+            ],
+            "hasunanswered": true,
+            "unansweredfoot": "6 unanswered. Showing 3."
+        }
+    }
+}

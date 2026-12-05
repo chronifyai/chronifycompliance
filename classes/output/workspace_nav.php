@@ -20,7 +20,7 @@ use moodle_url;
 use renderer_base;
 
 /**
- * Top navigation of the admin pages: Dashboard, Completion, Security and Compliance, Reports, Data and refresh.
+ * Top navigation of the admin pages: Dashboard, Completion, Security and Compliance, Reports, Notifications, Data processing.
  *
  * Lists only the pages that exist in this version, so the bar grows as workspaces are added.
  *
@@ -35,7 +35,9 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
         'completion' => 'completion.php',
         'security' => 'security.php',
         'reports' => 'reports.php',
+        'notifications' => 'notifications.php',
         'data' => 'data.php',
+        'help' => 'help.php',
     ];
 
     /**

@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_health
+
+    Course report, Health tab: the weekly health trend, the latest scan and the problems found, with what to do.
+
+    Example context (json):
+    {
+        "trend": null, "now": null,
+        "problems": [{"name": "SCORM package does not report completion", "where": "Module 3", "severity": "critical",
+            "severitylabel": "Critical", "url": "#", "action": "Fix it for me", "primary": true}],
+        "hasproblems": true, "problemcount": "2 critical, 4 warnings", "foot": "From the latest scan.", "note": ""
+    }
+}}
+<div class="lcc-cr-two lcc-cr-two-wide">
+    {{#trend}}{{> local_chronifycompliance/design_card }}{{/trend}}
+    {{#now}}{{> local_chronifycompliance/design_card }}{{/now}}
+</div>
+<section class="lcc-lr-section" data-region="course-problems">
+    <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:he:problems, local_chronifycompliance{{/str}}</h2><span>{{problemcount}}</span></div>
+    <div class="lcc-dtable lcc-lr-table lcc-cr-table" tabindex="0">
+        {{#hasproblems}}
+            <table>
+                <thead><tr>
+                    <th scope="col">{{#str}}coursereport:he:col:problem, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:he:col:where, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:he:col:severity, local_chronifycompliance{{/str}}</th>
+                    <th scope="col"><span class="sr-only">{{#str}}coursereport:he:col:action, local_chronifycompliance{{/str}}</span></th>
+                </tr></thead>
+                <tbody>{{#problems}}<tr>
+                    <td><b>{{name}}</b></td><td>{{where}}</td>
+                    <td class="is-right"><span class="lcc-dmono lcc-cr-sev" data-severity="{{severity}}">{{severitylabel}}</span></td>
+                    <td><a class="lcc-dbtn{{#primary}} lcc-dbtn-ink{{/primary}} lcc-cr-rowbtn" href="{{url}}">{{action}}</a></td>
+                </tr>{{/problems}}</tbody>
+            </table>
+        {{/hasproblems}}
+        {{^hasproblems}}<p class="lcc-lr-empty">{{#str}}coursereport:he:none, local_chronifycompliance{{/str}}</p>{{/hasproblems}}
+        <div class="lcc-cr-tablefoot">{{{foot}}}</div>
+    </div>
+</section>
+{{#note}}<p class="lcc-cr-note">{{note}}</p>{{/note}}

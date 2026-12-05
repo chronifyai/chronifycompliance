@@ -121,15 +121,35 @@ final class report_framework_test extends \advanced_testcase {
         $headlines = $report->get_headlines($week);
         $this->assertSame('13', $headlines[0]['value'], 'Average of 5, 5, 5, 10, 20, 30: the period before today');
         $this->assertSame('6', $headlines[1]['value'], 'Distinct users in the last 7 days, today included');
+        $this->assertSame('Up 150% on the period before', $headlines[0]['change'], '12.5 a day against 5 the week before');
+        $this->assertSame('down', $headlines[1]['direction'], '6 people against 7 the week before');
+        $this->assertSame(
+            '30 people used the site on ' . userdate(time() - DAYSECS, '%A, %d %B'),
+            $report->get_headline($week)
+        );
+        $trend = $report->get_trend($week);
+        $this->assertCount(6, $trend['days'], 'Days from 6 days ago to yesterday');
+        $drawn = report_view::trend($trend);
+        $this->assertSame(0.0, $drawn['grid'][2]['y'], 'The top grid line is the rounded maximum, 30');
+        $this->assertSame('10', $drawn['grid'][0]['label']);
+        $this->assertSame('', $drawn['grid'][2]['label'], 'No label on the top line');
+        $this->assertCount(6, $drawn['rows']);
+        $this->assertStringEndsWith('1000,0', $drawn['points'], 'The last day is the highest');
         $chart = $report->get_chart($week);
         $this->assertCount(6, $chart->get_labels(), 'Days from 6 days ago to yesterday');
 
         $data = (new report_view('activeusers', $week))->export_for_template($PAGE->get_renderer('core'));
         $this->assertTrue($data['ready']);
         $this->assertSame('Active users', $data['name']);
-        $this->assertTrue($data['reports'][0]['active']);
+        $active = array_values(array_filter($data['reports'], fn($r) => $r['active']));
+        $this->assertSame('Active users', $active[0]['name']);
         $this->assertStringContainsString('Failed logins', $data['table']);
-        $this->assertNotEmpty($data['chart']);
+        $this->assertNotEmpty($data['trend'], 'Active users draws its own trend chart');
+        $this->assertNull($data['chart']);
+        $this->assertStringStartsWith('30 people', $data['headline']);
+        $this->assertCount(3, $data['exports']);
+        $this->assertStringContainsString('reportbuilder/download.php', $data['exports'][0]['url']);
+        $this->assertStringContainsString('download=csv', $data['exports'][0]['url']);
 
         $table = system_report_factory::create(
             report_table::class,

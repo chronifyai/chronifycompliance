@@ -1,0 +1,809 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "time": {
+   "note": "Active time, measured since 1 Dec 2026. Earlier days are estimated from clicks and marked est. Hidden when time tracking is off.",
+   "numbers": [
+    {
+     "label": "Time on site, 30 days",
+     "value": "7.6 h",
+     "sub": "Measured",
+     "tone": "info"
+    },
+    {
+     "label": "Learning",
+     "value": "3.4 h",
+     "sub": "4 courses",
+     "tone": "info"
+    },
+    {
+     "label": "Teaching",
+     "value": "4.2 h",
+     "sub": "2 courses",
+     "tone": "info"
+    },
+    {
+     "label": "Active days, 30 days",
+     "value": "12",
+     "sub": "",
+     "tone": "info"
+    }
+   ],
+   "row1": [
+    {
+     "title": "Active days",
+     "sub": "41 of the last 90 days",
+     "note": "A darker square is more active time that day.",
+     "chart": {
+      "calendar": {
+       "weeks": [
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 3,
+           "title": ""
+          },
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 4,
+           "title": ""
+          },
+          {
+           "level": 4,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 2,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 4,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 1,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 3,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        },
+        {
+         "days": [
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 3,
+           "title": ""
+          },
+          {
+           "level": 4,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 4,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          },
+          {
+           "level": 0,
+           "title": ""
+          }
+         ]
+        }
+       ],
+       "daylabels": [
+        "MON",
+        "",
+        "WED",
+        "",
+        "FRI",
+        "",
+        ""
+       ],
+       "months": [
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+       ],
+       "less": "Less",
+       "more": "More"
+      }
+     }
+    },
+    {
+     "title": "Time per course",
+     "sub": "Last 90 days",
+     "note": "Black: teaching. Green: learning. Amber: slow against the usual time.",
+     "chart": {
+      "hbars": {
+       "labelwidth": 170,
+       "rows": [
+        {
+         "label": "Moving and handling",
+         "raw": 11.2,
+         "width": 100.0,
+         "display": "11.2 h",
+         "tone": "ink"
+        },
+        {
+         "label": "Dementia awareness",
+         "raw": 6.4,
+         "width": 57.1,
+         "display": "6.4 h",
+         "tone": "ink"
+        },
+        {
+         "label": "Fire safety refresher",
+         "raw": 4.9,
+         "width": 43.8,
+         "display": "4.9 h",
+         "tone": "warn"
+        },
+        {
+         "label": "New Starter Induction",
+         "raw": 3.2,
+         "width": 28.6,
+         "display": "3.2 h",
+         "tone": "accent"
+        },
+        {
+         "label": "Safeguarding 2026",
+         "raw": 2.1,
+         "width": 18.8,
+         "display": "2.1 h",
+         "tone": "accent"
+        },
+        {
+         "label": "Data protection basics",
+         "raw": 0.2,
+         "width": 1.8,
+         "display": "0.2 h",
+         "tone": "accent"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "row2": [
+    {
+     "title": "Active time per week",
+     "sub": "Last 13 weeks",
+     "note": "",
+     "chart": {
+      "line": {
+       "height": 170,
+       "width": 1000,
+       "values": [
+        1.2,
+        2.4,
+        1.8,
+        3.1,
+        2.2,
+        0.6,
+        1.9,
+        2.8,
+        3.4,
+        2.6,
+        1.1,
+        2.0,
+        1.7
+       ],
+       "points": "0.0,117.8 83.3,65.7 166.7,91.7 250.0,35.2 333.3,74.3 416.7,143.9 500.0,87.4 583.3,48.3 666.7,22.2 750.0,57.0 833.3,122.2 916.7,83.0 1000.0,96.1",
+       "area": "0,170 0.0,117.8 83.3,65.7 166.7,91.7 250.0,35.2 333.3,74.3 416.7,143.9 500.0,87.4 583.3,48.3 666.7,22.2 750.0,57.0 833.3,122.2 916.7,83.0 1000.0,96.1 1000,170",
+       "grid": [
+        {
+         "y": 42.5
+        },
+        {
+         "y": 85.0
+        },
+        {
+         "y": 127.5
+        }
+       ],
+       "lasttop": 96.1,
+       "labels": [
+        {
+         "label": "SEP 08"
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": "SEP 29"
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": "OCT 20"
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": "NOV 10"
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": ""
+        },
+        {
+         "label": "DEC 01"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "title": "When she is active",
+     "sub": "Share of active time by hour, last 90 days",
+     "note": "Mostly mornings, 8 to 10 AM.",
+     "chart": {
+      "columns": {
+       "height": 150,
+       "cols": [
+        {
+         "label": "6",
+         "raw": 0,
+         "display": "0",
+         "bar": 0,
+         "tone": "ink"
+        },
+        {
+         "label": "7",
+         "raw": 2,
+         "display": "2",
+         "bar": 18,
+         "tone": "ink"
+        },
+        {
+         "label": "8",
+         "raw": 9,
+         "display": "9",
+         "bar": 81,
+         "tone": "ink"
+        },
+        {
+         "label": "9",
+         "raw": 14,
+         "display": "14",
+         "bar": 126,
+         "tone": "ink"
+        },
+        {
+         "label": "10",
+         "raw": 11,
+         "display": "11",
+         "bar": 99,
+         "tone": "ink"
+        },
+        {
+         "label": "11",
+         "raw": 6,
+         "display": "6",
+         "bar": 54,
+         "tone": "ink"
+        },
+        {
+         "label": "12",
+         "raw": 4,
+         "display": "4",
+         "bar": 36,
+         "tone": "ink"
+        },
+        {
+         "label": "13",
+         "raw": 8,
+         "display": "8",
+         "bar": 72,
+         "tone": "ink"
+        },
+        {
+         "label": "14",
+         "raw": 12,
+         "display": "12",
+         "bar": 108,
+         "tone": "ink"
+        },
+        {
+         "label": "15",
+         "raw": 7,
+         "display": "7",
+         "bar": 63,
+         "tone": "ink"
+        },
+        {
+         "label": "16",
+         "raw": 3,
+         "display": "3",
+         "bar": 27,
+         "tone": "ink"
+        },
+        {
+         "label": "17",
+         "raw": 1,
+         "display": "1",
+         "bar": 9,
+         "tone": "ink"
+        }
+       ],
+       "marker": null
+      }
+     }
+    }
+   ],
+   "visits": {
+    "title": "Visits",
+    "sub": "Last 30 days",
+    "note": "A visit ends after 30 minutes without activity.",
+    "chart": {
+     "nums": {
+      "count": 3,
+      "numbers": [
+       {
+        "label": "Visits",
+        "value": "14"
+       },
+       {
+        "label": "Median visit",
+        "value": "19 min"
+       },
+       {
+        "label": "Longest",
+        "value": "48 min"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

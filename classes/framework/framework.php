@@ -17,7 +17,7 @@
 namespace local_chronifycompliance\framework;
 
 /**
- * A compliance framework as shipped in data/frameworks: its controls in groups, and who reviewed the mapping.
+ * A compliance framework as shipped in data/frameworks: its controls in groups, and who prepared the mapping.
  *
  * The wording of controls is kept in the JSON file, in English, so each file can be reviewed as one document.
  *
@@ -35,9 +35,11 @@ final class framework {
      * @param string $revision Revision of the mapping file itself, raised on every change.
      * @param string $source Where the official text is published.
      * @param string $scope What part of the framework the plugin checks, shown on every view and export.
-     * @param array $review Who signed off the mapping: reviewer and date (empty until signed off).
+     * @param array $prepared Who prepared the mapping and when: by and date (Y-m-d).
      * @param array $groups Group id => name, in order.
      * @param control[] $controls Control id => control, in order.
+     * @param array $changes Revision => ids of the controls that revision changed.
+     * @param string $clauseprefix Shown before a control id in links to its clause, for example the section sign.
      */
     public function __construct(
         /** @var string Id. */
@@ -52,12 +54,16 @@ final class framework {
         public readonly string $source,
         /** @var string Scope line. */
         public readonly string $scope,
-        /** @var array Reviewer and date. */
-        public readonly array $review,
+        /** @var array Who prepared it and when. */
+        public readonly array $prepared,
         /** @var array Group id => name. */
         public readonly array $groups,
         /** @var control[] Controls by id. */
         public readonly array $controls,
+        /** @var array Revision => changed control ids. */
+        public readonly array $changes = [],
+        /** @var string Prefix of clause labels. */
+        public readonly string $clauseprefix = '',
     ) {
     }
 
@@ -83,6 +89,7 @@ final class framework {
                 $c['rule'] ?? control::RULE_ALL,
                 $c['outside'] ?? '',
                 $c['note'] ?? '',
+                $c['clause'] ?? '',
             );
         }
         return new self(
@@ -92,19 +99,38 @@ final class framework {
             (string) $data['revision'],
             $data['source'] ?? '',
             $data['scope'] ?? '',
-            $data['review'] ?? [],
+            $data['prepared'] ?? [],
             $groups,
-            $controls
+            $controls,
+            array_map(fn($ids) => array_values($ids), $data['changes'] ?? []),
+            (string) ($data['clauseprefix'] ?? '')
         );
     }
 
     /**
-     * Whether a named reviewer has signed off the mapping.
+     * Controls changed by the revisions after one, in file order.
      *
-     * @return bool
+     * @param string $since Revision a site reviewed.
+     * @return string[] Control ids.
      */
-    public function is_reviewed(): bool {
-        return !empty($this->review['reviewer']) && !empty($this->review['date']);
+    public function changed_since(string $since): array {
+        $ids = [];
+        foreach ($this->changes as $revision => $changed) {
+            if ((int) $revision > (int) $since && (int) $revision <= (int) $this->revision) {
+                $ids = array_merge($ids, $changed);
+            }
+        }
+        return array_values(array_intersect(array_keys($this->controls), $ids));
+    }
+
+    /**
+     * When the mapping was prepared, as month and year.
+     *
+     * @return string
+     */
+    public function prepared_month(): string {
+        $time = strtotime(($this->prepared['date'] ?? '') . ' 12:00:00 UTC');
+        return $time ? userdate($time, get_string('strftimemonthyear', 'langconfig'), 'UTC') : '';
     }
 
     /**
