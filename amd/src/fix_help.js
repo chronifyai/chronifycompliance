@@ -336,6 +336,9 @@ class Panel {
             if (box.dataset.steps) {
                 body.push(`   ${box.dataset.steps}`);
             }
+            if (box.dataset.counts) {
+                body.push(`   ${box.dataset.counts}`);
+            }
             body.push('');
         });
         if (form.elements.includesite.checked) {

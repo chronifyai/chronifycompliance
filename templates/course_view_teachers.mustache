@@ -1,0 +1,74 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_teachers
+
+    Course report, Teachers tab: each teacher's grading, forum replies, edits and time, and recent changes to the
+    course from the logs.
+
+    Example context (json):
+    {
+        "rows": [{"name": "Tom Becker", "url": "#", "sub": "Grades assignments", "roles": ["Teacher"], "shade": "warn",
+            "graded": 41, "waiting": 23, "gradedays": "6 days", "replies": 3, "lastedit": "", "time": "3.1 h",
+            "lastaccess": "26 Nov"}], "hasrows": true, "actions": [],
+        "changes": [{"when": "28 Nov", "who": "Ana Ruiz", "change": "Changed Module 3"}], "haschanges": true,
+        "changesnote": "From the logs: course and activity changes only."
+    }
+}}
+<div class="lcc-dtable lcc-lr-table lcc-cr-table lcc-cr-table-wide" tabindex="0" data-region="course-teachers">
+    {{#hasrows}}
+        <table>
+            <thead><tr>
+                <th scope="col">{{#str}}coursereport:te:col:teacher, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}coursereport:te:col:role, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:graded, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:waiting, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:gradetime, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:replies, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:lastedit, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:time, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:te:col:lastaccess, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#rows}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
+                <td><a href="{{url}}" class="lcc-lr-course">{{name}}</a>{{#sub}}<div class="lcc-cr-sub">{{sub}}</div>{{/sub}}</td>
+                <td>{{#roles}}<span class="lcc-cr-role">{{.}}</span> {{/roles}}</td>
+                <td class="is-right">{{graded}}</td><td class="is-right">{{waiting}}</td><td class="is-right">{{gradedays}}</td>
+                <td class="is-right">{{replies}}</td><td class="is-right">{{lastedit}}</td><td class="is-right">{{time}}</td>
+                <td class="is-right">{{lastaccess}}</td>
+            </tr>{{/rows}}</tbody>
+        </table>
+    {{/hasrows}}
+    {{^hasrows}}<p class="lcc-lr-empty">{{#str}}coursereport:te:none, local_chronifycompliance{{/str}}</p>{{/hasrows}}
+</div>
+{{#actions.0}}<div class="lcc-cr-actions">{{#actions}}<a class="lcc-dbtn" href="{{url}}">{{label}}</a>{{/actions}}</div>{{/actions.0}}
+<section class="lcc-lr-section" data-region="course-changes">
+    <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:te:changes, local_chronifycompliance{{/str}}</h2><span>{{#str}}coursereport:te:changessub, local_chronifycompliance{{/str}}</span></div>
+    <div class="lcc-dtable lcc-lr-table lcc-cr-table lcc-cr-table-narrow" tabindex="0">
+        {{#haschanges}}
+            <table>
+                <thead><tr>
+                    <th scope="col">{{#str}}coursereport:te:col:when, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:te:col:who, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:te:col:change, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#changes}}<tr><td class="lcc-cr-when">{{when}}</td><td>{{who}}</td><td>{{change}}</td></tr>{{/changes}}</tbody>
+            </table>
+        {{/haschanges}}
+        {{^haschanges}}<p class="lcc-lr-empty">{{#str}}coursereport:te:nochanges, local_chronifycompliance{{/str}}</p>{{/haschanges}}
+        <div class="lcc-dtable-foot">{{changesnote}}</div>
+    </div>
+</section>

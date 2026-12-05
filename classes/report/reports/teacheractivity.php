@@ -343,7 +343,7 @@ class teacheractivity extends designed_report {
                         'lastname' => $row->tlastname]) : ''],
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'lastaccess', 'title' => $title('lastaccess'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.lastaccess', 'format' => fn($v) => self::days_ago((int) $v)],
                 ['name' => 'days', 'title' => $title('days'), 'type' => self::INT,

@@ -1,0 +1,178 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Safeguarding 2027",
+        "headline": "Safeguarding 2027 starts in 12 days. 3 things need fixing before then.",
+        "status": {
+            "status": "notstarted",
+            "label": "Starts 16 Dec"
+        },
+        "who": [
+            "86 learners enrolled",
+            "No teacher yet",
+            "Last edited 1 Dec by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Care"
+            },
+            {
+                "label": "Format",
+                "value": "Cohort"
+            },
+            {
+                "label": "Starts",
+                "value": "16 Dec 2026"
+            },
+            {
+                "label": "Ends",
+                "value": "31 Jan 2027"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": true,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": false,
+                "count": 3
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": false,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": null,
+        "summary": null,
+        "launch": {
+            "days": 12,
+            "summary": "days to start, 3 items not ready",
+            "ready": false,
+            "readylabel": "Not ready",
+            "items": [
+                {
+                    "state": "notready",
+                    "statelabel": "Not ready",
+                    "text": "No teacher is enrolled",
+                    "why": "Learners will have nobody to ask and nothing gets graded.",
+                    "url": "#",
+                    "action": "Show me how"
+                },
+                {
+                    "state": "notready",
+                    "statelabel": "Not ready",
+                    "text": "Due date is after the course end date",
+                    "why": "Reflection log is due 20 Feb, the course ends 31 Jan.",
+                    "url": "#",
+                    "action": "Preview fix"
+                },
+                {
+                    "state": "notready",
+                    "statelabel": "Not ready",
+                    "text": "Section 4 is empty",
+                    "why": "Learners will see an empty section.",
+                    "url": "#",
+                    "action": "Show me how"
+                },
+                {
+                    "state": "check",
+                    "statelabel": "Check",
+                    "text": "Self enrolment closes before the start date",
+                    "why": "Closes 15 Dec, the course starts 16 Dec. Check this is intended.",
+                    "url": "",
+                    "action": ""
+                },
+                {
+                    "state": "ready",
+                    "statelabel": "Ready",
+                    "text": "Dates are set",
+                    "why": "Starts 16 Dec 2026, ends 31 Jan 2027.",
+                    "url": "",
+                    "action": ""
+                },
+                {
+                    "state": "ready",
+                    "statelabel": "Ready",
+                    "text": "Completion can be reached",
+                    "why": "6 conditions, all can be met.",
+                    "url": "",
+                    "action": ""
+                },
+                {
+                    "state": "ready",
+                    "statelabel": "Ready",
+                    "text": "Links and SCORM packages work",
+                    "why": "14 links, 1 package.",
+                    "url": "",
+                    "action": ""
+                },
+                {
+                    "state": "ready",
+                    "statelabel": "Ready",
+                    "text": "No blocking accessibility issues",
+                    "why": "From the Accessibility toolkit.",
+                    "url": "",
+                    "action": ""
+                }
+            ],
+            "note": "Shown for courses that start within 30 days. These are the seven ready checks in the Completion pack plus enrolment, teacher and section checks. After the start, readiness moves to Health."
+        }
+    }
+}

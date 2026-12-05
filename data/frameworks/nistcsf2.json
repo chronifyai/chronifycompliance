@@ -6,10 +6,15 @@
     "revision": "3",
     "source": "https://www.nist.gov/cyberframework",
     "scope": "Moodle™ controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are outside Moodle™, are not listed here and need your own evidence.",
-    "review": {
-        "reviewer": "",
-        "date": "",
-        "note": "Drafted from the CSF 2.0 Core (NIST CSWP 29, February 2024). Awaiting sign off."
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "changes": {
+        "3": [
+            "PR.AA-05",
+            "PR.DS-11"
+        ]
     },
     "groups": [
         {
@@ -334,7 +339,8 @@
                 "availableupdates"
             ],
             "rule": "all",
-            "note": "The Moodle™ part: PHP and database versions are still supported, plugins are ready for the next upgrade, and updates are applied."
+            "note": "The Moodle™ part: PHP and database versions are still supported, plugins are ready for the next upgrade, and updates are applied.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "ID.RA-01",
@@ -346,7 +352,8 @@
                 "coresecurity"
             ],
             "rule": "all",
-            "note": "Known Moodle™ security issues for the installed version, available updates, and Moodle™'s own security checks. Hosting, network and other systems need their own scans."
+            "note": "Known Moodle™ security issues for the installed version, available updates, and Moodle™'s own security checks. Hosting, network and other systems need their own scans.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "ID.RA-02",
@@ -436,7 +443,8 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Administrator accounts nobody uses, web service tokens with too much access or no expiry, and open self registration."
+            "note": "Administrator accounts nobody uses, web service tokens with too much access or no expiry, and open self registration.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-02",
@@ -446,7 +454,8 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Self registration without email domains or reCAPTCHA lets anyone create an account. How identities are proofed elsewhere needs your own evidence."
+            "note": "Self registration without email domains or reCAPTCHA lets anyone create an account. How identities are proofed elsewhere needs your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-03",
@@ -459,7 +468,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest log in, and session timeout."
+            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest log in, and session timeout.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-04",
@@ -469,7 +479,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Session cookies are protected (HttpOnly). Single sign on providers need their own evidence."
+            "note": "Session cookies are protected (HttpOnly). Single sign on providers need their own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-05",
@@ -483,7 +494,8 @@
                 "wstokens"
             ],
             "rule": "all",
-            "note": "Risky capabilities given to everyone, guest access to courses, web services on without need, and over privileged tokens. Reviewing who has which role stays with you."
+            "note": "Risky capabilities given to everyone, guest access to courses, web services on without need, and over privileged tokens. Reviewing who has which role stays with you.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-06",
@@ -511,7 +523,8 @@
                 "exposedfiles"
             ],
             "rule": "all",
-            "note": "The data folder is outside the web folder and no copies of config.php can be downloaded. Disk and database encryption are set up on the server."
+            "note": "The data folder is outside the web folder and no copies of config.php can be downloaded. Disk and database encryption are set up on the server.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-02",
@@ -522,7 +535,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Moodle™'s own security checks (including HTTPS related settings) and session cookie settings. TLS on the server needs its own evidence."
+            "note": "Moodle™'s own security checks (including HTTPS related settings) and session cookie settings. TLS on the server needs its own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-10",
@@ -532,7 +546,8 @@
                 "debugdisplay"
             ],
             "rule": "all",
-            "note": "Debug messages, which can show paths and data, are not shown to users."
+            "note": "Debug messages, which can show paths and data, are not shown to users.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-11",
@@ -542,7 +557,8 @@
                 "backupstatus"
             ],
             "rule": "all",
-            "note": "Moodle™ automated course backups are on and the last runs succeeded. While they are off this is Not met, even if you back up another way: then the server, database and data folder backups, and restore tests, are your own evidence."
+            "note": "Moodle™ automated course backups are on and the last runs succeeded. While they are off this is Not met, even if you back up another way: then the server, database and data folder backups, and restore tests, are your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-01",
@@ -555,7 +571,8 @@
                 "webservices"
             ],
             "rule": "all",
-            "note": "Security related settings: Moodle™'s own security checks, debug display, session cookies and web services."
+            "note": "Security related settings: Moodle™'s own security checks, debug display, session cookies and web services.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-02",
@@ -568,7 +585,8 @@
                 "upgradeready"
             ],
             "rule": "all",
-            "note": "Moodle™ and plugins are kept up to date and on supported PHP and database versions."
+            "note": "Moodle™ and plugins are kept up to date and on supported PHP and database versions.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-03",
@@ -584,7 +602,8 @@
                 "logging"
             ],
             "rule": "all",
-            "note": "At least one log store is on, so Moodle™ records events. Sending logs to monitoring is set up outside Moodle™."
+            "note": "At least one log store is on, so Moodle™ records events. Sending logs to monitoring is set up outside Moodle™.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-05",
@@ -625,7 +644,8 @@
                 "coreperformance"
             ],
             "rule": "all",
-            "note": "Caching and Moodle™'s own performance checks. Server sizing and load testing need your own evidence."
+            "note": "Caching and Moodle™'s own performance checks. Server sizing and load testing need your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "DE.CM-01",
@@ -661,7 +681,8 @@
                 "coreperformance"
             ],
             "rule": "all",
-            "note": "Cron runs, scheduled tasks do not keep failing, and Moodle™'s own status checks pass."
+            "note": "Cron runs, scheduled tasks do not keep failing, and Moodle™'s own status checks pass.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "DE.AE-02",
