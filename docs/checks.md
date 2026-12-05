@@ -65,7 +65,7 @@ A completion condition refers to an activity that was deleted, is being deleted,
 
 ### Course readiness
 
-Seven checks look at courses that start within the next 30 days, the same items as the Course readiness report. Courses that already started, or start later, are not checked. Broken links come from the link check and are shown only in the report.
+Nine checks look at courses that start within the next 30 days. The first seven are the same items as the Course readiness report; the last two (self enrolment and due dates) show in the course report's Ready to launch. Courses that already started, or start later, are not checked. Broken links come from the link check and are shown only in the report.
 
 ### No teacher in a course starting soon (`readyteacher`) · Warning
 Nobody has a teacher role (editing teacher or non-editing teacher) in the course. **Fix:** enrol a teacher.
@@ -87,6 +87,12 @@ A section after the first has nothing in it. **Fix:** add content or delete the 
 
 ### Completion off in a course starting soon (`readycompletion`) · Info
 Completion tracking is off and no activity tracks completion. When activities do track completion, *Completion tracking off* reports it instead. **Fix:** turn on completion tracking and set the completion conditions.
+
+### Self enrolment misses the start of a course starting soon (`readyenrolment`) · Info
+An enabled self enrolment method closes before the course start date or opens after it. One finding per method. **Fix:** change the method's enrolment dates in *Enrolment methods*, or leave it when it is intended.
+
+### Due date outside the dates of a course starting soon (`readyduedates`) · Warning
+An assignment (due date) or quiz (close date) is due before the course starts or after it ends. One finding per activity. **Fix:** change the activity's due date, or the course dates.
 
 ## Site
 

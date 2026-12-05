@@ -41,7 +41,7 @@ $context = json_decode(file_get_contents($file), true);
     get_string('learnerreport:title', 'local_chronifycompliance')
 );
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports', true, null);
+echo \local_chronifycompliance\local\page::open($context['active'] ?? 'reports', true, null);
 echo $OUTPUT->render_from_template($context['template'] ?? 'local_chronifycompliance/learner_person', $context);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

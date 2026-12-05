@@ -1,0 +1,120 @@
+{
+ "template": "local_chronifycompliance/notifications_log",
+ "active": "notifications",
+ "kicker": "Notifications · Sent log",
+ "heading": "1,284 sent in 30 days, 17 skipped",
+ "tabs": [
+  {
+   "label": "Dashboard",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Notifications",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Sent log",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Coverage",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "periods": [
+  {
+   "label": "7 days",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "30 days",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "90 days",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "1 year",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "exporturl": "#",
+ "rows": [
+  {
+   "when": "TODAY 4:00 PM",
+   "name": "Grading backlog",
+   "audience": "teacher",
+   "tag": "Teacher",
+   "sent": "2",
+   "skipped": "0",
+   "hasskipped": false,
+   "channels": "2 / 2 / 0",
+   "why": ""
+  },
+  {
+   "when": "TODAY 8:00 AM",
+   "name": "Required training due soon",
+   "audience": "learner",
+   "tag": "Learner",
+   "sent": "39",
+   "skipped": "2",
+   "hasskipped": true,
+   "channels": "39 / 31 / 12",
+   "why": "1 turned it off, 1 suspended"
+  },
+  {
+   "when": "TODAY 2:14 AM",
+   "name": "Critical security problem found",
+   "audience": "admin",
+   "tag": "Admin",
+   "sent": "3",
+   "skipped": "0",
+   "hasskipped": false,
+   "channels": "3 / 2 / 1",
+   "why": ""
+  },
+  {
+   "when": "MON 7:00 AM",
+   "name": "Weekly course digest",
+   "audience": "admin",
+   "tag": "Admin",
+   "sent": "3",
+   "skipped": "0",
+   "hasskipped": false,
+   "channels": "3 / 3 / 0",
+   "why": ""
+  },
+  {
+   "when": "MON 7:00 AM",
+   "name": "Team summary",
+   "audience": "manager",
+   "tag": "Manager",
+   "sent": "4",
+   "skipped": "0",
+   "hasskipped": false,
+   "channels": "4 / 4 / 1",
+   "why": ""
+  },
+  {
+   "when": "SUN",
+   "name": "Required training due soon",
+   "audience": "learner",
+   "tag": "Learner",
+   "sent": "0",
+   "skipped": "0",
+   "hasskipped": false,
+   "channels": "",
+   "why": "Held until Monday: not on weekends"
+  }
+ ],
+ "hasrows": true
+}
