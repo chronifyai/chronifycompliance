@@ -16,6 +16,13 @@
 
 namespace local_chronifycompliance\notify;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teacher_base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\gradingbacklog::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\unansweredforum::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\notready::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\quizquestion::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\scormstopped::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\brokenlinks::class)]
 /**
  * Tests for the notifications to teachers: each goes to the teachers of the course with the problem, only for the
  * chosen courses.
@@ -32,13 +39,6 @@ namespace local_chronifycompliance\notify;
  * @covers     \local_chronifycompliance\notify\notifications\scormstopped
  * @covers     \local_chronifycompliance\notify\notifications\brokenlinks
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teacher_base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\gradingbacklog::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\unansweredforum::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\notready::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\quizquestion::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\scormstopped::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\brokenlinks::class)]
 final class teacher_notifications_test extends \advanced_testcase {
     /** @var \stdClass */
     private \stdClass $course;

@@ -19,6 +19,11 @@ namespace local_chronifycompliance\notify;
 use local_chronifycompliance\notify\notifications\compliance_base;
 use local_chronifycompliance\notify\notifications\manager_base;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\manager_base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teamsummary::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teamoverdue::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\compliance_base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\quarterlyreview::class)]
 /**
  * Tests for the notifications to managers (their team by category) and to the compliance contact.
  *
@@ -32,11 +37,6 @@ use local_chronifycompliance\notify\notifications\manager_base;
  * @covers     \local_chronifycompliance\notify\notifications\compliance_base
  * @covers     \local_chronifycompliance\notify\notifications\quarterlyreview
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\manager_base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teamsummary::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\teamoverdue::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\compliance_base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\quarterlyreview::class)]
 final class manager_notifications_test extends \advanced_testcase {
     public function test_team_by_category(): void {
         global $DB;
