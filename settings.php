@@ -397,6 +397,19 @@ if ($hassiteconfig) {
             new lang_string('settings:notifyteachers_desc', $component),
             0
         ));
+        $managerfields = ['' => new lang_string('settings:managerfield_none', $component)];
+        if (!during_initial_install()) {
+            foreach ($DB->get_records('user_info_field', ['datatype' => 'text'], 'sortorder', 'shortname, name') as $field) {
+                $managerfields[$field->shortname] = format_string($field->name);
+            }
+        }
+        $settings->add(new admin_setting_configselect(
+            "{$component}/" . \local_chronifycompliance\course\message::MANAGER_SETTING,
+            new lang_string('settings:managerfield', $component),
+            new lang_string('settings:managerfield_desc', $component),
+            '',
+            $managerfields
+        ));
         $settings->add(new admin_setting_configcheckbox(
             "{$component}/invitations",
             new lang_string('settings:invitations', $component),

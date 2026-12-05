@@ -58,7 +58,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_attsess', 'local_chronifycompliance_readycourse', 'local_chronifycompliance_gband',
         'local_chronifycompliance_acsum', 'local_chronifycompliance_acact', 'local_chronifycompliance_timecourse',
         'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite', 'local_chronifycompliance_cscore',
+        'local_chronifycompliance_msglog', 'local_chronifycompliance_cweek', 'local_chronifycompliance_nlog',
     ];
+    /** @var string Who was told about which problem; user id 0 is what a change notification saw. */
+    private const NOTIFY_TABLE = 'local_chronifycompliance_nsent';
     /** @var array User id columns of tables with a course id (the site id means the system context). */
     private const COURSE_TABLES = [
         'local_chronifycompliance_finding' => ['ignoredby', 'usermodified'],
@@ -94,6 +97,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
         'local_chronifycompliance_pkg' => ['usermodified'],
         'local_chronifycompliance_connect' => ['usermodified'],
+        'local_chronifycompliance_nrule' => ['usermodified'],
     ];
 
     /**
@@ -335,6 +339,18 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'note' => 'privacy:metadata:fwreview:note',
             'timecreated' => 'privacy:metadata:fwreview:timecreated',
         ], 'privacy:metadata:fwreview');
+        $collection->add_database_table('local_chronifycompliance_nsent', [
+            'userid' => 'privacy:metadata:nsent:userid',
+            'notification' => 'privacy:metadata:nsent:notification',
+            'problemkey' => 'privacy:metadata:nsent:problemkey',
+            'times' => 'privacy:metadata:nsent:times',
+            'timefirst' => 'privacy:metadata:nsent:timefirst',
+            'timelast' => 'privacy:metadata:nsent:timelast',
+        ], 'privacy:metadata:nsent');
+        $collection->add_database_table('local_chronifycompliance_nrule', [
+            'usermodified' => 'privacy:metadata:nrule:usermodified',
+            'timemodified' => 'privacy:metadata:nrule:timemodified',
+        ], 'privacy:metadata:nrule');
         $collection->add_database_table('local_chronifycompliance_people', [
             'userid' => 'privacy:metadata:people:userid',
             'timecreated' => 'privacy:metadata:people:timecreated',
@@ -459,6 +475,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         foreach (self::PERSON_TABLES as $table) {
             $system = $system || $DB->record_exists($table, ['userid' => $userid]);
         }
+        $system = $system || ($userid > 0 && $DB->record_exists(self::NOTIFY_TABLE, ['userid' => $userid]));
         if ($system) {
             $contextlist->add_system_context();
         }
@@ -510,6 +527,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             foreach (self::PERSON_TABLES as $table) {
                 $userlist->add_from_sql('userid', "SELECT userid FROM {{$table}}", []);
             }
+            $userlist->add_from_sql('userid', 'SELECT userid FROM {' . self::NOTIFY_TABLE . '} WHERE userid > 0', []);
         }
     }
 
@@ -796,6 +814,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     ];
                 }
                 $tables += self::SITE_TABLES;
+                foreach ($DB->get_records(self::NOTIFY_TABLE, ['userid' => $userid], 'timefirst') as $n) {
+                    $data['notifications'][] = ['notification' => $n->notification, 'about' => $n->problemkey,
+                        'times' => (int) $n->times, 'first' => transform::datetime($n->timefirst),
+                        'last' => transform::datetime($n->timelast)];
+                }
                 $reviews = $DB->get_records(
                     'local_chronifycompliance_fwreview',
                     ['userid' => $userid],
@@ -918,6 +941,13 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
                     $DB->delete_records_select($table, "userid {$insql}", $inparams);
                 }
+            }
+            // Keep what change notifications saw (user id 0), so they do not tell everything again.
+            if ($userids === null) {
+                $DB->delete_records_select(self::NOTIFY_TABLE, 'userid > 0');
+            } else {
+                [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+                $DB->delete_records_select(self::NOTIFY_TABLE, "userid {$insql}", $inparams);
             }
         }
         foreach (self::STAFF_TABLES as $table => $fields) {
