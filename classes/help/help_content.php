@@ -113,6 +113,10 @@ class help_content {
                     \local_chronifycompliance\fixhelp\expert::team_for_check($check->get_id())
                 ),
                 'enabled' => $check->is_enabled(),
+                'counts' => \local_chronifycompliance\framework\counts_toward::line(
+                    $check->get_id(),
+                    array_keys(\local_chronifycompliance\framework\loader::get_all())
+                ),
             ];
         }
         usort($checks, fn($a, $b) => strcasecmp($a['name'], $b['name']));

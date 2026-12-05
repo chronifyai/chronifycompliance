@@ -3,12 +3,17 @@
     "id": "testfw",
     "name": "Test framework",
     "version": "1.0",
-    "revision": "1",
+    "revision": "2",
     "source": "https://example.com/testfw",
     "scope": "Moodle controls checked against the test framework.",
-    "review": {
-        "reviewer": "Test reviewer",
+    "prepared": {
+        "by": "Kanonik",
         "date": "2026-11-28"
+    },
+    "changes": {
+        "2": [
+            "AC-1"
+        ]
     },
     "groups": [
         {
@@ -31,7 +36,8 @@
                 "adminmfa"
             ],
             "rule": "all",
-            "note": "Password policy and multi-factor authentication for administrators."
+            "note": "Password policy and multi-factor authentication for administrators.",
+            "clause": "https://example.com/testfw#ac-1"
         },
         {
             "id": "AC-2",

@@ -113,7 +113,7 @@ class report_row extends base {
                 return $name . ' (' . ($row->email ?? '') . ')';
             }
             return \html_writer::link(
-                new \moodle_url('/user/profile.php', ['id' => (int) $value]),
+                new \moodle_url('/local/chronifycompliance/person.php', ['id' => (int) $value]),
                 s($name),
                 ['class' => 'lcc-person-name']
             ) . \html_writer::div(s($row->email ?? ''), 'lcc-person-email');

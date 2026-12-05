@@ -51,6 +51,10 @@
    "Course readiness"
   ],
   [
+   "courseview",
+   "Course report"
+  ],
+  [
    "report-dropoff",
    "Drop off points"
   ],
@@ -61,6 +65,10 @@
   [
    "report-feedback",
    "Feedback and surveys"
+  ],
+  [
+   "templates",
+   "Filter templates"
   ],
   [
    "report-forums",
@@ -81,6 +89,10 @@
   [
    "report-inactivecourses",
    "Inactive courses"
+  ],
+  [
+   "learnerreport",
+   "Learner report"
   ],
   [
    "report-logins",
@@ -111,6 +123,10 @@
    "Quizzes"
   ],
   [
+   "risk",
+   "Risk score"
+  ],
+  [
    "report-scormoverview",
    "SCORM overview"
   ],
@@ -137,14 +153,6 @@
   [
    "report-useraccess",
    "User access"
-  ],
-  [
-   "templates",
-   "Filter templates"
-  ],
-  [
-   "risk",
-   "Risk score"
   ]
  ],
  "blocks": [
@@ -249,6 +257,9 @@
    "p": "Every column of a table sorts: press its name; the arrow shows the sorted column and its direction. Reports read the plugin's own copy of your data, so they open in under a second on large sites. Data as of says when it was refreshed."
   },
   {
+   "p": "With time tracking on, many reports also show time: Time in course on Course progress, Overdue training and Certifications, Time on site on User access, Total hours on Course activity, the median time to complete on Completion rates and Time to complete, Time before stopping on Drop off points, the median time in an activity on Assignments, H5P content and SCORM overview, Hours in forum on Forums, Hours in course and Hours grading on Teacher activity and Needs grading, Active hours on Active users and the median visit on Logins. Time comes from the plugin's own copy, refreshed every night, so it reads up to yesterday."
+  },
+  {
    "h3": "AI usage",
    "id": "report-aiusage"
   },
@@ -295,33 +306,45 @@
    "id": "report-courseprogress"
   },
   {
-   "p": "Where each learner stands in each course: progress, the risk score, when they enrolled and completed. Show by Course or Category, search, and filter by any profile field."
+   "p": "Where each learner stands in each course: progress, the risk score, their active time in the course, when they enrolled and completed. Show by Course or Category, search, and filter by any profile field. Time in course carries a pace tag once 10 learners have completed the course: Fast under a quarter of the usual time (the median of those who completed), On time up to twice it, Slow over twice it. Learners still in progress get Slow once they pass twice the usual time. The Pace filter lists one group, for example everyone who finished Fast."
   },
   {
    "figure": "courseprogress",
-   "caption": "Course progress with its filter bar and risk scores.",
+   "caption": "Course progress with its filter bar, risk scores and time in course.",
    "marks": [
     [
-     40,
-     280
+     38,
+     308
     ],
     [
-     632,
-     300
+     700,
+     250
+    ],
+    [
+     862,
+     250
     ],
     [
      18,
-     450
+     540
     ],
     [
-     607,
-     580
+     616,
+     690
+    ],
+    [
+     724,
+     690
     ]
    ],
    "legend": [
     [
      "Show by.",
      "Filter by courses or by categories."
+    ],
+    [
+     "Pace.",
+     "List the learners who were Fast, On time or Slow against the usual time."
     ],
     [
      "Profile fields.",
@@ -334,6 +357,196 @@
     [
      "Risk score.",
      "From 0 to 100, with its band: Low, Medium or High."
+    ],
+    [
+     "Time in course.",
+     "Active time in the course, with its pace tag once 10 learners have completed it."
+    ]
+   ]
+  },
+  {
+   "h3": "Course report",
+   "id": "courseview"
+  },
+  {
+   "p": "One course in ten tabs. Open it from Find a learner or a course on the Reports page, from any course name in a report, from Courses that need a look this week, or from Course report in the course's More menu. The header says how complete the course is, who is overdue and where learners are stuck, with its teachers, the last change, its category, format, dates and renewal period. Copy summary for a manager puts a short plain text summary on the clipboard."
+  },
+  {
+   "figure": "coursereport",
+   "caption": "The course report of one course, Summary tab.",
+   "marks": [
+    [
+     16,
+     171
+    ],
+    [
+     321,
+     292
+    ],
+    [
+     946,
+     328
+    ],
+    [
+     16,
+     452
+    ],
+    [
+     16,
+     610
+    ]
+   ],
+   "legend": [
+    [
+     "Course facts.",
+     "Category, format, start and due dates, and the renewal period."
+    ],
+    [
+     "Export.",
+     "A PDF for an audit file with the tabs you tick and a signature block, or a CSV of the learners, the activities or the quiz questions. Each export is logged."
+    ],
+    [
+     "Tabs.",
+     "Summary, Learners, Activities, Assessment, Engagement, Time, Training, Teachers, Health and Timeline. Learners shows a red count of overdue learners, Health of critical problems. Time shows only while time tracking is on."
+    ],
+    [
+     "Numbers.",
+     "Learners and active learners, completed, overdue on required training, stuck at one activity, median time next to the usual time, and health next to a month ago."
+    ],
+    [
+     "What to do next.",
+     "Most urgent first: critical problems, stuck learners, overdue learners, work waiting for a grade and a quiz question most get wrong. Each step opens what it needs."
+    ]
+   ]
+  },
+  {
+   "p": "Below the steps, Forecast shows completion week by week and where this pace ends by the course end date against your target (95% unless you set another), and Compared with similar courses puts the course next to the middle of its category and of the site. A course that starts within 30 days shows Ready to launch instead: each thing it needs, marked Not ready, Check or Ready, with Show me how."
+  },
+  {
+   "p": "Learners lists everyone by status: Overdue (past the due date on required training, or a lapsed renewal), Stuck (3 or more learners stopped at the same activity for 7 days), At risk (the risk score), Not started, In progress and Completed, with progress, where each stopped, time in the course with its pace, last access and due date. Activities shows where learners stop and each activity's reach, median and expected time and a flag. Assessment shows grades against the pass mark, assignments and the question analysis: the share correct, whether a question tells strong from weak learners, and what it suggests. Engagement shows active learners week by week, forum questions waiting for an answer, H5P, feedback ratings (counts only) and badges. Training shows who must take the course, renewals coming up and the renewal period. Teachers shows each teacher's grading, forum replies, edits and time, and the recent changes to the course. Health shows the weekly trend and every open problem with what to do; All problems keeps fixes, ignored and fixed problems and links. Timeline lists what happened, newest first."
+  },
+  {
+   "p": "Prepare a reminder (Learners, for overdue, stuck or at risk learners) and Prepare a note (Teachers, for work waiting for a grade) open a prepared message. Read it, change anything, then send it: it goes through Moodle™ messaging from your account, so replies come to you, and people who do not accept messages from you get a notification. Lists over 50 people are sent by a background task. An optional copy goes to each learner's manager when Manager profile field is set in the plugin settings. Only the kind of message, the number of people and the date are kept, and they show on the course timeline. Sending needs the capability Send prepared messages from the course report."
+  },
+  {
+   "figure": "coursemessage",
+   "caption": "A prepared reminder to overdue learners.",
+   "marks": [
+    [
+     472,
+     200
+    ],
+    [
+     472,
+     362
+    ],
+    [
+     472,
+     640
+    ]
+   ],
+   "legend": [
+    [
+     "Who gets it.",
+     "Worked out again when you press Send. Change who gets it opens the list."
+    ],
+    [
+     "The message.",
+     "Edit it freely. {firstname}, {progress}, {due} and {courselink} are filled in for each person."
+    ],
+    [
+     "Managers.",
+     "A copy to each learner's manager, from the Manager profile field."
+    ]
+   ]
+  },
+  {
+   "h3": "Learner report",
+   "id": "learnerreport"
+  },
+  {
+   "p": "One person across every course they learn in or teach. Open it from Find a learner on the Reports page, from any person's name in a report, or from the one course diagnostic. The header shows their email, Active or Suspended, last access, account created and their profile fields. Copy summary for a manager puts a short plain text summary on the clipboard."
+  },
+  {
+   "figure": "learnerreport",
+   "caption": "The learner report of one person, Summary tab.",
+   "marks": [
+    [
+     16,
+     195
+    ],
+    [
+     982,
+     90
+    ],
+    [
+     650,
+     323
+    ],
+    [
+     16,
+     400
+    ],
+    [
+     16,
+     590
+    ],
+    [
+     228,
+     716
+    ]
+   ],
+   "legend": [
+    [
+     "Profile fields.",
+     "Every standard and custom field the person has a value for."
+    ],
+    [
+     "Export.",
+     "A PDF for an audit file or a CSV of their courses or timeline."
+    ],
+    [
+     "Tabs.",
+     "Summary, Training, Time, Assessment, Engagement and Timeline. Training shows a red count when required training is overdue. Time shows only while time tracking is on."
+    ],
+    [
+     "Where they stand.",
+     "One or two sentences from rules, with what would help and a button to explain the course that most needs a look."
+    ],
+    [
+     "Numbers.",
+     "Courses as a learner and as a teacher, completed, overdue, the highest risk score and time on the site."
+    ],
+    [
+     "Learning and Teaching.",
+     "Each course with its role and status: Overdue, At risk, In progress, Not started or Completed; Needs grading or Up to date for courses they teach."
+    ]
+   ]
+  },
+  {
+   "p": "Training lists the courses required for them with why, the due date, the last completion, the renewal period and the certificate, then their certificates and what comes up next. Time shows a calendar of active days, time per course, active time per week, the hours they are most active and their visits. Assessment lists course grades against the course average, quiz attempts and assignments that are missing, late, submitted or graded. Engagement lists forum posts, badges, competencies and how many messages they sent, never what they wrote. Timeline lists what happened, newest first, from the plugin's own data: enrolments, completions, due dates passed, certificates lapsed, attempts, submissions, badges and grading done as a teacher."
+  },
+  {
+   "figure": "learnerexport",
+   "caption": "Export: what to download and a preview of the first page of the PDF.",
+   "marks": [
+    [
+     16,
+     400
+    ],
+    [
+     380,
+     400
+    ]
+   ],
+   "legend": [
+    [
+     "Choices.",
+     "A PDF with the tabs you tick and a signature block, or a CSV of their courses or of their timeline."
+    ],
+    [
+     "Preview.",
+     "The first page of the PDF. The PDF is made on your site and each export is logged."
     ]
    ]
   },
@@ -466,7 +679,7 @@
    "id": "report-timespent"
   },
   {
-   "p": "An estimate of the time learners spend in courses. Clicks in the standard log are grouped into sessions: a session ends after the session gap without a click (30 minutes by default, set in the plugin settings), and the time between clicks counts for the course. The last page of a session adds no time, so real time is a little higher. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
+   "p": "The time learners spend in courses. From the day time tracking began it is measured: time counts while a page is in front of someone who is active, and pauses after 60 seconds without a key press, click, scroll or playing media. Before that day it is an estimate from clicks in the standard log, and est. marks courses whose time is mostly estimated. Measured since under the chart shows the day measuring began. Use it to compare courses and groups, not to judge one person. Only learners of the course count."
   },
   {
    "h3": "User access",
