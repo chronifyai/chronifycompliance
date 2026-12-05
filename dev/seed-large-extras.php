@@ -114,4 +114,40 @@ $DB->execute("INSERT INTO {task_log} (type, component, classname, userid, timest
     ['now' => $now, 'count' => (int) $options['tasks'], 'count2' => (int) $options['tasks'],
         'step' => max(1, intdiv((int) $options['days'] * DAYSECS, max(1, (int) $options['tasks'])))]);
 cli_writeln('Task log rows: ' . $DB->count_records('task_log') . " ({$elapsed()})");
+// Profile fields for the report filters: city and country, and three custom fields (two menus, one text).
+$DB->execute("UPDATE {user} SET city = (ARRAY['Berlin','Munich','Hamburg','Paris','Lyon','Madrid'])[1 + floor(random() * 6)::int],
+                               country = (ARRAY['DE','DE','DE','FR','FR','ES'])[1 + floor(random() * 6)::int]
+               WHERE username LIKE 'seed%'");
+$categoryid = $DB->get_field('user_info_category', 'id', [], IGNORE_MULTIPLE) ?: $DB->insert_record('user_info_category',
+    ['name' => 'Membership', 'sortorder' => 1]);
+$custom = [
+    'chapter' => ['menu', "Germany Chapter\nBerlin Chapter 2\nParis Chapter\nMadrid Chapter"],
+    'region' => ['menu', "Central\nWest\nSouth"],
+    'membershiptype' => ['text', ''],
+];
+foreach ($custom as $shortname => [$type, $choices]) {
+    if (!$DB->record_exists('user_info_field', ['shortname' => $shortname])) {
+        $DB->insert_record('user_info_field', ['shortname' => $shortname, 'name' => ucfirst($shortname), 'datatype' => $type,
+            'categoryid' => $categoryid, 'param1' => $choices, 'visible' => 2, 'sortorder' => 1, 'description' => '']);
+    }
+    $fieldid = $DB->get_field('user_info_field', 'id', ['shortname' => $shortname]);
+    $values = $type === 'menu' ? explode("\n", $choices) : ['Full', 'Associate', 'Trial'];
+    $DB->execute("INSERT INTO {user_info_data} (userid, fieldid, data, dataformat)
+                  SELECT u.id, :fieldid, (:values::text[])[1 + floor(random() * :n)::int], 0
+                    FROM {user} u
+                   WHERE u.username LIKE 'seed%' AND random() < 0.9
+                         AND NOT EXISTS (SELECT 1 FROM {user_info_data} d WHERE d.userid = u.id AND d.fieldid = :fieldid2)",
+        ['fieldid' => $fieldid, 'fieldid2' => $fieldid, 'values' => '{"' . implode('","', $values) . '"}',
+            'n' => count($values)]);
+}
+cli_writeln('Profile field values: ' . $DB->count_records('user_info_data') . " ({$elapsed()})");
+
+// Course access for most enrolments, so progress and risk scores vary.
+$DB->execute("INSERT INTO {user_lastaccess} (userid, courseid, timeaccess)
+              SELECT DISTINCT ON (ue.userid, e.courseid) ue.userid, e.courseid, :now - floor(random() * 90 * 86400)::int
+                FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid
+               WHERE e.enrol = 'manual' AND random() < 0.7
+                     AND NOT EXISTS (SELECT 1 FROM {user_lastaccess} la WHERE la.userid = ue.userid AND la.courseid = e.courseid)",
+    ['now' => $now]);
+cli_writeln('Course access rows: ' . $DB->count_records('user_lastaccess') . " ({$elapsed()})");
 cli_writeln("Done in {$elapsed()}.");

@@ -17,7 +17,14 @@
 namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\scorm_check;
+use local_chronifycompliance\data\dataset;
+use local_chronifycompliance\data\datasets\progress;
+use local_chronifycompliance\data\datasets\usertime;
+use local_chronifycompliance\learner\time_data;
 use local_chronifycompliance\learner\verdict;
+use local_chronifycompliance\local\page;
+use local_chronifycompliance\local\timetrack;
+use local_chronifycompliance\report\base_report;
 use moodle_url;
 use renderer_base;
 
@@ -101,17 +108,20 @@ class learner_report implements \core\output\named_templatable, \renderable {
         }
         $data = [
             'courseid' => (int) $this->course->id,
+            'fromcourse' => page::from_course(),
             'actionurl' => (new moodle_url('/local/chronifycompliance/learner.php'))->out(false),
             'search' => $this->search,
             'matches' => array_map(fn($u) => ['id' => (int) $u->id, 'fullname' => fullname($u),
                 'identity' => $u->identity ?? '',
-                'url' => (new moodle_url(
+                'url' => page::keep_origin(new moodle_url(
                     '/local/chronifycompliance/learner.php',
                     ['courseid' => $this->course->id, 'userid' => $u->id]
                 ))->out(false)], $this->matches),
             'hasmatches' => (bool) $this->matches,
             'searched' => $this->search !== '',
             'user' => $this->user ? ['id' => (int) $this->user->id, 'fullname' => fullname($this->user)] : null,
+            'fullreporturl' => $this->user && has_capability('local/chronifycompliance:viewsitereport', \context_system::instance())
+                ? learner_person::url((int) $this->user->id)->out(false) : null,
             'explanation' => $this->explanation ? [
                 'enabled' => $this->explanation['enabled'],
                 'enrolled' => $this->explanation['enrolled'],
@@ -128,8 +138,122 @@ class learner_report implements \core\output\named_templatable, \renderable {
         if ($this->explanation && $this->user) {
             $data['explanation']['status'] = verdict::status_text($this->explanation);
             $data['verdict'] = $this->export_verdict();
+            $data['time'] = timetrack::enabled() ? $this->export_time($data['explanation']['criteria']) : null;
         }
         return $data;
+    }
+
+    /**
+     * Time: the numbers, the time in each activity condition, time per activity and the person's courses.
+     *
+     * @param array $criteria Exported criteria; each activity condition gets its time.
+     * @return array
+     */
+    private function export_time(array &$criteria): array {
+        $component = 'local_chronifycompliance';
+        $userid = (int) $this->user->id;
+        $courseid = (int) $this->course->id;
+        $course = time_data::course($userid, $courseid);
+        $days = time_data::active_days($userid, $courseid);
+        $visits = time_data::visits($userid);
+        $site = time_data::site($userid);
+        $modinfo = get_fast_modinfo($this->course);
+        $activities = time_data::activities($userid, $courseid);
+        $bycm = [];
+        foreach ($activities as $a) {
+            $bycm[$a->cmid] = $a;
+        }
+        foreach ($criteria as $i => $criterion) {
+            $cmid = (int) ($criterion['cmid'] ?? 0);
+            $criteria[$i]['timetext'] = $cmid && isset($bycm[$cmid]) ? base_report::active_time($bycm[$cmid]->seconds) : '';
+        }
+        $rows = [];
+        foreach ($activities as $a) {
+            $cm = $a->cmid ? ($modinfo->get_cms()[$a->cmid] ?? null) : null;
+            if ($a->cmid && !$cm) {
+                continue;
+            }
+            $rows[] = [
+                'name' => $cm ? $cm->get_formatted_name() : get_string('learner:time:coursepages', $component),
+                'url' => $cm && $cm->url ? $cm->url->out(false) : null,
+                'type' => $cm ? get_string('modulename', $cm->modname) : '',
+                'time' => base_report::active_time($a->seconds),
+                'usual' => $a->usual === null ? '' : base_report::active_time($a->usual),
+                'days' => $a->days,
+                'last' => time_data::day_date($a->last),
+            ];
+        }
+        $start = timetrack::start_day();
+        return [
+            'note' => $start ? get_string('learner:time:note', $component, time_data::day_date($start))
+                : get_string('learner:time:noteestimate', $component),
+            'numbers' => [
+                ['label' => get_string('learner:time:incourse', $component),
+                    'value' => base_report::active_time($course->seconds ?? 0, $course->est),
+                    'pacetag' => time_data::pace_tag($course->pace),
+                    'sub' => $course->completers >= usertime::MIN_COMPLETERS && $course->usual
+                        ? get_string('learner:time:usual', $component, (object) ['time' => base_report::active_time($course->usual),
+                            'count' => $course->completers]) : get_string('learner:time:nousual', $component)],
+                ['label' => get_string('learner:time:activedays', $component), 'value' => $days->days, 'pacetag' => '',
+                    'sub' => $days->last ? get_string('learner:time:lastday', $component, time_data::day_date($days->last)) : ''],
+                ['label' => get_string('learner:time:medianvisit', $component),
+                    'value' => base_report::active_time($visits->median), 'pacetag' => '',
+                    'sub' => get_string('learner:time:visits', $component, $visits->count)],
+                ['label' => get_string('learner:time:site', $component),
+                    'value' => base_report::active_time($site->seconds ?? 0, $site->est), 'pacetag' => '',
+                    'sub' => get_string('learner:time:courses', $component, $site->courses)],
+            ],
+            'activities' => $rows,
+            'hasactivities' => (bool) $rows,
+            'courses' => $this->export_courses(),
+        ];
+    }
+
+    /**
+     * The person's courses with progress, time and state; this course first.
+     *
+     * @return array
+     */
+    private function export_courses(): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $userid = (int) $this->user->id;
+        $times = time_data::courses($userid);
+        $rows = $DB->get_records_sql(
+            "SELECT p.courseid, p.progress, p.timecompleted, c.fullname
+               FROM {" . progress::TABLE . "} p
+               JOIN {course} c ON c.id = p.courseid
+              WHERE p.pass = :pass AND p.userid = :userid
+           ORDER BY c.fullname",
+            ['pass' => dataset::get_complete_pass('progress'), 'userid' => $userid]
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $courseid = (int) $row->courseid;
+            $time = $times[$courseid] ?? null;
+            $current = $courseid === (int) $this->course->id;
+            $out[] = [
+                'name' => format_string($row->fullname, true, ['context' => \context_course::instance($courseid, IGNORE_MISSING)
+                    ?: \context_system::instance()]),
+                'url' => $current ? null : page::keep_origin(new moodle_url(
+                    '/local/chronifycompliance/learner.php',
+                    ['courseid' => $courseid, 'userid' => $userid]
+                ))->out(false),
+                'current' => $current,
+                'progress' => (int) round((float) $row->progress) . '%',
+                'time' => $time && $time->seconds !== null ? base_report::active_time($time->seconds, $time->est) : '',
+                'pacetag' => $time ? time_data::pace_tag($time->pace) : '',
+                'state' => $current ? get_string('learner:time:thiscourse', $component)
+                    : ((int) $row->timecompleted ? get_string(
+                        'learner:time:completedon',
+                        $component,
+                        userdate((int) $row->timecompleted, get_string('strftimedateshort', 'langconfig'))
+                    )
+                        : get_string('learner:time:inprogress', $component)),
+            ];
+        }
+        usort($out, fn($a, $b) => (int) $b['current'] <=> (int) $a['current']);
+        return $out;
     }
 
     /**
@@ -157,7 +281,9 @@ class learner_report implements \core\output\named_templatable, \renderable {
             $data['fixid'] = $card['mainfix'] ? $card['id'] : null;
         }
         if ($data['issetup'] && !$data['fixid'] && has_capability('local/chronifycompliance:viewcoursereport', $context)) {
-            $data['reporturl'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id]))->out(false);
+            $data['reporturl'] = page::keep_origin(
+                new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id])
+            )->out(false);
         }
         return $data;
     }
