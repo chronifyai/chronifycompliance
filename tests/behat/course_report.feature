@@ -72,10 +72,12 @@ Feature: Teachers fix and ignore completion problems in the course report
       | user     | course              | role    |
       | student1 | cd-demo-nopassgrade | student |
     When I am on the "cd-demo-nopassgrade" "Course" page logged in as "student1"
-    Then "Completion health" "link" should not exist
+    Then "Course report" "link" should not exist
     And I log out
     And I am on the "cd-demo-nopassgrade" "Course" page logged in as "teacher1"
-    And I navigate to "Completion health" in current page administration
+    And I navigate to "Course report" in current page administration
+    And I should see "What to do next, most urgent first"
+    And I click on "Health" "link" in the "[role=tablist]" "css_element"
     And I should see "Pass grade missing"
 
   Scenario: Teachers who may not apply fixes see where to set things up instead

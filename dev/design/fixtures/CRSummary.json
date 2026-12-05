@@ -1,0 +1,290 @@
+{
+ "template": "local_chronifycompliance/course_view",
+ "catalogurl": "#",
+ "searchaction": "#",
+ "course": {
+  "id": 5,
+  "name": "Fire safety refresher",
+  "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+  "status": {
+   "status": "running",
+   "label": "Running"
+  },
+  "who": [
+   "212 learners",
+   "2 teachers: Tom Becker, Ana Ruiz",
+   "Last edited 28 Nov by Ana Ruiz"
+  ],
+  "facts": [
+   {
+    "label": "Category",
+    "value": "Health and safety"
+   },
+   {
+    "label": "Format",
+    "value": "Self paced"
+   },
+   {
+    "label": "Started",
+    "value": "3 Nov 2026"
+   },
+   {
+    "label": "Due",
+    "value": "31 Jan 2027"
+   },
+   {
+    "label": "Renews",
+    "value": "Every year"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Learners",
+    "url": "#",
+    "active": false,
+    "count": 9
+   },
+   {
+    "label": "Activities",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Teachers",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Health",
+    "url": "#",
+    "active": false,
+    "count": 2
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "courseurl": "#",
+  "health": null,
+  "summary": {
+   "numbers": [
+    {
+     "label": "Learners",
+     "value": "212",
+     "sub": "196 active",
+     "tone": "info"
+    },
+    {
+     "label": "Completed",
+     "value": "144",
+     "sub": "68%",
+     "tone": "ok"
+    },
+    {
+     "label": "Overdue",
+     "value": "9",
+     "sub": "Required training",
+     "tone": "crit"
+    },
+    {
+     "label": "Stuck",
+     "value": "14",
+     "sub": "At Module 3",
+     "tone": "crit"
+    },
+    {
+     "label": "Median time",
+     "value": "2.6 h",
+     "sub": "Usual 2.4 h",
+     "tone": "info"
+    },
+    {
+     "label": "Health",
+     "value": "58",
+     "sub": "Was 71 a month ago",
+     "tone": "warn"
+    }
+   ],
+   "numbercount": 6,
+   "hassteps": true,
+   "steps": [
+    {
+     "n": 1,
+     "severity": "critical",
+     "severitylabel": "Critical",
+     "text": "14 learners are stuck at Module 3",
+     "why": "The SCORM package does not report completion, so the next section stays locked.",
+     "url": "#",
+     "action": "Fix it for me",
+     "primary": true
+    },
+    {
+     "n": 2,
+     "severity": "critical",
+     "severitylabel": "Critical",
+     "text": "9 learners are overdue, all on required training",
+     "why": "Due 21 Nov. Most stopped before Module 3.",
+     "url": "#",
+     "action": "Prepare a reminder",
+     "primary": false
+    },
+    {
+     "n": 3,
+     "severity": "warning",
+     "severitylabel": "Warning",
+     "text": "23 submissions are waiting for a grade, oldest 9 days",
+     "why": "Risk assessment upload. Tom Becker grades this course.",
+     "url": "#",
+     "action": "Prepare a note to the teacher",
+     "primary": false
+    },
+    {
+     "n": 4,
+     "severity": "warning",
+     "severitylabel": "Warning",
+     "text": "Question 7 of Module 2 check: 88% get it wrong",
+     "why": "The answer key may be wrong.",
+     "url": "#",
+     "action": "Review the question",
+     "primary": false
+    }
+   ],
+   "forecast": {
+    "title": "Forecast",
+    "sub": "Completion by the due date, 31 Jan 2027",
+    "chart": {
+     "line": {
+      "height": 150,
+      "width": 1000,
+      "values": [
+       11.99,
+       21.01,
+       29.98,
+       38.01,
+       45.98,
+       51.98,
+       58.02,
+       62.98,
+       68
+      ],
+      "points": "0,127 125,109.7 250,92.5 375,77.1 500,61.8 625,50.3 750,38.7 875,29.2 1000,19.6",
+      "area": "0,150 0,127 125,109.7 250,92.5 375,77.1 500,61.8 625,50.3 750,38.7 875,29.2 1000,19.6 1000,150",
+      "grid": [
+       {
+        "y": 37.5
+       },
+       {
+        "y": 75
+       },
+       {
+        "y": 112.5
+       }
+      ],
+      "lasttop": 19.6,
+      "labels": [
+       {
+        "label": "NOV 03"
+       },
+       {
+        "label": ""
+       },
+       {
+        "label": "NOV 17"
+       },
+       {
+        "label": ""
+       },
+       {
+        "label": "DEC 01"
+       },
+       {
+        "label": ""
+       },
+       {
+        "label": ""
+       },
+       {
+        "label": ""
+       },
+       {
+        "label": "TODAY"
+       }
+      ]
+     }
+    },
+    "note": "At this pace, 81% complete by 31 Jan. Your target is 95%: about 30 more learners need to finish."
+   },
+   "compare": {
+    "title": "Compared with similar courses",
+    "sub": "Health and safety, 8 self paced courses",
+    "chart": {
+     "hbars": {
+      "labelwidth": 130,
+      "rows": [
+       {
+        "label": "Completion",
+        "raw": 68,
+        "width": 84,
+        "display": "68%",
+        "tone": "warn"
+       },
+       {
+        "label": "Category median",
+        "raw": 81,
+        "width": 100,
+        "display": "81%",
+        "tone": "pale"
+       },
+       {
+        "label": "Last run, 2025",
+        "raw": 79,
+        "width": 97.5,
+        "display": "79%",
+        "tone": "pale"
+       }
+      ]
+     }
+    },
+    "note": "Slower than the last run at the same week: 68% now, 74% then."
+   }
+  }
+ }
+}
