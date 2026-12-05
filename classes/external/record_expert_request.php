@@ -21,6 +21,7 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_chronifycompliance\fixhelp\expert;
 use local_chronifycompliance\local\access;
 use local_chronifycompliance\local\finding_store;
 
@@ -40,6 +41,12 @@ class record_expert_request extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'findingids' => new external_multiple_structure(new external_value(PARAM_INT, 'Finding id'), 'Findings in the request'),
+            'team' => new external_value(
+                PARAM_ALPHA,
+                'Team written to: chronify or kanonik; empty for the team of each check',
+                VALUE_DEFAULT,
+                ''
+            ),
         ]);
     }
 
@@ -47,11 +54,15 @@ class record_expert_request extends external_api {
      * Record the request.
      *
      * @param int[] $findingids
+     * @param string $team
      * @return array
      */
-    public static function execute(array $findingids): array {
+    public static function execute(array $findingids, string $team = ''): array {
         global $USER;
-        ['findingids' => $findingids] = self::validate_parameters(self::execute_parameters(), ['findingids' => $findingids]);
+        ['findingids' => $findingids, 'team' => $team] = self::validate_parameters(
+            self::execute_parameters(),
+            ['findingids' => $findingids, 'team' => $team]
+        );
         $findings = [];
         foreach (array_unique($findingids) as $id) {
             $finding = finding_store::get((int) $id);
@@ -59,13 +70,14 @@ class record_expert_request extends external_api {
             access::require_finding_capability($finding, 'viewcoursereport');
             $findings[] = $finding;
         }
-        \local_chronifycompliance\fixhelp\expert::record($findings, (int) $USER->id);
+        $team = isset(expert::TEAMS[$team]) ? $team : null;
+        expert::record($findings, (int) $USER->id, null, $team);
+        $first = reset($findings);
         return [
             'success' => true,
-            'label' => get_string(
-                'fixhelp:asked',
-                'local_chronifycompliance',
-                userdate(time(), get_string('strftimedateshort', 'langconfig'))
+            'label' => expert::asked_label(
+                $team ?? ($first ? expert::team_for_check($first->checkid) : expert::TEAM_CHRONIFY),
+                time()
             ),
         ];
     }

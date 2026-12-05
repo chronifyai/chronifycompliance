@@ -99,8 +99,8 @@ final class fix_for_me_test extends \advanced_testcase {
     }
 
     /**
-     * The dashboard offers Fix all criticals when there is a critical problem, and Fix it for me on actions with
-     * nothing else to do.
+     * Each section's dashboard offers Fix all criticals for its team when there is a critical problem, the Overview
+     * none, and Fix it for me goes on actions with nothing else to do.
      */
     public function test_dashboard(): void {
         global $PAGE;
@@ -108,16 +108,35 @@ final class fix_for_me_test extends \advanced_testcase {
         $this->setAdminUser();
         $PAGE->set_url(new \moodle_url('/local/chronifycompliance/index.php'));
         $this->site(['inactiveadmins']);
-        $data = (new main_dashboard())->export_for_template($PAGE->get_renderer('core'));
-        $this->assertNull($data['fixallcriticals'], 'No critical problem');
+        $security = \local_chronifycompliance\local\sections::SECURITY;
+        $data = (new main_dashboard($security))->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame([], $data['fixallcriticals'], 'No critical problem');
+        $this->assertFalse($data['hasfixallcriticals']);
         $action = array_values(array_filter($data['actions'], fn($a) => $a['checkid'] === 'inactiveadmins'))[0];
         $this->assertFalse($action['hasmain']);
         $this->assertNotNull($action['fixforme']);
 
         $this->site(['inactiveadmins', 'exposedfiles']);
-        $data = (new main_dashboard())->export_for_template($PAGE->get_renderer('core'));
-        $this->assertSame(get_string('dashboard:fixallcriticals', 'local_chronifycompliance'), $data['fixallcriticals']['label']);
-        $this->assertSame('expert', $data['fixallcriticals']['view']);
-        $this->assertSame('criticals', $data['fixallcriticals']['scope']);
+        $this->assertSame([], (new main_dashboard())->export_for_template($PAGE->get_renderer('core'))['fixallcriticals']);
+        $data = (new main_dashboard($security))->export_for_template($PAGE->get_renderer('core'));
+        $this->assertCount(1, $data['fixallcriticals'], 'The section team has a button');
+        $button = $data['fixallcriticals'][0];
+        $this->assertStringContainsString('security critical', $button['label']);
+        $this->assertSame('expert', $button['view']);
+        $this->assertSame('criticals', $button['scope']);
+        $this->assertSame('kanonik', $button['team']);
+
+        // A course without completion conditions adds the completion button, first.
+        set_config('enabled_nocriteria', 1, 'local_chronifycompliance');
+        check_registry::reset();
+        $courseid = \local_chronifycompliance\tests\demo\seeder::seed(['nocriteria'])['nocriteria'];
+        \local_chronifycompliance\check\course_auditor::audit($courseid, true);
+        $completion = \local_chronifycompliance\local\sections::COMPLETION;
+        $data = (new main_dashboard($completion))->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame(['chronify'], array_column($data['fixallcriticals'], 'team'));
+        $data = (new main_dashboard($security))->export_for_template($PAGE->get_renderer('core'));
+        $output = $PAGE->get_renderer('core');
+        $html = $output->render_from_template('local_chronifycompliance/fix_for_me', $data['fixallcriticals'][0]);
+        $this->assertStringContainsString('data-scope="criticals" data-team="kanonik"', $html);
     }
 }

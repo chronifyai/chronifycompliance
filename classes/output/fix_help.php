@@ -45,7 +45,8 @@ class fix_help {
      *
      * @param finding $finding
      * @param string $view One of VIEWS.
-     * @param array $args For the result view: state and others.
+     * @param array $args For the result view: state and others. For the email: scope (criticals or control), team
+     *     (criticals), framework and control (control).
      * @return array
      */
     public static function export(finding $finding, string $view, array $args = []): array {
@@ -53,13 +54,20 @@ class fix_help {
         $guide = guide_builder::build($finding);
         $summary = $guide->export(progress::get((int) $finding->id));
         $severity = finding_exporter::SEVERITIES[$finding->severity] ?? 'info';
+        $scope = (string) ($args['scope'] ?? '');
+        $team = match ($scope) {
+            'criticals' => expert::clean_team($args['team'] ?? null),
+            'control' => expert::TEAM_KANONIK,
+            default => expert::team_for_check($finding->checkid),
+        };
         $data = [
             'findingid' => (int) $finding->id,
             'message' => $finding->get_message(),
             'severity' => $severity,
             'severitylabel' => get_string('severity:' . $severity, 'local_chronifycompliance'),
-            'expertname' => expert::NAME,
-            'expertaddress' => expert::ADDRESS,
+            'team' => $team,
+            'expertname' => expert::name($team),
+            'expertaddress' => expert::address($team),
             'replyhours' => expert::REPLY_HOURS,
             'helpurl' => (new \moodle_url('/local/chronifycompliance/help.php', null, 'fixhelp'))->out(false),
             'guide' => $summary,
@@ -68,38 +76,46 @@ class fix_help {
         if ($view === 'choose') {
             $check = check_registry::get_check($finding->checkid);
             $data['intro'] = $check ? $check->get_description() : '';
+            $data['teamsnote'] = get_string('fixhelp:teams', 'local_chronifycompliance', [
+                'kanonik' => expert::name(expert::TEAM_KANONIK), 'chronify' => expert::name(expert::TEAM_CHRONIFY)]);
         } else if ($view === 'result') {
             $state = (string) ($args['state'] ?? recheck::OPEN);
             $data['state' . $state] = true;
             $data['checkedat'] = userdate(time(), get_string('strftimetime', 'langconfig'));
             $data['others'] = (int) ($args['others'] ?? 0);
         } else if ($view === 'expert') {
-            $data += self::export_expert($finding, ($args['scope'] ?? '') === 'criticals');
+            if ($scope === 'criticals') {
+                $data += self::export_criticals($team);
+            } else if (
+                $scope === 'control' && ($gap = frameworks_view::get_gap(
+                    (string) ($args['framework'] ?? ''),
+                    (string) ($args['control'] ?? '')
+                ))
+            ) {
+                $data += self::export_control($gap);
+            } else {
+                $data += self::export_expert($finding, $team);
+            }
+            $data['emailto'] = get_string('fixhelp:email:to', 'local_chronifycompliance', expert::name($team) . ' <'
+                . expert::address($team) . '>');
+            $data['hello'] = $data['hello'] ?? get_string('fixhelp:email:hello', 'local_chronifycompliance');
+            $data['title'] = $data['title'] ?? get_string('fixhelp:expert:title', 'local_chronifycompliance', expert::name($team));
         }
         return $data;
     }
 
     /**
-     * The email form: this problem and the other open problems of the same course (or every open critical problem
-     * of the site, all ticked), the sender and the site line.
+     * The email form: this problem and the other open problems of the same course that the same team helps with,
+     * the sender and the site line.
      *
      * @param finding $finding
-     * @param bool $criticals Every open critical problem of the site.
+     * @param string $team
      * @return array
      */
-    private static function export_expert(finding $finding, bool $criticals = false): array {
-        if ($criticals) {
-            $problems = array_map(fn(finding $f) => self::problem($f, true), self::get_criticals(self::CRITICALS));
-            $subject = get_string(
-                'fixhelp:email:subject',
-                'local_chronifycompliance',
-                get_string('dashboard:fixallcriticals', 'local_chronifycompliance')
-            );
-            return self::sender() + ['problems' => $problems, 'subject' => $subject];
-        }
+    private static function export_expert(finding $finding, string $team): array {
         $others = array_filter(
             finding_store::get_course_findings($finding->courseid),
-            fn(finding $f) => (int) $f->id !== (int) $finding->id
+            fn(finding $f) => (int) $f->id !== (int) $finding->id && expert::team_for_check($f->checkid) === $team
         );
         $problems = [self::problem($finding, true)];
         foreach (array_slice($others, 0, self::MORE) as $other) {
@@ -111,6 +127,7 @@ class fix_help {
             : format_string(get_course($finding->courseid)->fullname, true, ['context' => $context]);
         return self::sender() + [
             'problems' => $problems,
+            'onlyteam' => $team === expert::TEAM_KANONIK,
             'subject' => get_string(
                 'fixhelp:email:subject',
                 'local_chronifycompliance',
@@ -120,7 +137,68 @@ class fix_help {
     }
 
     /**
-     * Sender, recipient and site line of the email.
+     * The email about every open critical problem one team helps with, all ticked.
+     *
+     * @param string $team
+     * @return array
+     */
+    private static function export_criticals(string $team): array {
+        $findings = self::get_criticals(self::CRITICALS, $team);
+        $count = self::count_criticals($team);
+        $subject = get_string(
+            'fixhelp:email:subject',
+            'local_chronifycompliance',
+            get_string('fixhelp:email:criticals:' . $team, 'local_chronifycompliance', $count)
+        );
+        return self::sender() + [
+            'problems' => array_map(fn(finding $f) => self::problem($f, true), $findings),
+            'subject' => $subject,
+            'title' => get_string(
+                'fixhelp:expert:title:criticals',
+                'local_chronifycompliance',
+                ['name' => expert::name($team), 'count' => $count]
+            ),
+            'otherteam' => get_string(
+                'fixhelp:expert:otherteam:' . $team,
+                'local_chronifycompliance',
+                expert::name($team === expert::TEAM_KANONIK ? expert::TEAM_CHRONIFY : expert::TEAM_KANONIK)
+            ),
+        ];
+    }
+
+    /**
+     * The email about a framework control that is not met: the framework, the control and the open problems behind
+     * it, all ticked, to Kanonik Experts.
+     *
+     * @param array $gap See frameworks_view::get_gap().
+     * @return array
+     */
+    private static function export_control(array $gap): array {
+        $component = 'local_chronifycompliance';
+        $framework = $gap['framework'];
+        $control = $gap['control'];
+        $intro = [
+            get_string('fixhelp:email:framework', $component, ['name' => $framework->name, 'met' => $gap['met'],
+                'total' => $gap['total']]),
+            get_string('fixhelp:email:control', $component, ['id' => $control->id, 'title' => $control->title,
+                'status' => get_string('framework:status:' . $gap['status'], $component)]),
+            get_string('fixhelp:email:failing', $component),
+        ];
+        return self::sender() + [
+            'problems' => array_map(fn(finding $f) => self::problem($f, true), $gap['findings']),
+            'subject' => get_string('fixhelp:email:control:subject', $component, ['framework' => $framework->name,
+                'control' => $control->id]),
+            'hello' => get_string('fixhelp:email:hello:control', $component),
+            'emailintro' => implode("\n", $intro),
+            'controlnote' => get_string('fixhelp:expert:control:text', $component),
+            'title' => get_string('fixhelp:expert:title:control', $component, ['name' => expert::name(expert::TEAM_KANONIK),
+                'control' => str_replace('-', "\u{2011}", $control->id)]),
+            'kicker' => get_string('fixhelp:expert:kicker:control', $component),
+        ];
+    }
+
+    /**
+     * Sender and site line of the email.
      *
      * @return array
      */
@@ -130,27 +208,54 @@ class fix_help {
             'username' => fullname($USER),
             'useremail' => $USER->email,
             'siteline' => expert::site_line(),
-            'emailto' => get_string('fixhelp:email:to', 'local_chronifycompliance', expert::NAME . ' <' . expert::ADDRESS . '>'),
         ];
     }
 
     /**
-     * Open critical problems of the site, site problems first.
+     * Where clause of the open critical problems one team helps with.
+     *
+     * @param string $team
+     * @return array [sql, params], or null sql when the team has no checks.
+     */
+    private static function criticals_where(string $team): array {
+        global $DB;
+        $ids = expert::checkids($team);
+        if (!$ids) {
+            return [null, []];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $params += ['open' => finding::STATUS_OPEN,
+            'critical' => \local_chronifycompliance\check\base_check::SEVERITY_CRITICAL];
+        return ["status = :open AND severity = :critical AND checkid {$insql}", $params];
+    }
+
+    /**
+     * Open critical problems one team helps with, site problems first.
      *
      * @param int $limit
+     * @param string $team
      * @return finding[]
      */
-    public static function get_criticals(int $limit): array {
+    public static function get_criticals(int $limit, string $team = expert::TEAM_CHRONIFY): array {
         global $DB;
-        $records = $DB->get_records(
-            'local_chronifycompliance_finding',
-            ['status' => finding::STATUS_OPEN, 'severity' => \local_chronifycompliance\check\base_check::SEVERITY_CRITICAL],
-            'courseid, id',
-            '*',
-            0,
-            $limit
-        );
+        [$where, $params] = self::criticals_where($team);
+        if ($where === null) {
+            return [];
+        }
+        $records = $DB->get_records_select('local_chronifycompliance_finding', $where, $params, 'courseid, id', '*', 0, $limit);
         return array_values(array_map(fn($r) => finding::from_record($r), $records));
+    }
+
+    /**
+     * How many open critical problems one team helps with.
+     *
+     * @param string $team
+     * @return int
+     */
+    public static function count_criticals(string $team): int {
+        global $DB;
+        [$where, $params] = self::criticals_where($team);
+        return $where === null ? 0 : $DB->count_records_select('local_chronifycompliance_finding', $where, $params);
     }
 
     /**

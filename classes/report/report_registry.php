@@ -28,7 +28,7 @@ final class report_registry {
     private static ?array $reports = null;
 
     /**
-     * All reports, by id, in list order.
+     * All reports that can be shown on this site, by id, in list order.
      *
      * @return base_report[]
      */
@@ -46,7 +46,8 @@ final class report_registry {
             uasort($reports, fn(base_report $a, base_report $b) => $a->get_order() <=> $b->get_order());
             self::$reports = $reports;
         }
-        return self::$reports;
+        // A report that needs another plugin shows once it is installed.
+        return array_filter(self::$reports, fn(base_report $report) => $report->is_available());
     }
 
     /**

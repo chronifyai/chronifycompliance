@@ -111,9 +111,10 @@ class page {
      * @param string $active Key of the current page.
      * @param bool $sidemenu False for pages about one thing (SCORM analysis): no side menu, the page uses the full width.
      * @param string|null $help Section of the Help that the screen's Help link opens; by default the one for $active.
+     * @param string|null $tab Current page inside a section ({@see sections::get_tabs()}), shown under the menu item.
      * @return string
      */
-    public static function open(string $active, bool $sidemenu = true, ?string $help = null): string {
+    public static function open(string $active, bool $sidemenu = true, ?string $help = null, ?string $tab = null): string {
         global $OUTPUT, $PAGE;
         $vars = palette::for_page();
         $class = 'lcc-app' . ($sidemenu ? '' : ' lcc-app-focus');
@@ -123,9 +124,30 @@ class page {
             $PAGE->requires->js_call_amd('local_chronifycompliance/colors', 'init');
         }
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
-            . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active)) : '')
+            . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
             . \html_writer::start_div('lcc-main')
-            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)));
+            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)))
+            . self::time_notice();
+    }
+
+    /**
+     * The first visit message about time tracking, for a site administrator who has not closed it.
+     *
+     * @return string
+     */
+    public static function time_notice(): string {
+        global $OUTPUT, $PAGE;
+        if (!timetrack::show_notice()) {
+            return '';
+        }
+        $return = $PAGE->has_set_url() ? $PAGE->url->out_as_local_url(false) : '/local/chronifycompliance/index.php';
+        return $OUTPUT->render_from_template('local_chronifycompliance/timetrack_notice', [
+            'dismissurl' => (new \moodle_url('/local/chronifycompliance/timenotice.php'))->out(false),
+            'sesskey' => sesskey(),
+            'returnurl' => $return,
+            'settingsurl' => (new \moodle_url('/admin/settings.php', ['section' => 'local_chronifycompliance_timetracking']))
+                ->out(false),
+        ]);
     }
 
     /**

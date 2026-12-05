@@ -38,7 +38,7 @@
                 {"ischecks": true, "packs": [{"pack": "", "name": "All", "count": 1}],
                     "checks": [{"id": "cronstale", "name": "Cron not running", "description": "Cron runs tasks.",
                         "pack": "site", "packname": "Site and performance", "level": "critical", "levelname": "Critical",
-                        "fix": "Guided fix", "enabled": true}]}
+                        "fix": "Guided fix", "expert": "ChronifyAI Experts", "enabled": true}]}
             ]}]
     }
 }}
@@ -109,6 +109,8 @@
                                 <span class="lcc-mono">{{fix}}{{^enabled}} · {{#str}}help:checks:off, local_chronifycompliance{{/str}}{{/enabled}}</span>
                             </summary>
                             <p>{{description}}</p>
+                            <p class="lcc-help-checkexpert">{{#str}}help:checks:expert, local_chronifycompliance, {{expert}}{{/str}}</p>
+                            {{#counts}}<p class="lcc-help-checkexpert">{{#str}}help:checks:counts, local_chronifycompliance, {{counts}}{{/str}}</p>{{/counts}}
                         </details>
                         {{/checks}}
                     </div>

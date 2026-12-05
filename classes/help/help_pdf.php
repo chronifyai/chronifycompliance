@@ -293,7 +293,7 @@ class help_pdf {
         foreach (help_content::get_checks() as $check) {
             $html .= '<tr nobr="true"><td width="40%"><b>' . s($check['name']) . '</b><br><span style="color:#4a4f57">'
                 . s($check['description']) . '</span></td><td width="22%">' . s($check['packname']) . '</td><td width="14%">'
-                . s($check['levelname']) . '</td><td width="24%">' . s($check['fix'])
+                . s($check['levelname']) . '</td><td width="24%">' . s($check['fix']) . '<br>' . s($check['expert'])
                 . ($check['enabled'] ? '' : '<br>' . s(get_string('help:checks:off', $component))) . '</td></tr>';
         }
         $this->pdf->SetFont(self::FONT, '', 8);

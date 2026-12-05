@@ -88,7 +88,7 @@ class notify_teachers extends \core\task\adhoc_task {
             self::MAX_RECIPIENTS,
             true
         );
-        $url = new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
+        $url = new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id, 'tab' => 'problems']);
         $coursename = format_string($course->fullname, true, ['context' => $context]);
         $sent = 0;
         foreach ($recipients as $user) {

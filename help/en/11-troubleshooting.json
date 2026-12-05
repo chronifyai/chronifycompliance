@@ -22,11 +22,11 @@
     ],
     [
      "The mail app did not open",
-     "Use Copy text in Ask an expert and send it to hello@chronifyai.com from any email."
+     "Use Copy text in Ask an expert and send it from any email to the address shown: hello@chronifyai.com for ChronifyAI Experts, hello@kanonik.ai for Kanonik Experts."
     ],
     [
      "The score went down overnight",
-     "A new problem was found, or a check was turned on. What costs the most points on the Overview lists it."
+     "A new problem was found, or a check was turned on. Do these first on the Overview, or on the section's dashboard, lists it when it costs the most points."
     ],
     [
      "Scans slow the site",
@@ -47,5 +47,5 @@
    ]
   }
  ],
- "number": 11
+ "number": 12
 }
