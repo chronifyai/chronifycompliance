@@ -48,3 +48,7 @@ $observers[] = [
     'eventname' => '\core\event\course_deleted',
     'callback' => '\local_chronifycompliance\observer::course_deleted',
 ];
+$observers[] = [
+    'eventname' => '\core\event\user_deleted',
+    'callback' => '\local_chronifycompliance\observer::user_deleted',
+];

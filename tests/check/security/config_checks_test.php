@@ -31,6 +31,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(wstokens::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(exposedfiles::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\check\security_check::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(finding_store::class)]
 /**
  * Tests of the configuration and web service checks, and of the one click setting fixes.
  *
@@ -44,6 +45,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * @covers \local_chronifycompliance\check\security\wstokens
  * @covers \local_chronifycompliance\check\security\exposedfiles
  * @covers \local_chronifycompliance\check\security_check
+ * @covers \local_chronifycompliance\local\finding_store
  */
 final class config_checks_test extends \advanced_testcase {
     /** @var string[] Checks of this step. */
@@ -132,7 +134,7 @@ final class config_checks_test extends \advanced_testcase {
         $this->assertCount(1, $fixable);
 
         $preview = fixer::preview((int) $fixable[0]->id);
-        $this->assertSame($value, $preview->after['value']);
+        $this->assertSame($value, $preview->after['settings'][0]['value']);
         $this->assertSame($before, (string) get_config('core', $setting), 'The preview writes nothing');
         $this->assertNotEmpty($preview->warnings);
 
@@ -181,5 +183,66 @@ final class config_checks_test extends \advanced_testcase {
         $this->assertFalse(fnmatch('config.php.*', 'config-dist.php'));
         $this->assertTrue(fnmatch('config.php.*', 'config.php.bak'));
         $this->assertSame([], $this->run_check('exposedfiles'));
+    }
+
+    /**
+     * Ignoring "tokens never expire" covers the tokens there at that time; a new token shows it again, a removed one
+     * does not.
+     */
+    public function test_ignore_covers_items(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $this->only(['wstokens']);
+        $scenario = site_scenario::get_all()['wstokens'];
+        $scenario->fail($this->getDataGenerator());
+        $scenario->fail($this->getDataGenerator());
+        site_auditor::audit();
+        $noexpiry = $this->noexpiry();
+        $this->assertCount(2, $noexpiry->details['items']);
+        finding_store::ignore((int) $noexpiry->id, 'Known integration', (int) get_admin()->id);
+
+        // The same tokens: still ignored, remembering what the ignore covers.
+        site_auditor::audit();
+        $this->assertSame(finding::STATUS_IGNORED, $this->noexpiry()->status);
+
+        // One removed: still ignored.
+        $DB->delete_records('external_tokens', ['id' => (int) $noexpiry->details['items'][0]]);
+        site_auditor::audit();
+        $this->assertSame(finding::STATUS_IGNORED, $this->noexpiry()->status);
+
+        // A new token: open again.
+        $scenario->fail($this->getDataGenerator());
+        site_auditor::audit();
+        $finding = $this->noexpiry();
+        $this->assertSame(finding::STATUS_OPEN, $finding->status);
+        $this->assertNull($finding->ignorereason);
+        $this->assertArrayNotHasKey('ignoreditems', $finding->details);
+    }
+
+    /**
+     * Only these checks run.
+     *
+     * @param string[] $ids
+     */
+    private function only(array $ids): void {
+        foreach (array_keys(check_registry::get_checks()) as $id) {
+            set_config('enabled_' . $id, (int) in_array($id, $ids, true), 'local_chronifycompliance');
+        }
+        check_registry::reset();
+    }
+
+    /**
+     * The stored "tokens never expire" finding.
+     *
+     * @return finding
+     */
+    private function noexpiry(): finding {
+        foreach (finding_store::get_course_findings((int) SITEID, null) as $finding) {
+            if ($finding->checkid === 'wstokens' && $finding->identity['case'] === 'noexpiry') {
+                return $finding;
+            }
+        }
+        $this->fail('No finding');
     }
 }

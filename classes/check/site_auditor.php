@@ -35,9 +35,14 @@ class site_auditor extends auditor {
         $checks = self::filter_checks(check_registry::get_checks([base_check::SCOPE_SITE], true), $checkids);
         $lock = $save ? self::get_lock('site') : null;
         try {
-            return self::run_checks(new audit_context(get_site()), $checks, $save);
+            $result = self::run_checks(new audit_context(get_site()), $checks, $save);
         } finally {
             $lock?->release();
         }
+        if ($save) {
+            // Framework results follow the findings; they only read the plugin's tables.
+            \local_chronifycompliance\framework\evaluator::evaluate_chosen();
+        }
+        return $result;
     }
 }

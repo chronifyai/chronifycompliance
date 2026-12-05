@@ -36,11 +36,13 @@ use renderer_base;
  */
 class security_view implements \core\output\named_templatable, \renderable {
     /** @var string[] Groups in display order. */
-    public const GROUPS = ['access', 'config', 'updates', 'server'];
+    public const GROUPS = ['access', 'privacy', 'config', 'updates', 'server'];
     /** @var string[] Check id => group; checks not listed are Configuration. */
     public const CHECK_GROUPS = [
         'adminmfa' => 'access', 'inactiveadmins' => 'access', 'passwordstrength' => 'access',
-        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access',
+        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access', 'personaldata' => 'access',
+        'profilevisibility' => 'access',
+        'privacyofficer' => 'privacy', 'sitepolicy' => 'privacy', 'dataretention' => 'privacy', 'datarequests' => 'privacy',
         'corevulnerabilities' => 'updates', 'availableupdates' => 'updates',
         'exposedfiles' => 'server',
     ];
@@ -96,7 +98,7 @@ class security_view implements \core\output\named_templatable, \renderable {
             'canfix' => has_capability('local/chronifycompliance:applyfix', $context),
             'canignore' => has_capability('local/chronifycompliance:ignorefinding', $context),
         ];
-        $url = new moodle_url('/local/chronifycompliance/security.php');
+        $url = new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
         $checks = check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY]);
         $audit = audit_store::get((int) SITEID);
         $audited = $audit && $audit->timeaudited;
@@ -181,14 +183,28 @@ class security_view implements \core\output\named_templatable, \renderable {
                 'active' => $this->filter === $key,
             ];
         }
-        $invite = invitation::for_page('security', new moodle_url('https://chronifyai.com'));
+        $invite = invitation::for_page('security', new moodle_url('https://kanonik.ai'));
+        $site = \local_chronifycompliance\score\health_score::site();
+        $pack = $site->packs[\local_chronifycompliance\check\base_check::PACK_SECURITY] ?? null;
+        $total = array_sum($values);
 
         return [
-            'nav' => $output->render(new workspace_nav('security')),
+            'headline' => $counts['critical'] ? get_string(
+                (int) $counts['critical'] === 1 ? 'security:headline:one' : 'security:headline:critical',
+                $component,
+                $counts['critical']
+            ) : get_string('security:headline:none', $component),
+            'kicker' => get_string('security:kicker', $component, $total),
+            'score' => $pack->score ?? null,
+            'bar' => array_map(fn($key) => ['key' => ['critical' => 'crit', 'warning' => 'warn', 'passed' => 'ink'][$key],
+                'value' => $values[$key]], array_keys($values)),
+            'barlabel' => get_string('security:barlabel', $component, ['total' => $total, 'critical' => $values['critical'],
+                'warning' => $values['warning'], 'passed' => $values['passed']]),
             'checked' => $audited ? get_string('report:checkedat', $component, data_age::format_time((int) $audit->timeaudited))
                 : get_string('security:neverchecked', $component),
             'canscan' => has_capability('local/chronifycompliance:runscan', $context),
             'actionurl' => $url->out(false),
+            'sectiontabs' => $output->render(new section_tabs(\local_chronifycompliance\local\sections::SECURITY, 'checks')),
             'sesskey' => sesskey(),
             'tiles' => $tiles,
             'groups' => $groups,

@@ -46,7 +46,7 @@ abstract class scorm_check extends course_check {
     }
 
     /**
-     * SCORM checks belong to the SCORM and content pack.
+     * SCORM checks belong to the Content pack.
      *
      * @return string
      */
@@ -118,6 +118,16 @@ abstract class scorm_check extends course_check {
      */
     public function can_fix(finding $finding): bool {
         return !empty($finding->details['recommended']) && !empty($finding->details['scormid']);
+    }
+
+    /**
+     * Whether the check recommends activity settings, which Preview fix applies. Checks of the package itself
+     * (display size, weight, saved progress) recommend nothing: the package must be published again.
+     *
+     * @return bool
+     */
+    public function recommends_settings(): bool {
+        return false;
     }
 
     /**

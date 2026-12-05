@@ -1,0 +1,151 @@
+{
+    "schema": "local_chronifycompliance/framework/1",
+    "id": "ferpa",
+    "name": "FERPA",
+    "version": "34 CFR Part 99",
+    "revision": "2",
+    "source": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99",
+    "scope": "Moodle™ controls checked against FERPA (34 CFR Part 99, Subparts B to D). Notices, consent and hearings are handled by your school outside Moodle™ and need your own evidence.",
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "clauseprefix": "§",
+    "changes": {
+        "2": [
+            "99.12",
+            "99.31(a)(1)"
+        ]
+    },
+    "groups": [
+        {
+            "id": "B",
+            "name": "Subpart B: Rights of inspection and review of education records"
+        },
+        {
+            "id": "C",
+            "name": "Subpart C: Amendment of education records"
+        },
+        {
+            "id": "D",
+            "name": "Subpart D: Disclosure of personally identifiable information"
+        }
+    ],
+    "controls": [
+        {
+            "id": "99.7",
+            "group": "B",
+            "title": "Annual notification of rights",
+            "text": "Parents and eligible students are told each year of their rights under FERPA.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.10",
+            "group": "B",
+            "title": "Right to inspect and review education records",
+            "text": "Records are made available for inspection within 45 days of a request.",
+            "checks": [
+                "datarequests"
+            ],
+            "rule": "all",
+            "note": "Data export requests through the privacy tool are answered within 30 days. Requests made outside Moodle™ need the school's own records.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.10"
+        },
+        {
+            "id": "99.12",
+            "group": "B",
+            "title": "Limits on the right to inspect",
+            "text": "Records about other students are not shown to a parent or student.",
+            "checks": [
+                "personaldata"
+            ],
+            "rule": "all",
+            "note": "Capabilities that show other people's records, such as every learner's grades or full profile details, are not given to everyone.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.12"
+        },
+        {
+            "id": "99.20",
+            "group": "C",
+            "title": "Request to amend education records",
+            "text": "A parent or eligible student can ask to amend records they believe are inaccurate.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.21 and 99.22",
+            "group": "C",
+            "title": "Right to a hearing",
+            "text": "A hearing is offered when the school decides not to amend a record.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.30",
+            "group": "D",
+            "title": "Prior consent for disclosure",
+            "text": "Written consent is needed before personally identifiable information is disclosed, unless an exception applies.",
+            "outside": "Consent for disclosures is recorded by the school outside Moodle™."
+        },
+        {
+            "id": "99.31(a)(1)",
+            "group": "D",
+            "title": "School officials with a legitimate educational interest",
+            "text": "Staff see records only when they have a legitimate educational interest, and the school uses reasonable methods to make sure of it.",
+            "checks": [
+                "riskyroles",
+                "personaldata",
+                "guestaccess",
+                "adminmfa",
+                "passwordstrength",
+                "inactiveadmins",
+                "wstokens"
+            ],
+            "rule": "all",
+            "note": "Roles do not give everyone access to other users' data, guests do not get in automatically, administrator login is protected, unused administrator accounts are removed, and web service tokens are limited. Who is enrolled with which role stays with the school.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.31"
+        },
+        {
+            "id": "99.32",
+            "group": "D",
+            "title": "Record of disclosures",
+            "text": "The school keeps a record of each request for and disclosure of education records.",
+            "checks": [
+                "logging"
+            ],
+            "rule": "all",
+            "note": "Moodle™ logs who viewed and changed records. Disclosures outside Moodle™ need the school's own record.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.32"
+        },
+        {
+            "id": "99.33",
+            "group": "D",
+            "title": "Limits on redisclosure",
+            "text": "Parties that receive records do not disclose them further without consent.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.34 and 99.35",
+            "group": "D",
+            "title": "Disclosures to other schools and authorities",
+            "text": "Disclosures to other institutions and education authorities follow the conditions in these sections.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.36",
+            "group": "D",
+            "title": "Health or safety emergencies",
+            "text": "Records may be disclosed to appropriate parties in an emergency.",
+            "outside": "Handled by the school's policies and staff, outside Moodle™."
+        },
+        {
+            "id": "99.37",
+            "group": "D",
+            "title": "Directory information",
+            "text": "Directory information is disclosed only after telling parents and students what it includes and letting them opt out.",
+            "checks": [
+                "profilevisibility"
+            ],
+            "rule": "all",
+            "note": "Profiles, which show names and pictures, need a login. What counts as directory information, and opt outs, are set by the school.",
+            "clause": "https://www.ecfr.gov/current/title-34/subtitle-A/part-99/section-99.37"
+        }
+    ]
+}

@@ -21,6 +21,7 @@ use local_chronifycompliance\check\finding;
 use local_chronifycompliance\fix\fix_log;
 use local_chronifycompliance\local\audit_store;
 use local_chronifycompliance\local\finding_store;
+use local_chronifycompliance\local\page;
 use local_chronifycompliance\scorm\package_analyzer;
 use moodle_url;
 use renderer_base;
@@ -81,7 +82,7 @@ class course_report implements \core\output\named_templatable, \renderable {
             'canignore' => has_capability('local/chronifycompliance:ignorefinding', $context),
         ];
         $courseid = (int) $this->course->id;
-        $url = new moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid]);
+        $url = page::keep_origin(new moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid]));
         $counts = ['problems' => 0, 'ignored' => 0, 'fixed' => $DB->count_records(fix_log::TABLE, ['courseid' => $courseid])];
         $groups = [];
         foreach (finding_exporter::SEVERITIES as $severity => $name) {
@@ -119,9 +120,24 @@ class course_report implements \core\output\named_templatable, \renderable {
             ];
         }
         $audit = audit_store::get($courseid);
+        $summary = self::summary($courseid);
+        $coursename = format_string($this->course->fullname, true, ['context' => $context]);
+        if (!$audit) {
+            $headline = $coursename;
+        } else if ($summary['critical']) {
+            $headline = get_string('report:headline:critical', $component, ['course' => $coursename]);
+        } else if ($summary['warning']) {
+            $headline = get_string('report:headline:warnings', $component, ['course' => $coursename]);
+        } else {
+            $headline = get_string('report:headline:fine', $component, ['course' => $coursename]);
+        }
 
         $data = [
+            'headline' => $headline,
+            'kicker' => format_string($this->course->shortname, true, ['context' => $context]),
+            'completionurl' => (new moodle_url('/local/chronifycompliance/completion.php'))->out(false),
             'courseid' => $courseid,
+            'summaryurl' => course_view::url($courseid)->out(false),
             'tab' => $this->tab,
             'tabs' => $tabs,
             'isproblems' => $this->tab === 'problems',
@@ -134,7 +150,7 @@ class course_report implements \core\output\named_templatable, \renderable {
                 $component,
                 data_age::format_time((int) $audit->timeaudited)
             ) : null,
-            'summary' => self::summary($courseid),
+            'summary' => $summary,
             'recheckurl' => (new moodle_url($url, ['tab' => $this->tab]))->out(false),
             'sesskey' => sesskey(),
             'groups' => $groups,
@@ -143,7 +159,9 @@ class course_report implements \core\output\named_templatable, \renderable {
             'hasignored' => (bool) $ignored,
             'history' => $this->tab === 'fixed' ? $this->history($caps['canfix']) : [],
             'learnerurl' => has_capability('local/chronifycompliance:viewlearnerdiagnostic', $context)
-                ? (new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $courseid]))->out(false) : null,
+                ? page::keep_origin(
+                    new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $courseid])
+                )->out(false) : null,
             'completionsettingsurl' => (new moodle_url('/course/completion.php', ['id' => $courseid]))->out(false),
             'links' => $this->tab === 'links'
                 ? (new links_panel($this->course, $this->modinfo))->export_for_template($output) : null,
@@ -250,7 +268,9 @@ class course_report implements \core\output\named_templatable, \renderable {
         return [
             'message' => get_string('report:scormwaiting', 'local_chronifycompliance', count($items)),
             'items' => $items,
-            'actionurl' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id]))->out(false),
+            'actionurl' => page::keep_origin(
+                new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->course->id])
+            )->out(false),
         ];
     }
 }
