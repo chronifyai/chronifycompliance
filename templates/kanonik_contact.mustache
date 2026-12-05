@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/kanonik_contact
+
+    Need another framework? A card with Contact Kanonik, which opens a drawer that writes an email to Kanonik Experts.
+    The administrator sends it from their own mail app; the plugin sends nothing.
+
+    Example context (json):
+    {
+        "where": "frameworks", "chips": [{"name": "ISO/IEC 27001"}, {"name": "SOC 2"}], "asked": "",
+        "contacturl": "#", "askedurl": "#", "kanonikurl": "https://kanonik.ai", "open": false,
+        "form": {"tplid": "lcc-kanonik-tpl-frameworks", "title": "Contact Kanonik about another framework",
+            "kicker": "Frameworks · Need another framework", "offer": [{"id": "iso27001", "name": "ISO/IEC 27001", "checked": true}],
+            "name": "Dana Ruiz", "email": "dana@example.com", "organization": "Northfield Learning", "current": "NIST CSF 2.0",
+            "site": "Site: https://example.com, Moodle 4.5", "to": "Kanonik Experts <hello@kanonik.ai>",
+            "address": "hello@kanonik.ai", "hours": 24
+        }
+    }
+}}
+<aside class="lcc-kanonik-card" aria-labelledby="lcc-kanonik-h-{{where}}" data-region="kanonik-card" data-askedurl="{{askedurl}}">
+    <div class="lcc-kanonik-text">
+        <div class="lcc-mono lcc-fw-kicker">{{#str}}kanonik:from, local_chronifycompliance{{/str}}</div>
+        <h2 id="lcc-kanonik-h-{{where}}" class="lcc-kanonik-h">{{#str}}kanonik:need, local_chronifycompliance{{/str}}</h2>
+        <div class="lcc-kanonik-chips">{{#chips}}<span class="lcc-mono lcc-kanonik-chip">{{name}}</span>{{/chips}}</div>
+        <p class="lcc-kanonik-p">{{#str}}kanonik:text, local_chronifycompliance{{/str}}</p>
+        {{#asked}}<p class="lcc-mono lcc-kanonik-asked" data-region="kanonik-asked">{{asked}}</p>{{/asked}}
+    </div>
+    <div class="lcc-kanonik-actions">
+        <a class="btn btn-lime" href="{{contacturl}}" data-action="lcc-drawer" data-template="{{form.tplid}}">{{#str}}kanonik:contact, local_chronifycompliance{{/str}}</a>
+        <a class="lcc-kanonik-link" href="{{kanonikurl}}" target="_blank" rel="noopener">kanonik.ai <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>
+    </div>
+</aside>
+{{#form}}
+    {{#open}}<div class="lcc-fw-inline" id="lcc-kanonik-form" data-region="kanonik-inline">{{> local_chronifycompliance/kanonik_form }}</div>{{/open}}
+    <template id="{{tplid}}">{{> local_chronifycompliance/kanonik_form }}</template>
+{{/form}}
+{{#js}}
+require(['local_chronifycompliance/kanonik_contact'], function(contact) {
+    contact.init({{#quote}}{{form.tplid}}{{/quote}});
+});
+{{/js}}

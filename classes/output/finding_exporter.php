@@ -72,10 +72,12 @@ class finding_exporter {
             'cmname' => null,
             'cmurl' => null,
             'editurl' => null,
+            'editlabel' => null,
             'scormurl' => null,
             'fixlogid' => null,
             'guidedurl' => null,
             'asked' => null,
+            'countstoward' => \local_chronifycompliance\framework\counts_toward::for_check($finding->checkid),
             'coreref' => $check instanceof \local_chronifycompliance\check\core_import_check
                 ? (string) ($finding->details['ref'] ?? '') : null,
         ];
@@ -96,6 +98,11 @@ class finding_exporter {
         // Site findings can point at the Moodle setting that fixes them.
         if (!$item['editurl'] && !empty($finding->details['url'])) {
             $item['editurl'] = (string) $finding->details['url'];
+            // A finding may name its own link, for example a report filtered to the people it is about.
+            $urlstr = (string) ($finding->details['urlstr'] ?? '');
+            if ($urlstr !== '' && get_string_manager()->string_exists($urlstr, $finding->component)) {
+                $item['editlabel'] = get_string($urlstr, $finding->component);
+            }
         }
         if ($item['canfix'] && $check instanceof \local_chronifycompliance\check\guided_fix) {
             $item['guidedurl'] = (new moodle_url('/local/chronifycompliance/guided.php', ['id' => $finding->id]))->out(false);

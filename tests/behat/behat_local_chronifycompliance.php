@@ -116,7 +116,8 @@ class behat_local_chronifycompliance extends behat_base {
      * Named pages with an identifier.
      *
      * | Page type          | Identifier                     |
-     * | Course report      | Course short name              |
+     * | Course report      | Course short name (the problems tab) |
+     * | Course summary     | Course short name              |
      * | Learner diagnostic | Course short name              |
      * | SCORM panel        | SCORM activity name            |
      *
@@ -127,6 +128,9 @@ class behat_local_chronifycompliance extends behat_base {
     protected function resolve_page_instance_url(string $page, string $identifier): moodle_url {
         switch (strtolower($page)) {
             case 'course report':
+                return new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->get_course_id($identifier),
+                    'tab' => 'problems']);
+            case 'course summary':
                 return new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->get_course_id($identifier)]);
             case 'learner diagnostic':
                 return new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $this->get_course_id($identifier)]);
