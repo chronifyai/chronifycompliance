@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_chronifycompliance';
-$plugin->version   = 2026123115;
+$plugin->version   = 2026123116;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.32.1';
+$plugin->release = '1.32.2';

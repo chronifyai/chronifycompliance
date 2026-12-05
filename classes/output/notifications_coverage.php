@@ -193,23 +193,44 @@ class notifications_coverage implements \core\output\named_templatable, \rendera
         }
         $detail = self::ofcount($reach);
         if ($webonly) {
-            $detail .= ' ' . get_string('notify:cov:webonly', self::C, count($webonly));
+            $detail .= ' ' . (count($webonly) === 1 ? get_string('notify:cov:webonlyone', self::C)
+                : get_string('notify:cov:webonly', self::C, count($webonly)));
         }
         $rows[] = $this->row('admins', $reach, get_string('notify:cov:admins', self::C), $detail, $reach['missed'] + $webonly);
 
         // Learners on required training.
         $reach = self::reach(self::required_learners(), 'nduesoon');
-        $detail = self::ofcount($reach);
-        if ($reach['missed']) {
-            $detail .= ' ' . get_string('notify:cov:missed', self::C, count($reach['missed']));
+        if ($reach['total']) {
+            $detail = self::ofcount($reach);
+            if ($reach['missed']) {
+                $detail .= ' ' . get_string('notify:cov:missed', self::C, count($reach['missed']));
+            }
+            $rows[] = $this->row('learners', $reach, get_string('notify:cov:learners', self::C), $detail, $reach['missed']);
+        } else {
+            // No required training yet: reminders have nobody to go to.
+            $rows[] = ['percent' => '', 'title' => get_string('notify:cov:learners', self::C),
+                'detail' => get_string('notify:cov:norequired', self::C), 'action' => get_string('notify:cov:setrequired', self::C),
+                'actionurl' => (new \moodle_url('/local/chronifycompliance/required.php'))->out(false), 'people' => [],
+                'haspeople' => false];
         }
-        $rows[] = $this->row('learners', $reach, get_string('notify:cov:learners', self::C), $detail, $reach['missed']);
 
         // Managers by category.
         [$categories, $system] = self::categories();
         $covered = $system ? count($categories) : count(array_filter($categories, fn($c) => $c['managers']));
         $none = array_values(array_filter($categories, fn($c) => !$c['managers']));
-        $detail = get_string('notify:cov:catcount', self::C, (object) ['covered' => $covered, 'total' => count($categories)]);
+        if ($system) {
+            $detail = get_string(
+                count($system) === 1 ? 'notify:cov:sitewideone' : 'notify:cov:sitewide',
+                self::C,
+                \local_chronifycompliance\report\base_report::number(count($system))
+            );
+        } else {
+            $detail = get_string(
+                count($categories) === 1 ? 'notify:cov:catcountone' : 'notify:cov:catcount',
+                self::C,
+                (object) ['covered' => $covered, 'total' => count($categories)]
+            );
+        }
         if ($none && !$system) {
             $names = implode(', ', array_column(array_slice($none, 0, 3), 'name'));
             $detail .= ' ' . get_string('notify:cov:catnone', self::C, $names);
@@ -233,11 +254,11 @@ class notifications_coverage implements \core\output\named_templatable, \rendera
         // Compliance contact.
         $contacts = compliance_base::contacts();
         $chosen = trim((string) get_config(self::C, compliance_base::SETTING)) !== '';
-        $names = array_map('fullname', $contacts ? $DB->get_records_list('user', 'id', $contacts) : []);
+        $names = self::names(array_map('fullname', $contacts ? $DB->get_records_list('user', 'id', $contacts) : []));
         $rows[] = [
             'percent' => '',
             'title' => get_string('notify:cov:compliance', self::C),
-            'detail' => implode(', ', $names) . '. ' . get_string($chosen ? 'notify:cov:chosen' : 'notify:cov:fallback', self::C),
+            'detail' => $names . '. ' . get_string($chosen ? 'notify:cov:chosen' : 'notify:cov:fallback', self::C),
             'action' => get_string('notify:cov:change', self::C),
             'actionurl' => notifications_view::url(['tab' => 'coverage', 'contacts' => 1])->out(false),
             'form' => $this->contacts ? $this->contact_form($contacts) : null,
@@ -245,7 +266,8 @@ class notifications_coverage implements \core\output\named_templatable, \rendera
 
         $catrows = [];
         foreach ($categories as $c) {
-            $catrows[] = ['name' => $c['name'], 'managers' => implode(', ', $c['managers']), 'nobody' => !$c['managers'],
+            $catrows[] = ['name' => $c['name'], 'managers' => $c['managers'] ? self::names($c['managers'])
+                : ($system ? get_string('notify:cov:sitelevel', self::C) : ''), 'nobody' => !$c['managers'] && !$system,
                 'learners' => \local_chronifycompliance\report\base_report::number($c['learners'])];
         }
         return [
@@ -255,10 +277,27 @@ class notifications_coverage implements \core\output\named_templatable, \rendera
             'rows' => $rows,
             'categories' => $catrows,
             'hascategories' => (bool) $catrows,
-            'note' => get_string($system ? 'notify:cov:notesystem' : 'notify:cov:note', self::C, implode(', ', $system)),
+            'note' => get_string($system ? 'notify:cov:notesystem' : 'notify:cov:note', self::C, (object) [
+                'count' => \local_chronifycompliance\report\base_report::number(count($system)), 'names' => self::names($system)]),
             'actionurl' => notifications_view::url(['tab' => 'coverage'])->out(false),
             'sesskey' => sesskey(),
         ];
+    }
+
+    /**
+     * A few names, then how many more: Ana Lopez, Tom Becker, Raj Patel and 412 more.
+     *
+     * @param string[] $names
+     * @param int $shown
+     * @return string
+     */
+    public static function names(array $names, int $shown = 3): string {
+        $names = array_values($names);
+        if (count($names) <= $shown) {
+            return implode(', ', $names);
+        }
+        return get_string('notify:cov:andmore', self::C, (object) ['names' => implode(', ', array_slice($names, 0, $shown)),
+            'more' => \local_chronifycompliance\report\base_report::number(count($names) - $shown)]);
     }
 
     /**
