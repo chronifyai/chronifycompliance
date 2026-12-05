@@ -22,7 +22,7 @@ use local_chronifycompliance\data\refresher;
 #[\PHPUnit\Framework\Attributes\CoversClass(data_view::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(refresher::class)]
 /**
- * Tests of the Data and refresh page and of cancelling refreshes.
+ * Tests of the Data processing page and of cancelling refreshes.
  *
  * @package    local_chronifycompliance
  * @category   test
@@ -105,9 +105,10 @@ final class data_view_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setTimezone('UTC', 'UTC');
         set_config('refreshhours', '1-5', 'local_chronifycompliance');
-        $noon = make_timestamp(2026, 12, 1, 12, 0, 0, 'UTC');
+        // Noon two days ahead, after the task's next run, so the result does not depend on today's date.
+        $noon = usergetmidnight(time() + 2 * DAYSECS, 'UTC') + 12 * HOURSECS;
         $next = data_view::get_next_refresh($noon);
-        $this->assertSame(make_timestamp(2026, 12, 2, 1, 0, 0, 'UTC'), $next);
+        $this->assertSame($noon + 13 * HOURSECS, $next, '01:00 the next day');
         set_config('refreshhours', '', 'local_chronifycompliance');
         $this->assertGreaterThanOrEqual($noon, data_view::get_next_refresh($noon), 'Any time: the next task run');
     }

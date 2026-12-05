@@ -1,0 +1,250 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Fire safety refresher",
+        "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+        "status": {
+            "status": "running",
+            "label": "Running"
+        },
+        "who": [
+            "212 learners",
+            "2 teachers: Tom Becker, Ana Ruiz",
+            "Last edited 28 Nov by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Health and safety"
+            },
+            {
+                "label": "Format",
+                "value": "Self paced"
+            },
+            {
+                "label": "Started",
+                "value": "3 Nov 2026"
+            },
+            {
+                "label": "Due",
+                "value": "31 Jan 2027"
+            },
+            {
+                "label": "Renews",
+                "value": "Every year"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": 9
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": true,
+                "count": 2
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": false,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": {
+            "trend": {
+                "title": "Course health",
+                "sub": "Weekly, last 13 weeks",
+                "chart": {
+                    "line": {
+                        "height": 140,
+                        "width": 1000,
+                        "values": [
+                            99.74,
+                            100.97,
+                            98.52,
+                            99.74,
+                            97.29,
+                            99.74,
+                            98.52,
+                            95.99,
+                            94.76,
+                            93.53,
+                            86.1,
+                            82.34,
+                            79.81
+                        ],
+                        "points": "0,19.7 83.3,18.3 166.7,21.2 250,19.7 333.3,22.7 416.7,19.7 500,21.2 583.3,24.3 666.7,25.7 750,27.2 833.3,36.2 916.7,40.7 1000,43.8",
+                        "area": "0,140 0,19.7 83.3,18.3 166.7,21.2 250,19.7 333.3,22.7 416.7,19.7 500,21.2 583.3,24.3 666.7,25.7 750,27.2 833.3,36.2 916.7,40.7 1000,43.8 1000,140",
+                        "grid": [
+                            {
+                                "y": 35
+                            },
+                            {
+                                "y": 70
+                            },
+                            {
+                                "y": 105
+                            }
+                        ],
+                        "lasttop": 43.8,
+                        "labels": [
+                            {
+                                "label": "SEP"
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": "OCT"
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": "NOV"
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": ""
+                            },
+                            {
+                                "label": "DEC"
+                            },
+                            {
+                                "label": "NOW"
+                            }
+                        ]
+                    }
+                },
+                "note": "Down 13 points since 28 Nov, when Module 3 was replaced."
+            },
+            "now": {
+                "title": "Now",
+                "sub": "From the latest scan",
+                "chart": {
+                    "nums": {
+                        "count": 3,
+                        "numbers": [
+                            {
+                                "label": "Health",
+                                "value": 58,
+                                "suffix": "/100",
+                                "tone": "warn"
+                            },
+                            {
+                                "label": "Critical",
+                                "value": 2
+                            },
+                            {
+                                "label": "Warnings",
+                                "value": 4
+                            }
+                        ]
+                    }
+                },
+                "note": ""
+            },
+            "problems": [
+                {
+                    "name": "SCORM package does not report completion",
+                    "where": "Module 3",
+                    "severity": "critical",
+                    "severitylabel": "Critical",
+                    "url": "#",
+                    "action": "Fix it for me",
+                    "primary": true
+                },
+                {
+                    "name": "Completion condition no learner can meet",
+                    "where": "Final quiz needs a grade the quiz cannot give",
+                    "severity": "critical",
+                    "severitylabel": "Critical",
+                    "url": "#",
+                    "action": "Preview fix",
+                    "primary": false
+                },
+                {
+                    "name": "2 broken links",
+                    "where": "Further reading",
+                    "severity": "warning",
+                    "severitylabel": "Warning",
+                    "url": "#",
+                    "action": "See links",
+                    "primary": false
+                }
+            ],
+            "hasproblems": true,
+            "problemcount": "2 critical, 4 warnings",
+            "foot": "From the latest scan. The former Problems and Links tabs are here.",
+            "note": "Before the course starts, this tab also shows Ready to launch. See the next board."
+        },
+        "summary": null
+    }
+}

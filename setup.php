@@ -26,9 +26,13 @@ use local_chronifycompliance\form\setup_form;
 use local_chronifycompliance\local\setup;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_setup');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/setup.php'),
+    get_string('setup', 'local_chronifycompliance'),
+    'local/chronifycompliance:runscan'
+);
 require_capability('local/chronifycompliance:runscan', context_system::instance());
 
 $component = 'local_chronifycompliance';
@@ -84,6 +88,12 @@ if (!$return && $step > 1 && setup::get_sector() === '') {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('setup', $component));
+echo \local_chronifycompliance\local\page::open('');
+echo \local_chronifycompliance\local\page::head(get_string('pluginname', $component), get_string('setup', $component));
+echo \local_chronifycompliance\local\page::body_start();
+echo html_writer::start_div('lcc-form');
 $form->display();
+echo html_writer::end_div();
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

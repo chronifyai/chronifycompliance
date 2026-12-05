@@ -99,6 +99,20 @@ class finding {
     }
 
     /**
+     * The things one finding counts, such as token ids or course ids, so an ignored finding covers what was there when
+     * it was ignored and shows again when something new is added.
+     *
+     * @param array $items Item keys (ids or names).
+     * @return self
+     */
+    public function with_items(array $items): self {
+        $items = array_values(array_unique(array_map('strval', $items)));
+        sort($items);
+        $this->details['items'] = $items;
+        return $this;
+    }
+
+    /**
      * Stable identity of the finding across audits.
      *
      * @return string SHA1 hash.

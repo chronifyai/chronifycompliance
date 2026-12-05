@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Course completion health report.
+ * Course report: the summary of one course, and its problems from the checks.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -28,9 +28,40 @@ use local_chronifycompliance\task\check_course;
 
 require(__DIR__ . '/../../config.php');
 
-$courseid = required_param('id', PARAM_INT);
+$courseid = optional_param('id', 0, PARAM_INT);
+if (!$courseid) {
+    // Find a course: suggestions as you type, or the matches of a search.
+    require_login(null, false);
+    $search = trim(optional_param('q', '', PARAM_NOTAGS));
+    $findurl = new moodle_url('/local/chronifycompliance/course.php');
+    \local_chronifycompliance\local\page::setup_site($findurl, get_string('coursereport:title', 'local_chronifycompliance'));
+    require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+    if (optional_param('suggest', 0, PARAM_BOOL)) {
+        require_sesskey();
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(\local_chronifycompliance\output\course_view::matches($search, 8));
+        die();
+    }
+    $matches = $search !== '' ? \local_chronifycompliance\output\course_view::matches($search) : [];
+    if (count($matches) === 1) {
+        redirect($matches[0]['url']);
+    }
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('reports', true, 'coursereport');
+    echo $OUTPUT->render_from_template('local_chronifycompliance/course_find', [
+        'catalogurl' => (new moodle_url('/local/chronifycompliance/reports.php'))->out(false),
+        'searchaction' => $findurl->out(false),
+        'search' => $search,
+        'matches' => $matches,
+        'hasmatches' => (bool) $matches,
+        'searched' => $search !== '',
+    ]);
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
+}
 $action = optional_param('action', '', PARAM_ALPHA);
-$tab = optional_param('tab', 'problems', PARAM_ALPHA);
+$tab = optional_param('tab', 'summary', PARAM_ALPHA);
 
 if ($courseid === (int) SITEID) {
     // The front page is not a course; send people to the site dashboard instead of checking it.
@@ -41,11 +72,14 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
-$url = new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
-$PAGE->set_url($url);
+$url = \local_chronifycompliance\local\page::keep_origin(
+    new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id])
+);
 $PAGE->set_context($context);
-$PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname));
+\local_chronifycompliance\local\page::setup_course(
+    $url,
+    get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
+);
 $PAGE->set_heading(format_string($course->fullname));
 
 // Every action only queues work: the check runs in a background task and the page waits for it.
@@ -84,6 +118,75 @@ if ($action === 'checklinks') {
     );
 }
 
+if ($action === 'sendmessage') {
+    require_sesskey();
+    require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    $kind = required_param('kind', PARAM_ALPHA);
+    if (!in_array($kind, \local_chronifycompliance\course\message::KINDS, true)) {
+        throw new moodle_exception('invalidparameter');
+    }
+    $result = \local_chronifycompliance\course\message::send(
+        $course,
+        $USER,
+        $kind,
+        required_param('text', PARAM_TEXT),
+        optional_param('managers', 0, PARAM_BOOL),
+        optional_param('teacher', 0, PARAM_INT)
+    );
+    $back = \local_chronifycompliance\output\course_view::url(
+        (int) $course->id,
+        optional_param('return', 'summary', PARAM_ALPHA),
+        array_filter(['f' => optional_param('f', '', PARAM_ALPHA)])
+    );
+    redirect(
+        $back,
+        get_string(
+            $result['queued'] ? 'coursereport:msg:queued' : 'coursereport:msg:sent',
+            'local_chronifycompliance',
+            $result['count']
+        ),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+
+if (optional_param('export', 0, PARAM_BOOL) && optional_param('download', 0, PARAM_BOOL)) {
+    require_sesskey();
+    $format = optional_param('format', \local_chronifycompliance\course\report_export::PDF, PARAM_ALPHA);
+    if (!in_array($format, \local_chronifycompliance\course\report_export::FORMATS, true)) {
+        throw new moodle_exception('invalidparameter');
+    }
+    $tabs = array_values(array_intersect(
+        \local_chronifycompliance\output\course_view::visible_tabs(),
+        optional_param_array('tabs', [], PARAM_ALPHA)
+    ));
+    $exporter = new \local_chronifycompliance\course\report_export($course, $PAGE->get_renderer('local_chronifycompliance'));
+    \local_chronifycompliance\event\course_report_exported::create([
+        'context' => $context,
+        'other' => ['format' => $format],
+    ])->trigger();
+    \core\session\manager::write_close();
+    if ($format !== \local_chronifycompliance\course\report_export::PDF) {
+        [$columns, $rows] = match ($format) {
+            \local_chronifycompliance\course\report_export::CSV_LEARNERS => $exporter->learners_csv(),
+            \local_chronifycompliance\course\report_export::CSV_ACTIVITIES => $exporter->activities_csv(),
+            default => $exporter->questions_csv(),
+        };
+        \core\dataformat::download_data($exporter->filename($format), 'csv', $columns, new ArrayIterator($rows));
+        die();
+    }
+    send_file(
+        $exporter->pdf($tabs ?: ['summary'], optional_param('signature', 0, PARAM_BOOL)),
+        $exporter->filename('report') . '.pdf',
+        0,
+        0,
+        true,
+        true,
+        'application/pdf'
+    );
+    die();
+}
+
 // First visit: queue the first check instead of running it here.
 if (!audit_store::get((int) $course->id) && !audit_store::get_requested((int) $course->id)) {
     check_course::request((int) $course->id);
@@ -97,5 +200,25 @@ if (audit_store::get_requested((int) $course->id)) {
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo $renderer->course_report($course, $tab);
+// Opened from the course (More menu or banner): no side menu, the page stays about this course.
+echo \local_chronifycompliance\local\page::open(
+    'completion',
+    !\local_chronifycompliance\local\page::from_course(),
+    'coursereport'
+);
+if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
+    echo $renderer->render((new \local_chronifycompliance\output\course_view(
+        $course,
+        $tab,
+        optional_param('f', '', PARAM_ALPHA),
+        optional_param('page', 0, PARAM_INT),
+        optional_param('period', \local_chronifycompliance\course\timeline::DEFAULT_PERIOD, PARAM_INT),
+        optional_param('timeline', 0, PARAM_BOOL) ? optional_param_array('k', [], PARAM_ALPHA) : null,
+        optional_param('message', '', PARAM_ALPHA),
+        optional_param('teacher', 0, PARAM_INT)
+    ))->with_export(optional_param('export', 0, PARAM_BOOL)));
+} else {
+    echo $renderer->course_report($course, $tab);
+}
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

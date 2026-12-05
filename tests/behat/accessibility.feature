@@ -26,7 +26,7 @@ Feature: Every Chronify.Compliance screen is accessible and fits a phone
       | Security         |
       | Frameworks       |
       | Reports          |
-      | Data and refresh |
+      | Data processing |
 
   Scenario Outline: A course screen meets accessibility standards on a phone
     Given I change viewport size to "360x740"
