@@ -441,4 +441,49 @@ final class course_checks_test extends \advanced_testcase {
         $findings = $this->run_check((int) $course->id, 'prereqbroken');
         $this->assertSame('check:prereqbroken:messagemissing', $findings[0]->messagekey);
     }
+
+    /**
+     * Completed too fast: three in a fraction of the usual time give a finding with a link to Course progress; two do
+     * not; old completions and courses with fewer than 10 completers do not count; time tracking off skips it.
+     */
+    public function test_completedfast(): void {
+        global $DB;
+        $course = $this->scenario('completedfast');
+        $findings = $this->run_check((int) $course->id, 'completedfast');
+        $this->assertCount(1, $findings);
+        $this->assertSame(base_check::SEVERITY_WARNING, $findings[0]->severity);
+        $this->assertSame(3, $findings[0]->messageparams['count']);
+        $this->assertSame('1.0 h', $findings[0]->messageparams['usual']);
+        $this->assertStringContainsString('report=courseprogress', $findings[0]->details['url']);
+        $this->assertStringContainsString('x%5Bpace%5D=fast', $findings[0]->details['url']);
+
+        // One of the three completed long ago: two left, no finding.
+        $fast = $DB->get_field('user', 'id', ['username' => 'cd-demo-fast-0']);
+        $DB->set_field(
+            'course_completions',
+            'timecompleted',
+            time() - 200 * DAYSECS,
+            ['course' => $course->id, 'userid' => $fast]
+        );
+        $this->assertSame([], $this->run_check((int) $course->id, 'completedfast'));
+
+        // Back to three, but with fewer than 10 completers there is no usual time.
+        $DB->set_field('course_completions', 'timecompleted', time() - DAYSECS, ['course' => $course->id, 'userid' => $fast]);
+        $this->assertCount(1, $this->run_check((int) $course->id, 'completedfast'));
+        $slow = $DB->get_fieldset_select('user', 'id', $DB->sql_like('username', ':u'), ['u' => 'cd-demo-fast-1_']);
+        [$insql, $params] = $DB->get_in_or_equal($slow, SQL_PARAMS_NAMED);
+        $DB->delete_records_select(
+            'course_completions',
+            "course = :course AND userid {$insql}",
+            ['course' => $course->id] + $params
+        );
+        $DB->delete_records_select('course_completions', 'course = :course AND userid IN (SELECT id FROM {user}
+            WHERE username IN (:a, :b, :c))', ['course' => $course->id, 'a' => 'cd-demo-fast-9', 'b' => 'cd-demo-fast-8',
+            'c' => 'cd-demo-fast-7']);
+        $this->assertSame([], $this->run_check((int) $course->id, 'completedfast'));
+
+        // Time tracking off: the check does not run.
+        set_config('timetracking', 0, 'local_chronifycompliance');
+        $this->assertSame([], $this->run_check((int) $course->id, 'completedfast'));
+    }
 }

@@ -42,6 +42,10 @@
     [
      "Risk score",
      "Every number of the risk score, and the days without access that make someone at risk on User access."
+    ],
+    [
+     "Time tracking",
+     "Measure time spent (on by default), Measure administrators (off by default) and how long measured time is kept (2 years by default). Time counts while a page is in front of someone who is using it and pauses after 60 seconds without a click, key press, scroll or playing video. Only minutes per person, course, activity and day are kept; nothing leaves your site. Each site administrator sees a message about it once, with a line you may add to your site policy."
     ]
    ]
   },
@@ -58,5 +62,5 @@
    ]
   }
  ],
- "number": 9
+ "number": 10
 }

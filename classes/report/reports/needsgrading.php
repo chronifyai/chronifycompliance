@@ -313,6 +313,7 @@ class needsgrading extends designed_report {
             $params['teacher'] = $teacher;
         }
         $now = time();
+        $weekday = \local_chronifycompliance\local\timetrack::day($now - 6 * DAYSECS);
         $sum = fn(string $kind) => "COALESCE((SELECT SUM(kw.waiting) FROM {$wait} kw WHERE kw.pass = {$pass}
                                      AND kw.courseid = {alias}.courseid AND kw.kind = '{$kind}'), 0)";
         $title = fn(string $name) => new \lang_string('report:needsgrading:col:' . $name, $component);
@@ -326,13 +327,14 @@ class needsgrading extends designed_report {
             'params' => $params,
             'columns' => [
                 ['name' => 'teacher', 'title' => $title('teacher'), 'type' => self::TEXT, 'field' => 'lcct.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lcct.id'],
                     'extra' => ['tfirstname' => 'lcct.firstname', 'tlastname' => 'lcct.lastname'],
                     'format' => fn($v, $row) => $row && $row->tlastname !== null
                         ? self::person_name((object) ['firstname' => $row->tfirstname, 'lastname' => $row->tlastname])
                         : get_string('report:needsgrading:noteacher', $component)],
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'assignments', 'title' => $title('assignments'), 'type' => self::INT,
                     'field' => $sum(dataset::KIND_ASSIGN)],
                 ['name' => 'quiz', 'title' => $title('quiz'), 'type' => self::INT, 'field' => $sum(dataset::KIND_QUIZ)],
@@ -341,6 +343,10 @@ class needsgrading extends designed_report {
                     'field' => "COALESCE((SELECT {$now} - MIN(ow.oldest) FROM {$wait} ow WHERE ow.pass = {$pass}
                                 AND ow.courseid = {alias}.courseid AND ow.waiting > 0 AND ow.oldest > 0), 0)",
                     'format' => fn($v) => (int) $v > 0 ? self::amount(floor((int) $v / DAYSECS), 'day') : '-'],
+                ['name' => 'grading', 'title' => $title('grading'), 'type' => self::INT, 'right' => true,
+                    'field' => self::time_sum_sql("td.userid = {alias}.teacherid AND td.courseid = {alias}.courseid
+                                                   AND td.kind = 'grading' AND td.day >= {$weekday}"),
+                    'format' => fn($v) => self::active_time((int) $v)],
             ],
             'sort' => ['oldest', SORT_DESC],
         ];

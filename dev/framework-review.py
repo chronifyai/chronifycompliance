@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a review table of a framework file, for the reviewer who signs it off.
+"""Write a review table of a framework file, for Kanonik and for the organizations that review it for their site.
 
 Usage: dev/framework-review.py nistcsf2   (writes docs/frameworks/nistcsf2.md)
 """
@@ -20,8 +20,7 @@ out = [
     '',
     '**Scope line:** ' + data['scope'],
     '',
-    '**Review:** ' + (data.get('review', {}).get('reviewer') or 'not signed off yet')
-    + ((', ' + data['review']['date']) if data.get('review', {}).get('date') else ''),
+    '**Prepared by:** Kanonik, from the official text. Each site records its own review on the Frameworks page.',
     '',
     str(len(data['controls'])) + ' controls: ' + str(len(linked)) + ' checked in Moodle, '
     + str(len(data['controls']) - len(linked)) + ' outside Moodle.',

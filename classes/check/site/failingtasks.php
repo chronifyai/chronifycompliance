@@ -61,23 +61,30 @@ class failingtasks extends site_check {
         $findings = [];
         // The completion tasks have their own check (completiontasks).
         [$notin, $params] = $DB->get_in_or_equal(self::OWN_CHECK, SQL_PARAMS_NAMED, 'c', false);
-        $scheduled = $DB->count_records_select('task_scheduled', "faildelay > 0 AND disabled = 0 AND classname {$notin}", $params);
+        $classnames = $DB->get_fieldset_select(
+            'task_scheduled',
+            'classname',
+            "faildelay > 0 AND disabled = 0 AND classname {$notin}",
+            $params
+        );
+        $scheduled = count($classnames);
         if ($scheduled) {
             $findings[] = $this->security_finding(
                 'check:failingtasks:messagescheduled',
                 ['count' => $scheduled],
                 new \moodle_url('/admin/tool/task/scheduledtasks.php'),
                 ['case' => 'scheduled']
-            );
+            )->with_items($classnames);
         }
-        $adhoc = $DB->count_records_select('task_adhoc', 'faildelay > 0');
+        $adhocids = $DB->get_fieldset_select('task_adhoc', 'id', 'faildelay > 0');
+        $adhoc = count($adhocids);
         if ($adhoc) {
             $findings[] = $this->security_finding(
                 'check:failingtasks:messageadhoc',
                 ['count' => $adhoc],
                 new \moodle_url('/admin/tool/task/adhoctasks.php'),
                 ['case' => 'adhoc']
-            );
+            )->with_items($adhocids);
         }
         return $findings;
     }

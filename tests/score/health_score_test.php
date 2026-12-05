@@ -58,6 +58,7 @@ final class health_score_test extends \advanced_testcase {
     private const PINNED = [
         'addedaftercriteria' => [98, 97, 100],
         'circular' => [93, 90, 100],
+        'completedfast' => [98, 97, 100],
         'healthy' => [100, 100, 100],
         'manualrole' => [93, 90, 100],
         'nocriteria' => [93, 90, 100],
@@ -67,7 +68,9 @@ final class health_score_test extends \advanced_testcase {
         'prereqbroken' => [93, 90, 100],
         'readyactivities' => [98, 97, 100],
         'readycompletion' => [100, 100, 100],
+        'readyduedates' => [98, 97, 100],
         'readyenddate' => [100, 100, 100],
+        'readyenrolment' => [100, 100, 100],
         'readylearners' => [100, 100, 100],
         'readysections' => [100, 100, 100],
         'readyteacher' => [98, 97, 100],

@@ -23,6 +23,7 @@ use local_chronifycompliance\framework\evaluator;
 use local_chronifycompliance\framework\framework;
 use local_chronifycompliance\framework\loader;
 use local_chronifycompliance\framework\result_store;
+use local_chronifycompliance\framework\review_store;
 use local_chronifycompliance\local\setup;
 use moodle_url;
 use renderer_base;
@@ -48,16 +49,98 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
     protected string $frameworkid;
     /** @var string Sort order. */
     protected string $sort;
+    /** @var array Values and errors of the review form after a failed submit. */
+    protected array $reviewform = [];
+    /** @var bool Whether Contact Kanonik shows in the page (no JavaScript). */
+    protected bool $contact = false;
 
     /**
      * Constructor.
      *
      * @param string $frameworkid Framework to show; the first chosen one when empty or not chosen.
      * @param string $sort status (Not met first) or control (framework order).
+     * @param array $reviewform Values and errors of the review form after a failed submit, or open => true.
+     * @param bool $contact Show Contact Kanonik in the page.
      */
-    public function __construct(string $frameworkid = '', string $sort = 'status') {
+    public function __construct(string $frameworkid = '', string $sort = 'status', array $reviewform = [], bool $contact = false) {
         $this->frameworkid = $frameworkid;
         $this->sort = in_array($sort, self::SORTS, true) ? $sort : 'status';
+        $this->reviewform = $reviewform;
+        $this->contact = $contact;
+    }
+
+    /**
+     * About this framework: what it is, the official text, who prepared the mapping and the review for this site.
+     *
+     * @param framework $framework
+     * @param array $form Values and errors of the review form after a failed submit.
+     * @return array
+     */
+    public static function export_about(framework $framework, array $form = []): array {
+        global $USER;
+        $component = 'local_chronifycompliance';
+        $manager = get_string_manager();
+        $state = review_store::state($framework);
+        $review = $state['review'];
+        $data = [
+            'desc' => $manager->string_exists('framework:' . $framework->id . ':desc', $component)
+                ? get_string('framework:' . $framework->id . ':desc', $component) : '',
+            'heading' => str_contains($framework->name, $framework->version) || $framework->version === ''
+                ? $framework->name : $framework->name . ', ' . $framework->version,
+            'scope' => $framework->scope,
+            'officialurl' => $framework->source,
+            'kanonikurl' => 'https://kanonik.ai',
+            'mapping' => get_string('frameworks:mapping', $component, (object) [
+                'revision' => $framework->revision, 'date' => $framework->prepared_month()]),
+            'state' => $state['state'],
+            'none' => $state['state'] === review_store::NONE,
+            'done' => $state['state'] === review_store::DONE,
+            'updated' => $state['state'] === review_store::UPDATED,
+            'tag' => get_string('frameworks:review:' . $state['state'] . ':tag', $component),
+        ];
+        if ($review) {
+            $a = (object) [
+                'name' => s($review->name) . ($review->role ? ', ' . s($review->role) : ''),
+                'date' => userdate($review->timecreated, get_string('strftimedate', 'langconfig')),
+                'revision' => s($review->revision),
+                'old' => s($review->revision),
+            ];
+            if ($state['state'] === review_store::DONE) {
+                $data['text'] = get_string('frameworks:review:done', $component, $a);
+                $data['note'] = $review->note ? get_string('frameworks:review:notelabel', $component, s($review->note)) : '';
+            } else {
+                $a->revision = s($framework->revision);
+                $data['text'] = get_string('frameworks:review:updated', $component, $a);
+                $data['changed'] = $state['changed']
+                    ? get_string('frameworks:review:changedlist', $component, implode(', ', $state['changed'])) : '';
+            }
+        } else {
+            $data['text'] = get_string('frameworks:review:none', $component);
+        }
+        $data['form'] = [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $framework->id]))->out(false),
+            'reviewurl' => (new moodle_url(
+                '/local/chronifycompliance/frameworks.php',
+                ['fw' => $framework->id, 'review' => 1],
+                'lcc-fw-review-form'
+            ))->out(false),
+            'sesskey' => sesskey(),
+            'frameworkid' => $framework->id,
+            'title' => get_string('frameworks:review:title', $component, $framework->name),
+            'kicker' => get_string('frameworks:review:kicker', $component, $framework->name),
+            'name' => $form['name'] ?? fullname($USER),
+            'role' => $form['role'] ?? '',
+            'note' => $form['note'] ?? '',
+            'checked' => !empty($form['checked']),
+            'nameerror' => $form['nameerror'] ?? '',
+            'checkerror' => $form['checkerror'] ?? '',
+            'open' => !empty($form),
+            'mapping' => $data['mapping'],
+            'exportreview' => get_string('export:reviewed', $component, (object) [
+                'name' => s($form['name'] ?? fullname($USER)), 'revision' => s($framework->revision),
+                'date' => userdate(time(), get_string('strftimedate', 'langconfig'))]),
+        ];
+        return $data;
     }
 
     /**
@@ -259,6 +342,10 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 'statuslabel' => get_string('framework:status:' . $status, $component),
                 'pillclass' => 'lcd-pill ' . self::PILLS[$status],
                 'note' => $control->note,
+                'anchor' => \local_chronifycompliance\framework\counts_toward::anchor($control->id),
+                'clause' => $control->clause,
+                'clauselabel' => $control->clause
+                    ? get_string('frameworks:clause', $component, $framework->clauseprefix . $control->id) : '',
                 'evidence' => [],
                 'position' => $position++,
                 'expert' => null,
@@ -298,9 +385,6 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
         if ($counts[evaluator::NOT_CHECKED]) {
             $summary .= ' ' . get_string('frameworks:summarynotchecked', $component, $counts[evaluator::NOT_CHECKED]);
         }
-        $review = $framework->is_reviewed()
-            ? get_string('frameworks:reviewed', $component, (object) $framework->review)
-            : get_string('frameworks:notreviewed', $component);
         $invite = invitation::for_page('security', new moodle_url('https://kanonik.ai'));
         $sorts = [];
         foreach (self::SORTS as $sort) {
@@ -329,7 +413,12 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             'summary' => $summary,
             'checkedcount' => $checked,
             'scope' => $framework->scope,
-            'review' => $review,
+            'about' => self::export_about($framework, $this->reviewform),
+            'kanonik' => $output->render(new kanonik_contact(
+                'frameworks',
+                new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $framework->id]),
+                $this->contact
+            )),
             'source' => $framework->source,
             'evaluated' => $time ? get_string('frameworks:evaluated', $component, data_age::format_time($time)) : '',
             'sorts' => $sorts,

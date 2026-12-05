@@ -598,6 +598,7 @@
         <INDEX NAME="passassign" UNIQUE="false" FIELDS="pass, assignid"/>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
         <INDEX NAME="passwaiting" UNIQUE="false" FIELDS="pass, waiting"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_aitem" COMMENT="Assignments: one row per assignment with submissions, per snapshot pass (dataset assignments).">
@@ -635,6 +636,7 @@
       <INDEXES>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
         <INDEX NAME="passtime" UNIQUE="false" FIELDS="pass, timemodified"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_gcourse" COMMENT="Grades: final grade figures of each course for each report period, per snapshot pass (dataset grades).">
@@ -676,6 +678,7 @@
         <INDEX NAME="passquiz" UNIQUE="false" FIELDS="pass, quizid, timefinish"/>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
         <INDEX NAME="passtime" UNIQUE="false" FIELDS="pass, timefinish"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_qitem" COMMENT="Quizzes: one row per quiz with finished attempts, per snapshot pass (dataset quizzes).">
@@ -705,6 +708,10 @@
         <FIELD NAME="name" TYPE="char" LENGTH="1333" NOTNULL="false" SEQUENCE="false"/>
         <FIELD NAME="attempts" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="correct" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Answers fully right."/>
+        <FIELD NAME="scoresum" TYPE="number" LENGTH="14" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="Sum of the attempt scores (percent) of the answers."/>
+        <FIELD NAME="rightscoresum" TYPE="number" LENGTH="14" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="Sum of the attempt scores of the answers that were right."/>
+        <FIELD NAME="scoresquares" TYPE="number" LENGTH="18" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="Sum of the squared attempt scores."/>
+        <FIELD NAME="discrim" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" COMMENT="How well the question tells strong from weak learners: point biserial correlation times 100; null when not judged."/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
@@ -876,6 +883,7 @@
       <INDEXES>
         <INDEX NAME="passexpires" UNIQUE="false" FIELDS="pass, expires"/>
         <INDEX NAME="passcert" UNIQUE="false" FIELDS="pass, certkey"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_bissue" COMMENT="Badges: one row per badge earned, per snapshot pass (dataset badges).">
@@ -894,6 +902,7 @@
       <INDEXES>
         <INDEX NAME="passdate" UNIQUE="false" FIELDS="pass, dateissued"/>
         <INDEX NAME="passbadge" UNIQUE="false" FIELDS="pass, badgeid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_bitem" COMMENT="Badges: one row per badge, per snapshot pass (dataset badges).">
@@ -932,6 +941,7 @@
       <INDEXES>
         <INDEX NAME="passcomp" UNIQUE="false" FIELDS="pass, competencyid"/>
         <INDEX NAME="passframework" UNIQUE="false" FIELDS="pass, frameworkid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_citem" COMMENT="Competencies: one row per competency with ratings, per snapshot pass (dataset competencies).">
@@ -968,6 +978,8 @@
       <INDEXES>
         <INDEX NAME="passcreated" UNIQUE="false" FIELDS="pass, created"/>
         <INDEX NAME="passforum" UNIQUE="false" FIELDS="pass, forumid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
+        <INDEX NAME="passdiscussion" UNIQUE="false" FIELDS="pass, discussionid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_fitem" COMMENT="Forums: one row per forum, per snapshot pass (dataset forums).">
@@ -1023,6 +1035,7 @@
       <INDEXES>
         <INDEX NAME="passtime" UNIQUE="false" FIELDS="pass, timemodified"/>
         <INDEX NAME="passactivity" UNIQUE="false" FIELDS="pass, activityid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_hitem" COMMENT="H5P: one row per H5P activity, per snapshot pass (dataset h5p).">
@@ -1110,6 +1123,7 @@
       <INDEXES>
         <INDEX NAME="passday" UNIQUE="false" FIELDS="pass, day"/>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_msgcourse" COMMENT="Messages: figures of each course for each report period and kind, per snapshot pass (dataset messages).">
@@ -1211,6 +1225,7 @@
         <FIELD NAME="median" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds per learner."/>
         <FIELD NAME="completers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Learners with time who completed the course."/>
         <FIELD NAME="mediancompleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds of those who completed."/>
+        <FIELD NAME="estseconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Seconds of the total that are estimates from clicks (days before time was measured)."/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
@@ -1390,6 +1405,297 @@
       </KEYS>
       <INDEXES>
         <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timebeat" COMMENT="Time tracking: beats waiting to be added up by the minute task. Emptied every minute.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for the site."/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for none."/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Kind of page."/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Active seconds the page counted."/>
+        <FIELD NAME="focus" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when the page had the focus."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timeday" COMMENT="Time tracking: active seconds per person, course, activity, kind of page and day.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for the site."/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 for none."/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Kind of page."/>
+        <FIELD NAME="day" TYPE="int" LENGTH="8" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="YYYYMMDD in the server time zone."/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userday" UNIQUE="true" FIELDS="userid, courseid, cmid, kind, day"/>
+        <INDEX NAME="day" UNIQUE="false" FIELDS="day"/>
+        <INDEX NAME="coursedate" UNIQUE="false" FIELDS="courseid, day"/>
+        <INDEX NAME="cmday" UNIQUE="false" FIELDS="cmid, day"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timesess" COMMENT="Time tracking: sessions, from the first to the last beat with no gap over 30 minutes, with their active seconds.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timestart" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeend" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Active seconds in the session."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userend" UNIQUE="false" FIELDS="userid, timeend"/>
+        <INDEX NAME="timeend" UNIQUE="false" FIELDS="timeend"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timeuc" COMMENT="Time per person: seconds in each course, measured or estimated before measuring began, per snapshot pass (dataset usertime).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="estseconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Seconds that are estimates from clicks."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passusercourse" UNIQUE="false" FIELDS="pass, userid, courseid"/>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timeuser" COMMENT="Time per person: seconds on the whole site in the last 30 days, per snapshot pass (dataset usertime).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="estseconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Seconds that are estimates from clicks."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passuser" UNIQUE="false" FIELDS="pass, userid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timecourse" COMMENT="Time per person: usual times per course (medians of those who completed and who stopped), per snapshot pass (dataset usertime). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="completers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="mediancompleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds of those who completed."/>
+        <FIELD NAME="stoppers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="medianstopped" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds of those who stopped part way."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcourse" UNIQUE="false" FIELDS="pass, courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timecm" COMMENT="Time per activity: people with measured time and their median seconds, per snapshot pass (dataset cmtime). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="modname" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Activity type."/>
+        <FIELD NAME="instance" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Activity instance id."/>
+        <FIELD NAME="people" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="median" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median seconds per person."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passcm" UNIQUE="false" FIELDS="pass, cmid"/>
+        <INDEX NAME="passmod" UNIQUE="false" FIELDS="pass, modname, instance"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_timesite" COMMENT="Time on the site per day: active seconds of everyone and the median visit, per snapshot pass (dataset sitetime). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pass" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Start time of the refresh that loaded the row."/>
+        <FIELD NAME="day" TYPE="int" LENGTH="8" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="YYYYMMDD."/>
+        <FIELD NAME="seconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="est" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when the day is an estimate from clicks."/>
+        <FIELD NAME="visits" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Visits that ended that day (measured only)."/>
+        <FIELD NAME="mediansession" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Median active seconds of those visits."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="passday" UNIQUE="false" FIELDS="pass, day"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_fwreview" COMMENT="Reviews of a framework mapping recorded on this site: who checked how a revision applies to the site, and when.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="framework" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Framework id, for example ferpa."/>
+        <FIELD NAME="revision" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="Revision of the mapping file that was reviewed."/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Account that recorded the review."/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Name of the reviewer as entered."/>
+        <FIELD NAME="role" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Their role, optional."/>
+        <FIELD NAME="note" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Optional note shown on the Frameworks page and in the evidence export."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="frameworktime" UNIQUE="false" FIELDS="framework, timecreated"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_cchange" COMMENT="Course changes from the standard log: course settings, sections and activities created, changed or deleted (dataset coursechanges).">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who made the change; 0 once that account is deleted."/>
+        <FIELD NAME="target" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="course, section or module."/>
+        <FIELD NAME="action" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="created, updated or deleted."/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course module, for activity changes."/>
+        <FIELD NAME="objectid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Section or module id from the log."/>
+        <FIELD NAME="modname" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Activity type, for activity changes."/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Activity or section name at the time, when the log has it."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="coursetime" UNIQUE="false" FIELDS="courseid, timecreated"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_cscore" COMMENT="Weekly health score of each checked course, for the trend on the course report. No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="score" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="critical" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="warning" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="info" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="coursetime" UNIQUE="false" FIELDS="courseid, timecreated"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_msglog" COMMENT="Prepared messages sent from the course report: kind, counts and date only. No user ids and no text.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="recipients" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="managers" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="coursetime" UNIQUE="false" FIELDS="courseid, timecreated"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_cweek" COMMENT="Courses that need a look this week: the nightly ranking, each course once with its most urgent reason. No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="position" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="reason" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="details" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="position" UNIQUE="false" FIELDS="position"/>
+        <INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_nrule" COMMENT="Notification rules: on or off, settings and when each last ran. One row per notification, no user ids apart from who changed it.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="notification" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="settings" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="lastrun" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="enabledtime" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="baseline" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="notification" UNIQUE="true" FIELDS="notification"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_nsent" COMMENT="Who was told about which problem and at what level, so nothing is sent twice. Rows go when the reason is gone.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="notification" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="problemkey" TYPE="char" LENGTH="200" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="problemlevel" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="times" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timefirst" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timelast" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="notifuserkey" UNIQUE="true" FIELDS="notification, userid, problemkey"/>
+        <INDEX NAME="usertime" UNIQUE="false" FIELDS="userid, timelast"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_nlog" COMMENT="Sent log of notifications: counts only, sent and skipped with reasons and channels. No user ids and no text.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="notification" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="audience" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="sent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="people" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="resolved" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="People told within a week whose reason went away (finished, graded, fixed)."/>
+        <FIELD NAME="skipped" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="reasons" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="web" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="email" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="app" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+        <INDEX NAME="notiftime" UNIQUE="false" FIELDS="notification, timecreated"/>
       </INDEXES>
     </TABLE>
   </TABLES>

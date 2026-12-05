@@ -167,6 +167,7 @@
    "Course",
    "Last access ",
    "Active days ",
+   "Hours in course ",
    "First reply ",
    "Waiting for a grade "
   ],
@@ -176,6 +177,7 @@
     "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
     "31 days ago",
     "0",
+    "0 min",
     "2 days",
     "64"
    ],
@@ -184,6 +186,7 @@
     "<a href=\"#\" style=\"color:#0D1117\">Code of Conduct 2026</a>",
     "17 days ago",
     "3",
+    "1.8 h",
     "19 hours",
     "51"
    ],
@@ -192,6 +195,7 @@
     "<a href=\"#\" style=\"color:#0D1117\">Fire safety refresher</a>",
     "2 days ago",
     "14",
+    "11.5 h",
     "6 hours",
     "38"
    ],
@@ -200,6 +204,7 @@
     "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
     "Today",
     "21",
+    "17.2 h",
     "3 hours",
     "22"
    ],
@@ -208,6 +213,7 @@
     "<a href=\"#\" style=\"color:#0D1117\">New Starter Induction</a>",
     "Today",
     "26",
+    "23.0 h",
     "1 hour",
     "9"
    ]
