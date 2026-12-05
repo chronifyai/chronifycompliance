@@ -69,4 +69,10 @@ $capabilities = [
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [],
     ],
+    'local/chronifycompliance:managenotifications' => [
+        'riskbitmask' => RISK_SPAM | RISK_CONFIG,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [],
+    ],
 ];
