@@ -89,6 +89,20 @@ class finding_store {
                     $finding->status = finding::STATUS_OPEN;
                     $stats['reopened']++;
                     $critical[] = $finding;
+                } else if ($current->status === finding::STATUS_IGNORED && isset($finding->details['items'])) {
+                    // The ignore covers the items there when it was ignored (or at the first audit that listed items).
+                    $covered = $current->details['ignoreditems'] ?? $current->details['items'] ?? $finding->details['items'];
+                    if (array_diff($finding->details['items'], $covered)) {
+                        $finding->status = finding::STATUS_OPEN;
+                        $finding->ignorereason = null;
+                        $finding->ignoredby = null;
+                        $finding->timeignored = null;
+                        $stats['reopened']++;
+                        $critical[] = $finding;
+                    } else {
+                        $finding->details['ignoreditems'] = $covered;
+                        $stats['updated']++;
+                    }
                 } else {
                     $stats['updated']++;
                 }

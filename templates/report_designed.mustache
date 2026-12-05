@@ -1,0 +1,174 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/report_designed
+
+    A report laid out exactly as its design board (dev/design/boards): breadcrumb, headline sentence, star, Report
+    menu and Export; the period and dropdown filters; four numbers; rows of cards with the board's charts; and the
+    sortable table with pages.
+
+    Example context (json):
+    {
+        "id": "assignments", "name": "Assignments", "tag": "Assessment", "catalogurl": "#",
+        "headline": "212 submissions are waiting to be graded", "description": "What is waiting to be graded.",
+        "dataage": "", "pinned": false, "pinlabel": "Pin Assignments", "sesskey": "x", "returnto": "report",
+        "actionurl": "#", "reports": [{"name": "Assignments", "active": true, "pinned": false, "url": "#"}],
+        "exports": [{"label": "CSV", "url": "#"}], "ready": true, "hasprogress": false, "progress": 0,
+        "hascontrols": true, "periods": [{"label": "30 days", "active": true, "url": "#"}],
+        "selects": [{"id": "lcc-dsel-scope", "field": "x[scope]", "label": "Course or category",
+            "options": [{"value": "", "label": "All courses", "selected": true}]}],
+        "hidden": [{"name": "period", "value": 30}],
+        "numbercount": 1, "numbers": [{"label": "Waiting to be graded", "value": "212", "sub": "UP 9%", "tone": "crit"}],
+        "cardrows": [{"ratio": null, "two": false, "cards": [{"title": "Waiting, by age", "sub": "By days", "note": "",
+            "chart": {"hbars": {"labelwidth": 120, "rows": [{"label": "0 to 2 days", "width": 100, "display": "104",
+            "tone": "accent"}]} } }]}],
+        "designedtable": {"head": [{"title": "Assignment", "right": false, "sortable": true, "sorted": true, "ariasort": "descending",
+            "arrow": "▼", "url": "#"}], "rows": [{"cells": [{"html": "Case study 2", "url": "#", "tone": null,
+            "right": false}]}], "hasrows": true, "showing": "Showing 1 to 1 of 1", "pages": [{"label": 1,
+            "active": true, "url": "#"}], "prev": null, "next": null
+        }
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed" data-region="reports-view" data-report="{{id}}">
+    <header class="lcc-dhead">
+        <div class="lcc-dhead-text">
+            <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}" data-region="catalog-link">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{tag}}</nav>
+            <h1 class="lcc-dh1">{{#headline}}{{.}}{{/headline}}{{^headline}}{{name}}{{/headline}}</h1>
+            <p class="lcc-ddesc">{{description}}</p>
+            {{{dataage}}}
+        </div>
+        <div class="lcc-dhead-actions">
+            {{> local_chronifycompliance/reports_pin }}
+            <div class="dropdown" data-region="report-picker">
+                <button class="lcc-dbtn" type="button" id="lcc-report-picker" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="lcc-dbtn-muted">{{#str}}reports:choose, local_chronifycompliance{{/str}}</span> <b>{{name}}</b> &#9662;
+                </button>
+                <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-picker" data-region="report-list">
+                    {{#reports}}
+                        <a class="dropdown-item{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{#pinned}}<span aria-hidden="true">&#9733; </span>{{/pinned}}{{name}}</a>
+                    {{/reports}}
+                </div>
+            </div>
+            {{#ready}}
+                <div class="dropdown" data-region="report-export">
+                    <button class="lcc-dbtn lcc-dbtn-strong" type="button" id="lcc-report-export" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        {{#str}}reports:export, local_chronifycompliance{{/str}} &#9662;
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-export">
+                        {{#exports}}<a class="dropdown-item" href="{{url}}">{{label}}</a>{{/exports}}
+                    </div>
+                </div>
+            {{/ready}}
+        </div>
+    </header>
+    <section class="lcc-dbody" data-region="report">
+        {{^ready}}
+            <div class="alert alert-info" data-region="first-load">
+                <p class="mb-2">{{#str}}reports:firstload, local_chronifycompliance{{/str}}</p>
+                {{#hasprogress}}
+                    <div class="progress" role="progressbar" aria-label="{{#str}}reports:loadprogress, local_chronifycompliance{{/str}}" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: {{progress}}%"></div>
+                    </div>
+                    <p class="small text-muted mt-2 mb-0">{{progress}}%</p>
+                {{/hasprogress}}
+            </div>
+        {{/ready}}
+        {{#ready}}
+            {{#hascontrols}}
+                <form method="get" action="{{actionurl}}" class="lcc-dbar" data-region="report-controls">
+                    <input type="hidden" name="report" value="{{id}}">
+                    {{#hidden}}<input type="hidden" name="{{name}}" value="{{value}}">{{/hidden}}
+                    {{#periods.0}}
+                        <div class="lcc-dseg" role="group" aria-label="{{#str}}reports:period, local_chronifycompliance{{/str}}" data-region="report-period">
+                            {{#periods}}<a href="{{url}}"{{#active}} class="is-active" aria-current="true"{{/active}}>{{label}}</a>{{/periods}}
+                        </div>
+                    {{/periods.0}}
+                    {{#selects}}
+                        <div class="lcc-dselect">
+                            <label for="{{id}}">{{label}}</label>
+                            <span class="lcc-dselect-box">
+                                <select id="{{id}}" name="{{field}}" data-action="lcc-dfilter">
+                                    {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
+                                </select>
+                            </span>
+                        </div>
+                    {{/selects}}
+                    <noscript><button type="submit" class="lcc-dbtn">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button></noscript>
+                </form>
+            {{/hascontrols}}
+
+            <div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="report-headlines">
+                {{#numbers}}
+                    <div class="lcc-dnum">
+                        <div class="lcc-dnum-label">{{label}}</div>
+                        <b class="lcc-dnum-value">{{value}}</b>
+                        {{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}
+                    </div>
+                {{/numbers}}
+            </div>
+
+            {{#cardrows}}
+                <div class="lcc-drow{{#two}} lcc-drow-two{{/two}}"{{#ratio}} style="grid-template-columns: {{ratio}};"{{/ratio}}>
+                    {{#cards}}
+                        {{> local_chronifycompliance/design_card }}
+                    {{/cards}}
+                </div>
+            {{/cardrows}}
+
+            {{#designedtable}}
+                <section class="lcc-dtable" data-region="report-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                {{#head}}
+                                    <th scope="col"{{#right}} class="is-right"{{/right}}{{#ariasort}} aria-sort="{{ariasort}}"{{/ariasort}}>
+                                        {{#sortable}}<a href="{{url}}">{{title}} <span aria-hidden="true">{{arrow}}</span></a>{{/sortable}}
+                                        {{^sortable}}{{title}}{{/sortable}}
+                                    </th>
+                                {{/head}}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#rows}}
+                                <tr>
+                                    {{#cells}}
+                                        <td{{#right}} class="is-right"{{/right}}>{{#url}}<a href="{{url}}">{{{html}}}</a>{{/url}}{{^url}}{{#tone}}<span class="lcc-dpill lcc-dtone-{{tone}}">{{{html}}}</span>{{/tone}}{{^tone}}{{{html}}}{{/tone}}{{/url}}</td>
+                                    {{/cells}}
+                                </tr>
+                            {{/rows}}
+                        </tbody>
+                    </table>
+                    <div class="lcc-dtable-foot">
+                        <span>{{showing}}</span>
+                        {{#pages.1}}
+                            <nav class="lcc-dpager" aria-label="{{#str}}page, core{{/str}}">
+                                {{#prev}}<a href="{{prev}}" aria-label="{{#str}}previous, core{{/str}}">&lsaquo;</a>{{/prev}}{{^prev}}<span aria-hidden="true">&lsaquo;</span>{{/prev}}
+                                {{#pages}}{{#active}}<span aria-current="page">{{label}}</span>{{/active}}{{^active}}<a href="{{url}}">{{label}}</a>{{/active}}{{/pages}}
+                                {{#next}}<a href="{{next}}" aria-label="{{#str}}next, core{{/str}}">&rsaquo;</a>{{/next}}{{^next}}<span aria-hidden="true">&rsaquo;</span>{{/next}}
+                            </nav>
+                        {{/pages.1}}
+                    </div>
+                </section>
+            {{/designedtable}}
+        {{/ready}}
+    </section>
+</div>
+{{#js}}
+require(['local_chronifycompliance/report_designed'], function(r) {
+    r.init();
+});
+{{/js}}

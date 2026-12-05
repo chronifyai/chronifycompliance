@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/app_shell
+
+    Side menu of the plugin's own space. page::open() puts it in the frame, before the main area.
+
+    Example context (json):
+    {
+        "items": [
+            {"key": "dashboard", "label": "Overview", "url": "https://example.com/local/chronifycompliance/index.php",
+                "active": true, "open": false, "subs": [], "count": null, "countlabel": null},
+            {"key": "security", "label": "Security and Compliance", "url": "https://example.com/local/chronifycompliance/security.php",
+                "active": false, "open": true, "count": 2, "countlabel": "2 critical",
+                "subs": [{"key": "dashboard", "label": "Dashboard", "url": "#", "active": true}]}
+        ],
+        "version": "1.0.0", "data": "3:40 PM today", "nextrefresh": "1:00 AM", "refreshurl": "#"
+    }
+}}
+<nav class="lcc-side" aria-label="{{#str}}pluginname, local_chronifycompliance{{/str}}">
+    <div class="lcc-brand">
+        <span class="lcc-brand-name">Chronify<span class="lcc-brand-dot">.</span>Compliance</span>
+        {{#version}}<span class="lcc-mono lcc-brand-meta">v{{version}}</span>{{/version}}
+    </div>
+    <ul class="lcc-side-list">
+        {{#items}}
+            <li>
+                <a class="lcc-side-link{{#active}} is-active{{/active}}{{#open}} is-open{{/open}}" href="{{url}}" data-key="{{key}}"{{#active}} aria-current="page"{{/active}}>
+                    <span>{{label}}</span>
+                    {{#count}}<span class="lcc-mono lcc-side-count"><span aria-hidden="true">{{count}}</span><span class="lcd-visually-hidden">{{countlabel}}</span></span>{{/count}}
+                </a>
+                {{#open}}
+                    <ul class="lcc-side-sub">
+                        {{#subs}}
+                            <li><a class="lcc-side-link lcc-side-sublink{{#active}} is-active{{/active}}" href="{{url}}" data-tab="{{key}}"{{#active}} aria-current="page"{{/active}}>{{label}}</a></li>
+                        {{/subs}}
+                    </ul>
+                {{/open}}
+            </li>
+        {{/items}}
+    </ul>
+    <div class="lcc-side-foot lcc-mono">
+        {{#data}}<div>{{#str}}nav:datatime, local_chronifycompliance, {{data}}{{/str}}</div>{{/data}}
+        <div>{{#str}}nav:nextrefresh, local_chronifycompliance, {{nextrefresh}}{{/str}}</div>
+        {{#refreshurl}}<a href="{{refreshurl}}">{{#str}}nav:refreshnow, local_chronifycompliance{{/str}}</a>{{/refreshurl}}
+    </div>
+</nav>

@@ -141,8 +141,27 @@ class data_view implements \core\output\named_templatable, \renderable {
             get_string(refresher::uses_replica() ? 'data:setting:replica' : 'data:setting:noreplica', $component),
             get_string('data:setting:keep', $component, $keep),
         ];
+        $timezone = \core_date::get_server_timezone_object();
+        $clock = new \DateTime('now', $timezone);
+        $nowhour = (int) $clock->format('G');
+        $hoursrow = [];
+        foreach (range(0, 23) as $hour) {
+            $hoursrow[] = ['in' => refresher::within_window($hour), 'label' => $hour % 6 === 0 ? sprintf('%02d', $hour) : '',
+                'now' => $hour === $nowhour];
+        }
+        $current = count(array_filter($datasets, fn($d) => $d['status'] === 'ok'));
+        $failed = count(array_filter($datasets, fn($d) => $d['status'] === 'failed'));
+        $headline = get_string('data:headline', $component, ['current' => $current, 'total' => count($datasets)]);
+        if ($failed) {
+            $headline .= ' ' . get_string($failed === 1 ? 'data:headline:failedone' : 'data:headline:failed', $component, $failed);
+        }
         return [
-            'nav' => $output->render(new workspace_nav('data')),
+            'headline' => $headline,
+            'kicker' => get_string('data:kicker', $component, count($datasets)),
+            'nextin' => $next ? data_age::format_time($next) : null,
+            'hours' => $hoursrow,
+            'nowlabel' => get_string('data:now', $component, $clock->format('H:i')),
+            'windowlabel' => get_string('data:window', $component, $hours === '' ? get_string('data:anytime', $component) : $hours),
             'actionurl' => $url->out(false),
             'sesskey' => sesskey(),
             'canmanage' => has_capability('local/chronifycompliance:runscan', \context_system::instance()),

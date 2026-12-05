@@ -1,0 +1,83 @@
+{
+ "id": "scorm",
+ "title": "SCORM analysis",
+ "blocks": [
+  {
+   "p": "SCORM analysis opens from a SCORM problem. It shows what the package is, what learners' attempts reported, and the activity settings that match the package. The page is about that one package, so it has no side menu; the breadcrumb leads back."
+  },
+  {
+   "figure": "scorm",
+   "caption": "SCORM analysis of a package made in Articulate Storyline.",
+   "marks": [
+    [
+     760,
+     56
+    ],
+    [
+     18,
+     150
+    ],
+    [
+     631,
+     150
+    ],
+    [
+     18,
+     470
+    ],
+    [
+     816,
+     586
+    ]
+   ],
+   "legend": [
+    [
+     "Actions.",
+     "Back to the course report, Edit settings (the Moodle™ activity settings) and Analyze again."
+    ],
+    [
+     "Package.",
+     "SCORM version, number of SCOs, the authoring tool and version found in the package, how it reports to the LMS, the mastery score and the size."
+    ],
+    [
+     "What learners reported.",
+     "The status of the latest attempts as a bar with counts. Attempts without any status point at a package that does not report."
+    ],
+    [
+     "Recommended settings.",
+     "Current and recommended activity settings, with the confidence and the reason. Preview recommended settings applies them, with undo."
+    ],
+    [
+     "Changed values.",
+     "Highlighted values are the ones the recommendation changes."
+    ]
+   ]
+  },
+  {
+   "h3": "Loading and display",
+   "id": "loading"
+  },
+  {
+   "p": "At the bottom: how much the first screen loads, a rough start-up time on a slow connection, the stage size, and whether it fits the space the activity gives it."
+  },
+  {
+   "tip": [
+    "A package problem is fixed in the authoring tool",
+    "When the package itself must change (no status, no score, too heavy), Fix it for me gives steps for the authoring tool found in the package."
+   ]
+  },
+  {
+   "related": [
+    [
+     "fixhelp",
+     "Fix it for me"
+    ],
+    [
+     "completion",
+     "Completion"
+    ]
+   ]
+  }
+ ],
+ "number": 4
+}
