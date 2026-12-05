@@ -154,6 +154,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         if ($overview) {
             $data['overview'] = section_dashboard::export_overview($score, $output);
+            $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
+                ? notifications_dashboard::overview() : null;
             $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
