@@ -105,11 +105,30 @@ final class person_test extends \advanced_testcase {
         $this->assertCount(1, $problems);
         $this->assertSame('nocriteria', $problems[0]->checkid);
 
+        // The Summary tab renders with the courses, roles, statuses and problems.
+        global $PAGE;
+        $this->setAdminUser();
+        $PAGE->set_url('/local/chronifycompliance/person.php');
+        $PAGE->set_context(\context_system::instance());
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render(
+            new \local_chronifycompliance\output\learner_person((int) $user->id, 'summary')
+        );
+        foreach (
+            ['data-region="learner-learning"', 'data-region="learner-teaching"', 'data-status="overdue"',
+                'data-role="teacher"', 'Fire safety', 'Moving and handling', 'No completion conditions', 'Care assistant'] as $text
+        ) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $this->assertStringNotContainsString('[[', $html);
+        $search = \local_chronifycompliance\output\learner_person::matches('Lopez');
+        $this->assertSame('Maria Lopez', $search[0]['name']);
+        $this->assertSame('overdue', $search[0]['status']);
+
         // Someone who only teaches.
         $teacher = $gen->create_user(['firstname' => 'Tom', 'lastname' => 'Becker']);
         $gen->enrol_user($teacher->id, $teach->id, 'teacher');
         $this->refresh(['progress', 'grading']);
         $headline = (new person((int) $teacher->id))->headline();
-        $this->assertSame('Tom Becker teaches 1 courses and is not enrolled as a learner.', $headline);
+        $this->assertSame('Tom Becker teaches 1 course and is not enrolled as a learner.', $headline);
     }
 }

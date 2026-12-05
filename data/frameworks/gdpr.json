@@ -3,13 +3,18 @@
     "id": "gdpr",
     "name": "GDPR",
     "version": "Regulation (EU) 2016/679",
-    "revision": "1",
+    "revision": "2",
     "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     "scope": "Moodle™ controls checked against the GDPR obligations of a controller (Articles 5 to 49). Legal bases, contracts and breach response are outside Moodle™ and need your own evidence.",
-    "review": {
-        "reviewer": "",
-        "date": "",
-        "note": "Drafted from the GDPR text (Articles 5 to 49, the obligations of controllers and processors). Awaiting sign off."
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "changes": {
+        "2": [
+            "Art. 5(1)(f)",
+            "Art. 32"
+        ]
     },
     "groups": [
         {
@@ -39,7 +44,8 @@
                 "sitepolicy"
             ],
             "rule": "all",
-            "note": "Users are told how their data is used through a site or privacy policy they agree to. The legal basis itself is the organization's decision."
+            "note": "Users are told how their data is used through a site or privacy policy they agree to. The legal basis itself is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
         },
         {
             "id": "Art. 5(1)(b)",
@@ -50,7 +56,8 @@
                 "dataretention"
             ],
             "rule": "all",
-            "note": "The data registry gives the site and users a purpose. Whether the purposes are right is the organization's decision."
+            "note": "The data registry gives the site and users a purpose. Whether the purposes are right is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
         },
         {
             "id": "Art. 5(1)(c)",
@@ -76,7 +83,8 @@
                 "logretention"
             ],
             "rule": "all",
-            "note": "A retention period is set in the data registry, the expired data task runs, and the standard log does not keep events for ever."
+            "note": "A retention period is set in the data registry, the expired data task runs, and the standard log does not keep events for ever.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
         },
         {
             "id": "Art. 5(1)(f)",
@@ -87,12 +95,14 @@
                 "passwordstrength",
                 "adminmfa",
                 "riskyroles",
+                "personaldata",
                 "exposedfiles",
                 "debugdisplay",
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Login security, capabilities given to everyone, exposed files, debug output and session cookies."
+            "note": "Login security, capabilities given to everyone, exposed files, debug output and session cookies.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
         },
         {
             "id": "Art. 5(2)",
@@ -103,7 +113,8 @@
                 "logging"
             ],
             "rule": "all",
-            "note": "Moodle™ logs events, so changes and access can be shown later. Demonstrating compliance overall needs the organization's own records."
+            "note": "Moodle™ logs events, so changes and access can be shown later. Demonstrating compliance overall needs the organization's own records.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
         },
         {
             "id": "Art. 6",
@@ -121,7 +132,8 @@
                 "sitepolicy"
             ],
             "rule": "all",
-            "note": "With the Policies tool, Moodle™ records who accepted each policy version. Consent for other purposes needs its own records."
+            "note": "With the Policies tool, Moodle™ records who accepted each policy version. Consent for other purposes needs its own records.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_7"
         },
         {
             "id": "Art. 8",
@@ -147,7 +159,8 @@
                 "privacyofficer"
             ],
             "rule": "all",
-            "note": "Data requests are answered within 30 days and people can reach the privacy officer."
+            "note": "Data requests are answered within 30 days and people can reach the privacy officer.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_12"
         },
         {
             "id": "Art. 13 and 14",
@@ -158,7 +171,8 @@
                 "sitepolicy"
             ],
             "rule": "all",
-            "note": "A site or privacy policy users agree to. Its content needs the organization's review."
+            "note": "A site or privacy policy users agree to. Its content needs the organization's review.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_13"
         },
         {
             "id": "Art. 15",
@@ -170,7 +184,8 @@
                 "privacyofficer"
             ],
             "rule": "all",
-            "note": "Export requests through the privacy tool are answered in time and people can reach the privacy officer."
+            "note": "Export requests through the privacy tool are answered in time and people can reach the privacy officer.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_15"
         },
         {
             "id": "Art. 16",
@@ -189,7 +204,8 @@
                 "dataretention"
             ],
             "rule": "all",
-            "note": "Delete requests are answered in time and expired data is flagged for deletion."
+            "note": "Delete requests are answered in time and expired data is flagged for deletion.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_17"
         },
         {
             "id": "Art. 18",
@@ -207,7 +223,8 @@
                 "datarequests"
             ],
             "rule": "all",
-            "note": "The privacy tool exports a user's data as files; requests are answered in time."
+            "note": "The privacy tool exports a user's data as files; requests are answered in time.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_20"
         },
         {
             "id": "Art. 21",
@@ -241,7 +258,8 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Profiles need a login, guests do not get in automatically, and self registration is limited."
+            "note": "Profiles need a login, guests do not get in automatically, and self registration is limited.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_25"
         },
         {
             "id": "Art. 28",
@@ -259,7 +277,8 @@
                 "dataretention"
             ],
             "rule": "all",
-            "note": "The data registry records purposes and retention for the site and users. The full record of processing is kept by the organization."
+            "note": "The data registry records purposes and retention for the site and users. The full record of processing is kept by the organization.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_30"
         },
         {
             "id": "Art. 32",
@@ -270,6 +289,7 @@
                 "passwordstrength",
                 "adminmfa",
                 "riskyroles",
+                "personaldata",
                 "exposedfiles",
                 "debugdisplay",
                 "sessioncookies",
@@ -278,7 +298,8 @@
                 "backupstatus"
             ],
             "rule": "all",
-            "note": "Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups."
+            "note": "Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_32"
         },
         {
             "id": "Art. 33 and 34",
@@ -303,7 +324,8 @@
                 "privacyofficer"
             ],
             "rule": "all",
-            "note": "People can contact the privacy officer from their profile and a role is chosen as privacy officer. Whether a DPO is required is the organization's decision."
+            "note": "People can contact the privacy officer from their profile and a role is chosen as privacy officer. Whether a DPO is required is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_37"
         },
         {
             "id": "Art. 44 to 49",

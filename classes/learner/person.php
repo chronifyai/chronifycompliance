@@ -300,7 +300,8 @@ class person {
         $a = (object) ['name' => fullname($this->user), 'done' => $n->completed, 'total' => $n->learning,
             'overdue' => $n->overdue, 'teaching' => $n->teaching];
         if (!$n->learning) {
-            return get_string($n->teaching ? 'learnerreport:headline:teacheronly' : 'learnerreport:headline:none', $component, $a);
+            $key = $n->teaching === 1 ? 'learnerreport:headline:teacheronlyone' : 'learnerreport:headline:teacheronly';
+            return get_string($n->teaching ? $key : 'learnerreport:headline:none', $component, $a);
         }
         $text = get_string('learnerreport:headline', $component, $a);
         if ($n->overdue) {
