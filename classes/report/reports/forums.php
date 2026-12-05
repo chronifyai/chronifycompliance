@@ -141,6 +141,16 @@ class forums extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
         [$where, $params] = $this->where($filters);
         $table = '{' . dataset::TABLE . '}';
@@ -269,6 +279,7 @@ class forums extends designed_report {
             $params['type'] = $type;
         }
         $title = fn(string $name) => new \lang_string('report:forums:col:' . $name, 'local_chronifycompliance');
+        $fromday = \local_chronifycompliance\local\timetrack::day(self::from_time($filters));
         return [
             'table' => dataset::TABLE_FORUM,
             'joins' => [
@@ -287,6 +298,9 @@ class forums extends designed_report {
                 ['name' => 'noreply', 'title' => $title('noreply'), 'type' => self::INT, 'field' => '{alias}.noreply'],
                 ['name' => 'median', 'title' => $title('median'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.medianreply', 'format' => fn($v) => (int) $v ? self::duration_text((int) $v) : ''],
+                ['name' => 'hours', 'title' => $title('hours'), 'type' => self::INT,
+                    'field' => self::time_sum_sql("td.cmid = lccf.cmid AND td.day >= {$fromday}"),
+                    'format' => fn($v) => self::number(round((int) $v / HOURSECS))],
                 ['name' => 'last', 'title' => $title('last'), 'type' => self::INT, 'right' => true, 'field' => '{alias}.lastpost',
                     'format' => fn($v) => self::ago((int) $v)],
             ],

@@ -31,7 +31,7 @@ use local_chronifycompliance\data\row_dataset;
 class messages extends row_dataset {
     /** @var string Counts per day, course, sender and kind. */
     public const TABLE = 'local_chronifycompliance_msgfact';
-    /** @var string Courses with messages. */
+    /** @var string Figures per course, period and kind. */
     public const TABLE_COURSE = 'local_chronifycompliance_msgcourse';
     /** @var int Learner to learner. */
     public const LEARNER_LEARNER = 1;
@@ -247,15 +247,39 @@ class messages extends row_dataset {
     }
 
     /**
-     * One row per course with messages.
+     * Figures of each course with messages for each report period, for every kind together and for each kind.
      */
     protected function finish_pass(): void {
         global $DB;
-        $courses = $DB->get_fieldset_sql(
-            "SELECT DISTINCT courseid FROM {" . self::TABLE . "} WHERE pass = :pass AND courseid > 0",
-            ['pass' => $this->pass]
-        );
-        $DB->insert_records(self::TABLE_COURSE, array_map(fn($c) => ['pass' => $this->pass, 'courseid' => (int) $c], $courses));
+        $now = time();
+        $rows = [];
+        foreach (\local_chronifycompliance\report\filters::PERIODS as $days) {
+            $from = usergetmidnight($now - ($days - 1) * DAYSECS, \core_date::get_server_timezone());
+            $params = ['pass' => $this->pass, 'from' => $from, 'teacher' => self::LEARNER_TEACHER];
+            foreach (['0', 'f.kind'] as $kind) {
+                $group = $kind === '0' ? 'f.courseid' : 'f.courseid, f.kind';
+                $figures = $DB->get_recordset_sql(
+                    "SELECT {$group}, {$kind} AS kindvalue, SUM(f.messages) AS messages, COUNT(DISTINCT f.userid) AS people,
+                            SUM(CASE WHEN f.kind = :teacher THEN f.messages ELSE 0 END) AS toteacher,
+                            SUM(f.older) AS older, SUM(f.unread) AS unread
+                       FROM {" . self::TABLE . "} f
+                      WHERE f.pass = :pass AND f.courseid > 0 AND f.day >= :from
+                   GROUP BY {$group}",
+                    $params
+                );
+                foreach ($figures as $f) {
+                    $rows[] = ['pass' => $this->pass, 'courseid' => (int) $f->courseid, 'period' => $days,
+                        'kind' => (int) $f->kindvalue, 'messages' => (int) $f->messages, 'people' => (int) $f->people,
+                        'toteacher' => (int) $f->toteacher, 'older' => (int) $f->older, 'unread' => (int) $f->unread];
+                    if (count($rows) >= 1000) {
+                        $DB->insert_records(self::TABLE_COURSE, $rows);
+                        $rows = [];
+                    }
+                }
+                $figures->close();
+            }
+        }
+        $DB->insert_records(self::TABLE_COURSE, $rows);
     }
 
     /**

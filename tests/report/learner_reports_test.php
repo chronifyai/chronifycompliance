@@ -188,7 +188,7 @@ final class learner_reports_test extends \advanced_testcase {
      */
     public function test_certifications(): void {
         $this->assertSame(['2', '1', '1', '1'], $this->numbers('certifications'));
-        $rows = $this->table('certifications', 5);
+        $rows = $this->table('certifications', 6);
         $this->assertCount(3, $rows);
         $this->assertStringContainsString('Lapsed', $rows[0]);
     }

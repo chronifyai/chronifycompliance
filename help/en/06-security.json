@@ -3,6 +3,10 @@
  "title": "Security and Compliance",
  "subs": [
   [
+   "securitydashboard",
+   "Security and Compliance dashboard"
+  ],
+  [
    "securitychecks",
    "Security checks"
   ],
@@ -28,34 +32,97 @@
    "p": "Security and Compliance checks the settings of your Moodle™ site that protect accounts, data and the server, and measures your site against the frameworks you chose."
   },
   {
+   "h3": "Security and Compliance dashboard",
+   "id": "securitydashboard"
+  },
+  {
+   "p": "Security and Compliance opens on its dashboard. The Security checks tab lists every security finding by area, and the Frameworks tab measures your site against the frameworks you chose."
+  },
+  {
+   "figure": "securitydash",
+   "caption": "The Security and Compliance dashboard.",
+   "marks": [
+    [
+     16,
+     150
+    ],
+    [
+     16,
+     265
+    ],
+    [
+     820,
+     232
+    ],
+    [
+     8,
+     430
+    ],
+    [
+     16,
+     560
+    ],
+    [
+     690,
+     560
+    ]
+   ],
+   "legend": [
+    [
+     "Tabs.",
+     "Dashboard, Security checks and Frameworks. The side menu lists the same pages under Security and Compliance."
+    ],
+    [
+     "Security and site score.",
+     "The Security and Site and performance packs, weighted as in the overall score."
+    ],
+    [
+     "Fix security criticals.",
+     "One email to Kanonik Experts about every critical security and site problem, which you send yourself."
+    ],
+    [
+     "Packs.",
+     "The Security and Site and performance packs, and the framework controls met."
+    ],
+    [
+     "Do these first.",
+     "The security and site problems that cost the most points."
+    ],
+    [
+     "Frameworks.",
+     "Met, partly met and not met controls of each framework you chose, the score over the last 12 weeks and an invitation to Kanonik."
+    ]
+   ]
+  },
+  {
    "h3": "Security checks",
    "id": "securitychecks"
   },
   {
    "figure": "security",
-   "caption": "Security: problems grouped by area.",
+   "caption": "The Security checks tab: problems grouped by area.",
    "marks": [
     [
-     812,
-     72
+     16,
+     150
     ],
     [
      16,
-     190
+     240
     ],
     [
      18,
-     250
+     330
     ],
     [
      831,
-     330
+     395
     ]
    ],
    "legend": [
     [
-     "Security and Frameworks.",
-     "Switch between the security checks and the frameworks."
+     "Tabs.",
+     "Dashboard, Security checks and Frameworks."
     ],
     [
      "Security score.",
@@ -84,27 +151,27 @@
   },
   {
    "figure": "frameworks",
-   "caption": "NIST CSF 2.0: the controls a Moodle™ site can show.",
+   "caption": "NIST CSF 2.0: the controls a Moodle™ site can show, and who prepared and reviewed the mapping.",
    "marks": [
     [
      14,
-     213
+     238
     ],
     [
      708,
-     213
+     238
     ],
     [
      14,
-     280
+     317
     ],
     [
-     18,
-     505
+     14,
+     392
     ],
     [
-     18,
-     725
+     40,
+     626
     ]
    ],
    "legend": [
@@ -121,17 +188,31 @@
      "Met, partly met, not met and not checked yet."
     ],
     [
-     "Beyond Moodle™.",
-     "Kanonik covers the policies, people and vendors outside your site."
+     "About this framework.",
+     "What it is, a link to the official text, and the mapping prepared by Kanonik."
     ],
     [
-     "Controls.",
-     "Each control, what it asks, its status, and the evidence from the checks."
+     "Review.",
+     "Mark as reviewed records who at your organization checked the mapping for your site."
     ]
    ]
   },
   {
-   "p": "The frameworks count only what a Moodle™ site can show. Most of each framework covers your whole organization; those controls are not listed and need your own evidence. A framework result is not a statement that your organization is compliant. Each framework mapping is signed off by a named reviewer before release."
+   "p": "The frameworks count only what a Moodle™ site can show. Most of each framework covers your whole organization; those controls are not listed and need your own evidence. Some Info findings are still a gap for a framework: with automated backups off, NIST CSF 2.0 PR.DS-11 stays Not met, though it costs the health score little. A framework result is not a statement that your organization is compliant. Each mapping is prepared by Kanonik from the official text. Someone at your organization reviews it for your site and records it on the Frameworks page."
+  },
+  {
+   "h3": "Review a mapping for your site",
+   "id": "review"
+  },
+  {
+   "p": "About this framework, at the top of each framework, links to the official text and says who prepared the mapping. Each control has Read, a link to its clause, and How we check it. Mark as reviewed records who at your organization checked the mapping, with an optional role and note; the evidence export shows both. When a later release updates the mapping, the page shows Updated since your review and the controls that changed. Every finding also shows Counts toward: the controls of your frameworks that fixing it moves."
+  },
+  {
+   "h3": "Need another framework?",
+   "id": "kanonik"
+  },
+  {
+   "p": "Need another framework, on Setup and at the bottom of the Frameworks page, opens Contact Kanonik: tick the frameworks you are working toward (ISO/IEC 27001, SOC 2, HIPAA, WCAG 2.2 or another), add when you need it, and see the email exactly as it will be sent. Open in my email starts it in your own mail app; Copy text puts it on the clipboard. The plugin sends nothing. Kanonik replies within 24 hours."
   },
   {
    "h3": "Evidence export",

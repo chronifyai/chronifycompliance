@@ -134,7 +134,8 @@ final class engagement_test extends \advanced_testcase {
         foreach (['forums', 'h5p', 'completiontime', 'feedback', 'messages'] as $id) {
             $dataset = dataset_registry::get_dataset($id);
             refresher::reset($dataset);
-            $this->assertSame(refresher::RESULT_DONE, refresher::refresh($dataset, ['pace' => 0])->result, $id);
+            $outcome = refresher::refresh($dataset, ['pace' => 0]);
+            $this->assertSame(refresher::RESULT_DONE, $outcome->result, $id . ' ' . ($outcome->error ?? ''));
         }
     }
 

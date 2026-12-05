@@ -164,6 +164,16 @@ class h5p extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
         $now = time() + 1;
         $from = self::from_time($filters);
@@ -309,6 +319,7 @@ class h5p extends designed_report {
                                        / COUNT(DISTINCT lcca.userid) {$attempts})"],
                 ['name' => 'score', 'title' => $title('score'), 'type' => self::PERCENT,
                     'field' => "(SELECT AVG(CASE WHEN lcca.scored = 1 THEN lcca.score END) {$attempts})"],
+                self::time_column('time', 'report:h5p:col:time', self::cm_time_sql('{alias}.cmid')),
             ],
             'sort' => ['finished', SORT_ASC],
         ];

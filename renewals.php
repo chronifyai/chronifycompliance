@@ -55,8 +55,8 @@ if ($search !== '') {
     $params += ['s1' => '%' . $DB->sql_like_escape($search) . '%', 's2' => '%' . $DB->sql_like_escape($search) . '%'];
 }
 $courses = $DB->get_records_select('course', $where, $params, 'fullname', 'id, fullname, shortname', 0, 200);
-// Courses with a period always show, so they can be changed.
-if ($periods) {
+// Without a search, courses with a period always show, so they can be changed.
+if ($periods && $search === '') {
     $courses += $DB->get_records_list('course', 'id', array_keys($periods), 'fullname', 'id, fullname, shortname');
 }
 uasort($courses, fn($a, $b) => [!isset($periods[$a->id]), $a->fullname] <=> [!isset($periods[$b->id]), $b->fullname]);
