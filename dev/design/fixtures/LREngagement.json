@@ -1,0 +1,188 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "engagement": {
+   "numbers": [
+    {
+     "label": "Forum posts, 90 days",
+     "value": "23",
+     "sub": "4 started",
+     "tone": "info"
+    },
+    {
+     "label": "Badges",
+     "value": "3",
+     "sub": "",
+     "tone": "info"
+    },
+    {
+     "label": "Competencies proficient",
+     "value": "5 of 8",
+     "sub": "",
+     "tone": "info"
+    },
+    {
+     "label": "Messages sent, 30 days",
+     "value": "12",
+     "sub": "Count only",
+     "tone": "info"
+    }
+   ],
+   "forums": [
+    {
+     "name": "Questions for the tutor",
+     "url": "#",
+     "course": "Safeguarding 2026",
+     "teacher": false,
+     "posts": 5,
+     "replies": 5,
+     "last": "21 Nov"
+    },
+    {
+     "name": "Ask the trainer",
+     "url": "#",
+     "course": "Moving and handling",
+     "teacher": true,
+     "posts": 16,
+     "replies": "",
+     "last": "Today"
+    },
+    {
+     "name": "Introduce yourself",
+     "url": "#",
+     "course": "New Starter Induction",
+     "teacher": false,
+     "posts": 2,
+     "replies": 6,
+     "last": "3 Sep"
+    }
+   ],
+   "hasforums": true,
+   "badges": [
+    {
+     "name": "Data protection 2026",
+     "from": "Data protection basics",
+     "issued": "1 Oct 2026",
+     "expires": "1 Oct 2027"
+    },
+    {
+     "name": "Induction complete",
+     "from": "New Starter Induction",
+     "issued": "12 Sep 2026",
+     "expires": ""
+    },
+    {
+     "name": "Helpful reply",
+     "from": "Site badge",
+     "issued": "20 Oct 2026",
+     "expires": ""
+    }
+   ],
+   "hasbadges": true,
+   "badgecount": "3 issued",
+   "competencies": [
+    {
+     "name": "Moving people safely",
+     "state": {
+      "status": "completed",
+      "label": "Proficient"
+     }
+    },
+    {
+     "name": "Infection control",
+     "state": {
+      "status": "completed",
+      "label": "Proficient"
+     }
+    },
+    {
+     "name": "Fire procedures",
+     "state": {
+      "status": "inprogress",
+      "label": "In progress"
+     }
+    },
+    {
+     "name": "Record keeping",
+     "state": {
+      "status": "notrated",
+      "label": "Not rated"
+     }
+    }
+   ],
+   "hascompetencies": true,
+   "compsub": "Care assistant framework, 5 of 8 proficient"
+  }
+ }
+}

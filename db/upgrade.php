@@ -408,5 +408,314 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120900, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026121100) {
+        // Stage M1: datasets of the Needs grading, Teacher activity and Time spent reports.
+        $dbman = $DB->get_manager();
+        foreach (['sesday', 'sesstate', 'gwait', 'gteacher', 'tscourse'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121100, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121200) {
+        // Stage M2: datasets of the Overdue training and Attendance reports.
+        $dbman = $DB->get_manager();
+        foreach (['odue', 'attsess', 'attlog'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121200, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121300) {
+        // Stage M3: datasets of the Course readiness and Grade distribution reports, and learners of Attendance.
+        $dbman = $DB->get_manager();
+        foreach (['attuser', 'readycourse', 'gband'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121300, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121400) {
+        // Stage M4: datasets of the AI usage and Accessibility reports.
+        $dbman = $DB->get_manager();
+        foreach (['aiact', 'acsum', 'acact'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121400, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121500) {
+        // Stage N1: time tracking tables.
+        $dbman = $DB->get_manager();
+        foreach (['timebeat', 'timeday', 'timesess'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121500, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121600) {
+        // Stage N2: Time spent keeps how much of each total is an estimate.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_tscourse');
+        $field = new xmldb_field('estseconds', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'mediancompleted');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026121600, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121700) {
+        // Stage N3: time per person and the usual time per course.
+        $dbman = $DB->get_manager();
+        foreach (['timeuc', 'timeuser', 'timecourse'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026121700, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026121800) {
+        // Stage N4: time per activity and per day, and an index for time per activity.
+        $dbman = $DB->get_manager();
+        foreach (['timecm', 'timesite'] as $name) {
+            if (!$dbman->table_exists('local_chronifycompliance_' . $name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_chronifycompliance_' . $name);
+            }
+        }
+        $table = new xmldb_table('local_chronifycompliance_timeday');
+        $index = new xmldb_index('cmday', XMLDB_INDEX_NOTUNIQUE, ['cmid', 'day']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026121800, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026122200) {
+        // Stage P1: the learner report reads one person's rows from these tables.
+        $dbman = $DB->get_manager();
+        foreach (['asub', 'gfact', 'qatt', 'bissue', 'ucomp', 'fpost', 'msgfact', 'cert', 'hatt'] as $name) {
+            $table = new xmldb_table('local_chronifycompliance_' . $name);
+            $index = new xmldb_index('passuser', XMLDB_INDEX_NOTUNIQUE, ['pass', 'userid']);
+            if ($dbman->table_exists($table) && !$dbman->index_exists($table, $index)) {
+                $dbman->add_index($table, $index);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026122200, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026122600) {
+        // Stage P5: replies in the discussions one person started.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_fpost');
+        $index = new xmldb_index('passdiscussion', XMLDB_INDEX_NOTUNIQUE, ['pass', 'discussionid']);
+        if ($dbman->table_exists($table) && !$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026122600, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123100) {
+        // Stage Q3: the nightly full scan is on by default. Turn it on where the administrator never changed the task;
+        // a schedule they changed or a task they turned off themselves stays as they set it.
+        $DB->set_field('task_scheduled', 'disabled', 0, [
+            'classname' => '\\local_chronifycompliance\\task\\scan_site',
+            'customised' => 0,
+        ]);
+        upgrade_plugin_savepoint(true, 2026123100, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123101) {
+        // Stage Q6: reviews of a framework mapping recorded on the site.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_fwreview');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('framework', XMLDB_TYPE_CHAR, '32', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('revision', XMLDB_TYPE_CHAR, '16', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('name', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('role', XMLDB_TYPE_CHAR, '255', null, null, null, null);
+        $table->add_field('note', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('frameworktime', XMLDB_INDEX_NOTUNIQUE, ['framework', 'timecreated']);
+        $table->add_index('userid', XMLDB_INDEX_NOTUNIQUE, ['userid']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026123101, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123103) {
+        // Stage R1: question discrimination, course changes and weekly course health.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_chronifycompliance_qques');
+        $fields = [
+            new xmldb_field('scoresum', XMLDB_TYPE_NUMBER, '14, 2', null, XMLDB_NOTNULL, null, '0', 'correct'),
+            new xmldb_field('rightscoresum', XMLDB_TYPE_NUMBER, '14, 2', null, XMLDB_NOTNULL, null, '0', 'scoresum'),
+            new xmldb_field('scoresquares', XMLDB_TYPE_NUMBER, '18, 2', null, XMLDB_NOTNULL, null, '0', 'rightscoresum'),
+            new xmldb_field('discrim', XMLDB_TYPE_INTEGER, '4', null, null, null, null, 'scoresquares'),
+        ];
+        foreach ($fields as $field) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+
+        $table = new xmldb_table('local_chronifycompliance_cchange');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('target', XMLDB_TYPE_CHAR, '16', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('action', XMLDB_TYPE_CHAR, '16', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('cmid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('objectid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('modname', XMLDB_TYPE_CHAR, '64', null, null, null, null);
+        $table->add_field('name', XMLDB_TYPE_CHAR, '255', null, null, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('coursetime', XMLDB_INDEX_NOTUNIQUE, ['courseid', 'timecreated']);
+        $table->add_index('userid', XMLDB_INDEX_NOTUNIQUE, ['userid']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        $table = new xmldb_table('local_chronifycompliance_cscore');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('score', XMLDB_TYPE_INTEGER, '3', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('critical', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('warning', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('info', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('coursetime', XMLDB_INDEX_NOTUNIQUE, ['courseid', 'timecreated']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026123103, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123104) {
+        // Prepared messages from the course report: counts and dates only.
+        $table = new xmldb_table('local_chronifycompliance_msglog');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('kind', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('recipients', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('managers', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('coursetime', XMLDB_INDEX_NOTUNIQUE, ['courseid', 'timecreated']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026123104, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123105) {
+        // Courses that need a look this week: the nightly ranking.
+        $table = new xmldb_table('local_chronifycompliance_cweek');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('position', XMLDB_TYPE_INTEGER, '5', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('reason', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('details', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('position', XMLDB_INDEX_NOTUNIQUE, ['position']);
+        $table->add_index('courseid', XMLDB_INDEX_NOTUNIQUE, ['courseid']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026123105, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123107) {
+        // Notifications: rules, who was told about what, and the sent log.
+        $table = new xmldb_table('local_chronifycompliance_nrule');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('notification', XMLDB_TYPE_CHAR, '40', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('enabled', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('settings', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('lastrun', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('enabledtime', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('baseline', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('timemodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('usermodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('usermodified', XMLDB_KEY_FOREIGN, ['usermodified'], 'user', ['id']);
+        $table->add_index('notification', XMLDB_INDEX_UNIQUE, ['notification']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        $table = new xmldb_table('local_chronifycompliance_nsent');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('notification', XMLDB_TYPE_CHAR, '40', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('problemkey', XMLDB_TYPE_CHAR, '200', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('problemlevel', XMLDB_TYPE_INTEGER, '5', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('times', XMLDB_TYPE_INTEGER, '5', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timefirst', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timelast', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('notifuserkey', XMLDB_INDEX_UNIQUE, ['notification', 'userid', 'problemkey']);
+        $table->add_index('usertime', XMLDB_INDEX_NOTUNIQUE, ['userid', 'timelast']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        $table = new xmldb_table('local_chronifycompliance_nlog');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('notification', XMLDB_TYPE_CHAR, '40', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('audience', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('sent', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('people', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('skipped', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('reasons', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('web', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('email', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('app', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('timecreated', XMLDB_INDEX_NOTUNIQUE, ['timecreated']);
+        $table->add_index('notiftime', XMLDB_INDEX_NOTUNIQUE, ['notification', 'timecreated']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026123107, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123109) {
+        // The two critical alerts to administrators start on, noted as turned on now for Did it help?
+        $now = time();
+        foreach (['critsecurity', 'tasksfailing'] as $notification) {
+            if (!$DB->record_exists('local_chronifycompliance_nrule', ['notification' => $notification])) {
+                $DB->insert_record('local_chronifycompliance_nrule', ['notification' => $notification, 'enabled' => 1,
+                    'settings' => '[]', 'lastrun' => 0, 'enabledtime' => $now, 'timemodified' => $now, 'usermodified' => 0]);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026123109, 'local', 'chronifycompliance');
+    }
+
+    if ($oldversion < 2026123113) {
+        // Sent log: people whose reason went away within a week of being told, for Did it help?
+        $table = new xmldb_table('local_chronifycompliance_nlog');
+        $field = new xmldb_field('resolved', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'people');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026123113, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

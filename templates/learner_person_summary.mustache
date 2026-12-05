@@ -1,0 +1,111 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/learner_person_summary
+
+    Learner report, Summary tab: where they stand, the numbers, the courses they learn in and teach, and problems.
+
+    Example context (json):
+    {
+        "standing": "Fire safety is 12 days overdue and is required.", "help": "A reminder may help.",
+        "explainurl": "#", "explainlabel": "Explain Fire safety", "numbercount": 1,
+        "numbers": [{"label": "Enrolled", "value": 6, "sub": "4 LEARNER", "tone": "info"}], "tracking": true,
+        "learning": [{"course": "Fire safety", "url": "#", "sub": "Required, Care", "status": {"label": "Overdue", "status": "overdue"},
+            "progress": "35%", "risk": 64, "time": "4.9 h", "due": "21 Nov 2026", "completed": "", "shade": "crit"}],
+        "haslearning": true, "learningcount": "4 courses", "learningpages": [], "togglecompleted": "#",
+        "togglelabel": "Hide completed", "teaching": [], "hasteaching": false, "teachingcount": "0 courses",
+        "problems": [], "hasproblems": false, "problemcount": "0 from checks in their courses", "completionurl": "#"
+    }
+}}
+<div class="lcc-lr-verdict" data-region="learner-verdict">
+    <div><div class="lcc-dmono lcc-lr-kicker">{{#str}}learnerreport:standskicker, local_chronifycompliance{{/str}}</div><div class="lcc-lr-stand">{{standing}}</div></div>
+    <div><div class="lcc-dmono lcc-lr-kicker">{{#str}}learnerreport:helpkicker, local_chronifycompliance{{/str}}</div><p>{{help}}</p>
+        {{#explainurl}}<div><a class="lcc-dbtn lcc-dbtn-strong" href="{{explainurl}}">{{explainlabel}}</a></div>{{/explainurl}}</div>
+</div>
+<div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="learner-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<section class="lcc-lr-section" data-region="learner-learning">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:learning, local_chronifycompliance{{/str}}</h2><span>{{learningcount}}</span>{{#haslearning}}<a href="{{togglecompleted}}">{{togglelabel}}</a>{{/haslearning}}</div>
+    {{#haslearning}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:col:role, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:col:status, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:col:progress, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:col:risk, local_chronifycompliance{{/str}}</th>
+                {{#tracking}}<th scope="col" class="is-right">{{#str}}learnerreport:col:time, local_chronifycompliance{{/str}}</th>{{/tracking}}
+                <th scope="col" class="is-right">{{#str}}learnerreport:col:due, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:col:completed, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#learning}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
+                <td><a href="{{url}}" class="lcc-lr-course">{{course}}</a>{{#sub}}<div class="lcc-lr-sub">{{sub}}</div>{{/sub}}</td>
+                <td><span class="lcc-lr-role" data-role="learner">{{#str}}learnerreport:role:learner, local_chronifycompliance{{/str}}</span></td>
+                <td>{{#status}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/status}}</td>
+                <td class="is-right">{{progress}}</td><td class="is-right">{{risk}}</td>
+                {{#tracking}}<td class="is-right">{{{time}}}</td>{{/tracking}}
+                <td class="is-right">{{due}}</td><td class="is-right">{{completed}}</td>
+            </tr>{{/learning}}</tbody>
+        </table>
+        {{#learningpages.1}}<div class="lcc-dtable-foot"><span></span><nav class="lcc-dpager" aria-label="{{#str}}page, core{{/str}}">{{#learningpages}}{{#active}}<span aria-current="page">{{label}}</span>{{/active}}{{^active}}<a href="{{url}}">{{label}}</a>{{/active}}{{/learningpages}}</nav></div>{{/learningpages.1}}
+        </div>
+    {{/haslearning}}
+    {{^haslearning}}<p class="lcc-lr-empty">{{#str}}learnerreport:nolearning, local_chronifycompliance{{/str}}</p>{{/haslearning}}
+</section>
+{{#hasteaching}}
+<section class="lcc-lr-section" data-region="learner-teaching">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:teaching, local_chronifycompliance{{/str}}</h2><span>{{teachingcount}}</span></div>
+    <div class="lcc-dtable lcc-lr-table"><table>
+        <thead><tr>
+            <th scope="col">{{#str}}learnerreport:col:course, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}learnerreport:col:role, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}learnerreport:col:status, local_chronifycompliance{{/str}}</th>
+            <th scope="col" class="is-right">{{#str}}learnerreport:col:learners, local_chronifycompliance{{/str}}</th>
+            <th scope="col" class="is-right">{{#str}}learnerreport:col:waiting, local_chronifycompliance{{/str}}</th>
+            <th scope="col" class="is-right">{{#str}}learnerreport:col:oldest, local_chronifycompliance{{/str}}</th>
+            {{#tracking}}<th scope="col" class="is-right">{{#str}}learnerreport:col:time, local_chronifycompliance{{/str}}</th>{{/tracking}}
+            <th scope="col" class="is-right">{{#str}}learnerreport:col:lastactive, local_chronifycompliance{{/str}}</th>
+        </tr></thead>
+        <tbody>{{#teaching}}<tr>
+            <td><a href="{{url}}" class="lcc-lr-course">{{course}}</a>{{#sub}}<div class="lcc-lr-sub">{{sub}}</div>{{/sub}}</td>
+            <td><span class="lcc-lr-role" data-role="teacher">{{#str}}learnerreport:role:teacher, local_chronifycompliance{{/str}}</span></td>
+            <td>{{#status}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/status}}</td>
+            <td class="is-right">{{learners}}</td><td class="is-right">{{waiting}}</td><td class="is-right">{{oldest}}</td>
+            {{#tracking}}<td class="is-right">{{{time}}}</td>{{/tracking}}
+            <td class="is-right">{{last}}</td>
+        </tr>{{/teaching}}</tbody>
+    </table></div>
+</section>
+{{/hasteaching}}
+<section class="lcc-lr-section" data-region="learner-problems">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:problems, local_chronifycompliance{{/str}}</h2><span>{{problemcount}}</span></div>
+    {{#hasproblems}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:col:problem, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:col:effect, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:col:severity, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#problems}}<tr><td><b>{{name}}</b></td><td>{{course}}</td><td>{{effect}}</td>
+                <td class="is-right"><span class="lcc-lr-sev" data-severity="{{severity}}">{{severitylabel}}</span></td></tr>{{/problems}}</tbody>
+        </table>
+        <div class="lcc-lr-foot">{{#str}}learnerreport:problemsfoot, local_chronifycompliance{{/str}} <a href="{{completionurl}}">{{#str}}learnerreport:opencompletion, local_chronifycompliance{{/str}}</a></div></div>
+    {{/hasproblems}}
+    {{^hasproblems}}<p class="lcc-lr-empty">{{#str}}learnerreport:noproblems, local_chronifycompliance{{/str}}</p>{{/hasproblems}}
+</section>

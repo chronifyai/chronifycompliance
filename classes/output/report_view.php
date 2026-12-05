@@ -319,6 +319,16 @@ class report_view implements \core\output\named_templatable, \renderable {
             }
         }
 
+        $paces = [];
+        if (in_array('pace', $offered, true)) {
+            $current = (string) ($f->extra['pace'] ?? '');
+            $paces[] = ['value' => '', 'label' => get_string('filters:pace:all', $component), 'selected' => $current === ''];
+            foreach (['fast', 'ontime', 'slow'] as $pace) {
+                $paces[] = ['value' => $pace, 'label' => get_string('time:pace:' . $pace, $component),
+                    'selected' => $current === $pace];
+            }
+        }
+
         $templates = [];
         foreach (\local_chronifycompliance\report\template_store::get_templates((int) $USER->id, $report->get_id()) as $t) {
             $applied = \local_chronifycompliance\report\filters::from_array($t->filters + ['period' => $f->period]);
@@ -355,6 +365,10 @@ class report_view implements \core\output\named_templatable, \renderable {
         if ($f->search !== '') {
             $summary[] = ['label' => get_string('filters:search', $component), 'value' => s($f->search)];
         }
+        if (!empty($f->extra['pace'])) {
+            $summary[] = ['label' => get_string('filters:pace', $component),
+                'value' => get_string('time:pace:' . clean_param($f->extra['pace'], PARAM_ALPHA), $component)];
+        }
         if ($f->status !== '') {
             $summary[] = ['label' => get_string('filters:status', $component),
                 'value' => get_string('filters:status:' . $f->status, $component)];
@@ -373,6 +387,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             'canadd' => (bool) $groups,
             'statuses' => $statuses,
             'hasstatus' => (bool) $statuses,
+            'paces' => $paces,
+            'haspace' => (bool) $paces,
             'period' => $f->period,
             'templates' => $templates,
             'hastemplates' => (bool) $templates,
