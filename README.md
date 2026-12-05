@@ -3,7 +3,7 @@
 One free Moodle plugin that checks course completion, SCORM, content, security and framework controls,
 shows one health score for the site, reports on learning across the whole site, and fixes what it finds.
 
-- **68 checks in four packs:** Completion (25), Content and SCORM (12), Site and performance (10) and Security (21).
+- **70 checks in four packs:** Completion (27), Content and SCORM (12), Site and performance (10) and Security (21).
   Every check, what it means and how to fix it: [docs/checks.md](docs/checks.md).
 - **One health score** from 0 to 100, with a score per pack and a weekly trend.
 - **Fixes with preview and undo.** One click fixes for course settings, guided fixes with steps and Check again for
@@ -13,11 +13,14 @@ shows one health score for the site, reports on learning across the whole site, 
   Each mapping is prepared by Kanonik from the official text and reviewed by your organization for your site.
   See [docs/frameworks.md](docs/frameworks.md).
 - **34 reports** on completion, progress, assessment, engagement, time, training and the site, opened from a
-  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course. Reports read the plugin's own
+  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in ten tabs. Reports read the plugin's own
   tables, so they open in under a second on large sites.
 - **Measured time:** active time on every page, paused after 60 seconds without activity, in 16 reports.
+- **31 notifications** to administrators, teachers, learners, managers and a compliance contact, through Moodle's own
+  notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
+  administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 
-Version 1.30.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.32.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -27,7 +30,7 @@ Version 1.30.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.30.0.zip`.
+1. Download `local_chronifycompliance-1.32.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
@@ -48,14 +51,16 @@ without the Site administration tabs.
 | Setup | Your site, frameworks and the quick first pass |
 | Overview | Health score, one panel per section, the problems to fix first by points gained, frameworks and trend |
 | Completion | A dashboard, then every course's completion health with filters, bulk fixes and export, and the SCORM packages |
-| Course report | One course's findings by severity, with *Preview fix*, *Ignore* and *Undo fix*, and its links (also in the course's *More* menu as *Completion health*) |
+| Course report | One course at a glance: how complete, who is overdue or stuck, what to do next, the forecast and how it compares; then its findings by severity, with *Preview fix*, *Ignore* and *Undo fix*, and its links (also in the course's *More* menu as *Course report*) |
 | Learner diagnostic | Why one learner has not completed one course, with their time |
 | Learner report | One person across every course they learn in or teach, in tabs: Summary, Training, Time, Assessment, Engagement, Timeline, with a PDF for an audit file |
+| Course report, tabs | Summary with what to do next, Learners, Activities, Assessment with question analysis, Engagement, Time, Training, Teachers, Health and Timeline; prepared messages to learners and teachers; a PDF or CSV export |
 | SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |
 | Security and Compliance | A dashboard, security findings by group with guided fixes, and the Frameworks view |
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
 | Reports | A catalog of tiles (recently opened, pinned, needs a look), 34 reports with filters and CSV, Excel or PDF export, and Find a learner |
 | Required training and Renewal periods | Which courses each group of people must take, and how often they renew |
+| Notifications | A dashboard (needs a look, did it help, coming up, worth turning on), every notification by receiver with on and off, the edit panel with a preview as a real person and Send me a test, the sent log and coverage |
 | Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
 | Help | How every screen works, with screenshots, and Download as PDF |
 
@@ -80,7 +85,7 @@ Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 ## Data layer
 
 Pages, reports and checks never read the large Moodle tables (logs, SCORM tracking, files) while a page loads.
-34 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
+35 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
 
 | Dataset | Source | Fills |
 | --- | --- | --- |
@@ -104,7 +109,8 @@ Pages, reports and checks never read the large Moodle tables (logs, SCORM tracki
 - **Read replica:** reads run outside transactions, so sites with a read only replica read from it.
 
 Measured on a test site with 100,000 users, 312 courses and 10 million log rows: every report opens in 0.1 to 0.8
-seconds, and every tab of the learner report in 0.12 to 0.35 seconds.
+seconds, every tab of the learner report in 0.12 to 0.35 seconds, and every tab of the course report in 0.07 to 0.2
+seconds of work.
 
 **Risk score.** Course progress scores each enrolment from 0 to 100: days since the learner last opened the course
 (40 points, in full at 30 days), how far behind the expected pace to the course end date (30, in full at 50% behind),
@@ -142,7 +148,9 @@ SCORM tracking rows.
 | Refresh the data | every 15 minutes, inside the refresh window |
 | Evaluate frameworks | daily at 4:00 |
 | Fill the report tiles | daily at 5:00 |
+| Rank the courses that need a look this week | daily at 5:00 |
 | Store the health score for the trend | weekly, Monday at 6:00 |
+| Send notifications (nothing until one is turned on, except the two critical alerts) | every 5 minutes |
 | Add up measured time | every minute |
 | Clean up | hourly |
 
@@ -158,6 +166,8 @@ role if others should see or fix things.
 | `local/chronifycompliance:ignorefinding` | Course |
 | `local/chronifycompliance:applyfix` | Course |
 | `local/chronifycompliance:checklinks` | Course |
+| `local/chronifycompliance:sendcoursemessage` | Course |
+| `local/chronifycompliance:managenotifications` | System (notifications that reach learners also need site configuration) |
 | `local/chronifycompliance:viewsitereport` | System |
 | `local/chronifycompliance:runscan` | System |
 
