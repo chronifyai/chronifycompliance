@@ -26,14 +26,17 @@
             "status": {"status": "running", "label": "Running"}, "who": ["212 learners", "2 teachers: Tom Becker"],
             "facts": [{"label": "Category", "value": "Health and safety"}], "dataage": "",
             "tabs": [{"label": "Summary", "url": "#", "active": true, "count": null}], "summarytext": "",
-            "exporturl": "#", "courseurl": "#", "summary": null, "health": null}
+            "exporturl": "#", "courseurl": "#", "summary": null, "learners": null, "activities": null, "assessment": null,
+            "engagement": null, "time": null, "training": null, "teachers": null,
+            "launch": null, "timeline": null, "message": null, "export": null,
+            "health": null}
     }
 }}
 <div class="local-chronifycompliance-reports lcc-designed lcc-lr lcc-cr" data-region="course-view">
     {{#course}}
         <header class="lcc-dhead lcc-lr-head">
             <div class="lcc-dhead-text lcc-lr-headtext">
-                <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{#str}}coursereport:title, local_chronifycompliance{{/str}} &rsaquo; {{name}}</nav>
+                <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; <a href="{{searchaction}}">{{#str}}coursereport:title, local_chronifycompliance{{/str}}</a> &rsaquo; {{name}}</nav>
                 <h1 class="lcc-dh1">{{headline}}</h1>
                 <div class="lcc-lr-who">
                     {{#status}}<span><span class="lcc-lr-status" data-status="{{status}}">{{label}}</span></span>{{/status}}
@@ -60,9 +63,20 @@
             </form>
         </div>
         <section class="lcc-dbody lcc-lr-body" data-region="course-tab">
+            {{#export}}{{> local_chronifycompliance/course_export }}{{/export}}
+            {{#launch}}{{> local_chronifycompliance/course_view_launch }}{{/launch}}
             {{#summary}}{{> local_chronifycompliance/course_view_summary }}{{/summary}}
-            {{#health}}{{{health}}}{{/health}}
+            {{#learners}}{{> local_chronifycompliance/course_view_learners }}{{/learners}}
+            {{#activities}}{{> local_chronifycompliance/course_view_activities }}{{/activities}}
+            {{#assessment}}{{> local_chronifycompliance/course_view_assessment }}{{/assessment}}
+            {{#engagement}}{{> local_chronifycompliance/course_view_engagement }}{{/engagement}}
+            {{#time}}{{> local_chronifycompliance/course_view_time }}{{/time}}
+            {{#training}}{{> local_chronifycompliance/course_view_training }}{{/training}}
+            {{#teachers}}{{> local_chronifycompliance/course_view_teachers }}{{/teachers}}
+            {{#health}}{{> local_chronifycompliance/course_view_health }}{{/health}}
+            {{#timeline}}{{> local_chronifycompliance/course_view_timeline }}{{/timeline}}
         </section>
+        {{#message}}{{> local_chronifycompliance/course_message }}{{/message}}
     {{/course}}
 </div>
 {{#js}}

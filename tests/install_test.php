@@ -63,7 +63,7 @@ final class install_test extends \advanced_testcase {
         }
 
         $capabilities = $DB->get_fieldset_select('capabilities', 'name', 'component = ?', ['local_chronifycompliance']);
-        $this->assertCount(7, $capabilities);
+        $this->assertCount(9, $capabilities);
         foreach ($capabilities as $capability) {
             foreach ($users as $role => $user) {
                 $this->assertFalse(has_capability($capability, $context, $user), "{$role}: {$capability}");
