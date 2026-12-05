@@ -1,5 +1,128 @@
 # Changelog
 
+## 1.31.0 (2026-12-04): The course report (Stage R)
+
+- R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
+  changed or deleted, and who did it, from the standard log). The quizzes dataset now works out how well each question
+  tells strong from weak learners (point biserial correlation, judged from 20 answers). The weekly score task also
+  stores each checked course's health score for its trend. Expected time per activity comes from the median measured
+  time (`cmtime`). New tables `cchange` and `cscore`.
+- R2: the course report opens on its Summary tab, built from the CRSummary board: a headline (how complete, how
+  many overdue, where learners are stuck), status, learners, teachers and the last change, chips for category, format,
+  dates and renewal, six numbers, What to do next (critical problems, stuck learners, overdue required training, the
+  grading backlog and a question most get wrong, most urgent first), the forecast to the due date and a comparison with
+  the category and site. Teachers are left out of learner counts. The Health tab still opens the problems from the
+  checks until R6.
+- R3: Learners and Activities tabs, built from the CRLearners and CRActivities boards. Learners by status (Overdue,
+  including a lapsed renewal; Stuck, 3 or more learners stopped at the same activity for 7 days; At risk; Not started;
+  In progress; Completed) with progress, where each stopped, time with its pace, last access and due date, 50 a page.
+  Activities: where learners stop (biggest drop and stuck activity marked) and each activity's reach, median time,
+  expected time (the usual time for its type on the site) and flags (Stuck, Review, to grade, Rarely opened). The
+  Summary's stuck and overdue steps open the Learners tab.
+- R4: Assessment and Engagement tabs, built from the CRAssessment and CREngagement boards. Assessment: median grade
+  next to the category, quiz attempts, work waiting for a grade, late submissions, course grades in bands against the
+  pass mark, assignments, and question analysis (share correct, whether the question tells strong from weak learners,
+  and what it suggests: check the answer key, too easy, hard but fair). Engagement: active learners in 7 days and per
+  week for 13 weeks with the trend, forum posts and questions waiting 3 days for an answer, H5P attempts, feedback
+  ratings (counts only) and badges. Measured on the large site: every tab renders in 0.06 to 0.2 s (warm).
+- R5: Time, Training and Teachers tabs, built from the CRTime, CRTraining and CRTeachers boards. Time (only while
+  time tracking is on): total, median next to the usual time, fastest and slowest 10%, time per week and time to
+  complete in bands. Training: who must take the course (the Required training rule), overdue, due in 30 days,
+  certificates that lapse in 60 days, the renewal period and renewals month by month. Teachers: graded in 30 days,
+  waiting, median days to grade, forum replies, last edit, time and last access for each teacher, and recent changes
+  to the course from the logs. The Summary's grading step opens the Teachers tab.
+- R6: Health, Timeline and Ready to launch, built from the CRHealth, CRTimeline and CRReadiness boards. Health: the
+  weekly health trend (with the change to the course behind the biggest drop), the latest scan and every open problem
+  with what to do, plus broken links; the full problems view with fixes, ignored and fixed stays one link away.
+  Timeline: completions and enrolments by day, due dates and learners who became overdue, teacher changes, new forum
+  questions and changes in health, for 7, 30, 90 days or a year, with filters. Ready to launch replaces the Summary for
+  a course that starts within 30 days: each readiness item marked Not ready, Check or Ready, with where to fix it, and
+  a headline with the days to the start. Two new checks in the Completion pack: `readyenrolment` (self enrolment
+  closes before the start or opens after it, Info) and `readyduedates` (an assignment or quiz due outside the course
+  dates, Warning), each with a demo scenario. 70 checks.
+- R7: prepared messages, built from the CRMessage board. From the Learners tab (overdue, stuck or at risk), the
+  Teachers tab (one teacher or every teacher with work waiting) and the Summary's steps, a panel shows who gets it and a
+  prepared text to edit; Send delivers it through Moodle™ messaging from your account (a notification for people who
+  do not accept messages from you), lists over 50 in a background task. An optional copy goes to each learner's manager
+  (new setting: Manager profile field). Only the kind, counts and date are stored (new table `msglog`), shown on the
+  course timeline; event `course_message_sent`. New capability `sendcoursemessage` (no archetypes).
+- R8: Courses that need a look this week, from the CoursesThisWeek board. A nightly task (`rank_courses`, 5:00) ranks
+  the courses by urgency (not ready and starting within 14 days, stuck learners, required training due within 7 days
+  and less than half done, 5 or more submissions waiting over a week, health down 10 points in 4 weeks), each course
+  once with its most urgent reason, into the new table `cweek` (no user data). The first five show on the Completion
+  dashboard and the Overview, each opening the course report at the right tab; See all lists up to 50. Large site:
+  106 courses ranked in under 1.3 s.
+- R10: export and ways in. Export on the course report: a PDF for an audit file with the tabs you tick and a signature
+  block, or a CSV of the learners, the activities or the quiz questions, with a preview of the first page; each export
+  is logged (event `course_report_exported`). Find a learner becomes Find a learner or a course on the Reports page
+  (Learner and Course switch, suggestions as you type); `course.php` without a course is Find a course, and the course
+  search in the tab bar uses it. Course names in the reports open the course report. The course's More menu link is
+  now called Course report.
+- R11: measured on the large site; Help section Course report with two screenshots (Summary and a prepared message);
+  All problems of a course in the Completion section of Help; release 1.31.0.
+
+## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
+
+- Q1: the Overview headline is Your Learning Environment at a glance. Mappings are described as prepared by Kanonik
+  from the official text and reviewed for the site by the organization. The README is rewritten from the code and a
+  test keeps its numbers in step.
+- Q2: new check `personaldata` (Personal data shown to everyone): the roles everyone gets can see other people's
+  grades or details across the site. FERPA 99.12 now uses it, and it counts toward FERPA 99.31(a)(1), GDPR Art. 5(1)(f)
+  and 32, and NIST CSF 2.0 PR.AA-05. Info findings that are a real gap (automated backups off, updates not checked,
+  no privacy officer role) count as Not met in frameworks while staying Info in the health score. PR.DS-11 reworded.
+  Framework files: FERPA and GDPR revision 2, NIST CSF 2.0 revision 3.
+- Q3: the nightly full scan (Scan all courses, 3:00) is on by default, as Help says. An upgrade turns it on unless the
+  administrator changed or turned off the task themselves.
+- Q4: ignoring a problem that counts things (tokens that never expire, administrator tokens, known security issues,
+  courses open to guests, failing tasks) covers what was there when it was ignored. A new token, issue, course or
+  failing task shows it again; removing one does not. Ignores made before this keep covering what is there now.
+- Q5: the administrator MFA and password checks see sign in through a provider (OAuth 2, SAML2, Shibboleth, CAS,
+  OpenID Connect, LTI, MNet) and the MFA plugin's Authentication type factor. Those administrators are not counted;
+  when all sign in that way the checks give Info, and frameworks show the check as handled by your sign in provider
+  (no evidence either way) instead of a false Critical.
+- Q6: each framework page opens with About this framework: what it is, Read the official text, who prepared the
+  mapping (Kanonik, revision and month) and the review for your site. Mark as reviewed records who checked the
+  mapping, with an optional role and note, and logs it; the page shows Reviewed for your site, or Updated since your
+  review with the controls a later revision changed. The evidence export carries both lines. Each control shows
+  How we check it. Framework files: `prepared`, `changes`, `clauseprefix` and a `clause` link per control replace
+  `review`. New table `fwreview`.
+- Q7: links between the frameworks and the plugin. Each control links to its clause in the official text (Read
+  §99.12), Setup step 2 links each framework's official text, and every finding shows Counts toward with the controls
+  of your chosen frameworks it moves, each opening that control on the Frameworks page. The same list is in Help
+  (Every check, A to Z) and in the Ask an expert email.
+- Q8: Coming soon is replaced by Need another framework?, on Setup, at the bottom of the Frameworks page and as a
+  link on the Overview frameworks panel. Contact Kanonik opens a drawer: frameworks to ask about (ISO/IEC 27001,
+  SOC 2, HIPAA, WCAG 2.2, Other), contact details, when you need it, and the email exactly as it will be sent to
+  Kanonik Experts, with Open in my email and Copy text. The plugin sends nothing; the card then shows Asked Kanonik
+  on the date.
+- Q9: Help screenshot of the Frameworks page with About this framework and the review; release 1.30.0.
+
+## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
+
+- Measured on the large site: every tab of the learner report opens in 0.12 to 0.35 s, the PDF is made in under
+  0.3 s.
+- Help: a Learner report section with screenshots of the Summary tab and the export.
+
+## 1.28.0 (2026-12-04): Learner report, ways in (step P8)
+
+- Find a learner on the Reports page: suggestions as you type, by name, email or ID number, each with Overdue, Up to
+  date or Teacher.
+- Every person's name in Course progress, User access, Overdue training, Certifications, Attendance, Assignments,
+  Needs grading and Teacher activity opens their learner report.
+- The one course diagnostic links to the full learner report.
+
+## 1.27.0 (2026-12-04): Learner report, Export (step P7)
+
+- Export, as the board LRExport: a PDF for an audit file with the tabs you tick and a signature block (prepared by,
+  date, a line for the manager), a CSV of their courses and a CSV of their timeline. A preview of the PDF's first
+  page. Made on the site; each export is logged.
+
+## 1.26.0 (2026-12-04): Learner report, Timeline (step P6)
+
+- Timeline tab, as the board LRTimeline: enrolments and completions, required courses that became overdue and
+  certificates that lapsed, quiz attempts and submissions, badges, and grading done as a teacher, newest first. A
+  period (7 days to 1 year), filters and Show earlier. Built from the plugin's own data, not the log.
+
 ## 1.25.0 (2026-12-04): Learner report, Assessment and Engagement (step P5)
 
 - Assessment tab, as the board LRAssessment: average grade against the course average, quiz attempts, assignments

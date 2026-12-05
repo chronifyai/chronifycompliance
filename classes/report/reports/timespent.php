@@ -357,7 +357,7 @@ class timespent extends designed_report {
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcck.name',
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'learners', 'title' => $title('learners'), 'type' => self::INT, 'field' => '{alias}.learners'],

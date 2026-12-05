@@ -20,6 +20,7 @@ use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\learner\activity_data;
 use local_chronifycompliance\learner\person;
 use local_chronifycompliance\learner\time_data;
+use local_chronifycompliance\learner\timeline_data;
 use local_chronifycompliance\learner\training_data;
 use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\base_report;
@@ -603,6 +604,65 @@ class learner_tabs {
             'compsub' => get_string('learnerreport:en:compsub', self::C, (object) [
                 'framework' => implode(', ', array_keys($frameworks)),
                 'done' => $proficient, 'total' => count($comps)]),
+        ];
+    }
+
+    /**
+     * Timeline: events from the plugin's data, with filters, a period and Show earlier.
+     *
+     * @return array
+     */
+    private function export_timeline(): array {
+        $userid = (int) $this->person->user->id;
+        $now = time();
+        $period = optional_param('period', 90, PARAM_INT);
+        $period = in_array($period, [7, 30, 90, 365], true) ? $period : 90;
+        $chosen = optional_param_array('f', [], PARAM_ALPHA);
+        $filters = $chosen ? array_values(array_intersect(timeline_data::FILTERS, $chosen)) : timeline_data::FILTERS;
+        $limit = max(30, min(1000, optional_param('limit', 30, PARAM_INT)));
+        $events = timeline_data::events($this->person, $now - $period * DAYSECS, $filters, $now);
+        $base = ['id' => $userid, 'tab' => learner_person::TAB_TIMELINE, 'period' => $period];
+        foreach ($filters as $i => $f) {
+            $base["f[{$i}]"] = $f;
+        }
+        $today = usergetmidnight($now);
+        $tones = ['graded' => 'ink', 'quiz' => 'amber', 'submitted' => 'amber', 'submittedlate' => 'amber', 'overdue' => 'crit',
+            'lapsed' => 'crit', 'enrolled' => 'white', 'completed' => 'lime', 'badge' => 'lime'];
+        $rows = [];
+        foreach (array_slice($events, 0, $limit) as $e) {
+            $a = $e->a;
+            $rows[] = [
+                'when' => \core_text::strtoupper($e->time >= $today
+                    ? get_string('learnerreport:todayat', self::C, userdate($e->time, get_string('strftimetime24', 'langconfig')))
+                    : userdate($e->time, get_string('learnerreport:tl:dateformat', self::C))),
+                'kind' => get_string('learnerreport:tl:kind:' . $e->kind, self::C),
+                'tone' => $tones[$e->kind],
+                'text' => get_string('learnerreport:tl:' . $e->kind, self::C, $a),
+                'sub' => $e->kind === 'completed' || $e->kind === 'enrolled' ? ($a->sub ?? '') : ($a->course ?? ''),
+            ];
+        }
+        $periods = [];
+        foreach ([7, 30, 90, 365] as $p) {
+            $periods[] = ['label' => get_string('learnerreport:tl:period:' . $p, self::C), 'active' => $p === $period,
+                'url' => (new moodle_url('/local/chronifycompliance/person.php', ['period' => $p] + $base))->out(false)];
+        }
+        $boxes = [];
+        foreach (timeline_data::FILTERS as $f) {
+            $boxes[] = ['value' => $f, 'label' => get_string('learnerreport:tl:filter:' . $f, self::C),
+                'checked' => in_array($f, $filters, true)];
+        }
+        return [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/person.php'))->out(false),
+            'userid' => $userid,
+            'period' => $period,
+            'periods' => $periods,
+            'filters' => $boxes,
+            'events' => $rows,
+            'hasevents' => (bool) $rows,
+            'earlierurl' => count($events) > $limit ? (new moodle_url(
+                '/local/chronifycompliance/person.php',
+                ['limit' => $limit + 30] + $base
+            ))->out(false) : null,
         ];
     }
 

@@ -59,12 +59,15 @@ class learner_person implements \core\output\named_templatable, \renderable {
      * @param int $userid 0 to choose a person.
      * @param string $tab
      * @param string $search Learner search text.
+     * @param bool $export Show the export choices instead of the tab.
      */
     public function __construct(
         int $userid,
         string $tab,
         /** @var string Learner search text. */
-        private string $search = ''
+        private string $search = '',
+        /** @var bool Show the export choices instead of the tab. */
+        private bool $export = false
     ) {
         if ($userid) {
             $this->person = new person($userid);
@@ -166,9 +169,54 @@ class learner_person implements \core\output\named_templatable, \renderable {
             'exporturl' => (new moodle_url('/local/chronifycompliance/person.php', ['id' => $userid, 'tab' => $this->tab,
                 'export' => 1]))->out(false),
         ];
-        $person[$this->tab] = (new learner_tabs($this->person, $output))->export($this->tab);
+        if ($this->export) {
+            $person['export'] = $this->export_choices($output);
+        } else {
+            $person[$this->tab] = (new learner_tabs($this->person, $output))->export($this->tab);
+        }
         $data['person'] = $person;
         return $data;
+    }
+
+    /**
+     * The export choices and a preview of the PDF's first page.
+     *
+     * @param renderer_base $output
+     * @return array
+     */
+    private function export_choices(renderer_base $output): array {
+        $component = 'local_chronifycompliance';
+        $formats = [];
+        foreach (\local_chronifycompliance\learner\report_export::FORMATS as $i => $format) {
+            $formats[] = ['value' => $format, 'checked' => $i === 0,
+                'label' => get_string('learnerreport:export:' . $format, $component),
+                'desc' => get_string('learnerreport:export:' . $format . 'desc', $component)];
+        }
+        $tabs = [];
+        foreach (self::visible_tabs() as $t) {
+            $default = \local_chronifycompliance\learner\report_export::DEFAULT_TABS;
+            $tabs[] = ['value' => $t, 'checked' => in_array($t, $default, true),
+                'label' => get_string(
+                    $t === self::TAB_TIMELINE ? 'learnerreport:export:timeline90' : 'learnerreport:tab:' . $t,
+                    $component
+                )];
+        }
+        $exporter = new \local_chronifycompliance\learner\report_export($this->person, $output);
+        $chosen = array_values(array_intersect(
+            self::visible_tabs(),
+            \local_chronifycompliance\learner\report_export::DEFAULT_TABS
+        ));
+        return [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/person.php'))->out(false),
+            'sesskey' => sesskey(),
+            'userid' => (int) $this->person->user->id,
+            'heading' => get_string('learnerreport:export:heading', $component, fullname($this->person->user)),
+            'formats' => $formats,
+            'tabs' => $tabs,
+            'cancelurl' => self::url((int) $this->person->user->id, $this->tab)->out(false),
+            'preview' => $exporter->html($chosen, true),
+            'footer' => get_string('learnerreport:pdf:footer', $component),
+        ];
     }
 
     /**
@@ -190,12 +238,14 @@ class learner_person implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * People whose name or email matches, for the learner search.
+     * People whose name or email matches, for the learner search, with where each person stands: overdue required
+     * training, teaching, or up to date.
      *
      * @param string $search
-     * @return array[]
+     * @param int $limit
+     * @return array[] name, email, url, status (status, label)
      */
-    public static function matches(string $search): array {
+    public static function matches(string $search, int $limit = self::MAX_MATCHES): array {
         global $DB;
         $like = '%' . $DB->sql_like_escape($search) . '%';
         $fullname = $DB->sql_fullname('u.firstname', 'u.lastname');
@@ -208,10 +258,33 @@ class learner_person implements \core\output\named_templatable, \renderable {
            ORDER BY u.lastname, u.firstname",
             ['guest' => guest_user()->id, 'name' => $like, 'email' => $like, 'idnumber' => $search],
             0,
-            self::MAX_MATCHES
+            $limit
         );
-        return array_values(array_map(fn($u) => ['name' => fullname($u), 'email' => $u->email,
-            'url' => self::url((int) $u->id)->out(false)], $users));
+        if (!$users) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_keys($users), SQL_PARAMS_NAMED);
+        $now = time();
+        $overdue = $DB->get_records_sql_menu(
+            "SELECT userid, COUNT(1) FROM {" . \local_chronifycompliance\data\datasets\overdue::TABLE . "}
+              WHERE pass = :pass AND userid {$insql} AND kind = :kind AND timecompleted = 0 AND due > 0 AND due < :now
+           GROUP BY userid",
+            $params + ['pass' => \local_chronifycompliance\data\dataset::get_complete_pass('overdue'),
+                'kind' => \local_chronifycompliance\data\datasets\overdue::KIND_REQUIRED, 'now' => $now]
+        );
+        $teachers = $DB->get_records_sql_menu(
+            "SELECT teacherid, COUNT(1) FROM {" . \local_chronifycompliance\data\datasets\grading::TABLE_TEACHER . "}
+              WHERE pass = :pass AND teacherid {$insql} GROUP BY teacherid",
+            $params + ['pass' => \local_chronifycompliance\data\dataset::get_complete_pass('grading')]
+        );
+        $out = [];
+        foreach ($users as $u) {
+            $status = isset($overdue[$u->id]) ? 'overdue' : (isset($teachers[$u->id]) ? 'teacher' : 'uptodate');
+            $out[] = ['name' => fullname($u), 'email' => $u->email, 'url' => self::url((int) $u->id)->out(false),
+                'status' => $status, 'label' => get_string($status === 'teacher' ? 'learnerreport:role:teacher'
+                    : 'learnerreport:status:' . $status, 'local_chronifycompliance')];
+        }
+        return $out;
     }
 
     /**
