@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_overview
+
+    The Notifications panel on the Overview: what is on, what was sent this week, what needs a look and what is next.
+
+    Example context (json):
+    {
+        "ontext": "9 on", "url": "#", "standalone": false,
+        "tiles": [{"label": "Sent this week", "value": "419", "note": ""}],
+        "look": [{"level": "critical", "label": "Critical", "title": "Cron has not run for 2 hours", "detail": "Nothing is sent until it runs."}],
+        "next": "tomorrow 8:00 AM, due in 7 days to 41 learners."
+    }
+}}
+{{#standalone}}<div class="local-chronifycompliance-reports lcc-designed lcc-nt"><header class="lcc-nt-head"><div class="lcc-nt-headtext"><div class="lcc-nt-kicker">{{kicker}}</div><h1 class="lcc-nt-h1">{{heading}}</h1></div></header><div class="lcc-nt-body">{{/standalone}}
+<section class="lcc-nt lcc-nt-panel lcc-nt-ovpanel" data-panel="notifications" aria-labelledby="lcc-ovpanel-notifications">
+    <div class="lcc-nt-panelhead">
+        <h2 id="lcc-ovpanel-notifications">{{#str}}nav:notifications, local_chronifycompliance{{/str}}</h2>
+        <span>{{ontext}}</span>
+        <a class="lcc-nt-ovlink" href="{{url}}">{{#str}}notify:ov:open, local_chronifycompliance{{/str}}</a>
+    </div>
+    <div class="lcc-nt-tiles lcc-nt-tiles3">
+        {{#tiles}}
+        <div class="lcc-nt-tile">
+            <div class="lcc-nt-tilelabel">{{label}}</div>
+            <b class="lcc-nt-tilevalue">{{value}}</b>
+            {{#note}}<span class="lcc-nt-tilenote" data-tone="good">{{note}}</span>{{/note}}
+        </div>
+        {{/tiles}}
+    </div>
+    {{#look}}
+    <div class="lcc-nt-item">
+        <span class="lcc-nt-level" data-level="{{level}}">{{label}}</span>
+        <div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}}</div></div>
+        <span></span>
+    </div>
+    {{/look}}
+    {{#next}}<div class="lcc-nt-ovnext"><b>{{#str}}notify:ov:nextlabel, local_chronifycompliance{{/str}}</b> {{next}}</div>{{/next}}
+</section>
+{{#standalone}}<p class="lcc-nt-note">{{note}}</p></div></div>{{/standalone}}

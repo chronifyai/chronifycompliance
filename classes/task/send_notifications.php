@@ -44,6 +44,7 @@ class send_notifications extends \core\task\scheduled_task {
      */
     public function execute(): void {
         $now = time();
+        \local_chronifycompliance\notify\dashboard::needs_look();
         foreach (registry::all() as $n) {
             $rule = registry::rule($n);
             if (!$rule->enabled) {
@@ -55,6 +56,12 @@ class send_notifications extends \core\task\scheduled_task {
                     mtrace("Chronify.Compliance: {$n->get_id()} sent {$result['sent']}.");
                 }
             } else if (schedule::due($n->get_schedule(), $rule->settings, max($rule->lastrun, $rule->enabledtime), $now)) {
+                if ((int) $rule->settings['skip'] >= schedule::last_slot($n->get_schedule(), $rule->settings, $now)) {
+                    // Skip this once, from Coming up.
+                    registry::save($n, ['lastrun' => $now, 'settings' => ['skip' => 0]]);
+                    mtrace("Chronify.Compliance: {$n->get_id()} skipped this once.");
+                    continue;
+                }
                 $task = new send_notification();
                 $task->set_custom_data(['id' => $n->get_id()]);
                 \core\task\manager::queue_adhoc_task($task, true);
