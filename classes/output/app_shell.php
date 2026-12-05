@@ -91,6 +91,7 @@ class app_shell implements \core\output\named_templatable, \renderable {
         $component = 'local_chronifycompliance';
         $counts = self::get_counts();
         $items = [];
+        $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
         foreach (workspace_nav::get_pages() as $key => $url) {
             $count = $counts[$key] ?? 0;
             $active = $key === $this->active;
@@ -104,7 +105,8 @@ class app_shell implements \core\output\named_templatable, \renderable {
                 'open' => (bool) $subs,
                 'subs' => $subs,
                 'count' => $count ?: null,
-                'countlabel' => $count ? get_string('nav:critical', $component, $count) : null,
+                'countlabel' => $count ? get_string($key === 'notifications' ? 'nav:look' : 'nav:critical', $component, $count)
+                    : null,
             ];
         }
         $lastdata = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . refresher::TABLE . '}');

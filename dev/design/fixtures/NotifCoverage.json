@@ -1,0 +1,115 @@
+{
+ "template": "local_chronifycompliance/notifications_coverage",
+ "active": "notifications",
+ "kicker": "Notifications · Coverage",
+ "heading": "Who can receive what",
+ "tabs": [
+  {
+   "label": "Dashboard",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Notifications",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Sent log",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Coverage",
+   "url": "#",
+   "active": true
+  }
+ ],
+ "rows": [
+  {
+   "percent": "100%",
+   "title": "Administrators can get critical alerts",
+   "detail": "3 of 3. 1 gets them on the web only.",
+   "action": "See who",
+   "actionurl": "#",
+   "primary": false,
+   "people": [],
+   "haspeople": false,
+   "form": null
+  },
+  {
+   "percent": "86%",
+   "title": "Learners on required training can get reminders",
+   "detail": "503 of 585. 82 turned this notification off or have no email.",
+   "action": "See who",
+   "actionurl": "#",
+   "primary": false,
+   "people": [],
+   "haspeople": false,
+   "form": null
+  },
+  {
+   "percent": "71%",
+   "title": "Learners are covered by someone in the Manager role",
+   "detail": "5 of 7 categories have a manager. Kitchen and Facilities have none.",
+   "action": "Assign a manager",
+   "actionurl": "#",
+   "primary": true,
+   "people": [],
+   "haspeople": false,
+   "form": null
+  },
+  {
+   "percent": "92%",
+   "title": "Teachers can get course notifications",
+   "detail": "24 of 26.",
+   "action": "See who",
+   "actionurl": "#",
+   "primary": false,
+   "people": [],
+   "haspeople": false,
+   "form": null
+  },
+  {
+   "percent": "",
+   "title": "Compliance notifications go to",
+   "detail": "Dana Ruiz (Privacy lead). Chosen here.",
+   "action": "Change",
+   "actionurl": "#",
+   "primary": false,
+   "people": [],
+   "haspeople": false,
+   "form": null
+  }
+ ],
+ "categories": [
+  {
+   "name": "Care",
+   "managers": "Tom Becker",
+   "nobody": false,
+   "learners": "212"
+  },
+  {
+   "name": "Health and safety",
+   "managers": "Ana Ruiz",
+   "nobody": false,
+   "learners": "318"
+  },
+  {
+   "name": "Kitchen",
+   "managers": "",
+   "nobody": true,
+   "learners": "54"
+  },
+  {
+   "name": "Facilities",
+   "managers": "",
+   "nobody": true,
+   "learners": "31"
+  }
+ ],
+ "hascategories": true,
+ "note": "Managers are people with the Manager role. A manager on a category gets that category's courses and learners; a manager at system level would cover every category. This site has none at system level.",
+ "actionurl": "#",
+ "sesskey": "x"
+}

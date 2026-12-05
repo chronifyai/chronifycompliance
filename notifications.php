@@ -37,6 +37,10 @@ $filter = optional_param('f', 'all', PARAM_ALPHA);
 if (!in_array($filter, array_merge(['all', 'on'], notification::AUDIENCES), true)) {
     $filter = 'all';
 }
+$tab = optional_param('tab', 'dashboard', PARAM_ALPHA);
+if (!in_array($tab, notifications_view::TABS, true)) {
+    $tab = 'dashboard';
+}
 $edit = optional_param('edit', '', PARAM_ALPHANUMEXT);
 $options = [
     'preview' => optional_param('preview', 0, PARAM_INT),
@@ -45,13 +49,40 @@ $options = [
     'courses' => optional_param('courses', 0, PARAM_BOOL),
 ];
 $context = \local_chronifycompliance\local\page::setup_site(
-    notifications_view::url(['f' => $filter, 'edit' => $edit] + $options),
+    notifications_view::url(['tab' => $tab, 'f' => $filter, 'edit' => $edit] + $options),
     get_string('notify:title', $component),
     notifications_view::CAPABILITY
 );
 $back = notifications_view::url(['f' => $filter]);
 
 $action = optional_param('action', '', PARAM_ALPHA);
+if ($action === 'contacts' && confirm_sesskey()) {
+    $found = \local_chronifycompliance\output\notifications_coverage::save_contacts(
+        optional_param_array('contacts', [], PARAM_INT),
+        optional_param('email', '', PARAM_RAW_TRIMMED)
+    );
+    redirect(notifications_view::url(['tab' => 'coverage']), get_string(
+        $found ? 'notify:cov:saved' : 'notify:cov:noemail',
+        $component
+    ), null, $found ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_WARNING);
+}
+if ($action === 'pause' && confirm_sesskey()) {
+    set_config(registry::PAUSED, registry::paused() ? 0 : 1, $component);
+    \local_chronifycompliance\notify\dashboard::needs_look();
+    redirect(notifications_view::url(['tab' => 'dashboard']), get_string(registry::paused() ? 'notify:dash:pausedon'
+        : 'notify:dash:pausedoff', $component), null, \core\output\notification::NOTIFY_SUCCESS);
+}
+if ($action === 'skip' && confirm_sesskey()) {
+    $n = registry::get(required_param('id', PARAM_ALPHANUMEXT));
+    if ($n && notifications_view::can_switch($n)) {
+        registry::save($n, ['settings' => ['skip' => required_param('time', PARAM_INT)]]);
+    }
+    redirect(notifications_view::url(['tab' => 'dashboard']));
+}
+if ($tab === 'log' && optional_param('export', 0, PARAM_BOOL)) {
+    (new \local_chronifycompliance\output\notifications_log(optional_param('days', 30, PARAM_INT)))->download();
+    die();
+}
 if ($action !== '' && confirm_sesskey()) {
     $n = registry::get(required_param('id', PARAM_ALPHANUMEXT));
     if (!$n) {
@@ -117,6 +148,14 @@ if ($edit !== '' && !registry::get($edit)) {
 }
 echo $OUTPUT->header();
 echo \local_chronifycompliance\local\page::open('notifications');
-echo $OUTPUT->render(new notifications_view($filter, $edit, $options));
+echo match ($tab) {
+    'dashboard' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_dashboard()),
+    'log' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_log(optional_param('days', 30, PARAM_INT))),
+    'coverage' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_coverage(
+        optional_param('who', '', PARAM_ALPHA),
+        optional_param('contacts', 0, PARAM_BOOL)
+    )),
+    default => $OUTPUT->render(new notifications_view($filter, $edit, $options)),
+};
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();
