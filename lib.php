@@ -64,7 +64,7 @@ function local_chronifycompliance_security_checks(): array {
 }
 
 /**
- * Add "Completion health" to the course navigation (the "More" menu in Boost).
+ * Add "Course report" to the course navigation (the "More" menu in Boost).
  *
  * @param navigation_node $navigation Course administration node.
  * @param stdClass $course
@@ -76,7 +76,7 @@ function local_chronifycompliance_extend_navigation_course(navigation_node $navi
     }
     $navigation->add(
         get_string('report:navigation', 'local_chronifycompliance'),
-        new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]),
+        new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id, 'from' => 'course']),
         navigation_node::TYPE_SETTING,
         null,
         'local_chronifycompliance_report',
@@ -100,4 +100,30 @@ function local_chronifycompliance_user_preferences(): array {
         ];
     }
     return $preferences;
+}
+
+/**
+ * The Fix it for me panel, one view at a time (core/fragment).
+ *
+ * @param array $args Keys findingid, view, for the result view state and others, for the email scope (criticals or
+ *     control), team (criticals), framework and control (control).
+ * @return string HTML
+ */
+function local_chronifycompliance_output_fragment_fixhelp(array $args): string {
+    global $OUTPUT;
+    $finding = \local_chronifycompliance\local\finding_store::get((int) ($args['findingid'] ?? 0));
+    \local_chronifycompliance\local\access::require_finding_capability($finding, 'viewcoursereport');
+    $view = clean_param($args['view'] ?? 'choose', PARAM_ALPHA);
+    $extra = [
+        'state' => clean_param($args['state'] ?? '', PARAM_ALPHA),
+        'others' => clean_param($args['others'] ?? 0, PARAM_INT),
+        'scope' => clean_param($args['scope'] ?? '', PARAM_ALPHA),
+        'team' => clean_param($args['team'] ?? '', PARAM_ALPHA),
+        'framework' => clean_param($args['framework'] ?? '', PARAM_ALPHANUMEXT),
+        'control' => clean_param($args['control'] ?? '', PARAM_TEXT),
+    ];
+    return $OUTPUT->render_from_template(
+        'local_chronifycompliance/fix_help',
+        \local_chronifycompliance\output\fix_help::export($finding, $view, $extra)
+    );
 }

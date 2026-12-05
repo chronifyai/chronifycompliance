@@ -51,13 +51,14 @@ final class health_score_test extends \advanced_testcase {
     }
 
     /**
-     * Pinned course scores of the demo scenarios: overall, Completion pack, SCORM and content pack.
+     * Pinned course scores of the demo scenarios: overall, Completion pack, Content pack.
      *
      * A change here means the checks or the formula changed: update it on purpose.
      */
     private const PINNED = [
         'addedaftercriteria' => [98, 97, 100],
         'circular' => [93, 90, 100],
+        'completedfast' => [98, 97, 100],
         'healthy' => [100, 100, 100],
         'manualrole' => [93, 90, 100],
         'nocriteria' => [93, 90, 100],
@@ -65,6 +66,15 @@ final class health_score_test extends \advanced_testcase {
         'overlapgrade' => [98, 97, 100],
         'passgradeunreachable' => [93, 90, 100],
         'prereqbroken' => [93, 90, 100],
+        'readyactivities' => [98, 97, 100],
+        'readycompletion' => [100, 100, 100],
+        'readyduedates' => [98, 97, 100],
+        'readyenddate' => [100, 100, 100],
+        'readyenrolment' => [100, 100, 100],
+        'readylearners' => [100, 100, 100],
+        'readysections' => [100, 100, 100],
+        'readyteacher' => [98, 97, 100],
+        'readyvisible' => [98, 97, 100],
         'requireddeleted' => [93, 90, 100],
         'scormgradenoscore' => [97, 100, 90],
         'scormheavy' => [100, 100, 100],

@@ -1,0 +1,160 @@
+{
+ "board": "RepFeedback",
+ "tag": "ENGAGEMENT",
+ "name": "Feedback and surveys",
+ "headline": "Course feedback averages 4.3 out of 5 across 38 feedback activities",
+ "description": "A summary of the answers to course feedback activities. Named answers stay in each activity; this report shows totals only.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Feedback activity",
+   "value": "All activities"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Responses",
+   "value": "2,140",
+   "sub": "&#9650; UP 15%",
+   "tone": "ok"
+  },
+  {
+   "label": "Response rate",
+   "value": "46%",
+   "sub": "OF LEARNERS WHO FINISHED",
+   "tone": "info"
+  },
+  {
+   "label": "Average rating",
+   "value": "4.3 / 5",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Rated poor",
+   "value": "6%",
+   "sub": "OF RATINGS",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Answers to the rating questions",
+     "sub": "Shared questions, every feedback activity",
+     "note": "The length was right scores lowest in 5 of the 6 longest courses",
+     "chart": {
+      "type": "stack",
+      "rows": [
+       [
+        "The course met its goals",
+        [
+         52,
+         34,
+         10,
+         4
+        ]
+       ],
+       [
+        "The content was clear",
+        [
+         47,
+         36,
+         12,
+         5
+        ]
+       ],
+       [
+        "The length was right",
+        [
+         31,
+         36,
+         21,
+         12
+        ]
+       ],
+       [
+        "I would recommend it",
+        [
+         55,
+         30,
+         10,
+         5
+        ]
+       ]
+      ],
+      "legend": [
+       [
+        "Very good (5)",
+        "ink"
+       ],
+       [
+        "Good (4)",
+        "accent"
+       ],
+       [
+        "Fair (3)",
+        "pale"
+       ],
+       [
+        "Poor (1 to 2)",
+        "crit"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Feedback activity",
+   "Course",
+   "Responses ",
+   "Response rate ",
+   "Average ",
+   "Rated poor "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">End of course survey</a>",
+    "Leadership Foundations",
+    "96",
+    "52%",
+    "3.6",
+    "18%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Your feedback</a>",
+    "Safeguarding 2026",
+    "540",
+    "45%",
+    "4.4",
+    "4%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">How did we do?</a>",
+    "Excel for Analysts",
+    "210",
+    "51%",
+    "4.6",
+    "2%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Course feedback</a>",
+    "Data protection basics",
+    "980",
+    "42%",
+    "4.2",
+    "6%"
+   ]
+  ],
+  "sortcol": 4
+ }
+}

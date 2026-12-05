@@ -130,16 +130,17 @@ final class components_test extends \advanced_testcase {
         $html = $this->render($invite);
         $this->assertStringContainsString('data-preference="local_chronifycompliance_invite_dashboard"', $html);
         $this->assertStringContainsString('rel="noopener"', $html);
+        $this->assertStringContainsString('<h2 class="lcc-invite-title"', $html, 'A panel with a heading');
 
         set_user_preference(invitation::preference('dashboard'), time() - DAYSECS);
         $this->assertNull(invitation::for_page('dashboard', $url));
-        $this->assertNotNull(invitation::for_page('completion', $url));
+        $this->assertNotNull(invitation::for_page('reports', $url));
 
         set_user_preference(invitation::preference('dashboard'), time() - invitation::DISMISS_FOR - 1);
         $this->assertNotNull(invitation::for_page('dashboard', $url));
 
         set_config('invitations', 0, 'local_chronifycompliance');
-        $this->assertNull(invitation::for_page('completion', $url));
+        $this->assertNull(invitation::for_page('reports', $url));
 
         // Every key has its strings and a registered preference the user may set.
         $preferences = local_chronifycompliance_user_preferences();
@@ -147,6 +148,7 @@ final class components_test extends \advanced_testcase {
             $this->assertArrayHasKey(invitation::preference($key), $preferences);
             $this->assertTrue(get_string_manager()->string_exists('invite:' . $key, 'local_chronifycompliance'));
             $this->assertTrue(get_string_manager()->string_exists('invite:' . $key . ':link', 'local_chronifycompliance'));
+            $this->assertTrue(get_string_manager()->string_exists('invite:' . $key . ':title', 'local_chronifycompliance'));
         }
 
         $this->expectException(\coding_exception::class);
