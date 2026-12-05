@@ -97,7 +97,7 @@ final class renderer_test extends \advanced_testcase {
 
         foreach (['', 'critical', 'healthy'] as $view) {
             $html = $renderer->dashboard_header($view, '');
-            $this->assertStringContainsString('lcd-tile-critical', $html);
+            $this->assertStringContainsString('lcc-tile-critical', $html);
             $this->assertStringNotContainsString('[[', $html);
             $report = \core_reportbuilder\system_report_factory::create(
                 \local_chronifycompliance\reportbuilder\local\systemreports\dashboard::class,

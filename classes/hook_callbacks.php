@@ -16,7 +16,10 @@
 
 namespace local_chronifycompliance;
 
+use core\hook\navigation\primary_extend;
+use core\hook\output\before_footer_html_generation;
 use core\hook\output\before_http_headers;
+use local_chronifycompliance\local\page;
 use local_chronifycompliance\local\finding_store;
 
 /**
@@ -59,12 +62,45 @@ class hook_callbacks {
             return;
         }
         $link = \html_writer::link(
-            new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]),
+            new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id, 'from' => 'course']),
             get_string('banner:view', 'local_chronifycompliance')
         );
         \core\notification::add(
             get_string('banner:message', 'local_chronifycompliance', $critical) . ' ' . $link,
             \core\output\notification::NOTIFY_ERROR
+        );
+    }
+
+    /**
+     * Load the time tracking script on every page of a person who is measured.
+     *
+     * @param before_footer_html_generation $hook
+     */
+    public static function before_footer_html_generation(before_footer_html_generation $hook): void {
+        global $PAGE;
+        try {
+            \local_chronifycompliance\local\timetrack::add_script($PAGE);
+        } catch (\Throwable $e) {
+            // Measuring time must never break a page.
+            debugging('Chronify.Compliance time tracking: ' . $e->getMessage(), DEBUG_DEVELOPER);
+        }
+    }
+
+    /**
+     * Add Compliance to the top menu for people who can see the plugin's site pages.
+     *
+     * @param primary_extend $hook
+     */
+    public static function primary_extend(primary_extend $hook): void {
+        if (!page::show_primary_item()) {
+            return;
+        }
+        $hook->get_primaryview()->add(
+            get_string('nav:primary', 'local_chronifycompliance'),
+            new \moodle_url('/local/chronifycompliance/index.php'),
+            \navigation_node::TYPE_CUSTOM,
+            null,
+            page::PRIMARY_KEY
         );
     }
 }
