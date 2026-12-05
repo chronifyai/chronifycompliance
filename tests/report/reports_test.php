@@ -329,10 +329,71 @@ final class reports_test extends \advanced_testcase {
     }
 
     /**
-     * Ten reports, in list order.
+     * The reports, in list order.
      */
     public function test_ten_reports(): void {
-        $this->assertSame(['activeusers', 'courseactivity', 'completionrates', 'inactivecourses', 'enrolmenthealth', 'storage',
-            'pluginusage', 'scormoverview', 'logins', 'siteload'], array_keys(report_registry::get_reports()));
+        $expected = ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'timespent', 'courseactivity',
+            'completionrates', 'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies',
+            'inactivecourses', 'coursereadiness', 'teacheractivity', 'accessibility', 'enrolmenthealth', 'storage',
+            'pluginusage', 'scormoverview', 'logins', 'aiusage', 'siteload', 'assignments', 'needsgrading', 'grades',
+            'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p', 'feedback', 'messages'];
+        // Reports that read another plugin show only when it is there (the Accessibility toolkit left Moodle 5).
+        $missing = [];
+        if (!\local_chronifycompliance\data\datasets\accessibility::is_installed()) {
+            $missing[] = 'accessibility';
+        }
+        if (!\local_chronifycompliance\data\datasets\aiusage::is_installed()) {
+            $missing[] = 'aiusage';
+        }
+        $this->assertSame(array_values(array_diff($expected, $missing)), array_keys(report_registry::get_reports()));
+    }
+
+    /**
+     * Active users shows recent completions and the two distributions instead of the day table.
+     */
+    public function test_activeusers_extras(): void {
+        $report = report_registry::get_report('activeusers');
+        $this->assertFalse($report->show_table());
+        $extras = $report->get_extras(new filters(30));
+
+        // Latest first: user 1 two days ago, then user 2 fifty days ago.
+        $this->assertCount(2, $extras['recent']);
+        $this->assertSame(fullname($this->users[1]), $extras['recent'][0]['name']);
+        $this->assertSame(fullname($this->users[2]), $extras['recent'][1]['name']);
+
+        // The busy course: 2 of 4 active enrolments complete (50%); the quiet course: none of 1.
+        [$completion, $engagement] = $extras['distributions'];
+        $values = array_column($completion['bars'], 'value', 'label');
+        $this->assertSame('1', $values['0%']);
+        $this->assertSame('1', $values['26 to 50%']);
+        $this->assertSame('0', $values['100%']);
+
+        // In the last 30 days: user 1 on 3 days, user 2 on 2 days, user 3 on 1 day; everyone else on none.
+        $values = array_column($engagement['bars'], 'value', 'label');
+        $this->assertSame('1', $values['3 to 5 days']);
+        $this->assertSame('2', $values['1 to 2 days']);
+        $this->assertSame('0', $values['21 days or more']);
+        $this->assertSame((string) (count($this->users) + 1 - 3), $values['0 days']);
+        $this->assertStringContainsString('Engagement distribution', $engagement['label']);
+    }
+
+    /**
+     * The catalog's summaries come from the same headlines as the reports, with the watched headline first.
+     */
+    public function test_summaries(): void {
+        $data = summary_store::build(1767225600);
+        $filters = filters::from_array([]);
+        foreach (report_registry::get_reports() as $id => $report) {
+            $summary = $data['reports'][$id];
+            $this->assertTrue($summary['ready'], $id);
+            $headlines = array_values($report->get_headlines($filters));
+            $index = $report->get_watch()['index'] ?? 0;
+            $this->assertSame($headlines[$index]['value'], $summary['value'], $id);
+            $this->assertSame($headlines[$index]['label'], $summary['stats'][0]['label'], $id);
+            $this->assertLessThanOrEqual(3, count($summary['stats']));
+        }
+        $this->assertSame('line', $data['reports']['logins']['chart']['type']);
+        $this->assertArrayHasKey('20260101', $data['history']);
+        $this->assertEquals($data, summary_store::get());
     }
 }

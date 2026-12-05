@@ -77,20 +77,12 @@ export const init = () => {
     document.body.dataset.lccComponents = '1';
     document.addEventListener('click', (e) => {
         const button = e.target.closest(
-            '[data-action="cc-refresh"], [data-action="cc-dismiss-invitation"], [data-action="cc-fixforme"]'
+            '[data-action="cc-refresh"], [data-action="cc-dismiss-invitation"]'
         );
         if (!button) {
             return;
         }
         e.preventDefault();
-        if (button.dataset.action === 'cc-fixforme') {
-            // Placeholder: the service is not available yet. Show the note, send nothing.
-            const note = document.getElementById(button.getAttribute('aria-describedby'));
-            if (note) {
-                note.classList.remove('d-none');
-            }
-            return;
-        }
         if (button.dataset.action === 'cc-refresh') {
             refresh(button);
         } else {

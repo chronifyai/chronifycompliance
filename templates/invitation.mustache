@@ -17,24 +17,29 @@
 {{!
     @template local_chronifycompliance/invitation
 
-    A soft invitation with a link and a dismiss button.
+    An invitation panel: heading, one line, a button to the related service, and Hide for 30 days.
 
     Example context (json):
     {
         "key": "dashboard", "preference": "local_chronifycompliance_invite_dashboard",
-        "message": "Want a second pair of eyes on your site?", "linktext": "See how Sebale can help",
+        "title": "Want an expert to review your results?",
+        "message": "A Moodle specialist goes through these findings with you and helps fix what matters most first.",
+        "linktext": "Learn more on chronifyai.com",
         "url": "https://chronifyai.com"
     }
 }}
-<aside class="local-chronifycompliance-invitation border rounded p-3 d-flex align-items-start justify-content-between mb-3"
-        data-region="invitation" data-key="{{key}}" data-preference="{{preference}}">
-    <div>
-        {{message}}
-        <a href="{{url}}" target="_blank" rel="noopener" class="ms-1">{{linktext}}</a>
+<aside class="local-chronifycompliance-invitation lcc-invite" data-region="invitation" data-key="{{key}}"
+        data-preference="{{preference}}" aria-labelledby="lcc-invite-{{key}}">
+    <div class="lcc-invite-text">
+        <h2 class="lcc-invite-title" id="lcc-invite-{{key}}">{{title}}</h2>
+        <p class="lcc-invite-body">{{message}}</p>
     </div>
-    <button type="button" class="btn btn-link btn-sm p-0 ms-3" data-action="cc-dismiss-invitation">
-        {{#str}}invite:dismiss, local_chronifycompliance{{/str}}
-    </button>
+    <div class="lcc-invite-actions">
+        <a href="{{url}}" target="_blank" rel="noopener" class="btn btn-lime">{{linktext}}</a>
+        <button type="button" class="btn btn-link lcc-invite-hide" data-action="cc-dismiss-invitation">
+            {{#str}}invite:dismiss, local_chronifycompliance{{/str}}
+        </button>
+    </div>
 </aside>
 {{#js}}
     require(['local_chronifycompliance/page_components'], function(components) {

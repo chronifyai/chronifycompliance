@@ -1,0 +1,88 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/learner_person_assessment
+
+    Learner report, Assessment tab: the numbers, course grades, quizzes and assignments.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Average grade", "value": "73%", "sub": "Course average 78%", "tone": "warn"}],
+        "grades": [], "hasgrades": false, "quizzes": [], "hasquizzes": false, "quizcount": "0 quizzes",
+        "assignments": [], "hasassignments": false, "assigncount": "0 assignments"
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat(4, minmax(0, 1fr));" data-region="learner-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<section class="lcc-lr-section" data-region="learner-grades">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:as:grades, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:as:gradessub, local_chronifycompliance{{/str}}</span></div>
+    {{#hasgrades}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:as:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:grade, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:pass, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:average, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:as:col:state, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#grades}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}><td><a href="{{url}}" class="lcc-lr-course">{{course}}</a></td>
+                <td class="is-right">{{grade}}</td><td class="is-right">{{pass}}</td><td class="is-right">{{average}}</td>
+                <td>{{#state}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/state}}</td></tr>{{/grades}}</tbody>
+        </table></div>
+    {{/hasgrades}}
+    {{^hasgrades}}<p class="lcc-lr-empty">{{#str}}learnerreport:as:nogrades, local_chronifycompliance{{/str}}</p>{{/hasgrades}}
+</section>
+<section class="lcc-lr-section" data-region="learner-quizzes">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:as:quizzes, local_chronifycompliance{{/str}}</h2><span>{{quizcount}}</span></div>
+    {{#hasquizzes}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:as:col:quiz, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:as:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:attempts, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:best, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:pass, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:last, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:as:col:state, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#quizzes}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}><td><a href="{{url}}" class="lcc-lr-course">{{name}}</a></td>
+                <td>{{course}}</td><td class="is-right">{{attempts}}</td><td class="is-right">{{best}}</td><td class="is-right">{{pass}}</td>
+                <td class="is-right">{{last}}</td><td>{{#state}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/state}}</td></tr>{{/quizzes}}</tbody>
+        </table></div>
+    {{/hasquizzes}}
+    {{^hasquizzes}}<p class="lcc-lr-empty">{{#str}}learnerreport:as:noquizzes, local_chronifycompliance{{/str}}</p>{{/hasquizzes}}
+</section>
+<section class="lcc-lr-section" data-region="learner-assignments">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:as:assignments, local_chronifycompliance{{/str}}</h2><span>{{assigncount}}</span></div>
+    {{#hasassignments}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:as:col:assignment, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:as:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:due, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:submitted, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:as:col:mark, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:as:col:state, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#assignments}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}><td><a href="{{url}}" class="lcc-lr-course">{{name}}</a></td>
+                <td>{{course}}</td><td class="is-right">{{due}}</td><td class="is-right">{{submitted}}</td><td class="is-right">{{grade}}</td>
+                <td>{{#state}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/state}}</td></tr>{{/assignments}}</tbody>
+        </table></div>
+    {{/hasassignments}}
+    {{^hasassignments}}<p class="lcc-lr-empty">{{#str}}learnerreport:as:noassignments, local_chronifycompliance{{/str}}</p>{{/hasassignments}}
+</section>

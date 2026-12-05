@@ -8,7 +8,7 @@ Feature: Shared page components
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/components.php"
     Then I should see "Component gallery"
-    And I should see "Dashboard" in the ".local-chronifycompliance-nav" "css_element"
+    And I should see "Overview" in the ".local-chronifycompliance-nav" "css_element"
     And I should see "No data yet."
     And I should see "Refreshing now."
     And I should see "The last refresh failed"

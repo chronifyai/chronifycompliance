@@ -59,6 +59,13 @@ $ADMIN->add('reports', new admin_externalpage(
     true
 ));
 $ADMIN->add('reports', new admin_externalpage(
+    'local_chronifycompliance_help',
+    new lang_string('nav:help', 'local_chronifycompliance'),
+    new moodle_url('/local/chronifycompliance/help.php'),
+    'local/chronifycompliance:viewsitereport',
+    true
+));
+$ADMIN->add('reports', new admin_externalpage(
     'local_chronifycompliance_setup',
     new lang_string('setup', 'local_chronifycompliance'),
     new moodle_url('/local/chronifycompliance/setup.php'),
@@ -79,10 +86,51 @@ if ($hassiteconfig) {
         'local_chronifycompliance_category',
         new lang_string('pluginname', $component)
     ));
+    $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
+        'local_chronifycompliance_renewals',
+        new lang_string('renewals:title', $component),
+        new moodle_url('/local/chronifycompliance/renewals.php'),
+        'moodle/site:config'
+    ));
+    $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
+        'local_chronifycompliance_required',
+        new lang_string('required:title', $component),
+        new moodle_url('/local/chronifycompliance/required.php'),
+        'moodle/site:config'
+    ));
 
     // General settings.
     $settings = new admin_settingpage('local_chronifycompliance', new lang_string('settings:general', $component));
     if ($ADMIN->fulltree) {
+        $settings->add(new admin_setting_heading(
+            "{$component}/colorsheading",
+            new lang_string('settings:colors', $component),
+            ''
+        ));
+        $settings->add(new admin_setting_configselect(
+            "{$component}/colors",
+            new lang_string('settings:colors:mode', $component),
+            new lang_string('settings:colors:mode_desc', $component),
+            \local_chronifycompliance\local\palette::MODE_CHRONIFY,
+            [
+                \local_chronifycompliance\local\palette::MODE_CHRONIFY => new lang_string('settings:colors:chronify', $component),
+                \local_chronifycompliance\local\palette::MODE_THEME => new lang_string('settings:colors:theme', $component),
+                \local_chronifycompliance\local\palette::MODE_CUSTOM => new lang_string('settings:colors:custom', $component),
+            ]
+        ));
+        $settings->add(new admin_setting_configcolourpicker(
+            "{$component}/customcolor",
+            new lang_string('settings:colors:customcolor', $component),
+            new lang_string('settings:colors:customcolor_desc', $component),
+            '#c6f432'
+        ));
+        $settings->hide_if(
+            "{$component}/customcolor",
+            "{$component}/colors",
+            'neq',
+            \local_chronifycompliance\local\palette::MODE_CUSTOM
+        );
+
         $settings->add(new admin_setting_heading(
             "{$component}/scanheading",
             new lang_string('settings:scanning', $component),
@@ -181,6 +229,20 @@ if ($hassiteconfig) {
             new lang_string('settings:refreshkeep', $component),
             new lang_string('settings:refreshkeep_desc', $component),
             \local_chronifycompliance\data\datasets\activity::DEFAULT_KEEP,
+            PARAM_INT
+        ));
+        $settings->add(new admin_setting_configtext(
+            "{$component}/sessiongap",
+            new lang_string('settings:sessiongap', $component),
+            new lang_string('settings:sessiongap_desc', $component),
+            \local_chronifycompliance\data\datasets\sessions::DEFAULT_GAP,
+            PARAM_INT
+        ));
+        $settings->add(new admin_setting_configtext(
+            "{$component}/attendancethreshold",
+            new lang_string('settings:attendancethreshold', $component),
+            new lang_string('settings:attendancethreshold_desc', $component),
+            \local_chronifycompliance\data\datasets\attendance::DEFAULT_THRESHOLD,
             PARAM_INT
         ));
         $settings->add(new admin_setting_configtext(
@@ -335,6 +397,19 @@ if ($hassiteconfig) {
             new lang_string('settings:notifyteachers_desc', $component),
             0
         ));
+        $managerfields = ['' => new lang_string('settings:managerfield_none', $component)];
+        if (!during_initial_install()) {
+            foreach ($DB->get_records('user_info_field', ['datatype' => 'text'], 'sortorder', 'shortname, name') as $field) {
+                $managerfields[$field->shortname] = format_string($field->name);
+            }
+        }
+        $settings->add(new admin_setting_configselect(
+            "{$component}/" . \local_chronifycompliance\course\message::MANAGER_SETTING,
+            new lang_string('settings:managerfield', $component),
+            new lang_string('settings:managerfield_desc', $component),
+            '',
+            $managerfields
+        ));
         $settings->add(new admin_setting_configcheckbox(
             "{$component}/invitations",
             new lang_string('settings:invitations', $component),
@@ -343,6 +418,70 @@ if ($hassiteconfig) {
         ));
     }
     $ADMIN->add('local_chronifycompliance_category', $settings);
+
+    // Risk score of the Course progress report, and when someone is at risk in the User access report.
+    $riskpage = new admin_settingpage('local_chronifycompliance_risk', new lang_string('settings:risk', $component));
+    if ($ADMIN->fulltree) {
+        $defaults = \local_chronifycompliance\report\risk_score::DEFAULTS;
+        $groups = [
+            'riskparts' => ['risk_access_points', 'risk_access_days', 'risk_pace_points', 'risk_pace_gap',
+                'risk_notstarted_points', 'risk_quiet_points', 'risk_quiet_days'],
+            'riskbands' => ['risk_band_medium', 'risk_band_high'],
+            'riskaccess' => ['access_risk_days'],
+        ];
+        foreach ($groups as $heading => $names) {
+            $riskpage->add(new admin_setting_heading(
+                "{$component}/{$heading}",
+                new lang_string('settings:' . $heading, $component),
+                new lang_string('settings:' . $heading . '_desc', $component)
+            ));
+            foreach ($names as $name) {
+                $riskpage->add(new admin_setting_configtext(
+                    "{$component}/{$name}",
+                    new lang_string('settings:' . $name, $component),
+                    new lang_string('settings:' . $name . '_desc', $component),
+                    $defaults[$name],
+                    PARAM_INT,
+                    6
+                ));
+            }
+        }
+    }
+    $ADMIN->add('local_chronifycompliance_category', $riskpage);
+
+    // Time tracking.
+    $timepage = new admin_settingpage('local_chronifycompliance_timetracking', new lang_string('settings:time', $component));
+    if ($ADMIN->fulltree) {
+        $timepage->add(new admin_setting_heading(
+            "{$component}/timeheading",
+            '',
+            new lang_string('settings:time_desc', $component)
+        ));
+        $timepage->add(new admin_setting_configcheckbox(
+            "{$component}/timetracking",
+            new lang_string('settings:timetracking', $component),
+            new lang_string('settings:timetracking_desc', $component),
+            1
+        ));
+        $timepage->add(new admin_setting_configcheckbox(
+            "{$component}/timetrackingadmins",
+            new lang_string('settings:timetrackingadmins', $component),
+            new lang_string('settings:timetrackingadmins_desc', $component),
+            0
+        ));
+        $choices = [];
+        foreach (\local_chronifycompliance\local\timetrack::RETENTION_CHOICES as $days) {
+            $choices[$days] = new lang_string('settings:timeretention:years', $component, $days / 365);
+        }
+        $timepage->add(new admin_setting_configselect(
+            "{$component}/timeretention",
+            new lang_string('settings:timeretention', $component),
+            new lang_string('settings:timeretention_desc', $component),
+            \local_chronifycompliance\local\timetrack::DEFAULT_RETENTION,
+            $choices
+        ));
+    }
+    $ADMIN->add('local_chronifycompliance_category', $timepage);
 
     // Per-check settings.
     $checkspage = new admin_settingpage('local_chronifycompliance_checks', new lang_string('settings:checks', $component));

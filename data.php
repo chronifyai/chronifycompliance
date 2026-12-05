@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Data and refresh: what each dataset holds, how fresh it is, and refresh, cancel or pause.
+ * Data processing: what each dataset holds, how fresh it is, and refresh, cancel or pause.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -26,9 +26,12 @@ use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_data');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/data.php'),
+    get_string('nav:data', 'local_chronifycompliance')
+);
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/data.php');
@@ -67,5 +70,7 @@ if ($action !== '') {
 $PAGE->set_url($url);
 $PAGE->set_title(get_string('nav:data', $component));
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('data');
 echo $OUTPUT->render(new \local_chronifycompliance\output\data_view());
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

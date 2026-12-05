@@ -26,7 +26,7 @@ Chronify.Compliance aims for WCAG 2.1 AA on every screen, at any width down to 3
 | Security and Compliance (`security.php`) | ✓ | ✓ | ✓ | ✓ |
 | Frameworks (`frameworks.php`) | ✓ | ✓ | ✓ | ✓ |
 | Reports (`reports.php`, all ten) | ✓ | ✓ | ✓ | ✓ |
-| Data and refresh (`data.php`) | ✓ | ✓ | ✓ | ✓ |
+| Data processing (`data.php`) | ✓ | ✓ | ✓ | ✓ |
 
 What each column means:
 

@@ -118,4 +118,13 @@ class scormstatusmismatch extends scorm_check {
             ['cmid' => $cmid]
         );
     }
+
+    /**
+     * The check recommends activity settings, which Preview fix applies.
+     *
+     * @return bool
+     */
+    public function recommends_settings(): bool {
+        return true;
+    }
 }
