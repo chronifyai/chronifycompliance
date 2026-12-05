@@ -280,7 +280,7 @@ class activeusers extends base_report {
                 'date' => userdate((int) $row->timecompleted, get_string('strftimedatetimeshort', 'langconfig')),
                 'name' => fullname($user),
                 'course' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
-                'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+                'url' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]))->out(false),
             ];
         }
         return $items;

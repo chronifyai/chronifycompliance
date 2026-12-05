@@ -114,6 +114,24 @@ final class time_data_test extends \advanced_testcase {
         $this->assertStringContainsString('Fire safety', $html);
         $this->assertStringNotContainsString('[[', $html);
 
+        // The learner report's Time tab: days, courses, weeks, hours and visits.
+        $byday = time_data::site_days((int) $user->id, $start);
+        $this->assertSame(2400, array_sum($byday));
+        $hours = time_data::hours((int) $user->id, time() - 91 * DAYSECS);
+        $this->assertEqualsWithDelta(1200 + 2880, array_sum($hours), 5);
+        $PAGE->set_url('/local/chronifycompliance/person.php');
+        $PAGE->set_context(\context_system::instance());
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render(
+            new \local_chronifycompliance\output\learner_person((int) $user->id, 'time')
+        );
+        foreach (
+            ['lcc-dcal-weeks', 'Time per course', 'Active time per week', 'When they are active', 'Median visit',
+                'Safeguarding'] as $text
+        ) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $this->assertStringNotContainsString('[[', $html);
+
         // Time tracking off: no time on the page.
         set_config('timetracking', 0, 'local_chronifycompliance');
         $html = $PAGE->get_renderer('local_chronifycompliance')->learner_report(

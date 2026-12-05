@@ -1,0 +1,153 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_dashboard
+
+    Notifications: the dashboard.
+
+    Example context (json):
+    {
+        "kicker": "Notifications · Dashboard", "heading": "9 notifications are on.",
+        "tabs": [{"label": "Dashboard", "url": "#", "active": true}], "paused": false, "actionurl": "#", "sesskey": "abc",
+        "tiles": [{"label": "Notifications on", "value": "9", "note": "Of 31", "tone": ""}],
+        "look": [], "lookcount": "", "haslook": false, "help": [], "hashelp": false, "coming": [], "hascoming": false,
+        "worth": [], "hasworth": false,
+        "receivers": [{"audience": "admin", "tag": "Admin", "ontext": "4 of 8 on", "sent": "22", "last": "Sent, 30 days · last today"}],
+        "weeks": [{"label": "Week of 1 Dec", "segments": [{"title": "Learners", "colour": "#8db600", "width": 90}], "total": "90"}],
+        "legend": [{"label": "Learners", "colour": "#8db600"}]
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-nt" data-region="notifications-dashboard">
+    <header class="lcc-nt-head">
+        <div class="lcc-nt-headtext">
+            <div class="lcc-nt-kicker">{{kicker}}</div>
+            <h1 class="lcc-nt-h1">{{heading}}</h1>
+        </div>
+        {{> local_chronifycompliance/notifications_tabs }}
+    </header>
+    <div class="lcc-nt-body">
+        <div class="lcc-nt-introbar">
+            <p class="lcc-nt-intro">{{#str}}notify:dash:intro, local_chronifycompliance{{/str}}</p>
+            <form class="lcc-nt-pause" method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="pause">
+                <button type="submit" class="lcc-nt-switch" aria-pressed="{{#paused}}true{{/paused}}{{^paused}}false{{/paused}}"
+                    aria-label="{{#str}}notify:dash:pause, local_chronifycompliance{{/str}}"><i></i></button>
+                <span class="lcc-nt-pausetitle">{{#str}}notify:dash:pause, local_chronifycompliance{{/str}}</span>
+                <span class="lcc-nt-pausenote">{{#str}}notify:dash:pausenote, local_chronifycompliance{{/str}}</span>
+            </form>
+        </div>
+        <div class="lcc-nt-tiles lcc-nt-tiles5">
+            {{#tiles}}
+            <div class="lcc-nt-tile">
+                <div class="lcc-nt-tilelabel">{{label}}</div>
+                <b class="lcc-nt-tilevalue">{{value}}</b>
+                {{#note}}<span class="lcc-nt-tilenote" data-tone="{{tone}}">{{note}}</span>{{/note}}
+            </div>
+            {{/tiles}}
+        </div>
+        <div class="lcc-nt-two">
+            <section class="lcc-nt-panel">
+                <div class="lcc-nt-panelhead"><h2>{{#str}}notify:dash:look, local_chronifycompliance{{/str}}</h2><span>{{lookcount}}</span><span class="lcc-nt-panelend"></span></div>
+                {{#look}}
+                <div class="lcc-nt-item">
+                    <span class="lcc-nt-level" data-level="{{level}}">{{label}}</span>
+                    <div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}}</div></div>
+                    {{#action}}<a class="lcc-nt-btn{{#primary}} lcc-nt-btn-ink{{/primary}}" href="{{url}}">{{action}}</a>{{/action}}{{^action}}<span></span>{{/action}}
+                </div>
+                {{/look}}
+                {{^haslook}}<p class="lcc-nt-note">{{#str}}notify:dash:looknone, local_chronifycompliance{{/str}}</p>{{/haslook}}
+            </section>
+            <section class="lcc-nt-panel">
+                <div class="lcc-nt-panelhead"><h2>{{#str}}notify:dash:help, local_chronifycompliance{{/str}}</h2><span>{{#str}}notify:dash:helpsub, local_chronifycompliance{{/str}}</span><span class="lcc-nt-panelend"></span></div>
+                {{#help}}
+                <div class="lcc-nt-helpbars">
+                    {{#bars}}
+                    <div class="lcc-nt-helpbar">
+                        <span class="lcc-nt-helplabel">{{label}}</span>
+                        <span class="lcc-nt-helptrack"><i class="{{#now}}is-now{{/now}}" style="width: {{width}}%"></i></span>
+                        <span class="lcc-nt-helpvalue">{{value}}</span>
+                    </div>
+                    {{/bars}}
+                </div>
+                <div class="lcc-nt-gap"></div>
+                {{/help}}
+                {{^hashelp}}<p class="lcc-nt-note">{{#str}}notify:dash:helpnone, local_chronifycompliance{{/str}}</p>{{/hashelp}}
+                {{#hashelp}}<p class="lcc-nt-note">{{#str}}notify:dash:helpnote, local_chronifycompliance{{/str}}</p>{{/hashelp}}
+            </section>
+        </div>
+        <div class="lcc-nt-two lcc-nt-twowide">
+            <section class="lcc-nt-panel">
+                <div class="lcc-nt-panelhead"><h2>{{#str}}notify:dash:coming, local_chronifycompliance{{/str}}</h2><span>{{#str}}notify:dash:comingsub, local_chronifycompliance{{/str}}</span><span class="lcc-nt-panelend"></span></div>
+                {{#coming}}
+                <div class="lcc-nt-item">
+                    <span class="lcc-nt-when">{{when}}</span>
+                    <div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}} <span class="lcc-nt-tag" data-audience="{{audience}}">{{tag}}</span></div></div>
+                    <div class="lcc-nt-itembuttons">
+                        <a class="lcc-nt-btn" href="{{previewurl}}">{{#str}}notify:dash:preview, local_chronifycompliance{{/str}}</a>
+                        {{#canskip}}
+                        <form method="post" action="{{actionurl}}" class="lcc-nt-inline">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="action" value="skip">
+                            <input type="hidden" name="id" value="{{id}}">
+                            <input type="hidden" name="time" value="{{time}}">
+                            <button type="submit" class="lcc-nt-linkbtn">{{#str}}notify:dash:skip, local_chronifycompliance{{/str}}</button>
+                        </form>
+                        {{/canskip}}
+                        {{#skipped}}<span class="lcc-nt-itemdetail">{{#str}}notify:dash:skippedonce, local_chronifycompliance{{/str}}</span>{{/skipped}}
+                    </div>
+                </div>
+                {{/coming}}
+                {{^hascoming}}<p class="lcc-nt-note">{{#str}}notify:dash:comingnone, local_chronifycompliance{{/str}}</p>{{/hascoming}}
+            </section>
+            <section class="lcc-nt-panel">
+                <div class="lcc-nt-panelhead"><h2>{{#str}}notify:dash:worth, local_chronifycompliance{{/str}}</h2><span>{{#str}}notify:dash:worthsub, local_chronifycompliance{{/str}}</span><span class="lcc-nt-panelend"></span></div>
+                {{#worth}}
+                <div class="lcc-nt-item">
+                    <b class="lcc-nt-worthvalue">{{value}}</b>
+                    <div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}} <span class="lcc-nt-tag" data-audience="{{audience}}">{{tag}}</span></div></div>
+                    <a class="lcc-nt-btn{{#primary}} lcc-nt-btn-lime{{/primary}}" href="{{url}}">{{#str}}notify:dash:turnon, local_chronifycompliance{{/str}}</a>
+                </div>
+                {{/worth}}
+                {{^hasworth}}<p class="lcc-nt-note">{{#str}}notify:dash:worthnone, local_chronifycompliance{{/str}}</p>{{/hasworth}}
+            </section>
+        </div>
+        <div class="lcc-nt-tiles lcc-nt-tiles4">
+            {{#receivers}}
+            <div class="lcc-nt-rtile">
+                <div class="lcc-nt-rtilehead"><span class="lcc-nt-tag" data-audience="{{audience}}">{{tag}}</span><b>{{ontext}}</b></div>
+                <b class="lcc-nt-rtilevalue">{{sent}}</b>
+                <span class="lcc-nt-rtilenote">{{last}}</span>
+            </div>
+            {{/receivers}}
+        </div>
+        <section class="lcc-nt-panel lcc-nt-weeks">
+            <div><h2 class="lcc-nt-weekstitle">{{#str}}notify:dash:perweek, local_chronifycompliance{{/str}}</h2><div class="lcc-nt-itemdetail">{{#str}}notify:dash:perweeksub, local_chronifycompliance{{/str}}</div></div>
+            <div class="lcc-nt-weekrows">
+                {{#weeks}}
+                <div class="lcc-nt-weekrow">
+                    <span class="lcc-nt-weeklabel">{{label}}</span>
+                    <span class="lcc-nt-weekbar">{{#segments}}<i title="{{title}}" style="width: {{width}}%; background: {{colour}}"></i>{{/segments}}</span>
+                    <span class="lcc-nt-weektotal">{{total}}</span>
+                </div>
+                {{/weeks}}
+                <div class="lcc-nt-legend">{{#legend}}<span><i style="background: {{colour}}"></i>{{label}}</span>{{/legend}}</div>
+            </div>
+            <div class="lcc-nt-weeknote">{{#str}}notify:dash:weeknote, local_chronifycompliance{{/str}}</div>
+        </section>
+    </div>
+</div>

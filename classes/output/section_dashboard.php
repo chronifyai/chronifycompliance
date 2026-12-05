@@ -288,6 +288,54 @@ class section_dashboard {
             ] : null,
             'stall' => self::export_stall(),
             'scormcard' => self::export_scorm(),
+            'week' => self::export_week(optional_param('week', '', PARAM_ALPHA) === 'all'),
+        ];
+    }
+
+    /**
+     * Courses that need a look this week, from the nightly ranking: the first five, each opening the course report at
+     * the right tab, null before the first ranking or when nothing needs a look.
+     *
+     * @param bool $all Every ranked course instead of the first five.
+     * @return array|null
+     */
+    public static function export_week(bool $all = false): ?array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $week = \local_chronifycompliance\course\week::get($all ? 0 : \local_chronifycompliance\course\week::SHOWN);
+        if (!$week['courses']) {
+            return null;
+        }
+        $names = $DB->get_records_list('course', 'id', array_column($week['courses'], 'courseid'), '', 'id, fullname');
+        $rows = [];
+        foreach ($week['courses'] as $row) {
+            $id = (int) $row->courseid;
+            [$tab, $params, $action] = match ($row->reason) {
+                'notready' => ['summary', [], 'getready'],
+                'stuck' => ['learners', ['f' => 'stuck'], 'open'],
+                'atrisk' => ['learners', [], 'open'],
+                'behind' => ['teachers', ['message' => 'teacher'], 'note'],
+                default => ['health', [], 'open'],
+            };
+            $rows[] = [
+                'position' => (int) $row->position,
+                'name' => isset($names[$id]) ? format_string($names[$id]->fullname) : '',
+                'url' => course_view::url($id)->out(false),
+                'reason' => $row->reason,
+                'tag' => get_string('week:tag:' . $row->reason, $component),
+                'detail' => get_string('week:detail:' . $row->reason, $component, (object) $row->details),
+                'actionurl' => course_view::url($id, $tab, $params)->out(false),
+                'action' => get_string('week:action:' . $action, $component),
+            ];
+        }
+        return [
+            'rows' => $rows,
+            'count' => get_string('week:count', $component, (object) ['shown' => count($rows), 'total' => $week['total']]),
+            'seeall' => !$all && $week['total'] > count($rows) ? [
+                'text' => get_string('week:seeall', $component, $week['total']),
+                'url' => (new \moodle_url('/local/chronifycompliance/completion.php', ['week' => 'all']))->out(false),
+            ] : null,
+            'note' => get_string('week:note', $component),
         ];
     }
 

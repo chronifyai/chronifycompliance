@@ -1,0 +1,59 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_engagement
+
+    Course report, Engagement tab: the numbers, active learners per week, feedback ratings and forum questions
+    waiting for an answer.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Badges issued", "value": 144, "sub": "", "tone": "info"}], "numbercount": 1,
+        "weekly": null, "feedback": null,
+        "unanswered": [{"name": "Is the module 3 video broken?", "url": "#", "forum": "Questions for the tutor",
+            "by": "Priya Shah", "waiting": "6 days"}], "hasunanswered": true, "unansweredfoot": "6 unanswered. Showing 1."
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="course-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<div class="lcc-cr-two">
+    {{#weekly}}{{> local_chronifycompliance/design_card }}{{/weekly}}
+    {{#feedback}}{{> local_chronifycompliance/design_card }}{{/feedback}}
+    {{^feedback}}<section class="lcc-dcard"><h2 class="lcc-dcard-title">{{#str}}coursereport:en:feedback, local_chronifycompliance{{/str}}</h2><p class="lcc-lr-empty">{{#str}}coursereport:en:nofeedback, local_chronifycompliance{{/str}}</p></section>{{/feedback}}
+</div>
+<section class="lcc-lr-section" data-region="course-unanswered">
+    <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:en:unanswered, local_chronifycompliance{{/str}}</h2><span>{{#str}}coursereport:en:oldestfirst, local_chronifycompliance{{/str}}</span></div>
+    <div class="lcc-dtable lcc-lr-table lcc-cr-table lcc-cr-table-narrow" tabindex="0">
+        {{#hasunanswered}}
+            <table>
+                <thead><tr>
+                    <th scope="col">{{#str}}coursereport:en:col:discussion, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:en:col:forum, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:en:col:by, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:en:col:waiting, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#unanswered}}<tr>
+                    <td><a href="{{url}}" class="lcc-lr-course">{{name}}</a></td><td>{{forum}}</td><td>{{by}}</td>
+                    <td class="is-right">{{waiting}}</td>
+                </tr>{{/unanswered}}</tbody>
+            </table>
+        {{/hasunanswered}}
+        {{^hasunanswered}}<p class="lcc-lr-empty">{{#str}}coursereport:en:nounanswered, local_chronifycompliance{{/str}}</p>{{/hasunanswered}}
+        <div class="lcc-dtable-foot">{{unansweredfoot}}</div>
+    </div>
+</section>

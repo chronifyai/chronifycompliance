@@ -56,8 +56,8 @@ final class help_test extends \advanced_testcase {
      */
     public function test_content(): void {
         $sections = help_content::get_sections('en');
-        $this->assertCount(13, $sections);
-        $this->assertSame(range(1, 13), array_map(fn($s) => (int) $s['number'], $sections));
+        $this->assertCount(14, $sections);
+        $this->assertSame(range(1, 14), array_map(fn($s) => (int) $s['number'], $sections));
         $anchors = $this->anchors();
         $this->assertSame(count($anchors), count(array_unique($anchors)), 'Anchors are unique');
         foreach ($sections as $section) {
@@ -88,7 +88,7 @@ final class help_test extends \advanced_testcase {
      */
     public function test_help_links(): void {
         $anchors = $this->anchors();
-        foreach (['dashboard', 'completion', 'security', 'reports', 'data', ''] as $active) {
+        foreach (['dashboard', 'completion', 'security', 'reports', 'notifications', 'data', ''] as $active) {
             $this->assertContains(help_content::anchor_for($active), $anchors, 'Screen ' . $active);
         }
         foreach (['scorm', 'frameworks', 'setup', 'whynot', 'coursereport', 'fixhelp'] as $anchor) {
@@ -123,7 +123,7 @@ final class help_test extends \advanced_testcase {
         $PAGE->set_url('/local/chronifycompliance/help.php');
         $PAGE->set_context(\context_system::instance());
         $html = $PAGE->get_renderer('core')->render(new help_page());
-        $this->assertSame(13, substr_count($html, 'data-region="help-section"'));
+        $this->assertSame(14, substr_count($html, 'data-region="help-section"'));
         $this->assertStringContainsString('class="lcc-help-mark"', $html);
         $this->assertStringNotContainsString('[[', $html);
 
