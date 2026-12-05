@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.32.1 (2026-12-05): Final release
+
+- Vulnerability list: MSA-26-0053 to MSA-26-0062 (fixed in 5.3.1, 5.2.5, 5.1.9 and 4.5.16).
+- Marketplace text and twelve new screenshots (not in the ZIP).
+
+## 1.32.0 (2026-12-04): Notifications (Stage S)
+
+- S1: the notification engine. Each person is told once per problem, again only when it gets worse, within a limit
+  per person and at most 5 a day from the plugin apart from critical alerts. Nothing is sent on Saturday or Sunday
+  except critical alerts, nothing while Pause all is on, and a notification stops when its reason is gone. Messages
+  go through Moodle™ notifications, one provider per notification, so each person chooses web, email or the app. New
+  tables `nrule`, `nsent` and `nlog`, the scheduled task Send notifications (every 5 minutes) and the ad hoc task
+  Send a scheduled notification.
+- S2: Notifications in the menu, between Reports and Data processing, built from the NotifList and NotifEdit boards:
+  every notification by receiver with on and off, and an edit panel with when, time, limit, courses, weekends, the
+  text with placeholders, a preview as a real person and Send me a test. New capability `managenotifications`;
+  notifications that reach learners also need site configuration to turn on.
+- S3: eight notifications to administrators: critical security problem and cron, backups or tasks failing (both on
+  by default, weekends too), the weekly course digest, health score dropped, framework control now Not met,
+  framework mapping updated, data refresh failed and the monthly summary.
+- S4: seven notifications to teachers: grading backlog, unanswered forum questions, learners stuck, course starts
+  soon and is not ready, a quiz question most get wrong, SCORM not recording progress and broken links.
+- S5: nine notifications to learners: required training due soon, overdue, certificate lapses soon, stopped at an
+  activity, away from a course, new required training, course starts soon, welcome back and completion confirmed.
+- S6: four notifications to managers (the Manager role by category or for the site) and three to the compliance
+  contact: data requests waiting, a framework control changed and the quarterly review.
+- S7: Sent log (counts and dates only, 12 months, CSV export) and Coverage (who can be reached, managers by
+  category, the compliance contact), built from the NotifSentLog and NotifCoverage boards.
+- S8: the Notifications dashboard (Pause all, needs a look, Did it help?, coming up with Skip this once, worth
+  turning on, per receiver and per week) and a Notifications panel on the Overview, built from the NotifDashboard
+  and NotifOverview boards. The menu shows how many things need a look.
+- S9: load test (10,000 people in 80 seconds), Help section with screenshots.
+
 ## 1.31.0 (2026-12-04): The course report (Stage R)
 
 - R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
