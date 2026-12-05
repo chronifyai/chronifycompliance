@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_timeline
+
+    Course report, Timeline tab: period, kinds of events and what happened in the course, newest first.
+
+    Example context (json):
+    {
+        "actionurl": "#", "courseid": 5, "period": 90, "periods": [{"label": "90 days", "active": true, "url": "#"}],
+        "filters": [{"value": "completions", "label": "Completions", "checked": true}],
+        "events": [{"when": "28 NOV", "kind": "TEACHER EDIT", "tone": "ink", "text": "Ana Ruiz: Changed Module 3", "sub": ""}],
+        "hasevents": true
+    }
+}}
+<form class="lcc-lr-tlbar" method="get" action="{{actionurl}}" data-region="course-timeline-filters">
+    <input type="hidden" name="id" value="{{courseid}}"><input type="hidden" name="tab" value="timeline"><input type="hidden" name="period" value="{{period}}"><input type="hidden" name="timeline" value="1">
+    <span><span class="lcc-dseg" role="group" aria-label="{{#str}}reports:period, local_chronifycompliance{{/str}}">{{#periods}}<a href="{{url}}"{{#active}} class="is-active" aria-current="true"{{/active}}>{{label}}</a>{{/periods}}</span></span>
+    {{#filters}}<label class="lcc-lr-tlfilter"><input type="checkbox" name="k[]" value="{{value}}"{{#checked}} checked{{/checked}}> {{label}}</label>{{/filters}}
+    <noscript><button type="submit" class="lcc-dbtn">{{#str}}reports:apply, local_chronifycompliance{{/str}}</button></noscript>
+</form>
+<div class="lcc-lr-timeline" data-region="course-timeline">
+    {{#hasevents}}
+        <ol>
+            {{#events}}<li>
+                <span class="lcc-lr-tlwhen">{{when}}</span>
+                <span class="lcc-lr-tlmark"><i class="lcc-lr-tldot lcc-lr-tl-{{tone}}"></i><i class="lcc-lr-tlline"></i></span>
+                <div class="lcc-lr-tlbody"><div class="lcc-lr-tlkind">{{kind}}</div><div class="lcc-lr-tltext">{{text}}</div>{{#sub}}<div class="lcc-lr-tlsub">{{sub}}</div>{{/sub}}</div>
+            </li>{{/events}}
+        </ol>
+    {{/hasevents}}
+    {{^hasevents}}<p class="lcc-lr-empty">{{#str}}learnerreport:tl:none, local_chronifycompliance{{/str}}</p>{{/hasevents}}
+</div>
+{{#js}}
+    document.querySelectorAll('[data-region="course-timeline-filters"] input[type="checkbox"]').forEach(function(box) {
+        box.addEventListener('change', function() {
+            box.form.submit();
+        });
+    });
+{{/js}}

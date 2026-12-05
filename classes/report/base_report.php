@@ -41,6 +41,10 @@ abstract class base_report {
     public const TAG_SECURITY = 'security';
     /** @var string Tile tag: assignments, grades, quizzes and questions. */
     public const TAG_ASSESSMENT = 'assessment';
+    /** @var string Tile tag: forums, H5P, feedback and messages. */
+    public const TAG_ENGAGEMENT = 'engagement';
+    /** @var string Tile tag: required training and overdue renewals. */
+    public const TAG_COMPLIANCE = 'compliance';
 
     /** @var string Column type: whole number. */
     public const INT = 'int';
@@ -217,6 +221,73 @@ abstract class base_report {
      */
     public function get_question(): string {
         return get_string('report:' . $this->get_id() . ':question', 'local_chronifycompliance');
+    }
+
+    /**
+     * Active time for tables: minutes under an hour, else hours with one decimal, and est. when most of it is an
+     * estimate from clicks.
+     *
+     * @param int|null $seconds
+     * @param int $estseconds Seconds that are estimates.
+     * @return string Empty for no value.
+     */
+    public static function active_time(?int $seconds, int $estseconds = 0): string {
+        if ($seconds === null) {
+            return '';
+        }
+        $component = 'local_chronifycompliance';
+        $text = $seconds < HOURSECS
+            ? get_string('time:minutes', $component, (int) round($seconds / MINSECS))
+            : get_string('time:hours', $component, self::number($seconds / HOURSECS, 1));
+        if ($estseconds > 0 && $estseconds * 2 > $seconds) {
+            $text = get_string('time:est', $component, $text);
+        }
+        return $text;
+    }
+
+    /**
+     * Median measured time per person in an activity, from the cmtime dataset.
+     *
+     * @param string $cmid Course module id column.
+     * @return string
+     */
+    protected static function cm_time_sql(string $cmid): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('cmtime');
+        return "(SELECT tc.median FROM {" . \local_chronifycompliance\data\datasets\cmtime::TABLE . "} tc
+                  WHERE tc.pass = {$pass} AND tc.cmid = {$cmid})";
+    }
+
+    /**
+     * Measured seconds from the daily totals of time tracking.
+     *
+     * @param string $where Condition on the alias td, with columns or numbers only.
+     * @return string
+     */
+    protected static function time_sum_sql(string $where): string {
+        return "(SELECT COALESCE(SUM(td.seconds), 0) FROM {" . \local_chronifycompliance\local\timetrack::TABLE_DAY . "} td
+                  WHERE {$where})";
+    }
+
+    /**
+     * Column of time from a usual or median value: empty when there is none.
+     *
+     * @param string $name
+     * @param string $title String id.
+     * @param string $field
+     * @return array
+     */
+    protected static function time_column(string $name, string $title, string $field): array {
+        return ['name' => $name, 'title' => new \lang_string($title, 'local_chronifycompliance'), 'type' => self::INT,
+            'right' => true, 'field' => $field, 'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''];
+    }
+
+    /**
+     * Whether the report can be shown on this site, for example when the plugin it reads is installed.
+     *
+     * @return bool
+     */
+    public function is_available(): bool {
+        return true;
     }
 
     /**

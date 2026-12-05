@@ -332,12 +332,20 @@ final class reports_test extends \advanced_testcase {
      * The reports, in list order.
      */
     public function test_ten_reports(): void {
-        $this->assertSame(
-            ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'courseactivity', 'completionrates', 'timetocomplete',
-            'certifications', 'badges', 'competencies', 'inactivecourses', 'enrolmenthealth', 'storage', 'pluginusage',
-            'scormoverview', 'logins', 'siteload', 'assignments', 'grades', 'quizzes', 'questionbank'],
-            array_keys(report_registry::get_reports())
-        );
+        $expected = ['activeusers', 'courseprogress', 'useraccess', 'dropoff', 'timespent', 'courseactivity',
+            'completionrates', 'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies',
+            'inactivecourses', 'coursereadiness', 'teacheractivity', 'accessibility', 'enrolmenthealth', 'storage',
+            'pluginusage', 'scormoverview', 'logins', 'aiusage', 'siteload', 'assignments', 'needsgrading', 'grades',
+            'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p', 'feedback', 'messages'];
+        // Reports that read another plugin show only when it is there (the Accessibility toolkit left Moodle 5).
+        $missing = [];
+        if (!\local_chronifycompliance\data\datasets\accessibility::is_installed()) {
+            $missing[] = 'accessibility';
+        }
+        if (!\local_chronifycompliance\data\datasets\aiusage::is_installed()) {
+            $missing[] = 'aiusage';
+        }
+        $this->assertSame(array_values(array_diff($expected, $missing)), array_keys(report_registry::get_reports()));
     }
 
     /**

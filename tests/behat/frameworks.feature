@@ -14,7 +14,7 @@ Feature: Administrators see how their Moodle measures up against the frameworks 
   Scenario: Read the controls of a framework and follow the evidence
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/security.php"
-    And I click on "Frameworks" "link" in the "[data-region='security-view'] .nav-tabs" "css_element"
+    And I click on "Frameworks" "link" in the "[data-region='section-tabs']" "css_element"
     Then I should see "NIST CSF 2.0" in the "[data-region='framework-tabs']" "css_element"
     And I should see "GDPR" in the "[data-region='framework-tabs']" "css_element"
     And I should not see "FERPA" in the "[data-region='framework-tabs']" "css_element"

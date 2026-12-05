@@ -80,6 +80,14 @@
                 </select>
             </div>
             {{/hasstatus}}
+            {{#haspace}}
+            <div>
+                <label class="lcc-filter-label" for="lcc-filter-pace">{{#str}}filters:pace, local_chronifycompliance{{/str}}</label>
+                <select class="form-select custom-select" name="x[pace]" id="lcc-filter-pace">
+                    {{#paces}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/paces}}
+                </select>
+            </div>
+            {{/haspace}}
             <div class="lcc-pfilters-fields">
                 <span class="lcc-filter-label">{{#str}}filters:fields, local_chronifycompliance{{/str}}</span>
                 {{#fields}}
