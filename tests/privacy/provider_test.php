@@ -206,4 +206,16 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
         $this->assertObjectHasProperty(\local_chronifycompliance\fixhelp\progress::PREFERENCE, $preferences);
     }
+
+    /**
+     * Pinned and recently opened reports are exported as a user preference.
+     */
+    public function test_export_reports_preference(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        \local_chronifycompliance\report\catalog_prefs::toggle_pin('storage');
+        provider::export_user_preferences((int) $user->id);
+        $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
+        $this->assertObjectHasProperty(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, $preferences);
+    }
 }

@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/learner_person_engagement
+
+    Learner report, Engagement tab: the numbers, forums, badges and competencies.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Forum posts, 90 days", "value": 23, "sub": "4 started", "tone": "info"}],
+        "forums": [], "hasforums": false, "badges": [], "hasbadges": false, "badgecount": "0 issued",
+        "competencies": [], "hascompetencies": false, "compsub": ""
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat(4, minmax(0, 1fr));" data-region="learner-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<section class="lcc-lr-section" data-region="learner-forums">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:en:forums, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:en:forumssub, local_chronifycompliance{{/str}}</span></div>
+    {{#hasforums}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:en:col:forum, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:en:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:en:col:role, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:en:col:posts, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:en:col:replies, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:en:col:last, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#forums}}<tr><td><a href="{{url}}" class="lcc-lr-course">{{name}}</a></td><td>{{course}}</td>
+                <td>{{#teacher}}<span class="lcc-lr-role" data-role="teacher">{{#str}}learnerreport:role:teacher, local_chronifycompliance{{/str}}</span>{{/teacher}}{{^teacher}}<span class="lcc-lr-role" data-role="learner">{{#str}}learnerreport:role:learner, local_chronifycompliance{{/str}}</span>{{/teacher}}</td>
+                <td class="is-right">{{posts}}</td><td class="is-right">{{replies}}</td><td class="is-right">{{last}}</td></tr>{{/forums}}</tbody>
+        </table></div>
+    {{/hasforums}}
+    {{^hasforums}}<p class="lcc-lr-empty">{{#str}}learnerreport:en:noforums, local_chronifycompliance{{/str}}</p>{{/hasforums}}
+</section>
+<div class="lcc-lr-two">
+    <section class="lcc-lr-section" data-region="learner-badges">
+        <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:en:badges, local_chronifycompliance{{/str}}</h2><span>{{badgecount}}</span></div>
+        {{#hasbadges}}
+            <div class="lcc-dtable lcc-lr-table lcc-lr-narrow"><table>
+                <thead><tr>
+                    <th scope="col">{{#str}}learnerreport:en:col:badge, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}learnerreport:en:col:from, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learnerreport:en:col:issued, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learnerreport:en:col:expires, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#badges}}<tr><td><b>{{name}}</b></td><td>{{from}}</td><td class="is-right">{{issued}}</td><td class="is-right">{{expires}}</td></tr>{{/badges}}</tbody>
+            </table></div>
+        {{/hasbadges}}
+        {{^hasbadges}}<p class="lcc-lr-empty">{{#str}}learnerreport:en:nobadges, local_chronifycompliance{{/str}}</p>{{/hasbadges}}
+    </section>
+    <section class="lcc-lr-section" data-region="learner-competencies">
+        <div class="lcc-lr-sechead lcc-lr-sechead-stack"><h2>{{#str}}learnerreport:en:competencies, local_chronifycompliance{{/str}}</h2><span>{{compsub}}</span></div>
+        {{#hascompetencies}}
+            <div class="lcc-dtable lcc-lr-table lcc-lr-narrow"><table>
+                <thead><tr>
+                    <th scope="col">{{#str}}learnerreport:en:col:competency, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}learnerreport:en:col:rating, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#competencies}}<tr><td>{{name}}</td><td>{{#state}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/state}}</td></tr>{{/competencies}}</tbody>
+            </table></div>
+        {{/hascompetencies}}
+        {{^hascompetencies}}<p class="lcc-lr-empty">{{#str}}learnerreport:en:nocompetencies, local_chronifycompliance{{/str}}</p>{{/hascompetencies}}
+    </section>
+</div>
+<p class="lcc-lr-note lcc-lr-muted">{{#str}}learnerreport:en:messagesnote, local_chronifycompliance{{/str}}</p>

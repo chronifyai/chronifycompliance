@@ -124,9 +124,9 @@ final class evidence_export {
             get_string('export:date', $component) => userdate($this->now, get_string('strftimedatetime', 'langconfig')),
             get_string('export:framework', $component) => $this->framework->name . ' ' . $this->framework->version,
             get_string('export:revision', $component) => $this->framework->revision,
-            get_string('export:review', $component) => $this->framework->is_reviewed()
-                ? $this->framework->review['reviewer'] . ', ' . $this->framework->review['date']
-                : get_string('export:notreviewed', $component),
+            get_string('export:prepared', $component) => get_string('frameworks:mapping', $component, (object) [
+                'revision' => $this->framework->revision, 'date' => $this->framework->prepared_month()]),
+            get_string('export:review', $component) => self::review_line($this->framework),
             get_string('export:moodle', $component) => $CFG->release,
             get_string('export:summary', $component) => implode(', ', $counts),
             get_string('export:scope', $component) => $this->framework->scope . ' '
@@ -199,5 +199,33 @@ final class evidence_export {
             $pdf->writeHTML($html . '</table>');
         }
         return $pdf->Output('', 'S');
+    }
+
+    /**
+     * The review of the mapping for this site, in one line.
+     *
+     * @param framework $framework
+     * @return string
+     */
+    public static function review_line(framework $framework): string {
+        $component = 'local_chronifycompliance';
+        $state = review_store::state($framework);
+        if ($state['state'] === review_store::NONE) {
+            return get_string('export:notreviewed', $component);
+        }
+        $review = $state['review'];
+        $a = (object) [
+            'name' => $review->name . ($review->role ? ', ' . $review->role : ''),
+            'date' => userdate($review->timecreated, get_string('strftimedate', 'langconfig')),
+            'revision' => $review->revision,
+        ];
+        $line = get_string('export:reviewed', $component, $a);
+        if ($review->note) {
+            $line .= ' ' . get_string('frameworks:review:notelabel', $component, $review->note);
+        }
+        if ($state['state'] === review_store::UPDATED) {
+            $line .= ' ' . get_string('export:reviewupdated', $component, $framework->revision);
+        }
+        return $line;
     }
 }

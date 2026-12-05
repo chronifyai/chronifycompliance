@@ -23,7 +23,10 @@
  */
 
 use local_chronifycompliance\output\report_view;
+use local_chronifycompliance\output\reports_catalog;
+use local_chronifycompliance\report\catalog_prefs;
 use local_chronifycompliance\report\filters;
+use local_chronifycompliance\report\report_registry;
 use local_chronifycompliance\report\template_store;
 
 require(__DIR__ . '/../../config.php');
@@ -35,8 +38,38 @@ require_login(null, false);
 );
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
-$reportid = optional_param('report', '', PARAM_ALPHA);
+$reportid = optional_param('report', '', PARAM_ALPHANUM);
 $action = optional_param('action', '', PARAM_ALPHA);
+
+// Pin or unpin a report from its tile or its page, then go back where the star was.
+if ($action === 'pin') {
+    require_sesskey();
+    $pinreport = report_registry::get_report(required_param('report', PARAM_ALPHANUM));
+    if ($pinreport) {
+        catalog_prefs::toggle_pin($pinreport->get_id());
+    }
+    $return = optional_param('returnto', '', PARAM_ALPHA) === 'report' && $pinreport
+        ? new moodle_url('/local/chronifycompliance/reports.php', ['report' => $pinreport->get_id()])
+        : new moodle_url('/local/chronifycompliance/reports.php');
+    redirect($return);
+}
+
+// Without a report: the catalog of every report.
+if ($reportid === '') {
+    $sort = optional_param('sort', '', PARAM_ALPHA);
+    if ($sort !== '') {
+        catalog_prefs::set_sort($sort);
+    }
+    $PAGE->set_url(new moodle_url('/local/chronifycompliance/reports.php'));
+    $PAGE->set_title(get_string('nav:reports', 'local_chronifycompliance'));
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('reports', true, 'reports');
+    echo $OUTPUT->render(new reports_catalog($sort ?: null));
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
+}
+
 $filters = filters::from_request();
 $view = new report_view($reportid, $filters);
 $report = $view->get_report();
@@ -93,8 +126,18 @@ $PAGE->set_url(new moodle_url(
 ));
 $PAGE->set_title($view->get_report()->get_name());
 
+// Recently opened and Most used in the catalog, with the template the report was opened with.
+$opened = 0;
+foreach (template_store::get_templates((int) $USER->id, $report->get_id()) as $template) {
+    if (template_store::matches($template, $filters)) {
+        $opened = (int) $template->id;
+        break;
+    }
+}
+catalog_prefs::record_open($report->get_id(), $opened);
+
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports');
+echo \local_chronifycompliance\local\page::open('reports', true, 'report-' . $report->get_id());
 echo $OUTPUT->render($view);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

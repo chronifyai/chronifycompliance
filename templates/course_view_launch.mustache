@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_launch
+
+    Course report, Ready to launch: for a course that starts within 30 days, the days to the start and each thing it
+    needs, not ready first.
+
+    Example context (json):
+    {
+        "days": 12, "summary": "days to start, 3 items not ready", "ready": false, "readylabel": "Not ready",
+        "items": [{"state": "notready", "statelabel": "Not ready", "text": "No teacher is enrolled",
+            "why": "Learners will have nobody to ask.", "url": "#", "action": "Show me how"}],
+        "note": "Shown for courses that start within 30 days."
+    }
+}}
+<div class="lcc-cr-launch" data-region="course-launch">
+    <div class="lcc-cr-launchhead">
+        <b>{{days}}</b><span>{{summary}}</span>
+        <span class="lcc-cr-launchstate"><span class="lcc-lr-status" data-status="{{#ready}}completed{{/ready}}{{^ready}}overdue{{/ready}}">{{readylabel}}</span></span>
+    </div>
+    <ol>
+        {{#items}}
+            <li>
+                <span class="lcc-dmono lcc-cr-launchlabel" data-state="{{state}}">{{statelabel}}</span>
+                <div><div class="lcc-cr-steptext">{{text}}</div><div class="lcc-cr-stepwhy">{{why}}</div></div>
+                {{#url}}<a class="lcc-dbtn" href="{{url}}">{{action}}</a>{{/url}}
+            </li>
+        {{/items}}
+    </ol>
+</div>
+<p class="lcc-cr-note">{{note}}</p>
