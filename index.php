@@ -26,9 +26,12 @@ use local_chronifycompliance\local\scan_controls;
 use local_chronifycompliance\output\main_dashboard;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_dashboard');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/index.php'),
+    get_string('dashboard:title', 'local_chronifycompliance')
+);
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/index.php');
@@ -43,5 +46,7 @@ $PAGE->requires->js_call_amd('local_chronifycompliance/scan_progress', 'init', [
 $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="main-dashboard"]']);
 
 echo $OUTPUT->header();
+echo \local_chronifycompliance\local\page::open('dashboard');
 echo $OUTPUT->render(new main_dashboard());
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

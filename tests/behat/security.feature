@@ -48,7 +48,7 @@ Feature: Administrators review and fix the security of the site
     And I press "Check again"
     Then I should see "Web services are on, but nothing uses them"
 
-  Scenario: The dashboard Security tile opens the Security view
-    When I am on the "local_chronifycompliance > Dashboard" page logged in as "admin"
+  Scenario: The Security tile of the section dashboard opens the Security checks
+    When I am on the "local_chronifycompliance > Security dashboard" page logged in as "admin"
     And I click on "[data-pack='security']" "css_element"
     Then I should see "Passed checks"

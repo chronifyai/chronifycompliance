@@ -19,6 +19,7 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\links\link_checker;
 use local_chronifycompliance\links\link_scan;
 use local_chronifycompliance\links\link_store;
+use local_chronifycompliance\local\page;
 use moodle_url;
 use renderer_base;
 
@@ -76,8 +77,10 @@ class links_panel implements \core\output\named_templatable, \renderable {
         $runat = $runat > time() ? $runat : 0;
         $data = [
             'cancheck' => has_capability('local/chronifycompliance:checklinks', \context_course::instance($courseid)),
-            'checkurl' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid]))->out(false),
-            'refreshurl' => (new moodle_url(
+            'checkurl' => page::keep_origin(
+                new moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid])
+            )->out(false),
+            'refreshurl' => page::keep_origin(new moodle_url(
                 '/local/chronifycompliance/course.php',
                 ['id' => $courseid, 'tab' => 'links']
             ))->out(false),
