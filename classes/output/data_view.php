@@ -19,12 +19,13 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\datasets\activity;
 use local_chronifycompliance\data\refresher;
+use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\local\scan_manager;
 use moodle_url;
 use renderer_base;
 
 /**
- * Data and refresh: every dataset the plugin keeps, how fresh it is, its state, and Refresh or Cancel; Refresh all
+ * Data processing: every dataset the plugin keeps, how fresh it is, its state, and Refresh or Cancel; Refresh all
  * now and Pause all; the refresh settings.
  *
  * @package    local_chronifycompliance
@@ -76,7 +77,7 @@ class data_view implements \core\output\named_templatable, \renderable {
             'id' => $id,
             'name' => $dataset->get_name(),
             'last' => $state && (int) $state->timefinished ? data_age::format_time((int) $state->timefinished) : '',
-            'rows' => $state ? format_float((float) $state->rowsread, 0, true) : '',
+            'rows' => $state ? base_report::number($state->rowsread) : '',
             'runtime' => $state && (int) $state->runtime ? format_time((int) $state->runtime) : '',
             'status' => $key,
             'statuslabel' => get_string('data:status:' . $key, $component),
@@ -133,15 +134,34 @@ class data_view implements \core\output\named_templatable, \renderable {
         $firstload = (int) get_config($component, 'refreshfirstload') ?: activity::DEFAULT_FIRSTLOAD;
         $settings = [
             get_string('data:setting:window', $component, $hours === '' ? get_string('data:anytime', $component) : $hours),
-            get_string('data:setting:batch', $component, (object) ['rows' => format_float(refresher::get_batch_size(), 0, true),
+            get_string('data:setting:batch', $component, (object) ['rows' => base_report::number(refresher::get_batch_size()),
                 'pace' => refresher::get_pace()]),
             get_string('data:setting:budget', $component, (int) (refresher::get_budget() / MINSECS)),
             get_string('data:setting:firstload', $component, $firstload),
             get_string(refresher::uses_replica() ? 'data:setting:replica' : 'data:setting:noreplica', $component),
             get_string('data:setting:keep', $component, $keep),
         ];
+        $timezone = \core_date::get_server_timezone_object();
+        $clock = new \DateTime('now', $timezone);
+        $nowhour = (int) $clock->format('G');
+        $hoursrow = [];
+        foreach (range(0, 23) as $hour) {
+            $hoursrow[] = ['in' => refresher::within_window($hour), 'label' => $hour % 6 === 0 ? sprintf('%02d', $hour) : '',
+                'now' => $hour === $nowhour];
+        }
+        $current = count(array_filter($datasets, fn($d) => $d['status'] === 'ok'));
+        $failed = count(array_filter($datasets, fn($d) => $d['status'] === 'failed'));
+        $headline = get_string('data:headline', $component, ['current' => $current, 'total' => count($datasets)]);
+        if ($failed) {
+            $headline .= ' ' . get_string($failed === 1 ? 'data:headline:failedone' : 'data:headline:failed', $component, $failed);
+        }
         return [
-            'nav' => $output->render(new workspace_nav('data')),
+            'headline' => $headline,
+            'kicker' => get_string('data:kicker', $component, count($datasets)),
+            'nextin' => $next ? data_age::format_time($next) : null,
+            'hours' => $hoursrow,
+            'nowlabel' => get_string('data:now', $component, $clock->format('H:i')),
+            'windowlabel' => get_string('data:window', $component, $hours === '' ? get_string('data:anytime', $component) : $hours),
             'actionurl' => $url->out(false),
             'sesskey' => sesskey(),
             'canmanage' => has_capability('local/chronifycompliance:runscan', \context_system::instance()),

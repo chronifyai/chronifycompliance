@@ -20,6 +20,7 @@ use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\check_registry;
 use local_chronifycompliance\check\finding;
 use local_chronifycompliance\local\scan_manager;
+use local_chronifycompliance\local\sections;
 use local_chronifycompliance\score\health_score;
 use moodle_url;
 use renderer_base;
@@ -34,15 +35,32 @@ use renderer_base;
  */
 class main_dashboard implements \core\output\named_templatable, \renderable {
     /** @var int Actions shown. */
-    public const ACTIONS = 3;
-    /** @var int Checks listed in the score breakdown. */
-    public const BREAKDOWN = 10;
+    public const ACTIONS = 5;
+    /** @var int Actions shown on the Overview, across the site. */
+    public const OVERVIEW_ACTIONS = 3;
     /** @var string[] Severity number => name. */
     private const SEVERITIES = [
         base_check::SEVERITY_CRITICAL => 'critical',
         base_check::SEVERITY_WARNING => 'warning',
         base_check::SEVERITY_INFO => 'info',
     ];
+
+    /** @var string[] Section => invitation shown at the bottom of its dashboard. */
+    private const INVITATIONS = [
+        sections::COMPLETION => ['completion', 'https://chronifyai.com'],
+        sections::SECURITY => ['compliance', 'https://kanonik.ai'],
+    ];
+
+    /**
+     * Constructor.
+     *
+     * @param string|null $section A section's dashboard ({@see sections}), or null for the whole site.
+     */
+    public function __construct(
+        /** @var string|null Section, or null for the whole site. */
+        protected ?string $section = null
+    ) {
+    }
 
     /**
      * Template name.
@@ -70,7 +88,6 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $setup = !$lastaudit && !$active;
 
         $data = [
-            'nav' => $output->render(new workspace_nav('dashboard')),
             'dataage' => $output->render(new data_age(null, $lastaudit ?: null)),
             'notsetup' => $setup,
             'scanning' => $active !== null,
@@ -79,6 +96,13 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             'canscan' => $canscan,
             'cancancel' => $canscan && $active !== null,
             'scanurl' => (new moodle_url('/local/chronifycompliance/index.php'))->out(false),
+            'issection' => $this->section !== null,
+            'frameworksurl' => (new moodle_url('/local/chronifycompliance/frameworks.php'))->out(false),
+            'kanonikcontacturl' => (new moodle_url(
+                '/local/chronifycompliance/frameworks.php',
+                ['contact' => 1],
+                'lcc-kanonik-form'
+            ))->out(false),
             'sesskey' => sesskey(),
             'invitation' => null,
             'setupdone' => \local_chronifycompliance\local\setup::is_done(),
@@ -88,23 +112,57 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             return $data;
         }
 
-        $score = health_score::site();
-        $points = health_score::site_breakdown();
-        $data['score'] = $this->export_score($score);
-        $data['packs'] = $this->export_packs($score);
-        $data['trend'] = $this->export_trend($output);
-        $data['breakdown'] = $this->export_breakdown($points);
-        $data['hasbreakdown'] = (bool) $data['breakdown'];
+        if ($this->section !== null) {
+            $section = health_score::section(sections::PACKS[$this->section]);
+            $score = (object) ['overall' => $section->score, 'status' => $section->status, 'packs' => $section->packs];
+            $points = $section->points;
+            $history = health_score::section_history(sections::PACKS[$this->section]);
+        } else {
+            $score = health_score::site();
+            $points = health_score::site_breakdown();
+            $history = health_score::history(health_score::OVERALL, 12);
+        }
+        $data['score'] = $this->export_score($score, $history);
+        // The Overview leads to the sections: their packs, buttons and cards are on their own dashboards.
+        $overview = $this->section === null;
+        $data['packs'] = $overview ? [] : $this->export_packs($score);
+        $data['trend'] = $this->section === sections::COMPLETION ? null : $this->export_trend($history);
         $data['actions'] = $this->export_actions($points);
         $data['hasactions'] = (bool) $data['actions'];
-        // Fix all criticals: placeholder for the expert service, shown when there is a critical problem.
+        $data['frameworks'] = $this->section === sections::SECURITY ? $this->export_frameworks() : [];
+        $data['hasframeworks'] = (bool) $data['frameworks'];
+        // Fix all criticals on a section's dashboard, for its expert team: completion criticals to ChronifyAI Experts,
+        // security and site criticals to Kanonik Experts. The button shows only when the team has critical problems.
         $criticals = array_sum(array_map(fn($pack) => (int) $pack->critical, (array) ($score->packs ?? [])));
-        $data['fixallcriticals'] = $criticals ? finding_exporter::fix_for_me(
-            get_string('dashboard:fixallcriticals', 'local_chronifycompliance'),
-            'btn-outline-secondary btn-sm'
-        ) : null;
-        $invite = invitation::for_page('dashboard', new moodle_url('https://chronifyai.com'));
-        $data['invitation'] = $invite ? $output->render($invite) : null;
+        $data['fixallcriticals'] = [];
+        foreach ($overview ? [] : [sections::TEAMS[$this->section]] as $team) {
+            $count = fix_help::count_criticals($team);
+            $first = $count ? fix_help::get_criticals(1, $team) : [];
+            if ($first) {
+                $data['fixallcriticals'][] = finding_exporter::fix_for_me(
+                    get_string(
+                        'dashboard:fixcriticals:' . $team . ($count === 1 ? ':one' : ''),
+                        'local_chronifycompliance',
+                        $count
+                    ),
+                    (int) reset($first)->id,
+                    'lcc-btn-lime'
+                ) + ['view' => 'expert', 'scope' => 'criticals', 'team' => $team];
+            }
+        }
+        $data['hasfixallcriticals'] = (bool) $data['fixallcriticals'];
+        $data['score'] += $this->export_ruler($score, $points, $criticals);
+        if ($overview) {
+            $data['overview'] = section_dashboard::export_overview($score, $output);
+            $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
+                ? notifications_dashboard::overview() : null;
+            $data['week'] = section_dashboard::export_week();
+        } else {
+            [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
+            $invite = invitation::for_page($invitekey, new moodle_url($inviteurl));
+            $data['invitation'] = $invite ? $output->render($invite) : null;
+            $data += section_dashboard::export($this->section, $output);
+        }
         return $data;
     }
 
@@ -112,12 +170,18 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
      * Overall score card.
      *
      * @param \stdClass $score See health_score::site().
+     * @param \stdClass[] $history Stored scores, oldest first.
      * @return array
      */
-    private function export_score(\stdClass $score): array {
+    private function export_score(\stdClass $score, array $history): array {
         $component = 'local_chronifycompliance';
         $change = null;
-        $lastweek = health_score::last_week();
+        $lastweek = null;
+        foreach ($history as $row) {
+            if ((int) $row->timecreated <= time() - 6 * DAYSECS) {
+                $lastweek = (int) $row->score;
+            }
+        }
         if ($score->overall !== null && $lastweek !== null) {
             $diff = $score->overall - $lastweek;
             $change = $diff > 0 ? get_string('dashboard:score:up', $component, $diff)
@@ -125,6 +189,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 : get_string('dashboard:score:same', $component));
         }
         return [
+            'label' => $this->section !== null ? get_string('section:' . $this->section . ':score', $component)
+                : get_string('dashboard:score', $component),
             'value' => $score->overall,
             'hasvalue' => $score->overall !== null,
             'status' => $score->status,
@@ -141,23 +207,29 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
      */
     private function export_packs(\stdClass $score): array {
         $component = 'local_chronifycompliance';
-        $pages = workspace_nav::get_pages();
-        $workspace = [
-            base_check::PACK_SECURITY => 'security',
-            base_check::PACK_COMPLETION => 'completion',
-            base_check::PACK_SITE => 'completion',
-            base_check::PACK_SCORM => 'completion',
+        // Each pack opens the page of its section that lists its problems.
+        $tabs = [
+            base_check::PACK_SECURITY => 'checks',
+            base_check::PACK_COMPLETION => 'courses',
+            base_check::PACK_SITE => 'checks',
+            base_check::PACK_SCORM => 'scorm',
         ];
         $tiles = [];
         foreach (base_check::get_packs() as $pack) {
+            $section = sections::section_of_pack($pack);
+            if ($this->section !== null && $section !== $this->section) {
+                continue;
+            }
+            $url = sections::get_tabs($section)[$tabs[$pack]] ?? null;
             $result = $score->packs[$pack] ?? null;
             $tile = [
                 'pack' => $pack,
                 'name' => base_check::get_pack_name($pack),
                 'hasscore' => $result !== null,
                 'score' => $result->score ?? null,
-                'url' => isset($pages[$workspace[$pack]]) ? $pages[$workspace[$pack]]->out(false) : null,
+                'url' => $url ? $url->out(false) : null,
                 'severity' => 'none',
+                'meter' => self::meter($result->score ?? null),
             ];
             if ($result === null) {
                 $tile['note'] = get_string('dashboard:pack:nochecks', $component);
@@ -183,51 +255,37 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
     /**
      * The last 12 weekly scores as a line chart, or a note when there are fewer than two.
      *
-     * @param renderer_base $output
+     * @param \stdClass[] $history Stored scores, oldest first.
      * @return array
      */
-    private function export_trend(renderer_base $output): array {
-        $history = health_score::history(health_score::OVERALL, 12);
+    private function export_trend(array $history): array {
+        $history = array_values($history);
         if (count($history) < 2) {
-            return ['haschart' => false, 'chart' => null];
+            return ['haschart' => false, 'title' => $this->section !== null
+                ? get_string('section:' . $this->section . ':trend', 'local_chronifycompliance')
+                : get_string('dashboard:trend', 'local_chronifycompliance')];
         }
-        $chart = new \core\chart_line();
-        $chart->set_legend_options(['display' => false]);
-        $series = new \core\chart_series(
-            get_string('dashboard:trend', 'local_chronifycompliance'),
-            array_map(fn($row) => (int) $row->score, $history)
-        );
-        $chart->add_series($series);
-        $chart->set_labels(array_map(
-            fn($row) => userdate($row->timecreated, get_string('strftimedateshort', 'langconfig')),
-            $history
-        ));
-        $axis = $chart->get_yaxis(0, true);
-        $axis->set_min(0);
-        $axis->set_max(100);
-        return ['haschart' => true, 'chart' => $output->render_chart($chart, false)];
-    }
-
-    /**
-     * Checks that cost the most points.
-     *
-     * @param array $points Check id => points.
-     * @return array
-     */
-    private function export_breakdown(array $points): array {
-        $rows = [];
-        foreach (array_slice($points, 0, self::BREAKDOWN, true) as $checkid => $lost) {
-            $check = check_registry::get_check($checkid);
-            if (!$check || $lost <= 0) {
-                continue;
-            }
-            $rows[] = [
-                'name' => $check->get_name(),
-                'pack' => base_check::get_pack_name($check->get_pack()),
-                'points' => self::format_points($lost),
-            ];
+        $format = get_string('strftimedateshort', 'langconfig');
+        $count = count($history);
+        $points = [];
+        foreach ($history as $i => $row) {
+            $points[] = round($i * 240 / ($count - 1), 1) . ',' . round(60 - ((int) $row->score) * 56 / 100, 1);
         }
-        return $rows;
+        $first = reset($history);
+        $last = end($history);
+        [$lastx, $lasty] = explode(',', end($points));
+        return [
+            'title' => $this->section !== null ? get_string('section:' . $this->section . ':trend', 'local_chronifycompliance')
+                : get_string('dashboard:trend', 'local_chronifycompliance'),
+            'haschart' => true,
+            'points' => implode(' ', $points),
+            'lastx' => (float) $lastx - 4,
+            'lasty' => (float) $lasty - 4,
+            'first' => userdate($first->timecreated, $format) . ' · ' . (int) $first->score,
+            'last' => userdate($last->timecreated, $format) . ' · ' . (int) $last->score,
+            'label' => get_string('dashboard:trend:label', 'local_chronifycompliance', [
+                'from' => (int) $first->score, 'to' => (int) $last->score, 'weeks' => $count]),
+        ];
     }
 
     /**
@@ -275,7 +333,11 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 'severity' => $severity,
                 'severitylabel' => get_string('severity:' . $severity, $component),
                 'points' => self::format_points($lost),
+                'gain' => $lost < 0.5 ? '<1' : '+' . (int) round($lost),
                 'description' => $check->get_description(),
+                // Each problem shows where it belongs: its pack on a section, its section on the Overview.
+                'tag' => $this->section !== null ? base_check::get_pack_name($check->get_pack())
+                    : get_string('nav:' . sections::section_of_pack($check->get_pack()), $component),
                 'fixid' => null,
                 'url' => null,
                 'linktext' => null,
@@ -295,7 +357,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             } else if ($single && (int) $stat->fixable) {
                 $action['fixid'] = (int) $stat->firstid;
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && (int) $stat->courses === 1) {
-                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid]))->out(false);
+                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid,
+                    'tab' => 'problems']))->out(false);
                 $action['linktext'] = get_string('dashboard:action:opencourse', $component);
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && isset($pages['completion'])) {
                 $action['url'] = (new moodle_url($pages['completion'], ['checkid' => $checkid]))->out(false);
@@ -303,12 +366,107 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             }
             $action['hasmain'] = $action['fixid'] || $action['url'];
             $action['fixforme'] = $action['hasmain'] ? null
-                : finding_exporter::fix_for_me(get_string('dashboard:fixforme', $component));
+                : finding_exporter::fix_for_me(get_string('dashboard:fixforme', $component), (int) $stat->firstid);
             $actions[] = $action;
-            if (count($actions) === self::ACTIONS) {
+            if (count($actions) === ($this->section === null ? self::OVERVIEW_ACTIONS : self::ACTIONS)) {
                 break;
             }
         }
         return $actions;
+    }
+
+    /**
+     * The score as a ruler: where the site is, where healthy starts, and where it lands once the criticals are fixed.
+     *
+     * @param \stdClass $score
+     * @param array $points Check id => points.
+     * @param int $criticals Open critical findings.
+     * @return array
+     */
+    private function export_ruler(\stdClass $score, array $points, int $criticals): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        if ($score->overall === null) {
+            return ['ruler' => null, 'headline' => null];
+        }
+        $severity = $DB->get_records_sql_menu(
+            "SELECT checkid, MAX(severity) FROM {local_chronifycompliance_finding} WHERE status = :open GROUP BY checkid",
+            ['open' => finding::STATUS_OPEN]
+        );
+        $gain = 0.0;
+        foreach ($points as $checkid => $lost) {
+            if ((int) ($severity[$checkid] ?? 0) === base_check::SEVERITY_CRITICAL) {
+                $gain += $lost;
+            }
+        }
+        $now = (int) $score->overall;
+        $projected = min(100, (int) round($now + $gain));
+        $healthy = health_score::HEALTHY;
+        $prefix = $this->section !== null ? 'section:' . $this->section . ':headline' : 'dashboard:headline';
+        if ($criticals && $projected > $now) {
+            $headline = get_string($prefix . ':criticals', $component, ['count' => $criticals, 'projected' => $projected]);
+        } else if ($now >= $healthy) {
+            $headline = get_string($prefix . ':healthy', $component);
+        } else {
+            $headline = get_string($prefix . ':queue', $component);
+        }
+        return [
+            'headline' => $headline,
+            'ruler' => [
+                'now' => $now,
+                'healthy' => $healthy,
+                'projected' => $projected > $now ? $projected : null,
+                'gainwidth' => max(0, $projected - $now),
+                'nowalign' => $now >= 90 ? 'end' : ($now <= 10 ? 'start' : 'middle'),
+                'gainalign' => $projected >= 95 ? 'end' : 'middle',
+                // The projected score sits on the end of the scale: it replaces the 100 label.
+                'hidemax' => $projected >= 95 && $projected > $now,
+                'label' => get_string('dashboard:ruler:label', $component, [
+                    'now' => $now, 'healthy' => $healthy, 'projected' => $projected]),
+            ],
+        ];
+    }
+
+    /**
+     * Met, partly met and not met controls of each chosen framework.
+     *
+     * @return array
+     */
+    private function export_frameworks(): array {
+        $component = 'local_chronifycompliance';
+        $rows = [];
+        foreach (frameworks_view::get_chosen() as $id => $framework) {
+            $counts = \local_chronifycompliance\framework\result_store::get_summary($id)['counts'];
+            // Controls outside Moodle are left out: the plugin can neither check nor fix them.
+            unset($counts[\local_chronifycompliance\framework\evaluator::OUTSIDE]);
+            $total = array_sum($counts);
+            if (!$total) {
+                continue;
+            }
+            $met = $counts[\local_chronifycompliance\framework\evaluator::MET];
+            $partly = $counts[\local_chronifycompliance\framework\evaluator::PARTLY];
+            $rows[] = [
+                'name' => $framework->name,
+                'met' => $met,
+                'total' => $total,
+                'partly' => $partly,
+                'rest' => $total - $met - $partly,
+                'label' => get_string('dashboard:framework:label', $component, [
+                    'name' => $framework->name, 'met' => $met, 'partly' => $partly, 'total' => $total]),
+                'url' => (new moodle_url('/local/chronifycompliance/frameworks.php', ['fw' => $id]))->out(false),
+            ];
+        }
+        return $rows;
+    }
+
+    /**
+     * Ten segments for a pack meter, filled up to the score.
+     *
+     * @param int|null $score
+     * @return array
+     */
+    public static function meter(?int $score): array {
+        $on = $score === null ? 0 : (int) round($score / 10);
+        return array_map(fn($i) => ['on' => $i < $on], range(0, 9));
     }
 }

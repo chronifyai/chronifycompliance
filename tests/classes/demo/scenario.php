@@ -168,6 +168,51 @@ abstract class scenario {
     }
 
     /**
+     * A course that starts in 10 days and is ready except for one readiness item: a teacher and a learner, visible, an
+     * end date, three required graded assignments in one section, completion on.
+     *
+     * @param \testing_data_generator $generator
+     * @param int $categoryid
+     * @param string $gap The readiness item to leave out, or '' for none.
+     * @return \stdClass
+     */
+    protected function create_ready_course(\testing_data_generator $generator, int $categoryid, string $gap): \stdClass {
+        global $DB;
+        $readiness = \local_chronifycompliance\local\readiness::class;
+        $start = usergetmidnight(time() + 10 * DAYSECS);
+        $course = $generator->create_course([
+            'startdate' => $start,
+            'enddate' => $gap === $readiness::ENDDATE ? 0 : $start + 90 * DAYSECS,
+            'visible' => $gap === $readiness::VISIBLE ? 0 : 1,
+            'numsections' => $gap === $readiness::SECTIONS ? 2 : 1,
+            'enablecompletion' => $gap === $readiness::COMPLETION ? 0 : 1,
+        ] + $this->course_defaults($categoryid, $this->get_fullname()));
+        $count = $gap === $readiness::ACTIVITIES ? 2 : 3;
+        $cmids = [];
+        for ($i = 0; $i < $count; $i++) {
+            if ($gap === $readiness::COMPLETION) {
+                $generator->create_module('assign', ['course' => $course->id, 'section' => 1, 'grade' => 100]);
+                continue;
+            }
+            $cmids[] = (int) $this->create_graded_assign($generator, (int) $course->id, ['section' => 1])->cmid;
+        }
+        if ($cmids) {
+            $this->require_activities((int) $course->id, $cmids);
+        }
+        foreach (['teacher' => 'editingteacher', 'learner' => 'student'] as $name => $role) {
+            if (($name === 'teacher' && $gap === $readiness::TEACHER) || ($name === 'learner' && $gap === $readiness::LEARNERS)) {
+                continue;
+            }
+            $username = 'cd-demo-' . $name;
+            $user = $DB->get_record('user', ['username' => $username, 'deleted' => 0])
+                ?: $generator->create_user(['username' => $username, 'firstname' => 'Demo', 'lastname' => ucfirst($name)]);
+            $generator->enrol_user($user->id, $course->id, $role);
+        }
+        rebuild_course_cache((int) $course->id, true);
+        return $course;
+    }
+
+    /**
      * Course record defaults for a demo course.
      *
      * @param int $categoryid

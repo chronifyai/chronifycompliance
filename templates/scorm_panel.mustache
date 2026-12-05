@@ -21,10 +21,11 @@
 
     Example context (json):
     {
+        "completionurl": "https://example.com/local/chronifycompliance/completion.php", "coursename": "SAFE101",
         "cmid": 5, "name": "Safety training", "ok": true, "error": null, "version": "SCORM_1.2", "edition": null,
         "scocount": 1, "tool": "Articulate Storyline", "toolversion": "Storyline 360 3.90", "toolconfidence": 100,
         "toolexperimental": false, "reportingmode": "passed-incomplete", "masteryscore": null, "attempts": 12,
-        "statuses": [{"value": "passed", "count": 8}], "hasstatuses": true, "nostatus": 0, "withscore": 8,
+        "statuses": [{"value": "passed", "count": 8, "tone": "passed"}], "hasstatuses": true, "statussummary": "12 attempts: passed 8", "nostatus": 0, "withscore": 8,
         "hasrecommendation": true, "confidence": "High", "confidenceshort": "High",
         "settings": [{"label": "Require status", "current": "Completed", "recommended": "Passed", "changed": true}],
         "reasons": ["The package reports passed."], "warnings": [], "size": "20 MB", "files": 150,
@@ -37,19 +38,26 @@
     }
 }}
 <div class="local-chronifycompliance-scorm" data-region="scorm-panel" data-cmid="{{cmid}}">
-    <div class="mb-3 d-flex flex-wrap">
-        <a class="btn btn-outline-secondary btn-sm me-2 mb-1" href="{{courseurl}}">{{#str}}panel:backtoreport, local_chronifycompliance{{/str}}</a>
-        <a class="btn btn-outline-secondary btn-sm me-2 mb-1" href="{{editurl}}">{{#str}}report:editsettings, local_chronifycompliance{{/str}}</a>
-        <form method="post" action="{{refreshurl}}" class="d-inline mb-1">
-            <input type="hidden" name="sesskey" value="{{sesskey}}">
-            <input type="hidden" name="action" value="refresh">
-            <button type="submit" class="btn btn-outline-secondary btn-sm">{{#str}}panel:reanalyze, local_chronifycompliance{{/str}}</button>
-        </form>
-    </div>
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker"><a href="{{completionurl}}">{{#str}}nav:completion, local_chronifycompliance{{/str}}</a> › <a href="{{courseurl}}">{{coursename}}</a> › {{#str}}panel:title, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-h1">{{name}}</h1>
+        </div>
+        <div class="lcc-head-actions">
+            <a class="btn btn-outline-secondary" href="{{courseurl}}">{{#str}}panel:backtoreport, local_chronifycompliance{{/str}}</a>
+            <a class="btn btn-outline-secondary" href="{{editurl}}">{{#str}}report:editsettings, local_chronifycompliance{{/str}}</a>
+            <form method="post" action="{{refreshurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="refresh">
+                <button type="submit" class="btn btn-outline-secondary">{{#str}}panel:reanalyze, local_chronifycompliance{{/str}}</button>
+            </form>
+        </div>
+    </header>
 
-    {{#checking}}<div class="alert alert-info" data-region="checking">{{#str}}panel:checking, local_chronifycompliance{{/str}}</div>{{/checking}}
+    <div class="lcc-body">
+    {{#checking}}<div class="alert alert-info mb-0" data-region="checking">{{#str}}panel:checking, local_chronifycompliance{{/str}}</div>{{/checking}}
     {{^checking}}{{#pending}}
-        <div class="alert alert-info d-flex flex-wrap align-items-center" data-region="pending">
+        <div class="alert alert-info mb-0 d-flex flex-wrap align-items-center" data-region="pending">
             <span class="me-2">{{#str}}panel:pending, local_chronifycompliance{{/str}}</span>
             <form method="post" action="{{refreshurl}}">
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
@@ -58,66 +66,49 @@
             </form>
         </div>
     {{/pending}}{{/checking}}
-    {{#error}}<div class="alert alert-warning">{{error}}</div>{{/error}}
+    {{#error}}<div class="alert alert-warning mb-0">{{error}}</div>{{/error}}
 
-    <div class="row">
-    <section class="col-md-6 mb-3">
-        <div class="card h-100" data-region="package-card"><div class="card-body">
-        <h3 class="h5">{{#str}}panel:package, local_chronifycompliance{{/str}}</h3>
-        <dl class="row mb-0">
-            <dt class="col-sm-4">{{#str}}panel:version, local_chronifycompliance{{/str}}</dt>
-            <dd class="col-sm-8">{{version}} {{edition}}</dd>
-            <dt class="col-sm-4">{{#str}}panel:scos, local_chronifycompliance{{/str}}</dt>
-            <dd class="col-sm-8">{{scocount}}</dd>
-            {{#ok}}
-                <dt class="col-sm-4">{{#str}}panel:tool, local_chronifycompliance{{/str}}</dt>
-                <dd class="col-sm-8">
-                    {{tool}} {{toolversion}}
-                    <span class="text-muted">({{#str}}panel:toolconfidence, local_chronifycompliance, {{toolconfidence}}{{/str}})</span>
-                    {{#toolexperimental}}<span class="badge bg-secondary text-white">{{#str}}panel:experimental, local_chronifycompliance{{/str}}</span>{{/toolexperimental}}
-                </dd>
-                {{#reportingmode}}
-                    <dt class="col-sm-4">{{#str}}panel:reportingmode, local_chronifycompliance{{/str}}</dt>
-                    <dd class="col-sm-8">{{reportingmode}}</dd>
-                {{/reportingmode}}
-                {{#masteryscore}}
-                    <dt class="col-sm-4">{{#str}}panel:masteryscore, local_chronifycompliance{{/str}}</dt>
-                    <dd class="col-sm-8">{{masteryscore}}</dd>
-                {{/masteryscore}}
-                <dt class="col-sm-4">{{#str}}panel:size, local_chronifycompliance{{/str}}</dt>
-                <dd class="col-sm-8">{{size}}, {{#str}}panel:files, local_chronifycompliance, {{files}}{{/str}}</dd>
-            {{/ok}}
-        </dl>
-        </div></div>
-    </section>
+    <div class="lcc-scorm-grid">
+        <section class="lcc-panel" data-region="package-card">
+            <h2 class="lcc-panel-title">{{#str}}panel:package, local_chronifycompliance{{/str}}</h2>
+            <dl class="lcc-facts">
+                <div><dt>{{#str}}panel:version, local_chronifycompliance{{/str}}</dt><dd>{{version}} {{edition}}</dd></div>
+                <div><dt>{{#str}}panel:scos, local_chronifycompliance{{/str}}</dt><dd>{{scocount}}</dd></div>
+                {{#ok}}
+                    <div><dt>{{#str}}panel:tool, local_chronifycompliance{{/str}}</dt>
+                        <dd>{{tool}} {{toolversion}}
+                            <span class="lcc-facts-note">{{#str}}panel:toolconfidence, local_chronifycompliance, {{toolconfidence}}{{/str}}</span>
+                            {{#toolexperimental}}<span class="lcc-facts-note">{{#str}}panel:experimental, local_chronifycompliance{{/str}}</span>{{/toolexperimental}}
+                        </dd></div>
+                    {{#reportingmode}}<div><dt>{{#str}}panel:reportingmode, local_chronifycompliance{{/str}}</dt><dd>{{reportingmode}}</dd></div>{{/reportingmode}}
+                    {{#masteryscore}}<div><dt>{{#str}}panel:masteryscore, local_chronifycompliance{{/str}}</dt><dd>{{masteryscore}}</dd></div>{{/masteryscore}}
+                    <div><dt>{{#str}}panel:size, local_chronifycompliance{{/str}}</dt><dd>{{size}}, {{#str}}panel:files, local_chronifycompliance, {{files}}{{/str}}</dd></div>
+                {{/ok}}
+            </dl>
+        </section>
 
-
-    <section class="col-md-6 mb-3">
-        <div class="card h-100" data-region="evidence-card"><div class="card-body">
-        <h3 class="h5">{{#str}}panel:evidence, local_chronifycompliance, {{attempts}}{{/str}}</h3>
-        {{#evidencepending}}<p class="text-muted">{{#str}}panel:evidencepending, local_chronifycompliance{{/str}}</p>{{/evidencepending}}
-        {{#evidencecollected}}<p class="small text-muted">{{#str}}panel:evidencecollected, local_chronifycompliance, {{evidencecollected}}{{/str}}</p>{{/evidencecollected}}
-        {{#hasstatuses}}
-            <div class="table-responsive" tabindex="0">
-            <table class="table table-sm w-auto">
-                <thead><tr>
-                    <th scope="col">{{#str}}panel:status, local_chronifycompliance{{/str}}</th>
-                    <th scope="col">{{#str}}panel:count, local_chronifycompliance{{/str}}</th>
-                </tr></thead>
-                <tbody>{{#statuses}}<tr><td>{{value}}</td><td>{{count}}</td></tr>{{/statuses}}</tbody>
-            </table>
+        <section class="lcc-panel" data-region="evidence-card">
+            <div class="lcc-panel-head">
+                <h2 class="lcc-panel-title">{{#str}}panel:evidence, local_chronifycompliance{{/str}}</h2>
+                <span class="lcc-mono lcc-panel-note">{{#str}}panel:attempts, local_chronifycompliance, {{attempts}}{{/str}}</span>
             </div>
-        {{/hasstatuses}}
-        {{^hasstatuses}}<p class="text-muted">{{#str}}panel:nostatuses, local_chronifycompliance{{/str}}</p>{{/hasstatuses}}
-        <p class="small text-muted mb-0">{{#str}}panel:evidencedetail, local_chronifycompliance, {"nostatus": {{nostatus}}, "withscore": {{withscore}} }{{/str}}</p>
-        </div></div>
-    </section>
+            {{#evidencepending}}<p class="lcc-panel-text">{{#str}}panel:evidencepending, local_chronifycompliance{{/str}}</p>{{/evidencepending}}
+            {{#hasstatuses}}
+                <div class="lcc-statusbar" role="img" aria-label="{{statussummary}}">{{#statuses}}<i class="lcc-tone-{{tone}}" style="flex: {{count}}"></i>{{/statuses}}</div>
+                <ul class="lcc-legend">
+                    {{#statuses}}<li><span><i class="lcc-tone-{{tone}}" aria-hidden="true"></i>{{value}}</span><span class="lcc-mono">{{count}}</span></li>{{/statuses}}
+                </ul>
+            {{/hasstatuses}}
+            {{^hasstatuses}}{{^evidencepending}}<p class="lcc-panel-text">{{#str}}panel:nostatuses, local_chronifycompliance{{/str}}</p>{{/evidencepending}}{{/hasstatuses}}
+            <p class="lcc-panel-text lcc-panel-small">{{#str}}panel:evidencedetail, local_chronifycompliance, {"nostatus": {{nostatus}}, "withscore": {{withscore}} }{{/str}}
+                {{#evidencecollected}}{{#str}}panel:evidencecollected, local_chronifycompliance, {{evidencecollected}}{{/str}}{{/evidencecollected}}</p>
+        </section>
     </div>
 
     {{#hasbuilds}}
-        <section class="mb-4">
-            <h3 class="h5">{{#str}}panel:builds, local_chronifycompliance{{/str}}</h3>
-            <div class="table-responsive" tabindex="0">
+        <section class="lcc-panel">
+            <h2 class="lcc-panel-title">{{#str}}panel:builds, local_chronifycompliance{{/str}}</h2>
+            <div class="table-responsive lcc-table-plain" tabindex="0">
             <table class="table table-sm">
                 <thead><tr>
                     <th scope="col">{{#str}}panel:build, local_chronifycompliance{{/str}}</th>
@@ -130,15 +121,28 @@
                 </tbody>
             </table>
             </div>
-            {{#builddifferences}}<div class="alert alert-danger mb-1">{{.}}</div>{{/builddifferences}}
+            {{#builddifferences}}<div class="alert alert-danger mb-0">{{.}}</div>{{/builddifferences}}
         </section>
     {{/hasbuilds}}
 
     {{#hasrecommendation}}
-        <section class="mb-4">
-            <h3 class="h5">{{#str}}panel:recommendation, local_chronifycompliance, {{confidence}}{{/str}}</h3>
-            <div class="table-responsive" tabindex="0">
-            <table class="table table-sm">
+        <section class="lcc-panel" data-region="recommendation">
+            <div class="lcc-panel-head lcc-panel-head-actions">
+                <div>
+                    <h2 class="lcc-panel-title">{{#str}}panel:recommendationtitle, local_chronifycompliance{{/str}}</h2>
+                    <span class="lcc-mono lcc-panel-note">{{confidence}}</span>
+                </div>
+                <div class="lcc-panel-actions" data-region="scorm-actions">
+                    {{#applyid}}
+                        <button type="button" class="btn btn-primary" data-action="cd-preview-fix" data-findingid="{{applyid}}">
+                            {{#str}}panel:applyrecommended, local_chronifycompliance{{/str}}
+                        </button>
+                    {{/applyid}}
+                    {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
+                </div>
+            </div>
+            <div class="table-responsive lcc-table-plain" tabindex="0">
+            <table class="table">
                 <thead><tr>
                     <th scope="col">{{#str}}report:setting, local_chronifycompliance{{/str}}</th>
                     <th scope="col">{{#str}}panel:current, local_chronifycompliance{{/str}}</th>
@@ -147,49 +151,42 @@
                 </tr></thead>
                 <tbody>
                     {{#settings}}
-                        <tr{{#changed}} class="table-warning"{{/changed}}><td>{{label}}</td><td>{{current}}</td><td>{{#changed}}<strong>{{recommended}}</strong>{{/changed}}{{^changed}}{{recommended}}{{/changed}}</td><td>{{confidenceshort}}</td></tr>
+                        <tr><th scope="row">{{label}}</th><td>{{current}}</td><td{{#changed}} class="lcc-cell-changed"{{/changed}}>{{recommended}}</td><td>{{confidenceshort}}</td></tr>
                     {{/settings}}
                 </tbody>
             </table>
             </div>
-            <ul class="mb-2">{{#reasons}}<li>{{.}}</li>{{/reasons}}</ul>
-            {{#warnings}}<div class="alert alert-warning mb-1">{{.}}</div>{{/warnings}}
+            {{#reasons}}<p class="lcc-panel-text lcc-panel-small">{{.}}</p>{{/reasons}}
+            {{#warnings}}<div class="alert alert-warning mb-0">{{.}}</div>{{/warnings}}
+            {{#republish}}{{> local_chronifycompliance/scorm_republish }}{{/republish}}
         </section>
     {{/hasrecommendation}}
-
-    <div class="d-flex flex-wrap align-items-center mb-4" data-region="scorm-actions">
-        {{#applyid}}
-            <button type="button" class="btn btn-primary btn-sm me-2 mb-1" data-action="cd-preview-fix" data-findingid="{{applyid}}">
-                {{#str}}panel:applyrecommended, local_chronifycompliance{{/str}}
-            </button>
-        {{/applyid}}
-        {{#fixforme}}<span class="me-2 mb-1">{{> local_chronifycompliance/fix_for_me }}</span>{{/fixforme}}
-        {{#republish}}
-            <details class="small ms-md-auto">
-                <summary>{{#str}}panel:republish, local_chronifycompliance{{/str}}</summary>
-                <ol class="mt-2 mb-0">
-                    <li>{{#str}}panel:republish:1, local_chronifycompliance{{/str}}</li>
-                    <li>{{#str}}panel:republish:2, local_chronifycompliance{{/str}}</li>
-                    <li>{{#str}}panel:republish:3, local_chronifycompliance{{/str}}</li>
-                </ol>
-            </details>
-        {{/republish}}
-    </div>
+    {{^hasrecommendation}}
+        {{#applyid}}<div class="lcc-panel-actions" data-region="scorm-actions">
+            <button type="button" class="btn btn-primary" data-action="cd-preview-fix" data-findingid="{{applyid}}">{{#str}}panel:applyrecommended, local_chronifycompliance{{/str}}</button>
+            {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
+        </div>{{/applyid}}
+        {{^applyid}}{{#fixforme}}<div class="lcc-panel-actions" data-region="scorm-actions">{{> local_chronifycompliance/fix_for_me }}</div>{{/fixforme}}{{/applyid}}
+        {{#republish}}<section class="lcc-panel">{{> local_chronifycompliance/scorm_republish }}</section>{{/republish}}
+    {{/hasrecommendation}}
 
     {{#hasfindings}}
-        <section class="mb-4">
-            <h3 class="h5">{{#str}}panel:findings, local_chronifycompliance{{/str}}</h3>
-            {{#findings}}{{> local_chronifycompliance/finding }}{{/findings}}
+        <section class="lcc-group lcc-group-static" aria-labelledby="lcc-scorm-findings">
+            <h2 class="lcc-group-head" id="lcc-scorm-findings"><span class="lcc-group-name">{{#str}}panel:findings, local_chronifycompliance{{/str}}</span><span class="lcc-mono lcc-group-counts">{{findingcount}}</span></h2>
+            <div class="lcc-group-body">{{#findings}}{{> local_chronifycompliance/finding }}{{/findings}}</div>
         </section>
     {{/hasfindings}}
 
-
     {{#ok}}
-        <section class="mb-4">
-            <h3 class="h5">{{#str}}panel:delivery, local_chronifycompliance{{/str}}</h3>
-            <p class="mb-1">{{bandwidth}}</p>
-            {{#stage}}<p class="mb-1">{{#str}}panel:stage, local_chronifycompliance, {{stage}}{{/str}}</p>{{/stage}}
-            {{#stageissues}}<div class="alert alert-info mb-1">{{.}}</div>{{/stageissues}}
+        <section class="lcc-panel" data-region="delivery">
+            <h2 class="lcc-panel-title">{{#str}}panel:delivery, local_chronifycompliance{{/str}}</h2>
+            <div class="lcc-mono lcc-delivery-facts">
+                {{#stage}}<span>{{#str}}panel:stage, local_chronifycompliance, {{stage}}{{/str}}</span>{{/stage}}
+                {{#size}}<span>{{size}}</span>{{/size}}
+            </div>
+            <p class="lcc-panel-text">{{bandwidth}}</p>
+            {{#stageissues}}<div class="alert alert-info mb-0">{{.}}</div>{{/stageissues}}
         </section>
     {{/ok}}
+    </div>
 </div>

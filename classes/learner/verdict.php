@@ -165,6 +165,9 @@ class verdict {
         if ($verdict['kind'] === self::LEARNER && $verdict['todo']) {
             return get_string('learner:verdict:learner', $component, implode('; ', $verdict['todo']));
         }
+        if ($verdict['kind'] === self::LEARNER) {
+            return get_string('learner:verdict:learnernothing', $component);
+        }
         if ($verdict['kind'] === self::SETUP && $verdict['finding']) {
             return get_string('learner:verdict:setupfinding', $component, $verdict['finding']->get_message());
         }
