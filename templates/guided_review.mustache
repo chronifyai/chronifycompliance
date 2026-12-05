@@ -33,6 +33,7 @@
     <p>{{#str}}guided:review:intro, local_chronifycompliance{{/str}}</p>
     {{#error}}<div class="alert alert-danger">{{error}}</div>{{/error}}
     {{#hasrows}}
+        <div class="table-responsive" tabindex="0">
         <table class="table table-sm">
             <caption class="lcd-visually-hidden">{{#str}}report:changes, local_chronifycompliance{{/str}}</caption>
             <thead>
@@ -46,6 +47,7 @@
                 {{#rows}}<tr><td>{{label}}</td><td>{{before}}</td><td><strong>{{after}}</strong></td></tr>{{/rows}}
             </tbody>
         </table>
+        </div>
     {{/hasrows}}
     {{#warnings}}<div class="alert alert-warning">{{.}}</div>{{/warnings}}
     <p class="small text-muted">{{#str}}report:undoable, local_chronifycompliance{{/str}}</p>

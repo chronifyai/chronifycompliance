@@ -47,6 +47,24 @@ class scormoverview extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_COURSES;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 3, 'bad' => 'up'];
+    }
+
+    /**
      * Dataset that fills the report.
      *
      * @return string
@@ -159,10 +177,22 @@ class scormoverview extends base_report {
                 $int('failed'),
                 ['name' => 'rate', 'title' => $title('rate'), 'type' => self::PERCENT,
                     'field' => 'CASE WHEN {alias}.learners > 0 THEN 100.0 * {alias}.completed / {alias}.learners ELSE NULL END'],
+                self::time_column('time', 'report:scormoverview:col:time', self::scorm_time_sql()),
                 ['name' => 'lastactivity', 'title' => $title('lastactivity'), 'type' => self::TIME,
                     'field' => '{alias}.lastactivity'],
             ],
             'sort' => ['learners', SORT_DESC],
         ];
+    }
+
+    /**
+     * Median measured time per person in the package, from the cmtime dataset.
+     *
+     * @return string
+     */
+    private static function scorm_time_sql(): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('cmtime');
+        return "(SELECT MAX(tc.median) FROM {" . \local_chronifycompliance\data\datasets\cmtime::TABLE . "} tc
+                  WHERE tc.pass = {$pass} AND tc.modname = 'scorm' AND tc.instance = {alias}.scormid)";
     }
 }
