@@ -31,7 +31,7 @@
         "stop": true, "message": "Due soon, standard text", "edittext": false, "text": "Hi {firstname},",
         "textopen": false, "texturl": "#", "placeholders": "first name, course", "previewlabel": "Preview as Maria Lopez · Email",
         "subject": "Fire safety refresher is due in 7 days", "bodyhtml": "Hi Maria,", "chooseurl": "#",
-        "choosing": false, "people": [], "previewuser": 5, "how": "Sent with Moodle notifications.", "cancelurl": "#",
+        "choosing": false, "people": [], "options": [], "previewuser": 5, "how": "Sent with Moodle notifications.", "cancelurl": "#",
         "actionurl": "#", "sesskey": "abc"
     }
 }}
@@ -91,6 +91,7 @@
                 {{/usescourses}}
             </div>
             <label class="lcc-nt-check"><input type="checkbox" name="noweekends" value="1"{{#weekends}} checked{{/weekends}}{{#critical}} disabled{{/critical}}><span>{{#str}}notify:edit:weekends, local_chronifycompliance{{/str}}</span></label>
+            {{#options}}<label class="lcc-nt-check"><input type="hidden" name="opt_{{key}}" value="0"><input type="checkbox" name="opt_{{key}}" value="1"{{#checked}} checked{{/checked}}><span>{{label}}</span></label>{{/options}}
             {{#showstop}}<label class="lcc-nt-check"><input type="checkbox" name="stop" value="1"{{#stop}} checked{{/stop}}><span>{{#str}}notify:edit:stop, local_chronifycompliance{{/str}}</span></label>{{/showstop}}
             {{#edittext}}
             <label class="lcc-nt-field" for="lcc-nt-message">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}

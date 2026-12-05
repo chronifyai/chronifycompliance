@@ -122,7 +122,7 @@ abstract class notification {
      */
     public function default_settings(): array {
         return ['hour' => 8, 'weekday' => 1, 'limit' => 1, 'weekends' => false, 'stop' => true, 'text' => '',
-            'courses' => []];
+            'courses' => [], 'skip' => 0];
     }
 
     /**
@@ -250,6 +250,15 @@ abstract class notification {
     }
 
     /**
+     * Extra yes or no settings shown as checkboxes in the edit panel: setting => language string.
+     *
+     * @return string[]
+     */
+    public function get_options(): array {
+        return [];
+    }
+
+    /**
      * Limits an administrator can choose from.
      *
      * @return int[]
@@ -321,7 +330,21 @@ abstract class notification {
         } else {
             $text = get_string('notify:' . $this->get_id() . ':text', self::C, $object);
         }
-        return ['subject' => $subject, 'text' => $text, 'url' => $item->url];
+        return ['subject' => $subject, 'text' => $text, 'url' => $item->url,
+            'html' => $this->html($item, $user, $settings, $text)];
+    }
+
+    /**
+     * The message as HTML, for notifications with more than a few lines; null to use the text.
+     *
+     * @param item $item
+     * @param \stdClass $user
+     * @param array $settings
+     * @param string $text
+     * @return string|null
+     */
+    protected function html(item $item, \stdClass $user, array $settings, string $text): ?string {
+        return null;
     }
 
     /**
