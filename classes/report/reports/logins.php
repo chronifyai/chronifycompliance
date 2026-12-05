@@ -47,6 +47,24 @@ class logins extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_SECURITY;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 1, 'bad' => 'up'];
+    }
+
+    /**
      * Dataset that fills the report.
      *
      * @return string
@@ -110,10 +128,13 @@ class logins extends base_report {
             get_string('report:logins:col:logins', $component),
             array_map(fn($r) => (int) $r->logins, array_values($rows))
         ));
-        $chart->add_series(new \core\chart_series(
+        $failed = new \core\chart_series(
             get_string('report:logins:col:failedlogins', $component),
             array_map(fn($r) => (int) $r->failedlogins, array_values($rows))
-        ));
+        );
+        // Failures read as a problem: red, whatever the plugin colors.
+        $failed->set_color(\local_chronifycompliance\local\palette::CRIT);
+        $chart->add_series($failed);
         $chart->set_labels(array_map(fn($day) => self::day_label((int) $day), array_keys($rows)));
         return $chart;
     }
@@ -131,9 +152,24 @@ class logins extends base_report {
             'table' => activity::TABLE_SITEDAY,
             'where' => '{alias}.day >= :from',
             'params' => ['from' => $filters->get_from_day()],
-            'columns' => [$c('day', self::DAY), $c('logins', self::INT), $c('failedlogins', self::INT),
-                $c('activeusers', self::INT)],
+            'columns' => [$c('day', self::DAY), $c('logins', self::INT), $c('activeusers', self::INT),
+                ['name' => 'session', 'title' => new \lang_string('report:logins:col:session', 'local_chronifycompliance'),
+                    'type' => self::INT, 'field' => self::site_day_sql('mediansession'),
+                    'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''],
+                $c('failedlogins', self::INT)],
             'sort' => ['day', SORT_DESC],
         ];
+    }
+
+    /**
+     * A figure of the day from the sitetime dataset.
+     *
+     * @param string $column seconds or mediansession.
+     * @return string
+     */
+    private static function site_day_sql(string $column): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('sitetime');
+        return "(SELECT st.{$column} FROM {" . \local_chronifycompliance\data\datasets\sitetime::TABLE . "} st
+                  WHERE st.pass = {$pass} AND st.day = {alias}.day)";
     }
 }

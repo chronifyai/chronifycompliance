@@ -19,7 +19,7 @@ namespace local_chronifycompliance\tests\demo\site_scenario;
 use local_chronifycompliance\tests\demo\site_scenario;
 
 /**
- * Profiles open without signing in fail; requiring sign in passes.
+ * Profiles open without logging in fail; requiring login passes.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}

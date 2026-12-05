@@ -69,6 +69,9 @@ class refresh_datasets extends \core\task\scheduled_task {
             $outcome = refresher::refresh($dataset, ['deadline' => $deadline]);
             mtrace("Dataset {$id}: {$outcome->result}, {$outcome->rows} rows in {$outcome->batches} batches."
                 . ($outcome->error ? ' Error: ' . $outcome->error : ''));
+            if ($outcome->result === refresher::RESULT_DONE) {
+                build_report_summaries::queue();
+            }
             if ($outcome->result === refresher::RESULT_PAUSED) {
                 return;
             }
