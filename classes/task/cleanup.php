@@ -36,6 +36,8 @@ use local_chronifycompliance\scorm\package_analyzer;
 class cleanup extends \core\task\scheduled_task {
     /** @var int Days finished scans, link checks and resolved findings are kept. */
     public const KEEP_DAYS = 90;
+    /** @var int Days fixes are kept in the fix log (and fixed findings with them): undo is offered for two years. */
+    public const KEEP_FIX_DAYS = 730;
     /** @var int Days an analysis of a package file that is gone is kept (the file may come back from the recycle bin). */
     public const KEEP_ORPHAN_DAYS = 7;
 
@@ -52,6 +54,7 @@ class cleanup extends \core\task\scheduled_task {
      * Clean up.
      */
     public function execute(): void {
+        global $DB;
         $now = time();
         $old = $now - self::KEEP_DAYS * DAYSECS;
         $counts = [];
@@ -95,6 +98,14 @@ class cleanup extends \core\task\scheduled_task {
             array_keys(loader::get_all())
         )));
 
+        // Reviews of frameworks the plugin no longer ships.
+        $shipped = array_keys(loader::get_all());
+        if ($shipped) {
+            global $DB;
+            [$notin, $params] = $DB->get_in_or_equal($shipped, SQL_PARAMS_NAMED, 'fw', false);
+            $counts['frameworkreviews'] = $this->delete('local_chronifycompliance_fwreview', "framework {$notin}", $params);
+        }
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',
@@ -102,25 +113,112 @@ class cleanup extends \core\task\scheduled_task {
             ['siteid' => SITEID]
         );
 
+        // Fixes older than two years, and the fixed findings they belong to (undo is no longer offered).
+        $fixold = $now - self::KEEP_FIX_DAYS * DAYSECS;
+        $counts['fixedfindings'] = $this->delete(
+            'local_chronifycompliance_finding',
+            "status = 'fixed' AND timemodified < :old
+             AND NOT EXISTS (SELECT 1 FROM {local_chronifycompliance_fixlog} fl
+                              WHERE fl.findingid = {local_chronifycompliance_finding}.id AND fl.timecreated >= :old2)",
+            ['old' => $fixold, 'old2' => $fixold]
+        );
+        $counts['fixlogs'] = $this->delete('local_chronifycompliance_fixlog', 'timecreated < :old', ['old' => $fixold]);
+
+        // Learner activity of users Moodle has deleted (normally removed when the user is deleted).
+        $activity = ['local_chronifycompliance_actday', 'local_chronifycompliance_compl', 'local_chronifycompliance_asub',
+            'local_chronifycompliance_gfact', 'local_chronifycompliance_qatt', 'local_chronifycompliance_modview',
+            'local_chronifycompliance_dropuser', 'local_chronifycompliance_ctime', 'local_chronifycompliance_cert',
+            'local_chronifycompliance_bissue', 'local_chronifycompliance_ucomp', 'local_chronifycompliance_fpost',
+            'local_chronifycompliance_hatt', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesday',
+            'local_chronifycompliance_sesstate'];
+        foreach ($activity as $table) {
+            $counts['deletedusers_' . $table] = $this->delete(
+                $table,
+                "userid IN (SELECT u.id FROM {user} u WHERE u.deleted = 1)",
+                []
+            );
+        }
+
+        // Measured time past its retention, and of deleted users and courses.
+        $counts['time'] = \local_chronifycompliance\local\timetrack::cleanup();
+        $timetables = [
+            \local_chronifycompliance\local\timetrack::TABLE_DAY,
+            \local_chronifycompliance\local\timetrack::TABLE_SESSION,
+        ];
+        foreach ($timetables as $table) {
+            $counts['deletedusers_' . $table] = $this->delete(
+                $table,
+                "userid IN (SELECT u.id FROM {user} u WHERE u.deleted = 1)",
+                []
+            );
+        }
+        $counts['deletedcourses_time'] = $this->delete(
+            \local_chronifycompliance\local\timetrack::TABLE_DAY,
+            'courseid > 0 AND courseid NOT IN (SELECT c.id FROM {course} c)',
+            []
+        );
+
         // Health score snapshots older than two years.
         $counts['scoresnapshots'] = \local_chronifycompliance\score\health_score::delete_old();
+
+        // Prepared message counts older than two years.
+        $counts['messages'] = $this->delete(
+            \local_chronifycompliance\course\message::TABLE,
+            'timecreated < :old',
+            ['old' => $now - 2 * 365 * DAYSECS]
+        );
 
         // SCORM evidence of deleted activities.
         $counts['scormevidence'] = \local_chronifycompliance\scorm\runtime_evidence::delete_orphans();
 
-        // Daily activity older than the retention period.
+        // Daily data layer rows older than the retention period.
         $keep = (int) get_config('local_chronifycompliance', 'refreshkeep');
-        $counts['activitydays'] = (new \local_chronifycompliance\data\datasets\activity())->delete_older_than(
-            $keep > 0 ? $keep : \local_chronifycompliance\data\datasets\activity::DEFAULT_KEEP
+        $keep = $keep > 0 ? $keep : \local_chronifycompliance\data\datasets\activity::DEFAULT_KEEP;
+        foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $id => $dataset) {
+            $counts['days_' . $id] = $dataset->delete_older_than($keep);
+        }
+        $counts['datasetsums'] = $this->delete(
+            \local_chronifycompliance\data\dataset::TABLE_SUM,
+            'day < :day',
+            ['day' => \local_chronifycompliance\data\dataset::day_of(time() - $keep * DAYSECS)]
         );
 
         // State of datasets that no longer exist (removed in a newer plugin version).
         $counts['refreshstates'] = $this->delete_unknown_dataset_states();
 
+        // Expert requests about findings that are gone, and requests older than a year.
+        $counts['expert'] = \local_chronifycompliance\fixhelp\expert::cleanup();
+
+        // Notifications: the sent log for 12 months; what was told about a problem goes when the reason is gone, else after a
+        // year without telling; rows of deleted accounts and of notifications no longer in the plugin go at once.
+        $year = $now - 365 * DAYSECS;
+        $counts['notifylog'] = $this->delete(
+            \local_chronifycompliance\notify\sender::TABLE_LOG,
+            'timecreated < :old',
+            ['old' => $year]
+        );
+        $counts['notifysent'] = $this->delete(
+            \local_chronifycompliance\notify\sender::TABLE_SENT,
+            "timelast < :old OR (userid > 0 AND NOT EXISTS (SELECT 1 FROM {user} u
+                WHERE u.id = {local_chronifycompliance_nsent}.userid AND u.deleted = 0))",
+            ['old' => $year]
+        );
+        $known = array_keys(\local_chronifycompliance\notify\registry::all());
+        $tables = [\local_chronifycompliance\notify\sender::TABLE_SENT, \local_chronifycompliance\notify\registry::TABLE];
+        foreach ($tables as $table) {
+            if ($known) {
+                [$notin, $params] = $DB->get_in_or_equal($known, SQL_PARAMS_NAMED, 'n', false);
+                $counts[$table] = $this->delete($table, "notification {$notin}", $params);
+            } else {
+                $counts[$table] = $this->delete($table, '1 = 1', []);
+            }
+        }
+
         // Rows of deleted courses (normally removed by the course_deleted observer).
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',
-                'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck'] as $table
+                'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck', 'local_chronifycompliance_msglog',
+                'local_chronifycompliance_cweek'] as $table
         ) {
             $counts[$table] = $this->delete(
                 $table,

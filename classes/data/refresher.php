@@ -54,6 +54,8 @@ class refresher {
     public const RESULT_LOCKED = 'locked';
     /** @var string The refresh failed. */
     public const RESULT_FAILED = 'failed';
+    /** @var string An administrator cancelled the refresh. */
+    public const RESULT_CANCELLED = 'cancelled';
 
     /** @var int Default number of source rows per batch. */
     public const DEFAULT_BATCH = 50000;
@@ -109,6 +111,9 @@ class refresher {
         global $DB;
 
         $batchsize = max(1, (int) ($options['batchsize'] ?? self::get_batch_size()));
+        if ($dataset->get_max_batch() !== null) {
+            $batchsize = min($batchsize, $dataset->get_max_batch());
+        }
         $pace = max(0, (int) ($options['pace'] ?? self::get_pace()));
         $deadline = $options['deadline'] ?? null;
         $maxbatches = $options['maxbatches'] ?? null;
@@ -120,9 +125,16 @@ class refresher {
             $state->batches = 0;
             $state->runtime = 0;
             $state->timestarted = time();
+            if ($dataset->is_snapshot()) {
+                // A snapshot reads the whole source again, into a new pass.
+                $state->highwater = $dataset->get_start();
+            }
         }
+        $dataset->set_pass((int) $state->timestarted);
         $state->status = self::STATUS_RUNNING;
         self::save_state($state);
+        // A cancel asked for before this refresh started does not stop it.
+        unset_config('cancel_' . $dataset->get_id(), 'local_chronifycompliance');
 
         try {
             while (true) {
@@ -134,6 +146,11 @@ class refresher {
                     self::stop($state, self::STATUS_QUEUED, $outcome, self::RESULT_MORE);
                     return;
                 }
+                if (self::is_cancel_requested($dataset->get_id())) {
+                    unset_config('cancel_' . $dataset->get_id(), 'local_chronifycompliance');
+                    self::stop($state, self::STATUS_IDLE, $outcome, self::RESULT_CANCELLED);
+                    return;
+                }
                 if ($outcome->batches > 0 && scan_manager::is_paused()) {
                     self::stop($state, self::STATUS_QUEUED, $outcome, self::RESULT_PAUSED);
                     return;
@@ -142,7 +159,7 @@ class refresher {
                 $start = microtime(true);
                 $rows = $dataset->read((int) $state->highwater, $batchsize);
                 if (!$rows) {
-                    self::finish($state);
+                    self::finish($dataset, $state);
                     return;
                 }
                 $highwater = self::check_keys($dataset, $rows, (int) $state->highwater);
@@ -166,7 +183,7 @@ class refresher {
 
                 if (count($rows) < $batchsize) {
                     // A short batch means the source has nothing more right now.
-                    self::finish($state);
+                    self::finish($dataset, $state);
                     return;
                 }
                 if ($pace > 0) {
@@ -205,16 +222,25 @@ class refresher {
     }
 
     /**
-     * Mark the refresh as complete.
+     * Mark the refresh as complete. A snapshot's pass is completed in the same transaction, so readers switch to it
+     * at once.
      *
+     * @param dataset $dataset
      * @param stdClass $state
      */
-    private static function finish(stdClass $state): void {
+    private static function finish(dataset $dataset, stdClass $state): void {
+        global $DB;
+        $transaction = $DB->start_delegated_transaction();
+        if ($dataset->is_snapshot()) {
+            $dataset->end_pass();
+            set_config('pass_' . $dataset->get_id(), (int) $state->timestarted, 'local_chronifycompliance');
+        }
         $state->status = self::STATUS_IDLE;
         $state->failures = 0;
         $state->lasterror = null;
         $state->timefinished = time();
         self::save_state($state);
+        $transaction->allow_commit();
     }
 
     /**
@@ -309,6 +335,8 @@ class refresher {
         $transaction = $DB->start_delegated_transaction();
         $dataset->purge();
         $DB->delete_records(self::TABLE, ['dataset' => $dataset->get_id()]);
+        $DB->delete_records(dataset::TABLE_SUM, ['dataset' => $dataset->get_id()]);
+        unset_config('pass_' . $dataset->get_id(), 'local_chronifycompliance');
         $transaction->allow_commit();
     }
 
@@ -321,6 +349,45 @@ class refresher {
         $task = new \local_chronifycompliance\task\refresh_dataset();
         $task->set_custom_data(['dataset' => $datasetid]);
         \core\task\manager::queue_adhoc_task($task, true);
+    }
+
+    /**
+     * Cancel a refresh: drop a Refresh now that waits for cron, stop a refresh that is running after its current
+     * batch, and leave a queued one. Everything already stored stays; the next scheduled refresh goes on from there
+     * (a snapshot starts a new pass).
+     *
+     * @param string $datasetid
+     */
+    public static function cancel(string $datasetid): void {
+        global $DB;
+        foreach (\core\task\manager::get_adhoc_tasks(\local_chronifycompliance\task\refresh_dataset::class) as $task) {
+            $data = $task->get_custom_data();
+            if ($data && ($data->dataset ?? null) === $datasetid && !$task->get_timestarted()) {
+                $DB->delete_records('task_adhoc', ['id' => $task->get_id()]);
+            }
+        }
+        $state = self::get_state($datasetid);
+        if (!$state) {
+            return;
+        }
+        $stale = (int) $state->timemodified < time() - HOURSECS;
+        if ($state->status === self::STATUS_RUNNING && !$stale) {
+            set_config('cancel_' . $datasetid, time(), 'local_chronifycompliance');
+        } else if (in_array($state->status, [self::STATUS_QUEUED, self::STATUS_RUNNING], true)) {
+            // Queued, or a run that died without a word for an hour.
+            $state->status = self::STATUS_IDLE;
+            self::save_state($state);
+        }
+    }
+
+    /**
+     * Whether an administrator asked to stop the running refresh of a dataset.
+     *
+     * @param string $datasetid
+     * @return bool
+     */
+    public static function is_cancel_requested(string $datasetid): bool {
+        return (bool) get_config('local_chronifycompliance', 'cancel_' . $datasetid);
     }
 
     /**
@@ -337,6 +404,25 @@ class refresher {
             }
         }
         return false;
+    }
+
+    /**
+     * How far the current or first load of a dataset is, 0 to 100, or null when unknown or not loading.
+     *
+     * @param dataset $dataset
+     * @return int|null
+     */
+    public static function get_progress(dataset $dataset): ?int {
+        $state = self::get_state($dataset->get_id());
+        $max = $dataset->get_max_key();
+        if (!$state || $max === null || !in_array($state->status, [self::STATUS_QUEUED, self::STATUS_RUNNING], true)) {
+            return null;
+        }
+        $start = $dataset->is_snapshot() ? 0 : min($dataset->get_start(), (int) $state->highwater);
+        if ($max <= $start) {
+            return 100;
+        }
+        return (int) max(0, min(100, floor(((int) $state->highwater - $start) * 100 / ($max - $start))));
     }
 
     /**

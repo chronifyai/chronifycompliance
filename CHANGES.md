@@ -1,5 +1,498 @@
 # Changelog
 
+## 1.31.0 (2026-12-04): The course report (Stage R)
+
+- R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
+  changed or deleted, and who did it, from the standard log). The quizzes dataset now works out how well each question
+  tells strong from weak learners (point biserial correlation, judged from 20 answers). The weekly score task also
+  stores each checked course's health score for its trend. Expected time per activity comes from the median measured
+  time (`cmtime`). New tables `cchange` and `cscore`.
+- R2: the course report opens on its Summary tab, built from the CRSummary board: a headline (how complete, how
+  many overdue, where learners are stuck), status, learners, teachers and the last change, chips for category, format,
+  dates and renewal, six numbers, What to do next (critical problems, stuck learners, overdue required training, the
+  grading backlog and a question most get wrong, most urgent first), the forecast to the due date and a comparison with
+  the category and site. Teachers are left out of learner counts. The Health tab still opens the problems from the
+  checks until R6.
+- R3: Learners and Activities tabs, built from the CRLearners and CRActivities boards. Learners by status (Overdue,
+  including a lapsed renewal; Stuck, 3 or more learners stopped at the same activity for 7 days; At risk; Not started;
+  In progress; Completed) with progress, where each stopped, time with its pace, last access and due date, 50 a page.
+  Activities: where learners stop (biggest drop and stuck activity marked) and each activity's reach, median time,
+  expected time (the usual time for its type on the site) and flags (Stuck, Review, to grade, Rarely opened). The
+  Summary's stuck and overdue steps open the Learners tab.
+- R4: Assessment and Engagement tabs, built from the CRAssessment and CREngagement boards. Assessment: median grade
+  next to the category, quiz attempts, work waiting for a grade, late submissions, course grades in bands against the
+  pass mark, assignments, and question analysis (share correct, whether the question tells strong from weak learners,
+  and what it suggests: check the answer key, too easy, hard but fair). Engagement: active learners in 7 days and per
+  week for 13 weeks with the trend, forum posts and questions waiting 3 days for an answer, H5P attempts, feedback
+  ratings (counts only) and badges. Measured on the large site: every tab renders in 0.06 to 0.2 s (warm).
+- R5: Time, Training and Teachers tabs, built from the CRTime, CRTraining and CRTeachers boards. Time (only while
+  time tracking is on): total, median next to the usual time, fastest and slowest 10%, time per week and time to
+  complete in bands. Training: who must take the course (the Required training rule), overdue, due in 30 days,
+  certificates that lapse in 60 days, the renewal period and renewals month by month. Teachers: graded in 30 days,
+  waiting, median days to grade, forum replies, last edit, time and last access for each teacher, and recent changes
+  to the course from the logs. The Summary's grading step opens the Teachers tab.
+- R6: Health, Timeline and Ready to launch, built from the CRHealth, CRTimeline and CRReadiness boards. Health: the
+  weekly health trend (with the change to the course behind the biggest drop), the latest scan and every open problem
+  with what to do, plus broken links; the full problems view with fixes, ignored and fixed stays one link away.
+  Timeline: completions and enrolments by day, due dates and learners who became overdue, teacher changes, new forum
+  questions and changes in health, for 7, 30, 90 days or a year, with filters. Ready to launch replaces the Summary for
+  a course that starts within 30 days: each readiness item marked Not ready, Check or Ready, with where to fix it, and
+  a headline with the days to the start. Two new checks in the Completion pack: `readyenrolment` (self enrolment
+  closes before the start or opens after it, Info) and `readyduedates` (an assignment or quiz due outside the course
+  dates, Warning), each with a demo scenario. 70 checks.
+- R7: prepared messages, built from the CRMessage board. From the Learners tab (overdue, stuck or at risk), the
+  Teachers tab (one teacher or every teacher with work waiting) and the Summary's steps, a panel shows who gets it and a
+  prepared text to edit; Send delivers it through Moodle™ messaging from your account (a notification for people who
+  do not accept messages from you), lists over 50 in a background task. An optional copy goes to each learner's manager
+  (new setting: Manager profile field). Only the kind, counts and date are stored (new table `msglog`), shown on the
+  course timeline; event `course_message_sent`. New capability `sendcoursemessage` (no archetypes).
+- R8: Courses that need a look this week, from the CoursesThisWeek board. A nightly task (`rank_courses`, 5:00) ranks
+  the courses by urgency (not ready and starting within 14 days, stuck learners, required training due within 7 days
+  and less than half done, 5 or more submissions waiting over a week, health down 10 points in 4 weeks), each course
+  once with its most urgent reason, into the new table `cweek` (no user data). The first five show on the Completion
+  dashboard and the Overview, each opening the course report at the right tab; See all lists up to 50. Large site:
+  106 courses ranked in under 1.3 s.
+- R10: export and ways in. Export on the course report: a PDF for an audit file with the tabs you tick and a signature
+  block, or a CSV of the learners, the activities or the quiz questions, with a preview of the first page; each export
+  is logged (event `course_report_exported`). Find a learner becomes Find a learner or a course on the Reports page
+  (Learner and Course switch, suggestions as you type); `course.php` without a course is Find a course, and the course
+  search in the tab bar uses it. Course names in the reports open the course report. The course's More menu link is
+  now called Course report.
+- R11: measured on the large site; Help section Course report with two screenshots (Summary and a prepared message);
+  All problems of a course in the Completion section of Help; release 1.31.0.
+
+## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
+
+- Q1: the Overview headline is Your Learning Environment at a glance. Mappings are described as prepared by Kanonik
+  from the official text and reviewed for the site by the organization. The README is rewritten from the code and a
+  test keeps its numbers in step.
+- Q2: new check `personaldata` (Personal data shown to everyone): the roles everyone gets can see other people's
+  grades or details across the site. FERPA 99.12 now uses it, and it counts toward FERPA 99.31(a)(1), GDPR Art. 5(1)(f)
+  and 32, and NIST CSF 2.0 PR.AA-05. Info findings that are a real gap (automated backups off, updates not checked,
+  no privacy officer role) count as Not met in frameworks while staying Info in the health score. PR.DS-11 reworded.
+  Framework files: FERPA and GDPR revision 2, NIST CSF 2.0 revision 3.
+- Q3: the nightly full scan (Scan all courses, 3:00) is on by default, as Help says. An upgrade turns it on unless the
+  administrator changed or turned off the task themselves.
+- Q4: ignoring a problem that counts things (tokens that never expire, administrator tokens, known security issues,
+  courses open to guests, failing tasks) covers what was there when it was ignored. A new token, issue, course or
+  failing task shows it again; removing one does not. Ignores made before this keep covering what is there now.
+- Q5: the administrator MFA and password checks see sign in through a provider (OAuth 2, SAML2, Shibboleth, CAS,
+  OpenID Connect, LTI, MNet) and the MFA plugin's Authentication type factor. Those administrators are not counted;
+  when all sign in that way the checks give Info, and frameworks show the check as handled by your sign in provider
+  (no evidence either way) instead of a false Critical.
+- Q6: each framework page opens with About this framework: what it is, Read the official text, who prepared the
+  mapping (Kanonik, revision and month) and the review for your site. Mark as reviewed records who checked the
+  mapping, with an optional role and note, and logs it; the page shows Reviewed for your site, or Updated since your
+  review with the controls a later revision changed. The evidence export carries both lines. Each control shows
+  How we check it. Framework files: `prepared`, `changes`, `clauseprefix` and a `clause` link per control replace
+  `review`. New table `fwreview`.
+- Q7: links between the frameworks and the plugin. Each control links to its clause in the official text (Read
+  §99.12), Setup step 2 links each framework's official text, and every finding shows Counts toward with the controls
+  of your chosen frameworks it moves, each opening that control on the Frameworks page. The same list is in Help
+  (Every check, A to Z) and in the Ask an expert email.
+- Q8: Coming soon is replaced by Need another framework?, on Setup, at the bottom of the Frameworks page and as a
+  link on the Overview frameworks panel. Contact Kanonik opens a drawer: frameworks to ask about (ISO/IEC 27001,
+  SOC 2, HIPAA, WCAG 2.2, Other), contact details, when you need it, and the email exactly as it will be sent to
+  Kanonik Experts, with Open in my email and Copy text. The plugin sends nothing; the card then shows Asked Kanonik
+  on the date.
+- Q9: Help screenshot of the Frameworks page with About this framework and the review; release 1.30.0.
+
+## 1.29.0 (2026-12-04): Learner report, measured and documented (step P9)
+
+- Measured on the large site: every tab of the learner report opens in 0.12 to 0.35 s, the PDF is made in under
+  0.3 s.
+- Help: a Learner report section with screenshots of the Summary tab and the export.
+
+## 1.28.0 (2026-12-04): Learner report, ways in (step P8)
+
+- Find a learner on the Reports page: suggestions as you type, by name, email or ID number, each with Overdue, Up to
+  date or Teacher.
+- Every person's name in Course progress, User access, Overdue training, Certifications, Attendance, Assignments,
+  Needs grading and Teacher activity opens their learner report.
+- The one course diagnostic links to the full learner report.
+
+## 1.27.0 (2026-12-04): Learner report, Export (step P7)
+
+- Export, as the board LRExport: a PDF for an audit file with the tabs you tick and a signature block (prepared by,
+  date, a line for the manager), a CSV of their courses and a CSV of their timeline. A preview of the PDF's first
+  page. Made on the site; each export is logged.
+
+## 1.26.0 (2026-12-04): Learner report, Timeline (step P6)
+
+- Timeline tab, as the board LRTimeline: enrolments and completions, required courses that became overdue and
+  certificates that lapsed, quiz attempts and submissions, badges, and grading done as a teacher, newest first. A
+  period (7 days to 1 year), filters and Show earlier. Built from the plugin's own data, not the log.
+
+## 1.25.0 (2026-12-04): Learner report, Assessment and Engagement (step P5)
+
+- Assessment tab, as the board LRAssessment: average grade against the course average, quiz attempts, assignments
+  and what waits for a grade; course grades; quizzes with attempts of those allowed, best score and pass mark;
+  assignments missing, late, submitted or graded.
+- Engagement tab, as the board LREngagement: forum posts in 90 days with the replies they got, badges, competencies
+  in their learning plans, and messages sent (counts only).
+- Index (pass, discussionid) on forum posts.
+
+## 1.24.0 (2026-12-04): Learner report, Time (step P4)
+
+- Time tab, as the board LRTime: time on site, learning and teaching time and active days in 30 days; a calendar of
+  active days over 13 weeks; time per course over 90 days (teaching black, learning green, slow amber); active time
+  per week; when they are active by hour; visits. Shown only while time tracking is on.
+- The cards of designed reports are a partial template (`design_card`) shared with the learner report, with two new
+  charts: a calendar of days and numbers in a card.
+
+## 1.23.0 (2026-12-04): Learner report, Training (step P3)
+
+- Training tab, as the board LRTraining: required courses, up to date, due in 30 days and overdue; the required
+  courses with why they are required, status, due, completed, renewal period and certificate; certificates with
+  their state; and Coming up: overdue and lapsed first, then due dates and renewals.
+
+## 1.22.0 (2026-12-04): Learner report, Summary (step P2)
+
+- New page person.php: the learner report of one person. Header with email, Active or Suspended, last access,
+  account created, profile fields and data age; Copy summary for a manager and Export; tabs with the overdue count;
+  a Learner search.
+- Summary tab, exactly as the board LRSummary: where they stand and what would help with an Explain button; the
+  numbers; Learning and Teaching tables with role tags and coloured statuses, time with pace, paged after 25 rows and
+  Hide completed; problems from checks in their courses.
+- `dev/learner-preview.php` draws a learner report board's fixture for `dev/design-check.py` (LRSummary 3.65%).
+
+## 1.21.0 (2026-12-04): Learner report data (step P1)
+
+- `learner\person`: one person across every course, from the plugin's own tables: profile fields, the courses they
+  learn in with status (completed, overdue, at risk, not started, in progress), the courses they teach (needs grading,
+  up to date), problems from checks in their courses, the numbers, the headline, where they stand and what would help.
+- Indexes on (pass, userid) for submissions, grades, quiz attempts, badges, competencies, forum posts, messages,
+  certificates and H5P attempts, so one person's rows come back fast.
+- Events: learner report viewed and exported.
+
+## 1.20.0 (2026-12-04): Time on the learner diagnostic (step N7)
+
+- The learner diagnostic shows time, as on the approved board: time in the course with its pace tag and the usual
+  time, active days, the median visit, time on the site; the time in each activity condition; time per activity with
+  the usual time; and the learner's courses, each opening the diagnostic for that course. Hidden when time tracking
+  is off.
+- The board's Visits column per activity shows Active days: visits are counted for the site, not per activity.
+- A learner with nothing left to do no longer sees a placeholder in the verdict.
+
+## 1.19.0 (2026-12-03): Time tracking at scale, Help (step N6)
+
+- The minute task adds up beats in batches: one read of daily rows and latest sessions per 1,000 people and one update
+  per 500 rows. 10,000 active people take 0.6 s a minute instead of 8 s; 50,000 take 8 s.
+- `dev/measure-timetrack.php`: load test of the beat endpoint and the minute task.
+- Help: time in Course progress, the pace tags and Pace filter, measured Time spent, the time columns of the other
+  reports, and Active time, Usual time and Pace in the glossary. New Course progress screenshot.
+
+## 1.18.0 (2026-12-03): Completed too fast (step N5)
+
+- New check in the Completion pack, Completed in a fraction of the usual time (`completedfast`, Warning): in the last
+  90 days at least 3 learners completed the course in under a quarter of the usual active time, once 10 have
+  completed. The finding links to Course progress filtered to Fast. Demo scenario, PHPUnit test, docs entry.
+- A finding can name its own link label (`urlstr` in its details).
+
+## 1.17.0 (2026-12-03): Time columns for activities and the site (step N4)
+
+- New dataset cmtime: the median measured time per activity. New dataset sitetime: measured time on the site per day
+  and the median visit.
+- Assignments: Median time in assignment. H5P content: Median time. SCORM overview: Median time. Forums: Hours in
+  forum. Teacher activity: Hours in course. Needs grading: Hours grading, last 7 days. Active users: Active hours.
+  Logins: Median visit. The designed boards carry the new columns.
+
+## 1.16.0 (2026-12-03): Time columns for people and courses (step N3)
+
+- New dataset usertime: each person's time in each course, their time on the site in the last 30 days, and per course
+  the usual time of those who completed and of those who stopped.
+- Course progress: Time in course with a pace tag (Fast, On time, Slow against the usual time, once 10 have
+  completed) and a Pace filter.
+- User access: Time on site, last 30 days. Overdue training and Certifications: Time in course. Course activity:
+  Total hours. Completion rates: Median time to complete. Time to complete: Median active time. Drop off points: Time
+  before stopping. The designed boards of the last four carry the new columns.
+
+## 1.15.0 (2026-12-03): Time spent is measured (step N2)
+
+- Time spent reads measured time from the day measuring began, and the estimate from clicks before that, laid out
+  exactly as the updated board: a measured description, "Measured since" under the chart, and est. on courses whose
+  time is mostly estimated.
+- `timetrack::days_sql()` gives every report the same mix of estimate and measured time per person, course and day.
+
+## 1.14.0 (2026-12-03): Time tracking (step N1)
+
+- Measured active time on every page: a small script counts the seconds a page is in front of someone who is using
+  it, and pauses after 60 seconds without a click, key press, scroll or playing video. Beats go to the plugin's
+  `beat.php` on the same site with a signed page token (no login session, so idle tabs never keep one alive).
+- A task every minute adds the beats up into daily totals per person, course, activity and kind of page, and into
+  sessions. A person gets at most 60 seconds a minute, so two open tabs are not counted twice.
+- Settings, Time tracking: Measure time spent (on), Measure administrators (off), Keep measured time (2 years).
+- A first visit message for each site administrator, with a line to add to the site policy.
+- Only seconds are kept: no page addresses, text or links. Privacy API with export, cleanup and retention.
+
+## 1.13.1 (2026-12-03): Stage M measured and documented (step M5)
+
+- Help: a screenshot of the Required training page with what each part does.
+- `dev/seed-large-stagem.php` adds AI actions, Accessibility results and required courses to the large test site.
+  Measured there: every Stage M dataset loads in under 2 minutes without pauses, and the reports open in 0.10 to
+  0.65 s.
+
+## 1.13.0 (2026-12-03): AI usage and Accessibility (step M4)
+
+- AI usage, laid out exactly as its design board: AI actions per day, people, tokens and failed actions, by provider,
+  action and course, with the most common errors. Prompts and answers are never read. Shown on Moodle™ 4.5 and later.
+- Accessibility, laid out exactly as its design board: the Accessibility toolkit's errors by kind and by course, and
+  the activity types that fail most. Shown when the toolkit is installed, with a hint to turn it on when it is off.
+- New datasets: aiusage (one row per AI action) and accessibility (results per course and activity type, no user ids).
+
+## 1.12.0 (2026-12-03): Course readiness and Grade distribution (step M3)
+
+- Course readiness, laid out exactly as its design board: courses starting in the next 30 days and running courses
+  with learners, checked against eight items (a teacher, learners, visible, an end date, at least 3 activities, no
+  empty sections, completion on, no broken links).
+- Seven new checks in the Completion pack for courses starting in the next 30 days, each with a demo course:
+  `readyteacher`, `readylearners`, `readyvisible`, `readyenddate`, `readyactivities`, `readysections` and
+  `readycompletion`. They count in the health score. Broken links stay with the link check.
+- Grade distribution, laid out exactly as its design board: final course grades as letters from each course's grade
+  letters, the pass rate, and the D, F and withdrawn rate by course and category.
+- New datasets: readiness (courses and their open items, no user ids) and gradebands (one row per final grade or
+  withdrawal, no user ids). Attendance keeps one row per learner and course for a faster table.
+
+## 1.11.0 (2026-12-03): Overdue training and Attendance (step M2)
+
+- Required training page, next to Renewal periods: for each course, a number of days after enrolment or a fixed due
+  date, and if you like a cohort whose members must take it even before they are enrolled.
+- Overdue training, laid out exactly as its design board: required enrolments, done on time, people overdue and due
+  in the next 14 days, overdue by profile field and by course. A lapsed renewal from Certifications counts as overdue.
+- Attendance, laid out exactly as its design board, shown when the Attendance activity (mod_attendance) is installed:
+  sessions held, attendance rate by week and course, learners below the threshold (setting Attendance threshold,
+  80% by default) and past sessions not taken. Excused marks are left out of the rate. Remarks are never copied.
+- Reports can now depend on another plugin: a report shows only when what it reads is installed.
+- New datasets: overdue (each person's required courses and lapsed renewals) and attendance (past sessions, and how
+  each learner was marked).
+
+## 1.10.0 (2026-12-03): Needs grading, Teacher activity and Time spent (step M1)
+
+- Three reports laid out exactly as their design boards:
+  - Needs grading: each teacher's list of work to grade across assignments, quiz answers graded by hand and graded
+    forums, with what waits more than 7 days.
+  - Teacher activity: active teachers, courses without a teacher, courses with no teacher activity in 14 days, and
+    the time to the first reply in forums.
+  - Time spent: an estimate from clicks grouped into sessions (setting Session gap, 30 minutes by default), with
+    hours per day, medians per course and for those who completed.
+- New datasets: grading (counts per activity, teachers per course), sessions (seconds and sessions per person,
+  course and day, never single clicks) and timespent (figures per course and period, no user ids).
+
+## Stage M boards (step M0)
+
+- Nine design boards for the Stage M reports in `dev/design/boards`, with their sample values in `dev/design/fixtures`:
+  Needs grading, Overdue training, Teacher activity, Time spent, Attendance, Course readiness, Grade distribution,
+  AI usage and Accessibility.
+- The catalog tag Compliance, for Overdue training.
+
+## 1.9.1 (2026-12-03): a true Overview (step L2)
+
+- The Overview shows the whole site, laid out as its design board: the overall health score, one panel per section
+  (Completion, Security and Compliance, Reports, Data processing) with its main figures and a link to it, the top 3
+  problems across the site with the section each belongs to, and the score over 12 weeks.
+- The pack tiles, Fix all criticals buttons, Frameworks card and invitation moved to the section dashboards.
+- What costs the most points is gone: Do these first on each dashboard lists the same problems.
+- Help: the Overview, the Completion dashboard and the Security and Compliance dashboard, with new screenshots; the
+  Courses, Security checks and Frameworks screenshots show the tabs.
+
+## 1.9.0 (2026-12-03): section dashboards (step L1)
+
+- Completion, and Security and Compliance, each open on their own dashboard, laid out as the design boards:
+  - Completion: a completion score (Completion and Content packs), Fix the completion criticals, the two pack tiles and
+    healthy courses, Do these first for completion, Where learners stall, SCORM packages and the ChronifyAI invitation.
+  - Security and Compliance: a security and site score (Security and Site and performance packs), Fix the security
+    criticals, the two pack tiles and the controls met, Do these first for security and site, Frameworks, the score
+    over 12 weeks and the Kanonik invitation.
+- Tabs under each section's header lead to its pages: Courses and SCORM packages, Security checks and Frameworks. The
+  side menu shows the same pages under the open section.
+- The side menu counts critical problems by section: Site and performance now counts under Security and Compliance.
+- Links to a filtered course list or a group of security checks keep working and open the right tab.
+
+## 1.8.1 (2026-12-03): Stage K finished (step K4)
+
+- Fix: the Quizzes refresh stopped on sites with more than one batch of attempts (question counts are written per
+  batch and added up at the end; the index on them may not be unique).
+- Messages keeps each course's figures per period and kind, worked out once per refresh: the table no longer adds up
+  messages while the page opens.
+- The headline, numbers and cards of a designed report share one set of figures per page.
+- Renewal periods: a search shows only the courses that match.
+- Help: the shared layout of the new reports and the Renewal periods page, with screenshots.
+- Measured on the large test site (`dev/seed-large-stagek.php`): every new report opens in under 1 second.
+
+## 1.8.0 (2026-12-03): engagement reports (step K3)
+
+- Four new reports, each laid out exactly as its design board, tagged Engagement in the catalog:
+  - Forums: posts, discussions started, posts with no reply after 3 days (announcements left out), median time to the
+    first reply, posts per day.
+  - H5P content: H5P activities, people who opened one, share finished by content type, average score, learners per
+    week.
+  - Feedback and surveys: responses, response rate against course completions, average rating out of 5 and rated
+    poor, with rated questions of the same wording added up across activities. Who answered is never stored.
+  - Messages: messages sent, people messaging, share to a teacher, unread after 7 days, per day and by who writes to
+    whom. Counts only: the text of a message is never read. The last 365 days are kept.
+- Four new datasets (forums, h5p, feedback, messages) and ten tables, with Privacy API entries, retention rules and
+  cleanup. Report ids may now contain digits.
+- `dev/seed-engagement.php` adds data for these reports to a test site.
+
+## 1.7.0 (2026-12-03): learner reports (step K2)
+
+- Five new reports, each laid out exactly as its design board:
+  - Drop off points: for one course, learners who reached each activity in course order, where most stop, and who
+    stopped part way (away 7, 14 or 30 days). Views come from a new incremental read of the standard log.
+  - Time to complete: days from enrolment to completion, median and middle half per course against the time each
+    course expects (start to end date).
+  - Certifications and renewals: valid, expiring in 30 and 90 days, and lapsed, by month and by person. Set how many
+    months a course completion stays valid on the new Renewal periods page; certificates with an expiry from
+    tool_certificate count too.
+  - Badges: earned in the period, people with a badge, badges available and never earned, most earned and each week.
+  - Competencies: proficient, in progress and not started by framework and competency, from learning plans.
+- Six new datasets (moduleviews, dropoff, completiontime, certifications, badges, competencies) and eleven tables, with
+  Privacy API entries, retention rules and cleanup.
+- Fix: the dropdowns of designed reports without a period (Question bank) now show.
+- `dev/seed-learner-reports.php` adds data for these reports to a test site.
+
+## 1.6.0 (2026-12-02): assessment reports (step K1)
+
+- Four new reports, each laid out exactly as its design board, tagged Assessment in the catalog:
+  - Assignments: what is waiting to be graded and for how long, median time to grade by teacher, and submissions
+    that came in late. Filter by course or category and teacher.
+  - Grades: average final grade, pass rate, the spread of final grades with the pass mark, and courses grading much
+    higher (over 92%) or much lower (under 55%).
+  - Quizzes: attempts, average score, passed at the first attempt, attempts per learner, the questions most people get
+    wrong (at least 20 attempts) and attempts needed to pass. Filter by course or category and quiz.
+  - Question bank: questions by type, questions no quiz uses (directly or through a random question), categories and
+    hidden questions. Filter by course or category and question type.
+- Four new nightly snapshot datasets (assignments, grades, quizzes, questionbank) read by refresh tasks in batches;
+  the pages read only the plugin's own tables. Nine new tables, with Privacy API entries, retention rules and cleanup.
+- `dev/seed-assessment.php` adds assessment data to a test site.
+
+## 1.5.1 (2026-12-02): designed report pages (step K0)
+
+- A report page that follows its design board exactly: breadcrumb and headline sentence, period and dropdown filters,
+  four numbers, cards with the boards' charts (bars, columns with a marker, line, stacks, ranges and steps) and a
+  sortable table with pages. The 13 new reports of Stage K use it; the existing reports are unchanged.
+- Report specific filters (x[name] in the address), kept in templates.
+- `dev/design-check.py` compares each report, drawn with its board's sample values, with the board in
+  `dev/design/boards`.
+
+## 1.5.0 (2026-12-02): reports catalog
+
+- Reports opens on a catalog of tiles: Recently opened, pinned reports as large tiles (main numbers, a small chart and
+  saved templates), then every other report with its question, tag and main number.
+- Sort by Needs a look (reports whose watched number moved 10% or more the worrying way since a week before come
+  first, with the reason on the tile), Most used or A to Z. Search finds a report by name, question or tag.
+- Pins, recently opened reports, use counts and the sort are kept per administrator in one user preference, exported
+  by the privacy provider. Course progress and User access are pinned at first.
+- The tiles read a summary saved by a new daily task (05:00) and whenever a dataset finishes loading; the catalog never
+  runs a report.
+- Each report has a Reports breadcrumb back to the catalog and a star to pin it; the Report menu lists pinned reports
+  first.
+- Help: the Reports section describes the catalog, with a new screenshot.
+
+## 1.4.0 (2026-12-01): two expert teams
+
+- Ask an expert writes to the team for the problem: ChronifyAI Experts <hello@chronifyai.com> for completion, SCORM
+  and content, Kanonik Experts <hello@kanonik.ai> for security checks, site checks and framework gaps. The check's
+  pack decides the team, on every page. Both reply within 24 hours; the plugin still sends nothing.
+- The Overview's Fix all criticals is now one button per team, Fix completion criticals and Fix security criticals,
+  each shown only when its team has critical problems and each opening an email with only that team's problems.
+- Frameworks: controls that are not met or partly met have Ask an expert. The email to Kanonik Experts names the
+  framework, the control and the open problems behind it.
+- The problem badge names the team that was asked (for example Kanonik Experts asked 1 Dec). The request log keeps the
+  team (new column, filled in for earlier requests on upgrade) and the privacy export shows it.
+- Help: Fix it for me explains the two teams, and Every check, A to Z shows which team each check writes to.
+
+## 1.1.1 (2026-11-30): report fixes
+
+- Course progress and User access: moving to the next page of the table no longer stops with a coding error (profile
+  field names are now formatted without the page context, which the table's paging request does not have).
+- Profile fields sit on the same line as Search and Courses or Categories when there is room; Search gives way
+  first, and on narrow screens the profile fields move as one block to the next line.
+- Under every report table the download choice, its label and the page numbers line up on one line.
+- Report tables no longer offer Show all: a page of up to 5,000 rows is slow on large sites, and the export gives
+  every row.
+
+## 1.1.0 (2026-11-30): Course progress and User access reports
+
+- H1: two new datasets, refreshed nightly with the others: Course progress (one row per active enrolment, with
+  progress, last access and a risk score) and People and profile fields (one row per account, plus every standard
+  and custom profile field value for filtering). Privacy API export and delete; removed with deleted users and courses.
+- H2: a Risk score settings page (Site administration > Plugins > Local plugins > Chronify.Compliance > Risk score):
+  points and thresholds of the four parts, the Medium and High bands, and the days without access that make someone
+  at risk in User access. Defaults: 40 points full at 30 days, 30 points full at 50% behind, 20, 10 after 14 days;
+  Medium from 40, High from 70; at risk after 30 days.
+- H3: the filter bar of the reports about people (search, show by course or category, profile fields, status, Run
+  report) and filter templates: Save as template asks for a name and lists the filters saved; templates are private
+  to each administrator, shown as chips, applied with a click and deleted after a confirmation.
+- H4: the Course progress report in the Report menu: one row per enrolment with name and email, a column for each
+  profile field filtered by, course, progress, risk score with its band, enrolment and completion dates; completed
+  rows tinted green and high risk rows red; Completed, In progress, Not started and High risk above the table; Excel,
+  PDF and CSV exports with the same filters.
+- H5: the User access report: one row per account with name and email, profile field columns, courses, account
+  created, last access (Never logged in), days since access and an At risk or Not at risk label; at risk rows tinted
+  red; filtered by status as well; At risk, Never logged in and Active in the last 30 days above the table.
+- H6: on the large test site both reports open in 0.24 to 0.52 seconds with filters, templates and sorting.
+
+## 1.0.5 (2026-11-29): review fixes
+
+- The logo reads Chronify.Compliance in every color setting: the dot is a period in the accent color, with no box.
+- The side menu is 10% wider.
+- The SCORM and content pack is now called Content.
+- Header buttons line up with the top of the title on every screen.
+- Reports: the line above the title reads Reports only.
+- Frameworks: controls outside Moodle are no longer listed on the page, on Overview or in the PDF and CSV export;
+  totals count Moodle controls only. The Kanonik note is now a panel under the summary.
+- The Kanonik, Ask.ChronifyAI and expert review notes share one panel: heading, one line, a button and Hide for 30 days.
+  The Reports link now reads Try Ask.ChronifyAI.
+- Completion no longer shows the Tricky SCORM or completion setup note.
+- Overview: the right column is wider, so Frameworks and the trend have room.
+
+## 1.0.4 (2026-11-29): plugin colors
+
+- New setting Plugin colors: Chronify colors (default), Match my theme, or Custom color. Only the accent changes; red,
+  amber and green keep their meaning. Colors close to red or orange become ink, and every color is adjusted for
+  readable text.
+
+## 1.0.3 (2026-11-29): Reports match the design
+
+- Active users leads with the last full day ("1,284 people used the site on Friday, 27 November"), shows each figure's
+  change on the period before, and draws daily active users as a line with a soft fill, with Show chart data.
+- Recent completions links to the Completion rates report. The category filter sits beside its label.
+- The side menu shows when the data was last processed, the next refresh and a Refresh now link.
+
+## 1.0.2 (2026-11-29): report picker
+
+- Reports: choose a report from the Report menu next to Export, instead of the list on the left, so the report uses
+  the full width.
+- The period is a row of buttons (7 days, 30 days, 90 days, 1 year) that apply at once.
+
+## 1.0.1 (2026-11-29): own space and visual style
+
+- The plugin is its own space: Compliance in Moodle's top menu for site administrators, no Site administration tabs
+  on its pages (still listed under Site administration > Reports).
+- Its own visual style on all screens, the same on any theme, with bundled Geist fonts (no outside requests).
+- Overview: the score as a ruler from 0 to 100 with where healthy starts and where the site lands once the criticals
+  are fixed, pack meters, a queue of fixes ordered by points gained, frameworks and trend.
+- Reports: Active users shows recent completions and the completion and engagement distributions under a full width
+  chart; its day table stays available through Export.
+- Completion no longer shows the Site health box. Data and refresh is now Data processing.
+
+## 1.0.0 (2026-11-29): first release of Chronify.Compliance
+
+First stable release, for Moodle 4.5 to 5.3. What it adds over Completion Doctor 0.2.3:
+
+- Four packs, 59 checks: Completion (17), SCORM and content (12), Site and performance (10), Security (20),
+  including Moodle's own security checks as findings and a shipped list of Moodle security announcements.
+- A health score per pack and overall, with a weekly trend.
+- Guided fixes for security settings, always previewed and confirmed; one click and bulk fixes with undo.
+- Frameworks: NIST CSF 2.0, GDPR and FERPA mapped to the checks, with a PDF and CSV evidence export.
+- Ten reports and the Data and refresh page, built on six background datasets.
+- Setup wizard, dashboard and workspaces for Completion, Security, Frameworks and Reports.
+- Site administrators only: the capabilities are given to no role by default.
+- Nothing is sent outside the site.
+
+The steps that built it, in order:
+
 ## 0.3.0 (unreleased): Chronify.Compliance, step A1
 
 - Renamed from Completion Doctor (`local_completiondoctor`) to Chronify.Compliance (`local_chronifycompliance`).
@@ -136,6 +629,81 @@
   tables in `docs/frameworks/`. New checks the mapping needed: `privacyofficer`, `sitepolicy`, `dataretention`,
   `datarequests` (shown in a new Privacy and data protection group on the Security view), `profilevisibility` and
   `logging`. NIST CSF 2.0 PR.PS-04 now links to `logging` (revision 2).
+- Step D4: Frameworks view (`frameworks.php`, the Frameworks pill of Security and Compliance). One tab per chosen
+  framework, a summary of met, partly met and not met controls, the scope line ("It is not a statement that your
+  organization is compliant"), when results were made and whether the mapping was reviewed. Controls checked in Moodle
+  sort Not met first (or by control), each with the checks behind it and a link to their findings; controls outside
+  Moodle are listed apart with the reason. Choose frameworks opens step 2 of the wizard and returns to the view.
+- Step D5: evidence export from the Frameworks view (`frameworkexport.php`, `framework\evidence_export`). PDF with
+  site, export date, framework version, mapping revision and review, Moodle version, status counts and the scope line,
+  then each control checked in Moodle with its status and the state of each check behind it, then the controls outside
+  Moodle with the reason. CSV with one row per control (framework, version and revision on every row) for spreadsheets
+  or to import into Kanonik by hand.
+- Step E1: the remaining datasets. Snapshot datasets read their whole source on each refresh into a new pass, and
+  readers use the last complete pass, so a refresh in progress is never half shown: enrolments (per course and
+  method: active, suspended, ended, new in 30 days), storage (files and bytes per course, component and area), plugins
+  (activities per course with hidden ones, blocks per course) and SCORM overview (per activity: learners, attempts,
+  completed, passed, failed). Tasks (runs, failures and run time per task and day) reads the task log incrementally.
+  New table `local_chronifycompliance_datasum` keeps site totals per dataset and day for trends. Cleanup applies the
+  retention period to every dataset; deleting a course removes its rows from every dataset. Measured on the large seed
+  site: all five load in seconds (see `CLAUDE.md`). New dev script `dev/seed-large-extras.php`.
+- Step E2: report framework. `report\base_report` gives every ready report the same layout: title and description,
+  data age with Refresh now, filters (period, category, course, only what the summary tables hold), two to four
+  headline numbers, one chart, and the detail table as a Report Builder system report (`report_table`, built from
+  the report's table description, with sorting, paging and the CSV, Excel, PDF and other exports). Before the dataset's
+  first load the report shows "First load in progress" with a progress bar instead of zeros. The Reports workspace
+  (`reports.php`) lists the reports; the first one, Active users (`siteday` and `actday`), runs end to end.
+- Step E3: reports 1 to 5. Active users (from E2), Course activity (active users, events and last activity per course,
+  top ten chart), Completion rates (active enrolments, completions in the period and in total, completion rate per
+  course, completions per day), Inactive courses (courses with no activity in the period, visible ones and ones with
+  active enrolments, used or inactive chart) and Enrolment health (active, suspended, ended and new enrolments per
+  course and method, active enrolments over time). Report columns can show a course with its link, a plugin name and
+  yes or no. Tested against direct counts on the Moodle tables of a demo site; each opens in about 0.1 s or less on
+  the large seed site.
+- Step E4: reports 6 to 10. Storage (size, files and courses with files; size by component; per course, component
+  and area), Plugin usage (plugins in use, installed but unused, activities and hidden ones; plugins used in most
+  courses; per plugin: courses, instances, hidden), SCORM overview (activities, learners, completion rate, learners who
+  failed; completed and not yet per activity; per activity: learners, attempts, completed, passed, failed, rate, last
+  activity), Logins (logins, failed logins and their share, busiest day; per day) and Site load (events per day,
+  busiest day, task runs and failures; events and task run time per day; per task and day). The plugins dataset now
+  adds one site row per installed activity module and block, so unused plugins show with zeros. Each report matches
+  direct counts on a demo site and opens in under 0.25 s on the large seed site.
+- Step E5: Reports workspace finished against UX screen 9: the list of ten reports, the open report with data age and
+  Refresh now, filters with an Export menu beside them (CSV, Excel, PDF through Report Builder), headline cards, the
+  chart, the detail table, and the Chronify invitation. Every report opens in under 1 second on the large seed site
+  (0.2 to 0.6 s, see `CLAUDE.md`).
+- Step E6: Data and refresh page (`data.php`, UX screen 10). One row per dataset: last refreshed, rows read, run
+  time, status (OK, not loaded yet, waiting for cron, running now with progress, first load or continuing in the next
+  window, failed with the error in plain words while pages keep the last good data), and Refresh or Cancel. Refresh all
+  now, Pause all and Resume (the existing load control), when the next scheduled refresh runs (inside the refresh
+  window), and the refresh settings with a link to edit them. Cancel drops a Refresh now that waits for cron, stops a
+  running refresh before its next batch, and ends a queued one; what was loaded stays.
+- Step F1: Fix it for me (placeholder). A finding card whose problem has no one click fix, wizard or setting to open
+  shows Fix it for me as its main action; the top actions of the dashboard show it where nothing else applies; the
+  dashboard offers Fix all criticals when there is a critical problem; the SCORM panel shows it when a package must be
+  republished or a problem has no fix. The buttons can be reached and pressed with the keyboard (not disabled, marked
+  aria-disabled), say the service is coming, and send no request.
+- Step F2: privacy and cleanup. Every table is covered: tables with user ids are described to the Privacy API, the
+  others are listed in `provider::NO_USER_DATA`, and a test enforces both for every table in `install.xml`. Every
+  table's limit is documented in `docs/data-retention.md` (also enforced by a test). Cleanup now removes fixes older
+  than two years with their fixed findings, and learner activity of deleted users; a new `user_deleted` observer
+  removes it at once. Cleanup takes under half a second on the large seed site.
+- Step F3: performance pass. New dev script `dev/measure-performance.php` times a full site and course check, a full
+  load of every dataset, framework evaluation, score, cleanup and every page, and lists slow queries. No query on a
+  page takes 0.5 s or more. The only slow query is the first load start of the activity dataset (5.3 s once, in the
+  background, on 10 million log rows); a faster version through the time index was tried and dropped because it
+  skipped restored or imported log rows. Results in `CLAUDE.md`.
+- Step F4: accessibility and mobile. Every screen passes axe (WCAG 2.1 AA) and fits a 360 px phone; a Behat
+  feature checks all 10 screens at that size and the Security filters with the keyboard alone. Fixed: two text
+  colours below 4.5:1, Report Builder tables that widened pages, rows that stuck out on phones, unnamed progress
+  bars. Checklist in `docs/accessibility.md`.
+- Step F5: text review of all 1,190 strings. "Log in" and "failed logins" replace "sign in", as in Moodle's own
+  settings; "email" replaces "e-mail".
+- Step F7: release files. README rewritten for 1.0.0, Marketplace text and screenshots in `dev/marketplace/`, and
+  `dev/build-zip.sh` builds the release ZIP without development files. Counts in reports and on the Data and refresh
+  page use the language's thousands separator (7,399,582). The last "signing in" strings now say "logging in".
+  Found by installing the ZIP on a clean site: opening the course report of the front page queued a check that
+  failed; the front page now goes to the dashboard and is never queued.
 
 ## 0.2.3 (unreleased): QA fixes
 

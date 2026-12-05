@@ -270,4 +270,17 @@ final class review_round1_test extends \advanced_testcase {
         $DB->delete_records('course_completion_criteria', ['id' => $back]);
         $this->assertCount(0, $cycles());
     }
+
+    /**
+     * The front page is never queued for a course check: it would fail in the task.
+     */
+    public function test_front_page_is_not_queued(): void {
+        global $DB;
+        $this->resetAfterTest();
+        check_course::request((int) SITEID);
+        $this->assertSame(0, $DB->count_records('task_adhoc', ['classname' => '\\' . check_course::class]));
+        $course = $this->getDataGenerator()->create_course();
+        check_course::request((int) $course->id);
+        $this->assertSame(1, $DB->count_records('task_adhoc', ['classname' => '\\' . check_course::class]));
+    }
 }
