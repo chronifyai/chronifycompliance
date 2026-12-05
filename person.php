@@ -35,6 +35,18 @@ $url = new moodle_url('/local/chronifycompliance/person.php', array_filter(['id'
 \local_chronifycompliance\local\page::setup_site($url, get_string('learnerreport:title', 'local_chronifycompliance'));
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
+// Suggestions for Find a learner on the Reports page: name, email and where each person stands.
+if (optional_param('suggest', 0, PARAM_BOOL)) {
+    require_sesskey();
+    $out = [];
+    foreach (learner_person::matches($search, 8) as $match) {
+        $out[] = $match;
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($out);
+    die();
+}
+
 $export = optional_param('export', 0, PARAM_BOOL);
 if ($userid && $export && optional_param('download', 0, PARAM_BOOL)) {
     require_sesskey();
@@ -81,7 +93,7 @@ if ($userid) {
 }
 
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports', true, 'reports');
+echo \local_chronifycompliance\local\page::open('reports', true, 'learnerreport');
 echo $OUTPUT->render($view);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

@@ -122,6 +122,7 @@ final class person_test extends \advanced_testcase {
         $this->assertStringNotContainsString('[[', $html);
         $search = \local_chronifycompliance\output\learner_person::matches('Lopez');
         $this->assertSame('Maria Lopez', $search[0]['name']);
+        $this->assertSame('overdue', $search[0]['status']);
 
         // Someone who only teaches.
         $teacher = $gen->create_user(['firstname' => 'Tom', 'lastname' => 'Becker']);
