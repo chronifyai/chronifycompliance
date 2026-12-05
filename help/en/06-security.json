@@ -151,27 +151,27 @@
   },
   {
    "figure": "frameworks",
-   "caption": "NIST CSF 2.0: the controls a Moodle™ site can show.",
+   "caption": "NIST CSF 2.0: the controls a Moodle™ site can show, and who prepared and reviewed the mapping.",
    "marks": [
     [
      14,
-     235
+     238
     ],
     [
      708,
-     235
+     238
     ],
     [
      14,
-     300
+     317
     ],
     [
-     18,
-     525
+     14,
+     392
     ],
     [
-     18,
-     708
+     40,
+     626
     ]
    ],
    "legend": [
@@ -188,12 +188,12 @@
      "Met, partly met, not met and not checked yet."
     ],
     [
-     "Beyond Moodle™.",
-     "Kanonik covers the policies, people and vendors outside your site."
+     "About this framework.",
+     "What it is, a link to the official text, and the mapping prepared by Kanonik."
     ],
     [
-     "Controls.",
-     "Each control, what it asks, its status, and the evidence from the checks."
+     "Review.",
+     "Mark as reviewed records who at your organization checked the mapping for your site."
     ]
    ]
   },

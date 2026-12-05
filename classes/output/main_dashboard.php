@@ -154,6 +154,9 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         if ($overview) {
             $data['overview'] = section_dashboard::export_overview($score, $output);
+            $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
+                ? notifications_dashboard::overview() : null;
+            $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
             $invite = invitation::for_page($invitekey, new moodle_url($inviteurl));
@@ -354,7 +357,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             } else if ($single && (int) $stat->fixable) {
                 $action['fixid'] = (int) $stat->firstid;
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && (int) $stat->courses === 1) {
-                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid]))->out(false);
+                $action['url'] = (new moodle_url('/local/chronifycompliance/course.php', ['id' => $stat->courseid,
+                    'tab' => 'problems']))->out(false);
                 $action['linktext'] = get_string('dashboard:action:opencourse', $component);
             } else if ($check->get_scope() !== base_check::SCOPE_SITE && isset($pages['completion'])) {
                 $action['url'] = (new moodle_url($pages['completion'], ['checkid' => $checkid]))->out(false);
