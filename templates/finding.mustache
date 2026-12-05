@@ -28,14 +28,15 @@
         "cmurl": "https://example.com/mod/quiz/view.php?id=4", "editurl": "https://example.com/course/modedit.php?update=4", "editlabel": null,
         "scormurl": null, "canfix": true, "guidedurl": null, "canignore": true, "canreopen": false, "fixlogid": null,
         "ignorereason": null, "timeignored": null, "mainfix": true, "mainundo": false, "mainreopen": false,
-        "mainscorm": false, "mainsetup": false, "fixforme": null, "menufixforme": null, "asked": null, "menuedit": true, "menuscorm": false, "coreref": null
+        "mainscorm": false, "mainsetup": false, "fixforme": null, "menufixforme": null, "asked": null, "menuedit": true, "menuscorm": false, "coreref": null, "countstoward": []
     }
 }}
-<div class="local-chronifycompliance-finding lcc-finding" data-region="finding" data-findingid="{{id}}">
+<div class="local-chronifycompliance-finding lcc-finding" id="finding-{{id}}" data-region="finding" data-findingid="{{id}}">
     <span class="{{badgeclass}} lcc-finding-sev">{{severitylabel}}</span>
     <div class="lcc-finding-text">
         <h4 class="lcc-finding-title">{{message}}</h4>
         <p class="lcc-finding-where lcc-mono">{{checkname}}{{#cmname}} · {{#cmurl}}<a href="{{cmurl}}">{{cmname}}</a>{{/cmurl}}{{^cmurl}}{{cmname}}{{/cmurl}}{{/cmname}}</p>
+        {{#countstoward.0}}<p class="lcc-finding-counts" data-region="counts-toward"><span class="lcc-mono">{{#str}}counts:toward, local_chronifycompliance{{/str}}</span> {{#countstoward}}<a href="{{url}}">{{label}}</a><span class="lcc-counts-sep"> · </span>{{/countstoward}}</p>{{/countstoward.0}}
         {{#asked}}<p class="lcc-finding-asked lcc-mono" data-region="asked">{{asked}}</p>{{/asked}}
         {{#ignorereason}}
             <p class="lcc-finding-note">{{#str}}report:ignoredbecause, local_chronifycompliance, {{ignorereason}}{{/str}}</p>

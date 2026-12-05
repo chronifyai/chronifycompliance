@@ -187,6 +187,109 @@ class time_data {
     }
 
     /**
+     * Active time per day anywhere on the site since a day: estimates from clicks before measuring began, measured time
+     * (course pages, activities and the rest of the site) from then on.
+     *
+     * @param int $userid
+     * @param int $fromday Day number (Ymd).
+     * @return int[] Day number => seconds.
+     */
+    public static function site_days(int $userid, int $fromday): array {
+        global $DB;
+        $start = timetrack::start_day();
+        $out = [];
+        $params = ['userid' => $userid, 'fromday' => $fromday];
+        $where = $start ? ' AND day < :start' : '';
+        $rows = $DB->get_records_sql_menu(
+            "SELECT day, SUM(seconds) FROM {" . \local_chronifycompliance\data\datasets\sessions::TABLE . "}
+              WHERE userid = :userid AND day >= :fromday{$where} GROUP BY day",
+            $params + ['start' => $start]
+        );
+        foreach ($rows as $day => $seconds) {
+            $out[(int) $day] = (int) $seconds;
+        }
+        if ($start) {
+            $rows = $DB->get_records_sql_menu(
+                "SELECT day, SUM(seconds) FROM {" . timetrack::TABLE_DAY . "}
+                  WHERE userid = :userid AND day >= :fromday AND day >= :start GROUP BY day",
+                $params + ['start' => $start]
+            );
+            foreach ($rows as $day => $seconds) {
+                $out[(int) $day] = ($out[(int) $day] ?? 0) + (int) $seconds;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Time per course since a day.
+     *
+     * @param int $userid
+     * @param int $fromday
+     * @return int[] Course id => seconds.
+     */
+    public static function per_course(int $userid, int $fromday): array {
+        global $DB;
+        $rows = $DB->get_records_sql_menu(
+            "SELECT t.courseid, SUM(t.seconds) FROM " . timetrack::days_sql() . " t
+              WHERE t.userid = :userid AND t.day >= :fromday GROUP BY t.courseid",
+            ['userid' => $userid, 'fromday' => $fromday]
+        );
+        return array_map('intval', $rows);
+    }
+
+    /**
+     * Measured active time by hour of the day, from the visits since a time.
+     *
+     * @param int $userid
+     * @param int $since
+     * @return int[] Hour (0 to 23) => seconds.
+     */
+    public static function hours(int $userid, int $since): array {
+        global $DB;
+        $out = array_fill(0, 24, 0);
+        $tz = \core_date::get_user_timezone_object();
+        $rs = $DB->get_recordset_select(
+            timetrack::TABLE_SESSION,
+            'userid = :userid AND timeend >= :since',
+            ['userid' => $userid, 'since' => $since],
+            '',
+            'id, timestart, timeend, seconds'
+        );
+        foreach ($rs as $r) {
+            $start = (int) $r->timestart;
+            $span = max(1, (int) $r->timeend - $start);
+            // Spread the active seconds evenly over the hours the visit covered.
+            $share = (int) $r->seconds / $span;
+            for ($t = $start; $t < (int) $r->timeend; $t = $next) {
+                $date = (new \DateTime('@' . $t))->setTimezone($tz);
+                $hour = (int) $date->format('G');
+                $next = min((int) $r->timeend, $t + (60 - (int) $date->format('i')) * MINSECS - (int) $date->format('s'));
+                $out[$hour] += (int) round(($next - $t) * $share);
+            }
+        }
+        $rs->close();
+        return $out;
+    }
+
+    /**
+     * The day numbers of the last days, oldest first.
+     *
+     * @param int $days
+     * @param int|null $now
+     * @return int[]
+     */
+    public static function last_days(int $days, ?int $now = null): array {
+        $date = (new \DateTime('@' . ($now ?? time())))->setTimezone(\core_date::get_server_timezone_object());
+        $out = [];
+        for ($i = 0; $i < $days; $i++) {
+            $out[] = (int) $date->format('Ymd');
+            $date->modify('-1 day');
+        }
+        return array_reverse($out);
+    }
+
+    /**
      * Pace tag as HTML, or empty.
      *
      * @param string $pace

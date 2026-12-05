@@ -62,6 +62,11 @@
         <section class="lcc-dbody lcc-lr-body" data-region="learner-tab">
             {{#summary}}{{> local_chronifycompliance/learner_person_summary }}{{/summary}}
             {{#training}}{{> local_chronifycompliance/learner_person_training }}{{/training}}
+            {{#time}}{{> local_chronifycompliance/learner_person_time }}{{/time}}
+            {{#assessment}}{{> local_chronifycompliance/learner_person_assessment }}{{/assessment}}
+            {{#engagement}}{{> local_chronifycompliance/learner_person_engagement }}{{/engagement}}
+            {{#timeline}}{{> local_chronifycompliance/learner_person_timeline }}{{/timeline}}
+            {{#export}}{{> local_chronifycompliance/learner_person_export }}{{/export}}
         </section>
     {{/person}}
     {{^person}}
