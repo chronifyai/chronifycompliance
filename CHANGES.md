@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: Stage R, the course report
+## 1.31.0 (2026-12-04): The course report (Stage R)
 
 - R1: data for the course report. New dataset `coursechanges` (course settings, sections and activities created,
   changed or deleted, and who did it, from the standard log). The quizzes dataset now works out how well each question
@@ -46,6 +46,20 @@
   do not accept messages from you), lists over 50 in a background task. An optional copy goes to each learner's manager
   (new setting: Manager profile field). Only the kind, counts and date are stored (new table `msglog`), shown on the
   course timeline; event `course_message_sent`. New capability `sendcoursemessage` (no archetypes).
+- R8: Courses that need a look this week, from the CoursesThisWeek board. A nightly task (`rank_courses`, 5:00) ranks
+  the courses by urgency (not ready and starting within 14 days, stuck learners, required training due within 7 days
+  and less than half done, 5 or more submissions waiting over a week, health down 10 points in 4 weeks), each course
+  once with its most urgent reason, into the new table `cweek` (no user data). The first five show on the Completion
+  dashboard and the Overview, each opening the course report at the right tab; See all lists up to 50. Large site:
+  106 courses ranked in under 1.3 s.
+- R10: export and ways in. Export on the course report: a PDF for an audit file with the tabs you tick and a signature
+  block, or a CSV of the learners, the activities or the quiz questions, with a preview of the first page; each export
+  is logged (event `course_report_exported`). Find a learner becomes Find a learner or a course on the Reports page
+  (Learner and Course switch, suggestions as you type); `course.php` without a course is Find a course, and the course
+  search in the tab bar uses it. Course names in the reports open the course report. The course's More menu link is
+  now called Course report.
+- R11: measured on the large site; Help section Course report with two screenshots (Summary and a prepared message);
+  All problems of a course in the Completion section of Help; release 1.31.0.
 
 ## 1.30.0 (2026-12-04): Frameworks you can trust (Stage Q)
 

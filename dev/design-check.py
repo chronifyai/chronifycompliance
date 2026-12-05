@@ -83,7 +83,7 @@ def main():
             page.set_viewport_size({'width': 1280, 'height': int(box[1] + box[3]) + 10})
             page.screenshot(path=a, clip={'x': box[0], 'y': box[1], 'width': box[2], 'height': box[3]})
             page.set_viewport_size({'width': 1280, 'height': 1000})
-            preview = 'learner-preview' if board.startswith(('LR', 'CR')) else 'design-preview'
+            preview = 'learner-preview' if board.startswith(('LR', 'CR', 'Notif')) else 'design-preview'
             page.goto(args.site + '/local/chronifycompliance/dev/%s.php?board=%s' % (preview, board))
             page.add_style_tag(content='nav.navbar.fixed-top, .btn-footer-popover, [data-region="footer-container-popover"]'
                                        '{display:none !important}')

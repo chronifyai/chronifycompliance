@@ -40,6 +40,10 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `cchange` | Changes to courses, sections and activities from the standard log, and who made them | Daily data retention. Deleted users: their id is removed. Deleted courses: at once |
 | `cscore` | Weekly health score of each checked course (no user data) | Two years. Deleted courses: at once |
 | `msglog` | Prepared messages sent from the course report: kind, counts and date (no user data, no text) | Two years. Deleted courses: at once |
+| `cweek` | Courses that need a look this week: the nightly ranking (no user data) | Replaced every night. Deleted courses: at once |
+| `nrule` | Notification rules: on or off, settings, when each last ran, and who changed it | While the notification exists. Deleted users: their id is removed |
+| `nsent` | Who was told about which problem and how many times, so nothing is sent twice | Until the reason is gone (finished, graded, fixed), at most a year after the last message. Deleted users: at once |
+| `nlog` | Sent log of notifications: sent, skipped with reasons and channels (no user data, no text) | 12 months |
 | `modview` | First and last time each person opened each activity | Until not opened for the daily data retention period. Deleted users and courses: at once |
 | `dropuser` | Furthest activity each learner reached in a course, and when last seen | Last complete pass only. Deleted users and courses: at once |
 | `dropstep` | Learners who reached each activity of a course (no user data) | Last complete pass only; deleted courses: at once |

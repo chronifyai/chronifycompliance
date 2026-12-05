@@ -60,6 +60,19 @@ class course_view implements \core\output\named_templatable, \renderable {
 
     /** @var array|null What the summary says, read once. */
     private ?array $facts = null;
+    /** @var bool Show the export choices instead of the tab. */
+    private bool $export = false;
+
+    /**
+     * Show the export choices instead of the tab.
+     *
+     * @param bool $export
+     * @return self
+     */
+    public function with_export(bool $export): self {
+        $this->export = $export;
+        return $this;
+    }
 
     /**
      * Constructor.
@@ -190,8 +203,7 @@ class course_view implements \core\output\named_templatable, \renderable {
         $name = format_string($this->course->fullname, true, ['context' => \context_course::instance($id)]);
         return [
             'catalogurl' => (new moodle_url('/local/chronifycompliance/reports.php'))->out(false),
-            'searchaction' => (new moodle_url('/local/chronifycompliance/reports.php', ['report' => 'courseprogress']))
-                ->out(false),
+            'searchaction' => (new moodle_url('/local/chronifycompliance/course.php'))->out(false),
             'course' => [
                 'id' => $id,
                 'name' => $name,
@@ -202,20 +214,22 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'dataage' => $output->render(new data_age('progress', null, false)),
                 'tabs' => $tabs,
                 'summarytext' => $this->summary_text($name),
-                'exporturl' => self::url($id)->out(false),
+                'exporturl' => self::url($id, $this->tab, ['export' => 1])->out(false),
+                'export' => $this->export ? $this->export_choices($output) : null,
                 'courseurl' => (new moodle_url('/course/view.php', ['id' => $id]))->out(false),
-                'launch' => $this->starts_soon() && in_array($this->tab, [self::TAB_SUMMARY, self::TAB_HEALTH], true)
-                    ? $this->export_launch() : null,
-                'summary' => $this->tab === self::TAB_SUMMARY && !$this->starts_soon() ? $this->export_summary() : null,
-                'learners' => $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
-                'activities' => $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
-                'assessment' => $this->tab === self::TAB_ASSESSMENT ? $this->export_assessment() : null,
-                'engagement' => $this->tab === self::TAB_ENGAGEMENT ? $this->export_engagement() : null,
-                'time' => $this->tab === self::TAB_TIME ? $this->export_time() : null,
-                'training' => $this->tab === self::TAB_TRAINING ? $this->export_training() : null,
-                'teachers' => $this->tab === self::TAB_TEACHERS ? $this->export_teachers() : null,
-                'health' => $this->tab === self::TAB_HEALTH ? $this->export_health() : null,
-                'timeline' => $this->tab === self::TAB_TIMELINE ? $this->export_timeline() : null,
+                'launch' => !$this->export && $this->starts_soon()
+                    && in_array($this->tab, [self::TAB_SUMMARY, self::TAB_HEALTH], true) ? $this->export_launch() : null,
+                'summary' => !$this->export && $this->tab === self::TAB_SUMMARY && !$this->starts_soon()
+                    ? $this->export_summary() : null,
+                'learners' => !$this->export && $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
+                'activities' => !$this->export && $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
+                'assessment' => !$this->export && $this->tab === self::TAB_ASSESSMENT ? $this->export_assessment() : null,
+                'engagement' => !$this->export && $this->tab === self::TAB_ENGAGEMENT ? $this->export_engagement() : null,
+                'time' => !$this->export && $this->tab === self::TAB_TIME ? $this->export_time() : null,
+                'training' => !$this->export && $this->tab === self::TAB_TRAINING ? $this->export_training() : null,
+                'teachers' => !$this->export && $this->tab === self::TAB_TEACHERS ? $this->export_teachers() : null,
+                'health' => !$this->export && $this->tab === self::TAB_HEALTH ? $this->export_health() : null,
+                'timeline' => !$this->export && $this->tab === self::TAB_TIMELINE ? $this->export_timeline() : null,
                 'message' => $this->message !== '' ? $this->export_message() : null,
             ],
         ];
@@ -1354,6 +1368,93 @@ class course_view implements \core\output\named_templatable, \renderable {
             'send' => get_string($count === 1 ? 'coursereport:msg:send1' : 'coursereport:msg:send', self::C, $count),
             'cancelurl' => $back->out(false),
         ];
+    }
+
+    /**
+     * The export choices: format, tabs for the PDF, signature block, and a preview of the first page.
+     *
+     * @param renderer_base $output
+     * @return array
+     */
+    private function export_choices(renderer_base $output): array {
+        $formats = [];
+        foreach (\local_chronifycompliance\course\report_export::FORMATS as $i => $format) {
+            $formats[] = ['value' => $format, 'checked' => $i === 0,
+                'label' => get_string('coursereport:export:' . $format, self::C),
+                'desc' => get_string('coursereport:export:' . $format . 'desc', self::C)];
+        }
+        $tabs = [];
+        $default = \local_chronifycompliance\course\report_export::DEFAULT_TABS;
+        foreach (self::visible_tabs() as $t) {
+            $tabs[] = ['value' => $t, 'checked' => in_array($t, $default, true),
+                'label' => get_string('coursereport:tab:' . $t, self::C)];
+        }
+        $exporter = new \local_chronifycompliance\course\report_export($this->course, $output);
+        return [
+            'actionurl' => (new moodle_url('/local/chronifycompliance/course.php'))->out(false),
+            'sesskey' => sesskey(),
+            'courseid' => (int) $this->course->id,
+            'heading' => get_string('coursereport:export:heading', self::C, format_string($this->course->fullname)),
+            'formats' => $formats,
+            'tabs' => $tabs,
+            'cancelurl' => self::url((int) $this->course->id, $this->tab)->out(false),
+            'preview' => $exporter->html(array_values(array_intersect(self::visible_tabs(), $default)), false, true),
+            'footer' => get_string('learnerreport:pdf:footer', self::C),
+        ];
+    }
+
+    /** @var int Most courses listed by the course search. */
+    public const MAX_MATCHES = 20;
+
+    /**
+     * Courses whose name, short name or ID number matches, with their category and learners.
+     *
+     * @param string $search
+     * @param int $limit
+     * @return array[] name, detail (category and learners), url
+     */
+    public static function matches(string $search, int $limit = self::MAX_MATCHES): array {
+        global $DB;
+        if ($search === '') {
+            return [];
+        }
+        $like = '%' . $DB->sql_like_escape($search) . '%';
+        $courses = $DB->get_records_sql(
+            "SELECT c.id, c.fullname, c.category, cc.name AS categoryname
+               FROM {course} c
+          LEFT JOIN {course_categories} cc ON cc.id = c.category
+              WHERE c.id <> :site AND (" . $DB->sql_like('c.fullname', ':name', false) . " OR "
+                . $DB->sql_like('c.shortname', ':short', false) . " OR c.idnumber = :idnumber)
+           ORDER BY c.fullname",
+            ['site' => SITEID, 'name' => $like, 'short' => $like, 'idnumber' => $search],
+            0,
+            $limit
+        );
+        if (!$courses) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_keys($courses), SQL_PARAMS_NAMED);
+        $learners = $DB->get_records_sql_menu(
+            "SELECT courseid, COUNT(1) FROM {local_chronifycompliance_progress}
+              WHERE pass = :pass AND courseid {$insql} GROUP BY courseid",
+            $params + ['pass' => \local_chronifycompliance\data\dataset::get_complete_pass('progress')]
+        );
+        $out = [];
+        foreach ($courses as $c) {
+            $context = \context_course::instance($c->id);
+            $out[] = [
+                'name' => format_string($c->fullname, true, ['context' => $context]),
+                'detail' => get_string('coursereport:find:detail', self::C, (object) [
+                    'category' => $c->categoryname === null ? '' : format_string(
+                        $c->categoryname,
+                        true,
+                        ['context' => \context_system::instance()]
+                    ),
+                    'learners' => (int) ($learners[$c->id] ?? 0)]),
+                'url' => self::url((int) $c->id)->out(false),
+            ];
+        }
+        return $out;
     }
 
     /**

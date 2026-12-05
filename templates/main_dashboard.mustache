@@ -26,7 +26,7 @@
         "canscan": true, "cancancel": false, "scanurl": "https://example.com/local/chronifycompliance/index.php",
         "sesskey": "abc", "invitation": null, "setupdone": false,
         "setupurl": "https://example.com/local/chronifycompliance/setup.php",
-        "issection": false, "sectionhead": null, "overview": null, "sectiontile": null, "seeall": null, "stall": null, "scormcard": null,
+        "issection": false, "sectionhead": null, "overview": null, "sectiontile": null, "seeall": null, "stall": null, "scormcard": null, "week": null,
         "frameworksurl": "#", "kanonikcontacturl": "#",
         "score": {"label": "Overall health", "value": 72, "hasvalue": true, "status": "attention", "statuslabel": "Needs attention",
             "change": "Up 4 since last week", "headline": "4 critical problems hold the score back. Clear them and the site reads 88.",
@@ -160,6 +160,7 @@
                         <a class="lcc-ovpanel-link" href="{{url}}">{{link}} <span aria-hidden="true">&rarr;</span></a>
                     </section>
                 {{/panels}}
+                {{#notifications}}{{> local_chronifycompliance/notifications_overview }}{{/notifications}}
             </div>
         {{/overview}}
         {{^overview}}
@@ -189,6 +190,7 @@
         </div>
         {{/overview}}
 
+        {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
         <div class="lcc-split">
             <section class="lcc-queue" data-region="top-actions">
                 {{#scanning}}{{> local_chronifycompliance/dashboard_scanning }}{{/scanning}}
