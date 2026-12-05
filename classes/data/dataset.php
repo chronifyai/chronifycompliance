@@ -148,6 +148,14 @@ abstract class dataset {
     }
 
     /**
+     * Delete what the dataset stored about a user (user deleted).
+     *
+     * @param int $userid
+     */
+    public function delete_user(int $userid): void {
+    }
+
+    /**
      * Delete what the dataset stored for a course (course deleted).
      *
      * @param int $courseid

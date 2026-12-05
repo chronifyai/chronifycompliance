@@ -127,6 +127,44 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
     }
 
     /**
+     * Course progress, account and profile field rows: found, exported and deleted with the user.
+     */
+    public function test_learner_data(): void {
+        global $DB;
+        $userid = (int) $this->user1->id;
+        $DB->insert_record('local_chronifycompliance_progress', ['pass' => 1, 'userid' => $userid,
+            'courseid' => $this->course->id, 'timeenrolled' => 1000, 'progress' => 40, 'risk' => 75]);
+        $DB->insert_record('local_chronifycompliance_people', ['pass' => 1, 'userid' => $userid, 'timecreated' => 1000,
+            'courses' => 1]);
+        $DB->insert_record('local_chronifycompliance_userfield', ['pass' => 1, 'userid' => $userid, 'field' => 'city',
+            'value' => 'Berlin']);
+        $system = \context_system::instance();
+        $course = \context_course::instance($this->course->id);
+        $this->assertContains((int) $system->id, array_map('intval', provider::get_contexts_for_userid($userid)->get_contextids()));
+
+        $this->export_context_data_for_user($userid, $course, 'local_chronifycompliance');
+        $data = writer::with_context($course)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame(75, $data->progress['risk']);
+        $this->export_context_data_for_user($userid, $system, 'local_chronifycompliance');
+        $data = writer::with_context($system)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame(1, $data->account['courses']);
+        $this->assertSame('Berlin', $data->profilefields[0]['value']);
+
+        $userlist = new userlist($system, 'local_chronifycompliance');
+        provider::get_users_in_context($userlist);
+        $this->assertContains($userid, array_map('intval', $userlist->get_userids()));
+
+        provider::delete_data_for_user(new approved_contextlist(
+            $this->user1,
+            'local_chronifycompliance',
+            [$course->id, $system->id]
+        ));
+        foreach (['progress', 'people', 'userfield'] as $table) {
+            $this->assertSame(0, $DB->count_records('local_chronifycompliance_' . $table, ['userid' => $userid]), $table);
+        }
+    }
+
+    /**
      * Dismissed invitations are exported as user preferences.
      */
     public function test_export_user_preferences(): void {
@@ -139,5 +177,45 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $preferences = $writer->get_user_preferences('local_chronifycompliance');
         $this->assertObjectHasProperty('local_chronifycompliance_invite_dashboard', $preferences);
         $this->assertObjectNotHasProperty('local_chronifycompliance_invite_security', $preferences);
+    }
+
+    /**
+     * Requests to the experts are exported with the course, and anonymized when the user is deleted.
+     */
+    public function test_expert_requests(): void {
+        global $DB;
+        $context = \context_course::instance($this->course->id);
+        $finding = array_values(finding_store::get_course_findings((int) $this->course->id, null))[0];
+        \local_chronifycompliance\fixhelp\expert::record([$finding], (int) $this->user1->id);
+        $this->export_context_data_for_user((int) $this->user1->id, $context, 'local_chronifycompliance');
+        $data = writer::with_context($context)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame('x', $data->expertrequests[0]['check']);
+
+        provider::delete_data_for_user(new approved_contextlist($this->user1, 'local_chronifycompliance', [$context->id]));
+        $this->assertSame(0, $DB->count_records('local_chronifycompliance_expert', ['userid' => $this->user1->id]));
+    }
+
+    /**
+     * Ticked guided fix steps are exported as a user preference.
+     */
+    public function test_export_fixhelp_preference(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        \local_chronifycompliance\fixhelp\progress::set(5, ['download']);
+        provider::export_user_preferences((int) $user->id);
+        $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
+        $this->assertObjectHasProperty(\local_chronifycompliance\fixhelp\progress::PREFERENCE, $preferences);
+    }
+
+    /**
+     * Pinned and recently opened reports are exported as a user preference.
+     */
+    public function test_export_reports_preference(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        \local_chronifycompliance\report\catalog_prefs::toggle_pin('storage');
+        provider::export_user_preferences((int) $user->id);
+        $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
+        $this->assertObjectHasProperty(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, $preferences);
     }
 }

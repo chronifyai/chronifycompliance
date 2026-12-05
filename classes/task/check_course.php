@@ -61,6 +61,10 @@ class check_course extends \core\task\adhoc_task {
      */
     public static function request(int $courseid, int $cmid = 0, bool $refresh = false): void {
         global $DB;
+        if ($courseid === (int) SITEID) {
+            // The front page is not a course: site checks run through the site auditor.
+            return;
+        }
         \local_chronifycompliance\local\audit_store::request($courseid);
         $task = new self();
         $task->set_custom_data(['courseid' => $courseid, 'cmid' => $cmid, 'refresh' => $refresh]);

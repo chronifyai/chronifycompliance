@@ -44,6 +44,7 @@
     {{/parameters.0}}
     {{#error}}<div class="alert alert-danger">{{error}}</div>{{/error}}
     {{#rows.0}}
+        <div class="table-responsive" tabindex="0">
         <table class="table table-sm">
             <caption class="lcd-visually-hidden">{{#str}}report:changes, local_chronifycompliance{{/str}}</caption>
             <thead>
@@ -57,6 +58,7 @@
                 {{#rows}}<tr><td>{{label}}</td><td>{{before}}</td><td><strong>{{after}}</strong></td></tr>{{/rows}}
             </tbody>
         </table>
+        </div>
     {{/rows.0}}
     {{#warnings}}<div class="alert alert-warning">{{.}}</div>{{/warnings}}
     <p class="small text-muted mb-0">{{#str}}report:undoable, local_chronifycompliance{{/str}}</p>
