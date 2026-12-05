@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_training
+
+    Course report, Training tab: who must take the course, who is overdue or due soon, and certificates that lapse.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Required for", "value": 212, "sub": "1 rule", "tone": "info"}], "numbercount": 1,
+        "rules": [{"who": "Everyone enrolled, within 30 days", "people": 212, "completed": 144, "overdue": 9}],
+        "hasrules": true, "rulecount": "1 rule", "seton": "Set on the Required training page.", "lapses": null
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="course-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<div class="lcc-cr-two">
+    <section class="lcc-lr-section" data-region="course-rules">
+        <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:tr:who, local_chronifycompliance{{/str}}</h2><span>{{rulecount}}</span></div>
+        <div class="lcc-dtable lcc-lr-table lcc-cr-table lcc-cr-table-rules" tabindex="0">
+            {{#hasrules}}
+                <table>
+                    <thead><tr>
+                        <th scope="col">{{#str}}coursereport:tr:col:for, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}coursereport:tr:col:people, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}coursereport:tr:col:completed, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="is-right">{{#str}}coursereport:tr:col:overdue, local_chronifycompliance{{/str}}</th>
+                    </tr></thead>
+                    <tbody>{{#rules}}<tr><td>{{who}}</td><td class="is-right">{{people}}</td><td class="is-right">{{completed}}</td><td class="is-right">{{overdue}}</td></tr>{{/rules}}</tbody>
+                </table>
+            {{/hasrules}}
+            {{^hasrules}}<p class="lcc-lr-empty">{{#str}}coursereport:tr:notrequired, local_chronifycompliance{{/str}}</p>{{/hasrules}}
+            <div class="lcc-cr-tablefoot">{{{seton}}}</div>
+        </div>
+    </section>
+    {{#lapses}}{{> local_chronifycompliance/design_card }}{{/lapses}}
+</div>

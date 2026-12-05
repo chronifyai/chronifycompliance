@@ -82,8 +82,12 @@ class setup_form extends \moodleform {
                     ), 'lcc-setup-official'));
                 }
             }
-            $soon = array_map(fn($f) => get_string('framework:' . $f, $component), setup::SOON);
-            $mform->addElement('static', 'soon', get_string('setup:soon', $component), implode(', ', $soon));
+            global $OUTPUT, $PAGE;
+            $mform->addElement('html', $OUTPUT->render(new \local_chronifycompliance\output\kanonik_contact(
+                'setup',
+                new \moodle_url($PAGE->url),
+                (bool) optional_param('contact', 0, PARAM_BOOL)
+            )));
         } else {
             $mform->addElement('html', \html_writer::tag('p', get_string('setup:step3:help', $component)));
             $mform->addElement('html', \html_writer::alist([
