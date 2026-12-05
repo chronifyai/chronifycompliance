@@ -17,6 +17,7 @@
 namespace local_chronifycompliance;
 
 use core\hook\navigation\primary_extend;
+use core\hook\output\before_footer_html_generation;
 use core\hook\output\before_http_headers;
 use local_chronifycompliance\local\page;
 use local_chronifycompliance\local\finding_store;
@@ -68,6 +69,21 @@ class hook_callbacks {
             get_string('banner:message', 'local_chronifycompliance', $critical) . ' ' . $link,
             \core\output\notification::NOTIFY_ERROR
         );
+    }
+
+    /**
+     * Load the time tracking script on every page of a person who is measured.
+     *
+     * @param before_footer_html_generation $hook
+     */
+    public static function before_footer_html_generation(before_footer_html_generation $hook): void {
+        global $PAGE;
+        try {
+            \local_chronifycompliance\local\timetrack::add_script($PAGE);
+        } catch (\Throwable $e) {
+            // Measuring time must never break a page.
+            debugging('Chronify.Compliance time tracking: ' . $e->getMessage(), DEBUG_DEVELOPER);
+        }
     }
 
     /**

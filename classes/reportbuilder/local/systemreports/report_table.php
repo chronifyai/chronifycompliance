@@ -36,7 +36,7 @@ class report_table extends system_report {
      * Build the table from the report's description.
      */
     protected function initialise(): void {
-        $report = report_registry::get_report($this->get_parameter('report', '', PARAM_ALPHA));
+        $report = report_registry::get_report($this->get_parameter('report', '', PARAM_ALPHANUM));
         if (!$report) {
             throw new \moodle_exception('reports:unknown', 'local_chronifycompliance');
         }

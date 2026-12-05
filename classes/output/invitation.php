@@ -31,7 +31,7 @@ use renderer_base;
  */
 class invitation implements \core\output\named_templatable, \renderable {
     /** @var string[] Invitation keys; each has a user preference for its dismissal. */
-    public const KEYS = ['dashboard', 'security', 'reports'];
+    public const KEYS = ['dashboard', 'security', 'reports', 'completion', 'compliance'];
     /** @var int Seconds an invitation stays hidden after it was dismissed. */
     public const DISMISS_FOR = 30 * DAYSECS;
 

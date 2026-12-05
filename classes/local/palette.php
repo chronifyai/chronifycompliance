@@ -42,6 +42,7 @@ final class palette {
         '--lcc-lime-dot' => self::INK,
         '--lcc-lime-soft' => '#eceef1',
         '--lcc-lime-tint' => '#f4f5f7',
+        '--lcc-chart' => self::INK,
     ];
     /** @var float Contrast a mark such as the logo dot needs on white (WCAG non-text). */
     public const MARK_CONTRAST = 3.0;
@@ -158,6 +159,7 @@ final class palette {
             '--lcc-lime-dot' => self::hex($dot),
             '--lcc-lime-soft' => self::hex($soft),
             '--lcc-lime-tint' => self::hex(self::mix($white, $rgb, 0.08)),
+            '--lcc-chart' => self::hex($dot),
         ];
     }
 
