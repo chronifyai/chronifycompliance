@@ -64,9 +64,10 @@ final class notifications_view_test extends \advanced_testcase {
         $data = $this->export('teacher');
         $this->assertCount(1, $data['groups']);
         $this->assertSame('Teachers', $data['groups'][0]['name']);
-        $this->assertFalse($data['groups'][0]['rows'][0]['on']);
-        $this->assertSame('Right away', $data['groups'][0]['rows'][0]['when']);
-        $this->assertSame('Once per problem', $data['groups'][0]['rows'][0]['limit']);
+        $rows = array_column($data['groups'][0]['rows'], null, 'id');
+        $this->assertFalse($rows['fixture']['on']);
+        $this->assertSame('Right away', $rows['fixture']['when']);
+        $this->assertSame('Once per problem', $rows['fixture']['limit']);
         $this->assertNull($data['drawer']);
 
         // Only the two critical alerts to administrators are on.

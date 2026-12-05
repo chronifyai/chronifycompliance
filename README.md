@@ -16,8 +16,11 @@ shows one health score for the site, reports on learning across the whole site, 
   catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in ten tabs. Reports read the plugin's own
   tables, so they open in under a second on large sites.
 - **Measured time:** active time on every page, paused after 60 seconds without activity, in 16 reports.
+- **31 notifications** to administrators, teachers, learners, managers and a compliance contact, through Moodle's own
+  notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
+  administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 
-Version 1.31.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.32.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -27,7 +30,7 @@ Version 1.31.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.31.0.zip`.
+1. Download `local_chronifycompliance-1.32.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
@@ -57,6 +60,7 @@ without the Site administration tabs.
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
 | Reports | A catalog of tiles (recently opened, pinned, needs a look), 34 reports with filters and CSV, Excel or PDF export, and Find a learner |
 | Required training and Renewal periods | Which courses each group of people must take, and how often they renew |
+| Notifications | A dashboard (needs a look, did it help, coming up, worth turning on), every notification by receiver with on and off, the edit panel with a preview as a real person and Send me a test, the sent log and coverage |
 | Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
 | Help | How every screen works, with screenshots, and Download as PDF |
 
