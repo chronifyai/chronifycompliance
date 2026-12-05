@@ -1,0 +1,213 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Fire safety refresher",
+        "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+        "status": {
+            "status": "running",
+            "label": "Running"
+        },
+        "who": [
+            "212 learners",
+            "2 teachers: Tom Becker, Ana Ruiz",
+            "Last edited 28 Nov by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Health and safety"
+            },
+            {
+                "label": "Format",
+                "value": "Self paced"
+            },
+            {
+                "label": "Started",
+                "value": "3 Nov 2026"
+            },
+            {
+                "label": "Due",
+                "value": "31 Jan 2027"
+            },
+            {
+                "label": "Renews",
+                "value": "Every year"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": 9
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": false,
+                "count": 2
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": true,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": null,
+        "summary": null,
+        "timeline": {
+            "actionurl": "#",
+            "courseid": 5,
+            "period": 90,
+            "periods": [
+                {
+                    "label": "7 days",
+                    "active": false,
+                    "url": "#"
+                },
+                {
+                    "label": "30 days",
+                    "active": false,
+                    "url": "#"
+                },
+                {
+                    "label": "90 days",
+                    "active": true,
+                    "url": "#"
+                },
+                {
+                    "label": "1 year",
+                    "active": false,
+                    "url": "#"
+                }
+            ],
+            "filters": [
+                {
+                    "value": "completions",
+                    "label": "Completions",
+                    "checked": true
+                },
+                {
+                    "value": "enrolments",
+                    "label": "Enrolments",
+                    "checked": true
+                },
+                {
+                    "value": "due dates and renewals",
+                    "label": "Due dates and renewals",
+                    "checked": true
+                },
+                {
+                    "value": "teacher changes",
+                    "label": "Teacher changes",
+                    "checked": true
+                },
+                {
+                    "value": "forums",
+                    "label": "Forums",
+                    "checked": true
+                },
+                {
+                    "value": "health",
+                    "label": "Health",
+                    "checked": true
+                }
+            ],
+            "events": [
+                {
+                    "when": "TODAY 9:12",
+                    "kind": "FORUM",
+                    "tone": "amber",
+                    "text": "Priya Shah asked: Is the module 3 video broken?",
+                    "sub": "Unanswered for 6 days"
+                },
+                {
+                    "when": "28 NOV",
+                    "kind": "TEACHER EDIT",
+                    "tone": "ink",
+                    "text": "Ana Ruiz replaced the Module 3 SCORM package",
+                    "sub": "Health fell from 71 to 58 after this"
+                },
+                {
+                    "when": "21 NOV",
+                    "kind": "OVERDUE",
+                    "tone": "crit",
+                    "text": "9 learners became overdue",
+                    "sub": "Required training"
+                },
+                {
+                    "when": "14 NOV",
+                    "kind": "DUE",
+                    "tone": "amber",
+                    "text": "Risk assessment upload was due",
+                    "sub": "123 submitted, 17 late"
+                },
+                {
+                    "when": "3 NOV",
+                    "kind": "ENROLLED",
+                    "tone": "white",
+                    "text": "212 learners enrolled for renewal",
+                    "sub": "Cohort sync: Care services"
+                },
+                {
+                    "when": "1 OCT",
+                    "kind": "COMPLETED",
+                    "tone": "lime",
+                    "text": "First completion of this run",
+                    "sub": "Sam Clarke"
+                }
+            ],
+            "hasevents": true
+        }
+    }
+}

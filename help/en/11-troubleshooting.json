@@ -1,0 +1,51 @@
+{
+ "id": "troubleshooting",
+ "title": "Troubleshooting and questions",
+ "blocks": [
+  {
+   "dl": [
+    [
+     "Reports say there is no data yet",
+     "The first load runs in the refresh window at night. Press Refresh all now on Data processing to start it now."
+    ],
+    [
+     "A course shows no problems, but learners still do not complete",
+     "Use Why hasn't a learner completed? on the course report: it lists what is missing for that learner."
+    ],
+    [
+     "Fixed, but the problem is still listed",
+     "Press Check again on the course report or in Fix it for me. Checks also run every night."
+    ],
+    [
+     "Check again says a package is being analyzed",
+     "Large packages take a few minutes. Check again shortly."
+    ],
+    [
+     "The mail app did not open",
+     "Use Copy text in Ask an expert and send it from any email to the address shown: hello@chronifyai.com for ChronifyAI Experts, hello@kanonik.ai for Kanonik Experts."
+    ],
+    [
+     "The score went down overnight",
+     "A new problem was found, or a check was turned on. Do these first on the Overview, or on the section's dashboard, lists it when it costs the most points."
+    ],
+    [
+     "Scans slow the site",
+     "Raise the seconds between batches, or pause scans, in Settings, Load control."
+    ]
+   ]
+  },
+  {
+   "related": [
+    [
+     "fixhelp",
+     "Fix it for me"
+    ],
+    [
+     "data",
+     "Data processing"
+    ]
+   ]
+  }
+ ],
+ "number": 12
+}

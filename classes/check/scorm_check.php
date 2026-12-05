@@ -121,6 +121,16 @@ abstract class scorm_check extends course_check {
     }
 
     /**
+     * Whether the check recommends activity settings, which Preview fix applies. Checks of the package itself
+     * (display size, weight, saved progress) recommend nothing: the package must be published again.
+     *
+     * @return bool
+     */
+    public function recommends_settings(): bool {
+        return false;
+    }
+
+    /**
      * Preview applying the recommended values.
      *
      * @param finding $finding

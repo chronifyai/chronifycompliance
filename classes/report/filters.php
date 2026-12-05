@@ -34,6 +34,8 @@ final class filters {
     public const STATUSES = ['atrisk', 'notatrisk'];
     /** @var int Most values kept per filter. */
     private const MAX_VALUES = 200;
+    /** @var int Report specific filters kept (x[name] in the address). */
+    private const MAX_EXTRA = 10;
     /** @var int Default period. */
     public const DEFAULT_PERIOD = 30;
 
@@ -49,6 +51,7 @@ final class filters {
      * @param int[] $categories Course categories with their subcategories (show by category), empty for all.
      * @param array $profile Profile field values: field key => values; a person matches every field, any value.
      * @param string $status '', 'atrisk' or 'notatrisk'.
+     * @param array $extra Report specific filters (name => value), for example the teacher of the Assignments report.
      */
     public function __construct(
         /** @var int Days. */
@@ -69,13 +72,15 @@ final class filters {
         public readonly array $profile = [],
         /** @var string Status. */
         public readonly string $status = '',
+        /** @var array Report specific filters: name => value. */
+        public readonly array $extra = [],
     ) {
     }
 
     /**
      * From request or report parameters, keeping only valid values.
      *
-     * @param array $values period, category, course.
+     * @param array $values period, category, course, and the people and report specific filters.
      * @return self
      */
     public static function from_array(array $values): self {
@@ -98,6 +103,15 @@ final class filters {
         }
         ksort($profile);
         $status = (string) ($values['status'] ?? '');
+        $extra = [];
+        foreach ((array) ($values['extra'] ?? []) as $name => $value) {
+            $name = clean_param((string) $name, PARAM_ALPHANUMEXT);
+            $value = clean_param((string) $value, PARAM_ALPHANUMEXT);
+            if ($name !== '' && $value !== '' && count($extra) < self::MAX_EXTRA) {
+                $extra[$name] = \core_text::substr($value, 0, 100);
+            }
+        }
+        ksort($extra);
         return new self(
             in_array($period, self::PERIODS, true) ? $period : self::DEFAULT_PERIOD,
             max(0, (int) ($values['category'] ?? 0)),
@@ -108,6 +122,7 @@ final class filters {
             $ids($values['categories'] ?? []),
             $profile,
             in_array($status, self::STATUSES, true) ? $status : '',
+            $extra,
         );
     }
 
@@ -140,6 +155,7 @@ final class filters {
             'categories' => optional_param_array('categories', [], PARAM_INT),
             'profile' => $profile,
             'status' => optional_param('status', '', PARAM_ALPHA),
+            'extra' => optional_param_array('x', [], PARAM_ALPHANUMEXT),
         ]);
     }
 
@@ -168,6 +184,9 @@ final class filters {
                 $params["{$name}[{$i}]"] = $id;
             }
         }
+        foreach ($this->extra as $name => $value) {
+            $params["x[{$name}]"] = $value;
+        }
         $i = 0;
         foreach ($this->profile as $key => $values) {
             $params['fields[' . $i++ . ']'] = $key;
@@ -187,7 +206,7 @@ final class filters {
         $values = ['period' => $this->period, 'category' => $this->categoryid, 'course' => $this->courseid];
         $more = ['search' => $this->search, 'showby' => $this->showby === 'course' ? '' : $this->showby,
             'courses' => $this->courses, 'categories' => $this->categories, 'profile' => $this->profile,
-            'status' => $this->status];
+            'status' => $this->status, 'extra' => $this->extra];
         return $values + array_filter($more, fn($v) => $v !== '' && $v !== []);
     }
 

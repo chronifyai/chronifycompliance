@@ -47,6 +47,24 @@ class activeusers extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 1, 'bad' => 'down'];
+    }
+
+    /**
      * Filled by the activity dataset.
      *
      * @return string
@@ -184,6 +202,9 @@ class activeusers extends base_report {
             'columns' => [
                 $c('day', self::DAY),
                 $c('activeusers', self::INT),
+                ['name' => 'hours', 'title' => new \lang_string('report:activeusers:col:hours', 'local_chronifycompliance'),
+                    'type' => self::INT, 'field' => self::site_day_sql('seconds'),
+                    'format' => fn($v) => $v === null ? '' : self::number(round((int) $v / HOURSECS))],
                 $c('logins', self::INT),
                 $c('failedlogins', self::INT),
                 $c('events', self::INT),
@@ -259,7 +280,7 @@ class activeusers extends base_report {
                 'date' => userdate((int) $row->timecompleted, get_string('strftimedatetimeshort', 'langconfig')),
                 'name' => fullname($user),
                 'course' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
-                'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+                'url' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]))->out(false),
             ];
         }
         return $items;
@@ -380,5 +401,17 @@ class activeusers extends base_report {
         }
         return ['title' => $title, 'description' => $description, 'bars' => $bars, 'note' => $note,
             'label' => $title . ': ' . implode(', ', $parts)];
+    }
+
+    /**
+     * A figure of the day from the sitetime dataset.
+     *
+     * @param string $column seconds or mediansession.
+     * @return string
+     */
+    private static function site_day_sql(string $column): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('sitetime');
+        return "(SELECT st.{$column} FROM {" . \local_chronifycompliance\data\datasets\sitetime::TABLE . "} st
+                  WHERE st.pass = {$pass} AND st.day = {alias}.day)";
     }
 }
