@@ -125,3 +125,38 @@ export const applyBulkFix = (courseids, findingids) => fetchMany([{
     methodname: 'local_chronifycompliance_apply_bulk_fix',
     args: {courseids, findingids},
 }])[0];
+
+/**
+ * Save the guided fix steps the administrator ticked.
+ *
+ * @param {Number} findingid
+ * @param {String[]} steps
+ * @returns {Promise}
+ */
+export const saveFixProgress = (findingid, steps) => fetchMany([{
+    methodname: 'local_chronifycompliance_save_fix_progress',
+    args: {findingid, steps},
+}])[0];
+
+/**
+ * Check again: run the check of one finding now.
+ *
+ * @param {Number} findingid
+ * @returns {Promise}
+ */
+export const recheckFinding = (findingid) => fetchMany([{
+    methodname: 'local_chronifycompliance_recheck_finding',
+    args: {findingid},
+}])[0];
+
+/**
+ * Record that the administrator sent a request to an expert team from their own mail app.
+ *
+ * @param {Number[]} findingids
+ * @param {String} team The team written to (chronify or kanonik); empty for the team of each problem's check.
+ * @returns {Promise}
+ */
+export const recordExpertRequest = (findingids, team = '') => fetchMany([{
+    methodname: 'local_chronifycompliance_record_expert_request',
+    args: {findingids, team},
+}])[0];

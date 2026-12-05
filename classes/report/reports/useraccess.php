@@ -53,6 +53,24 @@ class useraccess extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 0, 'bad' => 'up'];
+    }
+
+    /**
      * Filled by the people dataset.
      *
      * @return string
@@ -189,6 +207,9 @@ class useraccess extends base_report {
             self::profile_columns($filters, '{alias}.userid'),
             [
                 ['name' => 'courses', 'title' => $title('courses'), 'type' => self::INT, 'field' => '{alias}.courses'],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'field' => self::site_time_sql('seconds'),
+                    'extra' => ['timeest' => self::site_time_sql('estseconds')],
+                    'format' => fn($v, $row) => self::active_time((int) $v, (int) ($row->timeest ?? 0))],
                 ['name' => 'created', 'title' => $title('created'), 'type' => self::DATE, 'field' => '{alias}.timecreated'],
                 ['name' => 'lastaccess', 'title' => $title('lastaccess'), 'type' => self::ACCESS,
                     'field' => '{alias}.lastaccess'],
@@ -207,5 +228,17 @@ class useraccess extends base_report {
             'sort' => ['person', SORT_ASC],
             'rowclass' => "CASE WHEN {alias}.lastaccess < {$cut} THEN 'lcc-row-risk' ELSE '' END",
         ];
+    }
+
+    /**
+     * A person's time on the site in the last 30 days, from the usertime dataset.
+     *
+     * @param string $column seconds or estseconds.
+     * @return string
+     */
+    private static function site_time_sql(string $column): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "COALESCE((SELECT ut.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE_USER . "} ut
+                           WHERE ut.pass = {$pass} AND ut.userid = {alias}.userid), 0)";
     }
 }

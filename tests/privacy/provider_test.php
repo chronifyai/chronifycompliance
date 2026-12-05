@@ -178,4 +178,44 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $this->assertObjectHasProperty('local_chronifycompliance_invite_dashboard', $preferences);
         $this->assertObjectNotHasProperty('local_chronifycompliance_invite_security', $preferences);
     }
+
+    /**
+     * Requests to the experts are exported with the course, and anonymized when the user is deleted.
+     */
+    public function test_expert_requests(): void {
+        global $DB;
+        $context = \context_course::instance($this->course->id);
+        $finding = array_values(finding_store::get_course_findings((int) $this->course->id, null))[0];
+        \local_chronifycompliance\fixhelp\expert::record([$finding], (int) $this->user1->id);
+        $this->export_context_data_for_user((int) $this->user1->id, $context, 'local_chronifycompliance');
+        $data = writer::with_context($context)->get_data([get_string('pluginname', 'local_chronifycompliance')]);
+        $this->assertSame('x', $data->expertrequests[0]['check']);
+
+        provider::delete_data_for_user(new approved_contextlist($this->user1, 'local_chronifycompliance', [$context->id]));
+        $this->assertSame(0, $DB->count_records('local_chronifycompliance_expert', ['userid' => $this->user1->id]));
+    }
+
+    /**
+     * Ticked guided fix steps are exported as a user preference.
+     */
+    public function test_export_fixhelp_preference(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        \local_chronifycompliance\fixhelp\progress::set(5, ['download']);
+        provider::export_user_preferences((int) $user->id);
+        $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
+        $this->assertObjectHasProperty(\local_chronifycompliance\fixhelp\progress::PREFERENCE, $preferences);
+    }
+
+    /**
+     * Pinned and recently opened reports are exported as a user preference.
+     */
+    public function test_export_reports_preference(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        \local_chronifycompliance\report\catalog_prefs::toggle_pin('storage');
+        provider::export_user_preferences((int) $user->id);
+        $preferences = writer::with_context(\context_system::instance())->get_user_preferences('local_chronifycompliance');
+        $this->assertObjectHasProperty(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, $preferences);
+    }
 }

@@ -89,7 +89,7 @@ class corevulnerabilities extends security_check {
                 null,
                 ['case' => 'missing'],
                 $serious ? self::SEVERITY_CRITICAL : null
-            );
+            )->with_items(array_column($affecting, 'id'));
         }
         $generated = strtotime($list['generated'] . ' 00:00:00 UTC');
         $age = $generated ? (int) floor((time() - $generated) / DAYSECS) : 0;

@@ -1,0 +1,177 @@
+{
+ "board": "RepQuizzes",
+ "tag": "ASSESSMENT",
+ "name": "Quizzes",
+ "headline": "Learners pass quizzes at the first attempt 71% of the time",
+ "description": "Average scores, attempts per learner, and the questions most people get wrong.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Quiz",
+   "value": "All quizzes"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Attempts finished",
+   "value": "18,420",
+   "sub": "&#9650; UP 6%",
+   "tone": "info"
+  },
+  {
+   "label": "Average score",
+   "value": "76%",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Passed at first attempt",
+   "value": "71%",
+   "sub": "&#9660; DOWN 3 POINTS",
+   "tone": "warn"
+  },
+  {
+   "label": "Attempts per learner",
+   "value": "1.6",
+   "sub": "",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Questions most people get wrong",
+     "sub": "Share of attempts that answered correctly, lowest first",
+     "note": "From 214 quizzes with at least 20 attempts",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 210,
+      "rows": [
+       [
+        "Which retention period applies...",
+        22,
+        "22%",
+        "crit"
+       ],
+       [
+        "Select every lawful basis...",
+        31,
+        "31%",
+        "crit"
+       ],
+       [
+        "Order the escalation steps",
+        38,
+        "38%",
+        "warn"
+       ],
+       [
+        "What counts as personal data?",
+        44,
+        "44%",
+        "warn"
+       ],
+       [
+        "First action on a fire alarm",
+        49,
+        "49%",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Attempts needed to pass",
+     "sub": "Learners by the attempt they passed on",
+     "note": "",
+     "chart": {
+      "type": "columns",
+      "height": 170,
+      "cols": [
+       [
+        "1ST",
+        5210,
+        "accent"
+       ],
+       [
+        "2ND",
+        1460,
+        "ink"
+       ],
+       [
+        "3RD",
+        610,
+        "ink"
+       ],
+       [
+        "4TH+",
+        240,
+        "pale"
+       ]
+      ],
+      "marker": null
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Quiz",
+   "Course",
+   "Attempts ",
+   "Average ",
+   "First pass ",
+   "Average time "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Module 3 check</a>",
+    "Data protection basics",
+    "4,120",
+    "64%",
+    "52%",
+    "14 min"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Final assessment</a>",
+    "Safeguarding 2026",
+    "3,880",
+    "82%",
+    "79%",
+    "22 min"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Knowledge check</a>",
+    "Fire safety refresher",
+    "2,940",
+    "88%",
+    "91%",
+    "6 min"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Scenario quiz</a>",
+    "Code of Conduct 2026",
+    "2,210",
+    "71%",
+    "64%",
+    "11 min"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Formulas test</a>",
+    "Excel for Analysts",
+    "640",
+    "77%",
+    "69%",
+    "18 min"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

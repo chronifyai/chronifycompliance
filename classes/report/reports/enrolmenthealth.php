@@ -49,6 +49,15 @@ class enrolmenthealth extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
      * Filled by the enrolments dataset.
      *
      * @return string

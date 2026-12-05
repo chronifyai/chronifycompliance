@@ -84,10 +84,15 @@ class observer {
             fix_log::delete_course($courseid);
             link_store::delete_course($courseid);
             link_scan::delete_course($courseid);
+            $DB->delete_records('local_chronifycompliance_expert', ['courseid' => $courseid]);
             foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
                 $dataset->delete_course($courseid);
             }
             $DB->delete_records('local_chronifycompliance_fixplan', ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\score\health_score::TABLE_COURSE, ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\course\message::TABLE, ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\course\week::TABLE, ['courseid' => $courseid]);
+            \local_chronifycompliance\local\timetrack::delete_course($courseid);
         });
     }
 
@@ -106,6 +111,7 @@ class observer {
                 $dataset->delete_user($userid);
             }
             $DB->delete_records(\local_chronifycompliance\report\template_store::TABLE, ['userid' => $userid]);
+            \local_chronifycompliance\local\timetrack::delete_user($userid);
         });
     }
 }
