@@ -146,12 +146,17 @@ class assignments extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
-        static $cache = [];
-        $key = json_encode($filters->to_array());
-        if (isset($cache[$key]) && !PHPUNIT_TEST) {
-            return $cache[$key];
-        }
         [$where, $params] = $this->where($filters, 's');
         $now = time();
         $from = self::from_time($filters);
@@ -208,7 +213,7 @@ class assignments extends designed_report {
             }
             usort($f->teachers, fn($a, $b) => $a[1] <=> $b[1]);
         }
-        return $cache[$key] = $f;
+        return $f;
     }
 
     /**
@@ -356,7 +361,9 @@ class assignments extends designed_report {
                     'format' => fn($v) => (int) $v > 0 ? self::amount(floor((int) $v / DAYSECS), 'day') : '-'],
                 ['name' => 'late', 'title' => $title('late'), 'type' => self::PERCENT,
                     'field' => "(SELECT ROUND(100.0 * SUM(lccs.late) / COUNT(1)) {$sub} AND lccs.timesubmitted >= {$from})"],
+                self::time_column('time', 'report:assignments:col:time', self::cm_time_sql('{alias}.cmid')),
                 ['name' => 'teacher', 'title' => $title('teacher'), 'type' => self::TEXT, 'field' => 'lcct.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lcct.id'],
                     'extra' => ['tfirstname' => 'lcct.firstname', 'tlastname' => 'lcct.lastname'],
                     'format' => fn($v, $row) => $row && $row->tlastname !== null
                         ? self::person_name((object) ['firstname' => $row->tfirstname, 'lastname' => $row->tlastname]) : ''],

@@ -181,6 +181,16 @@ class questionbank extends designed_report {
      * @return \stdClass
      */
     private function figures(filters $filters): \stdClass {
+        return $this->once('figures', $filters, fn() => $this->compute_figures($filters));
+    }
+
+    /**
+     * Work out the figures of the page.
+     *
+     * @param filters $filters
+     * @return \stdClass
+     */
+    private function compute_figures(filters $filters): \stdClass {
         global $DB;
         [$where, $params] = $this->where($filters);
         $table = '{' . dataset::TABLE . '}';
@@ -289,37 +299,6 @@ class questionbank extends designed_report {
                     'chart' => design::stack($stack, [[$s('card:used:used'), 'ink'], [$s('card:used:unused'), 'pale']])],
             ],
         ]];
-    }
-
-    /**
-     * Last used: today, yesterday, never, or the date.
-     *
-     * @param int $time
-     * @return string
-     */
-    public static function last_used(int $time): string {
-        $component = 'local_chronifycompliance';
-        if ($time <= 0) {
-            return get_string('report:questionbank:never', $component);
-        }
-        $today = usergetmidnight(time());
-        if ($time >= $today) {
-            return get_string('report:questionbank:today', $component);
-        }
-        if ($time >= $today - DAYSECS) {
-            return get_string('report:questionbank:yesterday', $component);
-        }
-        return self::short_date($time);
-    }
-
-    /**
-     * A date as on the board, for example 2 Mar 2026.
-     *
-     * @param int $time
-     * @return string
-     */
-    public static function short_date(int $time): string {
-        return $time > 0 ? userdate($time, get_string('report:questionbank:dateformat', 'local_chronifycompliance')) : '';
     }
 
     /**

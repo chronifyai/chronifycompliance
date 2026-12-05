@@ -41,6 +41,10 @@ class quizzes extends row_dataset {
         'mangrright', 'mangrwrong', 'mangrpartial', 'mangaveup'];
     /** @var string[] Final states of a question answered right. */
     private const RIGHT = ['gradedright', 'mangrright'];
+    /** @var int Answers a question needs before it is judged on how well it tells strong from weak learners. */
+    public const MIN_JUDGED = 20;
+    /** @var float Correlation above which a question tells strong from weak learners. */
+    public const DISCRIMINATES = 0.2;
 
     /**
      * Dataset id.
@@ -111,7 +115,7 @@ class quizzes extends row_dataset {
                 'timefinish' => (int) $r->timefinish,
                 'duration' => max(0, (int) $r->timefinish - (int) $r->timestart),
             ];
-            $usages[(int) $r->uniqueid] = [(int) $r->quiz, (int) $r->course];
+            $usages[(int) $r->uniqueid] = [(int) $r->quiz, (int) $r->course, round($score, 2)];
         }
         $questions = [];
         if ($usages) {
@@ -129,12 +133,18 @@ class quizzes extends row_dataset {
                 if (!in_array($step->state, self::ANSWERED, true)) {
                     continue;
                 }
-                [$quizid, $courseid] = $usages[(int) $step->questionusageid];
+                [$quizid, $courseid, $score] = $usages[(int) $step->questionusageid];
                 $key = $quizid . '/' . $step->questionid;
                 $questions[$key] = $questions[$key] ?? ['quizid' => $quizid, 'courseid' => $courseid,
-                    'questionid' => (int) $step->questionid, 'attempts' => 0, 'correct' => 0];
+                    'questionid' => (int) $step->questionid, 'attempts' => 0, 'correct' => 0, 'scoresum' => 0.0,
+                    'rightscoresum' => 0.0, 'scoresquares' => 0.0];
+                $right = in_array($step->state, self::RIGHT, true);
                 $questions[$key]['attempts']++;
-                $questions[$key]['correct'] += (int) in_array($step->state, self::RIGHT, true);
+                $questions[$key]['correct'] += (int) $right;
+                // Sums for the point biserial correlation between getting this question right and the attempt's score.
+                $questions[$key]['scoresum'] += $score;
+                $questions[$key]['scoresquares'] += $score * $score;
+                $questions[$key]['rightscoresum'] += $right ? $score : 0;
             }
             $steps->close();
         }
@@ -149,7 +159,8 @@ class quizzes extends row_dataset {
         $pass = ['pass' => $this->pass];
         $totals = $DB->get_records_sql(
             "SELECT MIN(t.id) AS id, t.quizid, t.courseid, t.questionid, SUM(t.attempts) AS attempts,
-                    SUM(t.correct) AS correct, MAX(q.name) AS name
+                    SUM(t.correct) AS correct, SUM(t.scoresum) AS scoresum, SUM(t.rightscoresum) AS rightscoresum,
+                    SUM(t.scoresquares) AS scoresquares, MAX(q.name) AS name
                FROM {" . self::TABLE_QUESTION . "} t
           LEFT JOIN {question} q ON q.id = t.questionid
               WHERE t.pass = :pass
@@ -159,8 +170,18 @@ class quizzes extends row_dataset {
         $DB->delete_records(self::TABLE_QUESTION, $pass);
         $rows = [];
         foreach ($totals as $t) {
+            $discrim = self::discrimination(
+                (int) $t->attempts,
+                (int) $t->correct,
+                (float) $t->scoresum,
+                (float) $t->rightscoresum,
+                (float) $t->scoresquares
+            );
             $rows[] = ['pass' => $this->pass, 'quizid' => (int) $t->quizid, 'courseid' => (int) $t->courseid,
                 'questionid' => (int) $t->questionid, 'attempts' => (int) $t->attempts, 'correct' => (int) $t->correct,
+                'scoresum' => (float) $t->scoresum, 'rightscoresum' => (float) $t->rightscoresum,
+                'scoresquares' => (float) $t->scoresquares,
+                'discrim' => $discrim === null ? null : (int) round($discrim * 100),
                 'name' => \core_text::substr(strip_tags((string) $t->name), 0, 1333)];
         }
         $DB->insert_records(self::TABLE_QUESTION, $rows);
@@ -179,6 +200,31 @@ class quizzes extends row_dataset {
                 'courseid' => (int) $item->courseid, 'name' => \core_text::substr((string) $item->name, 0, 1333)];
         }
         $DB->insert_records(self::TABLE_ITEM, $rows);
+    }
+
+    /**
+     * How well a question tells strong from weak learners: the point biserial correlation between answering it right
+     * and the attempt's score, from -1 to 1. Null when too few answered it, or when everyone (or nobody) got it right
+     * or every attempt scored the same.
+     *
+     * @param int $n Answers.
+     * @param int $right Answers fully right.
+     * @param float $scoresum Sum of the attempts' scores.
+     * @param float $rightscoresum Sum of the scores of the attempts that got it right.
+     * @param float $scoresquares Sum of the squared scores.
+     * @return float|null
+     */
+    public static function discrimination(int $n, int $right, float $scoresum, float $rightscoresum, float $scoresquares): ?float {
+        if ($n < self::MIN_JUDGED) {
+            return null;
+        }
+        $variancex = $n * $right - $right * $right;
+        $variancey = $n * $scoresquares - $scoresum * $scoresum;
+        if ($variancex <= 0 || $variancey <= 1e-9) {
+            return null;
+        }
+        $r = ($n * $rightscoresum - $right * $scoresum) / sqrt($variancex * $variancey);
+        return max(-1.0, min(1.0, $r));
     }
 
     /**
