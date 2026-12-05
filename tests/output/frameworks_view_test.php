@@ -77,7 +77,7 @@ final class frameworks_view_test extends \advanced_testcase {
     }
 
     /**
-     * One tab per chosen framework; Not met first; outside controls apart; evidence links to the Security view.
+     * One tab per chosen framework; Not met first; controls outside Moodle left out; evidence links to the Security view.
      */
     public function test_view(): void {
         setup::save_frameworks(['nistcsf2', 'gdpr']);
@@ -106,7 +106,10 @@ final class frameworks_view_test extends \advanced_testcase {
         $this->assertSame('met', $statuses['PR.PS-04']);
         $this->assertSame('notchecked', $statuses['PR.DS-11'], 'Backup check is off');
         $this->assertSame('partly', $data['rows'][0]['status'], 'Worst status first (nothing is Not met here)');
-        $this->assertSame(90, $data['outsidecount']);
+        $this->assertCount(16, $data['rows'], 'The 16 Moodle controls; the 90 outside Moodle are left out');
+        $this->assertArrayNotHasKey('GV.OC-01', $statuses);
+        $this->assertStringNotContainsString('outside', $data['summary']);
+        $this->assertNotContains('outside', array_column($data['bar'], 'key'));
         $this->assertStringContainsString('1 met', $data['summary']);
         $this->assertStringContainsString('not checked yet', $data['summary']);
 

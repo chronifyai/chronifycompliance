@@ -1,0 +1,175 @@
+{
+ "board": "RepGrades",
+ "tag": "ASSESSMENT",
+ "name": "Grades",
+ "headline": "Final grades average 74% across 86 graded courses",
+ "description": "The spread of final grades in each course, and courses that grade much higher or lower than the rest.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Grade",
+   "value": "Course total"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Average final grade",
+   "value": "74%",
+   "sub": "&#9650; UP 2 POINTS",
+   "tone": "info"
+  },
+  {
+   "label": "Pass rate",
+   "value": "88%",
+   "sub": "GRADE TO PASS MET",
+   "tone": "info"
+  },
+  {
+   "label": "Grading much higher",
+   "value": "6",
+   "sub": "COURSES AVERAGING OVER 92%",
+   "tone": "warn"
+  },
+  {
+   "label": "Grading much lower",
+   "value": "4",
+   "sub": "COURSES AVERAGING UNDER 55%",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Spread of final grades",
+     "sub": "Learners by final grade, every graded course",
+     "note": "1,660 learners are below the grade to pass",
+     "chart": {
+      "type": "columns",
+      "height": 200,
+      "cols": [
+       [
+        "0-9",
+        120,
+        "pale"
+       ],
+       [
+        "10-19",
+        180,
+        "pale"
+       ],
+       [
+        "20-29",
+        260,
+        "pale"
+       ],
+       [
+        "30-39",
+        410,
+        "pale"
+       ],
+       [
+        "40-49",
+        690,
+        "pale"
+       ],
+       [
+        "50-59",
+        1240,
+        "ink"
+       ],
+       [
+        "60-69",
+        1980,
+        "ink"
+       ],
+       [
+        "70-79",
+        2610,
+        "ink"
+       ],
+       [
+        "80-89",
+        2140,
+        "ink"
+       ],
+       [
+        "90-100",
+        1320,
+        "accent"
+       ]
+      ],
+      "marker": [
+       50,
+       "PASS 50%"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Graded ",
+   "Average ",
+   "Median ",
+   "Pass rate ",
+   "Compared"
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "412",
+    "94%",
+    "96%",
+    "100%",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">MUCH HIGHER</span>"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Compliance",
+    "1,204",
+    "81%",
+    "83%",
+    "97%",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#4A4F57\">USUAL</span>"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "186",
+    "72%",
+    "74%",
+    "89%",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#4A4F57\">USUAL</span>"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Compliance",
+    "2,310",
+    "68%",
+    "70%",
+    "84%",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#4A4F57\">USUAL</span>"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Statistics refresher</a>",
+    "Skills",
+    "96",
+    "49%",
+    "47%",
+    "52%",
+    "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">MUCH LOWER</span>"
+   ]
+  ],
+  "sortcol": 3
+ }
+}

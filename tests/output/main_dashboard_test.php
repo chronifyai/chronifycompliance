@@ -16,7 +16,6 @@
 
 namespace local_chronifycompliance\output;
 
-use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\course_auditor;
 use local_chronifycompliance\check\finding;
 use local_chronifycompliance\local\scan_manager;
@@ -74,7 +73,7 @@ final class main_dashboard_test extends \advanced_testcase {
     }
 
     /**
-     * With demo courses checked: score card, a tile per pack, top actions by points, breakdown and trend.
+     * With demo courses checked: score card, a panel per section, top actions by points and trend.
      */
     public function test_filled_dashboard(): void {
         global $DB;
@@ -92,21 +91,27 @@ final class main_dashboard_test extends \advanced_testcase {
         $this->assertSame($score->overall, $data['score']['value']);
         $this->assertNull($data['score']['change'], 'No snapshot from last week');
 
-        $this->assertSame(base_check::get_packs(), array_column($data['packs'], 'pack'));
-        $tiles = array_column($data['packs'], null, 'pack');
-        $this->assertTrue($tiles[base_check::PACK_SECURITY]['hasscore'], 'Moodle security checks score the Security pack');
-        $this->assertSame('critical', $tiles[base_check::PACK_COMPLETION]['severity']);
-        $this->assertNotNull($tiles[base_check::PACK_COMPLETION]['url']);
+        // The Overview leads to the sections: no pack tiles or buttons of its own, a panel per section.
+        $this->assertSame([], $data['packs']);
+        $this->assertSame([], $data['fixallcriticals']);
+        $this->assertSame(['completion', 'security', 'reports', 'data'], array_column($data['overview']['panels'], 'key'));
+        $panels = array_column($data['overview']['panels'], null, 'key');
+        $critical = \local_chronifycompliance\local\dashboard_data::get_summary()['critical'];
+        $this->assertSame(
+            get_string('completion:headline:critical', 'local_chronifycompliance', $critical),
+            $panels['completion']['title']
+        );
+        $this->assertTrue($panels['completion']['rows'][0]['critical']);
 
         $this->assertNotEmpty($data['actions']);
-        $this->assertLessThanOrEqual(main_dashboard::ACTIONS, count($data['actions']));
+        $this->assertLessThanOrEqual(main_dashboard::OVERVIEW_ACTIONS, count($data['actions']));
         $points = health_score::site_breakdown();
         $this->assertSame(array_key_first($points), $data['actions'][0]['checkid'], 'Largest gain first');
         $this->assertSame('critical', $data['actions'][0]['severity']);
         foreach ($data['actions'] as $action) {
             $this->assertTrue($action['hasmain']);
+            $this->assertNotNull($action['tag'], 'Each problem names its section');
         }
-        $this->assertNotEmpty($data['breakdown']);
         $this->assertFalse($data['trend']['haschart']);
 
         // A fixable problem in one course gets Preview fix; others link to the course or the course list.
@@ -127,7 +132,7 @@ final class main_dashboard_test extends \advanced_testcase {
 
         $html = $output->render(new main_dashboard());
         $this->assertStringContainsString('data-region="top-actions"', $html);
-        $this->assertStringContainsString('data-region="invitation"', $html);
+        $this->assertStringContainsString('data-region="overview-panels"', $html);
         $this->assertStringNotContainsString('[[', $html);
     }
 

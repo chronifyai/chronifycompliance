@@ -50,6 +50,24 @@ class completionrates extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 0, 'bad' => 'down'];
+    }
+
+    /**
      * Filled by the activity dataset (completions).
      *
      * @return string
@@ -150,9 +168,24 @@ class completionrates extends base_report {
                     'field' => "(SELECT COUNT(1) FROM {$compl} c WHERE c.courseid = {alias}.id AND c.timecompleted >= {$from})"],
                 ['name' => 'completions', 'title' => $title('completions'), 'type' => self::INT, 'field' => $completed],
                 ['name' => 'rate', 'title' => $title('rate'), 'type' => self::PERCENT,
-                    'field' => "CASE WHEN {$enrolled} > 0 THEN 100 * {$completed} / {$enrolled} ELSE NULL END"],
+                    'field' => "CASE WHEN {$enrolled} > 0 THEN 100.0 * {$completed} / {$enrolled} ELSE NULL END"],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'right' => true,
+                    'field' => self::usual_sql('mediancompleted'),
+                    'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''],
             ],
             'sort' => ['completionsperiod', SORT_DESC],
         ];
+    }
+
+    /**
+     * A usual time of the course, from the usertime dataset.
+     *
+     * @param string $column mediancompleted or medianstopped.
+     * @return string
+     */
+    public static function usual_sql(string $column): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "(SELECT uc.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE_COURSE . "} uc
+                  WHERE uc.pass = {$pass} AND uc.courseid = {alias}.id)";
     }
 }

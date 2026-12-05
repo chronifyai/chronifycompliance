@@ -3,13 +3,18 @@
     "id": "nistcsf2",
     "name": "NIST CSF 2.0",
     "version": "2.0",
-    "revision": "2",
+    "revision": "3",
     "source": "https://www.nist.gov/cyberframework",
-    "scope": "Moodle controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are marked Outside Moodle and need your own evidence.",
-    "review": {
-        "reviewer": "",
-        "date": "",
-        "note": "Drafted from the CSF 2.0 Core (NIST CSWP 29, February 2024). Awaiting sign off."
+    "scope": "Moodle™ controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are outside Moodle™, are not listed here and need your own evidence.",
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "changes": {
+        "3": [
+            "PR.AA-05",
+            "PR.DS-11"
+        ]
     },
     "groups": [
         {
@@ -106,223 +111,223 @@
             "id": "GV.OC-01",
             "group": "GV.OC",
             "title": "The organizational mission is understood and informs cybersecurity risk management",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OC-02",
             "group": "GV.OC",
             "title": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OC-03",
             "group": "GV.OC",
             "title": "Legal, regulatory, and contractual requirements regarding cybersecurity, including privacy and civil liberties obligations, are understood and managed",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OC-04",
             "group": "GV.OC",
             "title": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OC-05",
             "group": "GV.OC",
             "title": "Outcomes, capabilities, and services that the organization depends on are understood and communicated",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-01",
             "group": "GV.RM",
             "title": "Risk management objectives are established and agreed to by organizational stakeholders",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-02",
             "group": "GV.RM",
             "title": "Risk appetite and risk tolerance statements are established, communicated, and maintained",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-03",
             "group": "GV.RM",
             "title": "Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-04",
             "group": "GV.RM",
             "title": "Strategic direction that describes appropriate risk response options is established and communicated",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-05",
             "group": "GV.RM",
             "title": "Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-06",
             "group": "GV.RM",
             "title": "A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RM-07",
             "group": "GV.RM",
             "title": "Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RR-01",
             "group": "GV.RR",
             "title": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RR-02",
             "group": "GV.RR",
             "title": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RR-03",
             "group": "GV.RR",
             "title": "Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.RR-04",
             "group": "GV.RR",
             "title": "Cybersecurity is included in human resources practices",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.PO-01",
             "group": "GV.PO",
             "title": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.PO-02",
             "group": "GV.PO",
             "title": "Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OV-01",
             "group": "GV.OV",
             "title": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OV-02",
             "group": "GV.OV",
             "title": "The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.OV-03",
             "group": "GV.OV",
             "title": "Organizational cybersecurity risk management performance is measured and reviewed for adjustments needed",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-01",
             "group": "GV.SC",
             "title": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-02",
             "group": "GV.SC",
             "title": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-03",
             "group": "GV.SC",
             "title": "Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-04",
             "group": "GV.SC",
             "title": "Suppliers are known and prioritized by criticality",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-05",
             "group": "GV.SC",
             "title": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-06",
             "group": "GV.SC",
             "title": "Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-07",
             "group": "GV.SC",
             "title": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-08",
             "group": "GV.SC",
             "title": "Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-09",
             "group": "GV.SC",
             "title": "Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "GV.SC-10",
             "group": "GV.SC",
             "title": "Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
-            "outside": "Governance is set by the organization's leadership and policies, not in Moodle settings."
+            "outside": "Governance is set by the organization's leadership and policies, not in Moodle™ settings."
         },
         {
             "id": "ID.AM-01",
             "group": "ID.AM",
             "title": "Inventories of hardware managed by the organization are maintained",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-02",
             "group": "ID.AM",
             "title": "Inventories of software, services, and systems managed by the organization are maintained",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-03",
             "group": "ID.AM",
             "title": "Representations of the organization's authorized network communication and internal and external network data flows are maintained",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-04",
             "group": "ID.AM",
             "title": "Inventories of services provided by suppliers are maintained",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-05",
             "group": "ID.AM",
             "title": "Assets are prioritized based on classification, criticality, resources, and impact on the mission",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-07",
             "group": "ID.AM",
             "title": "Inventories of data and corresponding metadata for designated data types are maintained",
-            "outside": "Inventories and asset priorities are kept by the organization outside Moodle."
+            "outside": "Inventories and asset priorities are kept by the organization outside Moodle™."
         },
         {
             "id": "ID.AM-08",
@@ -334,7 +339,8 @@
                 "availableupdates"
             ],
             "rule": "all",
-            "note": "The Moodle part: PHP and database versions are still supported, plugins are ready for the next upgrade, and updates are applied."
+            "note": "The Moodle™ part: PHP and database versions are still supported, plugins are ready for the next upgrade, and updates are applied.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "ID.RA-01",
@@ -346,85 +352,86 @@
                 "coresecurity"
             ],
             "rule": "all",
-            "note": "Known Moodle security issues for the installed version, available updates, and Moodle's own security checks. Hosting, network and other systems need their own scans."
+            "note": "Known Moodle™ security issues for the installed version, available updates, and Moodle™'s own security checks. Hosting, network and other systems need their own scans.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "ID.RA-02",
             "group": "ID.RA",
             "title": "Cyber threat intelligence is received from information sharing forums and sources",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-03",
             "group": "ID.RA",
             "title": "Internal and external threats to the organization are identified and recorded",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-04",
             "group": "ID.RA",
             "title": "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-05",
             "group": "ID.RA",
             "title": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-06",
             "group": "ID.RA",
             "title": "Risk responses are chosen, prioritized, planned, tracked, and communicated",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-07",
             "group": "ID.RA",
             "title": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-08",
             "group": "ID.RA",
             "title": "Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-09",
             "group": "ID.RA",
             "title": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.RA-10",
             "group": "ID.RA",
             "title": "Critical suppliers are assessed prior to acquisition",
-            "outside": "Threat and risk analysis is done by the organization outside Moodle."
+            "outside": "Threat and risk analysis is done by the organization outside Moodle™."
         },
         {
             "id": "ID.IM-01",
             "group": "ID.IM",
             "title": "Improvements are identified from evaluations",
-            "outside": "Improvement processes are run by the organization outside Moodle."
+            "outside": "Improvement processes are run by the organization outside Moodle™."
         },
         {
             "id": "ID.IM-02",
             "group": "ID.IM",
             "title": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
-            "outside": "Improvement processes are run by the organization outside Moodle."
+            "outside": "Improvement processes are run by the organization outside Moodle™."
         },
         {
             "id": "ID.IM-03",
             "group": "ID.IM",
             "title": "Improvements are identified from execution of operational processes, procedures, and activities",
-            "outside": "Improvement processes are run by the organization outside Moodle."
+            "outside": "Improvement processes are run by the organization outside Moodle™."
         },
         {
             "id": "ID.IM-04",
             "group": "ID.IM",
             "title": "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
-            "outside": "Improvement processes are run by the organization outside Moodle."
+            "outside": "Improvement processes are run by the organization outside Moodle™."
         },
         {
             "id": "PR.AA-01",
@@ -436,7 +443,8 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Administrator accounts nobody uses, web service tokens with too much access or no expiry, and open self registration."
+            "note": "Administrator accounts nobody uses, web service tokens with too much access or no expiry, and open self registration.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-02",
@@ -446,7 +454,8 @@
                 "selfregistration"
             ],
             "rule": "all",
-            "note": "Self registration without email domains or reCAPTCHA lets anyone create an account. How identities are proofed elsewhere needs your own evidence."
+            "note": "Self registration without email domains or reCAPTCHA lets anyone create an account. How identities are proofed elsewhere needs your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-03",
@@ -459,7 +468,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest sign in, and session timeout."
+            "note": "Password policy and lockout, multi-factor authentication for administrators, automatic guest log in, and session timeout.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-04",
@@ -469,7 +479,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Session cookies are protected (HttpOnly). Single sign on providers need their own evidence."
+            "note": "Session cookies are protected (HttpOnly). Single sign on providers need their own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-05",
@@ -477,30 +488,32 @@
             "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
             "checks": [
                 "riskyroles",
+                "personaldata",
                 "guestaccess",
                 "webservices",
                 "wstokens"
             ],
             "rule": "all",
-            "note": "Risky capabilities given to everyone, guest access to courses, web services on without need, and over privileged tokens. Reviewing who has which role stays with you."
+            "note": "Risky capabilities given to everyone, guest access to courses, web services on without need, and over privileged tokens. Reviewing who has which role stays with you.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.AA-06",
             "group": "PR.AA",
             "title": "Physical access to assets is managed, monitored, and enforced commensurate with risk",
-            "outside": "Physical access to servers is managed by whoever hosts Moodle."
+            "outside": "Physical access to servers is managed by whoever hosts Moodle™."
         },
         {
             "id": "PR.AT-01",
             "group": "PR.AT",
             "title": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
-            "outside": "Awareness and training programs are organizational. Moodle can deliver the training, but the plugin cannot judge the program."
+            "outside": "Awareness and training programs are organizational. Moodle™ can deliver the training, but the plugin cannot judge the program."
         },
         {
             "id": "PR.AT-02",
             "group": "PR.AT",
             "title": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind",
-            "outside": "Awareness and training programs are organizational. Moodle can deliver the training, but the plugin cannot judge the program."
+            "outside": "Awareness and training programs are organizational. Moodle™ can deliver the training, but the plugin cannot judge the program."
         },
         {
             "id": "PR.DS-01",
@@ -510,7 +523,8 @@
                 "exposedfiles"
             ],
             "rule": "all",
-            "note": "The data folder is outside the web folder and no copies of config.php can be downloaded. Disk and database encryption are set up on the server."
+            "note": "The data folder is outside the web folder and no copies of config.php can be downloaded. Disk and database encryption are set up on the server.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-02",
@@ -521,7 +535,8 @@
                 "sessioncookies"
             ],
             "rule": "all",
-            "note": "Moodle's own security checks (including HTTPS related settings) and session cookie settings. TLS on the server needs its own evidence."
+            "note": "Moodle™'s own security checks (including HTTPS related settings) and session cookie settings. TLS on the server needs its own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-10",
@@ -531,7 +546,8 @@
                 "debugdisplay"
             ],
             "rule": "all",
-            "note": "Debug messages, which can show paths and data, are not shown to users."
+            "note": "Debug messages, which can show paths and data, are not shown to users.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.DS-11",
@@ -541,7 +557,8 @@
                 "backupstatus"
             ],
             "rule": "all",
-            "note": "Automated course backups run and succeed. Testing restores, and backups of the server, database and data folder, need your own evidence."
+            "note": "Moodle™ automated course backups are on and the last runs succeeded. While they are off this is Not met, even if you back up another way: then the server, database and data folder backups, and restore tests, are your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-01",
@@ -554,7 +571,8 @@
                 "webservices"
             ],
             "rule": "all",
-            "note": "Security related settings: Moodle's own security checks, debug display, session cookies and web services."
+            "note": "Security related settings: Moodle™'s own security checks, debug display, session cookies and web services.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-02",
@@ -567,13 +585,14 @@
                 "upgradeready"
             ],
             "rule": "all",
-            "note": "Moodle and plugins are kept up to date and on supported PHP and database versions."
+            "note": "Moodle™ and plugins are kept up to date and on supported PHP and database versions.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-03",
             "group": "PR.PS",
             "title": "Hardware is maintained, replaced, and removed commensurate with risk",
-            "outside": "Hardware is managed by whoever hosts Moodle."
+            "outside": "Hardware is managed by whoever hosts Moodle™."
         },
         {
             "id": "PR.PS-04",
@@ -583,13 +602,14 @@
                 "logging"
             ],
             "rule": "all",
-            "note": "At least one log store is on, so Moodle records events. Sending logs to monitoring is set up outside Moodle."
+            "note": "At least one log store is on, so Moodle™ records events. Sending logs to monitoring is set up outside Moodle™.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "PR.PS-05",
             "group": "PR.PS",
             "title": "Installation and execution of unauthorized software are prevented",
-            "outside": "Software installation on the server is controlled by whoever hosts Moodle."
+            "outside": "Software installation on the server is controlled by whoever hosts Moodle™."
         },
         {
             "id": "PR.PS-06",
@@ -601,7 +621,7 @@
             "id": "PR.IR-01",
             "group": "PR.IR",
             "title": "Networks and environments are protected from unauthorized logical access and usage",
-            "outside": "Networks and firewalls are managed by whoever hosts Moodle."
+            "outside": "Networks and firewalls are managed by whoever hosts Moodle™."
         },
         {
             "id": "PR.IR-02",
@@ -613,7 +633,7 @@
             "id": "PR.IR-03",
             "group": "PR.IR",
             "title": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
-            "outside": "Resilience (redundancy, failover) is designed in the hosting setup."
+            "outside": "Resilience (redundancy, failover) is delogged in the hosting setup."
         },
         {
             "id": "PR.IR-04",
@@ -624,31 +644,32 @@
                 "coreperformance"
             ],
             "rule": "all",
-            "note": "Caching and Moodle's own performance checks. Server sizing and load testing need your own evidence."
+            "note": "Caching and Moodle™'s own performance checks. Server sizing and load testing need your own evidence.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "DE.CM-01",
             "group": "DE.CM",
             "title": "Networks and network services are monitored to find potentially adverse events",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.CM-02",
             "group": "DE.CM",
             "title": "The physical environment is monitored to find potentially adverse events",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.CM-03",
             "group": "DE.CM",
             "title": "Personnel activity and technology usage are monitored to find potentially adverse events",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.CM-06",
             "group": "DE.CM",
             "title": "External service provider activities and services are monitored to find potentially adverse events",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.CM-09",
@@ -660,169 +681,170 @@
                 "coreperformance"
             ],
             "rule": "all",
-            "note": "Cron runs, scheduled tasks do not keep failing, and Moodle's own status checks pass."
+            "note": "Cron runs, scheduled tasks do not keep failing, and Moodle™'s own status checks pass.",
+            "clause": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
         },
         {
             "id": "DE.AE-02",
             "group": "DE.AE",
             "title": "Potentially adverse events are analyzed to better understand associated activities",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.AE-03",
             "group": "DE.AE",
             "title": "Information is correlated from multiple sources",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.AE-04",
             "group": "DE.AE",
             "title": "The estimated impact and scope of adverse events are determined",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.AE-06",
             "group": "DE.AE",
             "title": "Information on adverse events is provided to authorized staff and tools",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.AE-07",
             "group": "DE.AE",
             "title": "Cyber threat intelligence and other contextual information are integrated into the analysis",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "DE.AE-08",
             "group": "DE.AE",
             "title": "Incidents are declared when adverse events meet the defined incident criteria",
-            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle."
+            "outside": "Monitoring and analysis of adverse events is done with tools and staff outside Moodle™."
         },
         {
             "id": "RS.MA-01",
             "group": "RS.MA",
             "title": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MA-02",
             "group": "RS.MA",
             "title": "Incident reports are triaged and validated",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MA-03",
             "group": "RS.MA",
             "title": "Incidents are categorized and prioritized",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MA-04",
             "group": "RS.MA",
             "title": "Incidents are escalated or elevated as needed",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MA-05",
             "group": "RS.MA",
             "title": "The criteria for initiating incident recovery are applied",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.AN-03",
             "group": "RS.AN",
             "title": "Analysis is performed to determine what has taken place during an incident and the root cause of the incident",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.AN-06",
             "group": "RS.AN",
             "title": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.AN-07",
             "group": "RS.AN",
             "title": "Incident data and metadata are collected, and their integrity and provenance are preserved",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.AN-08",
             "group": "RS.AN",
             "title": "An incident's magnitude is estimated and validated",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.CO-02",
             "group": "RS.CO",
             "title": "Internal and external stakeholders are notified of incidents",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.CO-03",
             "group": "RS.CO",
             "title": "Information is shared with designated internal and external stakeholders",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MI-01",
             "group": "RS.MI",
             "title": "Incidents are contained",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RS.MI-02",
             "group": "RS.MI",
             "title": "Incidents are eradicated",
-            "outside": "Incident response is run by the organization outside Moodle."
+            "outside": "Incident response is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-01",
             "group": "RC.RP",
             "title": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-02",
             "group": "RC.RP",
             "title": "Recovery actions are selected, scoped, prioritized, and performed",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-03",
             "group": "RC.RP",
             "title": "The integrity of backups and other restoration assets is verified before using them for restoration",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-04",
             "group": "RC.RP",
             "title": "Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-05",
             "group": "RC.RP",
             "title": "The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.RP-06",
             "group": "RC.RP",
             "title": "The criteria for determining the end of incident recovery are applied, and incident-related documentation is completed",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.CO-03",
             "group": "RC.CO",
             "title": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         },
         {
             "id": "RC.CO-04",
             "group": "RC.CO",
             "title": "Public updates on incident recovery are shared using approved methods and messaging",
-            "outside": "Incident recovery is run by the organization outside Moodle."
+            "outside": "Incident recovery is run by the organization outside Moodle™."
         }
     ]
 }

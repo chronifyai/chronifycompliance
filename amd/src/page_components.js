@@ -76,7 +76,9 @@ export const init = () => {
     }
     document.body.dataset.lccComponents = '1';
     document.addEventListener('click', (e) => {
-        const button = e.target.closest('[data-action="cc-refresh"], [data-action="cc-dismiss-invitation"]');
+        const button = e.target.closest(
+            '[data-action="cc-refresh"], [data-action="cc-dismiss-invitation"]'
+        );
         if (!button) {
             return;
         }

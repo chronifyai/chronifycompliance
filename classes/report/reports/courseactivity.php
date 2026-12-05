@@ -47,6 +47,24 @@ class courseactivity extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_COURSES;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 2, 'bad' => 'up'];
+    }
+
+    /**
      * Filled by the activity dataset.
      *
      * @return string
@@ -65,16 +83,21 @@ class courseactivity extends base_report {
     }
 
     /**
-     * Active users and events per course in the period (course filter applied).
+     * Active users and events per course in the period (course filter applied), read once per request.
      *
      * @param filters $filters
      * @return array Course id => [users, events].
      */
     public static function per_course(filters $filters): array {
         global $DB;
+        static $cache = [];
+        $key = json_encode($filters->to_array());
+        if (isset($cache[$key]) && !PHPUNIT_TEST) {
+            return $cache[$key];
+        }
         [$where, $params] = $filters->course_sql('a.courseid');
         $params += ['from' => $filters->get_from_day(), 'site' => SITEID];
-        return $DB->get_records_sql("SELECT a.courseid, COUNT(DISTINCT a.userid) AS users, SUM(a.events) AS events
+        return $cache[$key] = $DB->get_records_sql("SELECT a.courseid, COUNT(DISTINCT a.userid) AS users, SUM(a.events) AS events
                                        FROM {" . activity::TABLE_ACTDAY . "} a
                                       WHERE a.day >= :from AND a.courseid <> :site AND {$where}
                                    GROUP BY a.courseid", $params);
@@ -151,6 +174,8 @@ class courseactivity extends base_report {
                 ['name' => 'activeusers', 'title' => $title('activeusers'), 'type' => self::INT,
                     'field' => "(SELECT COUNT(DISTINCT a.userid) FROM {$act} a
                                   WHERE a.courseid = {alias}.id AND a.day >= {$from})"],
+                ['name' => 'hours', 'title' => $title('hours'), 'type' => self::INT, 'field' => self::hours_sql($filters),
+                    'format' => fn($v) => $v === null ? '' : self::number(round((int) $v / HOURSECS))],
                 ['name' => 'events', 'title' => $title('events'), 'type' => self::INT,
                     'field' => "(SELECT COALESCE(SUM(a.events), 0) FROM {$act} a
                                   WHERE a.courseid = {alias}.id AND a.day >= {$from})"],
@@ -159,5 +184,21 @@ class courseactivity extends base_report {
             ],
             'sort' => ['activeusers', SORT_DESC],
         ];
+    }
+
+    /**
+     * Active seconds of the course's learners in the period, from the timespent dataset (empty for other periods).
+     *
+     * @param filters $filters
+     * @return string
+     */
+    private static function hours_sql(filters $filters): string {
+        $period = (int) $filters->period;
+        if (!in_array($period, \local_chronifycompliance\data\datasets\timespent::PERIODS, true)) {
+            return 'NULL';
+        }
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('timespent');
+        return "(SELECT ts.seconds FROM {" . \local_chronifycompliance\data\datasets\timespent::TABLE . "} ts
+                  WHERE ts.pass = {$pass} AND ts.courseid = {alias}.id AND ts.period = {$period})";
     }
 }
