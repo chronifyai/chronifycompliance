@@ -18,6 +18,12 @@ namespace local_chronifycompliance\notify;
 
 use local_chronifycompliance\notify\notifications\admin_base;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\critsecurity::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\tasksfailing::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\healthdrop::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\refreshfailed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\weeklydigest::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\monthlysummary::class)]
 /**
  * Tests for the notifications to administrators: what each finds, and that every notification composes its words.
  *
@@ -32,12 +38,6 @@ use local_chronifycompliance\notify\notifications\admin_base;
  * @covers     \local_chronifycompliance\notify\notifications\weeklydigest
  * @covers     \local_chronifycompliance\notify\notifications\monthlysummary
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\critsecurity::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\tasksfailing::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\healthdrop::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\refreshfailed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\weeklydigest::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\monthlysummary::class)]
 final class admin_notifications_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
