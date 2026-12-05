@@ -78,7 +78,8 @@ class plugins extends dataset {
             }
             $key = $row->courseid . '/' . $row->name;
             $c = $counts[$key] ?? ['plugintype' => 'mod', 'plugin' => $row->name, 'courseid' => (int) $row->courseid,
-                'instances' => 0, 'hidden' => 0];
+                'instances' => 0, 'hidden' => 0, 'courses' => 0];
+            $c['courses'] = 1;
             $c['instances']++;
             $c['hidden'] += (int) !$row->visible;
             $counts[$key] = $c;
@@ -99,7 +100,7 @@ class plugins extends dataset {
         $rs = $DB->get_recordset_sql($sql, ['course' => CONTEXT_COURSE]);
         foreach ($rs as $row) {
             $inserts[] = ['pass' => $this->pass, 'plugintype' => 'block', 'plugin' => $row->blockname,
-                'courseid' => (int) $row->courseid, 'instances' => (int) $row->instances, 'hidden' => 0];
+                'courseid' => (int) $row->courseid, 'instances' => (int) $row->instances, 'hidden' => 0, 'courses' => 1];
             if (count($inserts) >= 1000) {
                 $DB->insert_records(self::TABLE, $inserts);
                 $inserts = [];
@@ -109,12 +110,50 @@ class plugins extends dataset {
         if ($inserts) {
             $DB->insert_records(self::TABLE, $inserts);
         }
+        $this->add_site_rows();
         $this->delete_old_passes([self::TABLE]);
         $concat = $DB->sql_concat('plugintype', "'_'", 'plugin');
-        $totals = $DB->get_record_sql("SELECT COUNT(DISTINCT {$concat}) AS pluginsused,
+        $totals = $DB->get_record_sql(
+            "SELECT COUNT(DISTINCT {$concat}) AS pluginsused,
                                                COALESCE(SUM(instances), 0) AS instances
-                                          FROM {" . self::TABLE . "} WHERE pass = :pass", ['pass' => $this->pass]);
+                                          FROM {" . self::TABLE . "} WHERE pass = :pass AND courseid > 0",
+            ['pass' => $this->pass]
+        );
         $this->set_totals(self::day_of(), (array) $totals);
+    }
+
+    /**
+     * One site row (course 0) per installed activity module and block: courses using it, instances and hidden
+     * activities, so plugins nobody uses show with zeros.
+     */
+    private function add_site_rows(): void {
+        global $DB;
+        $sql = "SELECT plugintype, plugin, COUNT(1) AS courses, SUM(instances) AS instances, SUM(hidden) AS hidden
+                  FROM {" . self::TABLE . "}
+                 WHERE pass = :pass AND courseid > 0
+              GROUP BY plugintype, plugin";
+        $used = [];
+        $rs = $DB->get_recordset_sql($sql, ['pass' => $this->pass]);
+        foreach ($rs as $row) {
+            $used[$row->plugintype . '_' . $row->plugin] = $row;
+        }
+        $rs->close();
+        $inserts = [];
+        foreach (['mod', 'block'] as $type) {
+            foreach (array_keys(\core_component::get_plugin_list($type)) as $name) {
+                $row = $used[$type . '_' . $name] ?? null;
+                unset($used[$type . '_' . $name]);
+                $inserts[] = ['pass' => $this->pass, 'plugintype' => $type, 'plugin' => $name, 'courseid' => 0,
+                    'instances' => (int) ($row->instances ?? 0), 'hidden' => (int) ($row->hidden ?? 0),
+                    'courses' => (int) ($row->courses ?? 0)];
+            }
+        }
+        // Plugins with instances whose code is gone.
+        foreach ($used as $row) {
+            $inserts[] = ['pass' => $this->pass, 'plugintype' => $row->plugintype, 'plugin' => $row->plugin, 'courseid' => 0,
+                'instances' => (int) $row->instances, 'hidden' => (int) $row->hidden, 'courses' => (int) $row->courses];
+        }
+        $DB->insert_records(self::TABLE, $inserts);
     }
 
     /**
@@ -133,5 +172,15 @@ class plugins extends dataset {
     public function delete_course(int $courseid): void {
         global $DB;
         $DB->delete_records(self::TABLE, ['courseid' => $courseid]);
+    }
+
+    /**
+     * Highest key in the source.
+     *
+     * @return int|null
+     */
+    public function get_max_key(): ?int {
+        global $DB;
+        return (int) $DB->get_field_sql('SELECT MAX(id) FROM {course_modules}');
     }
 }

@@ -1,0 +1,171 @@
+{
+ "board": "RepBadges",
+ "tag": "LEARNERS",
+ "name": "Badges",
+ "headline": "1,940 badges earned in the last 90 days",
+ "description": "Which badges are earned, how often, and which are never earned.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Badge type",
+   "value": "Site and course badges"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Badges earned",
+   "value": "1,940",
+   "sub": "&#9650; UP 12%",
+   "tone": "ok"
+  },
+  {
+   "label": "People with a badge",
+   "value": "1,212",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Badges available",
+   "value": "32",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Never earned",
+   "value": "7",
+   "sub": "CHECK THEIR CRITERIA",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Most earned",
+     "sub": "Badges earned in the period",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Compliance champion",
+        610,
+        "610",
+        "accent"
+       ],
+       [
+        "Safeguarding 2026",
+        404,
+        "404",
+        "ink"
+       ],
+       [
+        "First course done",
+        298,
+        "298",
+        "ink"
+       ],
+       [
+        "Excel expert",
+        140,
+        "140",
+        "ink"
+       ],
+       [
+        "Mentor",
+        22,
+        "22",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Earned each week",
+     "sub": "All badges",
+     "note": "",
+     "chart": {
+      "type": "line",
+      "values": [
+       110,
+       130,
+       120,
+       160,
+       150,
+       180,
+       170,
+       140,
+       150,
+       190,
+       170,
+       210,
+       200
+      ],
+      "labels": [
+       "SEP",
+       "OCT",
+       "NOV",
+       "DEC"
+      ],
+      "height": 170
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Badge",
+   "Type",
+   "Earned in period ",
+   "Earned in total ",
+   "Last earned ",
+   "Criteria"
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Compliance champion</a>",
+    "Site",
+    "610",
+    "2,140",
+    "Today",
+    "Complete 3 compliance courses"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Course",
+    "404",
+    "1,180",
+    "Today",
+    "Complete the course"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel expert</a>",
+    "Course",
+    "140",
+    "386",
+    "Yesterday",
+    "Pass the formulas test"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Innovation award</a>",
+    "Site",
+    "0",
+    "0",
+    "Never",
+    "Awarded by a manager"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Peer reviewer</a>",
+    "Course",
+    "0",
+    "0",
+    "Never",
+    "Review 5 assignments"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

@@ -54,6 +54,8 @@ class refresher {
     public const RESULT_LOCKED = 'locked';
     /** @var string The refresh failed. */
     public const RESULT_FAILED = 'failed';
+    /** @var string An administrator cancelled the refresh. */
+    public const RESULT_CANCELLED = 'cancelled';
 
     /** @var int Default number of source rows per batch. */
     public const DEFAULT_BATCH = 50000;
@@ -131,6 +133,8 @@ class refresher {
         $dataset->set_pass((int) $state->timestarted);
         $state->status = self::STATUS_RUNNING;
         self::save_state($state);
+        // A cancel asked for before this refresh started does not stop it.
+        unset_config('cancel_' . $dataset->get_id(), 'local_chronifycompliance');
 
         try {
             while (true) {
@@ -140,6 +144,11 @@ class refresher {
                 }
                 if ($deadline !== null && time() >= $deadline) {
                     self::stop($state, self::STATUS_QUEUED, $outcome, self::RESULT_MORE);
+                    return;
+                }
+                if (self::is_cancel_requested($dataset->get_id())) {
+                    unset_config('cancel_' . $dataset->get_id(), 'local_chronifycompliance');
+                    self::stop($state, self::STATUS_IDLE, $outcome, self::RESULT_CANCELLED);
                     return;
                 }
                 if ($outcome->batches > 0 && scan_manager::is_paused()) {
@@ -343,6 +352,45 @@ class refresher {
     }
 
     /**
+     * Cancel a refresh: drop a Refresh now that waits for cron, stop a refresh that is running after its current
+     * batch, and leave a queued one. Everything already stored stays; the next scheduled refresh goes on from there
+     * (a snapshot starts a new pass).
+     *
+     * @param string $datasetid
+     */
+    public static function cancel(string $datasetid): void {
+        global $DB;
+        foreach (\core\task\manager::get_adhoc_tasks(\local_chronifycompliance\task\refresh_dataset::class) as $task) {
+            $data = $task->get_custom_data();
+            if ($data && ($data->dataset ?? null) === $datasetid && !$task->get_timestarted()) {
+                $DB->delete_records('task_adhoc', ['id' => $task->get_id()]);
+            }
+        }
+        $state = self::get_state($datasetid);
+        if (!$state) {
+            return;
+        }
+        $stale = (int) $state->timemodified < time() - HOURSECS;
+        if ($state->status === self::STATUS_RUNNING && !$stale) {
+            set_config('cancel_' . $datasetid, time(), 'local_chronifycompliance');
+        } else if (in_array($state->status, [self::STATUS_QUEUED, self::STATUS_RUNNING], true)) {
+            // Queued, or a run that died without a word for an hour.
+            $state->status = self::STATUS_IDLE;
+            self::save_state($state);
+        }
+    }
+
+    /**
+     * Whether an administrator asked to stop the running refresh of a dataset.
+     *
+     * @param string $datasetid
+     * @return bool
+     */
+    public static function is_cancel_requested(string $datasetid): bool {
+        return (bool) get_config('local_chronifycompliance', 'cancel_' . $datasetid);
+    }
+
+    /**
      * Whether a Refresh now of a dataset is waiting for cron or running.
      *
      * @param string $datasetid
@@ -356,6 +404,25 @@ class refresher {
             }
         }
         return false;
+    }
+
+    /**
+     * How far the current or first load of a dataset is, 0 to 100, or null when unknown or not loading.
+     *
+     * @param dataset $dataset
+     * @return int|null
+     */
+    public static function get_progress(dataset $dataset): ?int {
+        $state = self::get_state($dataset->get_id());
+        $max = $dataset->get_max_key();
+        if (!$state || $max === null || !in_array($state->status, [self::STATUS_QUEUED, self::STATUS_RUNNING], true)) {
+            return null;
+        }
+        $start = $dataset->is_snapshot() ? 0 : min($dataset->get_start(), (int) $state->highwater);
+        if ($max <= $start) {
+            return 100;
+        }
+        return (int) max(0, min(100, floor(((int) $state->highwater - $start) * 100 / ($max - $start))));
     }
 
     /**

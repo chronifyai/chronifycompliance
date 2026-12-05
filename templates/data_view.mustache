@@ -1,0 +1,131 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/data_view
+
+    Data processing: datasets with their state and actions, Refresh all now, Pause all, refresh settings.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "canmanage": true, "paused": false,
+        "next": "Next scheduled refresh: 1:00 AM tomorrow (refresh window 1-5).",
+        "datasets": [{"id": "activity", "name": "Activity", "last": "2:14 AM today", "rows": "48,200", "runtime": "3 mins",
+            "status": "ok", "statuslabel": "OK", "pillclass": "lcd-pill lcd-pill-ok", "hasprogress": false, "progress": 0,
+            "error": "", "cancancel": false, "canrefresh": true}],
+        "settings": [{"text": "Refresh window: 1-5"}], "settingsurl": "#",
+        "headline": "5 of 6 datasets are current.", "kicker": "6 datasets", "nextin": "1:00 AM tomorrow",
+        "hours": [{"in": true, "label": "00", "now": false}], "nowlabel": "Now 17:30", "windowlabel": "Window 1-5"
+    }
+}}
+<div class="local-chronifycompliance-data" data-region="data-view">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:data, local_chronifycompliance{{/str}} · {{kicker}}</div>
+            <h1 class="lcc-h1">{{headline}}</h1>
+        </div>
+        {{#canmanage}}
+            <form method="post" action="{{actionurl}}" class="lcc-head-actions">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                {{^paused}}<button type="submit" name="action" value="pause" class="btn btn-secondary">{{#str}}data:pause, local_chronifycompliance{{/str}}</button>{{/paused}}
+                <button type="submit" name="action" value="refreshall" class="btn btn-lime">{{#str}}data:refreshall, local_chronifycompliance{{/str}}</button>
+            </form>
+        {{/canmanage}}
+    </header>
+    {{#paused}}
+        <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between m-0" data-region="data-paused">
+            <span>{{#str}}data:paused, local_chronifycompliance{{/str}}</span>
+            {{#canmanage}}
+                <form method="post" action="{{actionurl}}" class="mb-0">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <button type="submit" name="action" value="resume" class="btn btn-secondary btn-sm">{{#str}}data:resume, local_chronifycompliance{{/str}}</button>
+                </form>
+            {{/canmanage}}
+        </div>
+    {{/paused}}
+    <div class="lcc-summary">
+        {{#nextin}}
+            <div class="lcc-next">
+                <span class="lcc-kicker mb-0">{{#str}}data:nextrefresh, local_chronifycompliance{{/str}}</span>
+                <span class="lcc-next-value">{{nextin}}</span>
+            </div>
+        {{/nextin}}
+        <div class="lcc-day" role="img" aria-label="{{next}}">
+            <span class="lcc-day-label lcc-mono lcc-day-window" aria-hidden="true">{{windowlabel}}</span>
+            <span class="lcc-day-hours" aria-hidden="true">
+                {{#hours}}<i class="{{#in}}is-in{{/in}}{{#now}} is-now{{/now}}"></i>{{/hours}}
+            </span>
+            <span class="lcc-day-axis lcc-mono" aria-hidden="true">{{#hours}}<span{{#now}} class="is-now"{{/now}}>{{label}}{{#now}}<b>{{nowlabel}}</b>{{/now}}</span>{{/hours}}</span>
+        </div>
+    </div>
+    <div class="lcc-body">
+    <div class="table-responsive mb-3">
+        <table class="table align-middle" data-region="datasets">
+            <caption class="lcd-visually-hidden">{{#str}}data:datasets, local_chronifycompliance{{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}data:col:dataset, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}data:col:last, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}data:col:rows, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}data:col:runtime, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}data:col:status, local_chronifycompliance{{/str}}</th>
+                    <th scope="col"><span class="lcd-visually-hidden">{{#str}}data:col:actions, local_chronifycompliance{{/str}}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#datasets}}
+                    <tr data-dataset="{{id}}" data-status="{{status}}">
+                        <th scope="row">{{name}}</th>
+                        <td class="small">{{last}}</td>
+                        <td class="small">{{rows}}</td>
+                        <td class="small">{{runtime}}</td>
+                        <td class="small">
+                            <span class="{{pillclass}} text-nowrap">{{statuslabel}}</span>
+                            {{#hasprogress}}
+                                <div class="progress mt-1" style="height: .5rem" role="progressbar" aria-label="{{statuslabel}}" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar" style="width: {{progress}}%"></div>
+                                </div>
+                                <span class="text-muted">{{#str}}data:progress, local_chronifycompliance, {{progress}}{{/str}}</span>
+                            {{/hasprogress}}
+                            {{#error}}<div class="text-danger">{{error}}</div>{{/error}}
+                        </td>
+                        <td class="small text-end">
+                            {{#canmanage}}
+                                <form method="post" action="{{actionurl}}" class="mb-0">
+                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                    <input type="hidden" name="dataset" value="{{id}}">
+                                    {{#canrefresh}}<button type="submit" name="action" value="refresh" class="btn btn-secondary btn-sm">{{#str}}data:refresh, local_chronifycompliance{{/str}}</button>{{/canrefresh}}
+                                    {{#cancancel}}<button type="submit" name="action" value="cancel" class="btn btn-secondary btn-sm">{{#str}}cancel, core{{/str}}</button>{{/cancancel}}
+                                </form>
+                            {{/canmanage}}
+                        </td>
+                    </tr>
+                {{/datasets}}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" data-region="refresh-settings">
+        <div class="card-body">
+            <h3 class="h6">{{#str}}data:settings, local_chronifycompliance{{/str}}</h3>
+            <ul class="small mb-2">
+                {{#settings}}<li>{{text}}</li>{{/settings}}
+            </ul>
+            <a class="small" href="{{settingsurl}}">{{#str}}data:editsettings, local_chronifycompliance{{/str}}</a>
+        </div>
+    </div>
+    </div>
+</div>

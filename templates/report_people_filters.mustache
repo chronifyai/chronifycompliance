@@ -1,0 +1,169 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/report_people_filters
+
+    Filter bar of the reports about people (Course progress, User access): search, show by course or category,
+    profile fields, status, Run report, and the administrator's templates with Save as template.
+    Nothing applies until Run report is pressed (or a template is chosen).
+
+    Example context (json):
+    {
+        "actionurl": "#", "reportid": "courseprogress", "period": 30, "search": "", "bycourse": true,
+        "showcourses": true, "courses": [{"value": 2, "label": "Safeguarding", "selected": true}],
+        "categories": [{"value": 1, "label": "Staff", "selected": false}],
+        "fields": [{"key": "city", "label": "City", "removeurl": "#",
+            "options": [{"value": "Berlin", "label": "Berlin", "selected": true}]}],
+        "hasfields": true, "canadd": true,
+        "fieldgroups": [{"label": "Standard fields", "fields": [{"key": "country", "label": "Country"}]}],
+        "hasstatus": false, "statuses": [],
+        "hastemplates": true, "templates": [{"id": 1, "name": "Berlin", "url": "#", "active": true}],
+        "summary": [{"label": "City", "value": "Berlin"}], "filtersjson": "{}", "sesskey": "x"
+    }
+}}
+<section class="lcc-pfilters" aria-label="{{#str}}filters:label, local_chronifycompliance{{/str}}" data-region="people-filters">
+    <form method="get" action="{{actionurl}}" class="lcc-pfilters-form" id="lcc-report-form">
+        <input type="hidden" name="report" value="{{reportid}}">
+        <input type="hidden" name="period" value="{{period}}">
+        <div class="lcc-pfilters-row">
+            {{#showcourses}}
+            <fieldset class="lcc-pfilters-showby">
+                <legend class="lcc-filter-label">{{#str}}filters:showby, local_chronifycompliance{{/str}}</legend>
+                <div class="lcc-seg lcc-seg-radio">
+                    <input type="radio" class="lcc-seg-input" name="showby" value="course" id="lcc-showby-course" {{#bycourse}}checked{{/bycourse}}>
+                    <label class="lcc-seg-item" for="lcc-showby-course">{{#str}}filters:showby:course, local_chronifycompliance{{/str}}</label>
+                    <input type="radio" class="lcc-seg-input" name="showby" value="category" id="lcc-showby-category" {{^bycourse}}checked{{/bycourse}}>
+                    <label class="lcc-seg-item" for="lcc-showby-category">{{#str}}filters:showby:category, local_chronifycompliance{{/str}}</label>
+                </div>
+            </fieldset>
+            {{/showcourses}}
+            <div class="lcc-pfilters-search">
+                <label class="lcc-filter-label" for="lcc-filter-search">{{#str}}filters:search, local_chronifycompliance{{/str}}</label>
+                <input type="search" class="form-control" name="search" id="lcc-filter-search" value="{{search}}"
+                    placeholder="{{#str}}filters:search:placeholder, local_chronifycompliance{{/str}}">
+            </div>
+            {{#showcourses}}
+            <div class="lcc-pfilters-list" data-region="courses-list" {{^bycourse}}hidden{{/bycourse}}>
+                <label class="lcc-filter-label" for="lcc-filter-courses">{{#str}}filters:courses, local_chronifycompliance{{/str}}</label>
+                <select class="form-select custom-select" name="courses[]" id="lcc-filter-courses" multiple size="4" data-lcc-autocomplete="1"
+                    data-placeholder="{{#str}}filters:allcourses, local_chronifycompliance{{/str}}">
+                    {{#courses}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/courses}}
+                </select>
+            </div>
+            <div class="lcc-pfilters-list" data-region="categories-list" {{#bycourse}}hidden{{/bycourse}}>
+                <label class="lcc-filter-label" for="lcc-filter-categories">{{#str}}filters:categories, local_chronifycompliance{{/str}}</label>
+                <select class="form-select custom-select" name="categories[]" id="lcc-filter-categories" multiple size="4" data-lcc-autocomplete="1"
+                    data-placeholder="{{#str}}filters:allcategories, local_chronifycompliance{{/str}}">
+                    {{#categories}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/categories}}
+                </select>
+            </div>
+            {{/showcourses}}
+            {{#hasstatus}}
+            <div>
+                <label class="lcc-filter-label" for="lcc-filter-status">{{#str}}filters:status, local_chronifycompliance{{/str}}</label>
+                <select class="form-select custom-select" name="status" id="lcc-filter-status">
+                    {{#statuses}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/statuses}}
+                </select>
+            </div>
+            {{/hasstatus}}
+            {{#haspace}}
+            <div>
+                <label class="lcc-filter-label" for="lcc-filter-pace">{{#str}}filters:pace, local_chronifycompliance{{/str}}</label>
+                <select class="form-select custom-select" name="x[pace]" id="lcc-filter-pace">
+                    {{#paces}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/paces}}
+                </select>
+            </div>
+            {{/haspace}}
+            <div class="lcc-pfilters-fields">
+                <span class="lcc-filter-label">{{#str}}filters:fields, local_chronifycompliance{{/str}}</span>
+                {{#fields}}
+                <div class="lcc-pfield" data-region="profile-field" data-key="{{key}}">
+                    <input type="hidden" name="fields[]" value="{{key}}">
+                    <label class="lcc-pfield-label" for="lcc-pf-{{key}}">{{label}}</label>
+                    <select class="form-select custom-select" name="pf_{{key}}[]" id="lcc-pf-{{key}}" multiple size="3" data-lcc-autocomplete="1"
+                        data-placeholder="{{#str}}filters:anyvalue, local_chronifycompliance{{/str}}">
+                        {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
+                    </select>
+                    <a href="{{removeurl}}" class="lcc-pfield-remove">
+                        <span aria-hidden="true">&times;</span>
+                        <span class="visually-hidden sr-only">{{#str}}filters:removefield, local_chronifycompliance, {{label}}{{/str}}</span>
+                    </a>
+                </div>
+                {{/fields}}
+                {{#canadd}}
+                <div class="lcc-pfield-add">
+                    <label class="visually-hidden sr-only" for="lcc-addfield">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</label>
+                    <select class="form-select custom-select" name="addfield" id="lcc-addfield" data-action="lcc-addfield">
+                        <option value="">{{#str}}filters:addfield, local_chronifycompliance{{/str}}</option>
+                        {{#fieldgroups}}
+                        <optgroup label="{{label}}">
+                            {{#fields}}<option value="{{key}}">{{label}}</option>{{/fields}}
+                        </optgroup>
+                        {{/fieldgroups}}
+                    </select>
+                    <button type="submit" class="btn btn-secondary btn-sm" data-region="addfield-button">{{#str}}filters:add, local_chronifycompliance{{/str}}</button>
+                </div>
+                {{/canadd}}
+            </div>
+            <button type="submit" class="btn btn-lime lcc-pfilters-run">{{#str}}filters:run, local_chronifycompliance{{/str}}</button>
+        </div>
+    </form>
+    <div class="lcc-templates" data-region="templates">
+        <span class="lcc-filter-label">{{#str}}templates:mine, local_chronifycompliance{{/str}}</span>
+        {{#templates}}
+        <div class="lcc-template{{#active}} is-active{{/active}}">
+            <a href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{name}}</a>
+            <form method="post" action="{{actionurl}}" class="lcc-template-delete" data-action="lcc-delete-template" data-name="{{name}}">
+                <input type="hidden" name="report" value="{{reportid}}">
+                <input type="hidden" name="action" value="deletetemplate">
+                <input type="hidden" name="template" value="{{id}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <button type="submit" class="btn btn-link">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="visually-hidden sr-only">{{#str}}templates:delete, local_chronifycompliance, {{name}}{{/str}}</span>
+                </button>
+            </form>
+        </div>
+        {{/templates}}
+        {{^hastemplates}}<span class="lcc-templates-none">{{#str}}templates:none, local_chronifycompliance{{/str}}</span>{{/hastemplates}}
+        <details class="lcc-template-save" data-region="save-template">
+            <summary class="btn btn-secondary btn-sm">{{#str}}templates:save, local_chronifycompliance{{/str}}</summary>
+            <form method="post" action="{{actionurl}}" class="lcc-template-form" data-region="save-template-form">
+                <input type="hidden" name="report" value="{{reportid}}">
+                <input type="hidden" name="action" value="savetemplate">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="filtersjson" value="{{filtersjson}}">
+                <label for="lcc-template-name">{{#str}}templates:name, local_chronifycompliance{{/str}}</label>
+                <input type="text" class="form-control" name="name" id="lcc-template-name" maxlength="60" required
+                    aria-describedby="lcc-template-name-help">
+                <p class="lcc-template-help" id="lcc-template-name-help">{{#str}}templates:name_help, local_chronifycompliance{{/str}}</p>
+                <div class="lcc-template-saved">
+                    <div class="lcc-mono">{{#str}}templates:saved, local_chronifycompliance{{/str}}</div>
+                    <dl>
+                        {{#summary}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/summary}}
+                    </dl>
+                </div>
+                <button type="submit" class="btn btn-lime">{{#str}}templates:savebutton, local_chronifycompliance{{/str}}</button>
+            </form>
+        </details>
+    </div>
+</section>
+{{#js}}
+require(['local_chronifycompliance/report_filters'], function(filters) {
+    filters.init();
+});
+{{/js}}

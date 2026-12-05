@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/framework_review
+
+    Mark as reviewed: who checked how the mapping applies to the site. Shown in a drawer, or in the page without
+    JavaScript and after a failed submit.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "x", "frameworkid": "ferpa", "title": "Mark the FERPA mapping as reviewed",
+        "kicker": "Frameworks · FERPA", "name": "Dana Ruiz", "role": "Privacy lead", "note": "", "checked": false,
+        "nameerror": "", "checkerror": "", "mapping": "Mapping prepared by Kanonik from the official text, revision 2, December 2026.",
+        "exportreview": "Reviewed for this site by Dana Ruiz on 4 December 2026, revision 2."
+    }
+}}
+<div class="lcc-drawer-body" data-region="lcc-drawer" data-kicker="{{kicker}}" data-title="{{title}}">
+    <h2 class="lcc-inline-title">{{title}}</h2>
+    <p class="lcc-fh-text">{{#str}}frameworks:review:intro, local_chronifycompliance{{/str}}</p>
+    <ul class="lcc-fh-text lcc-fw-list">
+        <li>{{#str}}frameworks:review:item1, local_chronifycompliance{{/str}}</li>
+        <li>{{#str}}frameworks:review:item2, local_chronifycompliance{{/str}}</li>
+        <li>{{#str}}frameworks:review:item3, local_chronifycompliance{{/str}}</li>
+    </ul>
+    <form id="lcc-fw-review-form" method="post" action="{{actionurl}}" class="lcc-fw-form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="review">
+        <input type="hidden" name="fw" value="{{frameworkid}}">
+        <div class="lcc-fw-grid">
+            <label class="lcc-fw-field">{{#str}}frameworks:review:name, local_chronifycompliance{{/str}}
+                <input type="text" name="name" value="{{name}}" maxlength="255" required{{#nameerror}} aria-invalid="true" aria-describedby="lcc-fw-nameerror"{{/nameerror}}>
+                {{#nameerror}}<span id="lcc-fw-nameerror" class="lcc-fw-error">{{nameerror}}</span>{{/nameerror}}
+            </label>
+            <label class="lcc-fw-field">{{#str}}frameworks:review:role, local_chronifycompliance{{/str}}
+                <input type="text" name="role" value="{{role}}" maxlength="255">
+                <span class="lcc-fw-hint">{{#str}}frameworks:review:optional, local_chronifycompliance{{/str}}</span>
+            </label>
+        </div>
+        <label class="lcc-fw-field">{{#str}}frameworks:review:note, local_chronifycompliance{{/str}}
+            <input type="text" name="note" value="{{note}}">
+            <span class="lcc-fw-hint">{{#str}}frameworks:review:notehelp, local_chronifycompliance{{/str}}</span>
+        </label>
+        <label class="lcc-fw-check">
+            <input type="checkbox" name="checked" value="1"{{#checked}} checked{{/checked}} required{{#checkerror}} aria-invalid="true" aria-describedby="lcc-fw-checkerror"{{/checkerror}}>
+            <span>{{#str}}frameworks:review:check, local_chronifycompliance{{/str}}{{#checkerror}}<span id="lcc-fw-checkerror" class="lcc-fw-error">{{checkerror}}</span>{{/checkerror}}</span>
+        </label>
+    </form>
+    <div class="lcc-fw-preview">
+        <div class="lcc-mono lcc-fw-kicker">{{#str}}frameworks:review:export, local_chronifycompliance{{/str}}</div>
+        <p class="mb-0">{{mapping}}<br>{{exportreview}}</p>
+    </div>
+    <p class="lcc-fh-small">{{#str}}frameworks:review:footer, local_chronifycompliance{{/str}}</p>
+    <div class="lcc-drawer-footer" data-region="lcc-drawer-footer">
+        <button type="submit" form="lcc-fw-review-form" class="btn btn-primary">{{#str}}frameworks:review:mark, local_chronifycompliance{{/str}}</button>
+        <a class="btn btn-link" href="{{actionurl}}" data-action="lcc-drawer-close">{{#str}}cancel{{/str}}</a>
+    </div>
+</div>

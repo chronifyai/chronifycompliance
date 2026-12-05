@@ -84,10 +84,34 @@ class observer {
             fix_log::delete_course($courseid);
             link_store::delete_course($courseid);
             link_scan::delete_course($courseid);
+            $DB->delete_records('local_chronifycompliance_expert', ['courseid' => $courseid]);
             foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
                 $dataset->delete_course($courseid);
             }
             $DB->delete_records('local_chronifycompliance_fixplan', ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\score\health_score::TABLE_COURSE, ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\course\message::TABLE, ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\course\week::TABLE, ['courseid' => $courseid]);
+            \local_chronifycompliance\local\timetrack::delete_course($courseid);
+        });
+    }
+
+    /**
+     * A user was deleted: remove their learner activity from the data layer.
+     *
+     * @param \core\event\user_deleted $event
+     */
+    public static function user_deleted(\core\event\user_deleted $event): void {
+        self::safely(function () use ($event): void {
+            global $DB;
+            $userid = (int) $event->objectid;
+            $DB->delete_records('local_chronifycompliance_actday', ['userid' => $userid]);
+            $DB->delete_records('local_chronifycompliance_compl', ['userid' => $userid]);
+            foreach (\local_chronifycompliance\data\dataset_registry::get_datasets() as $dataset) {
+                $dataset->delete_user($userid);
+            }
+            $DB->delete_records(\local_chronifycompliance\report\template_store::TABLE, ['userid' => $userid]);
+            \local_chronifycompliance\local\timetrack::delete_user($userid);
         });
     }
 }

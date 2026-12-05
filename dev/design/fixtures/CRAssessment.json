@@ -1,0 +1,270 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Fire safety refresher",
+        "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+        "status": {
+            "status": "running",
+            "label": "Running"
+        },
+        "who": [
+            "212 learners",
+            "2 teachers: Tom Becker, Ana Ruiz",
+            "Last edited 28 Nov by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Health and safety"
+            },
+            {
+                "label": "Format",
+                "value": "Self paced"
+            },
+            {
+                "label": "Started",
+                "value": "3 Nov 2026"
+            },
+            {
+                "label": "Due",
+                "value": "31 Jan 2027"
+            },
+            {
+                "label": "Renews",
+                "value": "Every year"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": 9
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": true,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": false,
+                "count": 2
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": false,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": null,
+        "summary": null,
+        "assessment": {
+            "numbers": [
+                {
+                    "label": "Median grade",
+                    "value": "72%",
+                    "sub": "Category 78%",
+                    "tone": "info"
+                },
+                {
+                    "label": "Quiz attempts",
+                    "value": "418",
+                    "sub": "2.1 per learner",
+                    "tone": "info"
+                },
+                {
+                    "label": "Waiting for a grade",
+                    "value": "23",
+                    "sub": "Oldest 9 days",
+                    "tone": "warn"
+                },
+                {
+                    "label": "Late submissions",
+                    "value": "17",
+                    "sub": "8%",
+                    "tone": "info"
+                }
+            ],
+            "numbercount": 4,
+            "grades": {
+                "title": "Course grades",
+                "sub": "144 graded, pass at 70%",
+                "chart": {
+                    "columns": {
+                        "height": 150,
+                        "cols": [
+                            {
+                                "label": "0",
+                                "raw": 2,
+                                "display": "2",
+                                "bar": 7,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "10",
+                                "raw": 4,
+                                "display": "4",
+                                "bar": 13,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "20",
+                                "raw": 6,
+                                "display": "6",
+                                "bar": 20,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "30",
+                                "raw": 9,
+                                "display": "9",
+                                "bar": 30,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "40",
+                                "raw": 14,
+                                "display": "14",
+                                "bar": 46,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "50",
+                                "raw": 22,
+                                "display": "22",
+                                "bar": 73,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "60",
+                                "raw": 31,
+                                "display": "31",
+                                "bar": 103,
+                                "tone": "crit"
+                            },
+                            {
+                                "label": "70",
+                                "raw": 38,
+                                "display": "38",
+                                "bar": 126,
+                                "tone": "ink"
+                            },
+                            {
+                                "label": "80+",
+                                "raw": 18,
+                                "display": "18",
+                                "bar": 60,
+                                "tone": "ink"
+                            }
+                        ],
+                        "marker": {
+                            "left": 77.8,
+                            "text": "PASS 70%"
+                        }
+                    }
+                },
+                "note": "Median 72%. 57 learners are below the pass mark."
+            },
+            "assignments": [
+                {
+                    "name": "Risk assessment upload",
+                    "url": "#",
+                    "due": "14 Nov",
+                    "submitted": 123,
+                    "late": 17,
+                    "waiting": 23,
+                    "oldest": "9 days"
+                }
+            ],
+            "hasassignments": true,
+            "assignmentcount": "1 assignment",
+            "questions": [
+                {
+                    "name": "Q7. Which extinguisher for an electrical fire?",
+                    "quiz": "Module 2 check",
+                    "correct": "12%",
+                    "tells": "No",
+                    "tellstone": "crit",
+                    "suggestion": "Most pick the answer marked wrong. Check the answer key.",
+                    "shade": "crit"
+                },
+                {
+                    "name": "Q3. Where is the assembly point?",
+                    "quiz": "Final quiz",
+                    "correct": "99%",
+                    "tells": "No",
+                    "tellstone": "",
+                    "suggestion": "Everyone gets it right. It may be too easy to tell anything.",
+                    "shade": "warn"
+                },
+                {
+                    "name": "Q9. Order the evacuation steps",
+                    "quiz": "Final quiz",
+                    "correct": "41%",
+                    "tells": "Yes",
+                    "tellstone": "ok",
+                    "suggestion": "Hard but fair: strong learners get it right.",
+                    "shade": ""
+                },
+                {
+                    "name": "Q2. What does PASS stand for?",
+                    "quiz": "Module 2 check",
+                    "correct": "83%",
+                    "tells": "Yes",
+                    "tellstone": "",
+                    "suggestion": "",
+                    "shade": ""
+                }
+            ],
+            "hasquestions": true,
+            "questionsnote": "From 1,622 question attempts. Tells strong from weak compares how learners with high and low quiz scores answered (discrimination index above 0.2). Questions with fewer than 20 attempts are not judged."
+        }
+    }
+}
