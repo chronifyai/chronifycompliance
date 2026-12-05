@@ -104,10 +104,25 @@ final class loader {
             }
         }
         if (
-            isset($data['review']) && (!is_array($data['review'])
-                || array_diff(array_keys($data['review']), ['reviewer', 'date', 'note']))
+            !is_array($data['prepared'] ?? null) || empty($data['prepared']['by']) || empty($data['prepared']['date'])
+            || array_diff(array_keys($data['prepared']), ['by', 'date'])
         ) {
-            $errors[] = 'review may only have reviewer, date and note.';
+            $errors[] = 'prepared needs by and date, and nothing else.';
+        }
+        if (isset($data['changes'])) {
+            $ids = array_column(array_filter($data['controls'] ?? [], 'is_array'), 'id');
+            if (!is_array($data['changes'])) {
+                $errors[] = 'changes must list control ids per revision.';
+            } else {
+                foreach ($data['changes'] as $revision => $changed) {
+                    if (!is_array($changed) || array_diff($changed, $ids)) {
+                        $errors[] = "changes of revision {$revision} must list control ids of this file.";
+                    }
+                }
+            }
+        }
+        if (isset($data['clauseprefix']) && !is_string($data['clauseprefix'])) {
+            $errors[] = 'clauseprefix must be text.';
         }
         $groups = [];
         foreach ($data['groups'] ?? [] as $i => $group) {
@@ -165,7 +180,10 @@ final class loader {
             if (!in_array($c['rule'] ?? control::RULE_ALL, [control::RULE_ALL, control::RULE_ANY], true)) {
                 $errors[] = "{$where}: rule must be all or any.";
             }
-            $extra = array_diff(array_keys($c), ['id', 'group', 'title', 'text', 'checks', 'rule', 'outside', 'note']);
+            $extra = array_diff(array_keys($c), ['id', 'group', 'title', 'text', 'checks', 'rule', 'outside', 'note', 'clause']);
+            if (isset($c['clause']) && !preg_match('#^https://#', (string) $c['clause'])) {
+                $errors[] = "{$where}: clause must be an https link.";
+            }
             if ($extra) {
                 $errors[] = "{$where} has unknown keys: " . implode(', ', $extra) . '.';
             }

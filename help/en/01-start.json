@@ -24,7 +24,7 @@
    "id": "where"
   },
   {
-   "p": "Open Compliance in the top menu of your Moodle™ site, or Site administration, Reports, Chronify.Compliance. The side menu leads to Overview, Completion, Security and Compliance, Reports, Data processing and this Help. Every screen has a Help link at the right of its header that opens the matching section here."
+   "p": "Open Compliance in the top menu of your Moodle™ site, or Site administration, Reports, Chronify.Compliance. The side menu leads to Overview, Completion, Security and Compliance, Reports, Data processing and this Help. Completion, and Security and Compliance, open on their own dashboard; their pages are tabs under the header and sub-items of the side menu. Every screen has a Help link at the right of its header that opens the matching section here."
   },
   {
    "tip": [

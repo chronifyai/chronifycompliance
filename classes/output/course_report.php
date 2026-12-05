@@ -137,6 +137,7 @@ class course_report implements \core\output\named_templatable, \renderable {
             'kicker' => format_string($this->course->shortname, true, ['context' => $context]),
             'completionurl' => (new moodle_url('/local/chronifycompliance/completion.php'))->out(false),
             'courseid' => $courseid,
+            'summaryurl' => course_view::url($courseid)->out(false),
             'tab' => $this->tab,
             'tabs' => $tabs,
             'isproblems' => $this->tab === 'problems',

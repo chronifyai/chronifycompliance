@@ -69,7 +69,8 @@ class designed_table {
         $alias = 'dt';
         $fields = [];
         foreach ($columns as $c) {
-            $fields[] = str_replace('{alias}', $alias, $c['field']) . ' AS ' . $c['name'];
+            // Columns are read under a prefixed alias: some names (drop, last) are reserved words in MySQL.
+            $fields[] = str_replace('{alias}', $alias, $c['field']) . ' AS col_' . $c['name'];
             foreach ($c['extra'] ?? [] as $name => $field) {
                 $fields[] = str_replace('{alias}', $alias, $field) . ' AS ' . $name;
             }
@@ -112,15 +113,16 @@ class designed_table {
         foreach ($records as $record) {
             $cells = [];
             foreach ($columns as $c) {
-                $text = report_row::format($record->{$c['name']}, $c['type'], $record, $c);
+                $value = $record->{'col_' . $c['name']};
+                $text = report_row::format($value, $c['type'], $record, $c);
                 $link = null;
                 if (!empty($c['link']) && !empty($record->{'link_' . $c['name']})) {
-                    $param = [$c['link']['param'] => $record->{'link_' . $c['name']}];
+                    $param = [$c['link']['param'] => $record->{'link_' . $c['name']}] + ($c['link']['params'] ?? []);
                     $link = (new moodle_url($c['link']['url'], $param))->out(false);
                 }
                 $tone = null;
                 if (!empty($c['tones'])) {
-                    $tone = $c['tones'][(string) $record->{$c['name']}] ?? null;
+                    $tone = $c['tones'][(string) $value] ?? null;
                 }
                 $cells[] = ['html' => $text, 'url' => $link, 'tone' => $tone, 'right' => self::is_right($c)];
             }
