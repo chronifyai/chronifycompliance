@@ -21,9 +21,11 @@
 
     Example context (json):
     {
-        "reports": [{"name": "Active users", "active": true, "url": "#"}],
+        "reports": [{"name": "Active users", "active": true, "pinned": false, "url": "#"}],
+        "catalogurl": "#", "tag": "Learners", "pinned": false, "pinlabel": "Pin Active users", "sesskey": "x",
+        "returnto": "report",
         "id": "activeusers", "name": "Active users", "description": "How many people use the site.",
-        "dataage": "", "actionurl": "#", "hascontrols": true, "period": 30,
+        "dataage": "", "actionurl": "#", "hascontrols": true, "people": null, "period": 30,
         "periods": [{"label": "7 days", "active": false, "url": "#"}, {"label": "30 days", "active": true, "url": "#"}],
         "hasfilters": true,
         "filters": [{"name": "category", "label": "Category", "options": [{"value": 0, "label": "All",
@@ -38,12 +40,13 @@
 <div class="local-chronifycompliance-reports" data-region="reports-view" data-report="{{id}}">
     <header class="lcc-head">
         <div class="lcc-head-text">
-            <div class="lcc-kicker">{{#str}}nav:reports, local_chronifycompliance{{/str}} · {{name}}</div>
+            <nav class="lcc-kicker lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}" data-region="catalog-link">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{tag}}</nav>
             <h1 class="lcc-h1">{{#headline}}{{.}}{{/headline}}{{^headline}}{{name}}{{/headline}}</h1>
             <p class="lcc-head-note">{{description}}</p>
             {{{dataage}}}
         </div>
         <div class="lcc-head-actions">
+            {{> local_chronifycompliance/reports_pin }}
             <div class="dropdown" data-region="report-picker">
                 <button class="btn btn-secondary dropdown-toggle" type="button" id="lcc-report-picker"
                     data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -51,7 +54,7 @@
                 </button>
                 <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="lcc-report-picker" data-region="report-list">
                     {{#reports}}
-                        <a class="dropdown-item{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a>
+                        <a class="dropdown-item{{#active}} active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}}>{{#pinned}}<span aria-hidden="true">&#9733; </span>{{/pinned}}{{name}}</a>
                     {{/reports}}
                 </div>
             </div>
@@ -109,10 +112,11 @@
                         {{/hasfilters}}
                     </div>
                 {{/hascontrols}}
+                {{#people}}{{> local_chronifycompliance/report_people_filters }}{{/people}}
 
                 <div class="lcc-figures" data-region="report-headlines">
                     {{#headlines}}
-                        <div class="lcc-figure">
+                        <div class="lcc-figure{{#tone}} lcc-tone-{{tone}}{{/tone}}">
                             <span class="lcc-strip-label">{{label}}</span>
                             <span class="lcc-strip-value">{{value}}</span>
                             {{#change}}<span class="lcc-figure-change lcc-change-{{direction}}">{{change}}</span>{{/change}}

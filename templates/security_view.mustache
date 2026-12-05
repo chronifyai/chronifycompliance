@@ -22,7 +22,7 @@
     Example context (json):
     {
         "checked": "Checked 2:14 AM today.", "canscan": true,
-        "actionurl": "https://example.com/local/chronifycompliance/security.php", "sesskey": "abc", "frameworksurl": "#",
+        "actionurl": "https://example.com/local/chronifycompliance/security.php", "sesskey": "abc", "sectiontabs": "",
         "tiles": [{"group": "critical", "label": "3 critical", "value": 3, "url": "https://example.com/?filter=critical",
             "active": false}],
         "groups": [{"group": "access", "name": "Access and accounts", "counts": "1 critical", "open": true, "findings": []}],
@@ -49,12 +49,7 @@
                 {{/canscan}}
             </form>
         </div>
-        <div class="lcc-head-actions">
-            <ul class="nav nav-tabs" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="{{actionurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{frameworksurl}}">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
-            </ul>
-        </div>
+        {{{sectiontabs}}}
     </header>
 
     <div class="lcc-summary">
