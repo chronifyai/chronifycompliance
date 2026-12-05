@@ -32,6 +32,8 @@ class attendance extends row_dataset {
     public const TABLE_SESSION = 'local_chronifycompliance_attsess';
     /** @var string Marks of learners. */
     public const TABLE = 'local_chronifycompliance_attlog';
+    /** @var string Learners of each course with a mark. */
+    public const TABLE_USER = 'local_chronifycompliance_attuser';
     /** @var int Attendance rate below which a learner shows as low, percent. */
     public const DEFAULT_THRESHOLD = 80;
     /** @var string Kind: present. */
@@ -87,6 +89,7 @@ class attendance extends row_dataset {
         return [
             self::TABLE_SESSION => ['user' => null, 'others' => []],
             self::TABLE => ['user' => 'userid', 'others' => []],
+            self::TABLE_USER => ['user' => 'userid', 'others' => []],
         ];
     }
 
@@ -165,6 +168,7 @@ class attendance extends row_dataset {
         $rs->close();
 
         $marks = [];
+        $users = [];
         $rs = $DB->get_recordset_sql(
             "SELECT l.id, a.course, l.studentid, s.sessdate, st.acronym, st.grade
                FROM {attendance_log} l
@@ -178,9 +182,12 @@ class attendance extends row_dataset {
         foreach ($rs as $r) {
             $marks[] = ['courseid' => (int) $r->course, 'userid' => (int) $r->studentid, 'sessdate' => (int) $r->sessdate,
                 'kind' => self::kind((string) $r->acronym, (float) $r->grade)];
+            $key = $r->course . '-' . $r->studentid;
+            $users[$key] = ['courseid' => (int) $r->course, 'userid' => (int) $r->studentid,
+                'lastsession' => max((int) $r->sessdate, $users[$key]['lastsession'] ?? 0)];
         }
         $rs->close();
-        return [self::TABLE_SESSION => $sessions, self::TABLE => $marks];
+        return [self::TABLE_SESSION => $sessions, self::TABLE => $marks, self::TABLE_USER => array_values($users)];
     }
 
     /**

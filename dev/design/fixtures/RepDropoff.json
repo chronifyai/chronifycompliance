@@ -99,7 +99,8 @@
    "Started ",
    "Finished ",
    "Biggest drop",
-   "Stopped there "
+   "Stopped there ",
+   "Time before stopping "
   ],
   "rows": [
    [
@@ -108,7 +109,8 @@
     "1,204",
     "45%",
     "Module 3 quiz",
-    "342"
+    "342",
+    "1.1 h"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
@@ -116,7 +118,8 @@
     "412",
     "38%",
     "Case study 2",
-    "118"
+    "118",
+    "6.3 h"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
@@ -124,7 +127,8 @@
     "2,310",
     "61%",
     "Module 3 check",
-    "296"
+    "296",
+    "48 min"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
@@ -132,7 +136,8 @@
     "640",
     "52%",
     "Pivot tables video",
-    "104"
+    "104",
+    "2.6 h"
    ]
   ],
   "sortcol": 5

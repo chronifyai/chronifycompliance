@@ -16,7 +16,8 @@ Chronify.Compliance checks the things that quietly go wrong on a Moodle™ site 
 
 **Courses learners can finish.** 17 completion checks find courses where learners can never complete, or complete
 when they should not: missing conditions, pass grades nobody can reach, required activities learners cannot get to. The
-learner diagnostic explains why one person has not completed a course.
+learner diagnostic explains why one person has not completed a course. The course report shows one course in ten tabs,
+with what to do next and a prepared message for the learners or teachers who need it.
 
 **SCORM that reports what Moodle™ expects.** 12 checks read each package (version, SCOs, mastery score, authoring
 tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
@@ -79,6 +80,6 @@ Screenshots were taken on a test site with 100,000 users and 312 courses of gene
 ## Before submitting
 
 - Rebuild the vulnerability list: `php dev/build-vulnerability-list.php` (needs internet).
-- Reviewer sign off on `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
+- Kanonik confirms the revision of `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
 - Tune the score on 5 sites (step F6).
 - Build the ZIP with `dev/build-zip.sh` and install it on a clean site.

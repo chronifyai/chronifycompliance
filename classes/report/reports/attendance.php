@@ -345,19 +345,19 @@ class attendance extends designed_report {
         $l = "'" . dataset::LATE . "'";
         $x = "'" . dataset::ABSENT . "'";
         return [
-            'table' => dataset::TABLE,
+            'table' => dataset::TABLE_USER,
             'joins' => ['JOIN {user} lccu ON lccu.id = {alias}.userid', 'JOIN {course} lccc ON lccc.id = {alias}.courseid'],
-            'where' => "{alias}.pass = :pass AND {$scope} AND {$fsql} AND {alias}.sessdate >= :from
-                        AND {alias}.id = (SELECT MIN(a.id) FROM {$log} a WHERE {$same})",
+            'where' => "{alias}.pass = :pass AND {$scope} AND {$fsql} AND {alias}.lastsession >= :from",
             'params' => $params + $fparams + ['pass' => $pass, 'from' => $from],
             'columns' => [
                 ['name' => 'learner', 'title' => $title('learner'), 'type' => self::TEXT, 'field' => 'lccu.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lccu.id'],
                     'extra' => ['pfirstname' => 'lccu.firstname'],
                     'format' => fn($v, $row) => self::person_name((object) ['firstname' => $row->pfirstname ?? '',
                         'lastname' => $v])],
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'sessions', 'title' => $title('sessions'), 'type' => self::INT, 'right' => true,
                     'field' => "(SELECT COUNT(1) FROM {$log} a WHERE {$same})"],
                 ['name' => 'present', 'title' => $title('present'), 'type' => self::INT, 'right' => true,

@@ -20,6 +20,7 @@ use local_chronifycompliance\data\dataset as basedataset;
 use local_chronifycompliance\data\datasets\progress;
 use local_chronifycompliance\data\datasets\sessions;
 use local_chronifycompliance\data\datasets\timespent as dataset;
+use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\design;
 use local_chronifycompliance\report\designed_report;
 use local_chronifycompliance\report\filters;
@@ -101,7 +102,40 @@ class timespent extends designed_report {
      * @return string
      */
     public function get_description(): string {
+        if (timetrack::start_day()) {
+            return get_string('report:timespent:desc:measured', 'local_chronifycompliance');
+        }
         return get_string('report:timespent:desc', 'local_chronifycompliance', (int) (sessions::get_gap() / MINSECS));
+    }
+
+    /**
+     * The note under the chart when the period starts before measuring began.
+     *
+     * @param filters $filters
+     * @return string
+     */
+    private static function measured_note(filters $filters): string {
+        $start = timetrack::start_day();
+        if (!$start || (new sessions())->day(self::from_time($filters)) >= $start) {
+            return '';
+        }
+        $time = \DateTime::createFromFormat('Ymd H:i:s', $start . ' 12:00:00', \core_date::get_server_timezone_object());
+        return get_string('report:timespent:measuredsince', 'local_chronifycompliance', self::short_date($time->getTimestamp()));
+    }
+
+    /**
+     * Hours with est. when most of them are estimates.
+     *
+     * @param int|float|null $seconds
+     * @param \stdClass|null $row With seconds and estseconds of the course.
+     * @return string
+     */
+    private static function hours_est($seconds, ?\stdClass $row): string {
+        $text = self::hours($seconds);
+        if ($row && timetrack::start_day() && (int) $row->estseconds * 2 > (int) $row->rowseconds) {
+            $text = get_string('report:timespent:est', 'local_chronifycompliance', $text);
+        }
+        return $text;
     }
 
     /**
@@ -137,7 +171,7 @@ class timespent extends designed_report {
         [$scope, $params] = design::scope_sql($filters, 's.courseid');
         $params += ['ppass' => basedataset::get_complete_pass('progress'), 'fromday' => $fromday, 'today' => $today];
         return ["FROM (SELECT s.userid, s.courseid, SUM(s.seconds) AS seconds
-                         FROM {" . sessions::TABLE . "} s
+                         FROM " . timetrack::days_sql() . " s
                          JOIN {" . progress::TABLE . "} p ON p.pass = :ppass AND p.userid = s.userid AND p.courseid = s.courseid
                         WHERE s.day >= :fromday AND s.day <= :today AND s.seconds > 0 AND {$scope} {$extra}
                      GROUP BY s.userid, s.courseid) t", $params];
@@ -174,13 +208,13 @@ class timespent extends designed_report {
 
         [$scope, $sparams2] = design::scope_sql($filters, 's.courseid');
         $f->sessions = (int) $DB->get_field_sql(
-            "SELECT COALESCE(SUM(s.sessions), 0) FROM {" . sessions::TABLE . "} s
+            "SELECT COALESCE(SUM(s.sessions), 0) FROM " . timetrack::days_sql() . " s
                JOIN {" . progress::TABLE . "} p ON p.pass = :ppass AND p.userid = s.userid AND p.courseid = s.courseid
               WHERE s.day >= :fromday AND {$scope}",
             $sparams2 + ['ppass' => basedataset::get_complete_pass('progress'), 'fromday' => $fromday]
         );
         $days = $DB->get_records_sql_menu(
-            "SELECT s.day, SUM(s.seconds) FROM {" . sessions::TABLE . "} s
+            "SELECT s.day, SUM(s.seconds) FROM " . timetrack::days_sql() . " s
                JOIN {" . progress::TABLE . "} p ON p.pass = :ppass AND p.userid = s.userid AND p.courseid = s.courseid
               WHERE s.day >= :fromday AND {$scope}
            GROUP BY s.day",
@@ -290,7 +324,8 @@ class timespent extends designed_report {
             $note = $s('card:groups:note', (int) round($f->medianstopped / $f->mediancompleted * 100));
         }
         return [
-            ['ratio' => null, 'cards' => [['title' => $s('card:days'), 'sub' => $s('card:days:sub'), 'note' => '',
+            ['ratio' => null, 'cards' => [['title' => $s('card:days'), 'sub' => $s('card:days:sub'),
+                'note' => self::measured_note($filters),
                 'chart' => design::line($f->line, self::day_ticks(self::from_time($filters), $filters->period), 170)]]],
             ['ratio' => '3fr 2fr', 'cards' => [
                 ['title' => $s('card:courses'), 'sub' => $s('card:courses:sub'), 'note' => '',
@@ -322,16 +357,18 @@ class timespent extends designed_report {
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcck.name',
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'learners', 'title' => $title('learners'), 'type' => self::INT, 'field' => '{alias}.learners'],
                 ['name' => 'hours', 'title' => $title('hours'), 'type' => self::INT, 'field' => '{alias}.seconds',
                     'format' => fn($v) => self::number(round((int) $v / HOURSECS))],
                 ['name' => 'median', 'title' => $title('median'), 'type' => self::INT, 'right' => true, 'field' => '{alias}.median',
-                    'format' => fn($v) => self::hours($v)],
+                    'extra' => ['estseconds' => '{alias}.estseconds', 'rowseconds' => '{alias}.seconds'],
+                    'format' => fn($v, $row) => self::hours_est($v, $row)],
                 ['name' => 'completed', 'title' => $title('completed'), 'type' => self::INT, 'right' => true,
-                    'field' => '{alias}.mediancompleted', 'format' => fn($v) => (int) $v > 0 ? self::hours($v) : '-'],
+                    'field' => '{alias}.mediancompleted',
+                    'format' => fn($v, $row) => (int) $v > 0 ? self::hours_est($v, $row) : '-'],
             ],
             'sort' => ['hours', SORT_DESC],
         ];

@@ -127,6 +127,12 @@ class reports_catalog implements renderable, templatable {
                 get_string('strftimedatetimeshort', 'langconfig')
             )) : get_string('reports:catalog:preparing', $component),
             'preparing' => !$data['time'],
+            'learnerurl' => (new \moodle_url('/local/chronifycompliance/person.php'))->out(false),
+            'learnersuggest' => (new \moodle_url('/local/chronifycompliance/person.php', ['suggest' => 1,
+                'sesskey' => sesskey()]))->out(false),
+            'courseurl' => (new \moodle_url('/local/chronifycompliance/course.php'))->out(false),
+            'coursesuggest' => (new \moodle_url('/local/chronifycompliance/course.php', ['suggest' => 1,
+                'sesskey' => sesskey()]))->out(false),
             'recent' => $recent,
             'hasrecent' => (bool) $recent,
             'pinned' => $pinned,
