@@ -7,12 +7,12 @@
    "Health score"
   ],
   [
-   "dofirst",
-   "Do these first"
+   "sections",
+   "One panel per section"
   ],
   [
-   "frameworkscard",
-   "Frameworks"
+   "dofirst",
+   "Do these first"
   ],
   [
    "invitations",
@@ -21,61 +21,53 @@
  ],
  "blocks": [
   {
-   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is, and the list under it says what to do first to raise it."
+   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is, one panel per section shows where it stands, and the list under them says what to do first across the site."
   },
   {
    "figure": "overview",
-   "caption": "The Overview of a Moodle™ site with 17 critical problems.",
+   "caption": "The Overview of a Moodle™ site with 16 critical problems.",
    "marks": [
     [
      16,
-     30
+     180
     ],
     [
      16,
-     174
-    ],
-    [
-     12,
-     278
+     300
     ],
     [
      16,
-     390
+     400
     ],
     [
-     632,
-     570
+     520,
+     400
     ],
     [
-     664,
-     384
+     16,
+     725
     ]
    ],
    "legend": [
     [
      "Health score.",
-     "Security counts 35 points, Completion 30, Site and performance 20, Content 15. 80 or more reads Healthy."
+     "One number for the whole site. Security counts 35 points, Completion 30, Site and performance 20, Content 15. 80 or more reads Healthy."
     ],
     [
      "Where the score can go.",
-     "The striped part shows the score once the critical problems are cleared. What costs the most points lists them."
+     "The striped part shows the score once the critical problems are cleared."
     ],
     [
-     "Packs.",
-     "One score per pack, with its critical problems. Open a pack to see its problems."
+     "Completion.",
+     "Courses that stop learners, learners at high risk and completions in the last 30 days. Open Completion for its dashboard."
     ],
     [
-     "Do these first.",
-     "Problems sorted by the points they cost. Why this matters explains each one."
+     "Security and Compliance.",
+     "Its score, critical problems and the framework controls your Moodle™ site meets."
     ],
     [
-     "Fix it for me.",
-     "Steps to fix it yourself, or an email to the expert team for the problem (ChronifyAI Experts or Kanonik Experts) that you send yourself."
-    ],
-    [
-     "Frameworks.",
-     "How many NIST CSF 2.0, GDPR and FERPA controls your Moodle™ site meets, and the score over the last 12 weeks."
+     "Reports and Data processing.",
+     "The reports that changed the worrying way since last week, and how fresh the data is."
     ]
    ]
   },
@@ -84,21 +76,21 @@
    "id": "score"
   },
   {
-   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. Fix completion criticals asks ChronifyAI Experts and Fix security criticals asks Kanonik Experts about every critical problem of their kind at once."
+   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. The Completion dashboard shows the score of the Completion and Content packs, and the Security and Compliance dashboard the score of the Security and Site and performance packs, weighted the same way."
   },
   {
    "h3": "Do these first",
    "id": "dofirst"
   },
   {
-   "p": "The problems that cost the most points, with the main action for each: Review courses, Preview fix, Start setup or Fix it for me. Why this matters opens a short explanation."
+   "p": "The three problems across the site that cost the most points, each with its section and its main action: Review courses, Preview fix, Start setup or Fix it for me. Why this matters opens a short explanation. Each section's dashboard lists the problems of that section the same way."
   },
   {
-   "h3": "Frameworks",
-   "id": "frameworkscard"
+   "h3": "One panel per section",
+   "id": "sections"
   },
   {
-   "p": "Met, partly met and not met controls for each framework you chose. These count only the controls a Moodle™ site can show; see Security and Compliance."
+   "p": "Each panel shows the main figures of a section of the side menu and opens it: Completion, Security and Compliance, Reports and Data processing. Completion, and Security and Compliance, open on their own dashboard with a score, Fix all criticals for their expert team, and tabs to their pages."
   },
   {
    "h3": "Invitations",

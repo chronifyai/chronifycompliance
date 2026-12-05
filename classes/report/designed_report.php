@@ -307,6 +307,140 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * The profile field dropdown (the field chosen on the Renewal periods page), or null without such a field.
+     *
+     * @param filters $filters
+     * @return array|null
+     */
+    protected static function field_select(filters $filters): ?array {
+        $component = 'local_chronifycompliance';
+        $field = \local_chronifycompliance\report\reports\certifications::field();
+        if (!$field) {
+            return null;
+        }
+        $a = ['field' => $field['label']];
+        $values = [['value' => '', 'label' => get_string('report:certifications:fieldall', $component, $a)]];
+        $pass = \local_chronifycompliance\data\dataset::get_complete_pass('people');
+        $list = array_slice(profile_fields::get_values($field['key'], $pass), 0, 200, true);
+        foreach ($list as $value => $label) {
+            $values[] = ['value' => (string) $value, 'label' => get_string(
+                'report:certifications:fieldvalue',
+                $component,
+                $a + ['value' => html_entity_decode(strip_tags($label), ENT_QUOTES)]
+            )];
+        }
+        return ['name' => 'field', 'label' => get_string('report:certifications:field', $component),
+            'options' => design::mark($values, self::extra($filters, 'field'))];
+    }
+
+    /**
+     * Condition for the profile field dropdown on a user id column.
+     *
+     * @param filters $filters
+     * @param string $column User id column.
+     * @return array [sql, params]
+     */
+    protected static function field_sql(filters $filters, string $column): array {
+        $value = self::extra($filters, 'field');
+        $field = \local_chronifycompliance\report\reports\certifications::field();
+        if ($value === '' || !$field) {
+            return ['1 = 1', []];
+        }
+        return ["EXISTS (SELECT 1 FROM {" . \local_chronifycompliance\data\datasets\people::TABLE_FIELDS . "} fpf
+                          WHERE fpf.pass = :fppass AND fpf.userid = {$column} AND fpf.field = :fpfield AND fpf.value = :fpvalue)",
+            ['fppass' => \local_chronifycompliance\data\dataset::get_complete_pass('people'), 'fpfield' => $field['key'],
+                'fpvalue' => $value]];
+    }
+
+    /**
+     * A person's time in a course, from the usertime dataset.
+     *
+     * @param string $user User id column.
+     * @param string $course Course id column.
+     * @param string $column seconds or estseconds.
+     * @return string
+     */
+    protected static function person_time_sql(string $user, string $course, string $column = 'seconds'): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "(SELECT ut.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE . "} ut
+                  WHERE ut.pass = {$pass} AND ut.userid = {$user} AND ut.courseid = {$course})";
+    }
+
+    /**
+     * A usual time of a course, from the usertime dataset.
+     *
+     * @param string $column mediancompleted or medianstopped.
+     * @param string $course Course id column.
+     * @return string
+     */
+    protected static function usual_time_sql(string $column, string $course): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "(SELECT uc.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE_COURSE . "} uc
+                  WHERE uc.pass = {$pass} AND uc.courseid = {$course})";
+    }
+
+    /**
+     * Column of a person's time in a course.
+     *
+     * @param string $title
+     * @param string $user User id column.
+     * @param string $course Course id column.
+     * @return array
+     */
+    protected static function person_time_column(string $title, string $user, string $course): array {
+        return ['name' => 'time', 'title' => new \lang_string($title, 'local_chronifycompliance'), 'type' => self::INT,
+            'right' => true, 'field' => self::person_time_sql($user, $course),
+            'extra' => ['timeest' => self::person_time_sql($user, $course, 'estseconds'), 'timecourse' => $course],
+            // No time in a course shows as 0 min; a certificate not tied to a course shows nothing.
+            'format' => fn($v, $row) => (int) ($row->timecourse ?? 0) <= 0 ? ''
+                : self::active_time((int) $v, (int) ($row->timeest ?? 0))];
+    }
+
+    /**
+     * Site totals a dataset recorded on the latest day at least some days ago, for "since last week".
+     *
+     * @param string $datasetid
+     * @param int $days
+     * @return array Metric => value, empty when there is no day that old.
+     */
+    protected static function totals_before(string $datasetid, int $days): array {
+        global $DB;
+        $table = \local_chronifycompliance\data\dataset::TABLE_SUM;
+        $day = $DB->get_field_sql(
+            "SELECT MAX(day) FROM {" . $table . "} WHERE dataset = :dataset AND day <= :day",
+            ['dataset' => $datasetid, 'day' => \local_chronifycompliance\data\dataset::day_of(time() - $days * DAYSECS)]
+        );
+        return $day ? array_map('intval', $DB->get_records_menu(
+            $table,
+            ['dataset' => $datasetid, 'day' => $day],
+            '',
+            'metric, value'
+        )) : [];
+    }
+
+    /**
+     * A change in a count as the small line under a number: up, down or the same, with its tone.
+     *
+     * @param int $now
+     * @param int|null $before Null when there is nothing to compare with.
+     * @param string $upbad Tone when the count went up (crit when more is worse, ok when more is better).
+     * @return array [sub, tone]
+     */
+    protected static function count_change(int $now, ?int $before, string $upbad = 'crit'): array {
+        $component = 'local_chronifycompliance';
+        if ($before === null) {
+            return ['', 'info'];
+        }
+        $diff = $now - $before;
+        if ($diff === 0) {
+            return [get_string('design:change:same', $component), 'info'];
+        }
+        $downtone = $upbad === 'crit' ? 'ok' : 'warn';
+        return [get_string('design:change:' . ($diff > 0 ? 'up' : 'down'), $component, self::number(abs($diff))),
+            $diff > 0 ? $upbad : $downtone];
+    }
+
+    /**
      * Work out something once per page: the headline, numbers and cards of a report share their figures.
      *
      * @param string $name What is worked out.

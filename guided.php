@@ -48,7 +48,7 @@ $check = check_registry::get_check($finding->checkid);
 if (!$check instanceof guided_fix || !$finding->is_open() || (int) $finding->courseid !== (int) SITEID) {
     throw new moodle_exception('guided:error:notguided', $component);
 }
-$security = new moodle_url('/local/chronifycompliance/security.php');
+$security = new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
 $url = new moodle_url('/local/chronifycompliance/guided.php', ['id' => $id]);
 $PAGE->set_url(new moodle_url($url, ['step' => $step]));
 $PAGE->set_title($check->get_name());
