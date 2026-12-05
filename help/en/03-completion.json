@@ -12,7 +12,7 @@
   ],
   [
    "coursereport",
-   "Course report"
+   "All problems of a course"
   ],
   [
    "cards",
@@ -155,12 +155,15 @@
    ]
   },
   {
-   "h3": "Course report",
+   "h3": "All problems of a course",
    "id": "coursereport"
   },
   {
+   "p": "The course report (see Reports) opens on its Summary; its Health tab lists the open problems with what to do. All problems, linked from Health, is the full view below: every problem card with its fix, undo and ignore, and the ignored, fixed and links tabs."
+  },
+  {
    "figure": "course",
-   "caption": "The course report of a course with a critical problem and a warning.",
+   "caption": "All problems of a course with a warning.",
    "marks": [
     [
      528,

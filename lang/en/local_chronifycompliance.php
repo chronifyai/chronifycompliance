@@ -343,6 +343,7 @@ $string['checkok'] = 'No problems found.';
 $string['chronifycompliance:applyfix'] = 'Apply and undo Chronify.Compliance fixes';
 $string['chronifycompliance:checklinks'] = 'Check the links of a course with Chronify.Compliance';
 $string['chronifycompliance:ignorefinding'] = 'Ignore Chronify.Compliance findings';
+$string['chronifycompliance:managenotifications'] = 'Turn Chronify.Compliance notifications on and off and change them';
 $string['chronifycompliance:runscan'] = 'Run Chronify.Compliance site scans';
 $string['chronifycompliance:sendcoursemessage'] = 'Send prepared messages from the Chronify.Compliance course report';
 $string['chronifycompliance:viewcoursereport'] = 'View the Chronify.Compliance course report';
@@ -1876,6 +1877,37 @@ $string['links:unverified_help'] = 'The site refused the check, timed out or ret
 $string['links:where'] = 'Where: {$a}';
 $string['messageprovider:coursemessage'] = 'Prepared messages from the course report';
 $string['messageprovider:criticalfinding'] = 'New critical completion problems in a course';
+$string['messageprovider:nbrokenlinks'] = 'Chronify.Compliance: broken links in your course';
+$string['messageprovider:ncertlapse'] = 'Chronify.Compliance: your certificate lapses soon';
+$string['messageprovider:ncompletionconfirmed'] = 'Chronify.Compliance: your course completion is recorded';
+$string['messageprovider:ncontrolchanged'] = 'Chronify.Compliance: a framework control changed';
+$string['messageprovider:ncritsecurity'] = 'Chronify.Compliance: critical security problem found';
+$string['messageprovider:ndatarequests'] = 'Chronify.Compliance: data requests waiting';
+$string['messageprovider:nduesoon'] = 'Chronify.Compliance: required training due soon';
+$string['messageprovider:nenrolledrequired'] = 'Chronify.Compliance: you have new required training';
+$string['messageprovider:nfwnotmet'] = 'Chronify.Compliance: a framework control is now Not met';
+$string['messageprovider:ngradingbacklog'] = 'Chronify.Compliance: grading backlog';
+$string['messageprovider:nhealthdrop'] = 'Chronify.Compliance: health score dropped';
+$string['messageprovider:ninactive'] = 'Chronify.Compliance: a course you have not opened for a while';
+$string['messageprovider:nmappingupdated'] = 'Chronify.Compliance: a framework mapping was updated';
+$string['messageprovider:nmonthlysummary'] = 'Chronify.Compliance: monthly summary';
+$string['messageprovider:nnotready'] = 'Chronify.Compliance: course starts soon and is not ready';
+$string['messageprovider:noverdue'] = 'Chronify.Compliance: overdue required training';
+$string['messageprovider:nquarterlyreview'] = 'Chronify.Compliance: quarterly framework review';
+$string['messageprovider:nquizquestion'] = 'Chronify.Compliance: a quiz question most learners get wrong';
+$string['messageprovider:nrefreshfailed'] = 'Chronify.Compliance: data refresh failed';
+$string['messageprovider:nscormstopped'] = 'Chronify.Compliance: SCORM activities not recording progress';
+$string['messageprovider:nstartsoon'] = 'Chronify.Compliance: your course starts soon';
+$string['messageprovider:nstuck'] = 'Chronify.Compliance: continue where you stopped';
+$string['messageprovider:nstucklearners'] = 'Chronify.Compliance: learners stuck in your course';
+$string['messageprovider:ntasksfailing'] = 'Chronify.Compliance: cron, backups or scheduled tasks failing';
+$string['messageprovider:nteamcompletion'] = 'Chronify.Compliance: your team\'s completions last month';
+$string['messageprovider:nteamlapsing'] = 'Chronify.Compliance: certificates lapsing in your team';
+$string['messageprovider:nteamoverdue'] = 'Chronify.Compliance: overdue training in your team';
+$string['messageprovider:nteamsummary'] = 'Chronify.Compliance: team summary';
+$string['messageprovider:nunansweredforum'] = 'Chronify.Compliance: unanswered forum questions';
+$string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
+$string['messageprovider:nwelcomeback'] = 'Chronify.Compliance: welcome back to your course';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
 $string['nav:dashboard'] = 'Overview';
@@ -1883,15 +1915,660 @@ $string['nav:data'] = 'Data processing';
 $string['nav:datatime'] = 'Data {$a}';
 $string['nav:help'] = 'Help';
 $string['nav:label'] = 'Chronify.Compliance workspaces';
+$string['nav:look'] = '{$a} need a look';
 $string['nav:nextrefresh'] = 'Next refresh {$a}';
+$string['nav:notifications'] = 'Notifications';
 $string['nav:primary'] = 'Compliance';
 $string['nav:refreshnow'] = 'Refresh now';
 $string['nav:reports'] = 'Reports';
 $string['nav:security'] = 'Security and Compliance';
+$string['notify:audience:admin'] = 'Administrators';
+$string['notify:audience:compliance'] = 'Compliance';
+$string['notify:audience:learner'] = 'Learners';
+$string['notify:audience:manager'] = 'Managers';
+$string['notify:audience:teacher'] = 'Teachers';
 $string['notify:body'] = 'Chronify.Compliance found new critical problems in the course "{$a->course}" (new: {$a->count}). Learners may be unable to complete it.
 
 {$a->problems}';
+$string['notify:brokenlinks:limit'] = 'Again when more break';
+$string['notify:brokenlinks:name'] = 'Broken links in the course';
+$string['notify:brokenlinks:subject'] = '{$a->count} links do not work in {$a->course}';
+$string['notify:brokenlinks:text'] = 'Hi {$a->firstname},
+
+The link check found {$a->count} links in {$a->course} that do not work. Learners who follow them get an error or a missing page.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:brokenlinks:when'] = 'After a link check';
+$string['notify:brokenlinks:worth'] = 'broken links in courses';
+$string['notify:certlapse:limit'] = 'Once';
+$string['notify:certlapse:name'] = 'Certificate lapses soon';
+$string['notify:certlapse:subject'] = '{$a->course} lapses on {$a->duedate}';
+$string['notify:certlapse:text'] = 'Hi {$a->firstname},
+
+Your {$a->course} lapses on {$a->duedate}. Renew it before then to stay up to date.
+
+Start here: {$a->link}
+
+{$a->site}';
+$string['notify:certlapse:when'] = '30 days before';
+$string['notify:certlapse:who'] = 'Learners with a certificate';
+$string['notify:certlapse:worth'] = 'certificates lapse within 30 days';
+$string['notify:channel:airnotifier'] = 'App';
+$string['notify:channel:email'] = 'Email';
+$string['notify:channel:none'] = 'Turned off';
+$string['notify:channel:popup'] = 'Web';
+$string['notify:col:limit'] = 'Limit';
+$string['notify:col:notification'] = 'Notification';
+$string['notify:col:on'] = 'On';
+$string['notify:col:sent'] = 'Sent, 30 days';
+$string['notify:col:when'] = 'When';
+$string['notify:col:who'] = 'Who gets it';
+$string['notify:completionconfirmed:limit'] = 'Once per course';
+$string['notify:completionconfirmed:name'] = 'Completion confirmed';
+$string['notify:completionconfirmed:subject'] = 'You completed {$a->course}';
+$string['notify:completionconfirmed:text'] = 'Hi {$a->firstname},
+
+You completed {$a->course} on {$a->duedate}, and it is recorded. Well done.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:completionconfirmed:who'] = 'Learners who finish a course';
+$string['notify:compliancenote'] = 'Compliance notifications (data requests waiting, a framework control changed, a mapping to review) go to people you choose on Coverage.';
+$string['notify:controlchanged:example'] = 'Art. 30 Records of processing activities';
+$string['notify:controlchanged:limit'] = 'Once per change';
+$string['notify:controlchanged:name'] = 'A framework control changed';
+$string['notify:controlchanged:subject'] = '{$a->framework}: {$a->control} is now {$a->status}';
+$string['notify:controlchanged:text'] = 'Hi {$a->firstname},
+
+After last night\'s check, {$a->control} in {$a->framework} is now {$a->status} on {$a->site}.
+
+See the evidence: {$a->link}
+
+{$a->site}';
+$string['notify:controlchanged:when'] = 'After the nightly framework check';
+$string['notify:cov:addemail'] = 'Add someone by email';
+$string['notify:cov:admins'] = 'Administrators can get critical alerts';
+$string['notify:cov:assign'] = 'Assign a manager';
+$string['notify:cov:bycategory'] = 'Managers by category';
+$string['notify:cov:catcount'] = '{$a->covered} of {$a->total} categories have a manager.';
+$string['notify:cov:category'] = 'Category';
+$string['notify:cov:catnone'] = '{$a} have none.';
+$string['notify:cov:change'] = 'Change';
+$string['notify:cov:choose'] = 'Compliance contact';
+$string['notify:cov:chosen'] = 'Chosen here.';
+$string['notify:cov:compliance'] = 'Compliance notifications go to';
+$string['notify:cov:emptyfallback'] = 'With nobody chosen, they go to the privacy officers, or to the site administrators when there are none.';
+$string['notify:cov:fallback'] = 'Nobody is chosen here, so they go to the privacy officers, or to the site administrators.';
+$string['notify:cov:heading'] = 'Who can receive what';
+$string['notify:cov:learners'] = 'Learners on required training can get reminders';
+$string['notify:cov:learnerscol'] = 'Learners';
+$string['notify:cov:managerrole'] = 'Manager role';
+$string['notify:cov:managers'] = 'Learners are covered by someone in the Manager role';
+$string['notify:cov:missed'] = '{$a} turned this notification off or cannot be reached.';
+$string['notify:cov:nobody'] = 'Nobody';
+$string['notify:cov:noemail'] = 'No account has that email. The others are saved.';
+$string['notify:cov:note'] = 'Managers are people with the Manager role. A manager on a category gets that category\'s courses and learners; a manager at system level would cover every category. This site has none at system level.';
+$string['notify:cov:notesystem'] = 'Managers are people with the Manager role. A manager on a category gets that category\'s courses and learners. At system level, {$a} covers every category.';
+$string['notify:cov:ofcount'] = '{$a->reached} of {$a->total}.';
+$string['notify:cov:saved'] = 'The compliance contact is saved.';
+$string['notify:cov:seewho'] = 'See who';
+$string['notify:cov:sub'] = 'Who your notifications can actually reach';
+$string['notify:cov:teachers'] = 'Teachers can get course notifications';
+$string['notify:cov:webonly'] = '{$a} gets them on the web only.';
+$string['notify:cov:why:off'] = 'turned this notification off';
+$string['notify:cov:why:suspended'] = 'account suspended';
+$string['notify:cov:why:webonly'] = 'web only, no email';
+$string['notify:critsecurity:example'] = 'Debug messages are shown to everyone';
+$string['notify:critsecurity:name'] = 'Critical security problem found';
+$string['notify:critsecurity:subject'] = 'Critical security problem: {$a->problem}';
+$string['notify:critsecurity:text'] = 'Hi {$a->firstname},
+
+Chronify.Compliance found a critical security problem on {$a->site}: {$a->problem}.
+
+See what it means and how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:critsecurity:who'] = 'Site administrators';
+$string['notify:dash:before'] = 'Before';
+$string['notify:dash:coming'] = 'Coming up';
+$string['notify:dash:comingnone'] = 'Nothing scheduled in the next 7 days. Turn on a daily or weekly notification to see it here.';
+$string['notify:dash:comingsub'] = 'Next 7 days';
+$string['notify:dash:daily'] = 'Daily {$a}';
+$string['notify:dash:heading'] = '{$a->on} notifications are on. {$a->look} things stop some from arriving.';
+$string['notify:dash:headingok'] = '{$a} notifications are on, and nothing stops them from arriving.';
+$string['notify:dash:headingone'] = '{$a->on} notifications are on. 1 thing stops some from arriving.';
+$string['notify:dash:help'] = 'Did it help?';
+$string['notify:dash:helpnone'] = 'Shown once a notification has run for 4 weeks: what it is meant to change, before and after it was turned on.';
+$string['notify:dash:helpnote'] = 'Before: when the notification was turned on. Now: today. Shown once a notification has run for 4 weeks.';
+$string['notify:dash:helpsub'] = 'Before and after each notification was turned on';
+$string['notify:dash:intro'] = 'Each person chooses web, email or the Moodle™ app in their own notification preferences. Everything is off by default except critical alerts to administrators.';
+$string['notify:dash:isoff'] = '{$a} is off.';
+$string['notify:dash:kicker'] = 'Dashboard · Sent through Moodle™ notifications';
+$string['notify:dash:lasttime'] = '{$a} people last time';
+$string['notify:dash:look'] = 'Needs a look';
+$string['notify:dash:lookcount'] = '{$a} things stop some notifications from arriving';
+$string['notify:dash:lookcountone'] = '1 thing stops some notifications from arriving';
+$string['notify:dash:looknone'] = 'Nothing stops your notifications from arriving.';
+$string['notify:dash:never'] = 'never';
+$string['notify:dash:of'] = 'Of {$a}';
+$string['notify:dash:on'] = 'Notifications on';
+$string['notify:dash:overduefinished'] = 'Overdue learners who finished';
+$string['notify:dash:overduenote'] = 'Within 7 days of a reminder';
+$string['notify:dash:pause'] = 'Pause all notifications';
+$string['notify:dash:pausednote'] = 'Critical alerts too';
+$string['notify:dash:pausedoff'] = 'Notifications are on again.';
+$string['notify:dash:pausedon'] = 'Every notification is paused, critical alerts too.';
+$string['notify:dash:pausenote'] = 'Critical alerts too';
+$string['notify:dash:perweek'] = 'Sent per week';
+$string['notify:dash:perweeksub'] = 'Last 13 weeks, by receiver';
+$string['notify:dash:preview'] = 'Preview';
+$string['notify:dash:sentlast'] = 'Sent, 30 days · last {$a}';
+$string['notify:dash:skip'] = 'Skip this once';
+$string['notify:dash:skippedonce'] = 'Skipped this once';
+$string['notify:dash:to'] = '{$a->name}, to {$a->who}';
+$string['notify:dash:today'] = 'today';
+$string['notify:dash:tomorrow'] = 'Tomorrow {$a}';
+$string['notify:dash:topeople'] = 'To {$a} people';
+$string['notify:dash:turnon'] = 'Preview and turn on';
+$string['notify:dash:unreached'] = 'Could not reach';
+$string['notify:dash:unreachednote'] = 'Preferences or suspended';
+$string['notify:dash:weeknote'] = 'Nothing is sent on Saturday or Sunday except critical alerts.';
+$string['notify:dash:weekof'] = 'Week of {$a}';
+$string['notify:dash:worth'] = 'Worth turning on';
+$string['notify:dash:worthnone'] = 'Nothing on your site calls for another notification right now.';
+$string['notify:dash:worthsub'] = 'From what your site shows today';
+$string['notify:dash:yesterday'] = 'yesterday';
+$string['notify:datarequests:limit'] = 'Again when more wait';
+$string['notify:datarequests:name'] = 'Data requests waiting';
+$string['notify:datarequests:subject'] = '{$a->count} data requests wait for a decision';
+$string['notify:datarequests:text'] = 'Hi {$a->firstname},
+
+{$a->count} requests to export or delete personal data on {$a->site} have waited more than 3 days for a decision. Privacy laws set time limits for an answer.
+
+Open the data requests: {$a->link}
+
+{$a->site}';
+$string['notify:datarequests:when'] = 'Requests over 3 days';
+$string['notify:datarequests:worth'] = 'data requests wait over 3 days';
+$string['notify:defaulton'] = 'On by default';
+$string['notify:duesoon:courses'] = 'Every required course';
+$string['notify:duesoon:indays'] = 'in {$a} days';
+$string['notify:duesoon:limit'] = '{$a} per course';
+$string['notify:duesoon:name'] = 'Required training due soon';
+$string['notify:duesoon:subject'] = '{$a->course} is due {$a->duein}';
+$string['notify:duesoon:text'] = 'Hi {$a->firstname},
+
+{$a->course} is due on {$a->duedate} and is required for your role. You are {$a->progress}% through.
+
+Continue here: {$a->link}
+
+{$a->site}';
+$string['notify:duesoon:today'] = 'today';
+$string['notify:duesoon:when'] = '14 days, 7 days and the due date';
+$string['notify:duesoon:whendetail'] = '14 days, 7 days and on the due date';
+$string['notify:duesoon:who'] = 'Learners who must take it';
+$string['notify:duesoon:whodetail'] = 'Learners who must take a required course and have not finished it';
+$string['notify:edit'] = 'Edit';
+$string['notify:edit:allcourses'] = 'Every course';
+$string['notify:edit:cancel'] = 'Cancel';
+$string['notify:edit:choosecourses'] = 'Choose courses';
+$string['notify:edit:close'] = 'Close';
+$string['notify:edit:courses'] = 'Courses';
+$string['notify:edit:coursesnone'] = 'Choose none for every course.';
+$string['notify:edit:criticalnote'] = 'A critical alert: sent on weekends too.';
+$string['notify:edit:edittext'] = 'Edit the text';
+$string['notify:edit:everyday'] = 'Every {$a}';
+$string['notify:edit:how:admin'] = 'Sent with Moodle™ notifications, so each administrator chooses web, email or the app. Administrators who turned off this notification are counted on Sent log as skipped.';
+$string['notify:edit:how:compliance'] = 'Sent with Moodle™ notifications, so each person chooses web, email or the app. People who turned off this notification are counted on Sent log as skipped.';
+$string['notify:edit:how:learner'] = 'Sent with Moodle™ notifications, so each learner chooses web, email or the app. Learners who turned off this notification are counted on Sent log as skipped.';
+$string['notify:edit:how:manager'] = 'Sent with Moodle™ notifications, so each manager chooses web, email or the app. Managers who turned off this notification are counted on Sent log as skipped.';
+$string['notify:edit:how:teacher'] = 'Sent with Moodle™ notifications, so each teacher chooses web, email or the app. Teachers who turned off this notification are counted on Sent log as skipped.';
+$string['notify:edit:limit'] = 'Limit';
+$string['notify:edit:message'] = 'Message';
+$string['notify:edit:nobodynow'] = 'Nobody would get it right now. The preview shows an example for you.';
+$string['notify:edit:on'] = 'On';
+$string['notify:edit:owntext'] = 'Your own text';
+$string['notify:edit:peoplenow'] = 'People who would get it now:';
+$string['notify:edit:placeholders'] = 'Placeholders: {$a}.';
+$string['notify:edit:previewas'] = 'Preview as {$a->name} · {$a->channel}';
+$string['notify:edit:previewother'] = 'Preview as another person';
+$string['notify:edit:save'] = 'Save';
+$string['notify:edit:saved'] = '{$a} is saved.';
+$string['notify:edit:sendtest'] = 'Send me a test';
+$string['notify:edit:standardtext'] = '{$a}, standard text';
+$string['notify:edit:stop'] = 'Stop when the learner finishes';
+$string['notify:edit:subject'] = 'Subject: {$a}';
+$string['notify:edit:testfailed'] = 'The test could not be sent. Check that your account accepts notifications from Chronify.Compliance in your preferences.';
+$string['notify:edit:testsent'] = 'A test went to your account. It uses the person in the preview.';
+$string['notify:edit:time'] = 'Time';
+$string['notify:edit:timezone'] = '{$a}, site time zone';
+$string['notify:edit:weekends'] = 'Not on Saturday or Sunday';
+$string['notify:edit:when'] = 'When';
+$string['notify:edit:who'] = 'Who gets it';
+$string['notify:enrolledrequired:courses'] = 'Every required course';
+$string['notify:enrolledrequired:limit'] = 'Once per course';
+$string['notify:enrolledrequired:name'] = 'New required training';
+$string['notify:enrolledrequired:subject'] = '{$a->course} is required for you';
+$string['notify:enrolledrequired:text'] = 'Hi {$a->firstname},
+
+{$a->course} is now required for you. Please finish it by {$a->duedate}.
+
+Start here: {$a->link}
+
+{$a->site}';
+$string['notify:enrolledrequired:who'] = 'Learners given a required course';
+$string['notify:exampleactivity'] = 'Module 3';
+$string['notify:examplecourse'] = 'Fire safety refresher';
+$string['notify:filter:all'] = 'All {$a}';
+$string['notify:filter:on'] = 'On {$a}';
+$string['notify:fwnotmet:example'] = 'PR.AA-01 Identities and credentials are managed';
+$string['notify:fwnotmet:limit'] = 'Once per control';
+$string['notify:fwnotmet:name'] = 'Framework control now Not met';
+$string['notify:fwnotmet:subject'] = '{$a->framework}: {$a->control} is now Not met';
+$string['notify:fwnotmet:text'] = 'Hi {$a->firstname},
+
+After last night\'s check, {$a->control} in {$a->framework} is Not met on {$a->site}.
+
+See what is missing and how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:fwnotmet:when'] = 'After the nightly framework check';
+$string['notify:fwnotmet:who'] = 'Site administrators';
+$string['notify:fwnotmet:worth'] = 'framework controls are not met';
+$string['notify:gradingbacklog:limit'] = 'Once a week per course';
+$string['notify:gradingbacklog:name'] = 'Grading backlog';
+$string['notify:gradingbacklog:subject'] = '{$a->count} submissions in {$a->course} wait over a week for a grade';
+$string['notify:gradingbacklog:text'] = 'Hi {$a->firstname},
+
+{$a->count} submissions in {$a->course} have waited more than a week for a grade. Learners are waiting to see how they did.
+
+Open the grades: {$a->link}
+
+{$a->site}';
+$string['notify:gradingbacklog:when'] = 'Daily {$a->hour}, work over 7 days';
+$string['notify:gradingbacklog:worth'] = 'submissions wait over a week for a grade';
+$string['notify:heading'] = '{$a->total} notifications, {$a->on} on';
+$string['notify:healthdrop:limit'] = 'Weekly';
+$string['notify:healthdrop:name'] = 'Health score dropped';
+$string['notify:healthdrop:subject'] = 'Health score dropped to {$a->score}';
+$string['notify:healthdrop:text'] = 'Hi {$a->firstname},
+
+The health score of {$a->site} is {$a->score}, down from {$a->before} a week ago.
+
+See what changed and what to fix first: {$a->link}
+
+{$a->site}';
+$string['notify:healthdrop:when'] = 'After the nightly scan';
+$string['notify:healthdrop:whendetail'] = 'After the nightly scan, when the score is 5 points or more below a week ago';
+$string['notify:healthdrop:who'] = 'Site administrators';
+$string['notify:inactive:limit'] = 'Once, until they come back';
+$string['notify:inactive:name'] = 'Away from a course';
+$string['notify:inactive:subject'] = '{$a->course} is waiting for you';
+$string['notify:inactive:text'] = 'Hi {$a->firstname},
+
+You have not opened {$a->course} for a while. You are {$a->progress}% through, and a few minutes now keeps you on track.
+
+Continue here: {$a->link}
+
+{$a->site}';
+$string['notify:inactive:when'] = 'After 14 days away';
+$string['notify:inactive:who'] = 'Learners away from a course';
+$string['notify:kicker'] = 'Notifications';
+$string['notify:kicker:all'] = 'All notifications';
+$string['notify:kicker:on'] = 'On';
+$string['notify:learnernote'] = 'Reaches learners directly. Only an administrator can turn it on.';
+$string['notify:level:critical'] = 'Critical';
+$string['notify:level:info'] = 'Info';
+$string['notify:level:warning'] = 'Warning';
+$string['notify:limit:once'] = 'Once per problem';
+$string['notify:limit:times'] = 'Up to {$a} times per problem';
+$string['notify:log:channels'] = 'Web / email / app';
+$string['notify:log:export'] = 'Export CSV';
+$string['notify:log:heading'] = '{$a->sent} sent {$a->period}, {$a->skipped} skipped';
+$string['notify:log:none'] = 'Nothing was sent in this period.';
+$string['notify:log:note'] = 'Counts and dates only. The message text and names are not stored. Kept for 12 months.';
+$string['notify:log:period'] = 'Period';
+$string['notify:log:sent'] = 'Sent';
+$string['notify:log:skipped'] = 'Skipped';
+$string['notify:log:to'] = 'To';
+$string['notify:log:today'] = 'Today {$a}';
+$string['notify:log:why'] = 'Why skipped';
+$string['notify:log:why:limit'] = '{$a} over the limit';
+$string['notify:log:why:off'] = '{$a} turned it off';
+$string['notify:log:why:paused'] = 'Paused';
+$string['notify:log:why:suspended'] = '{$a} suspended';
+$string['notify:log:why:weekend'] = 'Held until Monday: not on weekends';
+$string['notify:log:yesterday'] = 'Yesterday {$a}';
+$string['notify:look:cron'] = 'Cron has not run for {$a} hours';
+$string['notify:look:crondetail'] = 'Nothing is sent until it runs again. Scheduled sends wait in the queue.';
+$string['notify:look:emailoff'] = '{$a->count} of {$a->total} administrators turned off email for critical alerts';
+$string['notify:look:emailoffdetail'] = '{$a} gets them on the web only.';
+$string['notify:look:nomanager'] = 'Category {$a} has no one in the Manager role';
+$string['notify:look:nomanagerdetail'] = '{$a} learners there are left out of manager summaries.';
+$string['notify:look:openprefs'] = 'Open their preferences';
+$string['notify:look:paused'] = 'Every notification is paused';
+$string['notify:look:pauseddetail'] = 'Critical alerts too. Turn Pause all off when you are ready.';
+$string['notify:look:showme'] = 'Show me how';
+$string['notify:mappingupdated:limit'] = 'Once per update';
+$string['notify:mappingupdated:name'] = 'Framework mapping updated';
+$string['notify:mappingupdated:subject'] = '{$a->framework} mapping was updated since your review';
+$string['notify:mappingupdated:text'] = 'Hi {$a->firstname},
+
+The {$a->framework} mapping in Chronify.Compliance was updated since your organization reviewed it. {$a->changed} controls changed.
+
+See the changes and mark it as reviewed: {$a->link}
+
+{$a->site}';
+$string['notify:mappingupdated:when'] = 'Daily, after a plugin update';
+$string['notify:mappingupdated:who'] = 'Site administrators';
+$string['notify:monthlysummary:limit'] = 'Monthly';
+$string['notify:monthlysummary:name'] = 'Monthly summary';
+$string['notify:monthlysummary:subject'] = '{$a->month} on {$a->site}: health {$a->score}';
+$string['notify:monthlysummary:text'] = 'Hi {$a->firstname},
+
+Here is {$a->month} on {$a->site}.
+
+Health score: {$a->score}
+Open critical problems: {$a->critical}
+Fixes applied: {$a->fixed}
+Notifications sent: {$a->sent}
+
+See the details: {$a->link}
+
+{$a->site}';
+$string['notify:monthlysummary:who'] = 'Site administrators';
+$string['notify:none'] = 'No notifications to show.';
+$string['notify:notready:limit'] = 'Once';
+$string['notify:notready:name'] = 'Course starts soon and is not ready';
+$string['notify:notready:subject'] = '{$a->course} starts in {$a->days} days and is not ready';
+$string['notify:notready:text'] = 'Hi {$a->firstname},
+
+{$a->course} starts in {$a->days} days and {$a->gaps} things are not ready yet, for example teachers, learners, dates or activities.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:notready:when'] = '7 days before the start';
+$string['notify:notready:who'] = 'Teachers and course creators';
+$string['notify:ofon'] = '{$a->on} of {$a->total} on';
+$string['notify:ov:next'] = '{$a->when}, {$a->what} to {$a->who}.';
+$string['notify:ov:nextlabel'] = 'Next:';
+$string['notify:ov:on'] = '{$a} on';
+$string['notify:ov:open'] = 'Open Notifications';
+$string['notify:ov:overdue'] = 'Overdue who finished';
+$string['notify:ov:overduenote'] = 'After a reminder';
+$string['notify:ov:week'] = 'Sent this week';
+$string['notify:overdue:courses'] = 'Every required course';
+$string['notify:overdue:limit'] = '{$a} reminders';
+$string['notify:overdue:name'] = 'Overdue required training';
+$string['notify:overdue:subject'] = '{$a->course} is overdue';
+$string['notify:overdue:text'] = 'Hi {$a->firstname},
+
+{$a->course} was due on {$a->duedate} and is not finished yet. You are {$a->progress}% through.
+
+Finish it here: {$a->link}
+
+{$a->site}';
+$string['notify:overdue:when'] = 'The day after, then weekly';
+$string['notify:overdue:who'] = 'Learners who are overdue';
+$string['notify:overdue:worth'] = 'required courses are overdue';
+$string['notify:period:30'] = '30 days';
+$string['notify:period:365'] = '1 year';
+$string['notify:period:7'] = '7 days';
+$string['notify:period:90'] = '90 days';
+$string['notify:period:in30'] = 'in 30 days';
+$string['notify:period:in365'] = 'in a year';
+$string['notify:period:in7'] = 'in 7 days';
+$string['notify:period:in90'] = 'in 90 days';
+$string['notify:ph:activity'] = 'activity';
+$string['notify:ph:before'] = 'score a week ago';
+$string['notify:ph:changed'] = 'changed controls';
+$string['notify:ph:control'] = 'control';
+$string['notify:ph:count'] = 'number of courses';
+$string['notify:ph:course'] = 'course';
+$string['notify:ph:critical'] = 'open critical problems';
+$string['notify:ph:dataset'] = 'dataset';
+$string['notify:ph:days'] = 'days';
+$string['notify:ph:duedate'] = 'date';
+$string['notify:ph:duein'] = 'when it is due';
+$string['notify:ph:duesoon'] = 'due soon';
+$string['notify:ph:error'] = 'error';
+$string['notify:ph:firstname'] = 'first name';
+$string['notify:ph:fixed'] = 'fixes applied';
+$string['notify:ph:framework'] = 'framework';
+$string['notify:ph:frameworks'] = 'frameworks';
+$string['notify:ph:gaps'] = 'items not ready';
+$string['notify:ph:lastweek'] = 'last week';
+$string['notify:ph:link'] = 'link';
+$string['notify:ph:list'] = 'courses';
+$string['notify:ph:month'] = 'month';
+$string['notify:ph:notmet'] = 'controls not met';
+$string['notify:ph:overdue'] = 'overdue';
+$string['notify:ph:problem'] = 'problem';
+$string['notify:ph:progress'] = 'progress';
+$string['notify:ph:question'] = 'question';
+$string['notify:ph:right'] = 'share of right answers';
+$string['notify:ph:score'] = 'health score';
+$string['notify:ph:sent'] = 'notifications sent';
+$string['notify:ph:status'] = 'status';
+$string['notify:quarterlyreview:limit'] = 'Once a quarter';
+$string['notify:quarterlyreview:name'] = 'Quarterly framework review';
+$string['notify:quarterlyreview:subject'] = 'Time for the quarterly framework review';
+$string['notify:quarterlyreview:text'] = 'Hi {$a->firstname},
+
+A new quarter has started. {$a->frameworks} frameworks are checked on {$a->site} and {$a->notmet} controls are not met.
+
+Review them and record your review: {$a->link}
+
+{$a->site}';
+$string['notify:quizquestion:example'] = 'Which extinguisher is used on electrical fires?';
+$string['notify:quizquestion:limit'] = 'Once per question';
+$string['notify:quizquestion:name'] = 'A quiz question most get wrong';
+$string['notify:quizquestion:subject'] = 'Most learners get a question wrong in {$a->course}';
+$string['notify:quizquestion:text'] = 'Hi {$a->firstname},
+
+Only {$a->right}% of answers to this question in {$a->course} are right: {$a->question}
+
+It may be unclear, or the answer may be marked wrong. See the quiz statistics: {$a->link}
+
+{$a->site}';
+$string['notify:quizquestion:when'] = 'Daily {$a->hour}, after 10 answers';
+$string['notify:refreshfailed:example'] = 'Database connection lost';
+$string['notify:refreshfailed:name'] = 'Data refresh failed';
+$string['notify:refreshfailed:subject'] = 'Data refresh failed: {$a->dataset}';
+$string['notify:refreshfailed:text'] = 'Hi {$a->firstname},
+
+The {$a->dataset} data of Chronify.Compliance could not be refreshed on {$a->site}, so reports that use it show older data.
+
+The error: {$a->error}
+
+See Data processing: {$a->link}
+
+{$a->site}';
+$string['notify:refreshfailed:who'] = 'Site administrators';
+$string['notify:scormstopped:limit'] = 'Again when more are found';
+$string['notify:scormstopped:name'] = 'SCORM not recording progress';
+$string['notify:scormstopped:subject'] = 'SCORM activities in {$a->course} need a look';
+$string['notify:scormstopped:text'] = 'Hi {$a->firstname},
+
+{$a->count} problems were found with SCORM activities in {$a->course}. Learners\' progress or completion may not be recorded as it should.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:scormstopped:when'] = 'After the nightly scan';
+$string['notify:startsoon:limit'] = 'Once';
+$string['notify:startsoon:name'] = 'Course starts soon';
+$string['notify:startsoon:subject'] = '{$a->course} starts on {$a->duedate}';
+$string['notify:startsoon:text'] = 'Hi {$a->firstname},
+
+{$a->course} starts on {$a->duedate}. Have a look at what is ahead.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:startsoon:when'] = '3 days before the start';
+$string['notify:startsoon:who'] = 'Learners of the course';
+$string['notify:status:met'] = 'Met';
+$string['notify:status:notmet'] = 'Not met';
+$string['notify:status:partly'] = 'Partly met';
+$string['notify:stuck:limit'] = 'Once per activity';
+$string['notify:stuck:name'] = 'Stopped at an activity';
+$string['notify:stuck:subject'] = 'Continue {$a->course} where you stopped';
+$string['notify:stuck:text'] = 'Hi {$a->firstname},
+
+You stopped at {$a->activity} in {$a->course} a week ago. Pick it up where you left off.
+
+Continue here: {$a->link}
+
+{$a->site}';
+$string['notify:stuck:when'] = 'After 7 days without moving on';
+$string['notify:stuck:who'] = 'Learners who stopped at an activity';
+$string['notify:stucklearners:limit'] = 'Once per activity';
+$string['notify:stucklearners:name'] = 'Learners stuck';
+$string['notify:stucklearners:subject'] = '{$a->count} learners stuck at {$a->activity} in {$a->course}';
+$string['notify:stucklearners:text'] = 'Hi {$a->firstname},
+
+{$a->count} learners in {$a->course} stopped at {$a->activity} and have not moved on for a week or more. A note from you can help them continue.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:stucklearners:when'] = 'Daily {$a->hour}, after 7 days stuck';
+$string['notify:stucklearners:worth'] = 'learners are stuck at one activity';
 $string['notify:subject'] = 'New critical completion problems in {$a->course}: {$a->count}';
+$string['notify:tab:coverage'] = 'Coverage';
+$string['notify:tab:dashboard'] = 'Dashboard';
+$string['notify:tab:list'] = 'Notifications';
+$string['notify:tab:log'] = 'Sent log';
+$string['notify:tag:admin'] = 'Admin';
+$string['notify:tag:compliance'] = 'Compliance';
+$string['notify:tag:learner'] = 'Learner';
+$string['notify:tag:manager'] = 'Manager';
+$string['notify:tag:teacher'] = 'Teacher';
+$string['notify:tasksfailing:example'] = 'Cron has not run for 2 hours';
+$string['notify:tasksfailing:name'] = 'Cron, backups or scheduled tasks failing';
+$string['notify:tasksfailing:subject'] = 'Needs a look on {$a->site}: {$a->problem}';
+$string['notify:tasksfailing:text'] = 'Hi {$a->firstname},
+
+Chronify.Compliance found a problem with cron, backups or scheduled tasks on {$a->site}: {$a->problem}. Until it is fixed, completions, reports and notifications can stop updating.
+
+See how to fix it: {$a->link}
+
+{$a->site}';
+$string['notify:tasksfailing:who'] = 'Site administrators';
+$string['notify:teamcompletion:limit'] = 'Monthly';
+$string['notify:teamcompletion:name'] = 'Team completions';
+$string['notify:teamcompletion:subject'] = 'Your team completed {$a->count} courses in {$a->month}';
+$string['notify:teamcompletion:text'] = 'Hi {$a->firstname},
+
+Your team completed {$a->count} courses in {$a->month}.
+
+See the progress: {$a->link}
+
+{$a->site}';
+$string['notify:teamlapsing:limit'] = 'Weekly';
+$string['notify:teamlapsing:name'] = 'Team certificates lapsing';
+$string['notify:teamlapsing:subject'] = '{$a->count} certificates in your team lapse within 30 days';
+$string['notify:teamlapsing:text'] = 'Hi {$a->firstname},
+
+{$a->count} certificates held by people in your team lapse within 30 days.
+
+See who needs to renew: {$a->link}
+
+{$a->site}';
+$string['notify:teamoverdue:limit'] = 'Again when more are overdue';
+$string['notify:teamoverdue:name'] = 'Team overdue';
+$string['notify:teamoverdue:subject'] = '{$a->overdue} people in your team are overdue';
+$string['notify:teamoverdue:text'] = 'Hi {$a->firstname},
+
+{$a->overdue} people in your team are overdue on required training.
+
+See who: {$a->link}
+
+{$a->site}';
+$string['notify:teamoverdue:when'] = 'Daily {$a->hour}, when more are overdue';
+$string['notify:teamsummary:limit'] = 'Weekly';
+$string['notify:teamsummary:name'] = 'Team summary: overdue and due soon';
+$string['notify:teamsummary:subject'] = 'Your team: {$a->overdue} overdue, {$a->duesoon} due soon';
+$string['notify:teamsummary:text'] = 'Hi {$a->firstname},
+
+This week in your team: {$a->overdue} required courses are overdue and {$a->duesoon} are due within 14 days.
+
+See who: {$a->link}
+
+{$a->site}';
+$string['notify:teamsummary:whodetail'] = 'People with the Manager role in a category get a summary of its courses, subcategories included. Managers for the whole site get every course.';
+$string['notify:testsubject'] = 'Test: {$a}';
+$string['notify:title'] = 'Notifications';
+$string['notify:unansweredforum:limit'] = 'Once per question';
+$string['notify:unansweredforum:name'] = 'Unanswered forum questions';
+$string['notify:unansweredforum:subject'] = '{$a->count} forum questions wait for an answer in {$a->course}';
+$string['notify:unansweredforum:text'] = 'Hi {$a->firstname},
+
+{$a->count} questions in the forums of {$a->course} have had no answer for 3 days or more.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:unansweredforum:when'] = 'Questions over 3 days';
+$string['notify:unansweredforum:worth'] = 'forum questions wait over 3 days';
+$string['notify:weeklydigest:down'] = 'down {$a}';
+$string['notify:weeklydigest:examplecourse1'] = 'Safeguarding 2027';
+$string['notify:weeklydigest:examplecourse2'] = 'Fire safety refresher';
+$string['notify:weeklydigest:examplecourse3'] = 'Moving and handling';
+$string['notify:weeklydigest:exampledetail1'] = 'starts in 12 days, 3 items not ready';
+$string['notify:weeklydigest:exampledetail2'] = '14 learners stuck at Module 3';
+$string['notify:weeklydigest:exampledetail3'] = '23 submissions waiting for a grade';
+$string['notify:weeklydigest:headline'] = 'Your courses this week: {$a} need a look';
+$string['notify:weeklydigest:hi'] = 'Hi {$a},';
+$string['notify:weeklydigest:lastweek'] = 'Last week: {$a->completions} completions, health {$a->score} ({$a->change}).';
+$string['notify:weeklydigest:lastweeknochange'] = 'Last week: {$a->completions} completions, health {$a->score}.';
+$string['notify:weeklydigest:lastweeknoscore'] = 'Last week: {$a} completions.';
+$string['notify:weeklydigest:limit'] = 'Weekly';
+$string['notify:weeklydigest:more'] = '{$a} more';
+$string['notify:weeklydigest:name'] = 'Weekly course digest';
+$string['notify:weeklydigest:nothing'] = 'Nothing needs a look this week.';
+$string['notify:weeklydigest:open'] = 'Open Courses that need a look';
+$string['notify:weeklydigest:skipempty'] = 'Skip the week when nothing needs a look';
+$string['notify:weeklydigest:subject'] = 'Your courses this week: {$a->count} need a look';
+$string['notify:weeklydigest:text'] = 'Hi {$a->firstname},
+
+Your courses this week: {$a->count} need a look.
+
+{$a->list}
+
+{$a->lastweek}
+
+Open Courses that need a look: {$a->link}
+
+{$a->site}';
+$string['notify:weeklydigest:up'] = 'up {$a}';
+$string['notify:weeklydigest:who'] = 'Site administrators';
+$string['notify:weeklydigest:whodetail'] = 'Site administrators. Teachers of each course can be added when teacher access ships.';
+$string['notify:welcomeback:limit'] = 'Once per return';
+$string['notify:welcomeback:name'] = 'Welcome back';
+$string['notify:welcomeback:subject'] = 'Welcome back to {$a->course}';
+$string['notify:welcomeback:text'] = 'Hi {$a->firstname},
+
+Good to see you back in {$a->course}. Your progress is saved, so you can continue where you stopped.
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:welcomeback:when'] = 'When they return after 30 days';
+$string['notify:welcomeback:who'] = 'Learners who come back';
+$string['notify:when:daily'] = 'Daily {$a}';
+$string['notify:when:monthly'] = 'First day of the month, {$a}';
+$string['notify:when:now'] = 'Right away';
+$string['notify:when:quarterly'] = 'First day of each quarter, {$a}';
+$string['notify:when:weekly'] = '{$a->day} {$a->hour}';
+$string['notify:who:compliance'] = 'Compliance contact';
+$string['notify:who:managers'] = 'Manager role, by category';
+$string['notify:who:teachers'] = 'Teachers of the course';
 $string['overview:completion:critical'] = 'Courses with critical problems';
 $string['overview:completion:done'] = 'Completions, last 30 days';
 $string['overview:completion:note'] = 'Completion score {$a}, with course content.';
@@ -2107,6 +2784,16 @@ $string['privacy:metadata:msgfact:day'] = 'The day.';
 $string['privacy:metadata:msgfact:messages'] = 'How many messages were sent.';
 $string['privacy:metadata:msgfact:unread'] = 'How many were not read within 7 days.';
 $string['privacy:metadata:msgfact:userid'] = 'The sender.';
+$string['privacy:metadata:nrule'] = 'Notification rules: on or off and their settings.';
+$string['privacy:metadata:nrule:timemodified'] = 'When the rule was last changed.';
+$string['privacy:metadata:nrule:usermodified'] = 'The administrator who last changed the rule.';
+$string['privacy:metadata:nsent'] = 'Which notifications a person got about which problem, so the same problem is not told twice. Removed when the reason is gone.';
+$string['privacy:metadata:nsent:notification'] = 'The notification.';
+$string['privacy:metadata:nsent:problemkey'] = 'What the notification was about, for example a course and an activity.';
+$string['privacy:metadata:nsent:timefirst'] = 'When the person was first told.';
+$string['privacy:metadata:nsent:timelast'] = 'When the person was last told.';
+$string['privacy:metadata:nsent:times'] = 'How many times the person was told.';
+$string['privacy:metadata:nsent:userid'] = 'The person who got the notification.';
 $string['privacy:metadata:odue'] = 'Each person\'s required courses, from the Required training page, and renewals that lapsed or lapse soon, copied nightly for the Overdue training report.';
 $string['privacy:metadata:odue:due'] = 'When it is due or expires.';
 $string['privacy:metadata:odue:lastaccess'] = 'When the person last opened the course.';
@@ -3475,6 +4162,8 @@ $string['task:scansite'] = 'Chronify.Compliance: scan all courses';
 $string['task:schedulelinkchecks'] = 'Chronify.Compliance: check links of new courses';
 $string['task:scoresnapshot'] = 'Store the weekly Chronify.Compliance health score';
 $string['task:sendcoursemessage'] = 'Chronify.Compliance: send a prepared message from the course report';
+$string['task:sendnotification'] = 'Chronify.Compliance: send a scheduled notification';
+$string['task:sendnotifications'] = 'Chronify.Compliance: send notifications';
 $string['task:timeflush'] = 'Add up measured time';
 $string['template:noname'] = 'Give the template a name.';
 $string['template:toomany'] = 'You can keep up to {$a} templates per report. Delete one to save another.';

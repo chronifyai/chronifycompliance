@@ -160,6 +160,7 @@
                         <a class="lcc-ovpanel-link" href="{{url}}">{{link}} <span aria-hidden="true">&rarr;</span></a>
                     </section>
                 {{/panels}}
+                {{#notifications}}{{> local_chronifycompliance/notifications_overview }}{{/notifications}}
             </div>
         {{/overview}}
         {{^overview}}

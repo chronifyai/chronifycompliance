@@ -16,7 +16,8 @@ Chronify.Compliance checks the things that quietly go wrong on a Moodle™ site 
 
 **Courses learners can finish.** 17 completion checks find courses where learners can never complete, or complete
 when they should not: missing conditions, pass grades nobody can reach, required activities learners cannot get to. The
-learner diagnostic explains why one person has not completed a course.
+learner diagnostic explains why one person has not completed a course. The course report shows one course in ten tabs,
+with what to do next and a prepared message for the learners or teachers who need it.
 
 **SCORM that reports what Moodle™ expects.** 12 checks read each package (version, SCOs, mastery score, authoring
 tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
