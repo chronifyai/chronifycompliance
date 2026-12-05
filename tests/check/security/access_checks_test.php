@@ -28,7 +28,9 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(selfregistration::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(guestaccess::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(riskyroles::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(personaldata::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\check\security_check::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\framework\evaluator::class)]
 /**
  * Tests of the access and account checks of the Security pack, through their demo site scenarios.
  *
@@ -42,11 +44,14 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * @covers \local_chronifycompliance\check\security\selfregistration
  * @covers \local_chronifycompliance\check\security\guestaccess
  * @covers \local_chronifycompliance\check\security\riskyroles
+ * @covers \local_chronifycompliance\check\security\personaldata
  * @covers \local_chronifycompliance\check\security_check
+ * @covers \local_chronifycompliance\framework\evaluator
  */
 final class access_checks_test extends \advanced_testcase {
     /** @var string[] Checks of this step, each with a site scenario. */
-    private const CHECKS = ['adminmfa', 'guestaccess', 'inactiveadmins', 'passwordstrength', 'riskyroles', 'selfregistration'];
+    private const CHECKS = ['adminmfa', 'guestaccess', 'inactiveadmins', 'passwordstrength', 'personaldata', 'riskyroles',
+        'selfregistration'];
 
     /**
      * Run one check.
@@ -94,7 +99,11 @@ final class access_checks_test extends \advanced_testcase {
             $this->assertSame((int) SITEID, $finding->courseid);
             $this->assertNotEmpty($finding->details['url'], 'Link to the setting');
             $this->assertStringNotContainsString('[[', $finding->get_message());
-            $this->assertFalse($finding->fixable, 'Security checks are not fixed in one click');
+            if (check_registry::get_check($id) instanceof \local_chronifycompliance\check\guided_fix) {
+                $this->assertTrue($finding->fixable, 'Fixed with a guided setup');
+            } else {
+                $this->assertFalse($finding->fixable, 'Security checks are not fixed in one click');
+            }
         }
 
         $scenarios[$id]->pass($this->getDataGenerator());
@@ -132,7 +141,11 @@ final class access_checks_test extends \advanced_testcase {
         set_config('lockoutthreshold', 5);
         $this->assertSame([['case' => 'length']], array_map(fn($f) => $f->identity, $this->run_check('passwordstrength')));
         set_config('passwordpolicy', 0);
-        $this->assertSame([], $this->run_check('passwordstrength'), 'Policy off is the core check');
+        $this->assertSame(
+            [['case' => 'off']],
+            array_map(fn($f) => $f->identity, $this->run_check('passwordstrength')),
+            'Policy off is reported here, not by the core check'
+        );
 
         set_config('autologinguests', 0);
         set_config('guestloginbutton', 1);
@@ -147,5 +160,52 @@ final class access_checks_test extends \advanced_testcase {
         $findings = $this->run_check('selfregistration');
         $this->assertSame(base_check::SEVERITY_INFO, $findings[0]->severity);
         $this->assertStringContainsString('example.edu', $findings[0]->get_message());
+    }
+
+    /**
+     * Administrators who sign in through a provider are not counted; when all do, the checks say it is the provider's
+     * job and frameworks take no evidence from them.
+     */
+    public function test_sso(): void {
+        global $DB;
+        $this->resetAfterTest();
+        site_scenario::get_all()['passwordstrength']->fail($this->getDataGenerator());
+        set_config('enabled', 0, 'tool_mfa');
+
+        // A local administrator without MFA: Critical, as before.
+        $findings = $this->run_check('adminmfa');
+        $this->assertSame('check:adminmfa:messageoff', $findings[0]->messagekey);
+
+        // Every account signs in through OAuth 2.
+        $guest = (int) $GLOBALS['CFG']->siteguest;
+        $DB->set_field_select('user', 'auth', 'oauth2', 'deleted = 0 AND id <> :guest', ['guest' => $guest]);
+        $findings = $this->run_check('adminmfa');
+        $this->assertCount(1, $findings);
+        $this->assertSame('check:adminmfa:messagesso', $findings[0]->messagekey);
+        $this->assertSame(base_check::SEVERITY_INFO, $findings[0]->severity);
+        $findings = $this->run_check('passwordstrength');
+        $this->assertSame(['check:passwordstrength:messagesso'], array_column($findings, 'messagekey'));
+
+        // Frameworks: no evidence either way.
+        \local_chronifycompliance\check\site_auditor::audit();
+        $states = \local_chronifycompliance\framework\evaluator::get_check_states();
+        $this->assertSame('external', $states['adminmfa']['state']);
+        $this->assertSame('external', $states['passwordstrength']['state']);
+
+        // One local account again: password rules matter.
+        $user = $this->getDataGenerator()->create_user(['auth' => 'manual']);
+        $this->assertNotEmpty($user);
+        $keys = array_column($this->run_check('passwordstrength'), 'messagekey');
+        $this->assertNotContains('check:passwordstrength:messagesso', $keys);
+
+        // With Moodle's MFA on, the Authentication type factor counts a local sign in method as covered.
+        $DB->set_field('user', 'auth', 'ldap', ['id' => get_admin()->id]);
+        set_config('enabled', 1, 'tool_mfa');
+        set_config('enabled', 1, 'factor_auth');
+        set_config('goodauth', 'ldap', 'factor_auth');
+        $this->assertSame([], array_filter(
+            $this->run_check('adminmfa'),
+            fn($f) => $f->messagekey !== 'check:adminmfa:messagesso'
+        ));
     }
 }

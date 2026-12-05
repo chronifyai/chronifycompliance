@@ -26,9 +26,13 @@ use local_chronifycompliance\form\setup_form;
 use local_chronifycompliance\local\setup;
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('local_chronifycompliance_setup');
+require_login(null, false);
+\local_chronifycompliance\local\page::setup_site(
+    new moodle_url('/local/chronifycompliance/setup.php'),
+    get_string('setup', 'local_chronifycompliance'),
+    'local/chronifycompliance:runscan'
+);
 require_capability('local/chronifycompliance:runscan', context_system::instance());
 
 $component = 'local_chronifycompliance';
@@ -37,7 +41,18 @@ $url = new moodle_url('/local/chronifycompliance/setup.php');
 $dashboard = new moodle_url('/local/chronifycompliance/index.php');
 $PAGE->set_title(get_string('setup', $component));
 
-$form = new setup_form(new moodle_url($url, ['step' => $step]), ['step' => $step]);
+// From the Frameworks view, Choose frameworks opens step 2 only and returns there.
+$return = optional_param('return', '', PARAM_ALPHA) === 'frameworks' ? 'frameworks' : '';
+if ($return) {
+    $step = 2;
+}
+$form = new setup_form(new moodle_url($url, array_filter(['step' => $step, 'return' => $return])), [
+    'step' => $step,
+    'return' => $return,
+]);
+if ($return && $form->is_cancelled()) {
+    redirect(new moodle_url('/local/chronifycompliance/frameworks.php'));
+}
 if ($form->no_submit_button_pressed()) {
     require_sesskey();
     if (optional_param('skip', '', PARAM_RAW) !== '') {
@@ -50,7 +65,13 @@ if ($data = $form->get_data()) {
     if ($step === 1) {
         setup::save_site($data->sector, $data->country);
     } else if ($step === 2) {
-        setup::save_frameworks(array_filter(setup::FRAMEWORKS, fn($f) => !empty($data->{'fw_' . $f})));
+        // Read the boxes from the request: a box left out of it (unticked, in some clients without the hidden value)
+        // must count as unticked, not fall back to the form default.
+        setup::save_frameworks(array_filter(setup::FRAMEWORKS, fn($f) => optional_param('fw_' . $f, 0, PARAM_BOOL)));
+        if ($return) {
+            \local_chronifycompliance\framework\evaluator::evaluate_chosen();
+            redirect(new moodle_url('/local/chronifycompliance/frameworks.php'));
+        }
     } else {
         $scanid = setup::start((int) $USER->id);
         redirect(
@@ -62,11 +83,17 @@ if ($data = $form->get_data()) {
     }
     redirect(new moodle_url($url, ['step' => $step + 1]));
 }
-if ($step > 1 && setup::get_sector() === '') {
+if (!$return && $step > 1 && setup::get_sector() === '') {
     redirect(new moodle_url($url, ['step' => 1]));
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('setup', $component));
+echo \local_chronifycompliance\local\page::open('');
+echo \local_chronifycompliance\local\page::head(get_string('pluginname', $component), get_string('setup', $component));
+echo \local_chronifycompliance\local\page::body_start();
+echo html_writer::start_div('lcc-form');
 $form->display();
+echo html_writer::end_div();
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

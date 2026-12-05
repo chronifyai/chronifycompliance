@@ -1,0 +1,75 @@
+{
+    "schema": "local_chronifycompliance/framework/1",
+    "id": "testfw",
+    "name": "Test framework",
+    "version": "1.0",
+    "revision": "2",
+    "source": "https://example.com/testfw",
+    "scope": "Moodle controls checked against the test framework.",
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-11-28"
+    },
+    "changes": {
+        "2": [
+            "AC-1"
+        ]
+    },
+    "groups": [
+        {
+            "id": "AC",
+            "name": "Access control"
+        },
+        {
+            "id": "OP",
+            "name": "Operations"
+        }
+    ],
+    "controls": [
+        {
+            "id": "AC-1",
+            "group": "AC",
+            "title": "Strong sign in",
+            "text": "Accounts use strong passwords and administrators use a second factor.",
+            "checks": [
+                "passwordstrength",
+                "adminmfa"
+            ],
+            "rule": "all",
+            "note": "Password policy and multi-factor authentication for administrators.",
+            "clause": "https://example.com/testfw#ac-1"
+        },
+        {
+            "id": "AC-2",
+            "group": "AC",
+            "title": "Either control is enough",
+            "checks": [
+                "passwordstrength",
+                "adminmfa"
+            ],
+            "rule": "any"
+        },
+        {
+            "id": "AC-3",
+            "group": "AC",
+            "title": "Staff training",
+            "outside": "Training happens outside Moodle."
+        },
+        {
+            "id": "OP-1",
+            "group": "OP",
+            "title": "Cron runs",
+            "checks": [
+                "cronstale"
+            ]
+        },
+        {
+            "id": "OP-2",
+            "group": "OP",
+            "title": "Courses track completion",
+            "checks": [
+                "nocriteria"
+            ]
+        }
+    ]
+}

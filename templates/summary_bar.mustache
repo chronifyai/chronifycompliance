@@ -25,26 +25,26 @@
         "lastaudit": "Wednesday, 14 October 2026, 10:00 AM", "checkerrors": null
     }
 }}
-<div class="lcd-tiles lcd-tiles-course mb-3" role="status">
-    <div class="lcd-tile lcd-tile-critical">
-        <span class="lcd-tile-label">{{#str}}severity:critical, local_chronifycompliance{{/str}}</span>
-        <span class="lcd-tile-value">{{critical}}</span>
-        <span class="lcd-tile-detail">{{#str}}report:tile:critical, local_chronifycompliance{{/str}}</span>
+<div class="lcc-figures lcd-tiles-course" role="status">
+    <div class="lcc-figure lcc-tile-critical">
+        <span class="lcc-strip-label">{{#str}}severity:critical, local_chronifycompliance{{/str}}</span>
+        <span class="lcc-strip-value lcc-value-critical">{{critical}}</span>
+        <span class="lcc-mono lcc-strip-detail">{{#str}}report:tile:critical, local_chronifycompliance{{/str}}</span>
     </div>
-    <div class="lcd-tile lcd-tile-warning">
-        <span class="lcd-tile-label">{{#str}}severity:warning, local_chronifycompliance{{/str}}</span>
-        <span class="lcd-tile-value">{{warning}}</span>
-        <span class="lcd-tile-detail">{{#str}}report:tile:warning, local_chronifycompliance{{/str}}</span>
+    <div class="lcc-figure lcc-tile-warning">
+        <span class="lcc-strip-label">{{#str}}severity:warning, local_chronifycompliance{{/str}}</span>
+        <span class="lcc-strip-value">{{warning}}</span>
+        <span class="lcc-mono lcc-strip-detail">{{#str}}report:tile:warning, local_chronifycompliance{{/str}}</span>
     </div>
-    <div class="lcd-tile lcd-tile-info">
-        <span class="lcd-tile-label">{{#str}}severity:info, local_chronifycompliance{{/str}}</span>
-        <span class="lcd-tile-value">{{info}}</span>
-        <span class="lcd-tile-detail">{{#str}}report:tile:info, local_chronifycompliance{{/str}}</span>
+    <div class="lcc-figure lcc-tile-info">
+        <span class="lcc-strip-label">{{#str}}severity:info, local_chronifycompliance{{/str}}</span>
+        <span class="lcc-strip-value">{{info}}</span>
+        <span class="lcc-mono lcc-strip-detail">{{#str}}report:tile:info, local_chronifycompliance{{/str}}</span>
     </div>
-    <div class="lcd-tile {{#healthy}}lcd-tile-healthy{{/healthy}}{{^healthy}}lcd-tile-neutral{{/healthy}}">
-        <span class="lcd-tile-label">{{#str}}report:tile:lastcheck, local_chronifycompliance{{/str}}</span>
-        <span class="lcd-tile-value lcd-tile-value-small">{{#lastaudit}}{{lastaudit}}{{/lastaudit}}{{#neveraudited}}{{#str}}report:neveraudited, local_chronifycompliance{{/str}}{{/neveraudited}}</span>
-        <span class="lcd-tile-detail">{{#healthy}}{{#str}}report:healthy, local_chronifycompliance{{/str}}{{/healthy}}{{^healthy}}{{#str}}report:tile:total, local_chronifycompliance, {{total}}{{/str}}{{/healthy}}</span>
+    <div class="lcc-figure{{#healthy}} lcc-tile-healthy{{/healthy}}">
+        <span class="lcc-strip-label">{{#str}}report:tile:lastcheck, local_chronifycompliance{{/str}}</span>
+        <span class="lcc-figure-small">{{#lastaudit}}{{lastaudit}}{{/lastaudit}}{{#neveraudited}}{{#str}}report:neveraudited, local_chronifycompliance{{/str}}{{/neveraudited}}</span>
+        <span class="lcc-mono lcc-strip-detail">{{#healthy}}{{#str}}report:healthy, local_chronifycompliance{{/str}}{{/healthy}}{{^healthy}}{{#str}}report:tile:total, local_chronifycompliance, {{total}}{{/str}}{{/healthy}}</span>
     </div>
 </div>
 {{#checkerrors}}

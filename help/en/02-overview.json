@@ -1,0 +1,126 @@
+{
+ "id": "overview",
+ "title": "Overview and health score",
+ "subs": [
+  [
+   "score",
+   "Health score"
+  ],
+  [
+   "sections",
+   "One panel per section"
+  ],
+  [
+   "dofirst",
+   "Do these first"
+  ],
+  [
+   "invitations",
+   "Invitations"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is, one panel per section shows where it stands, and the list under them says what to do first across the site."
+  },
+  {
+   "figure": "overview",
+   "caption": "The Overview of a Moodle™ site with 16 critical problems.",
+   "marks": [
+    [
+     16,
+     180
+    ],
+    [
+     16,
+     300
+    ],
+    [
+     16,
+     400
+    ],
+    [
+     520,
+     400
+    ],
+    [
+     16,
+     725
+    ]
+   ],
+   "legend": [
+    [
+     "Health score.",
+     "One number for the whole site. Security counts 35 points, Completion 30, Site and performance 20, Content 15. 80 or more reads Healthy."
+    ],
+    [
+     "Where the score can go.",
+     "The striped part shows the score once the critical problems are cleared."
+    ],
+    [
+     "Completion.",
+     "Courses that stop learners, learners at high risk and completions in the last 30 days. Open Completion for its dashboard."
+    ],
+    [
+     "Security and Compliance.",
+     "Its score, critical problems and the framework controls your Moodle™ site meets."
+    ],
+    [
+     "Reports and Data processing.",
+     "The reports that changed the worrying way since last week, and how fresh the data is."
+    ]
+   ]
+  },
+  {
+   "h3": "Health score",
+   "id": "score"
+  },
+  {
+   "p": "Each pack starts at 100 and loses points for every open problem: most for critical problems, fewer for warnings, a little for suggestions. The overall score weighs the packs: Security 35, Completion 30, Site and performance 20, Content 15. The Completion dashboard shows the score of the Completion and Content packs, and the Security and Compliance dashboard the score of the Security and Site and performance packs, weighted the same way."
+  },
+  {
+   "h3": "Do these first",
+   "id": "dofirst"
+  },
+  {
+   "p": "The three problems across the site that cost the most points, each with its section and its main action: Review courses, Preview fix, Start setup or Fix it for me. Why this matters opens a short explanation. Each section's dashboard lists the problems of that section the same way."
+  },
+  {
+   "h3": "One panel per section",
+   "id": "sections"
+  },
+  {
+   "p": "Each panel shows the main figures of a section of the side menu and opens it: Completion, Security and Compliance, Reports and Data processing. Completion, and Security and Compliance, open on their own dashboard with a score, Fix all criticals for their expert team, and tabs to their pages."
+  },
+  {
+   "h3": "Invitations",
+   "id": "invitations"
+  },
+  {
+   "p": "Some screens end with a short invitation: Ask.ChronifyAI for your own questions about your data, Kanonik for compliance across your whole organization, or an expert review. Hide for 30 days removes one for you. The Show invitations setting turns them all off."
+  },
+  {
+   "tip": [
+    "The score changes after a check, not live",
+    "Checks run every night and when you press Check again. Data as of under the score says when."
+   ]
+  },
+  {
+   "related": [
+    [
+     "fixhelp",
+     "Fix it for me"
+    ],
+    [
+     "checks",
+     "Every check, A to Z"
+    ],
+    [
+     "settings",
+     "Settings"
+    ]
+   ]
+  }
+ ],
+ "number": 2
+}

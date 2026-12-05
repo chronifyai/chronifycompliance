@@ -1,0 +1,112 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/security_view
+
+    Security view: summary tiles, findings grouped by area, passed checks, ignored findings, invitation.
+
+    Example context (json):
+    {
+        "checked": "Checked 2:14 AM today.", "canscan": true,
+        "actionurl": "https://example.com/local/chronifycompliance/security.php", "sesskey": "abc", "sectiontabs": "",
+        "tiles": [{"group": "critical", "label": "3 critical", "value": 3, "url": "https://example.com/?filter=critical",
+            "active": false}],
+        "groups": [{"group": "access", "name": "Access and accounts", "counts": "1 critical", "open": true, "findings": []}],
+        "hasgroups": true, "showpassed": true, "haspassed": true, "passedopen": false,
+        "passedcount": 1, "passed": [{"checkid": "riskyroles", "name": "Risky capabilities for everyone",
+            "text": "Roles for everyone have no risky capabilities", "description": "Why it matters."}],
+        "ignored": [], "hasignored": false, "clearurl": null, "invitation": null,
+        "headline": "3 critical security problems", "kicker": "38 checks", "score": 54,
+        "bar": [{"key": "critical", "value": 3}, {"key": "warning", "value": 5}, {"key": "passed", "value": 30}],
+        "barlabel": "38 checks: 3 critical, 5 warnings, 30 passed"
+    }
+}}
+<div class="local-chronifycompliance-security" data-region="security-view">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:security, local_chronifycompliance{{/str}} · {{kicker}}</div>
+            <h1 class="lcc-h1">{{headline}}</h1>
+            <form method="post" action="{{actionurl}}" class="lcc-head-note">
+                {{checked}}
+                {{#canscan}}
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="check">
+                    <button type="submit" class="btn btn-link ms-1 align-baseline">{{#str}}report:recheck, local_chronifycompliance{{/str}}</button>
+                {{/canscan}}
+            </form>
+        </div>
+        {{{sectiontabs}}}
+    </header>
+
+    <div class="lcc-summary">
+        {{#score}}
+            <div class="lcc-summary-score"><span class="lcc-summary-value">{{score}}</span><span class="lcc-kicker mb-0">{{#str}}security:score, local_chronifycompliance{{/str}}</span></div>
+        {{/score}}
+        <div class="lcc-summary-bar">
+            <div class="lcc-stack" role="img" aria-label="{{barlabel}}">
+                {{#bar}}<i class="lcc-fill-{{key}}" style="flex: {{value}};"></i>{{/bar}}
+            </div>
+            <div class="lcc-summary-links">
+                {{#tiles}}
+                    <a class="lcc-sev lcc-sev-{{group}}{{#active}} is-active{{/active}}" href="{{url}}" data-filter="{{group}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>
+                {{/tiles}}
+                {{#clearurl}}<a class="lcc-sev" href="{{clearurl}}">{{#str}}security:showall, local_chronifycompliance{{/str}}</a>{{/clearurl}}
+            </div>
+        </div>
+    </div>
+
+    <div class="lcc-body">
+    {{#groups}}
+        <details class="lcc-group" data-group="{{group}}"{{#open}} open{{/open}}>
+            <summary class="lcc-group-head">
+                <span class="lcc-group-name">{{name}}</span>
+                <span class="lcc-mono lcc-group-counts">{{counts}}</span>
+            </summary>
+            <div class="lcc-group-body">
+                {{#findings}}{{> local_chronifycompliance/finding }}{{/findings}}
+            </div>
+        </details>
+    {{/groups}}
+    {{^hasgroups}}{{^passedopen}}<p class="text-muted">{{#str}}security:noproblems, local_chronifycompliance{{/str}}</p>{{/passedopen}}{{/hasgroups}}
+
+    {{#showpassed}}{{#haspassed}}
+        <details class="lcc-group" data-group="passed"{{#passedopen}} open{{/passedopen}}>
+            <summary class="lcc-group-head">
+                <span class="lcc-group-name">{{#str}}security:group:passed, local_chronifycompliance{{/str}}</span>
+                <span class="lcc-mono lcc-group-counts">{{#str}}security:passedcount, local_chronifycompliance, {{passedcount}}{{/str}}</span>
+            </summary>
+            <ul class="lcc-group-body lcc-passed">
+                {{#passed}}
+                    <li data-checkid="{{checkid}}" title="{{description}}">
+                        <span class="lcc-sev lcc-sev-passed">{{#str}}framework:status:met, local_chronifycompliance{{/str}}</span>
+                        <span><span class="fw-bold">{{name}}:</span> {{text}}</span>
+                    </li>
+                {{/passed}}
+            </ul>
+        </details>
+    {{/haspassed}}{{/showpassed}}
+
+    {{#hasignored}}
+        <details class="lcc-group" data-group="ignored">
+            <summary class="lcc-group-head"><span class="lcc-group-name">{{#str}}report:tab:ignored, local_chronifycompliance{{/str}}</span></summary>
+            <div class="lcc-group-body">{{#ignored}}{{> local_chronifycompliance/finding }}{{/ignored}}</div>
+        </details>
+    {{/hasignored}}
+
+    {{{invitation}}}
+    </div>
+</div>
