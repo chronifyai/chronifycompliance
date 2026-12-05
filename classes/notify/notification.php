@@ -122,7 +122,7 @@ abstract class notification {
      */
     public function default_settings(): array {
         return ['hour' => 8, 'weekday' => 1, 'limit' => 1, 'weekends' => false, 'stop' => true, 'text' => '',
-            'courses' => []];
+            'courses' => [], 'skip' => 0];
     }
 
     /**
