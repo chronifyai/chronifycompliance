@@ -39,7 +39,9 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewlearnerdiagnostic', $context);
 
-$url = new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $course->id]);
+$url = \local_chronifycompliance\local\page::keep_origin(
+    new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $course->id])
+);
 $PAGE->set_context($context);
 \local_chronifycompliance\local\page::setup_course(
     $url,
@@ -64,6 +66,16 @@ if ($userid) {
 $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="learner-diagnostic"]']);
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('learner:heading', 'local_chronifycompliance'));
+echo \local_chronifycompliance\local\page::open('completion', !\local_chronifycompliance\local\page::from_course(), 'whynot');
+echo \local_chronifycompliance\local\page::head(
+    get_string('nav:completion', 'local_chronifycompliance') . ' › '
+        . format_string($course->shortname, true, ['context' => $context])
+        . ' › ' . get_string('learner:title', 'local_chronifycompliance'),
+    $user ? fullname($user) : get_string('learner:heading', 'local_chronifycompliance'),
+    $user ? get_string('learner:heading', 'local_chronifycompliance') : ''
+);
+echo \local_chronifycompliance\local\page::body_start();
 echo $renderer->learner_report($course, $user, $explanation, array_values($matches), $search);
+echo \local_chronifycompliance\local\page::body_end();
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

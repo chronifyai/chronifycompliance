@@ -1,0 +1,137 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "export": {
+   "actionurl": "#",
+   "sesskey": "x",
+   "userid": 5,
+   "heading": "Export Maria Lopez",
+   "formats": [
+    {
+     "value": "pdf",
+     "checked": true,
+     "label": "PDF for an audit file",
+     "desc": "Every tab you tick below, with a signature block"
+    },
+    {
+     "value": "courses",
+     "checked": false,
+     "label": "CSV of her courses",
+     "desc": "One row per course with every column of Summary"
+    },
+    {
+     "value": "timeline",
+     "checked": false,
+     "label": "CSV of her timeline",
+     "desc": "One row per event"
+    }
+   ],
+   "tabs": [
+    {
+     "value": "summary",
+     "checked": true,
+     "label": "Summary"
+    },
+    {
+     "value": "training",
+     "checked": true,
+     "label": "Training"
+    },
+    {
+     "value": "time",
+     "checked": true,
+     "label": "Time"
+    },
+    {
+     "value": "assessment",
+     "checked": true,
+     "label": "Assessment"
+    },
+    {
+     "value": "engagement",
+     "checked": false,
+     "label": "Engagement"
+    },
+    {
+     "value": "timeline",
+     "checked": true,
+     "label": "Timeline, last 90 days"
+    }
+   ],
+   "cancelurl": "#",
+   "preview": "<table cellpadding=\"0\" style=\"border-bottom:2px solid #0d1117\"><tr><td width=\"70%\"><span style=\"font-size:7pt;color:#4a4f57\">LEARNER REPORT · NORTHFIELD LEARNING</span><br><span style=\"font-size:18pt;font-weight:bold\">Maria Lopez</span><br><span style=\"font-size:8pt;color:#4a4f57\">maria.lopez@northfield.example · Care services · Northfield North · Manager Tom Becker</span></td><td width=\"30%\" align=\"right\" style=\"font-size:7pt;color:#4a4f57\">DATA AS OF<br>4 DEC 2026, 4:00 AM</td></tr></table><p style=\"font-size:11pt;font-weight:bold\">Has completed 2 of her 4 courses. 1 required course is overdue: Fire safety refresher, 12 days.</p>",
+   "footer": "Chronify.Compliance for Moodle™"
+  }
+ }
+}

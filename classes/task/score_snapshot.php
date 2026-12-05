@@ -41,5 +41,6 @@ class score_snapshot extends \core\task\scheduled_task {
     public function execute(): void {
         $score = health_score::snapshot();
         mtrace('Health score: ' . ($score->overall ?? 'none'));
+        mtrace('Courses scored: ' . health_score::course_snapshot());
     }
 }
