@@ -1,0 +1,244 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "assessment": {
+   "numbers": [
+    {
+     "label": "Average grade",
+     "value": "73%",
+     "sub": "Course average 78%",
+     "tone": "warn"
+    },
+    {
+     "label": "Quiz attempts",
+     "value": "4",
+     "sub": "1 passed",
+     "tone": "info"
+    },
+    {
+     "label": "Assignments",
+     "value": "3",
+     "sub": "1 missing",
+     "tone": "crit"
+    },
+    {
+     "label": "Waiting for a grade",
+     "value": "1",
+     "sub": "Reflection log",
+     "tone": "info"
+    }
+   ],
+   "grades": [
+    {
+     "course": "Data protection basics",
+     "url": "#",
+     "grade": "92%",
+     "pass": "80%",
+     "average": "84%",
+     "state": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "shade": ""
+    },
+    {
+     "course": "New Starter Induction",
+     "url": "#",
+     "grade": "88%",
+     "pass": "60%",
+     "average": "79%",
+     "state": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "shade": ""
+    },
+    {
+     "course": "Safeguarding 2026",
+     "url": "#",
+     "grade": "72%",
+     "pass": "60%",
+     "average": "74%",
+     "state": {
+      "status": "inprogress",
+      "label": "In progress"
+     },
+     "shade": ""
+    },
+    {
+     "course": "Fire safety refresher",
+     "url": "#",
+     "grade": "41%",
+     "pass": "70%",
+     "average": "76%",
+     "state": {
+      "status": "atrisk",
+      "label": "At risk"
+     },
+     "shade": "warn"
+    }
+   ],
+   "hasgrades": true,
+   "quizzes": [
+    {
+     "name": "Final check",
+     "url": "#",
+     "course": "Safeguarding 2026",
+     "attempts": "2 of 3",
+     "best": "6 of 10",
+     "pass": "8 of 10",
+     "last": "3 Dec",
+     "state": {
+      "status": "atrisk",
+      "label": "At risk"
+     },
+     "shade": "warn"
+    },
+    {
+     "name": "Module 2 check",
+     "url": "#",
+     "course": "Fire safety refresher",
+     "attempts": "1 of 2",
+     "best": "4 of 10",
+     "pass": "7 of 10",
+     "last": "9 Nov",
+     "state": {
+      "status": "atrisk",
+      "label": "At risk"
+     },
+     "shade": "warn"
+    },
+    {
+     "name": "GDPR quiz",
+     "url": "#",
+     "course": "Data protection basics",
+     "attempts": "1",
+     "best": "9 of 10",
+     "pass": "8 of 10",
+     "last": "1 Oct",
+     "state": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "shade": ""
+    }
+   ],
+   "hasquizzes": true,
+   "quizcount": "3 quizzes",
+   "assignments": [
+    {
+     "name": "Risk assessment upload",
+     "url": "#",
+     "course": "Fire safety refresher",
+     "due": "14 Nov",
+     "submitted": "",
+     "grade": "",
+     "state": {
+      "status": "missing",
+      "label": "Missing"
+     },
+     "shade": "crit"
+    },
+    {
+     "name": "Reflection log",
+     "url": "#",
+     "course": "Safeguarding 2026",
+     "due": "28 Nov",
+     "submitted": "30 Nov",
+     "grade": "",
+     "state": {
+      "status": "late",
+      "label": "Late"
+     },
+     "shade": ""
+    },
+    {
+     "name": "Case study",
+     "url": "#",
+     "course": "New Starter Induction",
+     "due": "5 Sep",
+     "submitted": "4 Sep",
+     "grade": "18 of 20",
+     "state": {
+      "status": "graded",
+      "label": "Graded"
+     },
+     "shade": ""
+    }
+   ],
+   "hasassignments": true,
+   "assigncount": "3 assignments"
+  }
+ }
+}

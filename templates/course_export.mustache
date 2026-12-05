@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_export
+
+    Course report: what to export (a PDF for an audit file or a CSV), what the PDF includes, and a preview of its first
+    page.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "x", "courseid": 5, "heading": "Export Fire safety refresher",
+        "formats": [{"value": "pdf", "checked": true, "label": "PDF for an audit file", "desc": "Every tab you tick below"}],
+        "tabs": [{"value": "summary", "checked": true, "label": "Summary"}], "cancelurl": "#", "preview": "<p>Report</p>",
+        "footer": "Chronify.Compliance for Moodle"
+    }
+}}
+<div class="lcc-lr-export" data-region="course-export">
+    <form class="lcc-lr-exportmenu" method="post" action="{{actionurl}}">
+        <input type="hidden" name="id" value="{{courseid}}"><input type="hidden" name="export" value="1">
+        <input type="hidden" name="download" value="1"><input type="hidden" name="sesskey" value="{{sesskey}}">
+        <div class="lcc-dmono lcc-lr-kicker">{{heading}}</div>
+        {{#formats}}<label class="lcc-lr-opt"><input type="radio" name="format" value="{{value}}"{{#checked}} checked{{/checked}}><span><b>{{label}}</b><span>{{desc}}</span></span></label>{{/formats}}
+        <hr>
+        <div class="lcc-dmono lcc-lr-kicker">{{#str}}learnerreport:export:include, local_chronifycompliance{{/str}}</div>
+        {{#tabs}}<label class="lcc-lr-opt"><input type="checkbox" name="tabs[]" value="{{value}}"{{#checked}} checked{{/checked}}><span><b>{{label}}</b></span></label>{{/tabs}}
+        <hr>
+        <label class="lcc-lr-opt"><input type="checkbox" name="signature" value="1" checked><span><b>{{#str}}learnerreport:export:signature, local_chronifycompliance{{/str}}</b><span>{{#str}}learnerreport:export:signaturedesc, local_chronifycompliance{{/str}}</span></span></label>
+        <div class="lcc-lr-exportbtns"><button type="submit" class="lcc-dbtn lcc-dbtn-ink">{{#str}}learnerreport:export:download, local_chronifycompliance{{/str}}</button><a href="{{cancelurl}}">{{#str}}cancel{{/str}}</a></div>
+    </form>
+    <div class="lcc-lr-a4wrap" aria-label="{{#str}}learnerreport:export:preview, local_chronifycompliance{{/str}}">
+        <div class="lcc-lr-a4"><div class="lcc-lr-a4inner">{{{preview}}}</div><div class="lcc-lr-a4foot"><span>{{footer}}</span><span>{{#str}}learnerreport:export:page1, local_chronifycompliance{{/str}}</span></div></div>
+    </div>
+</div>
+<p class="lcc-lr-note lcc-lr-muted">{{#str}}learnerreport:export:note, local_chronifycompliance{{/str}}</p>

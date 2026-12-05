@@ -17,12 +17,16 @@
 namespace local_chronifycompliance\report;
 
 use local_chronifycompliance\data\dataset_registry;
+use local_chronifycompliance\data\datasets\cmtime;
+use local_chronifycompliance\data\datasets\sitetime;
 use local_chronifycompliance\data\datasets\usertime;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\output\designed_table;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(usertime::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(cmtime::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(sitetime::class)]
 /**
  * Tests of the time columns of Stage N: time per person, the usual time per course and the pace tags.
  *
@@ -31,6 +35,8 @@ use local_chronifycompliance\output\designed_table;
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_chronifycompliance\data\datasets\usertime
+ * @covers \local_chronifycompliance\data\datasets\cmtime
+ * @covers \local_chronifycompliance\data\datasets\sitetime
  * @covers \local_chronifycompliance\report\reports\courseprogress
  * @covers \local_chronifycompliance\report\reports\useraccess
  */
@@ -109,5 +115,45 @@ final class stagen_test extends \advanced_testcase {
             "SELECT COUNT(1) FROM {" . $def['table'] . "} dt WHERE " . str_replace('{alias}', 'dt', $def['where']),
             $def['params']
         ));
+    }
+
+    /**
+     * Median time per activity, site time per day and the median visit.
+     */
+    public function test_activity_and_site_time(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course();
+        $assign = $gen->create_module('assign', ['course' => $course->id]);
+        $today = timetrack::day(time());
+        foreach ([600, 1200, 3000] as $i => $seconds) {
+            $user = $gen->create_user();
+            $DB->insert_record(timetrack::TABLE_DAY, ['userid' => $user->id, 'courseid' => $course->id,
+                'cmid' => $assign->cmid, 'kind' => 'activity', 'day' => $today, 'seconds' => $seconds]);
+            $DB->insert_record(timetrack::TABLE_SESSION, ['userid' => $user->id, 'timestart' => time() - $seconds - 60,
+                'timeend' => time() - 60, 'seconds' => $seconds]);
+        }
+        set_config('timetrackstart', $today, 'local_chronifycompliance');
+        set_config('refreshfirstload', 400, 'local_chronifycompliance');
+        foreach (['cmtime', 'sitetime'] as $id) {
+            $dataset = dataset_registry::get_dataset($id);
+            refresher::reset($dataset);
+            do {
+                $outcome = refresher::refresh($dataset, ['pace' => 0]);
+            } while ($outcome->result === refresher::RESULT_MORE);
+            $this->assertSame(refresher::RESULT_DONE, $outcome->result, $id . ' ' . ($outcome->error ?? ''));
+        }
+        $cm = $DB->get_record(cmtime::TABLE, ['cmid' => $assign->cmid]);
+        $this->assertSame('assign', $cm->modname);
+        $this->assertSame((int) $assign->id, (int) $cm->instance);
+        $this->assertSame(3, (int) $cm->people);
+        $this->assertSame(1200, (int) $cm->median);
+        $site = $DB->get_record(sitetime::TABLE, ['day' => $today]);
+        $this->assertSame(4800, (int) $site->seconds);
+        $this->assertSame(0, (int) $site->est);
+        $this->assertSame(3, (int) $site->visits);
+        $this->assertSame(1200, (int) $site->mediansession);
     }
 }

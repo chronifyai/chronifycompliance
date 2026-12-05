@@ -361,7 +361,9 @@ class assignments extends designed_report {
                     'format' => fn($v) => (int) $v > 0 ? self::amount(floor((int) $v / DAYSECS), 'day') : '-'],
                 ['name' => 'late', 'title' => $title('late'), 'type' => self::PERCENT,
                     'field' => "(SELECT ROUND(100.0 * SUM(lccs.late) / COUNT(1)) {$sub} AND lccs.timesubmitted >= {$from})"],
+                self::time_column('time', 'report:assignments:col:time', self::cm_time_sql('{alias}.cmid')),
                 ['name' => 'teacher', 'title' => $title('teacher'), 'type' => self::TEXT, 'field' => 'lcct.lastname',
+                    'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lcct.id'],
                     'extra' => ['tfirstname' => 'lcct.firstname', 'tlastname' => 'lcct.lastname'],
                     'format' => fn($v, $row) => $row && $row->tlastname !== null
                         ? self::person_name((object) ['firstname' => $row->tfirstname, 'lastname' => $row->tlastname]) : ''],

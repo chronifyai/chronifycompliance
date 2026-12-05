@@ -319,6 +319,7 @@ class h5p extends designed_report {
                                        / COUNT(DISTINCT lcca.userid) {$attempts})"],
                 ['name' => 'score', 'title' => $title('score'), 'type' => self::PERCENT,
                     'field' => "(SELECT AVG(CASE WHEN lcca.scored = 1 THEN lcca.score END) {$attempts})"],
+                self::time_column('time', 'report:h5p:col:time', self::cm_time_sql('{alias}.cmid')),
             ],
             'sort' => ['finished', SORT_ASC],
         ];
