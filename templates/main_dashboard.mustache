@@ -26,8 +26,8 @@
         "canscan": true, "cancancel": false, "scanurl": "https://example.com/local/chronifycompliance/index.php",
         "sesskey": "abc", "invitation": null, "setupdone": false,
         "setupurl": "https://example.com/local/chronifycompliance/setup.php",
-        "issection": false, "sectionhead": null, "sectiontile": null, "seeall": null, "stall": null, "scormcard": null,
-        "frameworksurl": "#",
+        "issection": false, "sectionhead": null, "overview": null, "sectiontile": null, "seeall": null, "stall": null, "scormcard": null, "week": null,
+        "frameworksurl": "#", "kanonikcontacturl": "#",
         "score": {"label": "Overall health", "value": 72, "hasvalue": true, "status": "attention", "statuslabel": "Needs attention",
             "change": "Up 4 since last week", "headline": "4 critical problems hold the score back. Clear them and the site reads 88.",
             "ruler": {"now": 72, "healthy": 80, "projected": 88, "gainwidth": 16, "label": "Score scale", "nowalign": "middle", "gainalign": "middle", "hidemax": false} },
@@ -43,8 +43,6 @@
         "frameworks": [{"name": "NIST CSF 2.0", "met": 58, "partly": 19, "rest": 29, "total": 106, "label": "NIST",
             "url": "https://example.com/local/chronifycompliance/frameworks.php?fw=nistcsf2"}],
         "hasframeworks": true,
-        "breakdown": [{"name": "Pass grade missing", "pack": "Completion", "points": "6 points"}],
-        "hasbreakdown": true,
         "actions": [{"checkid": "nopassgrade", "severity": "critical", "severitylabel": "Critical",
             "points": "6 points", "gain": "+6", "text": "Pass grade missing in 4 courses", "description": "Why it matters.", "tag": null,
             "fixid": null, "url": "https://example.com/local/chronifycompliance/completion.php?checkid=nopassgrade",
@@ -102,6 +100,15 @@
                 {{{tabs}}}
             </header>
         {{/sectionhead}}
+        {{#overview}}
+            <header class="lcc-head" data-region="overview-head">
+                <div class="lcc-head-text">
+                    <div class="lcc-kicker">{{kicker}}</div>
+                    <h1 class="lcc-h1">{{headline}}</h1>
+                    <p class="lcc-head-note">{{note}}</p>
+                </div>
+            </header>
+        {{/overview}}
         {{#score}}
             <section class="lcc-head lcc-scoreband" data-region="score">
                 <div class="lcc-scoreband-top">
@@ -132,19 +139,31 @@
                         {{^hidemax}}<span class="lcc-ruler-label lcc-ruler-max lcc-mono" aria-hidden="true">100</span>{{/hidemax}}
                     </div>
                 {{/ruler}}
-                {{#hasbreakdown}}
-                    <details class="lcc-breakdown" data-region="breakdown">
-                        <summary>{{#str}}dashboard:breakdown, local_chronifycompliance{{/str}}</summary>
-                        <ul>
-                            {{#breakdown}}
-                                <li><span>{{name}} <span class="text-muted">({{pack}})</span></span><span class="lcc-mono">{{points}}</span></li>
-                            {{/breakdown}}
-                        </ul>
-                    </details>
-                {{/hasbreakdown}}
             </section>
         {{/score}}
 
+        {{#overview}}
+            <div class="lcc-ovpanels" data-region="overview-panels">
+                {{#panels}}
+                    <section class="lcc-ovpanel" data-panel="{{key}}" aria-labelledby="lcc-ovpanel-{{key}}">
+                        <div class="lcc-kicker mb-0">{{kicker}}</div>
+                        <h2 class="lcc-ovpanel-title" id="lcc-ovpanel-{{key}}">{{title}}</h2>
+                        <p class="lcc-ovpanel-note">{{note}}</p>
+                        <dl class="lcc-ovpanel-rows">
+                            {{#rows}}
+                                <div class="lcc-ovpanel-row">
+                                    <dt>{{#detail}}<span class="lcc-ovpanel-name">{{label}}</span><span class="lcc-ovpanel-detail">{{detail}}</span>{{/detail}}{{^detail}}{{label}}{{/detail}}</dt>
+                                    <dd class="lcc-ovpanel-value{{#critical}} lcc-sev-critical{{/critical}}">{{value}}</dd>
+                                </div>
+                            {{/rows}}
+                        </dl>
+                        <a class="lcc-ovpanel-link" href="{{url}}">{{link}} <span aria-hidden="true">&rarr;</span></a>
+                    </section>
+                {{/panels}}
+                {{#notifications}}{{> local_chronifycompliance/notifications_overview }}{{/notifications}}
+            </div>
+        {{/overview}}
+        {{^overview}}
         <div class="lcc-strip lcc-packs">
             {{#packs}}
                 {{#url}}<a class="lcc-strip-item lcc-pack" href="{{url}}" data-pack="{{pack}}">{{/url}}
@@ -169,13 +188,15 @@
                 </a>
             {{/sectiontile}}
         </div>
+        {{/overview}}
 
+        {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
         <div class="lcc-split">
             <section class="lcc-queue" data-region="top-actions">
                 {{#scanning}}{{> local_chronifycompliance/dashboard_scanning }}{{/scanning}}
                 <div class="lcc-section-head">
                     <h2>{{#str}}dashboard:actions, local_chronifycompliance{{/str}}</h2>
-                    <span class="lcc-kicker mb-0">{{#str}}dashboard:actions:sorted, local_chronifycompliance{{/str}}</span>
+                    <span class="lcc-kicker mb-0">{{#overview}}{{#str}}dashboard:actions:site, local_chronifycompliance{{/str}}{{/overview}}{{^overview}}{{#str}}dashboard:actions:sorted, local_chronifycompliance{{/str}}{{/overview}}</span>
                 </div>
                 {{#hasactions}}
                     <ol class="lcc-ledger">
@@ -206,7 +227,7 @@
                 {{^hasactions}}<p class="text-muted mb-0">{{#str}}dashboard:actions:none, local_chronifycompliance{{/str}}</p>{{/hasactions}}
                 {{#seeall}}<a class="lcc-seeall" href="{{url}}">{{text}} <span aria-hidden="true">&rarr;</span></a>{{/seeall}}
             </section>
-            <aside class="lcc-aside{{#issection}} lcc-aside-cards{{/issection}}">
+            <aside class="lcc-aside lcc-aside-cards">
                 {{#stall}}
                     <section data-region="stall">
                         <div class="lcc-aside-head"><h2>{{#str}}section:completion:stall, local_chronifycompliance{{/str}}</h2><a href="{{url}}">{{#str}}report:courseprogress:name, local_chronifycompliance{{/str}}</a></div>
@@ -241,6 +262,7 @@
                             </a>
                         {{/frameworks}}
                         <div class="lcc-legend lcc-mono"><span><i class="lcc-fill-ink"></i>{{#str}}framework:status:met, local_chronifycompliance{{/str}}</span><span><i class="lcc-fill-grey"></i>{{#str}}framework:status:partly, local_chronifycompliance{{/str}}</span><span><i class="lcc-fill-light"></i>{{#str}}dashboard:framework:rest, local_chronifycompliance{{/str}}</span></div>
+                        <p class="lcc-kanonik-more"><a href="{{kanonikcontacturl}}">{{#str}}kanonik:need, local_chronifycompliance{{/str}} {{#str}}kanonik:contact, local_chronifycompliance{{/str}}</a></p>
                     </section>
                 {{/hasframeworks}}
                 {{#trend}}

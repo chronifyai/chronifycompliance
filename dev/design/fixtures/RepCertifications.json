@@ -125,6 +125,7 @@
    "Person",
    "Certification",
    "Completed ",
+   "Time in course ",
    "Expires ",
    "Department",
    "Status"
@@ -134,6 +135,7 @@
     "Aisha Rahman",
     "Safeguarding 2026",
     "12 Dec 2025",
+    "4.1 h",
     "12 Dec 2026",
     "Care",
     "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">9 DAYS LEFT</span>"
@@ -142,6 +144,7 @@
     "Lucas Martin",
     "Fire safety refresher",
     "28 Nov 2025",
+    "1.6 h",
     "28 Nov 2026",
     "Facilities",
     "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#C2300F\">LAPSED</span>"
@@ -150,6 +153,7 @@
     "Sofia Rossi",
     "Data protection basics",
     "3 Jan 2026",
+    "2.2 h",
     "3 Jan 2027",
     "Sales",
     "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#8A5A00\">31 DAYS LEFT</span>"
@@ -158,11 +162,12 @@
     "Chen Wei",
     "Code of Conduct 2026",
     "14 Feb 2026",
+    "",
     "14 Feb 2027",
     "Finance",
     "<span style=\"font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;color:#2F6B00\">VALID</span>"
    ]
   ],
-  "sortcol": 3
+  "sortcol": 4
  }
 }

@@ -169,7 +169,7 @@
    ]
   },
   {
-   "p": "On the Overview, Fix all criticals is one button per team: Fix completion criticals writes to ChronifyAI Experts and Fix security criticals writes to Kanonik Experts, each with all of its team's critical problems ticked. A button shows only when its team has critical problems."
+   "p": "Fix all criticals is one button on each section's dashboard: Fix completion criticals on Completion writes to ChronifyAI Experts and Fix security criticals on Security and Compliance writes to Kanonik Experts, each with all of its team's critical problems ticked. A button shows only when its team has critical problems."
   },
   {
    "p": "On the Frameworks view, a control that is not met or partly met has Ask an expert. The email to Kanonik Experts names the framework, the control and the problems behind it, so they can plan the whole control, including the parts outside Moodle™ such as policies and people."

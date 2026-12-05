@@ -25,6 +25,7 @@ use local_chronifycompliance\framework\evaluator;
 use local_chronifycompliance\framework\result_store;
 use local_chronifycompliance\local\dashboard_data;
 use local_chronifycompliance\local\sections;
+use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\report\risk_score;
 use renderer_base;
 
@@ -53,6 +54,201 @@ class section_dashboard {
             return self::export_completion($tabs);
         }
         return self::export_security($tabs);
+    }
+
+    /**
+     * The Overview: one panel per section of the side menu, each with its main figures and a link to it.
+     *
+     * @param \stdClass $score Site score, see health_score::site().
+     * @param renderer_base $output
+     * @return array
+     */
+    public static function export_overview(\stdClass $score, renderer_base $output): array {
+        $component = 'local_chronifycompliance';
+        return [
+            'kicker' => get_string('nav:dashboard', $component),
+            'headline' => get_string('overview:headline', $component),
+            'note' => get_string('overview:note', $component),
+            'panels' => [
+                self::panel_completion(),
+                self::panel_security(),
+                self::panel_reports(),
+                self::panel_data(),
+            ],
+        ];
+    }
+
+    /**
+     * One panel of the Overview.
+     *
+     * @param string $key Menu key of the section.
+     * @param string $title
+     * @param string $note
+     * @param array $rows Each with label, value, and optional detail and critical.
+     * @return array
+     */
+    private static function panel(string $key, string $title, string $note, array $rows): array {
+        $component = 'local_chronifycompliance';
+        $name = get_string('nav:' . $key, $component);
+        return [
+            'key' => $key,
+            'kicker' => $name,
+            'title' => $title,
+            'note' => $note,
+            'rows' => array_map(fn($row) => $row + ['detail' => null, 'critical' => false], $rows),
+            'link' => get_string('overview:open', $component, $name),
+            'url' => workspace_nav::get_pages()[$key]->out(false),
+        ];
+    }
+
+    /**
+     * Completion panel: courses with critical problems, learners at high risk and recent completions.
+     *
+     * @return array
+     */
+    private static function panel_completion(): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $summary = dashboard_data::get_summary();
+        $section = \local_chronifycompliance\score\health_score::section(sections::PACKS[sections::COMPLETION]);
+        $rows = [['label' => get_string('overview:completion:critical', $component),
+            'value' => base_report::number($summary['critical']), 'critical' => $summary['critical'] > 0]];
+        $pass = dataset::get_complete_pass('progress');
+        if ($pass) {
+            $high = (int) (new risk_score())->get('risk_band_high');
+            $risk = $DB->count_records_select(
+                progress::TABLE,
+                'pass = :pass AND risk >= :high',
+                ['pass' => $pass, 'high' => $high]
+            );
+            $done = $DB->count_records_select(
+                progress::TABLE,
+                'pass = :pass AND timecompleted >= :since',
+                ['pass' => $pass, 'since' => time() - 30 * DAYSECS]
+            );
+            $rows[] = ['label' => get_string('overview:completion:risk', $component), 'value' => base_report::number($risk)];
+            $rows[] = ['label' => get_string('overview:completion:done', $component), 'value' => base_report::number($done)];
+        }
+        $headline = $summary['critical'] ? get_string(
+            $summary['critical'] === 1 ? 'completion:headline:one' : 'completion:headline:critical',
+            $component,
+            $summary['critical']
+        ) : get_string('completion:headline:none', $component);
+        $note = $section->score === null ? get_string('section:completion:note', $component)
+            : get_string('overview:completion:note', $component, $section->score);
+        return self::panel('completion', $headline, $note, $rows);
+    }
+
+    /**
+     * Security and Compliance panel: its score, critical problems and controls met.
+     *
+     * @return array
+     */
+    private static function panel_security(): array {
+        $component = 'local_chronifycompliance';
+        $section = \local_chronifycompliance\score\health_score::section(sections::PACKS[sections::SECURITY]);
+        $critical = fix_help::count_criticals(sections::TEAMS[sections::SECURITY]);
+        $rows = [];
+        if ($section->score !== null) {
+            $rows[] = ['label' => get_string('overview:security:score', $component), 'value' => (string) $section->score];
+        }
+        $rows[] = ['label' => get_string('overview:security:critical', $component), 'value' => (string) $critical,
+            'critical' => $critical > 0];
+        [$met, $total] = self::controls_met();
+        if ($total) {
+            $rows[] = ['label' => get_string('overview:security:controls', $component),
+                'value' => get_string('overview:security:controls:value', $component, ['met' => $met, 'total' => $total])];
+        }
+        $title = $critical ? get_string(
+            $critical === 1 ? 'overview:security:title:one' : 'overview:security:title',
+            $component,
+            $critical
+        ) : get_string('overview:security:title:none', $component);
+        return self::panel('security', $title, get_string('overview:security:note', $component), $rows);
+    }
+
+    /**
+     * Reports panel: the reports that changed the worrying way since last week, most first.
+     *
+     * @return array
+     */
+    private static function panel_reports(): array {
+        $component = 'local_chronifycompliance';
+        $data = \local_chronifycompliance\report\summary_store::get();
+        $looks = [];
+        foreach (\local_chronifycompliance\report\report_registry::get_reports() as $id => $report) {
+            $look = \local_chronifycompliance\report\summary_store::look($report, $data);
+            if ($look) {
+                $looks[] = ['label' => $report->get_name(), 'value' => $data['reports'][$id]['value'],
+                    'detail' => $look['text'], 'percent' => $look['percent'], 'order' => $report->get_order()];
+            }
+        }
+        usort($looks, fn($a, $b) => [$b['percent'], $a['order']] <=> [$a['percent'], $b['order']]);
+        $count = count($looks);
+        $rows = array_map(fn($look) => array_diff_key($look, ['percent' => 0, 'order' => 0]), array_slice($looks, 0, 3));
+        $title = $count ? get_string($count === 1 ? 'overview:reports:title:one' : 'overview:reports:title', $component, $count)
+            : get_string('overview:reports:title:none', $component);
+        return self::panel('reports', $title, get_string('overview:reports:note', $component), $rows);
+    }
+
+    /**
+     * Data processing panel: how fresh the data is, refreshes that failed and the next refresh.
+     *
+     * @return array
+     */
+    private static function panel_data(): array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $datasets = \local_chronifycompliance\data\dataset_registry::get_datasets();
+        $failed = 0;
+        foreach (array_keys($datasets) as $id) {
+            $state = \local_chronifycompliance\data\refresher::get_state($id);
+            if ($state && $state->status === \local_chronifycompliance\data\refresher::STATUS_FAILED) {
+                $failed++;
+            }
+        }
+        $last = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . \local_chronifycompliance\data\refresher::TABLE . '}');
+        $next = data_view::get_next_refresh();
+        $timeformat = get_string('strftimetime', 'langconfig');
+        $rows = [];
+        if ($last) {
+            $rows[] = ['label' => get_string('overview:data:asof', $component), 'value' => data_age::format_time($last)];
+        }
+        $rows[] = ['label' => get_string('overview:data:failed', $component), 'value' => (string) $failed,
+            'critical' => $failed > 0];
+        if ($next) {
+            $rows[] = ['label' => get_string('overview:data:next', $component), 'value' => userdate($next, $timeformat)];
+        }
+        $title = $failed ? get_string($failed === 1 ? 'overview:data:title:one' : 'overview:data:title', $component, $failed)
+            : get_string($last ? 'overview:data:title:fresh' : 'overview:data:title:never', $component);
+        $hours = get_config($component, 'refreshhours');
+        $hours = $hours === false ? \local_chronifycompliance\data\refresher::DEFAULT_HOURS : trim((string) $hours);
+        if (preg_match('/^(\d{1,2})-(\d{1,2})$/', $hours, $m)) {
+            $day = usergetmidnight(time(), \core_date::get_server_timezone());
+            $note = get_string('overview:data:note', $component, ['count' => count($datasets),
+                'from' => userdate($day + (int) $m[1] * HOURSECS, $timeformat, \core_date::get_server_timezone()),
+                'to' => userdate($day + (int) $m[2] * HOURSECS, $timeformat, \core_date::get_server_timezone())]);
+        } else {
+            $note = get_string('overview:data:note:any', $component, count($datasets));
+        }
+        return self::panel('data', $title, $note, $rows);
+    }
+
+    /**
+     * Controls met inside Moodle across the chosen frameworks.
+     *
+     * @return int[] Met and total.
+     */
+    private static function controls_met(): array {
+        $met = 0;
+        $total = 0;
+        foreach (array_keys(frameworks_view::get_chosen()) as $id) {
+            $counts = result_store::get_summary($id)['counts'];
+            unset($counts[evaluator::OUTSIDE]);
+            $met += $counts[evaluator::MET];
+            $total += array_sum($counts);
+        }
+        return [$met, $total];
     }
 
     /**
@@ -92,6 +288,54 @@ class section_dashboard {
             ] : null,
             'stall' => self::export_stall(),
             'scormcard' => self::export_scorm(),
+            'week' => self::export_week(optional_param('week', '', PARAM_ALPHA) === 'all'),
+        ];
+    }
+
+    /**
+     * Courses that need a look this week, from the nightly ranking: the first five, each opening the course report at
+     * the right tab, null before the first ranking or when nothing needs a look.
+     *
+     * @param bool $all Every ranked course instead of the first five.
+     * @return array|null
+     */
+    public static function export_week(bool $all = false): ?array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $week = \local_chronifycompliance\course\week::get($all ? 0 : \local_chronifycompliance\course\week::SHOWN);
+        if (!$week['courses']) {
+            return null;
+        }
+        $names = $DB->get_records_list('course', 'id', array_column($week['courses'], 'courseid'), '', 'id, fullname');
+        $rows = [];
+        foreach ($week['courses'] as $row) {
+            $id = (int) $row->courseid;
+            [$tab, $params, $action] = match ($row->reason) {
+                'notready' => ['summary', [], 'getready'],
+                'stuck' => ['learners', ['f' => 'stuck'], 'open'],
+                'atrisk' => ['learners', [], 'open'],
+                'behind' => ['teachers', ['message' => 'teacher'], 'note'],
+                default => ['health', [], 'open'],
+            };
+            $rows[] = [
+                'position' => (int) $row->position,
+                'name' => isset($names[$id]) ? format_string($names[$id]->fullname) : '',
+                'url' => course_view::url($id)->out(false),
+                'reason' => $row->reason,
+                'tag' => get_string('week:tag:' . $row->reason, $component),
+                'detail' => get_string('week:detail:' . $row->reason, $component, (object) $row->details),
+                'actionurl' => course_view::url($id, $tab, $params)->out(false),
+                'action' => get_string('week:action:' . $action, $component),
+            ];
+        }
+        return [
+            'rows' => $rows,
+            'count' => get_string('week:count', $component, (object) ['shown' => count($rows), 'total' => $week['total']]),
+            'seeall' => !$all && $week['total'] > count($rows) ? [
+                'text' => get_string('week:seeall', $component, $week['total']),
+                'url' => (new \moodle_url('/local/chronifycompliance/completion.php', ['week' => 'all']))->out(false),
+            ] : null,
+            'note' => get_string('week:note', $component),
         ];
     }
 
@@ -111,14 +355,7 @@ class section_dashboard {
             $headline = get_string('section:security:title:none', $component);
         }
         $checks = count(check_registry::get_checks(null, true, sections::PACKS[sections::SECURITY]));
-        $met = 0;
-        $total = 0;
-        foreach (array_keys(frameworks_view::get_chosen()) as $id) {
-            $counts = result_store::get_summary($id)['counts'];
-            unset($counts[evaluator::OUTSIDE]);
-            $met += $counts[evaluator::MET];
-            $total += array_sum($counts);
-        }
+        [$met, $total] = self::controls_met();
         return [
             'sectionhead' => [
                 'kicker' => get_string('nav:security', $component),
