@@ -41,6 +41,7 @@ final class control {
      * @param string $rule How the checks combine: all or any.
      * @param string $outside Why the plugin cannot judge the control (empty when checks are linked).
      * @param string $note What the linked checks cover of the control, for the evidence export.
+     * @param string $clause Link to the clause in the official text.
      */
     public function __construct(
         /** @var string Control id. */
@@ -59,6 +60,8 @@ final class control {
         public readonly string $outside,
         /** @var string What the checks cover. */
         public readonly string $note,
+        /** @var string Link to the clause in the official text. */
+        public readonly string $clause = '',
     ) {
     }
 

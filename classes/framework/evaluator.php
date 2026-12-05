@@ -30,8 +30,9 @@ use local_chronifycompliance\local\setup;
  * - fail: an open warning or critical finding;
  * - ignored: the only warning or critical findings were ignored by an administrator (counts as not passing,
  *   because ignoring a problem does not meet a control);
+ * - external: the check says a provider outside Moodle handles it (every administrator signs in through SSO);
  * - off: the check is turned off; notrun: it has not run yet; error: it failed on its last run; missing: the check
- *   no longer exists. These four give no evidence either way and are left out.
+ *   no longer exists. These five give no evidence either way and are left out.
  *
  * A control with checks is Met when the rule holds for the checks that gave evidence (all of them pass, or with
  * rule any at least one), Not met when none pass, Partly met otherwise, and Not checked when no check gave evidence.
@@ -83,16 +84,20 @@ final class evaluator {
                  WHERE status IN (:open, :ignored)
               GROUP BY checkid, status, severity, messagekey";
         $rs = $DB->get_recordset_sql($sql, ['open' => finding::STATUS_OPEN, 'ignored' => finding::STATUS_IGNORED]);
-        $empty = ['open' => 0, 'ignored' => 0, 'info' => 0, 'courses' => 0, 'severity' => 0];
+        $empty = ['open' => 0, 'ignored' => 0, 'info' => 0, 'courses' => 0, 'severity' => 0, 'external' => 0];
         $gaps = [];
+        $externals = [];
         foreach ($rs as $row) {
             $c = $counts[$row->checkid] ?? $empty;
             if (!isset($gaps[$row->checkid])) {
                 $check = check_registry::get_check($row->checkid);
                 $gaps[$row->checkid] = $check ? $check->get_gap_messages() : [];
+                $externals[$row->checkid] = $check ? $check->get_external_messages() : [];
             }
             $gap = in_array($row->messagekey, $gaps[$row->checkid], true);
-            if ((int) $row->severity < base_check::SEVERITY_WARNING && !$gap) {
+            if ($row->status === finding::STATUS_OPEN && in_array($row->messagekey, $externals[$row->checkid], true)) {
+                $c['external'] += (int) $row->n;
+            } else if ((int) $row->severity < base_check::SEVERITY_WARNING && !$gap) {
                 $c['info'] += (int) $row->n;
             } else {
                 $c[$row->status === finding::STATUS_OPEN ? 'open' : 'ignored'] += (int) $row->n;
@@ -118,6 +123,8 @@ final class evaluator {
                 $state = 'fail';
             } else if ($c['ignored']) {
                 $state = 'ignored';
+            } else if ($c['external']) {
+                $state = 'external';
             } else {
                 $state = 'pass';
             }

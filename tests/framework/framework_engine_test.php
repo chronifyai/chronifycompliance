@@ -28,6 +28,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(loader::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(evaluator::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(result_store::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(review_store::class)]
 /**
  * Tests of the framework engine: loading, validation, evaluation against demo scenarios, stored results.
  *
@@ -38,6 +39,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * @covers \local_chronifycompliance\framework\loader
  * @covers \local_chronifycompliance\framework\evaluator
  * @covers \local_chronifycompliance\framework\result_store
+ * @covers \local_chronifycompliance\framework\review_store
  */
 final class framework_engine_test extends \advanced_testcase {
     /**
@@ -96,7 +98,10 @@ final class framework_engine_test extends \advanced_testcase {
         $this->assertSame(['AC-1', 'AC-2', 'AC-3', 'OP-1', 'OP-2'], array_keys($framework->controls));
         $this->assertTrue($framework->controls['AC-3']->is_outside());
         $this->assertSame(control::RULE_ANY, $framework->controls['AC-2']->rule);
-        $this->assertTrue($framework->is_reviewed());
+        $this->assertSame('Kanonik', $framework->prepared['by']);
+        $this->assertSame('https://example.com/testfw#ac-1', $framework->controls['AC-1']->clause);
+        $this->assertSame(['AC-1'], $framework->changed_since('1'));
+        $this->assertSame([], $framework->changed_since('2'));
         $this->assertSame(['passwordstrength', 'adminmfa', 'cronstale', 'nocriteria'], $framework->get_check_ids());
     }
 
@@ -142,6 +147,40 @@ final class framework_engine_test extends \advanced_testcase {
         loader::reset();
         $this->assertSame([], loader::get_all());
         $this->assertDebuggingCalledCount(3);
+    }
+
+    /**
+     * The review for this site: none, done for this revision, updated when a later revision changed controls. Each
+     * review is logged as an event, and the evidence export names both who prepared and who reviewed the mapping.
+     */
+    public function test_review(): void {
+        $framework = loader::get('testfw');
+        $this->assertSame(review_store::NONE, review_store::state($framework)['state']);
+        $this->assertStringContainsString('Not yet reviewed', evidence_export::review_line($framework));
+
+        $sink = $this->redirectEvents();
+        review_store::record($framework, (int) get_admin()->id, 'Dana Ruiz', 'Privacy lead', 'Grades stay with teachers.');
+        $events = $sink->get_events();
+        $this->assertCount(1, $events);
+        $this->assertInstanceOf(\local_chronifycompliance\event\framework_reviewed::class, $events[0]);
+        $this->assertSame('testfw', $events[0]->other['framework']);
+
+        $state = review_store::state($framework);
+        $this->assertSame(review_store::DONE, $state['state']);
+        $line = evidence_export::review_line($framework);
+        $this->assertStringContainsString('Dana Ruiz, Privacy lead', $line);
+        $this->assertStringContainsString('Grades stay with teachers.', $line);
+
+        // A review of revision 1 is out of date once the file is at revision 2, which changed AC-1.
+        global $DB;
+        $DB->set_field(review_store::TABLE, 'revision', '1', []);
+        $state = review_store::state($framework);
+        $this->assertSame(review_store::UPDATED, $state['state']);
+        $this->assertSame(['AC-1'], $state['changed']);
+        $this->assertStringContainsString('updated to revision 2', evidence_export::review_line($framework));
+
+        $this->expectException(\invalid_parameter_exception::class);
+        review_store::record($framework, (int) get_admin()->id, '  ');
     }
 
     /**
@@ -279,7 +318,7 @@ final class framework_engine_test extends \advanced_testcase {
         $this->assertCount(5, $stored);
         $this->assertSame(evaluator::PARTLY, $stored['AC-1']['status']);
         $this->assertSame('fail', $stored['AC-1']['checks']['adminmfa']['state']);
-        $this->assertSame('1', $stored['AC-1']['revision']);
+        $this->assertSame('2', $stored['AC-1']['revision']);
         $summary = result_store::get_summary('testfw');
         $this->assertSame(1000, $summary['timeevaluated']);
         $this->assertSame(['notmet' => 0, 'partly' => 1, 'met' => 2, 'notchecked' => 1, 'outside' => 1], $summary['counts']);
