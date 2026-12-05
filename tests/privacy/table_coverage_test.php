@@ -62,7 +62,7 @@ final class table_coverage_test extends \advanced_testcase {
         foreach ($this->tables() as $table => $fields) {
             $userfields = array_filter(
                 $fields,
-                fn($f) => in_array($f, ['userid', 'usermodified'], true) || str_ends_with($f, 'by')
+                fn($f) => in_array($f, ['userid', 'usermodified', 'graderid', 'teacherid'], true) || str_ends_with($f, 'by')
             );
             if ($userfields) {
                 $this->assertArrayHasKey($table, $declared, "{$table} holds user ids");

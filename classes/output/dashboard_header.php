@@ -40,7 +40,7 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
      *
      * @param string $view Selected health group, or ''.
      * @param string $checkid Selected check, or ''.
-     * @param bool $footer Render the part below the course table (site checks, SCORM strip, invitation).
+     * @param bool $footer Render the part below the course table (SCORM strip).
      */
     public function __construct(string $view, string $checkid, bool $footer = false) {
         $this->view = $view;
@@ -71,7 +71,7 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
         }
         $context = \context_system::instance();
         $summary = \local_chronifycompliance\local\dashboard_data::get_summary();
-        $baseurl = new moodle_url('/local/chronifycompliance/completion.php');
+        $baseurl = new moodle_url('/local/chronifycompliance/completion.php', ['tab' => 'courses']);
         $link = fn(array $params) => (new moodle_url($baseurl, $params))->out(false);
 
         $tiles = [];
@@ -127,6 +127,10 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
             'chips' => $chips,
             'checkname' => $checkname,
             'clearurl' => $baseurl->out(false),
+            'sectiontabs' => $output->render(new section_tabs(
+                \local_chronifycompliance\local\sections::COMPLETION,
+                $this->view === 'scorm' ? 'scorm' : 'courses'
+            )),
             'headline' => $summary['critical'] ? get_string(
                 $summary['critical'] === 1 ? 'completion:headline:one' : 'completion:headline:critical',
                 $component,
@@ -143,16 +147,15 @@ class dashboard_header implements \core\output\named_templatable, \renderable {
      */
     private function export_footer(renderer_base $output): array {
         $component = 'local_chronifycompliance';
-        $link = fn(array $params) => (new moodle_url('/local/chronifycompliance/completion.php', $params))->out(false);
+        $link = fn(array $params) => (new moodle_url('/local/chronifycompliance/completion.php', ['tab' => 'courses'] + $params))
+            ->out(false);
         $scorm = \local_chronifycompliance\local\dashboard_data::get_scorm_summary();
-        $invite = invitation::for_page('completion', new moodle_url('https://chronifyai.com'));
         return [
             'scorm' => $scorm['analyzed'] || $scorm['attention'] || $scorm['queued'] ? [
                 'text' => get_string('completion:scorm', $component, $scorm),
                 'queued' => $scorm['queued'] ? get_string('dashboard:packagesqueued', $component, $scorm['queued']) : null,
                 'url' => $scorm['attention'] ? $link(['view' => 'scorm']) : null,
             ] : null,
-            'invitation' => $invite ? $output->render($invite) : null,
         ];
     }
 }

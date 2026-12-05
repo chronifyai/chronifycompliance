@@ -28,6 +28,7 @@ const INK = [13, 17, 23];
 const WHITE = [255, 255, 255];
 const TEXT_CONTRAST = 4.5;
 const CRIT = [194, 48, 15];
+const MARK_CONTRAST = 3;
 
 /**
  * Read rgb(), rgba() or #hex.
@@ -102,7 +103,8 @@ const readsAsWarning = (rgb) => {
  */
 export const fromRgb = (rgb) => {
     if (readsAsWarning(rgb)) {
-        return {'--lcc-lime': hex(INK), '--lcc-lime-on': '#ffffff', '--lcc-lime-soft': '#eceef1', '--lcc-lime-tint': '#f4f5f7'};
+        return {'--lcc-lime': hex(INK), '--lcc-lime-on': '#ffffff', '--lcc-lime-dot': hex(INK), '--lcc-lime-soft': '#eceef1',
+            '--lcc-lime-tint': '#f4f5f7'};
     }
     const on = contrast(rgb, WHITE) >= contrast(rgb, INK) ? WHITE : INK;
     for (let i = 0; i < 20 && contrast(rgb, on) < TEXT_CONTRAST; i++) {
@@ -112,9 +114,14 @@ export const fromRgb = (rgb) => {
     for (let i = 0; i < 10 && contrast(soft, CRIT) < TEXT_CONTRAST; i++) {
         soft = mix(soft, WHITE, 0.2);
     }
+    let dot = rgb;
+    for (let i = 0; i < 20 && contrast(dot, WHITE) < MARK_CONTRAST; i++) {
+        dot = mix(dot, [0, 0, 0], 0.08);
+    }
     return {
         '--lcc-lime': hex(rgb),
         '--lcc-lime-on': hex(on),
+        '--lcc-lime-dot': hex(dot),
         '--lcc-lime-soft': hex(soft),
         '--lcc-lime-tint': hex(mix(WHITE, rgb, 0.08)),
     };

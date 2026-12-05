@@ -17,13 +17,12 @@
 {{!
     @template local_chronifycompliance/completion_footer
 
-    Below the course table of the Completion workspace: SCORM line and the invitation.
+    Below the course table of the Completion workspace: the SCORM line.
 
     Example context (json):
     {
         "scorm": {"text": "SCORM packages: 58 analyzed, 6 activities need attention", "queued": null,
-            "url": "https://example.com/local/chronifycompliance/completion.php?view=scorm"},
-        "invitation": null
+            "url": "https://example.com/local/chronifycompliance/completion.php?view=scorm"}
     }
 }}
 <div class="local-chronifycompliance-dashboard">
@@ -34,5 +33,4 @@
             {{#url}}<a href="{{url}}" class="lcc-noteline-link">{{#str}}completion:scorm:link, local_chronifycompliance{{/str}}</a>{{/url}}
         </div>
     {{/scorm}}
-    {{{invitation}}}
 </div>

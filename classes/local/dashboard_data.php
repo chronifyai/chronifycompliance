@@ -144,7 +144,7 @@ class dashboard_data {
     }
 
     /**
-     * SQL condition for courses with open problems of the SCORM and content pack.
+     * SQL condition for courses with open problems of the Content pack.
      *
      * @param string $alias Alias of the audit table.
      * @param callable $paramname Returns a new parameter name (Report Builder needs its own names).

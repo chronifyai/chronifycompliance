@@ -18,24 +18,31 @@
     @template local_chronifycompliance/frameworks_view
 
     Frameworks view: framework tabs, summary and scope line, the controls checked in Moodle with their status and
-    evidence, then the controls outside Moodle.
+    evidence. Controls outside Moodle are left out; the Kanonik panel points to where they are covered.
 
     Example context (json):
     {
-        "securityurl": "#", "chooseurl": "#", "hasframeworks": true,
+        "sectiontabs": "", "chooseurl": "#", "hasframeworks": true,
         "tabs": [{"name": "NIST CSF 2.0", "active": true, "url": "#"}],
         "frameworkid": "nistcsf2", "name": "NIST CSF 2.0", "version": "2.0",
-        "summary": "Moodle controls: 10 met, 4 partly met, 2 not met. 90 controls are outside Moodle.",
-        "scope": "Moodle controls checked against NIST CSF 2.0.", "review": "Mapping reviewed by A. Reviewer on 2026-12-01.",
+        "summary": "Moodle controls: 10 met, 4 partly met, 2 not met.",
+        "scope": "Moodle controls checked against NIST CSF 2.0.",
+        "about": {"heading": "NIST CSF 2.0, 2.0", "desc": "A widely used security framework.", "scope": "Moodle controls.",
+            "officialurl": "#", "kanonikurl": "#", "mapping": "Mapping prepared by Kanonik from the official text, revision 3.",
+            "none": true, "tag": "Not yet reviewed for your site", "text": "Someone at your organization can record a review.",
+            "form": {"actionurl": "#", "reviewurl": "#", "sesskey": "x", "frameworkid": "nistcsf2", "title": "Mark the NIST CSF 2.0 mapping as reviewed",
+            "kicker": "Frameworks", "name": "Dana Ruiz", "role": "", "note": "", "checked": false, "open": false,
+            "mapping": "Mapping prepared by Kanonik.", "exportreview": "Reviewed for this site by Dana Ruiz."
+        }
+        },
         "source": "https://www.nist.gov/cyberframework", "evaluated": "Evaluated 2:14 AM today.",
         "sorts": [{"label": "Status", "active": true, "url": "#"}],
         "hasrows": true, "rows": [{"id": "PR.AA-03", "title": "Users are authenticated", "text": "", "group": "Protect",
             "status": "partly", "statuslabel": "Partly met", "pillclass": "lcd-pill lcd-pill-warning", "note": "What is covered.",
+            "anchor": "control-pr-aa-03", "clause": "https://www.nist.gov/cyberframework", "clauselabel": "Read PR.AA-03",
             "evidence": [{"name": "Weak password policy", "url": "#", "state": "fail", "statelabel": "Problem found",
-            "problem": true}]}],
-        "hasoutside": true, "outsidecount": 1, "outside": [{"id": "GV.OC-01", "title": "Mission is understood",
-            "group": "Govern", "outside": "Set by leadership."}],
-        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null,
+            "problem": true}], "expert": null}],
+        "exportpdfurl": "#", "exportcsvurl": "#", "invitation": null, "kanonik": "",
         "headline": "NIST CSF 2.0: 10 of 106 controls met inside Moodle", "barlabel": "Summary",
         "bar": [{"fill": "ink", "value": 10, "key": "met", "label": "10 met"}]
     }
@@ -47,12 +54,7 @@
             <h1 class="lcc-h1">{{#hasframeworks}}{{headline}}{{/hasframeworks}}{{^hasframeworks}}{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}{{/hasframeworks}}</h1>
             {{#hasframeworks}}<p class="lcc-head-note">{{evaluated}}</p>{{/hasframeworks}}
         </div>
-        <div class="lcc-head-actions">
-            <ul class="nav nav-tabs" aria-label="{{#str}}security:views, local_chronifycompliance{{/str}}">
-                <li class="nav-item"><a class="nav-link" href="{{securityurl}}">{{#str}}security:view:security, local_chronifycompliance{{/str}}</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">{{#str}}security:view:frameworks, local_chronifycompliance{{/str}}</a></li>
-            </ul>
-        </div>
+        {{{sectiontabs}}}
     </header>
     {{^hasframeworks}}
         <div class="lcc-body">
@@ -82,11 +84,40 @@
             </div>
             <div class="lcc-legend lcc-mono">{{#bar}}<span><i class="lcc-fill-{{fill}}"></i>{{label}}</span>{{/bar}}</div>
         </div>
-        <div class="lcc-scope">
-            <p class="mb-1" data-region="framework-summary">{{summary}}</p>
-            <p class="mb-1" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
-            <p class="mb-0 text-muted">{{review}}</p>
-        </div>
+        {{#about}}
+        <section class="lcc-fw-about" aria-labelledby="lcc-fw-about-h" data-region="framework-about">
+            <div class="lcc-fw-about-top">
+                <div class="lcc-fw-about-text">
+                    <div class="lcc-mono lcc-fw-kicker">{{#str}}frameworks:about, local_chronifycompliance{{/str}}</div>
+                    <h2 id="lcc-fw-about-h" class="lcc-fw-about-h">{{heading}}</h2>
+                    <p class="lcc-fw-about-p" data-region="framework-summary">{{desc}} {{summary}}</p>
+                    <p class="lcc-fw-about-p" data-region="framework-scope">{{scope}} {{#str}}frameworks:notastatement, local_chronifycompliance{{/str}}</p>
+                </div>
+                <div class="lcc-fw-about-links">
+                    <a href="{{officialurl}}" target="_blank" rel="noopener">{{#str}}frameworks:about:official, local_chronifycompliance{{/str}} <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>
+                    <a href="{{kanonikurl}}" target="_blank" rel="noopener">{{#str}}frameworks:about:kanonik, local_chronifycompliance{{/str}} <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>
+                </div>
+            </div>
+            <p class="lcc-fw-about-p lcc-fw-mapping"><span class="lcc-mono lcc-fw-maplabel">{{#str}}frameworks:mappinglabel, local_chronifycompliance{{/str}}</span> {{mapping}}</p>
+            <div class="lcc-fw-review lcc-fw-review-{{state}}" data-region="framework-review">
+                <div class="lcc-fw-review-text">
+                    <div class="lcc-mono lcc-fw-review-tag">{{tag}}</div>
+                    <p class="lcc-fw-about-p">{{{text}}}{{#note}} {{{note}}}{{/note}}</p>
+                    {{#changed}}<p class="lcc-fw-about-p" data-region="framework-changed" hidden>{{changed}}</p>{{/changed}}
+                </div>
+                <div class="lcc-fw-review-actions">
+                    {{#updated}}{{#changed}}<button type="button" class="btn btn-secondary" data-action="lcc-show-changed">{{#str}}frameworks:review:changed, local_chronifycompliance{{/str}}</button>{{/changed}}{{/updated}}
+                    {{#done}}<a class="btn btn-link lcc-fw-again" href="{{form.reviewurl}}" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:again, local_chronifycompliance{{/str}}</a>{{/done}}
+                    {{^done}}<a class="btn btn-secondary" href="{{form.reviewurl}}" data-action="lcc-drawer" data-template="lcc-fw-review-tpl">{{#str}}frameworks:review:mark, local_chronifycompliance{{/str}}</a>{{/done}}
+                </div>
+            </div>
+        </section>
+        {{#form}}
+            {{#open}}<div class="lcc-fw-inline" data-region="framework-review-inline">{{> local_chronifycompliance/framework_review }}</div>{{/open}}
+            <template id="lcc-fw-review-tpl">{{> local_chronifycompliance/framework_review }}</template>
+        {{/form}}
+        {{/about}}
+        {{{invitation}}}
 
         {{#hasrows}}
             <div class="d-flex justify-content-end small mb-1">
@@ -109,9 +140,9 @@
                     </thead>
                     <tbody>
                         {{#rows}}
-                            <tr data-control="{{id}}" data-status="{{status}}">
-                                <th scope="row" class="text-nowrap lcc-mono lcc-control-id">{{id}}</th>
-                                <td class="small">{{title}}{{#note}}<div class="text-muted">{{note}}</div>{{/note}}</td>
+                            <tr data-control="{{id}}" data-status="{{status}}" id="{{anchor}}">
+                                <th scope="row" class="text-nowrap lcc-control-id"><span class="lcc-mono">{{id}}</span>{{#clause}}<a class="lcc-fw-clause" href="{{clause}}" target="_blank" rel="noopener">{{clauselabel}} <span aria-hidden="true">&#8599;</span><span class="lcd-visually-hidden">{{#str}}opensinnewwindow{{/str}}</span></a>{{/clause}}</th>
+                                <td class="small">{{title}}{{#note}}<div class="text-muted lcc-fw-how"><strong>{{#str}}frameworks:how, local_chronifycompliance{{/str}}</strong> {{note}}</div>{{/note}}</td>
                                 <td><span class="{{pillclass}} text-nowrap lcc-sev-{{status}}">{{statuslabel}}</span></td>
                                 <td class="small">
                                     <ul class="list-unstyled mb-0">
@@ -119,6 +150,7 @@
                                             <li><a href="{{url}}">{{name}}</a> <span class="{{#problem}}text-danger{{/problem}}{{^problem}}text-muted{{/problem}}">({{statelabel}})</span></li>
                                         {{/evidence}}
                                     </ul>
+                                    {{#expert}}<div class="lcc-control-expert">{{> local_chronifycompliance/fix_for_me }}</div>{{/expert}}
                                 </td>
                             </tr>
                         {{/rows}}
@@ -126,33 +158,14 @@
                 </table>
             </div>
         {{/hasrows}}
-
-        {{#hasoutside}}
-            <details class="mb-3" data-region="framework-outside">
-                <summary>{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</summary>
-                <p class="small text-muted mt-2">{{#str}}frameworks:outside:help, local_chronifycompliance{{/str}}</p>
-                <div class="table-responsive" tabindex="0">
-                <table class="table table-sm">
-                    <caption class="lcd-visually-hidden">{{#str}}frameworks:outside, local_chronifycompliance, {{outsidecount}}{{/str}}</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">{{#str}}frameworks:col:control, local_chronifycompliance{{/str}}</th>
-                            <th scope="col">{{#str}}frameworks:col:asks, local_chronifycompliance{{/str}}</th>
-                            <th scope="col">{{#str}}frameworks:col:why, local_chronifycompliance{{/str}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{#outside}}
-                            <tr data-control="{{id}}"><th scope="row" class="text-nowrap small">{{id}}</th><td class="small">{{title}}</td><td class="small text-muted">{{outside}}</td></tr>
-                        {{/outside}}
-                    </tbody>
-                </table>
-                </div>
-            </details>
-        {{/hasoutside}}
+        {{{kanonik}}}
+        {{#js}}
+        require(['local_chronifycompliance/drawer'], function(drawer) {
+            drawer.init();
+        });
+        {{/js}}
 
         <p class="small text-muted mb-0">{{#str}}export:help, local_chronifycompliance{{/str}}</p>
-        {{{invitation}}}
         </div>
     {{/hasframeworks}}
 </div>

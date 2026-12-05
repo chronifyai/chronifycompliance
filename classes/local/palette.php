@@ -39,9 +39,13 @@ final class palette {
     public const NEUTRAL = [
         '--lcc-lime' => self::INK,
         '--lcc-lime-on' => '#ffffff',
+        '--lcc-lime-dot' => self::INK,
         '--lcc-lime-soft' => '#eceef1',
         '--lcc-lime-tint' => '#f4f5f7',
+        '--lcc-chart' => self::INK,
     ];
+    /** @var float Contrast a mark such as the logo dot needs on white (WCAG non-text). */
+    public const MARK_CONTRAST = 3.0;
     /** @var string Critical red, the darkest text that sits on the soft shade. */
     public const CRIT = '#c2300f';
     /** @var float Text contrast the accent must give its label (WCAG AA). */
@@ -75,6 +79,30 @@ final class palette {
             return $brand ? self::from_hex((string) $brand) : null;
         }
         return null;
+    }
+
+    /** @var string Chart accent in the Chronify colors: the lime of the bars, dark enough for lines on white. */
+    public const CHART_ACCENT = '#8db600';
+    /** @var string Light grey for the last chart series. */
+    public const CHART_GREY = '#b9bec5';
+
+    /**
+     * Chart colours in the plugin's colors: the accent first, then ink, red and grey. The accent follows the Plugin
+     * colors setting (Chronify lime, the theme's brand color, or the custom color), darkened until it shows on white.
+     * When the theme gives no brand color the browser finds it later, so charts use ink and greys then.
+     *
+     * @param \theme_config|null $theme
+     * @return string[]
+     */
+    public static function chart_colours(?\theme_config $theme = null): array {
+        if (self::get_mode() === self::MODE_CHRONIFY) {
+            return [self::CHART_ACCENT, self::INK, self::CRIT, self::CHART_GREY];
+        }
+        $vars = self::for_page($theme);
+        if (!$vars || $vars === self::NEUTRAL) {
+            return [self::INK, '#6b7079', self::CRIT, self::CHART_GREY];
+        }
+        return [$vars['--lcc-lime-dot'], self::INK, self::CRIT, self::CHART_GREY];
     }
 
     /**
@@ -120,11 +148,18 @@ final class palette {
         for ($i = 0; $i < 10 && self::contrast($soft, self::parse(self::CRIT)) < self::TEXT_CONTRAST; $i++) {
             $soft = self::mix($soft, $white, 0.2);
         }
+        // The dot in the logo is a period in the accent, darkened until it shows on white.
+        $dot = $rgb;
+        for ($i = 0; $i < 20 && self::contrast($dot, $white) < self::MARK_CONTRAST; $i++) {
+            $dot = self::mix($dot, [0, 0, 0], 0.08);
+        }
         return [
             '--lcc-lime' => self::hex($rgb),
             '--lcc-lime-on' => self::hex($on),
+            '--lcc-lime-dot' => self::hex($dot),
             '--lcc-lime-soft' => self::hex($soft),
             '--lcc-lime-tint' => self::hex(self::mix($white, $rgb, 0.08)),
+            '--lcc-chart' => self::hex($dot),
         ];
     }
 

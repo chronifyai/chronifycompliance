@@ -44,6 +44,7 @@ final class palette_test extends \advanced_testcase {
         $lime = palette::from_hex('#C6F432');
         $this->assertSame('#c6f432', $lime['--lcc-lime']);
         $this->assertSame('#0d1117', $lime['--lcc-lime-on'], 'Ink text on lime');
+        $this->assertSame('#79941e', $lime['--lcc-lime-dot'], 'The logo dot, darkened to show on white, as in the stylesheet');
 
         $this->assertNull(palette::from_hex('blue'));
         $this->assertSame(palette::from_hex('#fe6'), palette::from_hex('#ffee66'));
@@ -93,5 +94,38 @@ final class palette_test extends \advanced_testcase {
 
         set_config('colors', 'other', 'local_chronifycompliance');
         $this->assertSame(palette::MODE_CHRONIFY, palette::get_mode());
+    }
+
+    /**
+     * Charts follow the Plugin colors setting; pie slices each get a colour; a series' own colour is kept.
+     */
+    public function test_chart_colours(): void {
+        $this->resetAfterTest();
+        $this->assertSame(palette::CHART_ACCENT, palette::chart_colours()[0], 'Chronify lime');
+
+        set_config('colors', palette::MODE_CUSTOM, 'local_chronifycompliance');
+        set_config('customcolor', '#1f6feb', 'local_chronifycompliance');
+        $this->assertSame(palette::from_hex('#1f6feb')['--lcc-lime-dot'], palette::chart_colours()[0]);
+
+        set_config('colors', palette::MODE_THEME, 'local_chronifycompliance');
+        $theme = \theme_config::load('boost');
+        $theme->settings->brandcolor = '';
+        $this->assertSame(palette::INK, palette::chart_colours($theme)[0], 'No brand color: ink and greys');
+
+        set_config('colors', palette::MODE_CHRONIFY, 'local_chronifycompliance');
+        $pie = new \core\chart_pie();
+        $pie->add_series(new \core\chart_series('Courses', [3, 1]));
+        \local_chronifycompliance\output\report_view::style_chart($pie);
+        $this->assertSame([palette::CHART_ACCENT, palette::INK], array_values($pie->get_series())[0]->get_colors());
+
+        $line = new \core\chart_line();
+        $line->add_series(new \core\chart_series('Logins', [1, 2]));
+        $failed = new \core\chart_series('Failed', [0, 1]);
+        $failed->set_color(palette::CRIT);
+        $line->add_series($failed);
+        \local_chronifycompliance\output\report_view::style_chart($line);
+        $series = array_values($line->get_series());
+        $this->assertSame(palette::CHART_ACCENT, $series[0]->get_color());
+        $this->assertSame(palette::CRIT, $series[1]->get_color());
     }
 }

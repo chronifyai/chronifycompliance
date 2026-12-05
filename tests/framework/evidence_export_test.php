@@ -59,7 +59,7 @@ final class evidence_export_test extends \advanced_testcase {
         $this->assertStringStartsWith("\xEF\xBB\xBF", $csv, 'BOM so spreadsheets read UTF-8');
         $lines = array_map('str_getcsv', array_filter(explode("\n", substr($csv, 3)), fn($l) => $l !== ''));
         $this->assertSame(evidence_export::COLUMNS, $lines[0]);
-        $this->assertCount(107, $lines, 'Header and 106 controls');
+        $this->assertCount(17, $lines, 'Header and the 16 Moodle controls; the 90 outside Moodle are left out');
         $rows = array_column(
             array_map(fn($l) => array_combine(evidence_export::COLUMNS, $l), array_slice($lines, 1)),
             null,
@@ -70,9 +70,8 @@ final class evidence_export_test extends \advanced_testcase {
             get_string('check:passwordstrength:name', 'local_chronifycompliance') . ': problem found',
             $rows['PR.AA-03']['evidence']
         );
-        $this->assertSame('Outside Moodle', $rows['GV.OC-01']['status']);
-        $this->assertNotEmpty($rows['GV.OC-01']['outside']);
-        $this->assertSame('2', $rows['PR.AA-03']['revision']);
+        $this->assertArrayNotHasKey('GV.OC-01', $rows);
+        $this->assertSame('3', $rows['PR.AA-03']['revision']);
     }
 
     /**

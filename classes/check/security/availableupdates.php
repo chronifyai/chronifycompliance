@@ -53,6 +53,15 @@ class availableupdates extends security_check {
     }
 
     /**
+     * Info findings that still mean a framework control is not met.
+     *
+     * @return string[]
+     */
+    public function get_gap_messages(): array {
+        return ['check:availableupdates:messageoff', 'check:availableupdates:messagenever', 'check:availableupdates:messagestale'];
+    }
+
+    /**
      * Run the check.
      *
      * @param audit_context $context

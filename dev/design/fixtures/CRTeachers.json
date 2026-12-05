@@ -1,0 +1,180 @@
+{
+    "template": "local_chronifycompliance/course_view",
+    "catalogurl": "#",
+    "searchaction": "#",
+    "course": {
+        "id": 5,
+        "name": "Fire safety refresher",
+        "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+        "status": {
+            "status": "running",
+            "label": "Running"
+        },
+        "who": [
+            "212 learners",
+            "2 teachers: Tom Becker, Ana Ruiz",
+            "Last edited 28 Nov by Ana Ruiz"
+        ],
+        "facts": [
+            {
+                "label": "Category",
+                "value": "Health and safety"
+            },
+            {
+                "label": "Format",
+                "value": "Self paced"
+            },
+            {
+                "label": "Started",
+                "value": "3 Nov 2026"
+            },
+            {
+                "label": "Due",
+                "value": "31 Jan 2027"
+            },
+            {
+                "label": "Renews",
+                "value": "Every year"
+            }
+        ],
+        "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+        "tabs": [
+            {
+                "label": "Summary",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Learners",
+                "url": "#",
+                "active": false,
+                "count": 9
+            },
+            {
+                "label": "Activities",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Assessment",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Engagement",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Time",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Training",
+                "url": "#",
+                "active": false,
+                "count": null
+            },
+            {
+                "label": "Teachers",
+                "url": "#",
+                "active": true,
+                "count": null
+            },
+            {
+                "label": "Health",
+                "url": "#",
+                "active": false,
+                "count": 2
+            },
+            {
+                "label": "Timeline",
+                "url": "#",
+                "active": false,
+                "count": null
+            }
+        ],
+        "summarytext": "",
+        "exporturl": "#",
+        "courseurl": "#",
+        "health": null,
+        "summary": null,
+        "teachers": {
+            "rows": [
+                {
+                    "name": "Tom Becker",
+                    "url": "#",
+                    "sub": "Grades assignments",
+                    "roles": [
+                        "Teacher"
+                    ],
+                    "shade": "warn",
+                    "graded": 41,
+                    "waiting": 23,
+                    "gradedays": "6 days",
+                    "replies": 3,
+                    "lastedit": "",
+                    "time": "3.1 h",
+                    "lastaccess": "26 Nov"
+                },
+                {
+                    "name": "Ana Ruiz",
+                    "url": "#",
+                    "sub": "Course owner",
+                    "roles": [
+                        "Teacher"
+                    ],
+                    "shade": "",
+                    "graded": 0,
+                    "waiting": "",
+                    "gradedays": "",
+                    "replies": 11,
+                    "lastedit": "28 Nov",
+                    "time": "5.4 h",
+                    "lastaccess": "Today"
+                }
+            ],
+            "hasrows": true,
+            "actions": [
+                {
+                    "label": "Prepare a note to Tom Becker",
+                    "url": "#"
+                },
+                {
+                    "label": "Prepare a note to both teachers",
+                    "url": "#"
+                }
+            ],
+            "changes": [
+                {
+                    "when": "28 Nov",
+                    "who": "Ana Ruiz",
+                    "change": "Replaced the Module 3 SCORM package (version 2)"
+                },
+                {
+                    "when": "28 Nov",
+                    "who": "Ana Ruiz",
+                    "change": "Changed the Module 2 check: 10 questions, pass at 7"
+                },
+                {
+                    "when": "12 Oct",
+                    "who": "Ana Ruiz",
+                    "change": "Set the due date to 31 Jan 2027"
+                },
+                {
+                    "when": "3 Oct",
+                    "who": "Tom Becker",
+                    "change": "Added Risk assessment upload"
+                }
+            ],
+            "haschanges": true,
+            "changesnote": "From the logs: course and activity changes only. Learners stuck at Module 3 started after the 28 Nov change."
+        }
+    }
+}
