@@ -64,7 +64,7 @@ function local_chronifycompliance_security_checks(): array {
 }
 
 /**
- * Add "Completion health" to the course navigation (the "More" menu in Boost).
+ * Add "Course report" to the course navigation (the "More" menu in Boost).
  *
  * @param navigation_node $navigation Course administration node.
  * @param stdClass $course

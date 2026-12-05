@@ -138,7 +138,8 @@
    "Type",
    "Opened ",
    "Finished ",
-   "Average score "
+   "Average score ",
+   "Median time "
   ],
   "rows": [
    [
@@ -147,7 +148,8 @@
     "Interactive video",
     "1,120",
     "34%",
-    ""
+    "",
+    "18 min"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Spot the hazard</a>",
@@ -155,7 +157,8 @@
     "Branching scenario",
     "980",
     "66%",
-    "78%"
+    "78%",
+    "4 min"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Lawful bases</a>",
@@ -163,7 +166,8 @@
     "Question set",
     "2,210",
     "71%",
-    "74%"
+    "74%",
+    "7 min"
    ],
    [
     "<a href=\"#\" style=\"color:#0D1117\">Sort the records</a>",
@@ -171,7 +175,8 @@
     "Drag and drop",
     "1,870",
     "88%",
-    "92%"
+    "92%",
+    "3 min"
    ]
   ],
   "sortcol": 4

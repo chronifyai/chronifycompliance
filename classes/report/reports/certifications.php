@@ -315,12 +315,14 @@ class certifications extends designed_report {
         $field = self::field();
         $columns = [
             ['name' => 'person', 'title' => $title('person'), 'type' => self::TEXT, 'field' => 'lccu.lastname',
+                'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lccu.id'],
                 'extra' => ['pfirstname' => 'lccu.firstname'],
                 'format' => fn($v, $row) => self::person_name((object) ['firstname' => $row->pfirstname ?? '', 'lastname' => $v])],
             ['name' => 'cert', 'title' => $title('cert'), 'type' => self::TEXT, 'field' => '{alias}.name',
                 'format' => fn($v) => self::course_text($v)],
             ['name' => 'completed', 'title' => $title('completed'), 'type' => self::INT, 'right' => true,
                 'field' => '{alias}.timecompleted', 'format' => fn($v) => self::short_date((int) $v)],
+            self::person_time_column('report:certifications:col:time', '{alias}.userid', '{alias}.courseid'),
             ['name' => 'expires', 'title' => $title('expires'), 'type' => self::INT, 'right' => true,
                 'field' => '{alias}.expires', 'format' => fn($v) => self::short_date((int) $v)],
         ];

@@ -279,6 +279,9 @@ class dropoff extends designed_report {
                 ['name' => 'drop', 'title' => $title('drop'), 'type' => self::TEXT, 'field' => '{alias}.dropname',
                     'format' => fn($v) => (string) $v],
                 ['name' => 'stoppedthere', 'title' => $title('stoppedthere'), 'type' => self::INT, 'field' => '{alias}.dropcount'],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'right' => true,
+                    'field' => self::usual_time_sql('medianstopped', '{alias}.courseid'),
+                    'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''],
             ],
             'sort' => ['stoppedthere', SORT_DESC],
         ];

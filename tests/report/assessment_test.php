@@ -173,7 +173,7 @@ final class assessment_test extends \advanced_testcase {
         $this->assertSame([1.0, 0.0, 1.0, 0.0], array_column($cards[0]['chart']['hbars']['rows'], 'raw'));
         $this->assertSame('Chen Wei', $cards[1]['chart']['hbars']['rows'][0]['label']);
         $this->assertSame(['Case study 2: 2'], $this->table('assignments', 2));
-        $this->assertSame(['Case study 2: Chen Wei'], $this->table('assignments', 5));
+        $this->assertSame(['Case study 2: Chen Wei'], $this->table('assignments', 6));
         // Another teacher's filter leaves nothing.
         $this->assertSame(['0', '0', '-', '0%'], $this->numbers('assignments', ['extra' => ['teacher' => $this->learners[1]->id]]));
     }

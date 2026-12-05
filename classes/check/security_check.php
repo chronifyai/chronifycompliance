@@ -35,4 +35,29 @@ abstract class security_check extends site_check {
     public function get_pack(): string {
         return self::PACK_SECURITY;
     }
+
+    /**
+     * Sign in methods where a provider outside Moodle checks the password and any second factor.
+     *
+     * @return string[]
+     */
+    public static function sso_auths(): array {
+        return ['oauth2', 'saml2', 'shibboleth', 'cas', 'oidc', 'iomadoidc', 'iomadsaml2', 'lti', 'mnet'];
+    }
+
+    /**
+     * Readable names of sign in methods, for messages.
+     *
+     * @param string[] $auths
+     * @return string
+     */
+    protected static function auth_names(array $auths): string {
+        $names = [];
+        foreach (array_unique($auths) as $auth) {
+            $manager = get_string_manager();
+            $names[] = $manager->string_exists('pluginname', 'auth_' . $auth) ? get_string('pluginname', 'auth_' . $auth) : $auth;
+        }
+        sort($names);
+        return implode(', ', $names);
+    }
 }
