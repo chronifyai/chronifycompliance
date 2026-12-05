@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/kanonik_form
+
+    Contact Kanonik: the frameworks wanted, who to reply to, and the email exactly as it will be sent. No form is
+    submitted: Open in my email starts a message in the administrator's own mail app.
+
+    Example context (json):
+    {
+        "title": "Contact Kanonik about another framework", "kicker": "Frameworks · Need another framework",
+        "offer": [{"id": "iso27001", "name": "ISO/IEC 27001", "checked": true}], "name": "Dana Ruiz",
+        "email": "dana@example.com", "organization": "Northfield Learning", "current": "NIST CSF 2.0",
+        "site": "Site: https://example.com, Moodle 4.5", "to": "Kanonik Experts <hello@kanonik.ai>",
+        "address": "hello@kanonik.ai", "hours": 24
+    }
+}}
+<div class="lcc-drawer-body" data-region="lcc-drawer" data-kicker="{{kicker}}" data-title="{{title}}">
+    <div class="lcc-kanonik-form" data-region="kanonik-form" data-to="{{to}}" data-address="{{address}}" data-current="{{current}}" data-site="{{site}}">
+        <h2 class="lcc-inline-title">{{title}}</h2>
+        <p class="lcc-fh-text">{{#str}}kanonik:intro, local_chronifycompliance{{/str}}</p>
+        <fieldset class="lcc-kanonik-fieldset">
+            <legend>{{#str}}kanonik:frameworks, local_chronifycompliance{{/str}}</legend>
+            {{#offer}}
+                <label class="lcc-fw-check"><input type="checkbox" data-k="framework" value="{{name}}"{{#checked}} checked{{/checked}}><span>{{name}}</span></label>
+            {{/offer}}
+            <label class="lcc-fw-check"><input type="checkbox" data-k="other"><span>{{#str}}kanonik:other, local_chronifycompliance{{/str}}<span class="lcc-fw-hint d-block">{{#str}}kanonik:otherhelp, local_chronifycompliance{{/str}}</span></span></label>
+        </fieldset>
+        <div class="lcc-fw-grid">
+            <label class="lcc-fw-field">{{#str}}fixhelp:expert:name, local_chronifycompliance{{/str}}<input type="text" data-k="name" value="{{name}}"></label>
+            <label class="lcc-fw-field">{{#str}}fixhelp:expert:replyto, local_chronifycompliance{{/str}}<input type="email" data-k="email" value="{{email}}"></label>
+        </div>
+        <div class="lcc-fw-grid">
+            <label class="lcc-fw-field">{{#str}}kanonik:organization, local_chronifycompliance{{/str}}<input type="text" data-k="organization" value="{{organization}}"></label>
+            <label class="lcc-fw-field">{{#str}}kanonik:when, local_chronifycompliance{{/str}}<input type="text" data-k="when" value=""><span class="lcc-fw-hint">{{#str}}frameworks:review:optional, local_chronifycompliance{{/str}}</span></label>
+        </div>
+        <label class="lcc-fw-field">{{#str}}fixhelp:expert:when, local_chronifycompliance{{/str}}<input type="text" data-k="reach" value=""></label>
+        <label class="lcc-fw-field">{{#str}}kanonik:note, local_chronifycompliance{{/str}}<input type="text" data-k="note" value=""><span class="lcc-fw-hint">{{#str}}frameworks:review:optional, local_chronifycompliance{{/str}}</span></label>
+        <label class="lcc-fw-check"><input type="checkbox" data-k="includesite" checked><span>{{#str}}fixhelp:expert:includesite, local_chronifycompliance{{/str}}<span class="lcc-fw-hint d-block">{{#str}}kanonik:nodata, local_chronifycompliance{{/str}}</span></span></label>
+        <div class="lcc-kanonik-email">
+            <div class="lcc-mono lcc-fw-kicker">{{#str}}fixhelp:expert:preview, local_chronifycompliance{{/str}}</div>
+            <pre class="lcc-kanonik-pre" data-region="kanonik-email">{{to}}</pre>
+        </div>
+        <p class="lcc-fh-small">{{#str}}fixhelp:expert:privacy, local_chronifycompliance{{/str}} <a href="https://kanonik.ai" target="_blank" rel="noopener">kanonik.ai <span aria-hidden="true">&#8599;</span></a></p>
+    </div>
+    <div class="lcc-drawer-footer" data-region="lcc-drawer-footer">
+        <a class="btn btn-primary" href="mailto:{{address}}" data-action="kanonik-open">{{#str}}fixhelp:expert:open, local_chronifycompliance{{/str}}</a>
+        <button type="button" class="btn btn-secondary" data-action="kanonik-copy">{{#str}}fixhelp:expert:copy, local_chronifycompliance{{/str}}</button>
+        <span class="lcc-kanonik-hours">{{#str}}kanonik:hours, local_chronifycompliance, {{hours}}{{/str}}</span>
+    </div>
+</div>

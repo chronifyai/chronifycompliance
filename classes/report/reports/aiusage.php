@@ -355,7 +355,7 @@ class aiusage extends designed_report {
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => '{alias}.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.id']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.id']],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcccat.name',
                     'format' => fn($v) => format_string((string) $v, true, ['context' => \context_system::instance()])],
                 ['name' => 'actions', 'title' => $title('actions'), 'type' => self::INT, 'right' => true,

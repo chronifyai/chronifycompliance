@@ -37,6 +37,14 @@ $url = new moodle_url('/local/chronifycompliance/frameworks.php', array_filter([
 $PAGE->set_url($url);
 $PAGE->set_title(get_string('security:view:frameworks', 'local_chronifycompliance'));
 
+// Contact Kanonik: remember the day an email was prepared. The administrator sends it from their own mail app.
+if (optional_param('action', '', PARAM_ALPHA) === 'kanonikasked') {
+    require_sesskey();
+    \local_chronifycompliance\output\kanonik_contact::record_asked();
+    echo json_encode(['ok' => true]);
+    die();
+}
+
 // Mark as reviewed: someone at the organization records that they checked how this revision applies to the site.
 $reviewform = [];
 if (optional_param('action', '', PARAM_ALPHA) === 'review' && ($framework = \local_chronifycompliance\framework\loader::get($fw))) {
@@ -75,6 +83,11 @@ if (optional_param('action', '', PARAM_ALPHA) === 'review' && ($framework = \loc
 
 echo $OUTPUT->header();
 echo \local_chronifycompliance\local\page::open('security', true, 'frameworks', 'frameworks');
-echo $OUTPUT->render(new \local_chronifycompliance\output\frameworks_view($fw, $sort, $reviewform));
+echo $OUTPUT->render(new \local_chronifycompliance\output\frameworks_view(
+    $fw,
+    $sort,
+    $reviewform,
+    optional_param('contact', 0, PARAM_BOOL)
+));
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();
