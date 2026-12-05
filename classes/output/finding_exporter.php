@@ -77,6 +77,7 @@ class finding_exporter {
             'fixlogid' => null,
             'guidedurl' => null,
             'asked' => null,
+            'countstoward' => \local_chronifycompliance\framework\counts_toward::for_check($finding->checkid),
             'coreref' => $check instanceof \local_chronifycompliance\check\core_import_check
                 ? (string) ($finding->details['ref'] ?? '') : null,
         ];

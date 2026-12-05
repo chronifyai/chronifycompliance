@@ -15,7 +15,8 @@
 
 
 /**
- * Find a learner on the Reports page: suggestions as you type, each with where the person stands.
+ * Find a learner or a course on the Reports page: suggestions as you type, each person with where they stand and each
+ * course with its category and learners.
  *
  * @module     local_chronifycompliance/learner_find
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -50,6 +51,23 @@ export const init = (selector) => {
     const list = form.querySelector('[data-region="learner-suggest"]');
     let timer = null;
     let last = '';
+    let mode = 'learner';
+    form.querySelectorAll('[data-mode]').forEach((button) => {
+        button.addEventListener('click', () => {
+            mode = button.dataset.mode;
+            form.querySelectorAll('[data-mode]').forEach((b) => {
+                b.classList.toggle('is-active', b === button);
+                b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+            });
+            form.action = form.dataset[mode + 'Action'];
+            input.dataset.suggest = input.dataset[mode + 'Suggest'];
+            input.placeholder = input.dataset[mode + 'Placeholder'];
+            list.hidden = true;
+            last = '';
+            input.focus();
+            input.dispatchEvent(new Event('input'));
+        });
+    });
     input.addEventListener('input', () => {
         clearTimeout(timer);
         const q = input.value.trim();
@@ -69,9 +87,12 @@ export const init = (selector) => {
                     }
                     const tag = (p) => (p.status === 'teacher' ? '<span class="lcc-lr-role" data-role="teacher">'
                         : '<span class="lcc-lr-status" data-status="' + esc(p.status) + '">') + esc(p.label) + '</span>';
+                    const item = (p) => (p.detail === undefined
+                        ? '<span><b>' + esc(p.name) + '</b> <span class="lcc-lr-suggestemail">' + esc(p.email) + '</span></span>'
+                            + tag(p)
+                        : '<span><b>' + esc(p.name) + '</b> <span class="lcc-lr-suggestemail">' + esc(p.detail) + '</span></span>');
                     list.innerHTML = people.map((p) => '<a role="option" class="lcc-lr-suggestitem" href="' + esc(p.url) + '">'
-                        + '<span><b>' + esc(p.name) + '</b> <span class="lcc-lr-suggestemail">' + esc(p.email) + '</span></span>'
-                        + tag(p) + '</a>').join('');
+                        + item(p) + '</a>').join('');
                     list.hidden = people.length === 0;
                     return people;
                 })
