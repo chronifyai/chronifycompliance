@@ -121,7 +121,8 @@ abstract class notification {
      * @return array
      */
     public function default_settings(): array {
-        return ['hour' => 8, 'weekday' => 1, 'limit' => 1, 'weekends' => false, 'text' => '', 'courses' => []];
+        return ['hour' => 8, 'weekday' => 1, 'limit' => 1, 'weekends' => false, 'stop' => true, 'text' => '',
+            'courses' => [], 'skip' => 0];
     }
 
     /**
@@ -219,12 +220,89 @@ abstract class notification {
     }
 
     /**
-     * Placeholders shown under the text, for Edit the text.
+     * Placeholders shown under the text, for Edit the text: each has a string notify:ph:<name>.
      *
      * @return string[]
      */
     public function get_placeholders(): array {
         return ['firstname', 'link'];
+    }
+
+    /**
+     * Who gets it, in more words for the edit panel.
+     *
+     * @return string
+     */
+    public function get_who_detail(): string {
+        $key = 'notify:' . $this->get_id() . ':whodetail';
+        return get_string_manager()->string_exists($key, self::C) ? get_string($key, self::C) : $this->get_who();
+    }
+
+    /**
+     * When, in more words for the edit panel.
+     *
+     * @param array $settings
+     * @return string
+     */
+    public function get_when_detail(array $settings): string {
+        $key = 'notify:' . $this->get_id() . ':whendetail';
+        return get_string_manager()->string_exists($key, self::C) ? get_string($key, self::C) : $this->get_when($settings);
+    }
+
+    /**
+     * Extra yes or no settings shown as checkboxes in the edit panel: setting => language string.
+     *
+     * @return string[]
+     */
+    public function get_options(): array {
+        return [];
+    }
+
+    /**
+     * Limits an administrator can choose from.
+     *
+     * @return int[]
+     */
+    public function get_limit_choices(): array {
+        return [1];
+    }
+
+    /**
+     * Whether it is about courses, so the administrator can choose which.
+     *
+     * @return bool
+     */
+    public function uses_courses(): bool {
+        return false;
+    }
+
+    /**
+     * Which courses it covers when none are chosen.
+     *
+     * @return string
+     */
+    public function get_courses_all(): string {
+        $key = 'notify:' . $this->get_id() . ':courses';
+        return get_string(get_string_manager()->string_exists($key, self::C) ? $key : 'notify:edit:allcourses', self::C);
+    }
+
+    /**
+     * The standard text with its placeholders, as Edit the text starts from.
+     *
+     * @return string
+     */
+    public function get_standard_text(): string {
+        global $USER;
+        $keys = array_merge(
+            $this->get_placeholders(),
+            ['firstname', 'fullname', 'link', 'site'],
+            array_keys($this->sample($USER)->a)
+        );
+        $a = new \stdClass();
+        foreach (array_unique($keys) as $key) {
+            $a->{$key} = '{' . $key . '}';
+        }
+        return get_string('notify:' . $this->get_id() . ':text', self::C, $a);
     }
 
     /**
@@ -252,7 +330,21 @@ abstract class notification {
         } else {
             $text = get_string('notify:' . $this->get_id() . ':text', self::C, $object);
         }
-        return ['subject' => $subject, 'text' => $text, 'url' => $item->url];
+        return ['subject' => $subject, 'text' => $text, 'url' => $item->url,
+            'html' => $this->html($item, $user, $settings, $text)];
+    }
+
+    /**
+     * The message as HTML, for notifications with more than a few lines; null to use the text.
+     *
+     * @param item $item
+     * @param \stdClass $user
+     * @param array $settings
+     * @param string $text
+     * @return string|null
+     */
+    protected function html(item $item, \stdClass $user, array $settings, string $text): ?string {
+        return null;
     }
 
     /**

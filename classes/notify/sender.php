@@ -85,7 +85,7 @@ final class sender {
         registry::save($n, ['lastrun' => $now]);
         $items = $n->find($settings, $now);
         $existing = [];
-        $fields = 'id, userid, problemkey, problemlevel, times';
+        $fields = 'id, userid, problemkey, problemlevel, times, timelast';
         $rows = $DB->get_recordset(self::TABLE_SENT, ['notification' => $n->get_id()], '', $fields);
         foreach ($rows as $row) {
             $existing[$row->userid . '|' . $row->problemkey] = $row;
@@ -157,17 +157,22 @@ final class sender {
         }
         // The reason is gone (finished, graded, fixed): forget it, so it is told again if it comes back.
         $gone = [];
+        $resolved = 0;
         foreach ($existing as $row) {
             if (!isset($keys[$row->problemkey])) {
                 $gone[] = (int) $row->id;
+                // Told within a week and the reason went away: counted for Did it help?
+                if ((int) $row->userid > 0 && (int) $row->timelast >= $now - WEEKSECS) {
+                    $resolved++;
+                }
             }
         }
         foreach (array_chunk($gone, 1000) as $chunk) {
             $DB->delete_records_list(self::TABLE_SENT, 'id', $chunk);
         }
         $result['skipped'] = $skipped;
-        if ($result['sent'] || $skipped) {
-            self::log($n, $now, $result['sent'], $skipped, $channels, count($sentby));
+        if ($result['sent'] || $skipped || $resolved) {
+            self::log($n, $now, $result['sent'], $skipped, $channels, count($sentby), $resolved);
         }
         return $result;
     }
@@ -194,7 +199,7 @@ final class sender {
             : $words['subject'];
         $message->fullmessage = $words['text'];
         $message->fullmessageformat = FORMAT_PLAIN;
-        $message->fullmessagehtml = text_to_html(s($words['text']), false, false, true);
+        $message->fullmessagehtml = $words['html'] ?? text_to_html(s($words['text']), false, false, true);
         $message->smallmessage = $words['subject'];
         $message->notification = 1;
         $message->contexturl = $words['url']->out(false);
@@ -296,8 +301,17 @@ final class sender {
      * @param int[] $skipped Reason => count.
      * @param int[] $channels Channel => count.
      * @param int $people People who got it.
+     * @param int $resolved People told within a week whose reason went away.
      */
-    public static function log(notification $n, int $now, int $sent, array $skipped, array $channels, int $people = 0): void {
+    public static function log(
+        notification $n,
+        int $now,
+        int $sent,
+        array $skipped,
+        array $channels,
+        int $people = 0,
+        int $resolved = 0
+    ): void {
         global $DB;
         $DB->insert_record(self::TABLE_LOG, [
             'notification' => $n->get_id(),
@@ -305,6 +319,7 @@ final class sender {
             'timecreated' => $now,
             'sent' => $sent,
             'people' => $people,
+            'resolved' => $resolved,
             'skipped' => array_sum($skipped),
             'reasons' => $skipped ? json_encode($skipped) : null,
             'web' => (int) ($channels['popup'] ?? 0),
