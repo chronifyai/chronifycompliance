@@ -309,11 +309,12 @@ class overduetraining extends designed_report {
         $field = self::field();
         $columns = [
             ['name' => 'person', 'title' => $title('person'), 'type' => self::TEXT, 'field' => 'lccu.lastname',
+                'link' => ['url' => '/local/chronifycompliance/person.php', 'param' => 'id', 'field' => 'lccu.id'],
                 'extra' => ['pfirstname' => 'lccu.firstname'],
                 'format' => fn($v, $row) => self::person_name((object) ['firstname' => $row->pfirstname ?? '', 'lastname' => $v])],
             ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => '{alias}.name',
                 'format' => fn($v) => self::course_text($v),
-                'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
         ];
         if ($field) {
             $pass = basedataset::get_complete_pass('people');

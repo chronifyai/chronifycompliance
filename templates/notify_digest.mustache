@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notify_digest
+
+    The weekly course digest as it arrives: the courses that need a look, how last week went and a link.
+
+    Example context (json):
+    {
+        "firstname": "Dana", "headline": "Your courses this week: 11 need a look",
+        "lines": [{"name": "Safeguarding 2027", "detail": "starts in 12 days, 3 items not ready"}],
+        "more": "7 more", "lastweek": "Last week: 38 completions, health 74 (up 2).", "url": "#"
+    }
+}}
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;color:#0d1117">
+    <p style="margin:0 0 12px">{{#str}}notify:weeklydigest:hi, local_chronifycompliance, {{firstname}}{{/str}}</p>
+    <p style="margin:0 0 8px;font-size:18px;font-weight:700">{{headline}}</p>
+    <ul style="margin:0 0 8px;padding-left:20px">
+        {{#lines}}<li style="margin:0 0 4px"><b>{{name}}</b>: {{detail}}</li>{{/lines}}
+        {{#more}}<li style="margin:0 0 4px;color:#4a4f57">{{more}}</li>{{/more}}
+    </ul>
+    <p style="margin:0 0 12px;color:#3a3f47">{{lastweek}}</p>
+    <p style="margin:0"><a href="{{url}}" style="color:#0d1117;font-weight:600">{{#str}}notify:weeklydigest:open, local_chronifycompliance{{/str}}</a></p>
+</div>
