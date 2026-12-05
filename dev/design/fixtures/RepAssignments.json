@@ -131,6 +131,7 @@
    "Waiting ",
    "Oldest ",
    "Late ",
+   "Median time in assignment ",
    "Teacher"
   ],
   "rows": [
@@ -140,6 +141,7 @@
     "34",
     "16 days",
     "22%",
+    "48 min",
     "Chen Wei"
    ],
    [
@@ -148,6 +150,7 @@
     "28",
     "9 days",
     "8%",
+    "1.2 h",
     "Tom Becker"
    ],
    [
@@ -156,6 +159,7 @@
     "21",
     "6 days",
     "31%",
+    "6 min",
     "Priya Nair"
    ],
    [
@@ -164,6 +168,7 @@
     "17",
     "3 days",
     "5%",
+    "22 min",
     "Maria Lopez"
    ],
    [
@@ -172,6 +177,7 @@
     "12",
     "2 days",
     "12%",
+    "35 min",
     "Daniel Okafor"
    ]
   ],

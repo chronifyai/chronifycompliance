@@ -1,0 +1,78 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_log
+
+    Notifications: the sent log, counts and dates only.
+
+    Example context (json):
+    {
+        "kicker": "Notifications · Sent log", "heading": "1,284 sent in 30 days, 17 skipped",
+        "tabs": [{"label": "Sent log", "url": "#", "active": true}],
+        "periods": [{"label": "30 days", "url": "#", "active": true}], "exporturl": "#",
+        "rows": [{"when": "Today 4:00 PM", "name": "Grading backlog", "audience": "teacher", "tag": "Teacher",
+            "sent": "2", "skipped": "0", "hasskipped": false, "channels": "2 / 2 / 0", "why": ""}],
+        "hasrows": true
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-nt" data-region="notifications-log">
+    <header class="lcc-nt-head">
+        <div class="lcc-nt-headtext">
+            <div class="lcc-nt-kicker">{{kicker}}</div>
+            <h1 class="lcc-nt-h1">{{heading}}</h1>
+        </div>
+        {{> local_chronifycompliance/notifications_tabs }}
+    </header>
+    <div class="lcc-nt-body">
+        <div class="lcc-nt-bar">
+            <div class="lcc-nt-periods" role="group" aria-label="{{#str}}notify:log:period, local_chronifycompliance{{/str}}">
+                {{#periods}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/periods}}
+            </div>
+            <span class="lcc-nt-barend"><a class="lcc-nt-btn" href="{{exporturl}}">{{#str}}notify:log:export, local_chronifycompliance{{/str}}</a></span>
+        </div>
+        <div class="lcc-nt-tablewrap">
+            <table class="lcc-nt-table lcc-nt-logtable">
+                <thead>
+                    <tr>
+                        <th>{{#str}}notify:col:when, local_chronifycompliance{{/str}}</th>
+                        <th>{{#str}}notify:col:notification, local_chronifycompliance{{/str}}</th>
+                        <th>{{#str}}notify:log:to, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}notify:log:sent, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}notify:log:skipped, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}notify:log:channels, local_chronifycompliance{{/str}}</th>
+                        <th>{{#str}}notify:log:why, local_chronifycompliance{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr>
+                        <td class="lcc-nt-mono lcc-nt-when">{{when}}</td>
+                        <td><b>{{name}}</b></td>
+                        <td><span class="lcc-nt-tag" data-audience="{{audience}}">{{tag}}</span></td>
+                        <td class="lcc-nt-num">{{sent}}</td>
+                        <td class="lcc-nt-num lcc-nt-skip{{#hasskipped}} is-warn{{/hasskipped}}">{{skipped}}</td>
+                        <td class="lcc-nt-num lcc-nt-mono">{{channels}}</td>
+                        <td class="lcc-nt-soft">{{why}}</td>
+                    </tr>
+                    {{/rows}}
+                    {{^hasrows}}<tr><td colspan="7" class="lcc-nt-soft">{{#str}}notify:log:none, local_chronifycompliance{{/str}}</td></tr>{{/hasrows}}
+                </tbody>
+            </table>
+            <div class="lcc-nt-tablenote">{{#str}}notify:log:note, local_chronifycompliance{{/str}}</div>
+        </div>
+    </div>
+</div>

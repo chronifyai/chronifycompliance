@@ -130,6 +130,9 @@ final class timetrack_test extends \advanced_testcase {
         timetrack::flush();
         $this->assertSame(60, $seconds(7, 9));
         $this->assertSame(2, $DB->count_records(timetrack::TABLE_SESSION, ['userid' => 5]));
+        $last = $DB->get_record(timetrack::TABLE_SESSION, ['id' => $sessions[1]->id]);
+        $this->assertSame(60, (int) $last->seconds);
+        $this->assertSame($base + 3660, (int) $last->timeend);
 
         // The task runs the same.
         $beat(6, 0, 0, 'other', 20, 1, $base);
