@@ -23,11 +23,11 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     When I set the field "Minimum length" to "14"
     And I press "Next"
     Then I should see "Step 2 of 3"
-    And I should see "Failed sign ins"
+    And I should see "Failed logins"
     When I press "Back"
     Then the field "Minimum length" matches value "14"
     When I press "Next"
-    And I set the field "Lock an account after this many failed sign ins" to "5"
+    And I set the field "Lock an account after this many failed logins" to "5"
     And I press "Next"
     Then I should see "Review the changes"
     And I should see "14" in the "[data-region='guided-review']" "css_element"
@@ -36,7 +36,7 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     Then "[data-region='undo-toast']" "css_element" should be visible
     When I press "Check again"
     Then I should not see "Passwords can be as short as 6 characters"
-    And I should not see "Accounts are never locked after failed sign ins"
+    And I should not see "Accounts are never locked after failed logins"
 
   Scenario: Undo the password policy from the toast
     Given the Chronify.Compliance demo site problem "passwordstrength" exists
@@ -49,20 +49,20 @@ Feature: Administrators set up a stronger password policy and multi-factor authe
     And I click on "Undo fix" "button" in the "[data-region='undo-toast']" "css_element"
     And I press "Check again"
     Then I should see "Passwords can be as short as 6 characters"
-    And I should see "Accounts are never locked after failed sign ins"
+    And I should see "Accounts are never locked after failed logins"
 
   Scenario: Turn on multi-factor authentication for administrators, then undo it from the toast
     Given the Chronify.Compliance demo site problem "adminmfa" exists
     And I log in as "admin"
     When I visit "/local/chronifycompliance/security.php?group=access"
     And I click on "Start setup" "link" in the "Administrators without multi-factor authentication" "local_chronifycompliance > Finding"
-    Then I should see "How people confirm a sign in"
+    Then I should see "How people confirm a login"
     When I set the field "Authenticator app" to "0"
     And I set the field "Security key or passkey" to "0"
     And I set the field "Email code" to "0"
     And I press "Next"
     And I press "Next"
-    Then I should see "Choose at least one way to confirm sign ins."
+    Then I should see "Choose at least one way to confirm logins."
     And "Apply changes" "button" should not exist
     When I click on "Back" "link"
     And I press "Back"

@@ -37,6 +37,7 @@
                     <div class="fw-bold">{{coursename}}: {{checkname}}</div>
                     <div class="small mb-1">{{message}}</div>
                     {{#rows.0}}
+                        <div class="table-responsive" tabindex="0">
                         <table class="table table-sm small mb-1">
                             <thead><tr>
                                 <th scope="col">{{#str}}report:setting, local_chronifycompliance{{/str}}</th>
@@ -47,6 +48,7 @@
                                 {{#rows}}<tr><td>{{label}}</td><td>{{before}}</td><td>{{after}}</td></tr>{{/rows}}
                             </tbody>
                         </table>
+                        </div>
                     {{/rows.0}}
                     {{#warnings}}<div class="small text-warning">{{.}}</div>{{/warnings}}
                     {{#error}}<div class="small text-danger">{{#str}}bulk:skipped, local_chronifycompliance, {{error}}{{/str}}</div>{{/error}}

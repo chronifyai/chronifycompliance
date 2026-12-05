@@ -34,12 +34,15 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
-$url = new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id]);
-$PAGE->set_url($url);
+$url = \local_chronifycompliance\local\page::keep_origin(
+    new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id])
+);
 $PAGE->set_context(context_module::instance($cm->id));
 $PAGE->set_cm($cm, $course);
-$PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name());
+\local_chronifycompliance\local\page::setup_course(
+    $url,
+    get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name()
+);
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->activityheader->disable();
 
@@ -60,6 +63,8 @@ if (\local_chronifycompliance\local\audit_store::get_requested((int) $course->id
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name());
+// SCORM analysis is about one package: no side menu, the breadcrumb leads back.
+echo \local_chronifycompliance\local\page::open('completion', false, 'scorm');
 echo $renderer->scorm_panel($cm, $inspection);
+echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

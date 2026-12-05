@@ -269,7 +269,7 @@ class activity extends dataset {
      *
      * @param int $courseid
      */
-    public static function delete_course(int $courseid): void {
+    public function delete_course(int $courseid): void {
         global $DB;
         $DB->delete_records(self::TABLE_ACTDAY, ['courseid' => $courseid]);
         $DB->delete_records(self::TABLE_COMPL, ['courseid' => $courseid]);
@@ -289,5 +289,15 @@ class activity extends dataset {
         $DB->delete_records_select(self::TABLE_ACTDAY, 'day < :day', ['day' => $limit]);
         $DB->delete_records_select(self::TABLE_SITEDAY, 'day < :day', ['day' => $limit]);
         return $count;
+    }
+
+    /**
+     * Highest key in the source.
+     *
+     * @return int|null
+     */
+    public function get_max_key(): ?int {
+        global $DB;
+        return (int) $DB->get_field_sql('SELECT MAX(id) FROM {logstore_standard_log}');
     }
 }

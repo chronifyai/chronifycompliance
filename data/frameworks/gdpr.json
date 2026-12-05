@@ -1,0 +1,338 @@
+{
+    "schema": "local_chronifycompliance/framework/1",
+    "id": "gdpr",
+    "name": "GDPR",
+    "version": "Regulation (EU) 2016/679",
+    "revision": "2",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "scope": "Moodle™ controls checked against the GDPR obligations of a controller (Articles 5 to 49). Legal bases, contracts and breach response are outside Moodle™ and need your own evidence.",
+    "prepared": {
+        "by": "Kanonik",
+        "date": "2026-12-04"
+    },
+    "changes": {
+        "2": [
+            "Art. 5(1)(f)",
+            "Art. 32"
+        ]
+    },
+    "groups": [
+        {
+            "id": "II",
+            "name": "Chapter II: Principles"
+        },
+        {
+            "id": "III",
+            "name": "Chapter III: Rights of the data subject"
+        },
+        {
+            "id": "IV",
+            "name": "Chapter IV: Controller and processor"
+        },
+        {
+            "id": "V",
+            "name": "Chapter V: Transfers to third countries"
+        }
+    ],
+    "controls": [
+        {
+            "id": "Art. 5(1)(a)",
+            "group": "II",
+            "title": "Lawfulness, fairness and transparency",
+            "text": "Personal data are processed lawfully, fairly and in a transparent manner.",
+            "checks": [
+                "sitepolicy"
+            ],
+            "rule": "all",
+            "note": "Users are told how their data is used through a site or privacy policy they agree to. The legal basis itself is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
+        },
+        {
+            "id": "Art. 5(1)(b)",
+            "group": "II",
+            "title": "Purpose limitation",
+            "text": "Personal data are collected for specified, explicit and legitimate purposes.",
+            "checks": [
+                "dataretention"
+            ],
+            "rule": "all",
+            "note": "The data registry gives the site and users a purpose. Whether the purposes are right is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
+        },
+        {
+            "id": "Art. 5(1)(c)",
+            "group": "II",
+            "title": "Data minimisation",
+            "text": "Personal data are adequate, relevant and limited to what is necessary.",
+            "outside": "Which profile fields and activities collect data is a course and site design decision the plugin cannot judge."
+        },
+        {
+            "id": "Art. 5(1)(d)",
+            "group": "II",
+            "title": "Accuracy",
+            "text": "Personal data are accurate and, where necessary, kept up to date.",
+            "outside": "Users and staff keep records accurate; the plugin cannot judge accuracy."
+        },
+        {
+            "id": "Art. 5(1)(e)",
+            "group": "II",
+            "title": "Storage limitation",
+            "text": "Personal data are kept no longer than necessary for the purposes.",
+            "checks": [
+                "dataretention",
+                "logretention"
+            ],
+            "rule": "all",
+            "note": "A retention period is set in the data registry, the expired data task runs, and the standard log does not keep events for ever.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
+        },
+        {
+            "id": "Art. 5(1)(f)",
+            "group": "II",
+            "title": "Integrity and confidentiality",
+            "text": "Personal data are processed with appropriate security, including protection against unauthorised access, loss or damage.",
+            "checks": [
+                "passwordstrength",
+                "adminmfa",
+                "riskyroles",
+                "personaldata",
+                "exposedfiles",
+                "debugdisplay",
+                "sessioncookies"
+            ],
+            "rule": "all",
+            "note": "Login security, capabilities given to everyone, exposed files, debug output and session cookies.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
+        },
+        {
+            "id": "Art. 5(2)",
+            "group": "II",
+            "title": "Accountability",
+            "text": "The controller is responsible for, and able to demonstrate, compliance.",
+            "checks": [
+                "logging"
+            ],
+            "rule": "all",
+            "note": "Moodle™ logs events, so changes and access can be shown later. Demonstrating compliance overall needs the organization's own records.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_5"
+        },
+        {
+            "id": "Art. 6",
+            "group": "II",
+            "title": "Lawfulness of processing",
+            "text": "Processing has a legal basis such as consent, contract, legal obligation or legitimate interests.",
+            "outside": "Decided and documented by the organization (the controller), not in Moodle™ settings."
+        },
+        {
+            "id": "Art. 7",
+            "group": "II",
+            "title": "Conditions for consent",
+            "text": "Where processing is based on consent, the controller can show that the person consented, and consent can be withdrawn.",
+            "checks": [
+                "sitepolicy"
+            ],
+            "rule": "all",
+            "note": "With the Policies tool, Moodle™ records who accepted each policy version. Consent for other purposes needs its own records.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_7"
+        },
+        {
+            "id": "Art. 8",
+            "group": "II",
+            "title": "Conditions applicable to a child's consent",
+            "text": "For online services offered to a child, consent below the age set by the member state is given by a parent.",
+            "outside": "Moodle™ can verify the digital age of consent at sign up (Digital age of consent verification); whether it applies depends on who uses the site."
+        },
+        {
+            "id": "Art. 9",
+            "group": "II",
+            "title": "Special categories of personal data",
+            "text": "Health, religion, ethnicity and other special data are processed only under specific conditions.",
+            "outside": "Whether courses or profile fields collect special category data is the organization's decision."
+        },
+        {
+            "id": "Art. 12",
+            "group": "III",
+            "title": "Transparent information and modalities",
+            "text": "Requests from people about their data are answered without undue delay, and at the latest within one month.",
+            "checks": [
+                "datarequests",
+                "privacyofficer"
+            ],
+            "rule": "all",
+            "note": "Data requests are answered within 30 days and people can reach the privacy officer.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_12"
+        },
+        {
+            "id": "Art. 13 and 14",
+            "group": "III",
+            "title": "Information to be provided",
+            "text": "People are told who the controller is, the purposes, the legal basis, recipients and how long data is kept.",
+            "checks": [
+                "sitepolicy"
+            ],
+            "rule": "all",
+            "note": "A site or privacy policy users agree to. Its content needs the organization's review.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_13"
+        },
+        {
+            "id": "Art. 15",
+            "group": "III",
+            "title": "Right of access",
+            "text": "People can get a copy of their personal data.",
+            "checks": [
+                "datarequests",
+                "privacyofficer"
+            ],
+            "rule": "all",
+            "note": "Export requests through the privacy tool are answered in time and people can reach the privacy officer.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_15"
+        },
+        {
+            "id": "Art. 16",
+            "group": "III",
+            "title": "Right to rectification",
+            "text": "People can have inaccurate data corrected.",
+            "outside": "Users can edit their own profile; corrections to other records are handled by staff."
+        },
+        {
+            "id": "Art. 17",
+            "group": "III",
+            "title": "Right to erasure",
+            "text": "People can have their data deleted when it is no longer needed or consent is withdrawn.",
+            "checks": [
+                "datarequests",
+                "dataretention"
+            ],
+            "rule": "all",
+            "note": "Delete requests are answered in time and expired data is flagged for deletion.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_17"
+        },
+        {
+            "id": "Art. 18",
+            "group": "III",
+            "title": "Right to restriction of processing",
+            "text": "People can have processing restricted in some cases.",
+            "outside": "Decided and documented by the organization (the controller), not in Moodle™ settings."
+        },
+        {
+            "id": "Art. 20",
+            "group": "III",
+            "title": "Right to data portability",
+            "text": "People can receive their data in a structured, machine readable format.",
+            "checks": [
+                "datarequests"
+            ],
+            "rule": "all",
+            "note": "The privacy tool exports a user's data as files; requests are answered in time.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_20"
+        },
+        {
+            "id": "Art. 21",
+            "group": "III",
+            "title": "Right to object",
+            "text": "People can object to processing based on legitimate interests or for direct marketing.",
+            "outside": "Decided and documented by the organization (the controller), not in Moodle™ settings."
+        },
+        {
+            "id": "Art. 22",
+            "group": "III",
+            "title": "Automated decision making",
+            "text": "People are not subject to decisions based solely on automated processing with legal or similar effects.",
+            "outside": "Whether automated grading or analytics decide anything significant is the organization's decision."
+        },
+        {
+            "id": "Art. 24",
+            "group": "IV",
+            "title": "Responsibility of the controller",
+            "text": "The controller puts in place appropriate measures and can demonstrate compliance.",
+            "outside": "Decided and documented by the organization (the controller), not in Moodle™ settings."
+        },
+        {
+            "id": "Art. 25",
+            "group": "IV",
+            "title": "Data protection by design and by default",
+            "text": "Only the data needed for each purpose is processed by default, and data is not made accessible to an indefinite number of people.",
+            "checks": [
+                "profilevisibility",
+                "guestaccess",
+                "selfregistration"
+            ],
+            "rule": "all",
+            "note": "Profiles need a login, guests do not get in automatically, and self registration is limited.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_25"
+        },
+        {
+            "id": "Art. 28",
+            "group": "IV",
+            "title": "Processor",
+            "text": "Processors are bound by a contract and give sufficient guarantees.",
+            "outside": "Contracts with hosting providers and other processors are kept outside Moodle™."
+        },
+        {
+            "id": "Art. 30",
+            "group": "IV",
+            "title": "Records of processing activities",
+            "text": "The controller keeps a record of processing activities.",
+            "checks": [
+                "dataretention"
+            ],
+            "rule": "all",
+            "note": "The data registry records purposes and retention for the site and users. The full record of processing is kept by the organization.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_30"
+        },
+        {
+            "id": "Art. 32",
+            "group": "IV",
+            "title": "Security of processing",
+            "text": "Appropriate technical and organisational measures ensure security, including the ability to restore data after an incident.",
+            "checks": [
+                "passwordstrength",
+                "adminmfa",
+                "riskyroles",
+                "personaldata",
+                "exposedfiles",
+                "debugdisplay",
+                "sessioncookies",
+                "corevulnerabilities",
+                "availableupdates",
+                "backupstatus"
+            ],
+            "rule": "all",
+            "note": "Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_32"
+        },
+        {
+            "id": "Art. 33 and 34",
+            "group": "IV",
+            "title": "Personal data breach notification",
+            "text": "Breaches are reported to the authority within 72 hours and to affected people when the risk is high.",
+            "outside": "Breach response is run by the organization. Moodle™ logs (see Art. 5(2)) help find out what happened."
+        },
+        {
+            "id": "Art. 35",
+            "group": "IV",
+            "title": "Data protection impact assessment",
+            "text": "An impact assessment is done before high risk processing.",
+            "outside": "Decided and documented by the organization (the controller), not in Moodle™ settings."
+        },
+        {
+            "id": "Art. 37 to 39",
+            "group": "IV",
+            "title": "Data protection officer",
+            "text": "Where required, a data protection officer is designated, and people can contact them.",
+            "checks": [
+                "privacyofficer"
+            ],
+            "rule": "all",
+            "note": "People can contact the privacy officer from their profile and a role is chosen as privacy officer. Whether a DPO is required is the organization's decision.",
+            "clause": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_37"
+        },
+        {
+            "id": "Art. 44 to 49",
+            "group": "V",
+            "title": "Transfers to third countries",
+            "text": "Personal data leaves the EU only with adequate safeguards.",
+            "outside": "Where Moodle™ and its services are hosted, and the agreements for that, are decided outside Moodle™."
+        }
+    ]
+}

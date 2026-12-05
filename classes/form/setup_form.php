@@ -23,7 +23,8 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/formslib.php');
 
 /**
- * One step of the first run wizard. Custom data: step (1 your site, 2 frameworks, 3 start).
+ * One step of the first run wizard. Custom data: step (1 your site, 2 frameworks, 3 start), return (step 2 opened
+ * from the Frameworks view: Save changes and Cancel only).
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -70,9 +71,23 @@ class setup_form extends \moodleform {
                     get_string('framework:' . $framework . ':desc', $component)
                 );
                 $mform->setDefault('fw_' . $framework, in_array($framework, $chosen, true) ? 1 : 0);
+                $source = \local_chronifycompliance\framework\loader::get($framework)?->source;
+                if ($source) {
+                    $mform->addElement('static', 'source_' . $framework, '', \html_writer::span(\html_writer::link(
+                        $source,
+                        get_string('frameworks:about:official', $component) . ' '
+                            . \html_writer::span('&#8599;', '', ['aria-hidden' => 'true'])
+                            . \html_writer::span(get_string('opensinnewwindow'), 'lcd-visually-hidden'),
+                        ['target' => '_blank', 'rel' => 'noopener']
+                    ), 'lcc-setup-official'));
+                }
             }
-            $soon = array_map(fn($f) => get_string('framework:' . $f, $component), setup::SOON);
-            $mform->addElement('static', 'soon', get_string('setup:soon', $component), implode(', ', $soon));
+            global $OUTPUT, $PAGE;
+            $mform->addElement('html', $OUTPUT->render(new \local_chronifycompliance\output\kanonik_contact(
+                'setup',
+                new \moodle_url($PAGE->url),
+                (bool) optional_param('contact', 0, PARAM_BOOL)
+            )));
         } else {
             $mform->addElement('html', \html_writer::tag('p', get_string('setup:step3:help', $component)));
             $mform->addElement('html', \html_writer::alist([
@@ -82,6 +97,11 @@ class setup_form extends \moodleform {
             ]));
         }
 
+        if (!empty($this->_customdata['return'])) {
+            // Opened from the Frameworks view: save and go back there, or cancel.
+            $this->add_action_buttons(true, get_string('savechanges'));
+            return;
+        }
         // Back and Skip leave the step without checking its fields, as Moodle does for its own no-submit buttons.
         $nosubmit = ['data-skip-validation' => 1, 'data-no-submit' => 1, 'onclick' => 'skipClientValidation = true;'];
         $buttons = [];
