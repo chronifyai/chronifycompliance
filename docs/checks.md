@@ -3,7 +3,7 @@
 Every check is read-only. Fixable checks show a preview first, write a fix log entry, and can be undone.
 Each check can be switched off, or given another severity, in *Site administration > Plugins > Local plugins > Chronify.Compliance > Checks*.
 
-Checks are grouped in packs: **Completion**, **SCORM and content**, **Site and performance** and **Security**. The settings page lists the checks by pack, and each pack gets its own score.
+Checks are grouped in packs: **Completion**, **Content**, **Site and performance** and **Security**. The settings page lists the checks by pack, and each pack gets its own score.
 
 Severity: **Critical** means learners can never complete, or complete when they should not. **Warning** means a likely mistake. **Info** is a suggestion.
 
@@ -20,6 +20,9 @@ A graded or key activity (quiz, SCORM, assignment, H5P, lesson) tracks completio
 
 ### Activity added after completion was set up (`addedaftercriteria`) · Warning · fixable
 A key activity (quiz, SCORM, assignment, H5P, lesson) or an activity with a grade or submission rule was added after the completion settings were last saved, and is not required. Moodle does not add new activities to the conditions by itself. The save time comes from the plugin's own record, so a course is checked once its completion settings have been saved after the plugin was installed. Logs are not read. **Fix:** add the activity to the conditions.
+
+### Completed in a fraction of the usual time (`completedfast`) · Warning
+In the last 90 days at least 3 learners completed the course in under a quarter of the usual active time: the median time of everyone who completed it, once at least 10 have. They may have clicked through without taking the content in. Time comes from time tracking, with the estimate from clicks for days before measuring began; the check is skipped when time tracking is off. The same rule gives the Fast tag on Course progress, and the finding links to Course progress filtered to the course and to Fast. **Fix:** look at those learners and at whether the course can be completed without the content, for example by requiring a passing grade.
 
 ### Weak completion condition (`weakcondition`) · Info
 A required activity completes just by opening it, or by the learner ticking it. Completion then does not show that the work was done. SCORM activities are covered by "SCORM completes on view". **Fix:** use a stronger rule (grade, submission, passing grade) where it matters.
@@ -60,6 +63,37 @@ The course has completion conditions but no enabled enrolment method (guest acce
 ### Required activity deleted (`requireddeleted`) · Critical · fixable
 A completion condition refers to an activity that was deleted, is being deleted, or belongs to another course. With "all activities" nobody can complete. **Fix:** remove the condition (undo adds it back). Learners who met every other condition are marked complete the next time their progress changes; the fix does not recalculate completion.
 
+### Course readiness
+
+Nine checks look at courses that start within the next 30 days. The first seven are the same items as the Course readiness report; the last two (self enrolment and due dates) show in the course report's Ready to launch. Courses that already started, or start later, are not checked. Broken links come from the link check and are shown only in the report.
+
+### No teacher in a course starting soon (`readyteacher`) · Warning
+Nobody has a teacher role (editing teacher or non-editing teacher) in the course. **Fix:** enrol a teacher.
+
+### No learners in a course starting soon (`readylearners`) · Info
+No active learner enrolment yet. **Fix:** enrol the learners, or check the enrolment method that should add them.
+
+### Course starting soon is hidden (`readyvisible`) · Warning
+The course is hidden from learners. **Fix:** show the course, or set it to show on its start date.
+
+### No end date in a course starting soon (`readyenddate`) · Info
+The course has no end date, so it never shows as finished. **Fix:** set the course end date.
+
+### Few activities in a course starting soon (`readyactivities`) · Warning
+Fewer than three activities (text and media areas do not count). **Fix:** add the course content before it starts.
+
+### Empty sections in a course starting soon (`readysections`) · Info
+A section after the first has nothing in it. **Fix:** add content or delete the section.
+
+### Completion off in a course starting soon (`readycompletion`) · Info
+Completion tracking is off and no activity tracks completion. When activities do track completion, *Completion tracking off* reports it instead. **Fix:** turn on completion tracking and set the completion conditions.
+
+### Self enrolment misses the start of a course starting soon (`readyenrolment`) · Info
+An enabled self enrolment method closes before the course start date or opens after it. One finding per method. **Fix:** change the method's enrolment dates in *Enrolment methods*, or leave it when it is intended.
+
+### Due date outside the dates of a course starting soon (`readyduedates`) · Warning
+An assignment (due date) or quiz (close date) is due before the course starts or after it ends. One finding per activity. **Fix:** change the activity's due date, or the course dates.
+
 ## Site
 
 ### Completion tasks (`completiontasks`) · Critical or Warning
@@ -84,7 +118,7 @@ The language string cache or the template cache is off (Warning; one click turns
 PHP, PostgreSQL, MySQL or MariaDB versions whose makers no longer give security updates (Warning), or stop within 90 days (Info). The end dates are kept in the check (`PHP_END`, `DB_END`) and updated with the plugin. Unknown versions are not reported. **Fix:** plan the upgrade with the server team.
 
 ### Backup status (`backupstatus`) · Warning or Info
-Automated course backups are off (Info: many sites back up the whole server), or courses failed their last automated backup (Warning). **Fix:** *Automated backup setup* and the *Backups* report.
+Automated course backups are off (Info: many sites back up the whole server, so it costs the health score little), or courses failed their last automated backup (Warning). For frameworks, backups off still counts as a gap: NIST CSF 2.0 PR.DS-11 is Not met until automated backups run, or you show your own server backups as evidence. **Fix:** *Automated backup setup* and the *Backups* report.
 
 ### Log table keeps growing (`logretention`) · Warning
 The standard log keeps events for ever while the site logs 10,000 or more events a day on average over 30 days. The counts come from the plugin's activity data (`siteday`), not from the log table. **Fix:** set *Keep logs for* in the standard log settings, after checking what your reports need.
@@ -102,24 +136,27 @@ The site checks also appear in *Site administration > Reports > System status*, 
 Reads Moodle's own security checks (*Site administration > Reports > Security checks*, including checks of other plugins such as "No authentication"), with the same mapping as above. Skipped: `core_publicpaths`, because it requests the site's own web addresses, and a site audit makes no web requests (step C3 checks exposed files without them). **Fix:** follow the link to the setting. Nothing is changed automatically.
 
 ### Administrators without multi-factor authentication (`adminmfa`) · Critical
-Multi-factor authentication (*Site administration > Plugins > Admin tools > Multi-factor authentication*) is off, or some site administrators have no second factor set up (an authenticator app, a security key or text messages; revoked factors do not count). With the email factor on, every administrator has a second factor. **Fix:** *Start setup* opens a two step wizard: choose the factors (authenticator app, security key or passkey, email code), then who is asked (administrators only by default, through the Non administrator factor) and how many days people have to set up (grace period, 7 days by default). The review shows every setting that changes and warns before applying; the change is logged and can be undone.
+Multi-factor authentication (*Site administration > Plugins > Admin tools > Multi-factor authentication*) is off, or some site administrators have no second factor set up (an authenticator app, a security key or text messages; revoked factors do not count). With the email factor on, every administrator has a second factor. Administrators who sign in through a provider (OAuth 2, SAML2, Shibboleth, CAS, OpenID Connect, LTI or MNet), or with a sign in method the *Authentication type* factor lets through, are protected there and not counted. When every administrator signs in that way the check gives Info (*handled by your sign in provider*), and frameworks count it as no evidence either way. **Fix:** *Start setup* opens a two step wizard: choose the factors (authenticator app, security key or passkey, email code), then who is asked (administrators only by default, through the Non administrator factor) and how many days people have to set up (grace period, 7 days by default). The review shows every setting that changes and warns before applying; the change is logged and can be undone.
 
 ### Inactive administrator accounts (`inactiveadmins`) · Warning
-Site administrators (not suspended) who have not signed in for 90 days or more. **Fix:** remove the administrator role from accounts nobody uses, or suspend them.
+Site administrators (not suspended) who have not logged in for 90 days or more. **Fix:** remove the administrator role from accounts nobody uses, or suspend them.
 
 ### Weak password policy (`passwordstrength`) · Warning
-The password policy is off, the minimum length is below 8 characters, or accounts are never locked after failed sign ins. Moodle's own password policy check is not imported, because this check covers it. **Fix:** *Start setup* opens a two step wizard: length and character rules (12 characters suggested), then the lockout threshold (10 suggested). The review shows every setting that changes; the change turns the policy on, is logged and can be undone.
+The password policy is off, the minimum length is below 8 characters, or accounts are never locked after failed logins. Moodle's own password policy check is not imported, because this check covers it. When nobody who can sign in uses a Moodle password (everyone signs in through a provider), the check gives Info instead and frameworks count it as no evidence either way. **Fix:** *Start setup* opens a two step wizard: length and character rules (12 characters suggested), then the lockout threshold (10 suggested). The review shows every setting that changes; the change turns the policy on, is logged and can be undone.
 
 ### Open self registration (`selfregistration`) · Warning or Info
 Email based self registration is on. Warning without allowed email domains and reCAPTCHA; Info with reCAPTCHA only, or limited to email domains. **Fix:** *Manage authentication*: turn self registration off, or limit the domains and turn on reCAPTCHA.
 
 ### Guest access (`guestaccess`) · Warning or Info
-Visitors are signed in as guest automatically (Warning); the login page offers guest access, or courses let guests in without a password (Info). **Fix:** the guest settings in *Site security settings*, *Manage authentication* and the guest access enrolment method.
+Visitors are logged in as guest automatically (Warning); the login page offers guest access, or courses let guests in without a password (Info). **Fix:** the guest settings in *Site security settings*, *Manage authentication* and the guest access enrolment method.
 
 ### Risky capabilities for everyone (`riskyroles`) · Critical
 The authenticated user, guest or default front page role is allowed capabilities with configuration, data loss or XSS risk across the site, beyond Moodle's defaults for that role. One finding per role. **Fix:** *Define roles*: reset the role or remove the capabilities.
 
-### Profiles visible without signing in (`profilevisibility`) · Warning · fixable
+
+### Personal data shown to everyone (`personaldata`) · Critical
+The roles everyone gets (authenticated user, guest and the default front page role) are allowed capabilities that show other people's personal data across the site, such as *View all grades* (`moodle/grade:viewall`) or full user details, beyond what Moodle gives them by default. Every learner could then see every other learner's grades. Capabilities that also risk configuration, data loss or scripts are reported by `riskyroles` instead. Counts toward FERPA 99.12 and 99.31(a)(1), GDPR Art. 5(1)(f) and 32, and NIST CSF 2.0 PR.AA-05. **Fix:** *Define roles*, remove the capability from the role (Prohibit or Not set).
+### Profiles visible without logging in (`profilevisibility`) · Warning · fixable
 *Force users to log in for profiles* is off (and the whole site does not force log in), so anyone can see user profiles: names, pictures and the details users chose to show. Matters for FERPA directory information and GDPR data protection by default. **Fix:** one click turns *Force users to log in for profiles* on (preview and undo).
 
 ### Events are not logged (`logging`) · Critical
@@ -141,7 +178,7 @@ Requests to export or delete data (privacy tool) still pending, awaiting approva
 *Display debug messages* is on, so errors appear on the page for everyone. Critical with the Developer debug level. **Fix:** one click turns the display off (undo turns it back on). When config.php sets it, the problem says so and there is no one click fix.
 
 ### Session and cookie settings (`sessioncookies`) · Warning or Info · fixable
-Session cookies without HttpOnly, which only happens on old upgraded sites or when config.php turns it off (Warning; one click fix unless config.php sets it). Sessions that stay signed in for more than a day without activity (Info). **Fix:** HttpOnly by one click or in config.php; the session timeout in *Session handling*.
+Session cookies without HttpOnly, which only happens on old upgraded sites or when config.php turns it off (Warning; one click fix unless config.php sets it). Sessions that stay logged in for more than a day without activity (Info). **Fix:** HttpOnly by one click or in config.php; the session timeout in *Session handling*.
 
 ### Web services on without need (`webservices`) · Info · fixable
 Web services are on, but no protocol is enabled and the mobile app is off. **Fix:** one click turns web services off (undo turns them back on).

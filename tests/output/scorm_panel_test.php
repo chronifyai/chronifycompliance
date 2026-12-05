@@ -53,9 +53,35 @@ final class scorm_panel_test extends \advanced_testcase {
         $this->assertStringContainsString('data-region="package-card"', $html);
         $this->assertStringContainsString('data-region="evidence-card"', $html);
         $this->assertStringNotContainsString('[[', $html);
+        // The page is the SCORM analysis: no finding links to it again, and the header leads back to the course.
+        $this->assertFalse((bool) array_filter($data['findings'], fn($f) => $f['mainscorm'] || $f['menuscorm']));
+        $this->assertStringContainsString('class="lcc-head"', $html);
+        $this->assertStringContainsString('lcc-group-head', $html);
 
         $viewer = $this->getDataGenerator()->create_and_enrol(get_course($courseid), 'editingteacher');
         $this->setUser($viewer);
         $this->assertNull((new scorm_panel($cm, inspector::inspect($cm)))->export_for_template($output)['applyid']);
+    }
+
+    /**
+     * What learners reported shows as a bar with a text summary and a legend.
+     */
+    public function test_status_bar(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $PAGE->set_url('/local/chronifycompliance/scorm.php');
+        $PAGE->set_context(\context_system::instance());
+        $output = $PAGE->get_renderer('core');
+        $template = file_get_contents(__DIR__ . '/../../templates/scorm_panel.mustache');
+        $json = preg_replace('~^.*Example context \(json\):\s*(\{.*?\n    \})\s*\}\}.*$~s', '$1', $template);
+        $context = json_decode($json, true);
+        $this->assertIsArray($context);
+        $context['statuses'] = [['value' => 'completed', 'count' => 3, 'tone' => 'completed'],
+            ['value' => 'failed', 'count' => 1, 'tone' => 'failed']];
+        $context['statussummary'] = '4 attempts: completed 3, failed 1';
+        $html = $output->render_from_template('local_chronifycompliance/scorm_panel', $context);
+        $this->assertStringContainsString('role="img" aria-label="4 attempts: completed 3, failed 1"', $html);
+        $this->assertStringContainsString('class="lcc-tone-failed" style="flex: 1"', $html);
+        $this->assertSame(2, substr_count($html, 'aria-hidden="true"></i>'));
     }
 }

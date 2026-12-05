@@ -1,0 +1,371 @@
+{
+ "template": "local_chronifycompliance/notifications_dashboard",
+ "active": "notifications",
+ "kicker": "Notifications · Dashboard · Sent through Moodle™ notifications",
+ "heading": "9 notifications are on. 2 things stop some from arriving.",
+ "tabs": [
+  {
+   "label": "Dashboard",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Notifications",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Sent log",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Coverage",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "paused": false,
+ "actionurl": "#",
+ "sesskey": "x",
+ "tiles": [
+  {
+   "label": "Notifications on",
+   "value": "9",
+   "note": "Of 31",
+   "tone": ""
+  },
+  {
+   "label": "Sent, 30 days",
+   "value": "1,284",
+   "note": "To 412 people",
+   "tone": ""
+  },
+  {
+   "label": "Could not reach",
+   "value": "17",
+   "note": "Preferences or no email",
+   "tone": "warn"
+  },
+  {
+   "label": "Overdue learners who finished",
+   "value": "38%",
+   "note": "Within 7 days of a reminder",
+   "tone": "good"
+  },
+  {
+   "label": "Needs a look",
+   "value": "2",
+   "note": "",
+   "tone": ""
+  }
+ ],
+ "look": [
+  {
+   "level": "critical",
+   "label": "Critical",
+   "title": "Cron has not run for 2 hours",
+   "detail": "Nothing is sent until it runs again. Scheduled sends wait in the queue.",
+   "action": "Show me how",
+   "url": "#",
+   "primary": true
+  },
+  {
+   "level": "warning",
+   "label": "Warning",
+   "title": "Category Kitchen has no one in the Manager role",
+   "detail": "54 learners there are left out of manager summaries.",
+   "action": "Assign a manager",
+   "url": "#",
+   "primary": false
+  },
+  {
+   "level": "info",
+   "label": "Info",
+   "title": "1 of 3 administrators turned off email for critical alerts",
+   "detail": "Dana Ruiz gets them on the web only.",
+   "action": "Open her preferences",
+   "url": "#",
+   "primary": false
+  }
+ ],
+ "lookcount": "2 things stop some notifications from arriving",
+ "haslook": true,
+ "help": [
+  {
+   "bars": [
+    {
+     "label": "Overdue reminders",
+     "width": 100.0,
+     "value": "38%",
+     "now": true
+    },
+    {
+     "label": "Before, same weeks",
+     "width": 31.6,
+     "value": "12%",
+     "now": false
+    }
+   ]
+  },
+  {
+   "bars": [
+    {
+     "label": "Grading backlog notes",
+     "width": 100.0,
+     "value": "23 to 6",
+     "now": true
+    },
+    {
+     "label": "Before",
+     "width": 12.2,
+     "value": "25 to 23",
+     "now": false
+    }
+   ]
+  },
+  {
+   "bars": [
+    {
+     "label": "Renewal reminders",
+     "width": 100.0,
+     "value": "82%",
+     "now": true
+    },
+    {
+     "label": "Before",
+     "width": 62.2,
+     "value": "51%",
+     "now": false
+    }
+   ]
+  }
+ ],
+ "hashelp": true,
+ "coming": [
+  {
+   "when": "Tomorrow 8:00 AM",
+   "title": "Due in 7 days, to 41 learners",
+   "detail": "Fire safety refresher, Safeguarding 2026",
+   "audience": "learner",
+   "tag": "Learner",
+   "previewurl": "#",
+   "canskip": true,
+   "skipped": false,
+   "id": "x",
+   "time": 1
+  },
+  {
+   "when": "Mon 7:00 AM",
+   "title": "Weekly course digest, to 3 administrators",
+   "detail": "11 courses need a look",
+   "audience": "admin",
+   "tag": "Admin",
+   "previewurl": "#",
+   "canskip": false,
+   "skipped": false,
+   "id": "x",
+   "time": 1
+  },
+  {
+   "when": "Mon 7:00 AM",
+   "title": "Team summary, to 4 managers",
+   "detail": "Overdue and due soon, by category",
+   "audience": "manager",
+   "tag": "Manager",
+   "previewurl": "#",
+   "canskip": false,
+   "skipped": false,
+   "id": "x",
+   "time": 1
+  },
+  {
+   "when": "Daily 4:00 PM",
+   "title": "Grading backlog, to teachers with work over 7 days",
+   "detail": "2 teachers today",
+   "audience": "teacher",
+   "tag": "Teacher",
+   "previewurl": "#",
+   "canskip": false,
+   "skipped": false,
+   "id": "x",
+   "time": 1
+  }
+ ],
+ "hascoming": true,
+ "worth": [
+  {
+   "value": "41",
+   "title": "certificates lapse in January",
+   "detail": "Renewal reminders to learners are off.",
+   "audience": "learner",
+   "tag": "Learner",
+   "url": "#",
+   "primary": true
+  },
+  {
+   "value": "6",
+   "title": "forum questions waiting over 3 days",
+   "detail": "Unanswered forum questions to teachers is off.",
+   "audience": "teacher",
+   "tag": "Teacher",
+   "url": "#",
+   "primary": false
+  }
+ ],
+ "hasworth": true,
+ "receivers": [
+  {
+   "audience": "admin",
+   "tag": "Admin",
+   "ontext": "4 of 8 on",
+   "sent": "22",
+   "last": "Sent, 30 days · last today"
+  },
+  {
+   "audience": "teacher",
+   "tag": "Teacher",
+   "ontext": "3 of 7 on",
+   "sent": "96",
+   "last": "Sent, 30 days · last today"
+  },
+  {
+   "audience": "learner",
+   "tag": "Learner",
+   "ontext": "1 of 9 on",
+   "sent": "1,148",
+   "last": "Sent, 30 days · last yesterday"
+  },
+  {
+   "audience": "manager",
+   "tag": "Manager",
+   "ontext": "1 of 4 on",
+   "sent": "18",
+   "last": "Sent, 30 days · last Mon"
+  }
+ ],
+ "weeks": [
+  {
+   "label": "Week of 1 Dec",
+   "segments": [
+    {
+     "title": "Learners",
+     "colour": "#8db600",
+     "width": 89.93
+    },
+    {
+     "title": "Teachers",
+     "colour": "#0d1117",
+     "width": 6.94
+    },
+    {
+     "title": "Administrators",
+     "colour": "#b9bec5",
+     "width": 1.79
+    },
+    {
+     "title": "Managers",
+     "colour": "#8a5a00",
+     "width": 1.34
+    }
+   ],
+   "total": "90%"
+  },
+  {
+   "label": "Week of 24 Nov",
+   "segments": [
+    {
+     "title": "Learners",
+     "colour": "#8db600",
+     "width": 90.28
+    },
+    {
+     "title": "Teachers",
+     "colour": "#0d1117",
+     "width": 6.9
+    },
+    {
+     "title": "Administrators",
+     "colour": "#b9bec5",
+     "width": 1.57
+    },
+    {
+     "title": "Managers",
+     "colour": "#8a5a00",
+     "width": 1.25
+    }
+   ],
+   "total": "90%"
+  },
+  {
+   "label": "Week of 17 Nov",
+   "segments": [
+    {
+     "title": "Learners",
+     "colour": "#8db600",
+     "width": 92.05
+    },
+    {
+     "title": "Teachers",
+     "colour": "#0d1117",
+     "width": 5.5
+    },
+    {
+     "title": "Administrators",
+     "colour": "#b9bec5",
+     "width": 1.22
+    },
+    {
+     "title": "Managers",
+     "colour": "#8a5a00",
+     "width": 1.22
+    }
+   ],
+   "total": "92%"
+  },
+  {
+   "label": "Week of 10 Nov",
+   "segments": [
+    {
+     "title": "Learners",
+     "colour": "#8db600",
+     "width": 83.07
+    },
+    {
+     "title": "Teachers",
+     "colour": "#0d1117",
+     "width": 13.23
+    },
+    {
+     "title": "Administrators",
+     "colour": "#b9bec5",
+     "width": 1.59
+    },
+    {
+     "title": "Managers",
+     "colour": "#8a5a00",
+     "width": 2.12
+    }
+   ],
+   "total": "83%"
+  }
+ ],
+ "legend": [
+  {
+   "label": "Learners",
+   "colour": "#8db600"
+  },
+  {
+   "label": "Teachers",
+   "colour": "#0d1117"
+  },
+  {
+   "label": "Administrators",
+   "colour": "#b9bec5"
+  },
+  {
+   "label": "Managers",
+   "colour": "#8a5a00"
+  }
+ ]
+}
