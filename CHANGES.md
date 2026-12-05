@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.32.2 (2026-12-05): Coverage on real sites
+
+- Coverage lists at most three names, then how many more, in the note about site level managers, the compliance
+  contact and each category; categories covered by site level managers show Covered at site level, not Nobody.
+- Learners on required training says when no required training is set up, with a link to set it up.
+- Counts read right for one (1 gets them on the web only, 1 of 1 category).
+
 ## 1.32.1 (2026-12-05): Final release
 
 - Vulnerability list: MSA-26-0053 to MSA-26-0062 (fixed in 5.3.1, 5.2.5, 5.1.9 and 4.5.16).

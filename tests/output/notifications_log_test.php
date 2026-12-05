@@ -67,6 +67,9 @@ final class notifications_log_test extends \advanced_testcase {
         $this->assertSame($on->id . ',' . $off->id, get_config('local_chronifycompliance', 'compliancecontacts'));
         $this->assertFalse(notifications_coverage::save_contacts([], 'nobody@example.invalid'));
 
+        $this->assertSame('A, B, C and 2 more', notifications_coverage::names(['A', 'B', 'C', 'D', 'E']));
+        $this->assertSame('A, B', notifications_coverage::names(['A', 'B']));
+
         $data = (new notifications_coverage('admins', true))->export_for_template($PAGE->get_renderer('core'));
         $this->assertCount(5, $data['rows']);
         $this->assertNotNull($data['rows'][4]['form']);
