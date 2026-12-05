@@ -8,32 +8,44 @@ Chronify.Compliance
 
 ## Short description (one line)
 
-One health score for your Moodle™ site: completion, SCORM, security and framework checks, with fixes you preview and can undo.
+One health score for your Moodle™ site: completion, SCORM, security and framework checks, 34 reports and notifications, with fixes you preview and can undo.
 
 ## Description
 
-Chronify.Compliance checks the things that quietly go wrong on a Moodle™ site and helps you put them right.
+Chronify.Compliance checks the things that quietly go wrong on a Moodle™ site, helps you put them right, and tells
+the right people when something needs them.
 
-**Courses learners can finish.** 17 completion checks find courses where learners can never complete, or complete
-when they should not: missing conditions, pass grades nobody can reach, required activities learners cannot get to. The
-learner diagnostic explains why one person has not completed a course. The course report shows one course in ten tabs,
-with what to do next and a prepared message for the learners or teachers who need it.
+**Courses learners can finish.** 27 completion checks find courses where learners can never complete, or complete
+when they should not: missing conditions, pass grades nobody can reach, required activities learners cannot get to,
+and courses that start soon without teachers, learners or due dates. The learner diagnostic explains why one person
+has not completed a course.
 
-**SCORM that reports what Moodle™ expects.** 12 checks read each package (version, SCOs, mastery score, authoring
-tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
+**One course, one person, everything about them.** The course report shows a course in ten tabs (learners,
+activities, assessment, engagement, time, training, teachers, health and timeline) with what to do next, a forecast
+to the end date and prepared messages for the learners or teachers who need them. The learner report shows one person
+across every course they learn in or teach, with a PDF for an audit file.
 
-**A safer site.** 20 security checks cover administrator accounts, multi-factor authentication, password policy,
-roles, exposed files, privacy settings, web services and known Moodle™ security issues. Guided fixes walk you
-through each change and show it before anything is saved.
+**SCORM that reports what Moodle™ expects.** 12 content and SCORM checks read each package (version, SCOs, mastery
+score, authoring tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
 
-**Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, so you can see which controls Moodle™
-meets today and export the evidence as PDF or CSV. Controls that live outside Moodle™ are marked as such.
+**A safer site.** 21 security checks and 10 site checks cover administrator accounts, multi-factor authentication,
+password policy, roles, exposed files, privacy settings, web services, cron, backups and known Moodle™ security
+issues. Guided fixes walk you through each change and show it before anything is saved.
 
-**Twelve reports** on active users, course progress, user access, course activity, completion rates, inactive
-courses, enrolments, storage, plugin usage, SCORM, logins and site load. Course progress gives each learner a risk
-score of stalling; both reports about people filter by any standard or custom profile field, and each administrator
-can save filters as templates. They read the plugin's own summary tables, so they open in under a second even
-on sites with millions of log rows.
+**Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, each linked to its official text, so
+you can see which controls Moodle™ meets today, record your own review and export the evidence as PDF or CSV.
+Mappings are prepared by Kanonik; controls that live outside Moodle™ are marked as such.
+
+**34 reports** on completion, progress, overdue and required training, certifications and renewals, assessment,
+grading, quizzes, engagement, forums, measured time, teachers, accessibility and the site itself, opened from a
+catalog of tiles that shows which ones changed the worrying way this week. They read the plugin's own summary
+tables, so they open in under a second even on sites with millions of log rows.
+
+**Notifications to the right person.** 31 notifications to administrators, teachers, learners, managers and a
+compliance contact, through Moodle™ notifications so each person chooses web, email or the app. Everything is off
+until you turn it on, except the two critical alerts to administrators. Each person is told once per problem, within
+a limit, never on weekends except critical alerts. A preview as a real person, Send me a test, a sent log, coverage
+and Did it help? show what happens.
 
 **Built for large sites.** Installing starts no heavy work. Scans and data refreshes run in the background, in a
 night window you choose, in small batches that can be paused at any time.
@@ -53,7 +65,7 @@ Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Ma
 ## Category and tags
 
 - Category: Local plugins (local)
-- Tags: compliance, completion, SCORM, security, GDPR, FERPA, NIST, reports, health check, site administration
+- Tags: compliance, completion, SCORM, security, GDPR, FERPA, NIST, reports, notifications, health check, site administration
 
 ## Links
 
@@ -65,21 +77,26 @@ Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Ma
 
 | File | Caption |
 | --- | --- |
-| `screenshots/01-dashboard.png` | One health score for the site, with a score per pack and the weekly trend |
-| `screenshots/02-completion.png` | Completion health of every course, with filters and bulk fixes |
-| `screenshots/03-course-report.png` | A course's problems by severity, each with a fix you preview first |
-| `screenshots/04-scorm-panel.png` | SCORM analysis: what the package reports and the settings that match |
-| `screenshots/05-security.png` | Security findings by group, with guided setup for each fix |
-| `screenshots/06-frameworks.png` | NIST CSF 2.0 controls, met or not, with the checks behind each |
-| `screenshots/07-reports.png` | Course activity, one of twelve reports, with export to CSV, Excel and PDF |
-| `screenshots/08-data-refresh.png` | When each dataset was refreshed, with Refresh now and Pause |
-| `screenshots/09-mobile-dashboard.png` | Every screen works on a phone |
+| `screenshots/01-overview.png` | One health score for the site, with a panel per section, reports, notifications and data |
+| `screenshots/02-completion.png` | The Completion dashboard: what stops learners finishing and the courses that need a look this week |
+| `screenshots/03-course-report.png` | The course report: one course at a glance and what to do next |
+| `screenshots/04-learner-report.png` | The learner report: one person across every course |
+| `screenshots/05-scorm-panel.png` | SCORM analysis: what the package reports and the settings that match |
+| `screenshots/06-security.png` | The Security and Compliance dashboard, with the problems that cost the most points first |
+| `screenshots/07-frameworks.png` | NIST CSF 2.0 controls met inside Moodle™, with your own review and the evidence export |
+| `screenshots/08-reports.png` | The reports catalog: pinned reports and the ones that changed this week |
+| `screenshots/09-overdue-training.png` | Overdue training, one of 34 reports, with filters and export to CSV, Excel and PDF |
+| `screenshots/10-notifications.png` | The Notifications dashboard: what is on, what was sent and what needs a look |
+| `screenshots/11-notification-edit.png` | Changing a notification, with a preview as a real person and Send me a test |
+| `screenshots/12-mobile-overview.png` | Every screen works on a phone |
 
-Screenshots were taken on a test site with 100,000 users and 312 courses of generated data.
+Screenshots were taken on a test site with 100,000 users and 318 courses of generated data
+(`dev/marketplace-screenshots.py`).
 
 ## Before submitting
 
-- Rebuild the vulnerability list: `php dev/build-vulnerability-list.php` (needs internet).
+- Rebuild the vulnerability list: `php dev/build-vulnerability-list.php` (needs internet). Last rebuilt for 1.32.0
+  on 2026-12-05 up to MSA-26-0062; MSA-26-0046 to 0052 were not on the readable page and should be added on the next run.
 - Kanonik confirms the revision of `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
 - Tune the score on 5 sites (step F6).
 - Build the ZIP with `dev/build-zip.sh` and install it on a clean site.

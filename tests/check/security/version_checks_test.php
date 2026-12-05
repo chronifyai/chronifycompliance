@@ -106,7 +106,8 @@ final class version_checks_test extends \advanced_testcase {
         $this->assertNotContains('MSA-26-0044', $ids('4.5.15'));
         $this->assertContains('MSA-26-0044', $ids('4.4.9'), 'Earlier unsupported versions');
         $this->assertNotContains('MSA-26-0038', $ids('4.4.9'), 'Not marked as affecting unsupported versions');
-        $this->assertSame([], $ids('5.2.4'));
+        $this->assertSame([], $ids('5.2.5'));
+        $this->assertContains('MSA-26-0061', $ids('5.2.4'));
         $fixedin = array_column(vulnerability_list::affecting('5.1.3'), 'fixedin', 'id');
         $this->assertSame('5.1.8', $fixedin['MSA-26-0044']);
     }
@@ -153,7 +154,7 @@ final class version_checks_test extends \advanced_testcase {
         $findings = $this->run_check('corevulnerabilities');
         $missing = array_values(array_filter($findings, fn($f) => $f->identity['case'] === 'missing'))[0];
         $this->assertSame(base_check::SEVERITY_CRITICAL, $missing->severity, 'Serious issues are Critical');
-        $this->assertStringContainsString('Upgrade to 4.5.15 or later', $missing->get_message());
+        $this->assertStringContainsString('Upgrade to 4.5.16 or later', $missing->get_message());
 
         $CFG->release = '4.3.2';
         $findings = $this->run_check('corevulnerabilities');
