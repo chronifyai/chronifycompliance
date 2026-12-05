@@ -145,7 +145,7 @@
         <fieldset>
             <legend>{{#controlnote}}{{#str}}fixhelp:expert:what:control, local_chronifycompliance{{/str}}{{/controlnote}}{{^controlnote}}{{#str}}fixhelp:expert:what, local_chronifycompliance{{/str}}{{/controlnote}}</legend>
             {{#problems}}
-                <label class="lcc-fh-check"><input type="checkbox" data-fh-problem value="{{id}}" data-message="{{message}}" data-where="{{where}}" data-steps="{{steps}}"{{#checked}} checked{{/checked}}><span>{{message}}</span></label>
+                <label class="lcc-fh-check"><input type="checkbox" data-fh-problem value="{{id}}" data-message="{{message}}" data-where="{{where}}" data-steps="{{steps}}" data-counts="{{counts}}"{{#checked}} checked{{/checked}}><span>{{message}}</span></label>
             {{/problems}}
             {{#onlyteam}}<p class="lcc-fh-small mb-0">{{#str}}fixhelp:expert:onlyteam, local_chronifycompliance, {{expertname}}{{/str}}</p>{{/onlyteam}}
         </fieldset>

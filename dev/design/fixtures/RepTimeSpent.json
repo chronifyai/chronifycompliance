@@ -3,16 +3,12 @@
  "tag": "LEARNERS",
  "name": "Time spent",
  "headline": "Learners spent a median of 3.2 hours in each course over the last 30 days",
- "description": "An estimate from clicks: a session ends after 30 minutes without a click. Use it to compare courses, not to judge one person.",
+ "description": "Active time measured on every page: time counts while a page is in front of someone and they use it, and pauses after 60 seconds without activity.",
  "period": true,
  "selects": [
   {
    "label": "Course or category",
    "value": "All courses"
-  },
-  {
-   "label": "Profile field",
-   "value": "Department: All"
   }
  ],
  "numbers": [
@@ -48,7 +44,7 @@
     {
      "title": "Hours per day",
      "sub": "Every course",
-     "note": "",
+     "note": "Measured since 3 Dec 2026. Earlier days are estimates from clicks, marked est.",
      "chart": {
       "type": "line",
       "values": [
@@ -210,8 +206,8 @@
     "Compliance",
     "2,310",
     "6,120",
-    "2.6 h",
-    "3.1 h"
+    "2.6 h est.",
+    "3.1 h est."
    ]
   ],
   "sortcol": 3

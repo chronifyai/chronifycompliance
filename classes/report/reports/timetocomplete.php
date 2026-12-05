@@ -280,13 +280,16 @@ class timetocomplete extends designed_report {
             'params' => $params + ['pass' => $this->pass(), 'period' => $filters->period],
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid'],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid'],
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcck.name',
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'completions', 'title' => $title('completions'), 'type' => self::INT, 'field' => '{alias}.completions'],
                 ['name' => 'median', 'title' => $title('median'), 'type' => self::INT, 'right' => true,
                     'field' => '{alias}.median', 'format' => $days],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'right' => true,
+                    'field' => self::usual_time_sql('mediancompleted', '{alias}.courseid'),
+                    'format' => fn($v) => (int) $v > 0 ? self::active_time((int) $v) : ''],
                 ['name' => 'middle', 'title' => $title('middle'), 'type' => self::INT, 'right' => true, 'field' => '{alias}.low',
                     'extra' => ['middlehigh' => '{alias}.high'],
                     'format' => fn($v, $row) => get_string(

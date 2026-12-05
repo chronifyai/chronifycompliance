@@ -125,7 +125,8 @@
    "Assignments ",
    "Quiz answers ",
    "Forums ",
-   "Oldest "
+   "Oldest ",
+   "Hours grading, 7 days "
   ],
   "rows": [
    [
@@ -134,7 +135,8 @@
     "34",
     "22",
     "8",
-    "23 days"
+    "23 days",
+    "0 min"
    ],
    [
     "Tom Becker",
@@ -142,7 +144,8 @@
     "28",
     "19",
     "4",
-    "16 days"
+    "16 days",
+    "1.5 h"
    ],
    [
     "Priya Nair",
@@ -150,7 +153,8 @@
     "21",
     "12",
     "5",
-    "9 days"
+    "9 days",
+    "4.2 h"
    ],
    [
     "Daniel Okafor",
@@ -158,7 +162,8 @@
     "12",
     "10",
     "0",
-    "4 days"
+    "4 days",
+    "2.8 h"
    ],
    [
     "Maria Lopez",
@@ -166,7 +171,8 @@
     "6",
     "0",
     "3",
-    "2 days"
+    "2 days",
+    "1.1 h"
    ]
   ],
   "sortcol": 5
