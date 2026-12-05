@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/learner_person_training
+
+    Learner report, Training tab: the numbers, required training, certificates and what comes up.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Required courses", "value": 3, "sub": "Set on Required training", "tone": "info"}],
+        "required": [{"course": "Fire safety", "url": "#", "why": "Enrolled in the course", "status": {"label": "Overdue",
+            "status": "overdue"}, "due": "21 Nov 2026", "completed": "", "renews": "Every year", "cert": null, "shade": "crit"}],
+        "hasrequired": true, "certificates": [], "hascertificates": false, "certcount": "0 issued",
+        "coming": [{"label": "Overdue", "tone": "crit", "text": "<b>Fire safety</b> was due on 21 Nov 2026."}], "hascoming": true
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat(4, minmax(0, 1fr));" data-region="learner-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<section class="lcc-lr-section" data-region="learner-required">
+    <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:tr:requiredtitle, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:tr:requiredtitlesub, local_chronifycompliance{{/str}}</span></div>
+    {{#hasrequired}}
+        <div class="lcc-dtable lcc-lr-table"><table>
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:tr:col:required, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:tr:col:why, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:tr:col:status, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:due, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:completed, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:renews, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:tr:col:cert, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>{{#required}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
+                <td><a href="{{url}}" class="lcc-lr-course">{{course}}</a></td><td>{{why}}</td>
+                <td>{{#status}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/status}}</td>
+                <td class="is-right">{{due}}</td><td class="is-right">{{completed}}</td><td class="is-right">{{renews}}</td>
+                <td>{{#cert}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/cert}}</td>
+            </tr>{{/required}}</tbody>
+        </table></div>
+    {{/hasrequired}}
+    {{^hasrequired}}<p class="lcc-lr-empty">{{#str}}learnerreport:tr:norequired, local_chronifycompliance{{/str}}</p>{{/hasrequired}}
+</section>
+<div class="lcc-lr-two">
+    <section class="lcc-lr-section" data-region="learner-certificates">
+        <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:tr:certificates, local_chronifycompliance{{/str}}</h2><span>{{certcount}}</span></div>
+        {{#hascertificates}}
+            <div class="lcc-dtable lcc-lr-table"><table>
+                <thead><tr>
+                    <th scope="col">{{#str}}learnerreport:tr:col:certificate, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}learnerreport:tr:col:course, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:issued, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:expires, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}learnerreport:tr:col:state, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#certificates}}<tr><td>{{name}}</td><td>{{course}}</td><td class="is-right">{{issued}}</td>
+                    <td class="is-right">{{expires}}</td><td>{{#state}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/state}}</td></tr>{{/certificates}}</tbody>
+            </table></div>
+        {{/hascertificates}}
+        {{^hascertificates}}<p class="lcc-lr-empty">{{#str}}learnerreport:tr:nocertificates, local_chronifycompliance{{/str}}</p>{{/hascertificates}}
+    </section>
+    <section class="lcc-lr-section" data-region="learner-coming">
+        <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:tr:coming, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:tr:comingsub, local_chronifycompliance{{/str}}</span></div>
+        <div class="lcc-lr-coming">
+            {{#coming}}<div class="lcc-lr-comingitem"><div class="lcc-lr-cominglabel"><span class="lcc-dmono lcc-dtone-{{tone}}">{{label}}</span></div><div>{{{text}}}</div></div>{{/coming}}
+            {{^hascoming}}<p class="lcc-lr-empty">{{#str}}learnerreport:tr:nocoming, local_chronifycompliance{{/str}}</p>{{/hascoming}}
+        </div>
+    </section>
+</div>

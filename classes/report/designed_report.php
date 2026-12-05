@@ -353,6 +353,50 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * A person's time in a course, from the usertime dataset.
+     *
+     * @param string $user User id column.
+     * @param string $course Course id column.
+     * @param string $column seconds or estseconds.
+     * @return string
+     */
+    protected static function person_time_sql(string $user, string $course, string $column = 'seconds'): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "(SELECT ut.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE . "} ut
+                  WHERE ut.pass = {$pass} AND ut.userid = {$user} AND ut.courseid = {$course})";
+    }
+
+    /**
+     * A usual time of a course, from the usertime dataset.
+     *
+     * @param string $column mediancompleted or medianstopped.
+     * @param string $course Course id column.
+     * @return string
+     */
+    protected static function usual_time_sql(string $column, string $course): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('usertime');
+        return "(SELECT uc.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE_COURSE . "} uc
+                  WHERE uc.pass = {$pass} AND uc.courseid = {$course})";
+    }
+
+    /**
+     * Column of a person's time in a course.
+     *
+     * @param string $title
+     * @param string $user User id column.
+     * @param string $course Course id column.
+     * @return array
+     */
+    protected static function person_time_column(string $title, string $user, string $course): array {
+        return ['name' => 'time', 'title' => new \lang_string($title, 'local_chronifycompliance'), 'type' => self::INT,
+            'right' => true, 'field' => self::person_time_sql($user, $course),
+            'extra' => ['timeest' => self::person_time_sql($user, $course, 'estseconds'), 'timecourse' => $course],
+            // No time in a course shows as 0 min; a certificate not tied to a course shows nothing.
+            'format' => fn($v, $row) => (int) ($row->timecourse ?? 0) <= 0 ? ''
+                : self::active_time((int) $v, (int) ($row->timeest ?? 0))];
+    }
+
+    /**
      * Site totals a dataset recorded on the latest day at least some days ago, for "since last week".
      *
      * @param string $datasetid

@@ -233,7 +233,7 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame('1 of 1 enrolments are at high risk', $report->get_headline($paris));
         $table = $report->get_table($paris);
         $this->assertSame(
-            ['person', 'pf0', 'course', 'progress', 'risk', 'enrolled', 'completed'],
+            ['person', 'pf0', 'course', 'progress', 'risk', 'time', 'enrolled', 'completed'],
             array_column($table['columns'], 'name')
         );
         $this->assertNull($report->get_headline(filters::from_array(['search' => 'nobody'])));

@@ -130,6 +130,9 @@ final class timetrack_test extends \advanced_testcase {
         timetrack::flush();
         $this->assertSame(60, $seconds(7, 9));
         $this->assertSame(2, $DB->count_records(timetrack::TABLE_SESSION, ['userid' => 5]));
+        $last = $DB->get_record(timetrack::TABLE_SESSION, ['id' => $sessions[1]->id]);
+        $this->assertSame(60, (int) $last->seconds);
+        $this->assertSame($base + 3660, (int) $last->timeend);
 
         // The task runs the same.
         $beat(6, 0, 0, 'other', 20, 1, $base);
@@ -193,5 +196,50 @@ final class timetrack_test extends \advanced_testcase {
         $page->set_course($course);
         timetrack::add_script($page);
         $this->assertStringNotContainsString('local_chronifycompliance/timetrack', $page->requires->get_end_code());
+    }
+
+    /**
+     * Time spent reads estimates before measuring began and measured time from then on, and marks courses whose time
+     * is mostly estimated.
+     */
+    public function test_measured_time_spent(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course(['fullname' => 'Leadership Foundations']);
+        $user = $gen->create_user();
+        $gen->enrol_user($user->id, $course->id, 'student');
+        $today = timetrack::day(time());
+        $yesterday = timetrack::day(time() - DAYSECS);
+        $this->assertSame('(SELECT', substr(trim(timetrack::days_sql()), 0, 7));
+        // An estimate yesterday, measured time today; another estimate today is ignored once measuring began.
+        $DB->insert_record(\local_chronifycompliance\data\datasets\sessions::TABLE, ['day' => $yesterday, 'userid' => $user->id,
+            'courseid' => $course->id, 'seconds' => 600, 'sessions' => 1]);
+        $DB->insert_record(\local_chronifycompliance\data\datasets\sessions::TABLE, ['day' => $today, 'userid' => $user->id,
+            'courseid' => $course->id, 'seconds' => 999, 'sessions' => 1]);
+        $DB->insert_record(timetrack::TABLE_BEAT, ['userid' => $user->id, 'courseid' => $course->id, 'cmid' => 0,
+            'kind' => 'course', 'seconds' => 60, 'focus' => 1, 'timecreated' => time()]);
+        timetrack::flush();
+        $this->assertSame($today, timetrack::start_day());
+        $rows = $DB->get_records_sql("SELECT s.day, s.seconds, s.est FROM " . timetrack::days_sql() . " s ORDER BY s.day");
+        $this->assertEquals([[$yesterday, 600, 1], [$today, 60, 0]], array_map(fn($r) => [(int) $r->day, (int) $r->seconds,
+            (int) $r->est], array_values($rows)));
+
+        foreach (['progress', 'timespent'] as $id) {
+            $dataset = \local_chronifycompliance\data\dataset_registry::get_dataset($id);
+            \local_chronifycompliance\data\refresher::reset($dataset);
+            \local_chronifycompliance\data\refresher::refresh($dataset, ['pace' => 0]);
+        }
+        $row = $DB->get_record(\local_chronifycompliance\data\datasets\timespent::TABLE, ['courseid' => $course->id,
+            'period' => 7]);
+        $this->assertSame(660, (int) $row->seconds);
+        $this->assertSame(600, (int) $row->estseconds);
+        $report = \local_chronifycompliance\report\report_registry::get_report('timespent');
+        $this->assertSame(get_string('report:timespent:desc:measured', 'local_chronifycompliance'), $report->get_description());
+        $f = \local_chronifycompliance\report\filters::from_array(['period' => 7]);
+        $this->assertStringContainsString('Measured since', $report->get_cards($f)[0]['cards'][0]['note']);
+        $table = \local_chronifycompliance\output\designed_table::export($report, $f, new \moodle_url('/'));
+        $this->assertStringContainsString('est.', strip_tags($table['rows'][0]['cells'][4]['html']));
     }
 }

@@ -298,6 +298,7 @@ class timetrack {
         }
         $totals = [];
         $byuser = [];
+        $byuserkeys = [];
         foreach ($chosen as $b) {
             $day = self::day((int) $b->timecreated);
             $key = implode('-', [$b->userid, $b->courseid, $b->cmid, $b->kind, $day]);
@@ -305,19 +306,66 @@ class timetrack {
                 'kind' => $b->kind, 'day' => $day, 'seconds' => 0];
             $totals[$key]['seconds'] += min(self::MAX_SECONDS, (int) $b->seconds);
             $byuser[(int) $b->userid][] = $b;
+            $byuserkeys[(int) $b->userid][$key] = $key;
         }
+        $days = array_values(array_unique(array_column($totals, 'day')));
         $transaction = $DB->start_delegated_transaction();
-        foreach ($totals as $t) {
-            $params = ['userid' => $t['userid'], 'courseid' => $t['courseid'], 'cmid' => $t['cmid'], 'kind' => $t['kind'],
-                'day' => $t['day']];
-            if ($row = $DB->get_record(self::TABLE_DAY, $params, 'id, seconds')) {
-                $DB->set_field(self::TABLE_DAY, 'seconds', (int) $row->seconds + $t['seconds'], ['id' => $row->id]);
-            } else {
-                $DB->insert_record(self::TABLE_DAY, (object) $t);
+        foreach (array_chunk(array_keys($byuser), 1000) as $userids) {
+            [$usql, $uparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'u');
+            [$dsql, $dparams] = $DB->get_in_or_equal($days, SQL_PARAMS_NAMED, 'd');
+            // The daily rows these people already have, in one read.
+            $existing = [];
+            $rs = $DB->get_recordset_select(
+                self::TABLE_DAY,
+                "userid {$usql} AND day {$dsql}",
+                $uparams + $dparams,
+                '',
+                'id, userid, courseid, cmid, kind, day, seconds'
+            );
+            foreach ($rs as $row) {
+                $existing[implode('-', [$row->userid, $row->courseid, $row->cmid, $row->kind, $row->day])] = $row;
+            }
+            $rs->close();
+            $insert = [];
+            $add = [];
+            foreach ($userids as $userid) {
+                foreach ($byuserkeys[$userid] as $key) {
+                    if (isset($existing[$key])) {
+                        $add[(int) $existing[$key]->id] = (int) $totals[$key]['seconds'];
+                    } else {
+                        $insert[] = $totals[$key];
+                    }
+                }
+            }
+            self::update_many(self::TABLE_DAY, ['seconds' => array_map(fn($v) => ['add', $v], $add)]);
+            if ($insert) {
+                $DB->insert_records(self::TABLE_DAY, $insert);
+            }
+            // Each person's latest session, in one read.
+            $latest = [];
+            $rs = $DB->get_recordset_sql(
+                "SELECT s.* FROM {" . self::TABLE_SESSION . "} s
+                  WHERE s.userid {$usql}
+                    AND s.timeend = (SELECT MAX(s2.timeend) FROM {" . self::TABLE_SESSION . "} s2 WHERE s2.userid = s.userid)
+               ORDER BY s.id",
+                $uparams
+            );
+            foreach ($rs as $row) {
+                $latest[(int) $row->userid] = $row;
+            }
+            $rs->close();
+            $updates = ['timeend' => [], 'seconds' => []];
+            $newsessions = [];
+            foreach ($userids as $userid) {
+                self::add_to_sessions($userid, $byuser[$userid], $latest[$userid] ?? null, $updates, $newsessions);
+            }
+            self::update_many(self::TABLE_SESSION, $updates);
+            if ($newsessions) {
+                $DB->insert_records(self::TABLE_SESSION, $newsessions);
             }
         }
-        foreach ($byuser as $userid => $list) {
-            self::add_to_sessions($userid, $list);
+        if (!get_config('local_chronifycompliance', 'timetrackstart')) {
+            set_config('timetrackstart', min(array_column($totals, 'day')), 'local_chronifycompliance');
         }
         $max = max(array_keys($beats));
         $DB->delete_records_select(self::TABLE_BEAT, 'id <= :max', ['max' => $max]);
@@ -326,31 +374,111 @@ class timetrack {
     }
 
     /**
-     * Add beats to a person's sessions: a beat more than 30 minutes after the last one starts a new session.
+     * First day with measured time, YYYYMMDD, or 0 before the first beat was added up.
+     *
+     * @return int
+     */
+    public static function start_day(): int {
+        return (int) get_config('local_chronifycompliance', 'timetrackstart');
+    }
+
+    /**
+     * Time per person, course and day for reports: estimates from clicks (the sessions dataset) before measuring
+     * began, measured time from then on. A derived table with userid, courseid, day, seconds, sessions (a measured day
+     * counts as one visit) and est (1 for an estimate).
+     *
+     * @return string SQL to use in FROM, without an alias.
+     */
+    public static function days_sql(): string {
+        $start = self::start_day();
+        $estimate = "SELECT es.userid, es.courseid, es.day, es.seconds, es.sessions, 1 AS est
+                       FROM {" . \local_chronifycompliance\data\datasets\sessions::TABLE . "} es";
+        if (!$start) {
+            return "({$estimate})";
+        }
+        return "({$estimate} WHERE es.day < {$start}
+                 UNION ALL
+                 SELECT mt.userid, mt.courseid, mt.day, SUM(mt.seconds) AS seconds, 1 AS sessions, 0 AS est
+                   FROM {" . self::TABLE_DAY . "} mt
+                  WHERE mt.day >= {$start} AND mt.courseid > 0
+               GROUP BY mt.userid, mt.courseid, mt.day)";
+    }
+
+    /**
+     * Add beats to a person's sessions: a beat more than 30 minutes after the last one starts a new session. Collects
+     * the writes: each session is written once, with its final length.
      *
      * @param int $userid
      * @param \stdClass[] $beats
+     * @param \stdClass|null $session The person's latest session.
+     * @param array $updates Changes to existing sessions, column => [id => ['set', value]].
+     * @param array $inserts New sessions.
      */
-    private static function add_to_sessions(int $userid, array $beats): void {
-        global $DB;
+    private static function add_to_sessions(
+        int $userid,
+        array $beats,
+        ?\stdClass $session,
+        array &$updates,
+        array &$inserts
+    ): void {
         usort($beats, fn($a, $b) => (int) $a->timecreated <=> (int) $b->timecreated);
-        $session = $DB->get_record_sql(
-            "SELECT * FROM {" . self::TABLE_SESSION . "} WHERE userid = :userid ORDER BY timeend DESC",
-            ['userid' => $userid],
-            IGNORE_MULTIPLE
-        ) ?: null;
+        $dirty = false;
+        $write = function () use (&$session, &$dirty, &$updates, &$inserts): void {
+            if ($session && $dirty) {
+                if (empty($session->id)) {
+                    $inserts[] = (array) $session;
+                } else {
+                    $updates['timeend'][(int) $session->id] = ['set', (int) $session->timeend];
+                    $updates['seconds'][(int) $session->id] = ['set', (int) $session->seconds];
+                }
+            }
+            $dirty = false;
+        };
         foreach ($beats as $b) {
             $time = (int) $b->timecreated;
             $seconds = min(self::MAX_SECONDS, (int) $b->seconds);
             if ($session && $time >= (int) $session->timeend && $time - (int) $session->timeend <= self::SESSION_GAP * MINSECS) {
                 $session->timeend = $time;
                 $session->seconds = (int) $session->seconds + $seconds;
-                $DB->update_record(self::TABLE_SESSION, $session);
+                $dirty = true;
             } else if (!$session || $time > (int) $session->timeend) {
+                $write();
                 $session = (object) ['userid' => $userid, 'timestart' => $time - $seconds, 'timeend' => $time,
                     'seconds' => $seconds];
-                $session->id = $DB->insert_record(self::TABLE_SESSION, $session);
+                $dirty = true;
             }
+        }
+        $write();
+    }
+
+    /**
+     * Update many rows in few queries: one UPDATE with CASE per 500 rows.
+     *
+     * @param string $table
+     * @param array $changes Column => [id => ['set' or 'add', integer]].
+     */
+    private static function update_many(string $table, array $changes): void {
+        global $DB;
+        $ids = [];
+        foreach ($changes as $values) {
+            $ids += array_fill_keys(array_keys($values), true);
+        }
+        foreach (array_chunk(array_keys($ids), 500) as $chunk) {
+            $sets = [];
+            foreach ($changes as $column => $values) {
+                $cases = '';
+                foreach ($chunk as $id) {
+                    if (isset($values[$id])) {
+                        [$op, $value] = $values[$id];
+                        $cases .= ' WHEN ' . (int) $id . ' THEN ' . ($op === 'add' ? "{$column} + " : '') . (int) $value;
+                    }
+                }
+                if ($cases !== '') {
+                    $sets[] = "{$column} = CASE id{$cases} ELSE {$column} END";
+                }
+            }
+            $DB->execute("UPDATE {" . $table . "} SET " . implode(', ', $sets) . " WHERE id IN (" .
+                implode(',', array_map('intval', $chunk)) . ")");
         }
     }
 
