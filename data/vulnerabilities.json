@@ -1,8 +1,312 @@
 {
     "format": 1,
-    "generated": "2026-11-28",
+    "generated": "2026-12-05",
     "source": "https://moodle.org/security/",
     "advisories": [
+        {
+            "id": "MSA-26-0062",
+            "title": "IDOR in quiz random question filter web service",
+            "severity": "serious",
+            "affected": "5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133075"
+            ],
+            "tracker": "MDL-89452"
+        },
+        {
+            "id": "MSA-26-0061",
+            "title": "IDOR in quiz overrides web service",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133074"
+            ],
+            "tracker": "MDL-89453"
+        },
+        {
+            "id": "MSA-26-0060",
+            "title": "Missing capability check in single view grade report web service",
+            "severity": "minor",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133073"
+            ],
+            "tracker": "MDL-89456"
+        },
+        {
+            "id": "MSA-26-0059",
+            "title": "IDOR in quiz editing allows modification of other quizzes' sections",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133072"
+            ],
+            "tracker": "MDL-89475"
+        },
+        {
+            "id": "MSA-26-0058",
+            "title": "IDOR in Lesson page editing allows moving pages from other courses",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133071"
+            ],
+            "tracker": "MDL-89476"
+        },
+        {
+            "id": "MSA-26-0057",
+            "title": "IDOR allows viewing of wiki page versions from other courses",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133070"
+            ],
+            "tracker": "MDL-89477"
+        },
+        {
+            "id": "MSA-26-0056",
+            "title": "IDOR in forum discussion lock and subscription web services",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133069"
+            ],
+            "tracker": "MDL-89478"
+        },
+        {
+            "id": "MSA-26-0055",
+            "title": "IDOR allows viewing of glossary entries from other courses",
+            "severity": "minor",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133068"
+            ],
+            "tracker": "MDL-89481"
+        },
+        {
+            "id": "MSA-26-0054",
+            "title": "IDOR in badge alignments",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133067"
+            ],
+            "tracker": "MDL-89482"
+        },
+        {
+            "id": "MSA-26-0053",
+            "title": "IDOR in Feedback activity templates",
+            "severity": "serious",
+            "affected": "5.3, 5.2 to 5.2.4, 5.1 to 5.1.8, 4.5 to 4.5.15 and earlier unsupported versions",
+            "ranges": [
+                [
+                    "5.2",
+                    "5.2.4"
+                ],
+                [
+                    "5.1",
+                    "5.1.8"
+                ],
+                [
+                    "4.5",
+                    "4.5.15"
+                ]
+            ],
+            "unsupported": true,
+            "fixed": [
+                "5.3.1",
+                "5.2.5",
+                "5.1.9",
+                "4.5.16"
+            ],
+            "cves": [
+                "CVE-2026-133066"
+            ],
+            "tracker": "MDL-89483"
+        },
         {
             "id": "MSA-26-0045",
             "title": "Upgrade TinyMCE and PrismJS including security fixes (upstream)",
