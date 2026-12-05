@@ -67,6 +67,12 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame(['DE' => 'Germany'], profile_fields::get_values('country', 7), 'Countries people have, by name');
         $this->assertSame([], profile_fields::get_values('nosuchfield', 7));
         $this->assertSame('France', profile_fields::label_value('country', 'FR'));
+
+        // The report table pages through AJAX, where $PAGE has no context yet.
+        global $PAGE;
+        $PAGE = new \moodle_page();
+        profile_fields::reset();
+        $this->assertSame('Chapter', profile_fields::get_fields()['profile_field_chapter']['label']);
     }
 
     /**
@@ -227,9 +233,32 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame('1 of 1 enrolments are at high risk', $report->get_headline($paris));
         $table = $report->get_table($paris);
         $this->assertSame(
-            ['person', 'pf0', 'course', 'progress', 'risk', 'enrolled', 'completed'],
+            ['person', 'pf0', 'course', 'progress', 'risk', 'time', 'enrolled', 'completed'],
             array_column($table['columns'], 'name')
         );
         $this->assertNull($report->get_headline(filters::from_array(['search' => 'nobody'])));
+    }
+
+    /**
+     * User access: at risk from the setting, status filter, headline.
+     */
+    public function test_user_access_report(): void {
+        global $DB;
+        $this->resetAfterTest();
+        set_config('pass_people', 6, 'local_chronifycompliance');
+        $now = time();
+        foreach ([0, $now - 40 * DAYSECS, $now - DAYSECS] as $i => $lastaccess) {
+            $user = $this->getDataGenerator()->create_user();
+            $DB->insert_record(people::TABLE, ['pass' => 6, 'userid' => $user->id, 'timecreated' => 1,
+                'lastaccess' => $lastaccess, 'courses' => $i]);
+        }
+        $report = new reports\useraccess();
+        $this->assertSame(['2', '1', '1'], array_column($report->get_headlines(filters::from_array([])), 'value'));
+        $this->assertSame('2 of 3 people are at risk', $report->get_headline(filters::from_array([])));
+        $this->assertSame('2 of 2 people are at risk', $report->get_headline(filters::from_array(['status' => 'atrisk'])));
+        $this->assertSame('0 of 1 people are at risk', $report->get_headline(filters::from_array(['status' => 'notatrisk'])));
+
+        set_config('access_risk_days', 60, 'local_chronifycompliance');
+        $this->assertSame('1 of 3 people are at risk', $report->get_headline(filters::from_array([])), 'Setting followed');
     }
 }

@@ -97,6 +97,15 @@ class report_row extends base {
     public static function format($value, string $type, ?\stdClass $row = null, array $def = []): string {
         $download = optional_param('download', '', PARAM_ALPHA) !== '';
         $component = 'local_chronifycompliance';
+        if (isset($def['formathtml']) && is_callable($def['formathtml'])) {
+            // Columns that build their own markup, such as a time with a pace tag; downloads get the text.
+            $html = (string) ($def['formathtml'])($value, $row);
+            return $download ? trim(html_entity_decode(strip_tags($html), ENT_QUOTES)) : $html;
+        }
+        if (isset($def['format']) && is_callable($def['format'])) {
+            // Designed reports format some columns themselves, as plain text.
+            return s((string) ($def['format'])($value, $row));
+        }
         if ($type === base_report::PERSON) {
             $name = fullname((object) ['firstname' => $row->firstname ?? '', 'lastname' => $row->lastname ?? '',
                 'firstnamephonetic' => '', 'lastnamephonetic' => '', 'middlename' => '', 'alternatename' => '']);
@@ -104,7 +113,7 @@ class report_row extends base {
                 return $name . ' (' . ($row->email ?? '') . ')';
             }
             return \html_writer::link(
-                new \moodle_url('/user/profile.php', ['id' => (int) $value]),
+                new \moodle_url('/local/chronifycompliance/person.php', ['id' => (int) $value]),
                 s($name),
                 ['class' => 'lcc-person-name']
             ) . \html_writer::div(s($row->email ?? ''), 'lcc-person-email');
@@ -141,6 +150,18 @@ class report_row extends base {
                 \html_writer::tag('b', (int) $value) . ' ' . \html_writer::span($label, 'lcc-risk-band'),
                 'lcc-risk lcc-risk-' . $band
             );
+        }
+        if ($type === base_report::ACCESS) {
+            if (!(int) $value) {
+                $never = get_string('report:useraccess:never', $component);
+                return $download ? $never : \html_writer::span($never, 'lcc-never');
+            }
+            return userdate((int) $value, get_string('strftimedate', 'langconfig'));
+        }
+        if ($type === base_report::STATUS) {
+            $atrisk = (int) $value === 1;
+            $label = get_string('filters:status:' . ($atrisk ? 'atrisk' : 'notatrisk'), $component);
+            return $download ? $label : \html_writer::span($label, 'lcc-status ' . ($atrisk ? 'lcc-status-risk' : 'lcc-status-ok'));
         }
         if ($type === base_report::DATE) {
             return (int) $value ? userdate((int) $value, get_string('strftimedate', 'langconfig')) : ($download ? '' : '-');
@@ -179,7 +200,7 @@ class report_row extends base {
             case base_report::INT:
                 return base_report::number($value);
             default:
-                return format_string((string) $value);
+                return format_string((string) $value, true, ['context' => \context_system::instance()]);
         }
     }
 }

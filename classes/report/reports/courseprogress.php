@@ -18,6 +18,7 @@ namespace local_chronifycompliance\report\reports;
 
 use local_chronifycompliance\data\dataset;
 use local_chronifycompliance\data\datasets\progress;
+use local_chronifycompliance\data\datasets\usertime;
 use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\report\filters;
 use local_chronifycompliance\report\risk_score;
@@ -50,6 +51,24 @@ class courseprogress extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 3, 'bad' => 'up'];
+    }
+
+    /**
      * Filled by the progress dataset.
      *
      * @return string
@@ -64,7 +83,7 @@ class courseprogress extends base_report {
      * @return string[]
      */
     public function get_filters(): array {
-        return ['people', 'courses'];
+        return ['people', 'courses', 'pace'];
     }
 
     /**
@@ -77,8 +96,79 @@ class courseprogress extends base_report {
     private function where(filters $filters, string $alias): array {
         [$courses, $cparams] = $filters->courses_sql("{$alias}.courseid");
         [$people, $pparams] = $filters->people_sql("{$alias}.userid", dataset::get_complete_pass('people'));
-        return ["{$alias}.pass = :ppass AND {$courses} AND {$people}",
-            ['ppass' => $this->pass()] + $cparams + $pparams];
+        $where = "{$alias}.pass = :ppass AND {$courses} AND {$people}";
+        $pace = (string) ($filters->extra['pace'] ?? '');
+        if (in_array($pace, [usertime::PACE_FAST, usertime::PACE_ONTIME, usertime::PACE_SLOW], true)) {
+            $where .= ' AND ' . self::pace_sql($alias) . " = '{$pace}'";
+        }
+        return [$where, ['ppass' => $this->pass()] + $cparams + $pparams];
+    }
+
+    /**
+     * Time of a progress row in the course, from the usertime dataset.
+     *
+     * @param string $alias Alias of the progress table.
+     * @param string $column seconds or estseconds.
+     * @return string
+     */
+    private static function time_sql(string $alias, string $column = 'seconds'): string {
+        $pass = (int) dataset::get_complete_pass('usertime');
+        return "(SELECT ut.{$column} FROM {" . usertime::TABLE . "} ut
+                  WHERE ut.pass = {$pass} AND ut.userid = {$alias}.userid AND ut.courseid = {$alias}.courseid)";
+    }
+
+    /**
+     * Usual time of the course of a progress row.
+     *
+     * @param string $alias Alias of the progress table.
+     * @param string $column mediancompleted or completers.
+     * @return string
+     */
+    private static function usual_sql(string $alias, string $column): string {
+        $pass = (int) dataset::get_complete_pass('usertime');
+        return "(SELECT uc.{$column} FROM {" . usertime::TABLE_COURSE . "} uc
+                  WHERE uc.pass = {$pass} AND uc.courseid = {$alias}.courseid)";
+    }
+
+    /**
+     * Pace of a progress row, as SQL.
+     *
+     * @param string $alias Alias of the progress table.
+     * @return string
+     */
+    private static function pace_sql(string $alias): string {
+        return usertime::pace_sql(
+            self::time_sql($alias),
+            "{$alias}.timecompleted",
+            self::usual_sql($alias, 'mediancompleted'),
+            self::usual_sql($alias, 'completers')
+        );
+    }
+
+    /**
+     * Time in the course with its pace tag.
+     *
+     * @param mixed $value Seconds.
+     * @param \stdClass $row
+     * @return string HTML.
+     */
+    public static function time_with_pace($value, \stdClass $row): string {
+        $html = s(self::active_time((int) $value, (int) ($row->timeest ?? 0)));
+        if ($value === null) {
+            // No time recorded at all: no pace either.
+            return $html;
+        }
+        $pace = usertime::pace(
+            (int) $value,
+            (int) ($row->timedone ?? 0) > 0,
+            (int) ($row->timeusual ?? 0),
+            (int) ($row->timecompleters ?? 0)
+        );
+        if ($pace !== '') {
+            $label = get_string('time:pace:' . $pace, 'local_chronifycompliance');
+            $html .= ' ' . \html_writer::span($label, 'lcc-pace lcc-pace-' . $pace);
+        }
+        return $html;
     }
 
     /**
@@ -167,6 +257,11 @@ class courseprogress extends base_report {
                 self::course_column('{alias}.courseid', 'lccc'),
                 ['name' => 'progress', 'title' => $title('progress'), 'type' => self::PROGRESS, 'field' => '{alias}.progress'],
                 ['name' => 'risk', 'title' => $title('risk'), 'type' => self::RISK, 'field' => '{alias}.risk'],
+                ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'field' => self::time_sql('{alias}'),
+                    'extra' => ['timeest' => self::time_sql('{alias}', 'estseconds'), 'timedone' => '{alias}.timecompleted',
+                        'timeusual' => self::usual_sql('{alias}', 'mediancompleted'),
+                        'timecompleters' => self::usual_sql('{alias}', 'completers')],
+                    'formathtml' => fn($v, $row) => self::time_with_pace($v, $row)],
                 ['name' => 'enrolled', 'title' => $title('enrolled'), 'type' => self::DATE, 'field' => '{alias}.timeenrolled'],
                 ['name' => 'completed', 'title' => $title('completed'), 'type' => self::DATE,
                     'field' => '{alias}.timecompleted'],

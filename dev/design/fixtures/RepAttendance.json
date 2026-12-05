@@ -1,0 +1,227 @@
+{
+ "board": "RepAttendance",
+ "tag": "ENGAGEMENT",
+ "name": "Attendance",
+ "headline": "57 learners are below 80% attendance",
+ "description": "Sessions recorded with the Attendance activity: who is missing them, and past sessions with no record yet.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Profile field",
+   "value": "Department: All"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Sessions held",
+   "value": "640",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Attendance rate",
+   "value": "86%",
+   "sub": "&#9660; DOWN 2 POINTS",
+   "tone": "warn"
+  },
+  {
+   "label": "Below 80%",
+   "value": "57",
+   "sub": "OF 1,480 LEARNERS",
+   "tone": "crit"
+  },
+  {
+   "label": "Sessions not taken",
+   "value": "12",
+   "sub": "PAST SESSIONS WITH NO RECORD",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Attendance rate each week",
+     "sub": "Present or late, out of every learner recorded",
+     "note": "",
+     "chart": {
+      "type": "columns",
+      "height": 170,
+      "cols": [
+       [
+        "OCT 27",
+        89,
+        "ink"
+       ],
+       [
+        "NOV 03",
+        88,
+        "ink"
+       ],
+       [
+        "NOV 10",
+        87,
+        "ink"
+       ],
+       [
+        "NOV 17",
+        85,
+        "ink"
+       ],
+       [
+        "NOV 24",
+        84,
+        "ink"
+       ],
+       [
+        "DEC 01",
+        86,
+        "accent"
+       ]
+      ],
+      "marker": null
+     }
+    }
+   ]
+  },
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Courses with the lowest rate",
+     "sub": "Present or late, out of every learner recorded",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Statistics refresher",
+        68,
+        "68%",
+        "crit"
+       ],
+       [
+        "Leadership Foundations",
+        74,
+        "74%",
+        "warn"
+       ],
+       [
+        "Excel for Analysts",
+        82,
+        "82%",
+        "ink"
+       ],
+       [
+        "New Starter Induction",
+        93,
+        "93%",
+        "accent"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "Sessions not taken yet",
+     "sub": "Past sessions with no attendance recorded",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Leadership Foundations",
+        5,
+        "5",
+        "warn"
+       ],
+       [
+        "Excel for Analysts",
+        4,
+        "4",
+        "ink"
+       ],
+       [
+        "Code of Conduct 2026",
+        2,
+        "2",
+        "ink"
+       ],
+       [
+        "Fire safety refresher",
+        1,
+        "1",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Learner",
+   "Course",
+   "Sessions ",
+   "Present ",
+   "Late ",
+   "Absent ",
+   "Rate "
+  ],
+  "rows": [
+   [
+    "Lucas Martin",
+    "<a href=\"#\" style=\"color:#0D1117\">Statistics refresher</a>",
+    "12",
+    "5",
+    "1",
+    "6",
+    "50%"
+   ],
+   [
+    "Aisha Rahman",
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "10",
+    "6",
+    "1",
+    "3",
+    "70%"
+   ],
+   [
+    "Sofia Rossi",
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "8",
+    "6",
+    "0",
+    "2",
+    "75%"
+   ],
+   [
+    "Omar Haddad",
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "10",
+    "7",
+    "0",
+    "3",
+    "70%"
+   ],
+   [
+    "Grace Kim",
+    "<a href=\"#\" style=\"color:#0D1117\">Statistics refresher</a>",
+    "12",
+    "9",
+    "0",
+    "3",
+    "75%"
+   ]
+  ],
+  "sortcol": 6
+ }
+}

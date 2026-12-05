@@ -126,6 +126,8 @@ class audit extends base {
                         GROUP BY cdt.checkid
                         ORDER BY MAX(cdt.severity) DESC, COUNT(1) DESC, cdt.checkid
                            LIMIT 1)", 'topcheck')
+            // Sorting groups the courses with the same main problem together.
+            ->set_is_sortable(true)
             ->set_callback(static function (?string $checkid): string {
                 if (!$checkid) {
                     return \html_writer::span(get_string('dashboard:healthy', 'local_chronifycompliance'), 'text-success');

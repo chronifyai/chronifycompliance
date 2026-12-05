@@ -1,0 +1,136 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/reports_catalog
+
+    Reports catalog: recently opened reports, pinned reports as large tiles, then every other report as a tile,
+    sorted by what needs a look, by use or by name.
+
+    Example context (json):
+    {
+        "dataage": "Data of 2/12/26, 05:00", "preparing": false, "learnerurl": "#", "learnersuggest": "#",
+        "recent": [{"name": "Storage", "url": "#", "when": "Today"}], "hasrecent": true,
+        "pinned": [{"id": "courseprogress", "name": "Course progress", "question": "Who is falling behind?",
+            "tag": "Learners", "url": "#", "pinned": true, "pinlabel": "Unpin Course progress", "ready": true,
+            "loading": false, "value": "1,284", "label": "High risk", "look": null,
+            "stats": [{"label": "High risk", "value": "1,284"}], "chart": "", "templates": [{"name": "Sales", "url": "#"}],
+            "hastemplates": true}],
+        "haspinned": true,
+        "sorts": [{"label": "Needs a look", "active": true, "url": "#"}],
+        "grouped": true, "looks": [], "lookcount": 0, "quiet": [], "quietcount": 0,
+        "summaryline": "Everything is quiet since last week.", "sesskey": "x", "actionurl": "#"
+    }
+}}
+<div class="local-chronifycompliance-catalog" data-region="reports-catalog">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:reports, local_chronifycompliance{{/str}} · {{dataage}}</div>
+            <h1 class="lcc-h1">{{#str}}reports:catalog:title, local_chronifycompliance{{/str}}</h1>
+        </div>
+        <div class="lcc-head-actions">
+            <label class="sr-only visually-hidden" for="lcc-catalog-search">{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}</label>
+            <input type="search" id="lcc-catalog-search" class="form-control lcc-catalog-search" data-region="catalog-search"
+                placeholder="{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}">
+        </div>
+    </header>
+    <div class="lcc-body lcc-catalog">
+        {{#preparing}}<div class="alert alert-info">{{#str}}reports:catalog:preparingtext, local_chronifycompliance{{/str}}</div>{{/preparing}}
+        <form class="lcc-lr-findcat" method="get" action="{{learnerurl}}" role="search" data-region="learner-find"
+            data-learner-action="{{learnerurl}}" data-course-action="{{courseurl}}">
+            <label for="lcc-learner-find">{{#str}}reports:find:both, local_chronifycompliance{{/str}}</label>
+            <span class="lcc-dseg lcc-findmode" role="group" aria-label="{{#str}}reports:find:both, local_chronifycompliance{{/str}}">
+                <button type="button" class="is-active" aria-pressed="true" data-mode="learner">{{#str}}reports:find:learner, local_chronifycompliance{{/str}}</button><button type="button" aria-pressed="false" data-mode="course">{{#str}}reports:find:course, local_chronifycompliance{{/str}}</button>
+            </span>
+            <input type="search" id="lcc-learner-find" name="q" autocomplete="off" placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                aria-controls="lcc-learner-find-list" data-suggest="{{learnersuggest}}" data-learner-suggest="{{learnersuggest}}"
+                data-course-suggest="{{coursesuggest}}" data-learner-placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                data-course-placeholder="{{#str}}coursereport:findhelp, local_chronifycompliance{{/str}}">
+            <div id="lcc-learner-find-list" class="lcc-lr-suggest" role="listbox" data-region="learner-suggest" hidden></div>
+        </form>
+        {{#hasrecent}}
+            <nav class="lcc-catalog-recent" aria-label="{{#str}}reports:recent, local_chronifycompliance{{/str}}">
+                <span class="lcc-mono-label">{{#str}}reports:recent, local_chronifycompliance{{/str}}</span>
+                {{#recent}}<a href="{{url}}" class="lcc-recent-chip">{{name}} <span class="lcc-mono-label">{{when}}</span></a>{{/recent}}
+            </nav>
+        {{/hasrecent}}
+        {{#haspinned}}
+            <div class="lcc-catalog-pinned" data-region="catalog-pinned">
+                {{#pinned}}
+                    <article class="lcc-tile lcc-tile-big" data-region="catalog-tile" data-report="{{id}}" data-search="{{name}} {{question}} {{tag}}">
+                        <div class="lcc-tile-top">
+                            <div>
+                                <span class="lcc-mono-label lcc-tile-pinnedlabel">{{#str}}reports:pinned, local_chronifycompliance{{/str}}</span>
+                                <h2 class="lcc-tile-title"><a class="lcc-tile-link" href="{{url}}">{{name}}</a></h2>
+                                <p class="lcc-tile-question">{{question}}</p>
+                            </div>
+                            {{> local_chronifycompliance/reports_pin }}
+                        </div>
+                        {{#ready}}
+                            <dl class="lcc-tile-stats">
+                                {{#stats}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/stats}}
+                            </dl>
+                            {{#chart}}<div class="lcc-tile-chartwrap">{{{chart}}}</div>{{/chart}}
+                        {{/ready}}
+                        {{^ready}}<p class="lcc-tile-loading">{{#loading}}{{#str}}reports:tile:firstload, local_chronifycompliance{{/str}}{{/loading}}</p>{{/ready}}
+                        {{#look}}<p class="lcc-tile-look">{{look}}</p>{{/look}}
+                        <div class="lcc-tile-foot">
+                            {{#hastemplates}}
+                                <ul class="lcc-tile-templates" aria-label="{{#str}}reports:templates, local_chronifycompliance{{/str}}">
+                                    {{#templates}}<li><a href="{{url}}">{{name}}</a></li>{{/templates}}
+                                </ul>
+                            {{/hastemplates}}
+                            <span class="lcc-mono-label lcc-tile-open" aria-hidden="true">{{#str}}reports:open, local_chronifycompliance{{/str}} &rarr;</span>
+                        </div>
+                    </article>
+                {{/pinned}}
+            </div>
+        {{/haspinned}}
+        {{^haspinned}}<p class="lcc-catalog-hint">{{#str}}reports:pinhint, local_chronifycompliance{{/str}}</p>{{/haspinned}}
+
+        <div class="lcc-catalog-allhead">
+            <div>
+                <h2 class="lcc-catalog-h2">{{#str}}reports:allreports, local_chronifycompliance{{/str}}</h2>
+                <p class="lcc-catalog-summary">{{summaryline}}</p>
+            </div>
+            <div class="lcc-catalog-sort">
+                <span class="lcc-mono-label" id="lcc-catalog-sortlabel">{{#str}}reports:sortby, local_chronifycompliance{{/str}}</span>
+                <div class="lcc-seg" role="group" aria-labelledby="lcc-catalog-sortlabel" data-region="catalog-sort">
+                    {{#sorts}}<a class="lcc-seg-item{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/sorts}}
+                </div>
+            </div>
+        </div>
+        {{#grouped}}
+            <div class="lcc-catalog-divider lcc-catalog-divider-look"><span>{{#str}}reports:needslook, local_chronifycompliance, {{lookcount}}{{/str}}</span></div>
+            <div class="lcc-catalog-grid" data-region="catalog-looks">
+                {{#looks}}{{> local_chronifycompliance/reports_tile }}{{/looks}}
+            </div>
+            <div class="lcc-catalog-divider"><span>{{#str}}reports:quiet, local_chronifycompliance, {{quietcount}}{{/str}}</span></div>
+        {{/grouped}}
+        <div class="lcc-catalog-grid" data-region="catalog-grid">
+            {{#quiet}}{{> local_chronifycompliance/reports_tile }}{{/quiet}}
+        </div>
+        <p class="lcc-catalog-empty" data-region="catalog-empty" hidden>{{#str}}reports:catalog:nomatch, local_chronifycompliance{{/str}}</p>
+    </div>
+</div>
+{{#js}}
+require(['local_chronifycompliance/learner_find'], function(f) {
+    f.init('[data-region="learner-find"]');
+});
+require(['local_chronifycompliance/reports_catalog'], function(c) {
+    c.init();
+});
+{{/js}}
