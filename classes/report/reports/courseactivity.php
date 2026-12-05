@@ -47,6 +47,24 @@ class courseactivity extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_COURSES;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 2, 'bad' => 'up'];
+    }
+
+    /**
      * Filled by the activity dataset.
      *
      * @return string
@@ -156,6 +174,8 @@ class courseactivity extends base_report {
                 ['name' => 'activeusers', 'title' => $title('activeusers'), 'type' => self::INT,
                     'field' => "(SELECT COUNT(DISTINCT a.userid) FROM {$act} a
                                   WHERE a.courseid = {alias}.id AND a.day >= {$from})"],
+                ['name' => 'hours', 'title' => $title('hours'), 'type' => self::INT, 'field' => self::hours_sql($filters),
+                    'format' => fn($v) => $v === null ? '' : self::number(round((int) $v / HOURSECS))],
                 ['name' => 'events', 'title' => $title('events'), 'type' => self::INT,
                     'field' => "(SELECT COALESCE(SUM(a.events), 0) FROM {$act} a
                                   WHERE a.courseid = {alias}.id AND a.day >= {$from})"],
@@ -164,5 +184,21 @@ class courseactivity extends base_report {
             ],
             'sort' => ['activeusers', SORT_DESC],
         ];
+    }
+
+    /**
+     * Active seconds of the course's learners in the period, from the timespent dataset (empty for other periods).
+     *
+     * @param filters $filters
+     * @return string
+     */
+    private static function hours_sql(filters $filters): string {
+        $period = (int) $filters->period;
+        if (!in_array($period, \local_chronifycompliance\data\datasets\timespent::PERIODS, true)) {
+            return 'NULL';
+        }
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('timespent');
+        return "(SELECT ts.seconds FROM {" . \local_chronifycompliance\data\datasets\timespent::TABLE . "} ts
+                  WHERE ts.pass = {$pass} AND ts.courseid = {alias}.id AND ts.period = {$period})";
     }
 }

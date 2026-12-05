@@ -24,7 +24,8 @@ Feature: Administrators set up Chronify.Compliance on first use
     And the field "NIST CSF 2.0" matches value "1"
     And the field "FERPA" matches value "1"
     And the field "GDPR" matches value "0"
-    And I should see "ISO/IEC 27001, SOC 2, HIPAA, WCAG 2.2"
+    And I should see "Need another framework?"
+    And I should see "Contact Kanonik"
     When I set the field "GDPR" to "1"
     And I press "Next"
     Then I should see "Step 3 of 3"
@@ -39,7 +40,7 @@ Feature: Administrators set up Chronify.Compliance on first use
     And I run all adhoc tasks
     And I am on the "local_chronifycompliance > Dashboard" page
     Then I should see "Overall health"
-    And I should not see "No checks yet" in the "[data-pack='security']" "css_element"
+    And I should see "Security and site score" in the "[data-panel='security']" "css_element"
     And I should see "The trend appears after the second weekly score"
 
   Scenario: Skip the setup and finish it later

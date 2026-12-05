@@ -1,0 +1,177 @@
+{
+ "board": "RepCourseReadiness",
+ "tag": "COURSES",
+ "name": "Course readiness",
+ "headline": "9 of 31 courses starting in the next 30 days are not ready",
+ "description": "Courses that start soon or are running, checked against eight things a course needs before learners arrive.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Courses",
+   "value": "Starting in the next 30 days"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Starting soon",
+   "value": "31",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Ready",
+   "value": "22",
+   "sub": "71% OF STARTING SOON",
+   "tone": "ok"
+  },
+  {
+   "label": "Not ready",
+   "value": "9",
+   "sub": "AT LEAST ONE GAP",
+   "tone": "crit"
+  },
+  {
+   "label": "Running and not ready",
+   "value": "17",
+   "sub": "OF 212 RUNNING",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Courses by gaps",
+     "sub": "Courses starting in the next 30 days",
+     "note": "",
+     "chart": {
+      "type": "columns",
+      "height": 170,
+      "cols": [
+       [
+        "NO GAPS",
+        22,
+        "accent"
+       ],
+       [
+        "1 GAP",
+        5,
+        "warn"
+       ],
+       [
+        "2 GAPS",
+        3,
+        "crit"
+       ],
+       [
+        "3 OR MORE",
+        1,
+        "crit"
+       ]
+      ],
+      "marker": null
+     }
+    },
+    {
+     "title": "Most common gaps",
+     "sub": "Courses starting soon or running",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 150,
+      "rows": [
+       [
+        "No end date",
+        11,
+        "11",
+        "warn"
+       ],
+       [
+        "Empty sections",
+        8,
+        "8",
+        "ink"
+       ],
+       [
+        "Completion off",
+        6,
+        "6",
+        "ink"
+       ],
+       [
+        "No teacher",
+        4,
+        "4",
+        "crit"
+       ],
+       [
+        "Hidden from learners",
+        3,
+        "3",
+        "crit"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Starts ",
+   "Teachers ",
+   "Learners ",
+   "Gaps ",
+   "What is missing"
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Statistics refresher</a>",
+    "8 Dec 2026",
+    "0",
+    "96",
+    "3",
+    "No teacher, no end date, completion off"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Time management</a>",
+    "12 Dec 2026",
+    "1",
+    "28",
+    "2",
+    "Hidden from learners, empty sections"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Pivot tables basics</a>",
+    "15 Dec 2026",
+    "1",
+    "41",
+    "1",
+    "No end date"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Health and safety 2027</a>",
+    "4 Jan 2027",
+    "2",
+    "0",
+    "1",
+    "No learners enrolled"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations 2</a>",
+    "6 Jan 2027",
+    "1",
+    "24",
+    "0",
+    ""
+   ]
+  ],
+  "sortcol": 1
+ }
+}

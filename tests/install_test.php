@@ -63,11 +63,21 @@ final class install_test extends \advanced_testcase {
         }
 
         $capabilities = $DB->get_fieldset_select('capabilities', 'name', 'component = ?', ['local_chronifycompliance']);
-        $this->assertCount(7, $capabilities);
+        $this->assertCount(9, $capabilities);
         foreach ($capabilities as $capability) {
             foreach ($users as $role => $user) {
                 $this->assertFalse(has_capability($capability, $context, $user), "{$role}: {$capability}");
             }
         }
+    }
+
+    /**
+     * The nightly full scan is on by default, so findings stay current as Help says.
+     */
+    public function test_nightly_scan_enabled(): void {
+        $task = \core\task\manager::get_scheduled_task(\local_chronifycompliance\task\scan_site::class);
+        $this->assertNotNull($task);
+        $this->assertFalse($task->get_disabled());
+        $this->assertSame('3', $task->get_hour());
     }
 }
