@@ -71,7 +71,7 @@ final class evidence_export_test extends \advanced_testcase {
             $rows['PR.AA-03']['evidence']
         );
         $this->assertArrayNotHasKey('GV.OC-01', $rows);
-        $this->assertSame('2', $rows['PR.AA-03']['revision']);
+        $this->assertSame('3', $rows['PR.AA-03']['revision']);
     }
 
     /**

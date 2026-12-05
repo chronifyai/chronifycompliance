@@ -40,7 +40,8 @@ class security_view implements \core\output\named_templatable, \renderable {
     /** @var string[] Check id => group; checks not listed are Configuration. */
     public const CHECK_GROUPS = [
         'adminmfa' => 'access', 'inactiveadmins' => 'access', 'passwordstrength' => 'access',
-        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access', 'profilevisibility' => 'access',
+        'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access', 'personaldata' => 'access',
+        'profilevisibility' => 'access',
         'privacyofficer' => 'privacy', 'sitepolicy' => 'privacy', 'dataretention' => 'privacy', 'datarequests' => 'privacy',
         'corevulnerabilities' => 'updates', 'availableupdates' => 'updates',
         'exposedfiles' => 'server',

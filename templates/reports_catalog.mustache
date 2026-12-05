@@ -22,7 +22,7 @@
 
     Example context (json):
     {
-        "dataage": "Data of 2/12/26, 05:00", "preparing": false,
+        "dataage": "Data of 2/12/26, 05:00", "preparing": false, "learnerurl": "#", "learnersuggest": "#",
         "recent": [{"name": "Storage", "url": "#", "when": "Today"}], "hasrecent": true,
         "pinned": [{"id": "courseprogress", "name": "Course progress", "question": "Who is falling behind?",
             "tag": "Learners", "url": "#", "pinned": true, "pinlabel": "Unpin Course progress", "ready": true,
@@ -49,6 +49,18 @@
     </header>
     <div class="lcc-body lcc-catalog">
         {{#preparing}}<div class="alert alert-info">{{#str}}reports:catalog:preparingtext, local_chronifycompliance{{/str}}</div>{{/preparing}}
+        <form class="lcc-lr-findcat" method="get" action="{{learnerurl}}" role="search" data-region="learner-find"
+            data-learner-action="{{learnerurl}}" data-course-action="{{courseurl}}">
+            <label for="lcc-learner-find">{{#str}}reports:find:both, local_chronifycompliance{{/str}}</label>
+            <span class="lcc-dseg lcc-findmode" role="group" aria-label="{{#str}}reports:find:both, local_chronifycompliance{{/str}}">
+                <button type="button" class="is-active" aria-pressed="true" data-mode="learner">{{#str}}reports:find:learner, local_chronifycompliance{{/str}}</button><button type="button" aria-pressed="false" data-mode="course">{{#str}}reports:find:course, local_chronifycompliance{{/str}}</button>
+            </span>
+            <input type="search" id="lcc-learner-find" name="q" autocomplete="off" placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                aria-controls="lcc-learner-find-list" data-suggest="{{learnersuggest}}" data-learner-suggest="{{learnersuggest}}"
+                data-course-suggest="{{coursesuggest}}" data-learner-placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                data-course-placeholder="{{#str}}coursereport:findhelp, local_chronifycompliance{{/str}}">
+            <div id="lcc-learner-find-list" class="lcc-lr-suggest" role="listbox" data-region="learner-suggest" hidden></div>
+        </form>
         {{#hasrecent}}
             <nav class="lcc-catalog-recent" aria-label="{{#str}}reports:recent, local_chronifycompliance{{/str}}">
                 <span class="lcc-mono-label">{{#str}}reports:recent, local_chronifycompliance{{/str}}</span>
@@ -115,6 +127,9 @@
     </div>
 </div>
 {{#js}}
+require(['local_chronifycompliance/learner_find'], function(f) {
+    f.init('[data-region="learner-find"]');
+});
 require(['local_chronifycompliance/reports_catalog'], function(c) {
     c.init();
 });
