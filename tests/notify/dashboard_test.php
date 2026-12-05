@@ -18,6 +18,8 @@ namespace local_chronifycompliance\notify;
 
 use local_chronifycompliance\output\notifications_dashboard;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(dashboard::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications_dashboard::class)]
 /**
  * Tests for the Notifications dashboard: totals, who finished after a reminder, needs a look, coming up, skip this
  * once and the Overview panel.
@@ -29,8 +31,6 @@ use local_chronifycompliance\output\notifications_dashboard;
  * @covers     \local_chronifycompliance\notify\dashboard
  * @covers     \local_chronifycompliance\output\notifications_dashboard
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(dashboard::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications_dashboard::class)]
 final class dashboard_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
