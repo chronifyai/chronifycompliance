@@ -38,13 +38,13 @@ require_login(null, false);
 );
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
-$reportid = optional_param('report', '', PARAM_ALPHA);
+$reportid = optional_param('report', '', PARAM_ALPHANUM);
 $action = optional_param('action', '', PARAM_ALPHA);
 
 // Pin or unpin a report from its tile or its page, then go back where the star was.
 if ($action === 'pin') {
     require_sesskey();
-    $pinreport = report_registry::get_report(required_param('report', PARAM_ALPHA));
+    $pinreport = report_registry::get_report(required_param('report', PARAM_ALPHANUM));
     if ($pinreport) {
         catalog_prefs::toggle_pin($pinreport->get_id());
     }

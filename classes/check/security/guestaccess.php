@@ -74,11 +74,13 @@ class guestaccess extends security_check {
             );
         }
         if (enrol_is_enabled('guest')) {
-            $courses = $DB->count_records_select(
+            $courseids = $DB->get_fieldset_select(
                 'enrol',
+                'courseid',
                 "enrol = 'guest' AND status = :enabled AND (password IS NULL OR password = '') AND courseid <> :siteid",
                 ['enabled' => ENROL_INSTANCE_ENABLED, 'siteid' => SITEID]
             );
+            $courses = count(array_unique($courseids));
             if ($courses) {
                 $findings[] = $this->security_finding(
                     'check:guestaccess:messagecourses',
@@ -86,7 +88,7 @@ class guestaccess extends security_check {
                     self::settings('enrolsettingsguest'),
                     ['case' => 'courses'],
                     self::SEVERITY_INFO
-                );
+                )->with_items($courseids);
             }
         }
         return $findings;

@@ -77,4 +77,4 @@ Feature: Administrators read ready reports from the plugin's own data
     Then I should see "Storage" in the ".lcc-catalog-recent" "css_element"
     When I click on "A to Z" "link" in the "[data-region='catalog-sort']" "css_element"
     Then I should see "A to Z" in the "[data-region='catalog-sort'] [aria-current]" "css_element"
-    And I should see "Active users" in the "[data-region='catalog-grid'] [data-region='catalog-tile']:first-child" "css_element"
+    And I should see "Accessibility" in the "[data-region='catalog-grid'] [data-region='catalog-tile']:first-child" "css_element"

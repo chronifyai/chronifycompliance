@@ -20,6 +20,7 @@ use core_reportbuilder\system_report_factory;
 use local_chronifycompliance\data\dataset_registry;
 use local_chronifycompliance\data\refresher;
 use local_chronifycompliance\report\base_report;
+use local_chronifycompliance\report\designed_report;
 use local_chronifycompliance\report\filters;
 use local_chronifycompliance\report\profile_fields;
 use local_chronifycompliance\report\report_registry;
@@ -69,7 +70,8 @@ class report_view implements \core\output\named_templatable, \renderable {
      * @return string
      */
     public function get_template_name(renderer_base $renderer): string {
-        return 'local_chronifycompliance/report_view';
+        return $this->report instanceof designed_report ? 'local_chronifycompliance/report_designed'
+            : 'local_chronifycompliance/report_view';
     }
 
     /**
@@ -151,8 +153,6 @@ class report_view implements \core\output\named_templatable, \renderable {
             return $data + ['hasprogress' => $progress !== null, 'progress' => (int) $progress];
         }
 
-        $trend = $report->get_trend($this->filters);
-        $chart = $trend ? null : $report->get_chart($this->filters);
         $table = system_report_factory::create(
             report_table::class,
             $context,
@@ -170,6 +170,11 @@ class report_view implements \core\output\named_templatable, \renderable {
             $exports[] = ['label' => get_string('dataformat', 'dataformat_' . $format),
                 'url' => (new moodle_url($download, ['download' => $format]))->out(false)];
         }
+        if ($report instanceof designed_report) {
+            return array_merge($data, ['exports' => $exports], $this->export_designed($report));
+        }
+        $trend = $report->get_trend($this->filters);
+        $chart = $trend ? null : $report->get_chart($this->filters);
         return $data + [
             'exports' => $exports,
             'headlines' => $report->get_headlines($this->filters),
@@ -180,6 +185,72 @@ class report_view implements \core\output\named_templatable, \renderable {
             'showtable' => $report->show_table(),
             'extras' => $report->get_extras($this->filters),
         ];
+    }
+
+    /**
+     * The page of a designed report, as its design board: headline sentence, dropdown filters, four numbers, cards
+     * and the table.
+     *
+     * @param designed_report $report
+     * @return array
+     */
+    private function export_designed(designed_report $report): array {
+        $f = $this->filters;
+        $url = new moodle_url('/local/chronifycompliance/reports.php', ['report' => $report->get_id()] + $f->to_params());
+        $selects = [];
+        foreach ($report->get_selects($f) as $select) {
+            $selects[] = $select + ['id' => 'lcc-dsel-' . $select['name'], 'field' => 'x[' . $select['name'] . ']'];
+        }
+        // The dropdowns submit the other filters as they are.
+        $hidden = [];
+        foreach ($f->to_params() as $name => $value) {
+            $chosen = array_map(fn($s) => 'x[' . $s['name'] . ']', $selects);
+            if (!in_array($name, $chosen, true)) {
+                $hidden[] = ['name' => $name, 'value' => $value];
+            }
+        }
+        $rows = [];
+        foreach ($report->get_cards($f) as $row) {
+            $rows[] = ['ratio' => $row['ratio'] ?? null, 'two' => count($row['cards']) > 1, 'cards' => $row['cards']];
+        }
+        return [
+            'headline' => $report->get_headline($f),
+            'periods' => $report->has_period() ? $this->periods($report) : [],
+            'selects' => $selects,
+            'hidden' => $hidden,
+            'hascontrols' => $report->has_period() || $selects,
+            'numbers' => $numbers = $report->get_numbers($f),
+            'numbercount' => count($numbers),
+            'cardrows' => $rows,
+            'designedtable' => designed_table::export(
+                $report,
+                $f,
+                $url,
+                optional_param('tsort', '', PARAM_ALPHANUMEXT),
+                optional_param('tdir', '', PARAM_ALPHA),
+                optional_param('tpage', 0, PARAM_INT)
+            ),
+        ];
+    }
+
+    /**
+     * Period choices of a report.
+     *
+     * @param base_report $report
+     * @return array[]
+     */
+    private function periods(base_report $report): array {
+        $component = 'local_chronifycompliance';
+        $url = new moodle_url('/local/chronifycompliance/reports.php');
+        $params = ['report' => $report->get_id()] + $this->filters->to_params();
+        $periods = [];
+        foreach (filters::PERIODS as $days) {
+            $label = $days === 365 ? get_string('reports:period:year', $component)
+                : get_string('reports:period:short', $component, $days);
+            $periods[] = ['label' => $label, 'active' => $days === $this->filters->period,
+                'url' => (new moodle_url($url, ['period' => $days] + $params))->out(false)];
+        }
+        return $periods;
     }
 
     /**
@@ -248,6 +319,16 @@ class report_view implements \core\output\named_templatable, \renderable {
             }
         }
 
+        $paces = [];
+        if (in_array('pace', $offered, true)) {
+            $current = (string) ($f->extra['pace'] ?? '');
+            $paces[] = ['value' => '', 'label' => get_string('filters:pace:all', $component), 'selected' => $current === ''];
+            foreach (['fast', 'ontime', 'slow'] as $pace) {
+                $paces[] = ['value' => $pace, 'label' => get_string('time:pace:' . $pace, $component),
+                    'selected' => $current === $pace];
+            }
+        }
+
         $templates = [];
         foreach (\local_chronifycompliance\report\template_store::get_templates((int) $USER->id, $report->get_id()) as $t) {
             $applied = \local_chronifycompliance\report\filters::from_array($t->filters + ['period' => $f->period]);
@@ -284,6 +365,10 @@ class report_view implements \core\output\named_templatable, \renderable {
         if ($f->search !== '') {
             $summary[] = ['label' => get_string('filters:search', $component), 'value' => s($f->search)];
         }
+        if (!empty($f->extra['pace'])) {
+            $summary[] = ['label' => get_string('filters:pace', $component),
+                'value' => get_string('time:pace:' . clean_param($f->extra['pace'], PARAM_ALPHA), $component)];
+        }
         if ($f->status !== '') {
             $summary[] = ['label' => get_string('filters:status', $component),
                 'value' => get_string('filters:status:' . $f->status, $component)];
@@ -302,6 +387,8 @@ class report_view implements \core\output\named_templatable, \renderable {
             'canadd' => (bool) $groups,
             'statuses' => $statuses,
             'hasstatus' => (bool) $statuses,
+            'paces' => $paces,
+            'haspace' => (bool) $paces,
             'period' => $f->period,
             'templates' => $templates,
             'hastemplates' => (bool) $templates,

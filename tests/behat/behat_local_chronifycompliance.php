@@ -116,7 +116,8 @@ class behat_local_chronifycompliance extends behat_base {
      * Named pages with an identifier.
      *
      * | Page type          | Identifier                     |
-     * | Course report      | Course short name              |
+     * | Course report      | Course short name (the problems tab) |
+     * | Course summary     | Course short name              |
      * | Learner diagnostic | Course short name              |
      * | SCORM panel        | SCORM activity name            |
      *
@@ -127,6 +128,9 @@ class behat_local_chronifycompliance extends behat_base {
     protected function resolve_page_instance_url(string $page, string $identifier): moodle_url {
         switch (strtolower($page)) {
             case 'course report':
+                return new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->get_course_id($identifier),
+                    'tab' => 'problems']);
+            case 'course summary':
                 return new moodle_url('/local/chronifycompliance/course.php', ['id' => $this->get_course_id($identifier)]);
             case 'learner diagnostic':
                 return new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $this->get_course_id($identifier)]);
@@ -162,7 +166,8 @@ class behat_local_chronifycompliance extends behat_base {
     }
 
     /**
-     * Named pages without an identifier: "Dashboard", "Completion", "Security".
+     * Named pages without an identifier: "Dashboard", "Completion" (its Courses tab), "Completion dashboard", "Security" (its
+     * Security checks tab), "Security dashboard".
      *
      * @param string $page
      * @return moodle_url
@@ -172,10 +177,16 @@ class behat_local_chronifycompliance extends behat_base {
             return new moodle_url('/local/chronifycompliance/index.php');
         }
         if (strtolower($page) === 'completion') {
+            return new moodle_url('/local/chronifycompliance/completion.php', ['tab' => 'courses']);
+        }
+        if (strtolower($page) === 'completion dashboard') {
             return new moodle_url('/local/chronifycompliance/completion.php');
         }
+        if (strtolower($page) === 'security') {
+            return new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
+        }
         $pages = [
-            'security' => '/local/chronifycompliance/security.php',
+            'security dashboard' => '/local/chronifycompliance/security.php',
             'frameworks' => '/local/chronifycompliance/frameworks.php',
             'reports' => '/local/chronifycompliance/reports.php',
             'data processing' => '/local/chronifycompliance/data.php',
