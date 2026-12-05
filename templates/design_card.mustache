@@ -125,7 +125,7 @@
     {{/chart.calendar}}
     {{#chart.nums}}
         <div class="lcc-dnums" style="grid-template-columns: repeat({{count}}, minmax(0, 1fr));">
-            {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b></div>{{/numbers}}
+            {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#suffix}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{suffix}}</span>{{/suffix}}</div>{{/numbers}}
         </div>
     {{/chart.nums}}
     {{#note}}<div class="lcc-dcard-note">{{note}}</div>{{/note}}

@@ -194,7 +194,8 @@ class expert {
      *
      * @param finding $finding
      * @param string $where Course, or course and activity.
-     * @return array Keys: id, message, where, steps (text, empty when no steps were ticked).
+     * @return array Keys: id, message, where, steps (text, empty when no steps were ticked), counts (the framework
+     *     controls it counts toward, empty when none).
      */
     public static function line(finding $finding, string $where): array {
         $guide = guide_builder::build($finding);
@@ -210,7 +211,9 @@ class expert {
             $steps = get_string('fixhelp:email:steps', 'local_chronifycompliance', [
                 'done' => count($titles), 'total' => count($guide->get_steps()), 'list' => implode(', ', $titles)]);
         }
-        return ['id' => (int) $finding->id, 'message' => $finding->get_message(), 'where' => $where, 'steps' => $steps];
+        $counts = \local_chronifycompliance\framework\counts_toward::line($finding->checkid);
+        return ['id' => (int) $finding->id, 'message' => $finding->get_message(), 'where' => $where, 'steps' => $steps,
+            'counts' => $counts === '' ? '' : get_string('fixhelp:email:counts', 'local_chronifycompliance', $counts)];
     }
 
     /**

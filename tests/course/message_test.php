@@ -1,0 +1,148 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_chronifycompliance\course;
+
+use local_chronifycompliance\data\dataset_registry;
+use local_chronifycompliance\data\refresher;
+use local_chronifycompliance\local\required;
+use local_chronifycompliance\output\course_view;
+
+#[\PHPUnit\Framework\Attributes\CoversClass(message::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\task\send_course_message::class)]
+/**
+ * Tests for prepared messages from the course report.
+ *
+ * @package    local_chronifycompliance
+ * @category   test
+ * @copyright  2026 Sebale {@link https://sebale.net}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_chronifycompliance\course\message
+ * @covers     \local_chronifycompliance\task\send_course_message
+ */
+final class message_test extends \advanced_testcase {
+    /**
+     * A course with overdue learners, a manager profile field and the datasets read.
+     *
+     * @param int $learners
+     * @return array course, learners, manager
+     */
+    private function setup_course(int $learners): array {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $gen = $this->getDataGenerator();
+        $gen->create_custom_profile_field(['datatype' => 'text', 'shortname' => 'manager', 'name' => 'Manager']);
+        set_config(message::MANAGER_SETTING, 'manager', 'local_chronifycompliance');
+        $manager = $gen->create_user(['email' => 'boss@example.com', 'firstname' => 'Bo', 'lastname' => 'Boss']);
+        $course = $gen->create_course(['fullname' => 'Fire safety', 'enablecompletion' => 1]);
+        $users = [];
+        for ($i = 0; $i < $learners; $i++) {
+            $users[] = $user = $gen->create_user(['firstname' => 'Learner' . $i, 'profile_field_manager' => $i === 0
+                ? 'BOSS@example.com' : '']);
+            $gen->enrol_user($user->id, $course->id, 'student', 'manual', time() - 40 * DAYSECS);
+        }
+        required::set([$course->id => ['days' => 30]]);
+        set_config('refreshfirstload', 400, 'local_chronifycompliance');
+        foreach (['people', 'progress', 'grading', 'overdue'] as $id) {
+            $dataset = dataset_registry::get_dataset($id);
+            refresher::reset($dataset);
+            do {
+                $outcome = refresher::refresh($dataset, ['pace' => 0]);
+            } while ($outcome->result === refresher::RESULT_MORE);
+        }
+        return [$course, $users, $manager];
+    }
+
+    /**
+     * Recipients, placeholders, sending now with a copy to the manager, the log, the event and the timeline.
+     */
+    public function test_send_now(): void {
+        global $DB;
+        [$course, $users, $manager] = $this->setup_course(3);
+        $this->setAdminUser();
+        $sender = get_admin();
+        $recipients = message::recipients($course, message::OVERDUE);
+        $this->assertCount(3, $recipients);
+        $text = message::default_text($course, message::OVERDUE, $sender);
+        $this->assertStringContainsString('Fire safety', $text);
+        $filled = message::fill($text, $course, $recipients[$users[0]->id]);
+        $this->assertStringContainsString('Hi Learner0,', $filled);
+        $this->assertStringNotContainsString('{courselink}', $filled);
+        $this->assertSame([(int) $manager->id], array_keys(message::managers(array_keys($recipients))));
+
+        $sink = $this->redirectMessages();
+        $events = $this->redirectEvents();
+        $result = message::send($course, $sender, message::OVERDUE, $text, true);
+        $this->assertSame(['queued' => false, 'count' => 3], $result);
+        $messages = $sink->get_messages();
+        $this->assertCount(4, $messages);
+        $tomanager = array_values(array_filter($messages, fn($m) => (int) $m->useridto === (int) $manager->id));
+        $this->assertCount(1, $tomanager);
+        $this->assertStringContainsString('Learner0', $tomanager[0]->fullmessage);
+        $log = $DB->get_record(message::TABLE, ['courseid' => $course->id]);
+        $this->assertSame([3, 1, 'overdue'], [(int) $log->recipients, (int) $log->managers, $log->kind]);
+        $sent = array_filter($events->get_events(), fn($e) => $e instanceof \local_chronifycompliance\event\course_message_sent);
+        $this->assertCount(1, $sent);
+        $timeline = timeline::events($course, 7, [timeline::MESSAGES]);
+        $this->assertSame('message', $timeline[0]['type']);
+        $this->assertSame(3, $timeline[0]['extra']['count']);
+    }
+
+    /**
+     * More than 50 people go to a background task, which works out who gets it again.
+     */
+    public function test_queued(): void {
+        global $DB;
+        [$course] = $this->setup_course(message::SEND_NOW + 1);
+        $this->setAdminUser();
+        $sink = $this->redirectMessages();
+        $result = message::send($course, get_admin(), message::OVERDUE, 'Hi {firstname}', false);
+        $this->assertSame(['queued' => true, 'count' => message::SEND_NOW + 1], $result);
+        $this->assertCount(0, $sink->get_messages());
+        $this->expectOutputRegex("/prepared message sent to 51 people/");
+        $this->runAdhocTasks(\local_chronifycompliance\task\send_course_message::class);
+        $this->assertCount(message::SEND_NOW + 1, $sink->get_messages());
+        $this->assertSame(message::SEND_NOW + 1, (int) $DB->get_field(message::TABLE, 'recipients', ['courseid' => $course->id]));
+    }
+
+    /**
+     * The panel shows only with the capability, and the Learners tab offers the reminder.
+     */
+    public function test_panel(): void {
+        global $PAGE;
+        [$course, $users] = $this->setup_course(2);
+        $PAGE->set_url('/local/chronifycompliance/course.php', ['id' => $course->id]);
+        $PAGE->set_context(\context_course::instance($course->id));
+        $this->setAdminUser();
+        $renderer = $PAGE->get_renderer('local_chronifycompliance');
+        $html = $renderer->render(new course_view($course, 'learners'));
+        $this->assertStringContainsString('Prepare a reminder to 2 overdue', $html);
+        $html = $renderer->render(new course_view($course, 'learners', 'overdue', 0, 90, null, 'overdue'));
+        $this->assertStringContainsString('data-region="course-message"', $html);
+        $this->assertStringContainsString('Send to 2 people', $html);
+        $this->assertStringContainsString('profile field Manager', $html);
+
+        $viewer = $this->getDataGenerator()->create_user();
+        $role = $this->getDataGenerator()->create_role();
+        assign_capability('local/chronifycompliance:viewcoursereport', CAP_ALLOW, $role, \context_system::instance());
+        $this->getDataGenerator()->role_assign($role, $viewer->id);
+        $this->setUser($viewer);
+        $html = $renderer->render(new course_view($course, 'learners', 'overdue', 0, 90, null, 'overdue'));
+        $this->assertStringNotContainsString('data-region="course-message"', $html);
+        $this->assertStringNotContainsString('Prepare a reminder', $html);
+    }
+}
