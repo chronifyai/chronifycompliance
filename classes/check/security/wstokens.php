@@ -56,11 +56,13 @@ class wstokens extends security_check {
     public function run(audit_context $context): array {
         global $CFG, $DB;
         $findings = [];
-        $noexpiry = $DB->count_records_select(
+        $noexpiryids = $DB->get_fieldset_select(
             'external_tokens',
+            'id',
             'tokentype = :permanent AND (validuntil IS NULL OR validuntil = 0)',
             ['permanent' => EXTERNAL_TOKEN_PERMANENT]
         );
+        $noexpiry = count($noexpiryids);
         $url = new \moodle_url('/admin/webservice/tokens.php');
         if ($noexpiry) {
             $findings[] = $this->security_finding(
@@ -68,13 +70,14 @@ class wstokens extends security_check {
                 ['count' => $noexpiry],
                 $url,
                 ['case' => 'noexpiry']
-            );
+            )->with_items($noexpiryids);
         }
         $admins = array_keys(get_admins());
         if ($admins) {
             [$insql, $params] = $DB->get_in_or_equal($admins, SQL_PARAMS_NAMED);
             $params['permanent'] = EXTERNAL_TOKEN_PERMANENT;
-            $admintokens = $DB->count_records_select('external_tokens', "tokentype = :permanent AND userid {$insql}", $params);
+            $adminids = $DB->get_fieldset_select('external_tokens', 'id', "tokentype = :permanent AND userid {$insql}", $params);
+            $admintokens = count($adminids);
             if ($admintokens) {
                 $findings[] = $this->security_finding(
                     'check:wstokens:messageadmin',
@@ -82,7 +85,7 @@ class wstokens extends security_check {
                     $url,
                     ['case' => 'admin'],
                     self::SEVERITY_CRITICAL
-                );
+                )->with_items($adminids);
             }
         }
         return $findings;

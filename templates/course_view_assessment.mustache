@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_assessment
+
+    Course report, Assessment tab: the numbers, course grades against the pass mark, assignments and the quiz
+    questions that may need a look.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Median grade", "value": "72%", "sub": "Category 78%", "tone": "info"}], "numbercount": 1,
+        "grades": null,
+        "assignments": [{"name": "Risk assessment upload", "url": "#", "due": "14 Nov", "submitted": 123, "late": 17,
+            "waiting": 23, "oldest": "9 days"}], "hasassignments": true, "assignmentcount": "1 assignment",
+        "questions": [{"name": "Q7", "quiz": "Module 2 check", "correct": "12%", "tells": "No", "tellstone": "crit", "shade": "crit",
+            "suggestion": "Check the answer key."}], "hasquestions": true, "questionsnote": "From 1,622 question attempts."
+    }
+}}
+<div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="course-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<div class="lcc-cr-two">
+    {{#grades}}{{> local_chronifycompliance/design_card }}{{/grades}}
+    {{^grades}}<section class="lcc-dcard"><h2 class="lcc-dcard-title">{{#str}}coursereport:as:grades, local_chronifycompliance{{/str}}</h2><p class="lcc-lr-empty">{{#str}}coursereport:as:nogrades, local_chronifycompliance{{/str}}</p></section>{{/grades}}
+    <section class="lcc-lr-section" data-region="course-assignments">
+        <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:as:assignments, local_chronifycompliance{{/str}}</h2><span>{{assignmentcount}}</span></div>
+        {{#hasassignments}}
+            <div class="lcc-dtable lcc-lr-table lcc-cr-table lcc-cr-table-assign" tabindex="0"><table>
+                <thead><tr>
+                    <th scope="col">{{#str}}coursereport:as:col:assignment, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:due, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:submitted, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:late, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:waiting, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:oldest, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#assignments}}<tr>
+                    <td>{{#url}}<a href="{{url}}" class="lcc-lr-course">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}</td>
+                    <td class="is-right">{{due}}</td><td class="is-right">{{submitted}}</td><td class="is-right">{{late}}</td>
+                    <td class="is-right">{{waiting}}</td><td class="is-right">{{oldest}}</td>
+                </tr>{{/assignments}}</tbody>
+            </table></div>
+        {{/hasassignments}}
+        {{^hasassignments}}<p class="lcc-lr-empty">{{#str}}coursereport:as:noassignments, local_chronifycompliance{{/str}}</p>{{/hasassignments}}
+    </section>
+</div>
+<section class="lcc-lr-section" id="lcc-cr-questions" data-region="course-questions">
+    <div class="lcc-lr-sechead"><h2>{{#str}}coursereport:as:questions, local_chronifycompliance{{/str}}</h2><span>{{#str}}coursereport:as:questionssub, local_chronifycompliance{{/str}}</span></div>
+    <div class="lcc-dtable lcc-lr-table lcc-cr-table" tabindex="0">
+        {{#hasquestions}}
+            <table>
+                <thead><tr>
+                    <th scope="col">{{#str}}coursereport:as:col:question, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:as:col:quiz, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:correct, local_chronifycompliance{{/str}}</th>
+                    <th scope="col" class="is-right">{{#str}}coursereport:as:col:tells, local_chronifycompliance{{/str}}</th>
+                    <th scope="col">{{#str}}coursereport:as:col:suggests, local_chronifycompliance{{/str}}</th>
+                </tr></thead>
+                <tbody>{{#questions}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
+                    <td><b>{{name}}</b></td><td>{{quiz}}</td><td class="is-right">{{correct}}</td>
+                    <td class="is-right">{{#tellstone}}<span class="lcc-cr-tells lcc-dtone-{{tellstone}}">{{tells}}</span>{{/tellstone}}{{^tellstone}}{{tells}}{{/tellstone}}</td>
+                    <td>{{suggestion}}</td>
+                </tr>{{/questions}}</tbody>
+            </table>
+        {{/hasquestions}}
+        {{^hasquestions}}<p class="lcc-lr-empty">{{#str}}coursereport:as:noquestions, local_chronifycompliance{{/str}}</p>{{/hasquestions}}
+        <div class="lcc-dtable-foot">{{questionsnote}}</div>
+    </div>
+</section>

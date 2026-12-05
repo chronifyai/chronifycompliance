@@ -48,6 +48,15 @@ class backupstatus extends site_check {
     }
 
     /**
+     * Info findings that still mean a framework control is not met.
+     *
+     * @return string[]
+     */
+    public function get_gap_messages(): array {
+        return ['check:backupstatus:messageoff'];
+    }
+
+    /**
      * Run the check.
      *
      * @param audit_context $context
