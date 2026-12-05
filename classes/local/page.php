@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\local;
 
 use context_system;
+use local_chronifycompliance\help\help_content;
 use moodle_url;
 
 /**
@@ -108,13 +109,45 @@ class page {
      * Opening markup of the plugin's frame: side menu and the start of the main area. Echo after the header.
      *
      * @param string $active Key of the current page.
+     * @param bool $sidemenu False for pages about one thing (SCORM analysis): no side menu, the page uses the full width.
+     * @param string|null $help Section of the Help that the screen's Help link opens; by default the one for $active.
+     * @param string|null $tab Current page inside a section ({@see sections::get_tabs()}), shown under the menu item.
      * @return string
      */
-    public static function open(string $active): string {
-        global $OUTPUT;
-        return \html_writer::start_div('lcc-app', ['data-region' => 'lcc-app'])
-            . $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active))
-            . \html_writer::start_div('lcc-main');
+    public static function open(string $active, bool $sidemenu = true, ?string $help = null, ?string $tab = null): string {
+        global $OUTPUT, $PAGE;
+        $vars = palette::for_page();
+        $class = 'lcc-app' . ($sidemenu ? '' : ' lcc-app-focus');
+        if (!$vars && palette::get_mode() === palette::MODE_THEME) {
+            // The theme sets its colour only in its stylesheet: the browser reads it.
+            $class .= ' lcc-colors-detect';
+            $PAGE->requires->js_call_amd('local_chronifycompliance/colors', 'init');
+        }
+        return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
+            . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
+            . \html_writer::start_div('lcc-main')
+            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)))
+            . self::time_notice();
+    }
+
+    /**
+     * The first visit message about time tracking, for a site administrator who has not closed it.
+     *
+     * @return string
+     */
+    public static function time_notice(): string {
+        global $OUTPUT, $PAGE;
+        if (!timetrack::show_notice()) {
+            return '';
+        }
+        $return = $PAGE->has_set_url() ? $PAGE->url->out_as_local_url(false) : '/local/chronifycompliance/index.php';
+        return $OUTPUT->render_from_template('local_chronifycompliance/timetrack_notice', [
+            'dismissurl' => (new \moodle_url('/local/chronifycompliance/timenotice.php'))->out(false),
+            'sesskey' => sesskey(),
+            'returnurl' => $return,
+            'settingsurl' => (new \moodle_url('/admin/settings.php', ['section' => 'local_chronifycompliance_timetracking']))
+                ->out(false),
+        ]);
     }
 
     /**
@@ -124,6 +157,46 @@ class page {
      */
     public static function close(): string {
         return \local_chronifycompliance\output\app_shell::close();
+    }
+
+    /**
+     * The Help link at the top right of a screen, to the Help section about that screen.
+     *
+     * @param string $anchor Section or sub-section of the Help.
+     * @return string
+     */
+    public static function help_link(string $anchor): string {
+        $url = new \moodle_url('/local/chronifycompliance/help.php', null, clean_param($anchor, PARAM_ALPHANUMEXT));
+        return \html_writer::link(
+            $url,
+            \html_writer::span('?', 'lcc-helplink-icon', ['aria-hidden' => 'true'])
+                . get_string('help:link', 'local_chronifycompliance'),
+            ['class' => 'lcc-helplink', 'data-region' => 'help-link']
+        );
+    }
+
+    /**
+     * Whether the page was opened from a course (its More menu or the course banner), not from the plugin.
+     *
+     * Pages opened from a course show no side menu: they stay about that course.
+     *
+     * @return bool
+     */
+    public static function from_course(): bool {
+        return optional_param('from', '', PARAM_ALPHA) === 'course';
+    }
+
+    /**
+     * Keep "opened from a course" on a link between the course pages of the plugin.
+     *
+     * @param \moodle_url $url
+     * @return \moodle_url The same URL, with from=course when the current page was opened from a course.
+     */
+    public static function keep_origin(\moodle_url $url): \moodle_url {
+        if (self::from_course()) {
+            $url->param('from', 'course');
+        }
+        return $url;
     }
 
     /**

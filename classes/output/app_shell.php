@@ -16,7 +16,8 @@
 
 namespace local_chronifycompliance\output;
 
-use local_chronifycompliance\check\base_check;
+use local_chronifycompliance\data\refresher;
+use local_chronifycompliance\local\sections;
 use local_chronifycompliance\score\health_score;
 use renderer_base;
 
@@ -34,10 +35,13 @@ class app_shell implements \core\output\named_templatable, \renderable {
      * Constructor.
      *
      * @param string $active Key of the current page in {@see workspace_nav::PAGES}.
+     * @param string|null $tab Current page inside a section, see {@see sections::get_tabs()}.
      */
     public function __construct(
         /** @var string Key of the current page. */
-        private string $active
+        private string $active,
+        /** @var string|null Current page inside a section. */
+        private ?string $tab = null
     ) {
     }
 
@@ -61,7 +65,7 @@ class app_shell implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * Counts shown beside the menu items: open critical problems by workspace.
+     * Counts shown beside the menu items: open critical problems of the packs each section counts.
      *
      * @return int[] Keyed by page key.
      */
@@ -69,11 +73,11 @@ class app_shell implements \core\output\named_templatable, \renderable {
         $score = health_score::site();
         $packs = (array) ($score->packs ?? []);
         $critical = fn(string $pack) => isset($packs[$pack]) ? (int) $packs[$pack]->critical : 0;
-        return [
-            'completion' => $critical(base_check::PACK_COMPLETION) + $critical(base_check::PACK_SCORM)
-                + $critical(base_check::PACK_SITE),
-            'security' => $critical(base_check::PACK_SECURITY),
-        ];
+        $counts = [];
+        foreach (sections::PACKS as $section => $sectionpacks) {
+            $counts[$section] = array_sum(array_map($critical, $sectionpacks));
+        }
+        return $counts;
     }
 
     /**
@@ -87,22 +91,32 @@ class app_shell implements \core\output\named_templatable, \renderable {
         $component = 'local_chronifycompliance';
         $counts = self::get_counts();
         $items = [];
+        $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
         foreach (workspace_nav::get_pages() as $key => $url) {
             $count = $counts[$key] ?? 0;
+            $active = $key === $this->active;
+            $subs = $active && sections::is_section($key)
+                ? section_tabs::get_items($key, $this->tab ?? 'dashboard') : [];
             $items[] = [
                 'key' => $key,
                 'label' => get_string('nav:' . $key, $component),
                 'url' => $url->out(false),
-                'active' => $key === $this->active,
+                'active' => $active && !$subs,
+                'open' => (bool) $subs,
+                'subs' => $subs,
                 'count' => $count ?: null,
-                'countlabel' => $count ? get_string('nav:critical', $component, $count) : null,
+                'countlabel' => $count ? get_string($key === 'notifications' ? 'nav:look' : 'nav:critical', $component, $count)
+                    : null,
             ];
         }
-        $lastaudit = (int) $DB->get_field_sql('SELECT MAX(timeaudited) FROM {local_chronifycompliance_audit}');
+        $lastdata = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . refresher::TABLE . '}');
+        $canrefresh = has_capability('local/chronifycompliance:runscan', \context_system::instance());
         return [
             'items' => $items,
             'version' => \core_plugin_manager::instance()->get_plugin_info($component)->release ?? null,
-            'checked' => $lastaudit ? data_age::format_time($lastaudit) : null,
+            'data' => $lastdata ? data_age::format_time($lastdata) : null,
+            'nextrefresh' => userdate(data_view::get_next_refresh(), get_string('strftimetime', 'langconfig')),
+            'refreshurl' => $canrefresh ? (new \moodle_url('/local/chronifycompliance/data.php'))->out(false) : null,
         ];
     }
 }

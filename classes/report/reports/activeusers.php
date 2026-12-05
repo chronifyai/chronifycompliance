@@ -47,6 +47,24 @@ class activeusers extends base_report {
     }
 
     /**
+     * Tag on the report's tile in the catalog.
+     *
+     * @return string
+     */
+    public function get_tag(): string {
+        return self::TAG_LEARNERS;
+    }
+
+    /**
+     * The headline the catalog watches: shown on the tile and compared with the week before.
+     *
+     * @return array|null
+     */
+    public function get_watch(): ?array {
+        return ['index' => 1, 'bad' => 'down'];
+    }
+
+    /**
      * Filled by the activity dataset.
      *
      * @return string
@@ -65,16 +83,78 @@ class activeusers extends base_report {
         global $DB;
         $component = 'local_chronifycompliance';
         $today = activity::day_of();
-        $distinct = fn(int $days) => (int) $DB->count_records_sql(
-            'SELECT COUNT(DISTINCT userid) FROM {' . activity::TABLE_ACTDAY . '} WHERE day >= :day',
-            ['day' => activity::day_of(time() - ($days - 1) * DAYSECS)]
+        $dayago = fn(int $days) => activity::day_of(time() - $days * DAYSECS);
+        $distinct = fn(int $from, int $to) => (int) $DB->count_records_sql(
+            'SELECT COUNT(DISTINCT userid) FROM {' . activity::TABLE_ACTDAY . '} WHERE day >= :from AND day < :to',
+            ['from' => $from, 'to' => $to]
         );
-        $average = $DB->get_field_sql('SELECT AVG(activeusers) FROM {' . activity::TABLE_SITEDAY . '} WHERE day >= :day
-                                         AND day < :today', ['day' => $filters->get_from_day(), 'today' => $today]);
+        $average = fn(int $from, int $to) => (float) $DB->get_field_sql(
+            'SELECT AVG(activeusers) FROM {' . activity::TABLE_SITEDAY . '} WHERE day >= :from AND day < :to',
+            ['from' => $from, 'to' => $to]
+        );
+        $tomorrow = $dayago(-1);
+        $from = $filters->get_from_day();
+        $daily = $average($from, $today);
+        $before = $average($dayago(2 * $filters->period - 1), $from);
+        $weekly = $distinct($dayago(6), $tomorrow);
+        $monthly = $distinct($dayago(29), $tomorrow);
         return [
-            ['label' => get_string('report:activeusers:daily', $component), 'value' => self::number((float) $average)],
-            ['label' => get_string('report:activeusers:weekly', $component), 'value' => self::number($distinct(7))],
-            ['label' => get_string('report:activeusers:monthly', $component), 'value' => self::number($distinct(30))],
+            ['label' => get_string('report:activeusers:daily', $component), 'value' => self::number($daily)]
+                + self::change($daily, $before),
+            ['label' => get_string('report:activeusers:weekly', $component), 'value' => self::number($weekly)]
+                + self::change($weekly, $distinct($dayago(13), $dayago(6))),
+            ['label' => get_string('report:activeusers:monthly', $component), 'value' => self::number($monthly)]
+                + self::change($monthly, $distinct($dayago(59), $dayago(29))),
+        ];
+    }
+
+    /**
+     * Headline: people on the last full day.
+     *
+     * @param filters $filters
+     * @return string|null
+     */
+    public function get_headline(filters $filters): ?string {
+        global $DB;
+        $last = $DB->get_record_sql(
+            'SELECT day, activeusers FROM {' . activity::TABLE_SITEDAY . '} WHERE day < :today ORDER BY day DESC',
+            ['today' => activity::day_of()],
+            IGNORE_MULTIPLE
+        );
+        if (!$last) {
+            return null;
+        }
+        $date = \DateTime::createFromFormat('Ymd', (string) $last->day, \core_date::get_server_timezone_object());
+        $a = ['count' => self::number((int) $last->activeusers),
+            'day' => userdate($date->getTimestamp(), get_string('report:activeusers:headline:day', 'local_chronifycompliance'))];
+        $key = (int) $last->activeusers === 1 ? 'report:activeusers:headline:one' : 'report:activeusers:headline';
+        return get_string($key, 'local_chronifycompliance', (object) $a);
+    }
+
+    /**
+     * Daily active users before today, drawn as the trend chart.
+     *
+     * @param filters $filters
+     * @return array|null
+     */
+    public function get_trend(filters $filters): ?array {
+        global $DB;
+        $component = 'local_chronifycompliance';
+        $rows = $DB->get_records_select_menu(
+            activity::TABLE_SITEDAY,
+            'day >= :day AND day < :today',
+            ['day' => $filters->get_from_day(), 'today' => activity::day_of()],
+            'day',
+            'day, activeusers'
+        );
+        if (count($rows) < 2) {
+            return null;
+        }
+        return [
+            'title' => get_string('report:activeusers:chart', $component),
+            'note' => get_string('report:trend:note', $component, $filters->period),
+            'label' => get_string('report:activeusers:col:activeusers', $component),
+            'days' => array_map('intval', $rows),
         ];
     }
 
@@ -122,6 +202,9 @@ class activeusers extends base_report {
             'columns' => [
                 $c('day', self::DAY),
                 $c('activeusers', self::INT),
+                ['name' => 'hours', 'title' => new \lang_string('report:activeusers:col:hours', 'local_chronifycompliance'),
+                    'type' => self::INT, 'field' => self::site_day_sql('seconds'),
+                    'format' => fn($v) => $v === null ? '' : self::number(round((int) $v / HOURSECS))],
                 $c('logins', self::INT),
                 $c('failedlogins', self::INT),
                 $c('events', self::INT),
@@ -140,6 +223,10 @@ class activeusers extends base_report {
     public function get_extras(filters $filters): ?array {
         return [
             'recent' => self::recent_completions(8),
+            'recentall' => (new \moodle_url(
+                '/local/chronifycompliance/reports.php',
+                ['report' => 'completionrates', 'period' => $filters->period]
+            ))->out(false),
             'distributions' => [
                 self::completion_distribution(),
                 self::engagement_distribution($filters),
@@ -193,7 +280,7 @@ class activeusers extends base_report {
                 'date' => userdate((int) $row->timecompleted, get_string('strftimedatetimeshort', 'langconfig')),
                 'name' => fullname($user),
                 'course' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
-                'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+                'url' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id]))->out(false),
             ];
         }
         return $items;
@@ -314,5 +401,17 @@ class activeusers extends base_report {
         }
         return ['title' => $title, 'description' => $description, 'bars' => $bars, 'note' => $note,
             'label' => $title . ': ' . implode(', ', $parts)];
+    }
+
+    /**
+     * A figure of the day from the sitetime dataset.
+     *
+     * @param string $column seconds or mediansession.
+     * @return string
+     */
+    private static function site_day_sql(string $column): string {
+        $pass = (int) \local_chronifycompliance\data\dataset::get_complete_pass('sitetime');
+        return "(SELECT st.{$column} FROM {" . \local_chronifycompliance\data\datasets\sitetime::TABLE . "} st
+                  WHERE st.pass = {$pass} AND st.day = {alias}.day)";
     }
 }

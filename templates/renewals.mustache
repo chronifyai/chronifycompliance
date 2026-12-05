@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/renewals
+
+    Renewal periods of courses for the Certifications and renewals report, and the profile field it shows.
+
+    Example context (json):
+    {
+        "actionurl": "#", "searchurl": "#", "search": "", "sesskey": "x", "max": 120, "reporturl": "#",
+        "hasrows": true, "rows": [{"id": 2, "name": "Fire safety refresher", "shortname": "FIRE", "months": 12}],
+        "fields": [{"key": "department", "label": "Department", "selected": true}]
+    }
+}}
+<div class="local-chronifycompliance-renewals">
+    <h2>{{#str}}renewals:title, local_chronifycompliance{{/str}}</h2>
+    <p>{{#str}}renewals:intro, local_chronifycompliance{{/str}} <a href="{{reporturl}}">{{#str}}renewals:openreport, local_chronifycompliance{{/str}}</a></p>
+    <form method="get" action="{{searchurl}}" class="form-inline mb-3" role="search">
+        <label class="sr-only visually-hidden" for="lcc-renewals-search">{{#str}}search{{/str}}</label>
+        <input type="search" class="form-control mr-2 me-2" id="lcc-renewals-search" name="search" value="{{search}}"
+            placeholder="{{#str}}renewals:search, local_chronifycompliance{{/str}}">
+        <button type="submit" class="btn btn-secondary">{{#str}}search{{/str}}</button>
+    </form>
+    <form method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="save" value="1">
+        <div class="form-group mb-3">
+            <label for="lcc-renewals-field">{{#str}}renewals:field, local_chronifycompliance{{/str}}</label>
+            <select class="custom-select form-select" id="lcc-renewals-field" name="certfield">
+                {{#fields}}<option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/fields}}
+            </select>
+        </div>
+        {{#hasrows}}
+        <table class="generaltable">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}course{{/str}}</th>
+                    <th scope="col">{{#str}}renewals:months, local_chronifycompliance{{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                <tr>
+                    <td><label for="lcc-renewal-{{id}}">{{name}}</label> <span class="text-muted">{{shortname}}</span></td>
+                    <td><input type="number" min="0" max="{{max}}" class="form-control" style="max-width: 8rem;"
+                        id="lcc-renewal-{{id}}" name="months[{{id}}]" value="{{months}}"></td>
+                </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+        {{/hasrows}}
+        {{^hasrows}}<p>{{#str}}renewals:nocourses, local_chronifycompliance{{/str}}</p>{{/hasrows}}
+        <button type="submit" class="btn btn-primary">{{#str}}savechanges{{/str}}</button>
+    </form>
+</div>
