@@ -54,14 +54,42 @@ class passwordstrength extends security_check implements guided_fix {
     }
 
     /**
+     * When nobody signs in with a Moodle password, password rules are the provider's: frameworks need its evidence.
+     *
+     * @return string[]
+     */
+    public function get_external_messages(): array {
+        return ['check:passwordstrength:messagesso'];
+    }
+
+    /**
      * Run the check.
      *
      * @param audit_context $context
      * @return finding[]
      */
     public function run(audit_context $context): array {
-        global $CFG;
+        global $CFG, $DB;
         $findings = [];
+        // Nobody who can sign in uses a Moodle password: everyone goes through a provider.
+        $sso = self::sso_auths();
+        [$notsso, $params] = $DB->get_in_or_equal(array_merge($sso, ['nologin', 'webservice']), SQL_PARAMS_NAMED, 'a', false);
+        $local = $DB->record_exists_select(
+            'user',
+            "deleted = 0 AND suspended = 0 AND id <> :guest AND auth {$notsso}",
+            $params + ['guest' => (int) ($CFG->siteguest ?? 0)]
+        );
+        if (!$local) {
+            [$insso, $ssoparams] = $DB->get_in_or_equal($sso, SQL_PARAMS_NAMED, 's');
+            $auths = $DB->get_fieldset_select('user', 'DISTINCT auth', "deleted = 0 AND auth {$insso}", $ssoparams);
+            return $auths ? [$this->security_finding(
+                'check:passwordstrength:messagesso',
+                ['auth' => self::auth_names($auths)],
+                self::settings('manageauths'),
+                ['case' => 'sso'],
+                self::SEVERITY_INFO
+            )] : [];
+        }
         if (empty($CFG->passwordpolicy)) {
             $findings[] = $this->security_finding(
                 'check:passwordstrength:messageoff',

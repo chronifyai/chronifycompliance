@@ -1,0 +1,13 @@
+{
+ "id": "checks",
+ "title": "Every check, A to Z",
+ "blocks": [
+  {
+   "p": "Every check, what it looks for, and how it is fixed. The plugin shows the same text next to each problem it finds. Checks turned off in Settings are listed too."
+  },
+  {
+   "checks": true
+  }
+ ],
+ "number": 13
+}

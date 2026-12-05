@@ -1,0 +1,259 @@
+{
+ "board": "RepGradeDistribution",
+ "tag": "ASSESSMENT",
+ "name": "Grade distribution",
+ "headline": "18% of final grades are D, F or withdrawn",
+ "description": "Final course grades as letters, and the share of learners who got a D or F or withdrew, by course and category.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Graded learners",
+   "value": "9,840",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Pass rate",
+   "value": "86%",
+   "sub": "GRADE TO PASS MET",
+   "tone": "info"
+  },
+  {
+   "label": "D, F or withdrawn",
+   "value": "18%",
+   "sub": "&#9650; UP 2 POINTS",
+   "tone": "warn"
+  },
+  {
+   "label": "Median final grade",
+   "value": "B",
+   "sub": "81%",
+   "tone": "info"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Letter grades, by category",
+     "sub": "Share of learners with a final grade or who withdrew",
+     "note": "",
+     "chart": {
+      "type": "stack",
+      "rows": [
+       [
+        "Compliance",
+        [
+         38,
+         34,
+         14,
+         7,
+         7
+        ]
+       ],
+       [
+        "Skills",
+        [
+         29,
+         31,
+         19,
+         10,
+         11
+        ]
+       ],
+       [
+        "Leadership",
+        [
+         22,
+         33,
+         21,
+         11,
+         13
+        ]
+       ],
+       [
+        "Onboarding",
+        [
+         51,
+         30,
+         11,
+         4,
+         4
+        ]
+       ]
+      ],
+      "legend": [
+       [
+        "A",
+        "accent"
+       ],
+       [
+        "B",
+        "ink"
+       ],
+       [
+        "C",
+        "pale"
+       ],
+       [
+        "D",
+        "warn"
+       ],
+       [
+        "F or withdrawn",
+        "crit"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Highest D, F or withdrawn, by course",
+     "sub": "Share of learners",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 160,
+      "rows": [
+       [
+        "Statistics refresher",
+        41,
+        "41%",
+        "crit"
+       ],
+       [
+        "Leadership Foundations",
+        26,
+        "26%",
+        "warn"
+       ],
+       [
+        "Excel for Analysts",
+        19,
+        "19%",
+        "ink"
+       ],
+       [
+        "Data protection basics",
+        12,
+        "12%",
+        "ink"
+       ]
+      ]
+     }
+    },
+    {
+     "title": "By category",
+     "sub": "Share of learners",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 120,
+      "rows": [
+       [
+        "Leadership",
+        24,
+        "24%",
+        "warn"
+       ],
+       [
+        "Skills",
+        21,
+        "21%",
+        "ink"
+       ],
+       [
+        "Compliance",
+        14,
+        "14%",
+        "ink"
+       ],
+       [
+        "Onboarding",
+        8,
+        "8%",
+        "accent"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Graded ",
+   "A ",
+   "B ",
+   "C ",
+   "D ",
+   "F ",
+   "Withdrawn ",
+   "Rate "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Statistics refresher</a>",
+    "Skills",
+    "96",
+    "8",
+    "17",
+    "22",
+    "14",
+    "18",
+    "7",
+    "41%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "186",
+    "30",
+    "64",
+    "43",
+    "22",
+    "17",
+    "9",
+    "26%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "412",
+    "120",
+    "140",
+    "74",
+    "38",
+    "28",
+    "12",
+    "19%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Data protection basics</a>",
+    "Compliance",
+    "2,310",
+    "910",
+    "780",
+    "340",
+    "140",
+    "90",
+    "50",
+    "12%"
+   ]
+  ],
+  "sortcol": 9
+ }
+}
