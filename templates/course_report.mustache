@@ -22,7 +22,7 @@
     Example context (json):
     {
         "courseid": 2, "tab": "problems", "checking": false, "checked": "Checked 1:30 AM today",
-        "recheckurl": "https://example.com/local/chronifycompliance/course.php?id=2", "sesskey": "abc",
+        "recheckurl": "https://example.com/local/chronifycompliance/course.php?id=2", "summaryurl": "https://example.com/local/chronifycompliance/course.php?id=2", "sesskey": "abc",
         "tabs": [{"key": "problems", "label": "Problems (1)", "url": "https://example.com/?tab=problems", "active": true}],
         "isproblems": true, "isignored": false, "isfixed": false, "islinks": false,
         "summary": {"critical": 1, "warning": 0, "info": 0, "total": 1, "lastaudit": "Today", "neveraudited": false},
@@ -34,7 +34,7 @@
 <div class="local-chronifycompliance-report" data-region="course-report" data-courseid="{{courseid}}">
     <header class="lcc-head">
         <div class="lcc-head-text">
-            <div class="lcc-kicker"><a href="{{completionurl}}">{{#str}}nav:completion, local_chronifycompliance{{/str}}</a> › {{kicker}}</div>
+            <div class="lcc-kicker"><a href="{{completionurl}}">{{#str}}nav:completion, local_chronifycompliance{{/str}}</a>{{#summaryurl}} › <a href="{{summaryurl}}">{{#str}}coursereport:title, local_chronifycompliance{{/str}}</a>{{/summaryurl}} › {{kicker}}</div>
             <h1 class="lcc-h1">{{headline}}</h1>
             <form method="post" action="{{recheckurl}}" class="lcc-head-note">
                 {{#checked}}{{checked}}{{/checked}}
