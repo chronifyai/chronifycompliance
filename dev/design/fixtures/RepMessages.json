@@ -1,0 +1,179 @@
+{
+ "board": "RepMessages",
+ "tag": "ENGAGEMENT",
+ "name": "Messages",
+ "headline": "People sent 12,480 messages in the last 30 days",
+ "description": "How much people message each other and their teachers. Counts only: this report never reads what a message says.",
+ "period": true,
+ "selects": [
+  {
+   "label": "Course or category",
+   "value": "All courses"
+  },
+  {
+   "label": "Between",
+   "value": "Everyone"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Messages sent",
+   "value": "12,480",
+   "sub": "&#9650; UP 6%",
+   "tone": "info"
+  },
+  {
+   "label": "People messaging",
+   "value": "1,920",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "To a teacher",
+   "value": "34%",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Unread after 7 days",
+   "value": "8%",
+   "sub": "OF MESSAGES",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": "3fr 2fr",
+   "cards": [
+    {
+     "title": "Messages per day",
+     "sub": "Private and group conversations",
+     "note": "",
+     "chart": {
+      "type": "line",
+      "values": [
+       380,
+       410,
+       420,
+       405,
+       160,
+       120,
+       430,
+       440,
+       460,
+       450,
+       470,
+       150,
+       130,
+       455,
+       480,
+       470,
+       500,
+       460,
+       170,
+       140,
+       490,
+       510,
+       520,
+       480,
+       470,
+       160,
+       150,
+       500,
+       520,
+       540
+      ],
+      "labels": [
+       "NOV 03",
+       "NOV 10",
+       "NOV 17",
+       "NOV 24",
+       "DEC 01"
+      ],
+      "height": 170
+     }
+    },
+    {
+     "title": "Who messages whom",
+     "sub": "Share of messages",
+     "note": "",
+     "chart": {
+      "type": "hbars",
+      "labelwidth": 150,
+      "rows": [
+       [
+        "Learner to learner",
+        46,
+        "46%",
+        "ink"
+       ],
+       [
+        "Learner to teacher",
+        34,
+        "34%",
+        "accent"
+       ],
+       [
+        "Teacher to learner",
+        14,
+        "14%",
+        "ink"
+       ],
+       [
+        "Group conversations",
+        6,
+        "6%",
+        "ink"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Course",
+   "Category",
+   "Messages ",
+   "People ",
+   "To a teacher ",
+   "Unread after 7 days "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Leadership Foundations</a>",
+    "Leadership",
+    "2,140",
+    "186",
+    "41%",
+    "12%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Excel for Analysts</a>",
+    "Skills",
+    "1,880",
+    "412",
+    "38%",
+    "6%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">New Starter Induction</a>",
+    "Onboarding",
+    "1,620",
+    "380",
+    "22%",
+    "4%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Safeguarding 2026</a>",
+    "Compliance",
+    "940",
+    "610",
+    "30%",
+    "9%"
+   ]
+  ],
+  "sortcol": 2
+ }
+}

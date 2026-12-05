@@ -1,0 +1,201 @@
+{
+ "id": "fixhelp",
+ "title": "Fix it for me",
+ "subs": [
+  [
+   "guided",
+   "Guided fix"
+  ],
+  [
+   "checkagain",
+   "Check again"
+  ],
+  [
+   "expert",
+   "Ask an expert"
+  ],
+  [
+   "teams",
+   "Two expert teams"
+  ]
+ ],
+ "blocks": [
+  {
+   "p": "Fix it for me is on every problem the plugin cannot fix by itself. It opens a panel with two choices: a guided fix you do yourself, or a request to an expert team: ChronifyAI Experts for completion, SCORM and content, Kanonik Experts for security, site checks and frameworks."
+  },
+  {
+   "figure": "fixhelp-choose",
+   "caption": "Fix it for me on a SCORM package that sends no status.",
+   "marks": [
+    [
+     15,
+     270
+    ],
+    [
+     15,
+     478
+    ]
+   ],
+   "legend": [
+    [
+     "Guided fix.",
+     "Free. The number of steps, a rough time and who does them."
+    ],
+    [
+     "Ask an expert.",
+     "The expert team for this problem replies within 24 hours."
+    ]
+   ]
+  },
+  {
+   "h3": "Guided fix",
+   "id": "guided"
+  },
+  {
+   "figure": "fixhelp-guided",
+   "caption": "Guided fix steps for a Storyline package.",
+   "marks": [
+    [
+     15,
+     140
+    ],
+    [
+     8,
+     195
+    ],
+    [
+     52,
+     358
+    ],
+    [
+     52,
+     508
+    ]
+   ],
+   "legend": [
+    [
+     "Progress.",
+     "Ticked steps are saved for you, so you can stop and come back. Copy these steps gives plain text to send to the course author or IT."
+    ],
+    [
+     "The current step.",
+     "Highlighted, with who does it: Admin, Course author or IT."
+    ],
+    [
+     "Done.",
+     "Tick a step when it is done."
+    ],
+    [
+     "Values to set.",
+     "The setting, its current value crossed out, and the value it needs."
+    ]
+   ]
+  },
+  {
+   "p": "SCORM package problems get steps for the authoring tool found in the package: Articulate Storyline, Rise 360, Adobe Captivate and iSpring Suite, and general steps for other tools. Cron gets the line to copy for the server. Every other check gets what to change and a button that opens the page to change it."
+  },
+  {
+   "h3": "Check again",
+   "id": "checkagain"
+  },
+  {
+   "p": "The last step. The plugin runs that one check again now and says Fixed, Still there (with the steps again), or that a new package is being analyzed (large packages take a few minutes)."
+  },
+  {
+   "h3": "Ask an expert",
+   "id": "expert",
+   "caption": "The email to the expert team, shown exactly as it will be sent."
+  },
+  {
+   "figure": "fixhelp-expert",
+   "caption": "The email to ChronifyAI Experts, shown exactly as it will be sent.",
+   "marks": [
+    [
+     15,
+     110
+    ],
+    [
+     15,
+     280
+    ],
+    [
+     15,
+     562
+    ],
+    [
+     15,
+     630
+    ]
+   ],
+   "legend": [
+    [
+     "What to fix.",
+     "This problem is ticked; other open problems of the course can be added."
+    ],
+    [
+     "Your details.",
+     "Name, reply address, when to reach you and a note."
+    ],
+    [
+     "Site address and Moodle™ version.",
+     "Optional. No learner names or data are ever included."
+    ],
+    [
+     "The email.",
+     "Exactly what your mail app will receive."
+    ]
+   ]
+  },
+  {
+   "p": "Open in my email starts the message in your own mail app, addressed to the team for the problem: ChronifyAI Experts at hello@chronifyai.com or Kanonik Experts at hello@kanonik.ai. You read it and press send. The plugin itself sends nothing. When you answer Yes, I sent it, the problem shows who was asked and the date, and stays open until a check shows it is fixed."
+  },
+  {
+   "h3": "Two expert teams",
+   "id": "teams"
+  },
+  {
+   "p": "The check decides the team, not the page that shows it. A security problem shown on the Overview still goes to Kanonik Experts. Both teams reply within 24 hours, and the guided fix is the same for every problem."
+  },
+  {
+   "dl": [
+    [
+     "ChronifyAI Experts",
+     "hello@chronifyai.com. Completion checks, SCORM packages and course content."
+    ],
+    [
+     "Kanonik Experts",
+     "hello@kanonik.ai. Security checks, site checks (cron, backups, performance, upgrades, logs) and framework gaps."
+    ]
+   ]
+  },
+  {
+   "p": "Fix all criticals is one button on each section's dashboard: Fix completion criticals on Completion writes to ChronifyAI Experts and Fix security criticals on Security and Compliance writes to Kanonik Experts, each with all of its team's critical problems ticked. A button shows only when its team has critical problems."
+  },
+  {
+   "p": "On the Frameworks view, a control that is not met or partly met has Ask an expert. The email to Kanonik Experts names the framework, the control and the problems behind it, so they can plan the whole control, including the parts outside Moodle™ such as policies and people."
+  },
+  {
+   "tip": [
+    "Which team helps",
+    "Every check, A to Z shows which team Ask an expert writes to for each check."
+   ]
+  },
+  {
+   "related": [
+    [
+     "scorm",
+     "SCORM analysis"
+    ],
+    [
+     "checks",
+     "Every check, A to Z"
+    ],
+    [
+     "troubleshooting",
+     "Troubleshooting and questions"
+    ]
+   ]
+  }
+ ],
+ "number": 5
+}

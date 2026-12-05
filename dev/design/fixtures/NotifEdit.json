@@ -1,0 +1,285 @@
+{
+ "template": "local_chronifycompliance/notifications_view",
+ "active": "notifications",
+ "kicker": "Notifications · All notifications",
+ "heading": "31 notifications, 9 on",
+ "tabs": [
+  {
+   "label": "Dashboard",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Notifications",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Sent log",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Coverage",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "filters": [
+  {
+   "label": "All 31",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "On 9",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Administrators 8",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Teachers 7",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Learners 9",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Managers 4",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Compliance 3",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "groups": [
+  {
+   "name": "Administrators",
+   "ontext": "4 of 8 on",
+   "rows": [
+    {
+     "id": "criticalsecurityprob",
+     "on": true,
+     "canswitch": true,
+     "name": "Critical security problem found",
+     "defaulton": true,
+     "learnernote": false,
+     "who": "Site administrators",
+     "when": "Right away",
+     "limit": "Once per problem",
+     "sent": "3",
+     "editurl": "#"
+    },
+    {
+     "id": "cronbackupsorschedul",
+     "on": true,
+     "canswitch": true,
+     "name": "Cron, backups or scheduled tasks failing",
+     "defaulton": true,
+     "learnernote": false,
+     "who": "Site administrators",
+     "when": "Right away",
+     "limit": "Once per problem",
+     "sent": "2",
+     "editurl": "#"
+    },
+    {
+     "id": "weeklycoursedigest",
+     "on": true,
+     "canswitch": true,
+     "name": "Weekly course digest",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Site administrators",
+     "when": "Monday 7:00 AM",
+     "limit": "Weekly",
+     "sent": "12",
+     "editurl": "#"
+    },
+    {
+     "id": "healthscoredropped",
+     "on": false,
+     "canswitch": true,
+     "name": "Health score dropped",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Site administrators",
+     "when": "After the nightly scan",
+     "limit": "Weekly",
+     "sent": "",
+     "editurl": "#"
+    }
+   ]
+  },
+  {
+   "name": "Teachers",
+   "ontext": "3 of 7 on",
+   "rows": [
+    {
+     "id": "gradingbacklog",
+     "on": true,
+     "canswitch": true,
+     "name": "Grading backlog",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Teachers of the course",
+     "when": "Daily 4:00 PM, work over 7 days",
+     "limit": "Once a week per course",
+     "sent": "41",
+     "editurl": "#"
+    },
+    {
+     "id": "unansweredforumquest",
+     "on": false,
+     "canswitch": true,
+     "name": "Unanswered forum questions",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Teachers of the course",
+     "when": "Questions over 3 days",
+     "limit": "Once per question",
+     "sent": "",
+     "editurl": "#"
+    },
+    {
+     "id": "coursestartssoonandi",
+     "on": true,
+     "canswitch": true,
+     "name": "Course starts soon and is not ready",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Teachers and course creators",
+     "when": "7 days before the start",
+     "limit": "Once",
+     "sent": "4",
+     "editurl": "#"
+    }
+   ]
+  },
+  {
+   "name": "Learners",
+   "ontext": "1 of 9 on",
+   "rows": [
+    {
+     "id": "requiredtrainingdues",
+     "on": true,
+     "canswitch": true,
+     "name": "Required training due soon",
+     "defaulton": false,
+     "learnernote": true,
+     "who": "Learners who must take it",
+     "when": "14 days, 7 days and the due date",
+     "limit": "3 per course",
+     "sent": "1,148",
+     "editurl": "#"
+    },
+    {
+     "id": "overduerequiredtrain",
+     "on": false,
+     "canswitch": true,
+     "name": "Overdue required training",
+     "defaulton": false,
+     "learnernote": true,
+     "who": "Learners who are overdue",
+     "when": "The day after, then weekly",
+     "limit": "4 reminders",
+     "sent": "",
+     "editurl": "#"
+    },
+    {
+     "id": "certificatelapsessoo",
+     "on": false,
+     "canswitch": true,
+     "name": "Certificate lapses soon",
+     "defaulton": false,
+     "learnernote": true,
+     "who": "Learners with a certificate",
+     "when": "30 days before",
+     "limit": "Once",
+     "sent": "",
+     "editurl": "#"
+    }
+   ]
+  },
+  {
+   "name": "Managers",
+   "ontext": "1 of 4 on",
+   "rows": [
+    {
+     "id": "teamsummaryoverduean",
+     "on": true,
+     "canswitch": true,
+     "name": "Team summary: overdue and due soon",
+     "defaulton": false,
+     "learnernote": false,
+     "who": "Manager role, by category",
+     "when": "Monday 7:00 AM",
+     "limit": "Weekly",
+     "sent": "18",
+     "editurl": "#"
+    }
+   ]
+  }
+ ],
+ "hasgroups": true,
+ "note": "Showing 15 of 31. Compliance notifications (data requests waiting, a framework control changed, a mapping to review) go to people you choose on Coverage.",
+ "actionurl": "#",
+ "sesskey": "x",
+ "drawer": {
+  "id": "duesoon",
+  "kicker": "Notifications · Learners",
+  "title": "Required training due soon",
+  "on": true,
+  "canswitch": true,
+  "learnernote": true,
+  "critical": false,
+  "who": "Learners who must take a required course and have not finished it",
+  "weekly": false,
+  "days": [],
+  "when": "14 days, 7 days and on the due date",
+  "scheduled": true,
+  "hours": [
+   {
+    "value": 8,
+    "label": "8:00 AM, site time zone",
+    "selected": true
+   }
+  ],
+  "whennow": "Right away",
+  "limits": [],
+  "limit": "3 per course per person",
+  "usescourses": true,
+  "courses": "Every required course",
+  "choosecourses": false,
+  "coursesurl": "#",
+  "courseoptions": [],
+  "weekends": true,
+  "showstop": true,
+  "stop": true,
+  "message": "Due soon, standard text",
+  "edittext": false,
+  "text": "",
+  "textopen": false,
+  "texturl": "#",
+  "placeholders": "first name, course, due date, progress, next activity",
+  "previewlabel": "Preview as Maria Lopez · Email",
+  "subject": "Fire safety refresher is due in 7 days",
+  "bodyhtml": "Hi Maria,<br>\n<br>\nFire safety refresher is due on 21 January and is required for your role. You are 35% through. It takes about 2.4 hours.<br>\n<br>\nContinue where you stopped: Module 3<br>\n<br>\nNorthfield Learning",
+  "chooseurl": "#",
+  "choosing": false,
+  "people": [],
+  "previewuser": 5,
+  "how": "Sent with Moodle™ notifications, so each learner chooses web, email or the app. Learners who turned off this notification are counted on Sent log as skipped.",
+  "cancelurl": "#"
+ }
+}

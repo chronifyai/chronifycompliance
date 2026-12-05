@@ -17,24 +17,36 @@
 {{!
     @template local_chronifycompliance/data_view
 
-    Data and refresh: datasets with their state and actions, Refresh all now, Pause all, refresh settings.
+    Data processing: datasets with their state and actions, Refresh all now, Pause all, refresh settings.
 
     Example context (json):
     {
-        "nav": "", "actionurl": "#", "sesskey": "abc", "canmanage": true, "paused": false,
+        "actionurl": "#", "sesskey": "abc", "canmanage": true, "paused": false,
         "next": "Next scheduled refresh: 1:00 AM tomorrow (refresh window 1-5).",
         "datasets": [{"id": "activity", "name": "Activity", "last": "2:14 AM today", "rows": "48,200", "runtime": "3 mins",
             "status": "ok", "statuslabel": "OK", "pillclass": "lcd-pill lcd-pill-ok", "hasprogress": false, "progress": 0,
             "error": "", "cancancel": false, "canrefresh": true}],
-        "settings": [{"text": "Refresh window: 1-5"}], "settingsurl": "#"
+        "settings": [{"text": "Refresh window: 1-5"}], "settingsurl": "#",
+        "headline": "5 of 6 datasets are current.", "kicker": "6 datasets", "nextin": "1:00 AM tomorrow",
+        "hours": [{"in": true, "label": "00", "now": false}], "nowlabel": "Now 17:30", "windowlabel": "Window 1-5"
     }
 }}
 <div class="local-chronifycompliance-data" data-region="data-view">
-    <h2 class="h3 mb-2">{{#str}}dashboard:title, local_chronifycompliance{{/str}}</h2>
-    {{{nav}}}
-
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}nav:data, local_chronifycompliance{{/str}} · {{kicker}}</div>
+            <h1 class="lcc-h1">{{headline}}</h1>
+        </div>
+        {{#canmanage}}
+            <form method="post" action="{{actionurl}}" class="lcc-head-actions">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                {{^paused}}<button type="submit" name="action" value="pause" class="btn btn-secondary">{{#str}}data:pause, local_chronifycompliance{{/str}}</button>{{/paused}}
+                <button type="submit" name="action" value="refreshall" class="btn btn-lime">{{#str}}data:refreshall, local_chronifycompliance{{/str}}</button>
+            </form>
+        {{/canmanage}}
+    </header>
     {{#paused}}
-        <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between" data-region="data-paused">
+        <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between m-0" data-region="data-paused">
             <span>{{#str}}data:paused, local_chronifycompliance{{/str}}</span>
             {{#canmanage}}
                 <form method="post" action="{{actionurl}}" class="mb-0">
@@ -44,20 +56,24 @@
             {{/canmanage}}
         </div>
     {{/paused}}
-
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
-        <p class="small text-muted mb-1">{{next}}</p>
-        {{#canmanage}}
-            <form method="post" action="{{actionurl}}" class="mb-1">
-                <input type="hidden" name="sesskey" value="{{sesskey}}">
-                <button type="submit" name="action" value="refreshall" class="btn btn-primary btn-sm me-1">{{#str}}data:refreshall, local_chronifycompliance{{/str}}</button>
-                {{^paused}}<button type="submit" name="action" value="pause" class="btn btn-outline-secondary btn-sm">{{#str}}data:pause, local_chronifycompliance{{/str}}</button>{{/paused}}
-            </form>
-        {{/canmanage}}
+    <div class="lcc-summary">
+        {{#nextin}}
+            <div class="lcc-next">
+                <span class="lcc-kicker mb-0">{{#str}}data:nextrefresh, local_chronifycompliance{{/str}}</span>
+                <span class="lcc-next-value">{{nextin}}</span>
+            </div>
+        {{/nextin}}
+        <div class="lcc-day" role="img" aria-label="{{next}}">
+            <span class="lcc-day-label lcc-mono lcc-day-window" aria-hidden="true">{{windowlabel}}</span>
+            <span class="lcc-day-hours" aria-hidden="true">
+                {{#hours}}<i class="{{#in}}is-in{{/in}}{{#now}} is-now{{/now}}"></i>{{/hours}}
+            </span>
+            <span class="lcc-day-axis lcc-mono" aria-hidden="true">{{#hours}}<span{{#now}} class="is-now"{{/now}}>{{label}}{{#now}}<b>{{nowlabel}}</b>{{/now}}</span>{{/hours}}</span>
+        </div>
     </div>
-
+    <div class="lcc-body">
     <div class="table-responsive mb-3">
-        <table class="table table-sm align-middle" data-region="datasets">
+        <table class="table align-middle" data-region="datasets">
             <caption class="lcd-visually-hidden">{{#str}}data:datasets, local_chronifycompliance{{/str}}</caption>
             <thead>
                 <tr>
@@ -72,7 +88,7 @@
             <tbody>
                 {{#datasets}}
                     <tr data-dataset="{{id}}" data-status="{{status}}">
-                        <th scope="row" class="small">{{name}}</th>
+                        <th scope="row">{{name}}</th>
                         <td class="small">{{last}}</td>
                         <td class="small">{{rows}}</td>
                         <td class="small">{{runtime}}</td>
@@ -91,8 +107,8 @@
                                 <form method="post" action="{{actionurl}}" class="mb-0">
                                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                                     <input type="hidden" name="dataset" value="{{id}}">
-                                    {{#canrefresh}}<button type="submit" name="action" value="refresh" class="btn btn-link btn-sm p-0">{{#str}}data:refresh, local_chronifycompliance{{/str}}</button>{{/canrefresh}}
-                                    {{#cancancel}}<button type="submit" name="action" value="cancel" class="btn btn-link btn-sm p-0">{{#str}}cancel, core{{/str}}</button>{{/cancancel}}
+                                    {{#canrefresh}}<button type="submit" name="action" value="refresh" class="btn btn-secondary btn-sm">{{#str}}data:refresh, local_chronifycompliance{{/str}}</button>{{/canrefresh}}
+                                    {{#cancancel}}<button type="submit" name="action" value="cancel" class="btn btn-secondary btn-sm">{{#str}}cancel, core{{/str}}</button>{{/cancancel}}
                                 </form>
                             {{/canmanage}}
                         </td>
@@ -110,5 +126,6 @@
             </ul>
             <a class="small" href="{{settingsurl}}">{{#str}}data:editsettings, local_chronifycompliance{{/str}}</a>
         </div>
+    </div>
     </div>
 </div>
