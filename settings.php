@@ -397,6 +397,19 @@ if ($hassiteconfig) {
             new lang_string('settings:notifyteachers_desc', $component),
             0
         ));
+        $managerfields = ['' => new lang_string('settings:managerfield_none', $component)];
+        if (!during_initial_install()) {
+            foreach ($DB->get_records('user_info_field', ['datatype' => 'text'], 'sortorder', 'shortname, name') as $field) {
+                $managerfields[$field->shortname] = format_string($field->name);
+            }
+        }
+        $settings->add(new admin_setting_configselect(
+            "{$component}/" . \local_chronifycompliance\course\message::MANAGER_SETTING,
+            new lang_string('settings:managerfield', $component),
+            new lang_string('settings:managerfield_desc', $component),
+            '',
+            $managerfields
+        ));
         $settings->add(new admin_setting_configcheckbox(
             "{$component}/invitations",
             new lang_string('settings:invitations', $component),
@@ -435,6 +448,40 @@ if ($hassiteconfig) {
         }
     }
     $ADMIN->add('local_chronifycompliance_category', $riskpage);
+
+    // Time tracking.
+    $timepage = new admin_settingpage('local_chronifycompliance_timetracking', new lang_string('settings:time', $component));
+    if ($ADMIN->fulltree) {
+        $timepage->add(new admin_setting_heading(
+            "{$component}/timeheading",
+            '',
+            new lang_string('settings:time_desc', $component)
+        ));
+        $timepage->add(new admin_setting_configcheckbox(
+            "{$component}/timetracking",
+            new lang_string('settings:timetracking', $component),
+            new lang_string('settings:timetracking_desc', $component),
+            1
+        ));
+        $timepage->add(new admin_setting_configcheckbox(
+            "{$component}/timetrackingadmins",
+            new lang_string('settings:timetrackingadmins', $component),
+            new lang_string('settings:timetrackingadmins_desc', $component),
+            0
+        ));
+        $choices = [];
+        foreach (\local_chronifycompliance\local\timetrack::RETENTION_CHOICES as $days) {
+            $choices[$days] = new lang_string('settings:timeretention:years', $component, $days / 365);
+        }
+        $timepage->add(new admin_setting_configselect(
+            "{$component}/timeretention",
+            new lang_string('settings:timeretention', $component),
+            new lang_string('settings:timeretention_desc', $component),
+            \local_chronifycompliance\local\timetrack::DEFAULT_RETENTION,
+            $choices
+        ));
+    }
+    $ADMIN->add('local_chronifycompliance_category', $timepage);
 
     // Per-check settings.
     $checkspage = new admin_settingpage('local_chronifycompliance_checks', new lang_string('settings:checks', $component));

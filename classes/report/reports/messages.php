@@ -258,7 +258,7 @@ class messages extends designed_report {
                 'kind' => self::KINDS[self::extra($filters, 'between')] ?? 0],
             'columns' => [
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid'],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid'],
                     'format' => fn($v) => self::course_text($v)],
                 ['name' => 'category', 'title' => $title('category'), 'type' => self::TEXT, 'field' => 'lcck.name',
                     'format' => fn($v) => self::course_text($v)],

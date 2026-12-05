@@ -1,0 +1,132 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/design_card
+
+    One card of a design board: a title, a sub line, one of the board's charts (horizontal bars, columns, a line,
+    stacked bars, ranges, steps or a calendar of days) and a note. Used by designed reports and the learner report.
+
+    Example context (json):
+    {
+        "title": "Waiting, by age", "sub": "By days", "note": "",
+        "chart": {"hbars": {"labelwidth": 120, "rows": [{"label": "0 to 2 days", "width": 100, "display": "104",
+            "tone": "accent"} ] } }
+    }
+}}
+<section class="lcc-dcard" data-region="report-card">
+    <div>
+        <h2 class="lcc-dcard-title">{{title}}</h2>
+        <div class="lcc-dcard-sub">{{sub}}</div>
+    </div>
+    {{#chart.hbars}}
+        <div class="lcc-dhbars">
+            {{#rows}}
+                <div class="lcc-dhbar" style="grid-template-columns: {{labelwidth}}px minmax(0, 1fr) 64px;">
+                    <span class="lcc-dhbar-label">{{label}}</span>
+                    <span class="lcc-dtrack"><i class="lcc-dfill-{{tone}}" style="width: {{width}}%;"></i></span>
+                    <span class="lcc-dmono lcc-dval">{{display}}</span>
+                </div>
+            {{/rows}}
+        </div>
+    {{/chart.hbars}}
+    {{#chart.columns}}
+        <div>
+            <div class="lcc-dcols" style="height: {{height}}px;">
+                {{#cols}}
+                    <div class="lcc-dcol"><span class="lcc-dmono">{{display}}</span><i class="lcc-dfill-{{tone}}" style="height: {{bar}}px;"></i></div>
+                {{/cols}}
+                {{#marker}}<div class="lcc-dmarker" style="left: {{left}}%;"><span class="lcc-dmono">{{text}}</span></div>{{/marker}}
+            </div>
+            <div class="lcc-dcol-labels">{{#cols}}<span class="lcc-dmono">{{label}}</span>{{/cols}}</div>
+        </div>
+    {{/chart.columns}}
+    {{#chart.line}}
+        <div>
+            <div class="lcc-dline" style="height: {{height}}px;">
+                <svg viewBox="0 0 {{width}} {{height}}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    {{#grid}}<line x1="0" x2="{{width}}" y1="{{y}}" y2="{{y}}" class="lcc-dline-grid" vector-effect="non-scaling-stroke"></line>{{/grid}}
+                    <polygon points="{{area}}" class="lcc-dline-area"></polygon>
+                    <polyline points="{{points}}" class="lcc-dline-path" vector-effect="non-scaling-stroke"></polyline>
+                </svg>
+                <span class="lcc-dline-dot" style="top: {{lasttop}}px;"></span>
+            </div>
+            <div class="lcc-dline-labels lcc-dmono">{{#labels}}<span>{{label}}</span>{{/labels}}</div>
+        </div>
+    {{/chart.line}}
+    {{#chart.stack}}
+        <div class="lcc-dstack">
+            {{#rows}}
+                <div class="lcc-dstack-row">
+                    <span class="lcc-dstack-label">{{label}}</span>
+                    <span class="lcc-dstack-bar">{{#segments}}<i class="lcc-dfill-{{tone}}" title="{{name}}" style="width: {{width}}%;"></i>{{/segments}}</span>
+                    <span class="lcc-dmono lcc-dval">{{share}}</span>
+                </div>
+            {{/rows}}
+            <div class="lcc-dlegend">{{#legend}}<span><i class="lcc-dfill-{{tone}}"></i>{{name}}</span>{{/legend}}</div>
+        </div>
+    {{/chart.stack}}
+    {{#chart.ranges}}
+        <div class="lcc-dranges">
+            {{#rows}}
+                <div class="lcc-drange-row">
+                    <span class="lcc-drange-label">{{label}}</span>
+                    <span class="lcc-drange-track">
+                        <i class="lcc-drange-bar" style="left: {{left}}%; width: {{width}}%;"></i>
+                        <i class="lcc-drange-median{{#late}} is-late{{/late}}" style="left: {{median}}%;"></i>
+                        {{#expected}}<i class="lcc-drange-expected" style="left: {{expected}}%;"></i>{{/expected}}
+                    </span>
+                    <span class="lcc-dmono lcc-dval">{{display}}</span>
+                </div>
+            {{/rows}}
+            <div class="lcc-drange-row lcc-drange-axisrow"><span></span><div class="lcc-drange-axis lcc-dmono">{{#ticks}}<span>{{label}}</span>{{/ticks}}</div><span></span></div>
+            <div class="lcc-dlegend">
+                {{#legend}}
+                    <span><i class="lcc-dfill-pale lcc-dlegend-range"></i> {{range}}</span>
+                    <span><i class="lcc-dlegend-median"></i> {{median}}</span>
+                    <span><i class="lcc-dlegend-expected"></i> {{expected}}</span>
+                {{/legend}}
+            </div>
+        </div>
+    {{/chart.ranges}}
+    {{#chart.steps}}
+        <div class="lcc-dsteps">
+            {{#rows}}
+                <div class="lcc-dstep">
+                    <span class="lcc-dmono lcc-dstep-index">{{index}}</span>
+                    <span class="lcc-dstep-label{{#big}} is-big{{/big}}">{{label}}</span>
+                    <span class="lcc-dtrack lcc-dtrack-tall"><i class="lcc-dfill-{{tone}}" style="width: {{width}}%;"></i></span>
+                    <span class="lcc-dmono lcc-dval">{{display}}</span>
+                    <span class="lcc-dmono lcc-dstep-delta{{#big}} lcc-dtone-crit{{/big}}">{{delta}}</span>
+                </div>
+            {{/rows}}
+        </div>
+    {{/chart.steps}}
+    {{#chart.calendar}}
+        <div class="lcc-dcal">
+            <div class="lcc-dcal-days lcc-dmono">{{#daylabels}}<span>{{.}}</span>{{/daylabels}}</div>
+            <div class="lcc-dcal-weeks">{{#weeks}}<div>{{#days}}<i class="lcc-dcal-l{{level}}" title="{{title}}"></i>{{/days}}</div>{{/weeks}}</div>
+        </div>
+        <div class="lcc-dcal-months lcc-dmono">{{#months}}<span>{{.}}</span>{{/months}}</div>
+        <div class="lcc-dcal-legend">{{less}} <i class="lcc-dcal-l0"></i><i class="lcc-dcal-l1"></i><i class="lcc-dcal-l2"></i><i class="lcc-dcal-l3"></i><i class="lcc-dcal-l4"></i> {{more}}</div>
+    {{/chart.calendar}}
+    {{#chart.nums}}
+        <div class="lcc-dnums" style="grid-template-columns: repeat({{count}}, minmax(0, 1fr));">
+            {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#suffix}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{suffix}}</span>{{/suffix}}</div>{{/numbers}}
+        </div>
+    {{/chart.nums}}
+    {{#note}}<div class="lcc-dcard-note">{{note}}</div>{{/note}}
+</section>
