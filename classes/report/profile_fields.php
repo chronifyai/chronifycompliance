@@ -52,6 +52,8 @@ final class profile_fields {
             $fields[$name] = ['key' => $name, 'label' => get_string($name), 'group' => self::STANDARD,
                 'choices' => $name === 'country' ? get_string_manager()->get_list_of_countries() : null];
         }
+        // Pages and the report table's AJAX paging both call this, so the context is given rather than taken from $PAGE.
+        $options = ['context' => \context_system::instance()];
         $custom = $DB->get_records('user_info_field', null, 'sortorder, id', 'id, shortname, name, datatype, param1');
         foreach ($custom as $f) {
             $key = people::CUSTOM_PREFIX . $f->shortname;
@@ -61,13 +63,14 @@ final class profile_fields {
                 foreach (preg_split('/\R/', (string) $f->param1) as $choice) {
                     $choice = trim($choice);
                     if ($choice !== '') {
-                        $choices[$choice] = format_string($choice);
+                        $choices[$choice] = format_string($choice, true, $options);
                     }
                 }
             } else if ($f->datatype === 'checkbox') {
                 $choices = ['1' => get_string('yes'), '0' => get_string('no')];
             }
-            $fields[$key] = ['key' => $key, 'label' => format_string($f->name), 'group' => self::CUSTOM, 'choices' => $choices];
+            $fields[$key] = ['key' => $key, 'label' => format_string($f->name, true, $options), 'group' => self::CUSTOM,
+                'choices' => $choices];
         }
         self::$fields = $fields;
         return $fields;

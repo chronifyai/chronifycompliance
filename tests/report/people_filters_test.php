@@ -67,6 +67,12 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame(['DE' => 'Germany'], profile_fields::get_values('country', 7), 'Countries people have, by name');
         $this->assertSame([], profile_fields::get_values('nosuchfield', 7));
         $this->assertSame('France', profile_fields::label_value('country', 'FR'));
+
+        // The report table pages through AJAX, where $PAGE has no context yet.
+        global $PAGE;
+        $PAGE = new \moodle_page();
+        profile_fields::reset();
+        $this->assertSame('Chapter', profile_fields::get_fields()['profile_field_chapter']['label']);
     }
 
     /**
@@ -227,7 +233,7 @@ final class people_filters_test extends \advanced_testcase {
         $this->assertSame('1 of 1 enrolments are at high risk', $report->get_headline($paris));
         $table = $report->get_table($paris);
         $this->assertSame(
-            ['person', 'pf0', 'course', 'progress', 'risk', 'enrolled', 'completed'],
+            ['person', 'pf0', 'course', 'progress', 'risk', 'time', 'enrolled', 'completed'],
             array_column($table['columns'], 'name')
         );
         $this->assertNull($report->get_headline(filters::from_array(['search' => 'nobody'])));

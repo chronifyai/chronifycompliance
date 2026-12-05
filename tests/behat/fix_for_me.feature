@@ -1,8 +1,8 @@
 @local @local_chronifycompliance @javascript
-Feature: Fix it for me and Fix all criticals show where the expert service will be, and send nothing yet
-  In order to know that expert help is coming
+Feature: Fix all criticals asks the experts about every critical problem
+  In order to get help with all critical problems at once
   As an administrator
-  I need the buttons in their places, reachable with the keyboard, saying they are not available yet
+  I need an email to the experts that lists them, which I read and send myself
 
   Background:
     Given the following config values are set as admin:
@@ -10,11 +10,16 @@ Feature: Fix it for me and Fix all criticals show where the expert service will 
       | enabled_coresecurity | 0     | local_chronifycompliance |
     And the Chronify.Compliance demo site problem "exposedfiles" exists
 
-  Scenario: Fix all criticals says it is coming and stays on the page
-    Given I log in as "admin"
-    When I visit "/local/chronifycompliance/index.php"
-    Then "Fix all criticals" "button" should exist in the "[data-region='score']" "css_element"
-    And the "aria-disabled" attribute of "Fix all criticals" "button" should contain "true"
-    When I click on "Fix all criticals" "button"
-    Then I should see "Coming soon: Sebale experts will apply these fixes for you." in the "[data-region='score']" "css_element"
-    And I should see "Do these first" in the "[data-region='top-actions']" "css_element"
+  Scenario: Fix all criticals is one button on each section's dashboard, for its expert team
+    Given the Chronify.Compliance demo course "nocriteria" exists
+    And I log in as "admin"
+    When I visit "/local/chronifycompliance/completion.php"
+    Then "button[data-team='chronify']" "css_element" should exist in the "[data-region='score']" "css_element"
+    And "button[data-team='kanonik']" "css_element" should not exist
+    When I visit "/local/chronifycompliance/security.php"
+    Then I should see "security critical" in the "[data-region='score']" "css_element"
+    When I click on "button[data-team='kanonik']" "css_element"
+    Then I should see "Ask Kanonik Experts to fix the critical problems" in the ".lcc-drawer" "css_element"
+    And the field with xpath "//div[contains(@class,'lcc-drawer')]//input[@data-fh-problem]" matches value "1"
+    And I should see "hello@kanonik.ai" in the ".lcc-drawer" "css_element"
+    And I should see "critical security problems" in the ".lcc-drawer" "css_element"
