@@ -57,6 +57,16 @@ class adminmfa extends security_check implements guided_fix {
     }
 
     /**
+     * When every administrator signs in through a provider, the second factor is that provider's: frameworks need
+     * its evidence, not Moodle's.
+     *
+     * @return string[]
+     */
+    public function get_external_messages(): array {
+        return ['check:adminmfa:messagesso'];
+    }
+
+    /**
      * Run the check.
      *
      * @param audit_context $context
@@ -64,9 +74,27 @@ class adminmfa extends security_check implements guided_fix {
      */
     public function run(audit_context $context): array {
         global $DB;
-        $admins = array_keys(get_admins());
         $url = new \moodle_url('/admin/category.php', ['category' => 'toolmfafolder']);
-        if (!\core_component::get_component_directory('tool_mfa') || !get_config('tool_mfa', 'enabled')) {
+        $all = get_admins();
+        $mfa = \core_component::get_component_directory('tool_mfa') && get_config('tool_mfa', 'enabled');
+        // Administrators who sign in through a provider are protected there; with Moodle's MFA on, the "Authentication
+        // type" factor can also let named sign in methods through.
+        $external = self::sso_auths();
+        if ($mfa && get_config('factor_auth', 'enabled') && (string) get_config('factor_auth', 'goodauth') !== '') {
+            $external = array_merge($external, explode(',', (string) get_config('factor_auth', 'goodauth')));
+        }
+        $sso = array_filter($all, fn($admin) => in_array($admin->auth, $external, true));
+        $admins = array_keys(array_diff_key($all, $sso));
+        if (!$admins) {
+            return $sso ? [$this->security_finding(
+                'check:adminmfa:messagesso',
+                ['count' => count($sso), 'auth' => self::auth_names(array_column($sso, 'auth'))],
+                $url,
+                ['case' => 'sso'],
+                self::SEVERITY_INFO
+            )] : [];
+        }
+        if (!$mfa) {
             return [$this->security_finding('check:adminmfa:messageoff', ['count' => count($admins)], $url)];
         }
         // The email factor needs no set up: every administrator with an email address has it.

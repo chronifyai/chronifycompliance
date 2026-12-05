@@ -13,6 +13,9 @@ Feature: Administrators read ready reports from the plugin's own data
   Scenario: Before the first load the report says so
     Given I log in as "admin"
     When I visit "/local/chronifycompliance/reports.php"
+    Then I should see "Answers about your learners, courses and site" in the ".lcc-head" "css_element"
+    And I should see "The numbers on the tiles appear after the next data refresh."
+    When I click on "Active users" "link" in the "[data-region='reports-catalog']" "css_element"
     Then I should see "Active users" in the "[data-region='report-picker']" "css_element"
     And I should see "First load in progress."
 
@@ -36,8 +39,9 @@ Feature: Administrators read ready reports from the plugin's own data
       | Course 1 | C1        | 1                |
     And I log in as "admin"
     And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
+    And I run the scheduled task "\local_chronifycompliance\task\report_summaries"
     When I visit "/local/chronifycompliance/reports.php"
-    And I click on "<report>" "link" in the "[data-region='report-list']" "css_element"
+    And I click on "<report>" "link" in the "[data-region='reports-catalog']" "css_element"
     Then I should see "<report>" in the ".lcc-head" "css_element"
     And I should see "<headline>" in the "[data-region='report-headlines']" "css_element"
     And "<detail>" "css_element" should exist
@@ -45,6 +49,8 @@ Feature: Administrators read ready reports from the plugin's own data
     Examples:
       | report           | headline                         | detail                                           |
       | Active users     | Active in the last 30 days       | [data-region='report-extras']                    |
+      | Course progress  | High risk                        | [data-region='report-table'] .reportbuilder-report |
+      | User access      | Never logged in                  | [data-region='report-table'] .reportbuilder-report |
       | Course activity  | Courses used                     | [data-region='report-table'] .reportbuilder-report |
       | Completion rates | Completions recorded             | [data-region='report-table'] .reportbuilder-report |
       | Inactive courses | Inactive but visible             | [data-region='report-table'] .reportbuilder-report |
@@ -54,3 +60,21 @@ Feature: Administrators read ready reports from the plugin's own data
       | SCORM overview   | Learners who failed              | [data-region='report-table'] .reportbuilder-report |
       | Logins           | Most logins in a day             | [data-region='report-table'] .reportbuilder-report |
       | Site load        | Task failures                    | [data-region='report-table'] .reportbuilder-report |
+
+  Scenario: Pin a report, open it from Recently opened and sort the catalog
+    Given I log in as "admin"
+    And I run the scheduled task "\local_chronifycompliance\task\refresh_datasets"
+    And I run the scheduled task "\local_chronifycompliance\task\report_summaries"
+    When I visit "/local/chronifycompliance/reports.php"
+    Then I should see "Course progress" in the "[data-region='catalog-pinned']" "css_element"
+    And I should see "User access" in the "[data-region='catalog-pinned']" "css_element"
+    And I should not see "Storage" in the "[data-region='catalog-pinned']" "css_element"
+    When I click on "Pin Storage to the top of Reports" "button"
+    Then I should see "Storage" in the "[data-region='catalog-pinned']" "css_element"
+    When I click on "Storage" "link" in the "[data-region='catalog-pinned']" "css_element"
+    Then I should see "Size of all files" in the "[data-region='report-headlines']" "css_element"
+    When I click on "Reports" "link" in the ".lcc-breadcrumb" "css_element"
+    Then I should see "Storage" in the ".lcc-catalog-recent" "css_element"
+    When I click on "A to Z" "link" in the "[data-region='catalog-sort']" "css_element"
+    Then I should see "A to Z" in the "[data-region='catalog-sort'] [aria-current]" "css_element"
+    And I should see "Accessibility" in the "[data-region='catalog-grid'] [data-region='catalog-tile']:first-child" "css_element"

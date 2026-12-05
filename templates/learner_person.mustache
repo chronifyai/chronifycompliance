@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/learner_person
+
+    Learner report: the person's header, the tabs with the learner search, and the open tab.
+
+    Example context (json):
+    {
+        "searchaction": "#", "search": "", "matches": [], "hasmatches": false, "searched": false, "catalogurl": "#",
+        "person": {"id": 5, "name": "Maria Lopez", "headline": "Maria Lopez has completed 2 of 4 courses.",
+            "email": "maria@example.com", "suspended": false, "lastaccess": "Last access today, 9:12 AM",
+            "created": "Account created 4 March 2025", "fields": [{"label": "Department", "value": "Care services"}],
+            "dataage": "", "tabs": [{"label": "Summary", "url": "#", "active": true, "count": null}],
+            "summarytext": "Maria Lopez has completed 2 of 4 courses.", "exporturl": "#", "summary": null}
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-lr" data-region="learner-report">
+    {{#person}}
+        <header class="lcc-dhead lcc-lr-head">
+            <div class="lcc-dhead-text lcc-lr-headtext">
+                <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{#str}}learnerreport:title, local_chronifycompliance{{/str}} &rsaquo; {{name}}</nav>
+                <h1 class="lcc-dh1">{{headline}}</h1>
+                <div class="lcc-lr-who">
+                    <span>{{email}}</span>
+                    <span>{{#suspended}}<span class="lcc-lr-status" data-status="suspended">{{#str}}learnerreport:suspended, local_chronifycompliance{{/str}}</span>{{/suspended}}{{^suspended}}<span class="lcc-lr-status" data-status="active">{{#str}}learnerreport:active, local_chronifycompliance{{/str}}</span>{{/suspended}}</span>
+                    <span>{{lastaccess}}</span><span>{{created}}</span>
+                </div>
+                {{#fields.0}}<div class="lcc-lr-chips">{{#fields}}<span class="lcc-lr-chip"><span>{{label}}</span><b>{{value}}</b></span>{{/fields}}</div>{{/fields.0}}
+                <div class="lcc-lr-age">{{{dataage}}}</div>
+            </div>
+            <div class="lcc-dhead-actions">
+                <button type="button" class="lcc-dbtn lcc-dbtn-lime" data-action="copytoclipboard" data-clipboard-target="#lcc-lr-summarytext"
+                    data-clipboard-success-message="{{#str}}learner:copied, local_chronifycompliance{{/str}}">{{#str}}learnerreport:copysummary, local_chronifycompliance{{/str}}</button>
+                <a class="lcc-dbtn lcc-dbtn-strong" href="{{exporturl}}" data-region="learner-export">{{#str}}reports:export, local_chronifycompliance{{/str}} &#9662;</a>
+                <textarea id="lcc-lr-summarytext" class="sr-only" readonly tabindex="-1" aria-hidden="true">{{summarytext}}</textarea>
+            </div>
+        </header>
+        <div class="lcc-lr-tabbar">
+            <div class="lcc-lr-tabs" role="tablist" aria-label="{{#str}}learnerreport:title, local_chronifycompliance{{/str}}">
+                {{#tabs}}<a role="tab" href="{{url}}" aria-selected="{{#active}}true{{/active}}{{^active}}false{{/active}}"{{#active}} class="is-active"{{/active}}>{{label}}{{#count}} <span class="lcc-lr-tabcount">{{count}}</span>{{/count}}</a>{{/tabs}}
+            </div>
+            <form class="lcc-lr-find" method="get" action="{{searchaction}}" role="search">
+                <label for="lcc-lr-q">{{#str}}learnerreport:learner, local_chronifycompliance{{/str}}</label>
+                <input type="search" id="lcc-lr-q" name="q" value="{{name}}">
+            </form>
+        </div>
+        <section class="lcc-dbody lcc-lr-body" data-region="learner-tab">
+            {{#summary}}{{> local_chronifycompliance/learner_person_summary }}{{/summary}}
+            {{#training}}{{> local_chronifycompliance/learner_person_training }}{{/training}}
+            {{#time}}{{> local_chronifycompliance/learner_person_time }}{{/time}}
+            {{#assessment}}{{> local_chronifycompliance/learner_person_assessment }}{{/assessment}}
+            {{#engagement}}{{> local_chronifycompliance/learner_person_engagement }}{{/engagement}}
+            {{#timeline}}{{> local_chronifycompliance/learner_person_timeline }}{{/timeline}}
+            {{#export}}{{> local_chronifycompliance/learner_person_export }}{{/export}}
+        </section>
+    {{/person}}
+    {{^person}}
+        <header class="lcc-dhead">
+            <div class="lcc-dhead-text">
+                <nav class="lcc-dcrumb lcc-breadcrumb" aria-label="{{#str}}breadcrumb, access{{/str}}"><a href="{{catalogurl}}">{{#str}}nav:reports, local_chronifycompliance{{/str}}</a> &rsaquo; {{#str}}learnerreport:title, local_chronifycompliance{{/str}}</nav>
+                <h1 class="lcc-dh1">{{#str}}learnerreport:find, local_chronifycompliance{{/str}}</h1>
+            </div>
+        </header>
+        <section class="lcc-dbody">
+            <form class="lcc-lr-findbox" method="get" action="{{searchaction}}" role="search">
+                <label for="lcc-lr-q">{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}</label>
+                <div class="d-flex"><input type="search" id="lcc-lr-q" name="q" value="{{search}}"><button type="submit" class="lcc-dbtn">{{#str}}search{{/str}}</button></div>
+            </form>
+            {{#hasmatches}}
+                <div class="lcc-dtable"><table><tbody>{{#matches}}<tr><td><a href="{{url}}"><b>{{name}}</b></a></td><td>{{email}}</td></tr>{{/matches}}</tbody></table></div>
+            {{/hasmatches}}
+            {{#searched}}{{^hasmatches}}<p>{{#str}}learner:nomatches, local_chronifycompliance{{/str}}</p>{{/hasmatches}}{{/searched}}
+        </section>
+    {{/person}}
+</div>
+{{#js}}
+    require(['core/copy_to_clipboard']);
+{{/js}}

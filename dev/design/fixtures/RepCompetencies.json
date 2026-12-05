@@ -1,0 +1,197 @@
+{
+ "board": "RepCompetencies",
+ "tag": "LEARNERS",
+ "name": "Competencies",
+ "headline": "62% of competency ratings are proficient",
+ "description": "Proficient, in progress or not started, by person and by framework.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Framework",
+   "value": "All frameworks"
+  },
+  {
+   "label": "Learning plan",
+   "value": "All plans"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Frameworks",
+   "value": "3",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Competencies",
+   "value": "148",
+   "sub": "",
+   "tone": "info"
+  },
+  {
+   "label": "Proficient",
+   "value": "62%",
+   "sub": "&#9650; UP 4 POINTS",
+   "tone": "ok"
+  },
+  {
+   "label": "Not started",
+   "value": "21%",
+   "sub": "OF ASSIGNED RATINGS",
+   "tone": "warn"
+  }
+ ],
+ "cardrows": [
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "By framework",
+     "sub": "Ratings of the people each framework is assigned to",
+     "note": "",
+     "chart": {
+      "type": "stack",
+      "rows": [
+       [
+        "Care certificate",
+        [
+         72,
+         18,
+         10
+        ]
+       ],
+       [
+        "Leadership",
+        [
+         48,
+         30,
+         22
+        ]
+       ],
+       [
+        "Digital skills",
+        [
+         55,
+         15,
+         30
+        ]
+       ]
+      ],
+      "legend": [
+       [
+        "Proficient",
+        "ink"
+       ],
+       [
+        "In progress",
+        "accent"
+       ],
+       [
+        "Not started",
+        "pale"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ratio": null,
+   "cards": [
+    {
+     "title": "Competencies with the fewest proficient",
+     "sub": "Lowest share of proficient ratings",
+     "note": "",
+     "chart": {
+      "type": "stack",
+      "rows": [
+       [
+        "Lead a difficult conversation",
+        [
+         21,
+         39,
+         40
+        ]
+       ],
+       [
+        "Analyse data with formulas",
+        [
+         33,
+         22,
+         45
+        ]
+       ],
+       [
+        "Report a safeguarding concern",
+        [
+         58,
+         30,
+         12
+        ]
+       ]
+      ],
+      "legend": [
+       [
+        "Proficient",
+        "ink"
+       ],
+       [
+        "In progress",
+        "accent"
+       ],
+       [
+        "Not started",
+        "pale"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "table": {
+  "cols": [
+   "Competency",
+   "Framework",
+   "People ",
+   "Proficient ",
+   "In progress ",
+   "Not started "
+  ],
+  "rows": [
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Lead a difficult conversation</a>",
+    "Leadership",
+    "186",
+    "21%",
+    "39%",
+    "40%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Analyse data with formulas</a>",
+    "Digital skills",
+    "412",
+    "33%",
+    "22%",
+    "45%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Report a safeguarding concern</a>",
+    "Care certificate",
+    "1,204",
+    "58%",
+    "30%",
+    "12%"
+   ],
+   [
+    "<a href=\"#\" style=\"color:#0D1117\">Handle food safely</a>",
+    "Care certificate",
+    "960",
+    "81%",
+    "12%",
+    "7%"
+   ]
+  ],
+  "sortcol": 3
+ }
+}

@@ -93,4 +93,25 @@ final class risk_score_test extends \advanced_testcase {
         set_config('risk_band_high', 80, 'local_chronifycompliance');
         $this->assertSame(risk_score::MEDIUM, (new risk_score())->band(75), 'Stored settings are used');
     }
+
+    /**
+     * The settings page lists every setting with the recommended default.
+     */
+    public function test_settings_page(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        require_once($CFG->libdir . '/adminlib.php');
+        $page = \admin_get_root(true, true)->locate('local_chronifycompliance_risk');
+        $this->assertNotNull($page);
+        $defaults = [];
+        foreach ($page->settings as $setting) {
+            if ($setting instanceof \admin_setting_configtext) {
+                $defaults[$setting->name] = (int) $setting->get_defaultsetting();
+            }
+        }
+        $this->assertSame(risk_score::DEFAULTS, $defaults);
+        $this->assertSame(100, risk_score::DEFAULTS['risk_access_points'] + risk_score::DEFAULTS['risk_pace_points']
+            + risk_score::DEFAULTS['risk_notstarted_points'] + risk_score::DEFAULTS['risk_quiet_points']);
+    }
 }

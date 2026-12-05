@@ -34,7 +34,9 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
-$url = new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id]);
+$url = \local_chronifycompliance\local\page::keep_origin(
+    new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id])
+);
 $PAGE->set_context(context_module::instance($cm->id));
 $PAGE->set_cm($cm, $course);
 \local_chronifycompliance\local\page::setup_course(
@@ -61,14 +63,8 @@ if (\local_chronifycompliance\local\audit_store::get_requested((int) $course->id
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('completion');
-echo \local_chronifycompliance\local\page::head(
-    get_string('nav:completion', 'local_chronifycompliance') . ' › ' . format_string($course->shortname)
-        . ' › ' . get_string('panel:title', 'local_chronifycompliance'),
-    $cm->get_formatted_name()
-);
-echo \local_chronifycompliance\local\page::body_start();
+// SCORM analysis is about one package: no side menu, the breadcrumb leads back.
+echo \local_chronifycompliance\local\page::open('completion', false, 'scorm');
 echo $renderer->scorm_panel($cm, $inspection);
-echo \local_chronifycompliance\local\page::body_end();
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

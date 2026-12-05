@@ -1,0 +1,129 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/help_page
+
+    The Help page: header with search and Download as PDF, contents, and the sections with screenshots, numbered
+    markers, tips, term lists, related links and the check catalogue.
+
+    Example context (json):
+    {
+        "version": "1.3.0", "pdfurl": "https://example.com/local/chronifycompliance/help.php?format=pdf",
+        "sections": [{"id": "overview", "number": 2, "title": "Overview and health score", "hassubs": true,
+            "subs": [{"id": "score", "title": "Health score"}],
+            "blocks": [
+                {"isp": true, "text": "One number from 0 to 100."},
+                {"ish3": true, "text": "Health score", "id": "score"},
+                {"isfigure": true, "src": "https://example.com/overview.png", "width": 1060, "height": 760,
+                    "caption": "The Overview.", "marks": [{"number": 1, "left": 2, "top": 4}],
+                    "legend": [{"number": 1, "term": "Health score.", "text": "Security counts 35 points."}]},
+                {"istip": true, "title": "Tip", "text": "Checks run every night."},
+                {"isdl": true, "rows": [{"term": "Pack", "text": "A group of checks."}]},
+                {"isul": true, "items": [{"text": "One"}]},
+                {"isrelated": true, "links": [{"anchor": "fixhelp", "title": "Fix it for me"}]},
+                {"ischecks": true, "packs": [{"pack": "", "name": "All", "count": 1}],
+                    "checks": [{"id": "cronstale", "name": "Cron not running", "description": "Cron runs tasks.",
+                        "pack": "site", "packname": "Site and performance", "level": "critical", "levelname": "Critical",
+                        "fix": "Guided fix", "expert": "ChronifyAI Experts", "enabled": true}]}
+            ]}]
+    }
+}}
+<div class="lcc-help" data-region="help">
+    <header class="lcc-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}help:kicker, local_chronifycompliance, {{version}}{{/str}}</div>
+            <h1 class="lcc-h1">{{#str}}help:title, local_chronifycompliance{{/str}}</h1>
+            <p class="lcc-head-note">{{#str}}help:intro, local_chronifycompliance{{/str}}</p>
+        </div>
+        <div class="lcc-head-actions">
+            <label class="visually-hidden sr-only" for="lcc-help-search">{{#str}}help:search, local_chronifycompliance{{/str}}</label>
+            <input type="search" class="form-control lcc-help-search" id="lcc-help-search" data-region="help-search"
+                placeholder="{{#str}}help:search, local_chronifycompliance{{/str}}">
+            <a class="btn btn-primary" href="{{pdfurl}}">{{#str}}help:pdf, local_chronifycompliance{{/str}}</a>
+        </div>
+    </header>
+    <div class="lcc-help-body">
+        <nav class="lcc-help-toc" aria-label="{{#str}}help:contents, local_chronifycompliance{{/str}}" data-region="help-toc">
+            <p class="lcc-mono lcc-help-toc-title">{{#str}}help:contents, local_chronifycompliance{{/str}}</p>
+            <ol>
+                {{#sections}}
+                <li>
+                    <a href="#{{id}}" data-section="{{id}}"><span class="lcc-mono">{{number}}</span><span>{{title}}</span></a>
+                    {{#hassubs}}<ol class="lcc-help-toc-subs">{{#subs}}<li><a href="#{{id}}">{{title}}</a></li>{{/subs}}</ol>{{/hassubs}}
+                </li>
+                {{/sections}}
+            </ol>
+        </nav>
+        <div class="lcc-help-main">
+            <p class="lcc-help-noresults" data-region="help-noresults" role="status" hidden>{{#str}}help:noresults, local_chronifycompliance{{/str}}</p>
+            {{#sections}}
+            <section class="lcc-help-section" id="{{id}}" data-region="help-section" aria-labelledby="lcc-help-h-{{id}}">
+                <h2 id="lcc-help-h-{{id}}"><span class="lcc-mono">{{number}}</span> {{title}}</h2>
+                {{#blocks}}
+                    {{#isp}}<p>{{text}}</p>{{/isp}}
+                    {{#ish3}}<h3{{#id}} id="{{id}}"{{/id}}>{{text}}</h3>{{/ish3}}
+                    {{#istip}}<aside class="lcc-help-tip"><strong>{{title}}</strong> <span>{{text}}</span></aside>{{/istip}}
+                    {{#isdl}}<dl class="lcc-help-dl">{{#rows}}<dt>{{term}}</dt><dd>{{text}}</dd>{{/rows}}</dl>{{/isdl}}
+                    {{#isul}}<ul>{{#items}}<li>{{text}}</li>{{/items}}</ul>{{/isul}}
+                    {{#isrelated}}<p class="lcc-help-related"><span class="lcc-mono">{{#str}}help:related, local_chronifycompliance{{/str}}</span> {{#links}}<a href="#{{anchor}}">{{title}}</a> {{/links}}</p>{{/isrelated}}
+                    {{#isfigure}}
+                    <div class="lcc-help-figure">
+                        <figure>
+                            <div class="lcc-help-shot">
+                                <img src="{{src}}" width="{{width}}" height="{{height}}" alt="{{caption}}" loading="lazy">
+                                {{#marks}}<span class="lcc-help-mark" style="left: {{left}}%; top: {{top}}%" aria-hidden="true">{{number}}</span>{{/marks}}
+                            </div>
+                            <figcaption>{{caption}}</figcaption>
+                        </figure>
+                        <ol class="lcc-help-legend">
+                            {{#legend}}<li><span class="lcc-help-num" aria-hidden="true">{{number}}</span><span><strong>{{term}}</strong> {{text}}</span></li>{{/legend}}
+                        </ol>
+                    </div>
+                    {{/isfigure}}
+                    {{#ischecks}}
+                    <div class="lcc-help-checks" data-region="help-checks">
+                        <div class="lcc-help-packs" role="group" aria-label="{{#str}}help:checks:filter, local_chronifycompliance{{/str}}">
+                            {{#packs}}<button type="button" class="btn btn-outline-secondary" data-pack="{{pack}}" aria-pressed="{{^pack}}true{{/pack}}{{#pack}}false{{/pack}}">{{name}} {{count}}</button>{{/packs}}
+                        </div>
+                        <div class="lcc-help-checkhead lcc-mono" aria-hidden="true"><span>{{#str}}help:checks:check, local_chronifycompliance{{/str}}</span><span>{{#str}}help:checks:pack, local_chronifycompliance{{/str}}</span><span>{{#str}}help:checks:level, local_chronifycompliance{{/str}}</span><span>{{#str}}help:checks:fix, local_chronifycompliance{{/str}}</span></div>
+                        {{#checks}}
+                        <details class="lcc-help-check" id="check-{{id}}" data-pack="{{pack}}">
+                            <summary>
+                                <strong>{{name}}</strong>
+                                <span class="lcc-mono">{{packname}}</span>
+                                <span class="lcc-mono lcc-help-level-{{level}}">{{levelname}}</span>
+                                <span class="lcc-mono">{{fix}}{{^enabled}} · {{#str}}help:checks:off, local_chronifycompliance{{/str}}{{/enabled}}</span>
+                            </summary>
+                            <p>{{description}}</p>
+                            <p class="lcc-help-checkexpert">{{#str}}help:checks:expert, local_chronifycompliance, {{expert}}{{/str}}</p>
+                            {{#counts}}<p class="lcc-help-checkexpert">{{#str}}help:checks:counts, local_chronifycompliance, {{counts}}{{/str}}</p>{{/counts}}
+                        </details>
+                        {{/checks}}
+                    </div>
+                    {{/ischecks}}
+                {{/blocks}}
+            </section>
+            {{/sections}}
+            <p class="lcc-help-trademark">{{#str}}help:trademark, local_chronifycompliance{{/str}}</p>
+        </div>
+    </div>
+</div>
+{{#js}}
+require(['local_chronifycompliance/help'], function(help) {
+    help.init();
+});
+{{/js}}
