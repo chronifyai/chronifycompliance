@@ -357,7 +357,7 @@ class attendance extends designed_report {
                         'lastname' => $v])],
                 ['name' => 'course', 'title' => $title('course'), 'type' => self::TEXT, 'field' => 'lccc.fullname',
                     'format' => fn($v) => self::course_text($v),
-                    'link' => ['url' => '/course/view.php', 'param' => 'id', 'field' => '{alias}.courseid']],
+                    'link' => ['url' => '/local/chronifycompliance/course.php', 'param' => 'id', 'field' => '{alias}.courseid']],
                 ['name' => 'sessions', 'title' => $title('sessions'), 'type' => self::INT, 'right' => true,
                     'field' => "(SELECT COUNT(1) FROM {$log} a WHERE {$same})"],
                 ['name' => 'present', 'title' => $title('present'), 'type' => self::INT, 'right' => true,
