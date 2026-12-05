@@ -16,6 +16,13 @@
 
 namespace local_chronifycompliance\notify;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\learner_base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\duesoon::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\overdue::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\certlapse::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\inactive::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\enrolledrequired::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications\completionconfirmed::class)]
 /**
  * Tests for the notifications to learners: due soon by window, overdue weekly, certificates, inactive, new required
  * training and completions; each stops when the learner finishes.
@@ -32,13 +39,6 @@ namespace local_chronifycompliance\notify;
  * @covers     \local_chronifycompliance\notify\notifications\enrolledrequired
  * @covers     \local_chronifycompliance\notify\notifications\completionconfirmed
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\learner_base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\duesoon::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\overdue::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\certlapse::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\inactive::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\enrolledrequired::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications\completionconfirmed::class)]
 final class learner_notifications_test extends \advanced_testcase {
     /** @var \stdClass */
     private \stdClass $course;
