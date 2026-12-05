@@ -41,6 +41,8 @@ use stdClass;
 class health_score {
     /** @var string Table holding the weekly snapshots. */
     public const TABLE = 'local_chronifycompliance_score';
+    /** @var string Weekly score of each course, for its trend on the course report. */
+    public const TABLE_COURSE = 'local_chronifycompliance_cscore';
     /** @var string Pack name used for the overall score in snapshots. */
     public const OVERALL = 'overall';
 
@@ -319,6 +321,65 @@ class health_score {
     }
 
     /**
+     * Store this week's score of every course that has been checked, for the trend on the course report.
+     *
+     * @param int|null $time
+     * @return int Courses stored.
+     */
+    public static function course_snapshot(?int $time = null): int {
+        global $DB;
+        $time = $time ?? time();
+        $courseids = $DB->get_fieldset_select(
+            'local_chronifycompliance_audit',
+            'courseid',
+            'courseid <> :site AND timeaudited > 0 AND EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)',
+            ['site' => SITEID]
+        );
+        $rows = [];
+        foreach ($courseids as $courseid) {
+            $score = self::course((int) $courseid);
+            if ($score->overall === null) {
+                continue;
+            }
+            $counts = ['critical' => 0, 'warning' => 0, 'info' => 0];
+            foreach ($score->packs as $result) {
+                foreach ($counts as $key => $value) {
+                    $counts[$key] = $value + $result->{$key};
+                }
+            }
+            $rows[] = ['courseid' => (int) $courseid, 'timecreated' => $time, 'score' => $score->overall] + $counts;
+            if (count($rows) >= 500) {
+                $DB->insert_records(self::TABLE_COURSE, $rows);
+                $rows = [];
+            }
+        }
+        if ($rows) {
+            $DB->insert_records(self::TABLE_COURSE, $rows);
+        }
+        return count($courseids);
+    }
+
+    /**
+     * Weekly scores of one course, oldest first.
+     *
+     * @param int $courseid
+     * @param int $weeks How many of the latest snapshots.
+     * @return stdClass[] Objects with timecreated, score, critical and warning.
+     */
+    public static function course_history(int $courseid, int $weeks = 13): array {
+        global $DB;
+        $rows = $DB->get_records(
+            self::TABLE_COURSE,
+            ['courseid' => $courseid],
+            'timecreated DESC',
+            'id, timecreated, score, critical, warning',
+            0,
+            $weeks
+        );
+        return array_reverse(array_values($rows));
+    }
+
+    /**
      * Stored scores of a pack (or the overall score), oldest first.
      *
      * @param string $pack A pack, or OVERALL.
@@ -339,10 +400,20 @@ class health_score {
     public static function delete_old(): int {
         global $DB;
         $before = time() - 2 * YEARSECS;
-        $count = $DB->count_records_select(self::TABLE, 'timecreated < :before', ['before' => $before]);
-        if ($count) {
-            $DB->delete_records_select(self::TABLE, 'timecreated < :before', ['before' => $before]);
+        $count = 0;
+        foreach ([self::TABLE, self::TABLE_COURSE] as $table) {
+            $old = $DB->count_records_select($table, 'timecreated < :before', ['before' => $before]);
+            if ($old) {
+                $DB->delete_records_select($table, 'timecreated < :before', ['before' => $before]);
+            }
+            $count += $old;
         }
+        // Courses that no longer exist.
+        $count += $DB->count_records_select(
+            self::TABLE_COURSE,
+            'NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)'
+        );
+        $DB->delete_records_select(self::TABLE_COURSE, 'NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)');
         return $count;
     }
 }

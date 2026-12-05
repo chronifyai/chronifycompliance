@@ -1,0 +1,43 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/courses_week
+
+    Courses that need a look this week, on the Completion dashboard and the Overview: the nightly ranking, each row
+    opening the course report at the right tab.
+
+    Example context (json):
+    {
+        "rows": [{"position": 1, "name": "Safeguarding 2027", "url": "#", "reason": "notready", "tag": "Not ready",
+            "detail": "Starts in 12 days, 3 items not ready", "actionurl": "#", "action": "Get it ready"}],
+        "count": "5 of 11", "seeall": {"text": "See all 11", "url": "#"}, "note": "Ranked by urgency."
+    }
+}}
+<section class="lcc-week" data-region="courses-week">
+    <div class="lcc-week-head"><h2>{{#str}}week:title, local_chronifycompliance{{/str}}</h2><span>{{count}}</span></div>
+    <ol>
+        {{#rows}}
+            <li>
+                <b class="lcc-mono">{{position}}</b>
+                <div><a href="{{url}}" class="lcc-week-name">{{name}}</a> <span class="lcc-week-tag" data-reason="{{reason}}">{{tag}}</span><div class="lcc-week-detail">{{detail}}</div></div>
+                <a class="btn btn-secondary lcc-week-action" href="{{actionurl}}">{{action}}</a>
+            </li>
+        {{/rows}}
+    </ol>
+    {{#seeall}}<a class="lcc-seeall" href="{{url}}">{{text}} <span aria-hidden="true">&rarr;</span></a>{{/seeall}}
+    <p class="lcc-week-note">{{note}}</p>
+</section>
