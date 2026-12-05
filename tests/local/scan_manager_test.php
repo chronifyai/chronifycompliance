@@ -148,8 +148,8 @@ final class scan_manager_test extends \advanced_testcase {
     public function test_scheduled_task(): void {
         $this->getDataGenerator()->create_course();
         $task = new \local_chronifycompliance\task\scan_site();
-        $this->assertTrue((bool) \core\task\manager::get_scheduled_task(\local_chronifycompliance\task\scan_site::class)
-            ->get_disabled(), 'The scheduled scan must ship disabled');
+        $this->assertFalse((bool) \core\task\manager::get_scheduled_task(\local_chronifycompliance\task\scan_site::class)
+            ->get_disabled(), 'The nightly scan ships on');
 
         ob_start();
         $task->execute();

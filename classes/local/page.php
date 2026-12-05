@@ -126,7 +126,28 @@ class page {
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
             . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
             . \html_writer::start_div('lcc-main')
-            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)));
+            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)))
+            . self::time_notice();
+    }
+
+    /**
+     * The first visit message about time tracking, for a site administrator who has not closed it.
+     *
+     * @return string
+     */
+    public static function time_notice(): string {
+        global $OUTPUT, $PAGE;
+        if (!timetrack::show_notice()) {
+            return '';
+        }
+        $return = $PAGE->has_set_url() ? $PAGE->url->out_as_local_url(false) : '/local/chronifycompliance/index.php';
+        return $OUTPUT->render_from_template('local_chronifycompliance/timetrack_notice', [
+            'dismissurl' => (new \moodle_url('/local/chronifycompliance/timenotice.php'))->out(false),
+            'sesskey' => sesskey(),
+            'returnurl' => $return,
+            'settingsurl' => (new \moodle_url('/admin/settings.php', ['section' => 'local_chronifycompliance_timetracking']))
+                ->out(false),
+        ]);
     }
 
     /**

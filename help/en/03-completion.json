@@ -12,7 +12,7 @@
   ],
   [
    "coursereport",
-   "Course report"
+   "All problems of a course"
   ],
   [
    "cards",
@@ -155,12 +155,15 @@
    ]
   },
   {
-   "h3": "Course report",
+   "h3": "All problems of a course",
    "id": "coursereport"
   },
   {
+   "p": "The course report (see Reports) opens on its Summary; its Health tab lists the open problems with what to do. All problems, linked from Health, is the full view below: every problem card with its fix, undo and ignore, and the ignored, fixed and links tabs."
+  },
+  {
    "figure": "course",
-   "caption": "The course report of a course with a critical problem and a warning.",
+   "caption": "All problems of a course with a warning.",
    "marks": [
     [
      528,
@@ -229,7 +232,7 @@
    "ul": [
     "Preview fix shows every change before it is made. Apply makes the changes in one step and records them in the fix log.",
     "Undo, on the Fixed tab, puts the settings back as they were.",
-    "Ignore hides a problem you accept, with an optional reason. It stays on the Ignored tab and no longer costs points.",
+    "Ignore hides a problem you accept, with an optional reason. It stays on the Ignored tab and no longer costs points. When a problem counts things, such as tokens that never expire or courses open to guests, the ignore covers what was there at the time: a new one shows the problem again.",
     "Reopen brings an ignored problem back."
    ]
   },
@@ -246,6 +249,9 @@
   },
   {
    "p": "Search a learner in the course. The plugin lists every completion condition with what is still missing for that learner: an activity not viewed, a grade below the pass grade, a SCORM status that never arrived."
+  },
+  {
+   "p": "With time tracking on, the page also shows the learner's time: in the course with its pace tag, active days, their median visit and time on the site. Each activity condition shows the time spent in it, a table lists time per activity next to the usual time, and Their courses lists every course they are enrolled in, each opening this page for that course."
   },
   {
    "h3": "Links",

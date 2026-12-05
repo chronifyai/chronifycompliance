@@ -39,9 +39,21 @@
     [
      "Risk score",
      "From 0 to 100: how likely an enrolment is to stall."
+    ],
+    [
+     "Active time",
+     "Time a page is in front of someone who is active. It pauses after 60 seconds without activity, and counts at most 60 seconds a minute however many tabs are open."
+    ],
+    [
+     "Usual time",
+     "The median active time of everyone who completed a course, used once at least 10 have."
+    ],
+    [
+     "Pace",
+     "Fast, On time or Slow: a learner's time in a course against its usual time."
     ]
    ]
   }
  ],
- "number": 13
+ "number": 14
 }

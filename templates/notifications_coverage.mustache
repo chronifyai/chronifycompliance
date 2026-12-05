@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_coverage
+
+    Notifications: coverage. Who the notifications can reach, managers by category and the compliance contact.
+
+    Example context (json):
+    {
+        "kicker": "Notifications · Coverage", "heading": "Who can receive what",
+        "tabs": [{"label": "Coverage", "url": "#", "active": true}],
+        "rows": [{"percent": "100%", "title": "Administrators can get critical alerts", "detail": "3 of 3.",
+            "action": "See who", "actionurl": "#", "primary": false, "people": [], "haspeople": false, "form": null}],
+        "categories": [{"name": "Care", "managers": "Tom Becker", "nobody": false, "learners": "212"}],
+        "hascategories": true, "note": "Managers are people with the Manager role.", "actionurl": "#", "sesskey": "abc"
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-nt" data-region="notifications-coverage">
+    <header class="lcc-nt-head">
+        <div class="lcc-nt-headtext">
+            <div class="lcc-nt-kicker">{{kicker}}</div>
+            <h1 class="lcc-nt-h1">{{heading}}</h1>
+        </div>
+        {{> local_chronifycompliance/notifications_tabs }}
+    </header>
+    <div class="lcc-nt-body">
+        <section class="lcc-nt-panel">
+            <div class="lcc-nt-panelhead">
+                <h2>{{#str}}notify:tab:coverage, local_chronifycompliance{{/str}}</h2>
+                <span>{{#str}}notify:cov:sub, local_chronifycompliance{{/str}}</span>
+            </div>
+            {{#rows}}
+            <div class="lcc-nt-covrow">
+                <b class="lcc-nt-covpct">{{percent}}</b>
+                <div>
+                    <div class="lcc-nt-covtitle">{{title}}</div>
+                    <div class="lcc-nt-covdetail">{{detail}}</div>
+                </div>
+                {{#action}}<a class="lcc-nt-btn{{#primary}} lcc-nt-btn-ink{{/primary}}" href="{{actionurl}}">{{action}}</a>{{/action}}{{^action}}<span></span>{{/action}}
+            </div>
+            {{#haspeople}}
+            <ul class="lcc-nt-covpeople">
+                {{#people}}<li><a href="{{url}}">{{name}}</a> <span>{{reason}}</span></li>{{/people}}
+            </ul>
+            {{/haspeople}}
+            {{#form}}
+            <form class="lcc-nt-covform" method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="contacts">
+                <label class="lcc-nt-field" for="lcc-nt-contacts">{{#str}}notify:cov:choose, local_chronifycompliance{{/str}}
+                    <select class="lcc-nt-box" id="lcc-nt-contacts" name="contacts[]" multiple size="5">{{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}</select>
+                </label>
+                <label class="lcc-nt-field" for="lcc-nt-contactemail">{{#str}}notify:cov:addemail, local_chronifycompliance{{/str}}
+                    <input class="lcc-nt-box" type="email" id="lcc-nt-contactemail" name="email">
+                    <span class="lcc-nt-hint">{{#str}}notify:cov:emptyfallback, local_chronifycompliance{{/str}}</span>
+                </label>
+                <div class="lcc-nt-buttons"><button type="submit" class="lcc-nt-btn lcc-nt-btn-ink">{{#str}}notify:edit:save, local_chronifycompliance{{/str}}</button></div>
+            </form>
+            {{/form}}
+            {{/rows}}
+        </section>
+        {{#hascategories}}
+        <section class="lcc-nt-group">
+            <h2 class="lcc-nt-h2">{{#str}}notify:cov:bycategory, local_chronifycompliance{{/str}}</h2>
+            <div class="lcc-nt-tablewrap">
+                <table class="lcc-nt-table lcc-nt-cattable">
+                    <thead>
+                        <tr>
+                            <th>{{#str}}notify:cov:category, local_chronifycompliance{{/str}}</th>
+                            <th>{{#str}}notify:cov:managerrole, local_chronifycompliance{{/str}}</th>
+                            <th class="lcc-nt-num">{{#str}}notify:cov:learnerscol, local_chronifycompliance{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#categories}}
+                        <tr>
+                            <td><b>{{name}}</b></td>
+                            <td>{{#nobody}}<span class="lcc-nt-nobody">{{#str}}notify:cov:nobody, local_chronifycompliance{{/str}}</span>{{/nobody}}{{^nobody}}{{managers}}{{/nobody}}</td>
+                            <td class="lcc-nt-num">{{learners}}</td>
+                        </tr>
+                        {{/categories}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {{/hascategories}}
+        <p class="lcc-nt-note">{{note}}</p>
+    </div>
+</div>
