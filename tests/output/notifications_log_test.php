@@ -19,6 +19,8 @@ namespace local_chronifycompliance\output;
 use local_chronifycompliance\notify\registry;
 use local_chronifycompliance\notify\sender;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications_log::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(notifications_coverage::class)]
 /**
  * Tests for the Sent log and Coverage tabs of the Notifications page.
  *
@@ -29,8 +31,6 @@ use local_chronifycompliance\notify\sender;
  * @covers     \local_chronifycompliance\output\notifications_log
  * @covers     \local_chronifycompliance\output\notifications_coverage
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications_log::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(notifications_coverage::class)]
 final class notifications_log_test extends \advanced_testcase {
     public function test_log(): void {
         global $PAGE;
