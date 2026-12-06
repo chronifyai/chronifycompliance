@@ -7,7 +7,7 @@ same for all of a teacher's courses.
 Requires the Chronify.Compliance plugin (`local_chronifycompliance`), which keeps the figures. The block shows
 nothing to people without the course report capability of the course.
 
-Sites that do not install the block can turn on *This course this week without the block* in the Chronify.Compliance
-settings, which shows the same panel above the course content.
+Sites that do not install the block can turn on *This course this week on course pages* and *My courses this week on
+the Dashboard* in the Chronify.Compliance settings, which show the same panel at the top of those pages.
 
 Install into `blocks/chronifycompliance`. Licence GPL v3 or later.

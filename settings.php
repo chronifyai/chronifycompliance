@@ -160,6 +160,12 @@ if ($hassiteconfig) {
             new lang_string('settings:teacherpanel_desc', $component),
             0
         ));
+        $settings->add(new admin_setting_configcheckbox(
+            "{$component}/" . \local_chronifycompliance\teacher\block::SETTING_MY,
+            new lang_string('settings:teacherpanelmy', $component),
+            new lang_string('settings:teacherpanelmy_desc', $component),
+            0
+        ));
         $settings->add(new admin_setting_configmultiselect(
             "{$component}/" . \local_chronifycompliance\local\scope::COHORT_SETTING,
             new lang_string('settings:advisorcohorts', $component),

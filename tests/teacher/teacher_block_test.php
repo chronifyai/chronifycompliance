@@ -71,4 +71,43 @@ final class teacher_block_test extends \advanced_testcase {
         $this->setUser($learner);
         $this->assertFalse(block::can_see_course((int) $course->id));
     }
+
+    /**
+     * The panel without the block shows only where the administrator turned it on: course pages and the Dashboard apart.
+     */
+    public function test_panel_settings(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course();
+        $teacher = $gen->create_user();
+        $role = $DB->get_field('role', 'id', ['shortname' => 'editingteacher']);
+        assign_capability('local/chronifycompliance:viewcoursereport', CAP_ALLOW, $role, \context_system::instance()->id, true);
+        $gen->enrol_user($teacher->id, $course->id, 'editingteacher');
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->setUser($teacher);
+        $panel = function (string $pagetype) use ($course): bool {
+            global $PAGE;
+            $PAGE = new \moodle_page();
+            $PAGE->set_url($pagetype === 'my-index' ? '/my/' : '/course/view.php', ['id' => $course->id]);
+            if ($pagetype === 'my-index') {
+                $PAGE->set_context(\context_system::instance());
+            } else {
+                $PAGE->set_course($course);
+            }
+            $PAGE->set_pagetype($pagetype);
+            $hook = new \core\hook\output\before_footer_html_generation($PAGE->get_renderer('core'));
+            \local_chronifycompliance\hook_callbacks::before_footer_html_generation($hook);
+            return str_contains($hook->get_output(), 'lcc-teacher-panel');
+        };
+        $this->assertFalse($panel('course-view-topics'));
+        $this->assertFalse($panel('my-index'));
+        set_config(block::SETTING, 1, 'local_chronifycompliance');
+        $this->assertTrue($panel('course-view-topics'));
+        $this->assertFalse($panel('my-index'));
+        set_config(block::SETTING_MY, 1, 'local_chronifycompliance');
+        set_config(block::SETTING, 0, 'local_chronifycompliance');
+        $this->assertFalse($panel('course-view-topics'));
+        $this->assertTrue($panel('my-index'));
+    }
 }

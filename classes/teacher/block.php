@@ -37,8 +37,10 @@ use moodle_url;
 class block {
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
-    /** @var string Setting: show the panel without the block plugin. */
+    /** @var string Setting: show the panel on course pages without the block plugin. */
     public const SETTING = 'teacherpanel';
+    /** @var string Setting: show the panel on the Dashboard without the block plugin. */
+    public const SETTING_MY = 'teacherpanelmy';
     /** @var int Courses added up on the Dashboard. */
     public const MAX_COURSES = 30;
 

@@ -108,22 +108,23 @@ class hook_callbacks {
      */
     private static function teacher_panel(before_footer_html_generation $hook): void {
         global $PAGE, $OUTPUT;
-        if (
-            during_initial_install() || !isloggedin() || isguestuser()
-                || !get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING)
-        ) {
+        if (during_initial_install() || !isloggedin() || isguestuser()) {
+            return;
+        }
+        $course = str_starts_with((string) $PAGE->pagetype, 'course-view-')
+            && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING);
+        $dashboard = $PAGE->pagetype === 'my-index'
+            && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING_MY);
+        if (!$course && !$dashboard) {
             return;
         }
         if ($PAGE->blocks->is_block_present('chronifycompliance')) {
             return;
         }
         $data = null;
-        if (
-            str_starts_with((string) $PAGE->pagetype, 'course-view-')
-                && \local_chronifycompliance\teacher\block::can_see_course((int) $PAGE->course->id)
-        ) {
+        if ($course && \local_chronifycompliance\teacher\block::can_see_course((int) $PAGE->course->id)) {
             $data = \local_chronifycompliance\teacher\block::for_course($PAGE->course);
-        } else if ($PAGE->pagetype === 'my-index') {
+        } else if ($dashboard) {
             $data = \local_chronifycompliance\teacher\block::for_dashboard();
         }
         if (!$data) {
