@@ -48,6 +48,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 - Every new check: language strings `check:<id>:name` and `check:<id>:desc`, an entry in `docs/checks.md`,
   a PHPUnit test, and a demo scenario: a course in `tests/classes/demo/scenario/`, or for a site check a site
   scenario (fail and pass states) in `tests/classes/demo/site_scenario/`.
+- Every new report, check, notification or page: its questions in `data/questions.json` with `ask:q:<id>` and
+  `ask:q:<id>:also` strings, in the same pull request. `php local/chronifycompliance/dev/check-questions.php` (from the
+  Moodle directory) must say the question pool is complete.
 - Every new table: `db/install.xml`, Privacy API entries in `classes/privacy/provider.php`, cleanup in the cleanup task.
 - Security fixes always preview and confirm. Nothing security related is applied automatically.
 - User facing text: plain words, no em dashes and no en dashes.
@@ -56,6 +59,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 
 ## Folder map
 
+- `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo
 - `classes/help/`, `help/en/`, `pix/help/` the Help page, its content and screenshots, and the PDF

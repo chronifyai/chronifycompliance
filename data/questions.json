@@ -1,0 +1,2415 @@
+{
+ "format": 1,
+ "blanks": {
+  "course": "Course full and short names",
+  "category": "Course categories",
+  "person": "Names and emails people may see",
+  "group": "Groups, cohorts, profile field values (department, job title)",
+  "check": "The 80 check names and their own synonyms",
+  "report": "The 34 report names",
+  "notification": "The 31 notification names",
+  "framework": "NIST CSF 2.0, GDPR, FERPA",
+  "control": "Control ids and titles",
+  "plugin": "Installed add-on plugins",
+  "version": "Moodle™ versions",
+  "period": "Dates and ranges",
+  "number": "Numbers with a unit",
+  "dataset": "The data sets on Data processing",
+  "help": "Help section titles"
+ },
+ "synonyms": {
+  "learners": [
+   "students",
+   "kids",
+   "users",
+   "staff",
+   "employees",
+   "participants",
+   "trainees",
+   "residents"
+  ],
+  "teachers": [
+   "instructors",
+   "tutors",
+   "trainers",
+   "faculty"
+  ],
+  "not started": [
+   "never opened",
+   "hasn't begun",
+   "no progress"
+  ],
+  "falling behind": [
+   "at risk",
+   "struggling",
+   "behind",
+   "slow"
+  ],
+  "inactive": [
+   "not logged in",
+   "no access",
+   "gone quiet",
+   "away"
+  ],
+  "overdue": [
+   "late",
+   "past due",
+   "missed deadline"
+  ],
+  "lapsed": [
+   "expired",
+   "out of date"
+  ],
+  "completion": [
+   "finished",
+   "done",
+   "passed"
+  ],
+  "problem": [
+   "issue",
+   "error",
+   "finding",
+   "broken"
+  ],
+  "fix": [
+   "repair",
+   "solve",
+   "correct"
+  ],
+  "plugin": [
+   "add-on",
+   "extension",
+   "module"
+  ],
+  "upgrade": [
+   "update",
+   "move to",
+   "go to"
+  ],
+  "notification": [
+   "alert",
+   "reminder",
+   "email",
+   "message"
+  ],
+  "report": [
+   "dashboard",
+   "list",
+   "stats."
+  ]
+ },
+ "questions": [
+  {
+   "id": "healthscore",
+   "number": 1,
+   "area": "overview",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:overview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "healthscoredrop",
+   "number": 2,
+   "area": "overview",
+   "kind": "trend",
+   "blanks": [],
+   "reads": [
+    "page:overview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "shouldfixfirst",
+   "number": 3,
+   "area": "overview",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:overview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "criticalproblems",
+   "number": 4,
+   "area": "overview",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:findings"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "changedsinceperiod",
+   "number": 5,
+   "area": "overview",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "page:findings"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "scoremade",
+   "number": 6,
+   "area": "overview",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:overview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "datalastrefreshed",
+   "number": 7,
+   "area": "overview",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:data"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "checkeverythingagainnow",
+   "number": 8,
+   "area": "overview",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursescompletionproblems",
+   "number": 9,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:completion"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "cantlearnerscompletecourse",
+   "number": 10,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursescompletionconditions",
+   "number": 11,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:nocriteria"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursescompletiontrackingoff",
+   "number": 12,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:trackingoff"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "requiredactivitieslearnersreach",
+   "number": 13,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:unreachable"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "passgradesneverreached",
+   "number": 14,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:passgradeunreachable"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "completedcoursefractionusual",
+   "number": 15,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "check:completedfast"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "checkproblem",
+   "number": 16,
+   "area": "completion",
+   "kind": "status",
+   "blanks": [
+    "check"
+   ],
+   "reads": [
+    "page:check"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "wherecheck",
+   "number": 17,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [
+    "check"
+   ],
+   "reads": [
+    "page:check"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "fixcheck",
+   "number": 18,
+   "area": "completion",
+   "kind": "howto",
+   "blanks": [
+    "check"
+   ],
+   "reads": [
+    "page:fixhelp"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "fixcheckforme",
+   "number": 19,
+   "area": "completion",
+   "kind": "status",
+   "blanks": [
+    "check"
+   ],
+   "reads": [
+    "page:fix"
+   ],
+   "capability": "local/chronifycompliance:applyfix"
+  },
+  {
+   "id": "fixedperiod",
+   "number": 20,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "page:fixlog"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "undofix",
+   "number": 21,
+   "area": "completion",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:fixlog"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "findingsignored",
+   "number": 22,
+   "area": "completion",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:ignores"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesstartsoonready",
+   "number": 23,
+   "area": "readiness",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:readiness",
+    "report:coursereadiness"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursereadystart",
+   "number": 24,
+   "area": "readiness",
+   "kind": "status",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursessoonnoteacher",
+   "number": 25,
+   "area": "readiness",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:readyteacher"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursessoonnolearners",
+   "number": 26,
+   "area": "readiness",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:readylearners"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "duedatesfalloutside",
+   "number": 27,
+   "area": "readiness",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:readyduedates"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesmostoftenmiss",
+   "number": 28,
+   "area": "readiness",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:coursereadiness",
+    "page:readiness"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "scormpackagesdontrecord",
+   "number": 29,
+   "area": "scorm",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:scormnostatus",
+    "report:scormoverview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "isntcoursescormcompleting",
+   "number": 30,
+   "area": "scorm",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:scorm"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "startedcompletedpassedcourse",
+   "number": 31,
+   "area": "scorm",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:scormoverview"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "scormpackagestooheavy",
+   "number": 32,
+   "area": "scorm",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:scormheavy"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "packageswerereplacedafter",
+   "number": 33,
+   "area": "scorm",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:scormreplaced"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "scormanalysiscourse",
+   "number": 34,
+   "area": "scorm",
+   "kind": "lookup",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:scorm"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesbrokenlinks",
+   "number": 35,
+   "area": "content",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:links"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "werelinkslastchecked",
+   "number": 36,
+   "area": "content",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:links"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesmostaccessibilityerrors",
+   "number": 37,
+   "area": "content",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:accessibility"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "activitytypesfailaccessibility",
+   "number": 38,
+   "area": "content",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:accessibility"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesnobodyusedperiod",
+   "number": 39,
+   "area": "content",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "report:inactivecourses"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesusemoststorage",
+   "number": 40,
+   "area": "content",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:storage"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "activitiesblocksnobodyuse",
+   "number": 41,
+   "area": "content",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:pluginusage"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sitesecure",
+   "number": 42,
+   "area": "security",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:security"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "alladministratorsusemulti",
+   "number": 43,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:adminmfa"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "administratoraccountsinactive",
+   "number": 44,
+   "area": "security",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:inactiveadmins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "passwordpolicystrongenough",
+   "number": 45,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:passwordstrength"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "guestaccess",
+   "number": 46,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:guestaccess"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "anyonesigntheirown",
+   "number": 47,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:selfregistration"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "debugmessagesshownpeople",
+   "number": 48,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:debugdisplay"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "webservicetokensrisky",
+   "number": 49,
+   "area": "security",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:wstokens"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "moodleversionaffectedknown",
+   "number": 50,
+   "area": "security",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:corevulnerabilities"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "moodleupdateswaiting",
+   "number": 51,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:availableupdates"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "personaldatashowneveryone",
+   "number": 52,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:personaldata",
+    "check:profilevisibility"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "rolesgiveriskycapabilities",
+   "number": 53,
+   "area": "security",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:riskyroles"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "someoneguessingpasswords",
+   "number": 54,
+   "area": "security",
+   "kind": "trend",
+   "blanks": [],
+   "reads": [
+    "report:logins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "filesexposedwebfolder",
+   "number": 55,
+   "area": "security",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:exposedfiles"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "webserviceswithoutneed",
+   "number": 56,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:webservices"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sessioncookiesettingssafe",
+   "number": 57,
+   "area": "security",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:sessioncookies"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "datarequestswaitingtoo",
+   "number": 58,
+   "area": "privacy",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:datarequests"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "dataretentionperiod",
+   "number": 59,
+   "area": "privacy",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:dataretention"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sitepolicypeopleagree",
+   "number": 60,
+   "area": "privacy",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:sitepolicy"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "peoplereachprivacyofficer",
+   "number": 61,
+   "area": "privacy",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:privacyofficer"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "eventsbeinglogged",
+   "number": 62,
+   "area": "privacy",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:logging"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "personaldatapluginkeep",
+   "number": 63,
+   "area": "privacy",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsenddataanywhere",
+   "number": 64,
+   "area": "privacy",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "cronrunning",
+   "number": 65,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:cronstale"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "scheduledtasksfailing",
+   "number": 66,
+   "area": "site",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:failingtasks",
+    "report:siteload"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "backupsworking",
+   "number": 67,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:backupstatus",
+    "check:backupage"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "cachingsetwell",
+   "number": 68,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:caching"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "phpdatabaseversionssupported",
+   "number": 69,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:phpdbsupport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "busysite",
+   "number": 70,
+   "area": "site",
+   "kind": "trend",
+   "blanks": [],
+   "reads": [
+    "report:siteload"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "peopleusesiteeach",
+   "number": 71,
+   "area": "site",
+   "kind": "trend",
+   "blanks": [],
+   "reads": [
+    "report:activeusers"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "logtabletoobig",
+   "number": 72,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:logretention"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "freediskspaceleft",
+   "number": 73,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:diskspace"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "opcache",
+   "number": 74,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:opcache"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "adhoctaskspiling",
+   "number": 75,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:adhocbacklog"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "tempcachefolderstoo",
+   "number": 76,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:tempfiles"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sessionsstoredwellsize",
+   "number": 77,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:sessionstore"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesverylarge",
+   "number": 78,
+   "area": "site",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:largecourses"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "completionturnedsite",
+   "number": 79,
+   "area": "site",
+   "kind": "status",
+   "blanks": [],
+   "reads": [
+    "check:completiondisabled",
+    "check:completiontasks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "standframework",
+   "number": 80,
+   "area": "frameworks",
+   "kind": "number",
+   "blanks": [
+    "framework"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "frameworkcontrolsmet",
+   "number": 81,
+   "area": "frameworks",
+   "kind": "list",
+   "blanks": [
+    "framework"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "controlask",
+   "number": 82,
+   "area": "frameworks",
+   "kind": "howto",
+   "blanks": [
+    "control"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "checkcontrol",
+   "number": 83,
+   "area": "frameworks",
+   "kind": "howto",
+   "blanks": [
+    "control"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "problemscounttowardcontrol",
+   "number": 84,
+   "area": "frameworks",
+   "kind": "list",
+   "blanks": [
+    "control"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "frameworkmappingreviewed",
+   "number": 85,
+   "area": "frameworks",
+   "kind": "status",
+   "blanks": [
+    "framework"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "changedframeworkmapping",
+   "number": 86,
+   "area": "frameworks",
+   "kind": "list",
+   "blanks": [
+    "framework"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "downloadevidenceframework",
+   "number": 87,
+   "area": "frameworks",
+   "kind": "lookup",
+   "blanks": [
+    "framework"
+   ],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "addanotherframework",
+   "number": 88,
+   "area": "frameworks",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:frameworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "readyupgradeversion",
+   "number": 89,
+   "area": "upgrades",
+   "kind": "status",
+   "blanks": [
+    "version"
+   ],
+   "reads": [
+    "page:upgrade"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "needbeforeupgradingversion",
+   "number": 90,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [
+    "version"
+   ],
+   "reads": [
+    "page:upgrade"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsdontsupportversion",
+   "number": 91,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [
+    "version"
+   ],
+   "reads": [
+    "page:upgrade"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "phpversionversionneed",
+   "number": 92,
+   "area": "upgrades",
+   "kind": "number",
+   "blanks": [
+    "version"
+   ],
+   "reads": [
+    "page:upgrade"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsknownsecurityproblems",
+   "number": 93,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:pluginvulnerable"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginslongerkeptdate",
+   "number": 94,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:pluginabandoned"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsunsupported",
+   "number": 95,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "check:pluginunsupported"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsupdateswaiting",
+   "number": 96,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:plugins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "replaceplugin",
+   "number": 97,
+   "area": "upgrades",
+   "kind": "list",
+   "blanks": [
+    "plugin"
+   ],
+   "reads": [
+    "page:plugins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginscount",
+   "number": 98,
+   "area": "upgrades",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:plugins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "pluginsafekeep",
+   "number": 99,
+   "area": "upgrades",
+   "kind": "status",
+   "blanks": [
+    "plugin"
+   ],
+   "reads": [
+    "page:plugins"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "whosecertificateslapseperiod",
+   "number": 100,
+   "area": "recert",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "report:certifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "alreadylapsed",
+   "number": 101,
+   "area": "recert",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:certifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesrenewoften",
+   "number": 102,
+   "area": "recert",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:renewals"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "resetduecourse",
+   "number": 103,
+   "area": "recert",
+   "kind": "setting",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:renewals"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "courseopenedagainperiod",
+   "number": 104,
+   "area": "recert",
+   "kind": "list",
+   "blanks": [
+    "course",
+    "period"
+   ],
+   "reads": [
+    "page:renewals"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "personpastcompletions",
+   "number": 105,
+   "area": "recert",
+   "kind": "list",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:recert"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "letpeopletakecourse",
+   "number": 106,
+   "area": "recert",
+   "kind": "howto",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "peopleoverdue",
+   "number": 107,
+   "area": "training",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:overduetraining"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "overduecourse",
+   "number": 108,
+   "area": "training",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:overduetraining"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "overduegroup",
+   "number": 109,
+   "area": "training",
+   "kind": "list",
+   "blanks": [
+    "group"
+   ],
+   "reads": [
+    "report:overduetraining"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesmostoverdue",
+   "number": 110,
+   "area": "training",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:overduetraining"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "requiredtrainingdueperiod",
+   "number": 111,
+   "area": "training",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "report:overduetraining"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesrequiredgroup",
+   "number": 112,
+   "area": "training",
+   "kind": "setting",
+   "blanks": [
+    "group"
+   ],
+   "reads": [
+    "page:required"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "makecourserequired",
+   "number": 113,
+   "area": "training",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "remindershelppeoplefinish",
+   "number": 114,
+   "area": "training",
+   "kind": "trend",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "hasntstartedcourse",
+   "number": 115,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:courseprogress"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "fallingbehindcourse",
+   "number": 116,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:courseprogress",
+    "page:courseprogress"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "stuckcourse",
+   "number": 117,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "learnersstopcourse",
+   "number": 118,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:dropoff"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "hasntloggedsinceperiod",
+   "number": 119,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "report:useraccess"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "neverloggedin",
+   "number": 120,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:useraccess"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesusedmost",
+   "number": 121,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:courseactivity"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "completionratecourse",
+   "number": 122,
+   "area": "progress",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:completionrates"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "courseslowestcompletionrate",
+   "number": 123,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:completionrates"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "longcoursetakecomplete",
+   "number": 124,
+   "area": "progress",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:timetocomplete"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursestakelongerthey",
+   "number": 125,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:timetocomplete"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "enrolmentsactivesuspendedended",
+   "number": 126,
+   "area": "progress",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:enrolmenthealth"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "peopleenrolledperiod",
+   "number": 127,
+   "area": "progress",
+   "kind": "number",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "report:enrolmenthealth"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesloselearnersfirst",
+   "number": 128,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:withdrawals"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "hasntstartedterm",
+   "number": 129,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:courseprogress",
+    "page:terms"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "waitinggraded",
+   "number": 130,
+   "area": "assessment",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:needsgrading"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "teachersmostgrade",
+   "number": 131,
+   "area": "assessment",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:needsgrading"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "assignmentscomelate",
+   "number": 132,
+   "area": "assessment",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:assignments"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "fastteachersgrade",
+   "number": 133,
+   "area": "assessment",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:assignments"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "quizquestionsmostpeople",
+   "number": 134,
+   "area": "assessment",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:quizzes"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "attemptslearnersneedpass",
+   "number": 135,
+   "area": "assessment",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:quizzes"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesgradehigherlower",
+   "number": 136,
+   "area": "assessment",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:grades"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sharegotdf",
+   "number": 137,
+   "area": "assessment",
+   "kind": "number",
+   "blanks": [
+    "category"
+   ],
+   "reads": [
+    "report:gradedistribution"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "questionsunused",
+   "number": 138,
+   "area": "assessment",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:questionbank"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "learnersh5pcourse",
+   "number": 139,
+   "area": "assessment",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:h5p"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "forumpostsnoreply",
+   "number": 140,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:forums"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "longforumrepliestake",
+   "number": 141,
+   "area": "community",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:forums"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "badgesneverearned",
+   "number": 142,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:badges"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "badgesearnedmost",
+   "number": 143,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:badges"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "competenciesfewestproficient",
+   "number": 144,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:competencies"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "learnerssayaboutcourse",
+   "number": 145,
+   "area": "community",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:feedback",
+    "page:report"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "learnersmessagetheirteachers",
+   "number": 146,
+   "area": "community",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:messages",
+    "page:report"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "missingattendancesessions",
+   "number": 147,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:attendance"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sessionsattendancetaken",
+   "number": 148,
+   "area": "community",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:attendance"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "aiusedsite",
+   "number": 149,
+   "area": "community",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "report:aiusage"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesnoteacher",
+   "number": 150,
+   "area": "teachers",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:teacheractivity"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "teachershaventvisitedtheir",
+   "number": 151,
+   "area": "teachers",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "report:teacheractivity"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "activepersonteacher",
+   "number": 152,
+   "area": "teachers",
+   "kind": "lookup",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "timelearnersspendcourse",
+   "number": 153,
+   "area": "time",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:timespent"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "timepersonspendperiod",
+   "number": 154,
+   "area": "time",
+   "kind": "number",
+   "blanks": [
+    "period",
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "activitiestakemosttime",
+   "number": 155,
+   "area": "time",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:person",
+    "page:courseprogress"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "worksfasterslowercourse",
+   "number": 156,
+   "area": "time",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "report:courseprogress",
+    "page:courseprogress"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "timetrackingmeasure",
+   "number": 157,
+   "area": "time",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:settings"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "persondoing",
+   "number": 158,
+   "area": "people",
+   "kind": "lookup",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesperson",
+   "number": 159,
+   "area": "people",
+   "kind": "list",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "personoverdue",
+   "number": 160,
+   "area": "people",
+   "kind": "list",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "personlastlog",
+   "number": 161,
+   "area": "people",
+   "kind": "number",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "exportpersontrainingrecord",
+   "number": 162,
+   "area": "people",
+   "kind": "lookup",
+   "blanks": [
+    "person"
+   ],
+   "reads": [
+    "page:person",
+    "page:export"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursedoing",
+   "number": 163,
+   "area": "people",
+   "kind": "lookup",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport",
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "shouldnextcourse",
+   "number": 164,
+   "area": "people",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursereachtargetend",
+   "number": 165,
+   "area": "people",
+   "kind": "trend",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursecomparecategory",
+   "number": 166,
+   "area": "people",
+   "kind": "number",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "coursesneedlookweek",
+   "number": 167,
+   "area": "people",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:completion"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "teachescourse",
+   "number": 168,
+   "area": "people",
+   "kind": "list",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sendreminderoverduelearners",
+   "number": 169,
+   "area": "people",
+   "kind": "howto",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "exportcoursereport",
+   "number": 170,
+   "area": "people",
+   "kind": "lookup",
+   "blanks": [
+    "course"
+   ],
+   "reads": [
+    "page:coursereport",
+    "page:export"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "notificationson",
+   "number": 171,
+   "area": "notifications",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "notificationsweresentperiod",
+   "number": 172,
+   "area": "notifications",
+   "kind": "number",
+   "blanks": [
+    "period"
+   ],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "didntpersongetnotification",
+   "number": 173,
+   "area": "notifications",
+   "kind": "list",
+   "blanks": [
+    "notification",
+    "person"
+   ],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "getsnotification",
+   "number": 174,
+   "area": "notifications",
+   "kind": "setting",
+   "blanks": [
+    "notification"
+   ],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "cantreachednotifications",
+   "number": 175,
+   "area": "notifications",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "categoriesnomanager",
+   "number": 176,
+   "area": "notifications",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "sentnext",
+   "number": 177,
+   "area": "notifications",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "turnnotification",
+   "number": 178,
+   "area": "notifications",
+   "kind": "howto",
+   "blanks": [
+    "notification"
+   ],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "pauseallnotifications",
+   "number": 179,
+   "area": "notifications",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:managenotifications"
+  },
+  {
+   "id": "datarefreshnext",
+   "number": 180,
+   "area": "data",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:data"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "datasetsfailedrefresh",
+   "number": 181,
+   "area": "data",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:data"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "longlastrefreshtake",
+   "number": 182,
+   "area": "data",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:data"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "refreshdatasetnow",
+   "number": 183,
+   "area": "data",
+   "kind": "howto",
+   "blanks": [
+    "dataset"
+   ],
+   "reads": [
+    "page:data"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "openreport",
+   "number": 184,
+   "area": "reports",
+   "kind": "lookup",
+   "blanks": [
+    "report"
+   ],
+   "reads": [
+    "page:report"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "explainreport",
+   "number": 185,
+   "area": "reports",
+   "kind": "howto",
+   "blanks": [
+    "report"
+   ],
+   "reads": [
+    "page:report"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "reportsneedlook",
+   "number": 186,
+   "area": "reports",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:reports"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "downloadreport",
+   "number": 187,
+   "area": "reports",
+   "kind": "howto",
+   "blanks": [
+    "report"
+   ],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "savedashboard",
+   "number": 188,
+   "area": "reports",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:dashboards"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sendeverymonday",
+   "number": 189,
+   "area": "reports",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:dashboards"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "makebriefingmeeting",
+   "number": 190,
+   "area": "reports",
+   "kind": "lookup",
+   "blanks": [],
+   "reads": [
+    "page:briefing"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "howtohelp",
+   "number": 191,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [
+    "help"
+   ],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "useplugin",
+   "number": 192,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:help"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "setplugin",
+   "number": 193,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:setup"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "askexpert",
+   "number": 194,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:fixhelp"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "checkmean",
+   "number": 195,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [
+    "check"
+   ],
+   "reads": [
+    "page:check"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  }
+ ]
+}
