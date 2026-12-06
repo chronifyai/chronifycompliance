@@ -57,6 +57,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 - `classes/fix/` fixer, previews, fix log, undo
 - `classes/help/`, `help/en/`, `pix/help/` the Help page, its content and screenshots, and the PDF
 - `classes/fixhelp/` Fix it for me: guided fix steps, progress, Check again, expert requests
+- `classes/plugins/` the plugins installed on the site (Moodle's own plugin manager and update check), plugin advisories and replacements (`data/plugin-*.json`)
 - `classes/scorm/` SCORM package analysis
 - `classes/links/` link check
 - `classes/local/` scan manager, stores, dashboard data, access

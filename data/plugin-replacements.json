@@ -1,0 +1,20 @@
+{
+    "format": 1,
+    "replacements": [
+        {"component": "block_dedication", "kind": "feature", "feature": "timespent"},
+        {"component": "mod_reengagement", "kind": "feature", "feature": "notifications"},
+        {"component": "block_configurable_reports", "kind": "feature", "feature": "reports"},
+        {"component": "tool_health", "kind": "feature", "feature": "sitechecks"},
+        {"component": "atto_c4l", "kind": "plugin", "with": "tiny_c4l"},
+        {"component": "atto_cloze", "kind": "plugin", "with": "tiny_cloze"},
+        {"component": "atto_embedquestion", "kind": "plugin", "with": "tiny_embedquestion"},
+        {"component": "atto_htmlbootstrapeditor", "kind": "plugin", "with": "tiny_htmlbootstrapeditor"},
+        {"component": "atto_preview", "kind": "plugin", "with": "tiny_preview"},
+        {"component": "atto_sketch", "kind": "plugin", "with": "tiny_sketch"},
+        {"component": "atto_snippet", "kind": "plugin", "with": "tiny_snippet"},
+        {"component": "atto_styles", "kind": "plugin", "with": "tiny_styles"},
+        {"component": "atto_teamsmeeting", "kind": "plugin", "with": "tiny_teamsmeeting"},
+        {"component": "atto_wiris", "kind": "plugin", "with": "tiny_wiris"},
+        {"component": "atto_wordimport", "kind": "plugin", "with": "tiny_wordimport"}
+    ]
+}
