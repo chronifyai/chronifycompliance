@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.34.0 (2026-12-06): Ask, dashboards, roles and the teacher block (Stage U)
+
+- U1 to U3: Ask. A pool of 199 questions, each matched to what people type (with Ask words an administrator can add
+  for their own site) and answered from the plugin's own data, with the report or page to open next. No AI, nothing sent.
+- U4: Ask on every page: a search box at the top of every screen and in the Moodle™ header, the answer page, Nothing
+  found with the nearest questions, and Ask words in the site administration.
+- U5: views by role. Program managers see the categories they manage (capability `viewcategoryreport`), teachers the
+  courses they teach and advisors the people in the cohorts set as advisor cohorts (capability `viewadvisees`), in every
+  report, answer and dashboard. Site figures stay with administrators.
+- U6: the question builder (who, what, when, by), the dashboard gallery with five ready made dashboards and dashboards
+  of your own made from any answer (new table `dash`).
+- U7: early warnings that explain themselves: what changed since last week, why (the course that stands out) and what
+  to do next, a list for advisors sent through Moodle™ messaging, term dates per category (new table `term`), the
+  withdrawals dataset read from the log (new table `withdraw`) and the nightly task Note early warnings (new table
+  `warnday`, 120 days).
+- U8: Email me every Monday for any dashboard (task Send dashboards, Monday 7:00, through the message provider
+  Dashboards) and a one page briefing for a meeting, on the page or as a PDF.
+- U9: This course this week for teachers: the companion block `block_chronifycompliance` (its own ZIP from
+  `dev/build-block-zip.sh`), and two settings, off by default, that show the same panel on course pages and on the
+  Dashboard for sites without the block.
+- U10: Help section Ask and dashboards with new screenshots, Marketplace text and two new screenshots, measurements
+  (`dev/measure-ask.php`).
+
 ## 1.33.0 (2026-12-06): Upgrades, plugins, recertification and site health (Stage T)
 
 - T1: the plugins installed on the site, read from Moodle™'s own plugin manager and update check, the same data as

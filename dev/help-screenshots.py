@@ -115,6 +115,23 @@ SHOTS = {
     'required': ('required.php?search=refresher', [], '.local-chronifycompliance-renewals',
                  ['#lcc-required-search', '.generaltable th:nth-child(2)', '.generaltable th:nth-child(4)', '.local-chronifycompliance-renewals form[method="post"] .btn-primary']),
     'data': ('data.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', 'table', '.lcc-data-row']),
+    'askanswer': ('dev/learner-preview.php?board=AskAnswer', [], '.lcc-main',
+                  ['.lcc-ask-strip', '.lcc-ask-sentence', '.lcc-ask-lead', '.lcc-tp-tiles', '.lcc-tp-tablewrap',
+                   '.lcc-ask-actions', '.lcc-ask-related']),
+    'asknothing': ('dev/learner-preview.php?board=AskNothing', [], '.lcc-main',
+                   ['.lcc-ask-understood', '.lcc-tp-tablewrap', '.lcc-ask-builder', '.lcc-tp-footnote']),
+    'askwords': ('dev/learner-preview.php?board=AskWords', [], '.lcc-main',
+                 ['.lcc-ask-addrow', '.lcc-tp-tablewrap', '.lcc-tp-secend']),
+    'builder': ('dev/learner-preview.php?board=QuestionBuilder', [], '.lcc-main',
+                ['.lcc-qb-sentence', '.lcc-qb-selects', '.lcc-qb-actions .lcc-tp-btn-lime', '.lcc-qb-preview', '.lcc-qb-table']),
+    'dashgallery': ('dev/learner-preview.php?board=DashGallery', [], '.lcc-main',
+                    ['.lcc-tp-headright', '.lcc-tp-seg', '.lcc-dg-card', '.lcc-dg-card:last-child']),
+    'dashview': ('dev/learner-preview.php?board=DashView', [], '.lcc-main',
+                 ['.lcc-tp-headright', '.lcc-dv-tiles', '.lcc-dv-why', '.lcc-dv-chart', '.lcc-dv-table']),
+    'briefing': ('dev/learner-preview.php?board=Briefing', [], '.lcc-br',
+                 ['.lcc-br-h1', '.lcc-br-tiles', '.lcc-br-list', '.lcc-br-ol', '.lcc-br-bars']),
+    'teacherblock': ('dev/learner-preview.php?board=TeacherBlock', [], 'aside.lcc-tb',
+                     ['.lcc-tb-ask', '.lcc-tb-tiles', '.lcc-tb-next', '.lcc-tb-button']),
 }
 HEIGHT = 760
 
