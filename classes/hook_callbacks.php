@@ -84,6 +84,14 @@ class hook_callbacks {
             // Measuring time must never break a page.
             debugging('Chronify.Compliance time tracking: ' . $e->getMessage(), DEBUG_DEVELOPER);
         }
+        // The / key opens Ask from any page, for people who can see the plugin.
+        if (page::show_primary_item()) {
+            $PAGE->requires->js_call_amd(
+                'local_chronifycompliance/ask_launch',
+                'init',
+                [(new \moodle_url('/local/chronifycompliance/index.php', null, 'ask'))->out(false)]
+            );
+        }
     }
 
     /**

@@ -40,8 +40,11 @@ $context = json_decode(file_get_contents($file), true);
     new moodle_url('/local/chronifycompliance/dev/learner-preview.php', ['board' => $board]),
     get_string('learnerreport:title', 'local_chronifycompliance')
 );
+// Boards drawn before Ask have no Ask strip; Ask boards set ask and what was typed.
+\local_chronifycompliance\local\page::$ask = !empty($context['ask']);
+$_GET['q'] = $context['typed'] ?? '';
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open($context['active'] ?? 'reports', true, null);
+echo \local_chronifycompliance\local\page::open($context['active'] ?? 'reports', true, $context['help'] ?? null);
 echo $OUTPUT->render_from_template($context['template'] ?? 'local_chronifycompliance/learner_person', $context);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

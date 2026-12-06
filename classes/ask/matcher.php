@@ -141,10 +141,18 @@ class matcher {
      * @param int $limit
      * @param int|null $userid Only questions this person may ask; null for the current user.
      * @param int|null $now
+     * @param string|null $only Score only this question (to answer it with the details of what was typed).
      * @return array matches (each: id, score, details (blank => [value, label]), text (the question with details
-     *     filled), missing (blanks still open)), nothing (true when no question fits well)
+     *     filled), missing (blanks still open)), nothing (true when no question fits well), found (every detail found),
+     *     understood (everyday phrase => the pool's words)
      */
-    public static function match(string $typed, int $limit = 3, ?int $userid = null, ?int $now = null): array {
+    public static function match(
+        string $typed,
+        int $limit = 3,
+        ?int $userid = null,
+        ?int $now = null,
+        ?string $only = null
+    ): array {
         global $USER;
         $userid ??= (int) $USER->id;
         $index = self::index();
@@ -159,7 +167,7 @@ class matcher {
             }
         }
         if (!$all) {
-            return ['matches' => [], 'nothing' => true];
+            return ['matches' => [], 'nothing' => true, 'found' => [], 'understood' => []];
         }
         $candidates = details::find($all, $typed, $index['vocabulary'], $now);
         $learned = learned::counts(implode(' ', $all));
@@ -167,6 +175,9 @@ class matcher {
         $allowed = [];
         $scored = [];
         foreach ($index['questions'] as $id => $q) {
+            if ($only !== null && $id !== $only) {
+                continue;
+            }
             $capability = $q['capability'];
             if (!isset($allowed[$capability])) {
                 $allowed[$capability] = has_capability($capability, $context, $userid);
@@ -178,7 +189,32 @@ class matcher {
         }
         usort($scored, fn($a, $b) => [$b['score'], $a['number']] <=> [$a['score'], $b['number']]);
         $top = array_slice($scored, 0, $limit);
-        return ['matches' => $top, 'nothing' => !$top || $top[0]['score'] < self::NOTHING];
+        return ['matches' => $top, 'nothing' => !$top || $top[0]['score'] < self::NOTHING, 'found' => $candidates,
+            'understood' => self::understood($typed)];
+    }
+
+    /**
+     * The everyday phrases of what was typed and the pool's words they became.
+     *
+     * @param string $typed
+     * @return array phrase => canonical words
+     */
+    public static function understood(string $typed): array {
+        $words = explode(' ', text::normalize($typed));
+        $map = self::synonyms();
+        $out = [];
+        $count = count($words);
+        for ($i = 0; $i < $count; $i++) {
+            for ($n = min(self::LONGEST, $count - $i); $n >= 1; $n--) {
+                $phrase = implode(' ', array_slice($words, $i, $n));
+                if (isset($map[$phrase])) {
+                    $out[$phrase] = $map[$phrase];
+                    $i += $n - 1;
+                    break;
+                }
+            }
+        }
+        return $out;
     }
 
     /**
@@ -271,6 +307,7 @@ class matcher {
             }
         }
         return ['id' => $q['id'], 'number' => $q['number'], 'kind' => $q['kind'], 'score' => round($score, 4),
+            'used' => count($used) + count($details), 'typed' => count($rest) + count($details),
             'details' => array_map(fn($d) => ['value' => $d['value'], 'label' => $d['label']], $details),
             'text' => $text, 'missing' => $missing];
     }

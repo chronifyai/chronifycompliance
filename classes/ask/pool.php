@@ -42,7 +42,7 @@ class pool {
     public const PAGES = ['overview', 'findings', 'completion', 'coursereport', 'check', 'fixhelp', 'fix', 'fixlog', 'ignores',
         'readiness', 'scorm', 'links', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals', 'recert', 'required',
         'notifications', 'courseprogress', 'withdrawals', 'terms', 'person', 'settings', 'export', 'data', 'report', 'reports',
-        'dashboards', 'briefing', 'help', 'setup'];
+        'dashboards', 'briefing', 'help', 'setup', 'ask', 'askwords'];
     /** @var string[] Pages every pool must lead to at least once. */
     public const REQUIRED_PAGES = ['overview', 'completion', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals',
         'required', 'notifications', 'data', 'reports', 'coursereport', 'person', 'scorm', 'links', 'help', 'setup'];

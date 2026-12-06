@@ -1,0 +1,87 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/askwords
+
+    Ask words: the site's own phrasings and the pairings Ask learned from use (AskWords board).
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "x", "meanings": [{"value": "learners", "label": "learners"}],
+        "words": [{"word": "residents", "means": "learners", "added": "Ana Ruiz, 2 Dec 2026", "removeurl": "#"}],
+        "haswords": true, "wordcount": "1 added",
+        "pairs": [{"typed": "who is late", "question": "How many people are overdue?", "count": 42, "forgeturl": "#"}],
+        "haspairs": true, "paircount": "1 pairing", "forgetallurl": "#"
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ask" data-region="askwords">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}ask:words:kicker, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-h1">{{#str}}ask:words:heading, local_chronifycompliance{{/str}}</h1>
+            <p class="lcc-tp-note">{{#str}}ask:words:note, local_chronifycompliance{{/str}}</p>
+        </div>
+    </header>
+    <div class="lcc-tp-body">
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}ask:words:yours, local_chronifycompliance{{/str}}</h2><span>{{wordcount}}</span></div>
+            <form method="post" action="{{actionurl}}" class="lcc-ask-addrow">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <label class="lcc-rn-label">{{#str}}ask:words:types, local_chronifycompliance{{/str}}
+                    <input type="text" name="word" required maxlength="100" class="lcc-ask-wordinput">
+                </label>
+                <label class="lcc-rn-label">{{#str}}ask:words:means, local_chronifycompliance{{/str}}
+                    <select name="means" class="lcc-rn-select">{{#meanings}}<option value="{{value}}">{{label}}</option>{{/meanings}}</select>
+                </label>
+                <button type="submit" class="lcc-tp-btn lcc-tp-btn-lime">{{#str}}add{{/str}}</button>
+            </form>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-ask-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}ask:words:col:types, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:words:col:means, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:words:col:added, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right"><span class="sr-only visually-hidden">{{#str}}remove{{/str}}</span></th>
+                    </tr></thead>
+                    <tbody>
+                        {{#words}}<tr><td>{{word}}</td><td>{{means}}</td><td>{{added}}</td><td class="lcc-tp-right"><a href="{{removeurl}}">{{#str}}remove{{/str}}</a></td></tr>{{/words}}
+                        {{^haswords}}<tr><td colspan="4" class="lcc-tp-soft">{{#str}}ask:words:none, local_chronifycompliance{{/str}}</td></tr>{{/haswords}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}ask:words:learned, local_chronifycompliance{{/str}}</h2><span>{{paircount}}</span>{{#forgetallurl}}<span class="lcc-tp-secend"><a class="lcc-tp-strong" href="{{forgetallurl}}">{{#str}}ask:words:forgetall, local_chronifycompliance{{/str}}</a></span>{{/forgetallurl}}</div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-ask-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}ask:words:col:typed, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:words:col:picked, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right">{{#str}}ask:words:col:times, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right"><span class="sr-only visually-hidden">{{#str}}ask:words:forget, local_chronifycompliance{{/str}}</span></th>
+                    </tr></thead>
+                    <tbody>
+                        {{#pairs}}<tr><td>{{typed}}</td><td>{{question}}</td><td class="lcc-tp-right">{{count}}</td><td class="lcc-tp-right"><a href="{{forgeturl}}">{{#str}}ask:words:forget, local_chronifycompliance{{/str}}</a></td></tr>{{/pairs}}
+                        {{^haspairs}}<tr><td colspan="4" class="lcc-tp-soft">{{#str}}ask:words:nopairs, local_chronifycompliance{{/str}}</td></tr>{{/haspairs}}
+                    </tbody>
+                </table>
+                <div class="lcc-tp-tablenote">{{#str}}ask:words:privacy, local_chronifycompliance{{/str}}</div>
+            </div>
+        </section>
+        <p class="lcc-tp-footnote">{{#str}}ask:words:pool, local_chronifycompliance{{/str}}</p>
+    </div>
+</div>

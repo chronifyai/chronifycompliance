@@ -159,6 +159,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
                 ? notifications_dashboard::overview() : null;
             $data['overview']['stagetpanels'] = plugins_overview::export($output);
+            $data['overview']['askhero'] = self::ask_hero();
             $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
@@ -471,5 +472,52 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
     public static function meter(?int $score): array {
         $on = $score === null ? 0 : (int) round($score / 10);
         return array_map(fn($i) => ['on' => $i < $on], range(0, 9));
+    }
+
+    /** @var array Example questions under the Overview's Ask, by area. */
+    public const ASK_EXAMPLES = [
+        'completion' => ['peopleoverdue', 'cantlearnerscompletecourse'],
+        'security' => ['alladministratorsusemulti', 'moodleversionaffectedknown'],
+        'upgrades' => ['readyupgradeversion', 'pluginsknownsecurityproblems'],
+        'people' => ['hasntstartedcourse', 'persondoing'],
+        'courses' => ['coursesneedlookweek', 'coursesstartsoonready'],
+        'site' => ['cronrunning', 'notificationsweresentperiod'],
+    ];
+
+    /**
+     * The Overview's Ask: the field, example questions by area and the person's recent questions (OverviewAsk board).
+     *
+     * @return array
+     */
+    public static function ask_hero(): array {
+        $component = 'local_chronifycompliance';
+        $areas = [];
+        foreach (self::ASK_EXAMPLES as $area => $ids) {
+            $questions = [];
+            foreach ($ids as $id) {
+                $text = preg_replace('/\s*\{[a-z]+\}/', '', \local_chronifycompliance\ask\pool::text($id));
+                $text = preg_replace('/\s+(in|to|of|for|with)\?$/', '?', $text);
+                $questions[] = ['text' => $text, 'url' => (new \moodle_url(
+                    '/local/chronifycompliance/ask.php',
+                    ['q' => $text, 'id' => $id]
+                ))->out(false)];
+            }
+            $areas[] = ['label' => get_string('ask:area:short:' . $area, $component), 'questions' => $questions];
+        }
+        $recent = [];
+        foreach (\local_chronifycompliance\ask\recent::get() as $r) {
+            $recent[] = ['text' => $r['q'], 'url' => (new \moodle_url(
+                '/local/chronifycompliance/ask.php',
+                ['q' => $r['q'], 'id' => $r['id']]
+            ))->out(false)];
+        }
+        return [
+            'actionurl' => (new \moodle_url('/local/chronifycompliance/ask.php'))->out(false),
+            'areas' => $areas,
+            'recent' => $recent,
+            'hasrecent' => (bool) $recent,
+            'builderurl' => \local_chronifycompliance\output\ask_view::BUILDER
+                ? (new \moodle_url('/local/chronifycompliance/ask.php', ['build' => 1]))->out(false) : null,
+        ];
     }
 }
