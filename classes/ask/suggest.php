@@ -61,7 +61,7 @@ class suggest {
             if (preg_match('/^\{([a-z]+)\}$/', $part, $m)) {
                 $detail = $match['details'][$m[1]] ?? null;
                 $out .= $detail ? \html_writer::span(s($detail['label']), 'lcc-ask-slot')
-                    : \html_writer::span(s(get_string('ask:blank:' . $m[1], self::C)), 'lcc-ask-slot is-open');
+                    : \html_writer::span(s(get_string('ask:kind:' . $m[1], self::C)), 'lcc-ask-slot is-open');
             } else {
                 $out .= s($part);
             }

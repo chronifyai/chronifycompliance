@@ -2435,6 +2435,17 @@
     "page:ask"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "buildquestion",
+   "number": 198,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:builder"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

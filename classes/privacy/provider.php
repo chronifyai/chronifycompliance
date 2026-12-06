@@ -94,7 +94,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
-        'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview'];
+        'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -385,6 +385,13 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'filters' => 'privacy:metadata:template:filters',
             'timecreated' => 'privacy:metadata:template:timecreated',
         ], 'privacy:metadata:template');
+        $collection->add_database_table('local_chronifycompliance_dash', [
+            'userid' => 'privacy:metadata:dash:userid',
+            'name' => 'privacy:metadata:dash:name',
+            'items' => 'privacy:metadata:dash:items',
+            'schedule' => 'privacy:metadata:dash:schedule',
+            'timecreated' => 'privacy:metadata:dash:timecreated',
+        ], 'privacy:metadata:dash');
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         foreach (\local_chronifycompliance\output\invitation::KEYS as $key) {
             $collection->add_user_preference(
@@ -579,7 +586,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             $data = [
                 'ignored' => [], 'fixes' => [], 'scans' => [], 'linkchecks' => [], 'changed' => [],
                 'activity' => [], 'completion' => [], 'progress' => [], 'account' => [], 'profilefields' => [],
-                'templates' => [], 'expertrequests' => [], 'frameworkreviews' => [], 'coursechanges' => [],
+                'templates' => [], 'dashboards' => [], 'expertrequests' => [], 'frameworkreviews' => [], 'coursechanges' => [],
                 'submissions' => [],
                 'finalgrade' => [],
                 'quizattempts' => [], 'gradedbyyou' => [], 'activityviews' => [], 'furthestactivity' => [],
@@ -750,6 +757,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                         'name' => $template->name,
                         'filters' => $template->filters,
                         'timecreated' => transform::datetime($template->timecreated),
+                    ];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_dash', ['userid' => $userid], 'name') as $dash) {
+                    $data['dashboards'][] = [
+                        'name' => $dash->name,
+                        'items' => $dash->items,
+                        'schedule' => $dash->schedule,
+                        'timecreated' => transform::datetime($dash->timecreated),
                     ];
                 }
             }
