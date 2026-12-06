@@ -34,8 +34,11 @@ if (!$courseid) {
     require_login(null, false);
     $search = trim(optional_param('q', '', PARAM_NOTAGS));
     $findurl = new moodle_url('/local/chronifycompliance/course.php');
-    \local_chronifycompliance\local\page::setup_site($findurl, get_string('coursereport:title', 'local_chronifycompliance'));
-    require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+    \local_chronifycompliance\local\page::setup_site(
+        $findurl,
+        get_string('coursereport:title', 'local_chronifycompliance'),
+        \local_chronifycompliance\local\page::SCOPED
+    );
     if (optional_param('suggest', 0, PARAM_BOOL)) {
         require_sesskey();
         header('Content-Type: application/json; charset=utf-8');
@@ -70,7 +73,10 @@ if ($courseid === (int) SITEID) {
 $course = get_course($courseid);
 require_login($course);
 $context = context_course::instance($course->id);
-require_capability('local/chronifycompliance:viewcoursereport', $context);
+// Teachers by the course, program managers by its category.
+if (!has_capability('local/chronifycompliance:viewcategoryreport', $context)) {
+    require_capability('local/chronifycompliance:viewcoursereport', $context);
+}
 
 $url = \local_chronifycompliance\local\page::keep_origin(
     new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id])

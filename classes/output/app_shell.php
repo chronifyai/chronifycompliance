@@ -89,9 +89,13 @@ class app_shell implements \core\output\named_templatable, \renderable {
     public function export_for_template(renderer_base $output): array {
         global $DB;
         $component = 'local_chronifycompliance';
-        $counts = self::get_counts();
+        $limited = \local_chronifycompliance\local\scope::for_user()->limited();
+        // Counts are the whole site's: a limited view shows none.
+        $counts = $limited ? [] : self::get_counts();
         $items = [];
-        $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
+        if (!$limited) {
+            $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
+        }
         foreach (workspace_nav::get_pages() as $key => $url) {
             $count = $counts[$key] ?? 0;
             $active = $key === $this->active;

@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\report;
 
 use local_chronifycompliance\data\dataset;
+use local_chronifycompliance\local\scope;
 
 /**
  * Filters of a report: period, category and course for the site reports; and for the reports about people (Course
@@ -226,6 +227,16 @@ final class filters {
      * @return array [sql, params]
      */
     public function courses_sql(string $column): array {
+        return self::within_scope($this->chosen_courses_sql($column), scope::for_user()->course_sql($column));
+    }
+
+    /**
+     * The chosen courses or categories alone, without the person's scope.
+     *
+     * @param string $column
+     * @return array [sql, params]
+     */
+    private function chosen_courses_sql(string $column): array {
         global $DB;
         if ($this->showby === 'course' && $this->courses) {
             [$insql, $params] = $DB->get_in_or_equal($this->courses, SQL_PARAMS_NAMED, 'fco');
@@ -259,8 +270,8 @@ final class filters {
      */
     public function people_sql(string $column, int $pass): array {
         global $DB;
-        $where = [];
-        $params = [];
+        [$scopesql, $params] = scope::for_user()->user_sql($column);
+        $where = $scopesql === '1 = 1' ? [] : [$scopesql];
         if ($this->search !== '') {
             $like = '%' . $DB->sql_like_escape($this->search) . '%';
             $parts = [];
@@ -304,6 +315,16 @@ final class filters {
      * @return array [sql, params]; sql is '1 = 1' without a course filter.
      */
     public function course_sql(string $column): array {
+        return self::within_scope($this->chosen_course_sql($column), scope::for_user()->course_sql($column));
+    }
+
+    /**
+     * The chosen course or category alone, without the person's scope.
+     *
+     * @param string $column
+     * @return array [sql, params]
+     */
+    private function chosen_course_sql(string $column): array {
         if ($this->courseid) {
             return ["{$column} = :fcourse", ['fcourse' => $this->courseid]];
         }
@@ -316,5 +337,22 @@ final class filters {
             }
         }
         return ['1 = 1', []];
+    }
+
+    /**
+     * A course condition limited to the person's scope.
+     *
+     * @param array $chosen [sql, params] of the filters
+     * @param array $scope [sql, params] of the scope
+     * @return array [sql, params]
+     */
+    public static function within_scope(array $chosen, array $scope): array {
+        if ($scope[0] === '1 = 1') {
+            return $chosen;
+        }
+        if ($chosen[0] === '1 = 1') {
+            return $scope;
+        }
+        return ['(' . $chosen[0] . ') AND ' . $scope[0], $chosen[1] + $scope[1]];
     }
 }

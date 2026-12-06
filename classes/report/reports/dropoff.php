@@ -286,4 +286,13 @@ class dropoff extends designed_report {
             'sort' => ['stoppedthere', SORT_DESC],
         ];
     }
+
+    /**
+     * Reports about the whole site are for leaders only.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [];
+    }
 }

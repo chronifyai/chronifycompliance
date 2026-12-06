@@ -171,18 +171,12 @@ class matcher {
         }
         $candidates = details::find($all, $typed, $index['vocabulary'], $now);
         $learned = learned::counts(implode(' ', $all));
-        $context = \context_system::instance();
-        $allowed = [];
         $scored = [];
         foreach ($index['questions'] as $id => $q) {
             if ($only !== null && $id !== $only) {
                 continue;
             }
-            $capability = $q['capability'];
-            if (!isset($allowed[$capability])) {
-                $allowed[$capability] = has_capability($capability, $context, $userid);
-            }
-            if (!$allowed[$capability]) {
+            if (!pool::allowed($id, $userid)) {
                 continue;
             }
             $scored[] = self::score($q, $all, $stop, $candidates, $index['weight'], $learned[$id] ?? 0);

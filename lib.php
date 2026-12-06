@@ -71,7 +71,10 @@ function local_chronifycompliance_security_checks(): array {
  * @param context $context
  */
 function local_chronifycompliance_extend_navigation_course(navigation_node $navigation, stdClass $course, context $context): void {
-    if ((int) $course->id === (int) SITEID || !has_capability('local/chronifycompliance:viewcoursereport', $context)) {
+    if (
+        (int) $course->id === (int) SITEID || !has_any_capability(['local/chronifycompliance:viewcoursereport',
+        'local/chronifycompliance:viewcategoryreport'], $context)
+    ) {
         return;
     }
     $navigation->add(

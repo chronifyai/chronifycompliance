@@ -249,14 +249,15 @@ class learner_person implements \core\output\named_templatable, \renderable {
         global $DB;
         $like = '%' . $DB->sql_like_escape($search) . '%';
         $fullname = $DB->sql_fullname('u.firstname', 'u.lastname');
+        [$scopesql, $scopeparams] = \local_chronifycompliance\local\scope::for_user()->person_sql('u.id');
         $users = $DB->get_records_sql(
             "SELECT u.id, u.email, " . implode(', ', array_map(fn($f) => 'u.' . $f, \core_user\fields::get_name_fields())) . "
                FROM {user} u
               WHERE u.deleted = 0 AND u.id <> :guest
                     AND (" . $DB->sql_like($fullname, ':name', false) . " OR " . $DB->sql_like('u.email', ':email', false)
-                    . " OR u.idnumber = :idnumber)
+                    . " OR u.idnumber = :idnumber) AND {$scopesql}
            ORDER BY u.lastname, u.firstname",
-            ['guest' => guest_user()->id, 'name' => $like, 'email' => $like, 'idnumber' => $search],
+            ['guest' => guest_user()->id, 'name' => $like, 'email' => $like, 'idnumber' => $search] + $scopeparams,
             0,
             $limit
         );

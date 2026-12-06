@@ -51,6 +51,17 @@ final class report_registry {
     }
 
     /**
+     * The reports a person may open: every report for leaders, the reports made for their view for others.
+     *
+     * @param \local_chronifycompliance\local\scope|null $scope Current user when null.
+     * @return base_report[]
+     */
+    public static function get_allowed_reports(?\local_chronifycompliance\local\scope $scope = null): array {
+        $scope ??= \local_chronifycompliance\local\scope::for_user();
+        return array_filter(self::get_reports(), fn(base_report $report) => $report->allowed($scope));
+    }
+
+    /**
      * One report.
      *
      * @param string $id

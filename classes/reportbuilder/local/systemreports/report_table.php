@@ -103,11 +103,12 @@ class report_table extends system_report {
     }
 
     /**
-     * Only administrators who may see site reports.
+     * Leaders, and the limited views the report is made for (cut to what they cover by the report's own conditions).
      *
      * @return bool
      */
     protected function can_view(): bool {
-        return has_capability('local/chronifycompliance:viewsitereport', \context_system::instance());
+        $report = report_registry::get_report((string) $this->get_parameter('report', '', PARAM_ALPHANUM));
+        return $report !== null && $report->allowed();
     }
 }

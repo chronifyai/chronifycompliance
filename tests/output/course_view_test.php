@@ -83,7 +83,7 @@ final class course_view_test extends \advanced_testcase {
         $old = $now - 40 * DAYSECS;
         $learners = [];
         for ($i = 0; $i < 4; $i++) {
-            $learners[] = $user = $gen->create_user();
+            $learners[] = $user = $gen->create_user(['firstname' => 'Learner' . $i, 'lastname' => 'Test']);
             $gen->enrol_user($user->id, $fire->id, 'student', 'manual', $old);
             $gen->enrol_user($user->id, $other->id, 'student', 'manual', $old);
             $DB->insert_record('course_completions', ['course' => $other->id, 'userid' => $user->id, 'timeenrolled' => $old,

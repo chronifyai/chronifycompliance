@@ -278,4 +278,13 @@ class courseprogress extends base_report {
                                 WHEN {alias}.risk >= {$high} THEN 'lcc-row-risk' ELSE '' END",
         ];
     }
+
+    /**
+     * Program managers, teachers and advisors, each cut to what they cover.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [\local_chronifycompliance\local\scope::COURSES, \local_chronifycompliance\local\scope::PEOPLE];
+    }
 }

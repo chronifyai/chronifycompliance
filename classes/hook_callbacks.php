@@ -54,7 +54,8 @@ class hook_callbacks {
             return;
         }
         $context = \context_course::instance($course->id);
-        if (!has_capability('local/chronifycompliance:viewcoursereport', $context)) {
+        $caps = ['local/chronifycompliance:viewcoursereport', 'local/chronifycompliance:viewcategoryreport'];
+        if (!has_any_capability($caps, $context)) {
             return;
         }
         $critical = finding_store::get_summary((int) $course->id)['critical'];

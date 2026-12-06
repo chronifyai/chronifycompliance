@@ -138,8 +138,9 @@ class overduetraining extends designed_report {
      * @return array [sql, params]
      */
     private function where(filters $filters, string $alias): array {
-        $where = "{$alias}.pass = :pass";
-        $params = ['pass' => $this->pass()];
+        [$scopesql, $params] = self::scope_where($alias);
+        $where = "{$alias}.pass = :pass AND {$scopesql}";
+        $params['pass'] = $this->pass();
         if ($course = (int) self::extra($filters, 'course')) {
             $where .= " AND {$alias}.courseid = :course";
             $params['course'] = $course;
@@ -341,5 +342,14 @@ class overduetraining extends designed_report {
             'columns' => $columns,
             'sort' => ['days', SORT_DESC],
         ];
+    }
+
+    /**
+     * Program managers, teachers and advisors, each cut to what they cover.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [\local_chronifycompliance\local\scope::COURSES, \local_chronifycompliance\local\scope::PEOPLE];
     }
 }

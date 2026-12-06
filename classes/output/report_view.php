@@ -49,7 +49,7 @@ class report_view implements \core\output\named_templatable, \renderable {
      * @param filters $filters
      */
     public function __construct(string $reportid, filters $filters) {
-        $reports = report_registry::get_reports();
+        $reports = report_registry::get_allowed_reports();
         $this->report = $reports[$reportid] ?? reset($reports);
         $this->filters = $filters;
     }
@@ -90,7 +90,7 @@ class report_view implements \core\output\named_templatable, \renderable {
         // The switcher lists pinned reports first, then the rest by name.
         $pins = \local_chronifycompliance\report\catalog_prefs::get()['pins'];
         $list = [];
-        foreach (report_registry::get_reports() as $id => $item) {
+        foreach (report_registry::get_allowed_reports() as $id => $item) {
             $list[] = ['name' => $item->get_name(), 'active' => $id === $report->get_id(),
                 'pinned' => in_array($id, $pins, true),
                 'url' => (new moodle_url($url, ['report' => $id, 'period' => $this->filters->period]))->out(false)];
@@ -114,7 +114,10 @@ class report_view implements \core\output\named_templatable, \renderable {
         if (in_array('category', $offered, true)) {
             $all = !$this->filters->categoryid;
             $options = [['value' => 0, 'label' => get_string('reports:all', $component), 'selected' => $all]];
-            foreach (\core_course_category::make_categories_list() as $id => $name) {
+            $categorylist = \local_chronifycompliance\local\scope::for_user()->filter_categories(
+                \core_course_category::make_categories_list()
+            );
+            foreach ($categorylist as $id => $name) {
                 $options[] = ['value' => $id, 'label' => $name, 'selected' => (int) $id === $this->filters->categoryid];
             }
             $filters[] = ['name' => 'category', 'label' => get_string('category'), 'options' => $options];
@@ -270,14 +273,19 @@ class report_view implements \core\output\named_templatable, \renderable {
 
         $courses = [];
         if (in_array('courses', $offered, true)) {
-            $records = $DB->get_records_select_menu('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname');
+            $records = \local_chronifycompliance\local\scope::for_user()->filter_courses(
+                $DB->get_records_select_menu('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname')
+            );
             foreach ($records as $id => $name) {
                 $courses[] = ['value' => $id, 'label' => format_string($name, true, ['context' => \context_system::instance()]),
                     'selected' => in_array((int) $id, $f->courses, true)];
             }
         }
         $categories = [];
-        foreach (\core_course_category::make_categories_list() as $id => $name) {
+        $categorylist = \local_chronifycompliance\local\scope::for_user()->filter_categories(
+            \core_course_category::make_categories_list()
+        );
+        foreach ($categorylist as $id => $name) {
             $categories[] = ['value' => $id, 'label' => $name, 'selected' => in_array((int) $id, $f->categories, true)];
         }
 

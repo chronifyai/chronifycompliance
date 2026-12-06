@@ -30,10 +30,14 @@ require(__DIR__ . '/../../config.php');
 require_login(null, false);
 \local_chronifycompliance\local\page::setup_site(
     new moodle_url('/local/chronifycompliance/index.php'),
-    get_string('dashboard:title', 'local_chronifycompliance')
+    get_string('dashboard:title', 'local_chronifycompliance'),
+    \local_chronifycompliance\local\page::SCOPED
 );
 $context = context_system::instance();
-require_capability('local/chronifycompliance:viewsitereport', $context);
+// Program managers, teachers and advisors start on the reports their view covers.
+if (\local_chronifycompliance\local\scope::for_user()->limited()) {
+    redirect(new moodle_url('/local/chronifycompliance/reports.php'));
+}
 $url = new moodle_url('/local/chronifycompliance/index.php');
 
 scan_controls::handle(optional_param('action', '', PARAM_ALPHA), $url);

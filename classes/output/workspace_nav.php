@@ -39,6 +39,8 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
         'data' => 'data.php',
         'help' => 'help.php',
     ];
+    /** @var string[] Pages a limited view (program manager, teacher, advisor) opens. */
+    public const LIMITED_PAGES = ['reports', 'help'];
 
     /**
      * Constructor.
@@ -59,7 +61,11 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
     public static function get_pages(): array {
         global $CFG;
         $pages = [];
+        $limited = \local_chronifycompliance\local\scope::for_user()->limited();
         foreach (self::PAGES as $key => $script) {
+            if ($limited && !in_array($key, self::LIMITED_PAGES, true)) {
+                continue;
+            }
             if (file_exists($CFG->dirroot . '/local/chronifycompliance/' . $script)) {
                 $pages[$key] = new moodle_url('/local/chronifycompliance/' . $script);
             }

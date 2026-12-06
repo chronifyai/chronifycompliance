@@ -201,12 +201,16 @@ class design {
         $component = 'local_chronifycompliance';
         $current = (string) ($filters->extra['scope'] ?? '');
         $options = [['value' => '', 'label' => $alllabel ?: get_string('design:allcourses', $component)]];
-        foreach (\core_course_category::make_categories_list() as $id => $name) {
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        foreach ($scope->filter_categories(\core_course_category::make_categories_list()) as $id => $name) {
             $options[] = ['value' => 'k' . $id, 'label' => $name];
         }
-        $count = $DB->count_records_select('course', 'id <> :site', ['site' => SITEID]);
+        $count = $scope->site ? $DB->count_records_select('course', 'id <> :site', ['site' => SITEID])
+            : count($scope->course_ids() ?? []);
         if ($count <= self::MAX_SCOPE_COURSES) {
-            $courses = $DB->get_records_select('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname');
+            $courses = $scope->filter_courses(
+                $DB->get_records_select('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname')
+            );
             foreach ($courses as $course) {
                 $options[] = ['value' => 'c' . $course->id, 'label' => format_string(
                     $course->fullname,
@@ -226,6 +230,20 @@ class design {
      * @return array [sql, params]; sql is '1 = 1' for all courses.
      */
     public static function scope_sql(filters $filters, string $column): array {
+        return filters::within_scope(
+            self::chosen_scope_sql($filters, $column),
+            \local_chronifycompliance\local\scope::for_user()->course_sql($column)
+        );
+    }
+
+    /**
+     * The course or category chosen in the report's scope dropdown alone.
+     *
+     * @param filters $filters
+     * @param string $column
+     * @return array [sql, params]
+     */
+    private static function chosen_scope_sql(filters $filters, string $column): array {
         global $DB;
         $scope = (string) ($filters->extra['scope'] ?? '');
         if (preg_match('/^c(\d+)$/', $scope, $m)) {

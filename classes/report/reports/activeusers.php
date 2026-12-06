@@ -414,4 +414,13 @@ class activeusers extends base_report {
         return "(SELECT st.{$column} FROM {" . \local_chronifycompliance\data\datasets\sitetime::TABLE . "} st
                   WHERE st.pass = {$pass} AND st.day = {alias}.day)";
     }
+
+    /**
+     * Reports about the whole site are for leaders only.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [];
+    }
 }
