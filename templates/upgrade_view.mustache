@@ -53,7 +53,7 @@
             <div class="lcc-tp-seg" role="group" aria-label="{{#str}}upgrade:target, local_chronifycompliance{{/str}}">
                 {{#targets}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/targets}}
             </div>
-            <span class="lcc-tp-targetend">
+            <div class="lcc-tp-targetend">
                 <a class="lcc-tp-btn" href="{{checkurl}}">{{#str}}upgrade:checkagain, local_chronifycompliance{{/str}}</a>
                 <details class="lcc-tp-menu">
                     <summary class="lcc-tp-btn">{{#str}}upgrade:download, local_chronifycompliance{{/str}} &#9662;</summary>
@@ -62,7 +62,7 @@
                         <a href="{{csvurl}}">{{#str}}upgrade:download:csv, local_chronifycompliance{{/str}}</a>
                     </div>
                 </details>
-            </span>
+            </div>
         </div>
         <div class="lcc-tp-tiles lcc-tp-tiles4">
             {{#tiles}}
