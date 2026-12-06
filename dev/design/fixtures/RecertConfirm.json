@@ -1,0 +1,192 @@
+{
+ "template": "local_chronifycompliance/renewals",
+ "active": "reports",
+ "heading": "4 courses renew. Reset when due is on for 1.",
+ "actionurl": "#",
+ "searchurl": "#",
+ "search": "",
+ "sesskey": "x",
+ "max": 120,
+ "reporturl": "#",
+ "tablenote": "Courses with completion tracking. Empty months: the course is not followed.",
+ "fields": [
+  {
+   "key": "department",
+   "label": "Department",
+   "selected": true
+  }
+ ],
+ "notifytext": "Learners get <b>Your training is open again</b> when that notification is on. It is off now.",
+ "notifyurl": "#",
+ "cancelurl": "#",
+ "hasrows": true,
+ "confirm": {
+  "courseid": 1,
+  "mode": "before",
+  "kicker": "Fire safety refresher · Reset when due",
+  "heading": "23 people will have the course opened again in the next 30 days",
+  "intro": "5 of them tonight, because their renewal has lapsed or lapses within 30 days. After that, each person 30 days before their renewal lapses.",
+  "hasfield": true,
+  "fieldlabel": "DEPARTMENT",
+  "hasrows": true,
+  "rows": [
+   {
+    "name": "Maria Lopez",
+    "url": "#",
+    "field": "Care services",
+    "completed": "19 Nov 2025",
+    "lapses": "19 Nov 2026",
+    "reset": "Tonight",
+    "tonight": true
+   },
+   {
+    "name": "James Okafor",
+    "url": "#",
+    "field": "Kitchen",
+    "completed": "2 Dec 2025",
+    "lapses": "2 Dec 2026",
+    "reset": "Tonight",
+    "tonight": true
+   },
+   {
+    "name": "Priya Shah",
+    "url": "#",
+    "field": "Care services",
+    "completed": "9 Dec 2025",
+    "lapses": "9 Dec 2026",
+    "reset": "Tonight",
+    "tonight": true
+   },
+   {
+    "name": "Tom Wilson",
+    "url": "#",
+    "field": "Maintenance",
+    "completed": "15 Dec 2025",
+    "lapses": "15 Dec 2026",
+    "reset": "Tonight",
+    "tonight": true
+   },
+   {
+    "name": "Aisha Bello",
+    "url": "#",
+    "field": "Kitchen",
+    "completed": "28 Dec 2025",
+    "lapses": "28 Dec 2026",
+    "reset": "Tonight",
+    "tonight": true
+   },
+   {
+    "name": "Lena Fischer",
+    "url": "#",
+    "field": "Care services",
+    "completed": "10 Jan 2026",
+    "lapses": "10 Jan 2027",
+    "reset": "11 Dec 2026",
+    "tonight": false
+   }
+  ],
+  "more": "And 17 more.",
+  "downloadurl": "#",
+  "resettext": "course completion and the 6 activity completions the course needs.",
+  "rest": "",
+  "cancelurl": "#"
+ },
+ "rows": [
+  {
+   "id": 1,
+   "name": "Fire safety refresher",
+   "url": "#",
+   "meta": "FIRE · 212 PEOPLE",
+   "months": 12,
+   "on": true,
+   "hasperiod": true,
+   "due": "23",
+   "last": "1 Dec 2026, 18 people",
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Safeguarding 2026",
+   "url": "#",
+   "meta": "SAFE26 · 160 PEOPLE",
+   "months": 24,
+   "on": true,
+   "hasperiod": true,
+   "due": "4",
+   "last": "28 Nov 2026, 6 people",
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": false
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Manual handling",
+   "url": "#",
+   "meta": "MANHAND · 96 PEOPLE",
+   "months": 12,
+   "on": false,
+   "hasperiod": true,
+   "due": "11 due",
+   "last": null,
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Data protection basics",
+   "url": "#",
+   "meta": "GDPR1 · 318 PEOPLE",
+   "months": 12,
+   "on": false,
+   "hasperiod": true,
+   "due": "0 due",
+   "last": null,
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  }
+ ]
+}

@@ -17,53 +17,154 @@
 {{!
     @template local_chronifycompliance/renewals
 
-    Renewal periods of courses for the Certifications and renewals report, and the profile field it shows.
+    Renewal periods: how long a completion stays valid, and Reset when due per course. With confirm, the dialog that
+    shows who would be reset in the next 30 days the first time Reset when due is turned on for a course.
 
     Example context (json):
     {
-        "actionurl": "#", "searchurl": "#", "search": "", "sesskey": "x", "max": 120, "reporturl": "#",
-        "hasrows": true, "rows": [{"id": 2, "name": "Fire safety refresher", "shortname": "FIRE", "months": 12}],
-        "fields": [{"key": "department", "label": "Department", "selected": true}]
+        "heading": "4 courses renew. Reset when due is on for 2.", "actionurl": "#", "searchurl": "#", "search": "",
+        "sesskey": "x", "max": 120, "reporturl": "#", "tablenote": "Courses with completion tracking.",
+        "fields": [{"key": "department", "label": "Department", "selected": true}],
+        "hasrows": true, "rows": [{"id": 2, "name": "Fire safety refresher", "url": "#", "meta": "FIRE · 212 PEOPLE",
+            "months": 12, "on": true, "hasperiod": true, "due": "23", "last": "1 Dec 2026, 18 people", "historyurl": "#",
+            "modes": [{"value": "before", "label": "30 days before it lapses", "selected": true}]}],
+        "notifytext": "Learners get Your training is open again when that notification is on. It is off now.",
+        "notifyurl": "#", "cancelurl": "#", "confirm": null
     }
 }}
-<div class="local-chronifycompliance-renewals">
-    <h2>{{#str}}renewals:title, local_chronifycompliance{{/str}}</h2>
-    <p>{{#str}}renewals:intro, local_chronifycompliance{{/str}} <a href="{{reporturl}}">{{#str}}renewals:openreport, local_chronifycompliance{{/str}}</a></p>
-    <form method="get" action="{{searchurl}}" class="form-inline mb-3" role="search">
-        <label class="sr-only visually-hidden" for="lcc-renewals-search">{{#str}}search{{/str}}</label>
-        <input type="search" class="form-control mr-2 me-2" id="lcc-renewals-search" name="search" value="{{search}}"
-            placeholder="{{#str}}renewals:search, local_chronifycompliance{{/str}}">
-        <button type="submit" class="btn btn-secondary">{{#str}}search{{/str}}</button>
-    </form>
-    <form method="post" action="{{actionurl}}">
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-rn" data-region="renewals">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}renewals:kicker, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{#str}}renewals:note, local_chronifycompliance{{/str}}</p>
+        </div>
+    </header>
+    {{#confirm}}
+    <div class="lcc-rn-overlay">
+        <form method="post" action="{{actionurl}}" class="lcc-rn-dialog" role="dialog" aria-modal="true" aria-labelledby="lcc-rn-dialog-title">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="turnon" value="{{courseid}}">
+            <input type="hidden" name="mode" value="{{mode}}">
+            <input type="hidden" name="rest" value="{{rest}}">
+            <div>
+                <div class="lcc-rn-kicker">{{kicker}}</div>
+                <h2 id="lcc-rn-dialog-title" class="lcc-rn-dialogtitle">{{heading}}</h2>
+                <p class="lcc-rn-dialogintro">{{intro}}</p>
+            </div>
+            {{#hasrows}}
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-rn-ptable">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}renewals:col:person, local_chronifycompliance{{/str}}</th>
+                            {{#hasfield}}<th scope="col">{{fieldlabel}}</th>{{/hasfield}}
+                            <th scope="col">{{#str}}renewals:col:completed, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}renewals:col:lapses, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}renewals:col:resetdate, local_chronifycompliance{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr>
+                            <td><a class="lcc-tp-strong" href="{{url}}">{{name}}</a></td>
+                            {{#hasfield}}<td>{{field}}</td>{{/hasfield}}
+                            <td>{{completed}}</td>
+                            <td>{{lapses}}</td>
+                            <td>{{#tonight}}<b>{{reset}}</b>{{/tonight}}{{^tonight}}{{reset}}{{/tonight}}</td>
+                        </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+                <div class="lcc-tp-tablenote">{{more}} <a href="{{downloadurl}}">{{#str}}renewals:confirm:download, local_chronifycompliance{{/str}}</a></div>
+            </div>
+            {{/hasrows}}
+            <div class="lcc-rn-pair">
+                <div class="lcc-rn-pairitem"><b>{{#str}}renewals:confirm:resetlabel, local_chronifycompliance{{/str}}</b> {{resettext}}</div>
+                <div class="lcc-rn-pairitem lcc-rn-soft"><b>{{#str}}renewals:confirm:keptlabel, local_chronifycompliance{{/str}}</b> {{#str}}renewals:confirm:kept, local_chronifycompliance{{/str}}</div>
+            </div>
+            <div class="lcc-rn-box">{{#str}}renewals:confirm:undo, local_chronifycompliance{{/str}}</div>
+            <div class="lcc-rn-buttons">
+                <button type="submit" class="lcc-tp-btn lcc-tp-btn-lime">{{#str}}renewals:confirm:turnon, local_chronifycompliance{{/str}}</button>
+                <a class="lcc-tp-btn" href="{{cancelurl}}">{{#str}}cancel{{/str}}</a>
+            </div>
+        </form>
+    </div>
+    {{/confirm}}
+    {{^confirm}}
+    <form method="get" action="{{searchurl}}" id="lcc-rn-search" role="search"></form>
+    <form method="post" action="{{actionurl}}" class="lcc-tp-body">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="save" value="1">
-        <div class="form-group mb-3">
-            <label for="lcc-renewals-field">{{#str}}renewals:field, local_chronifycompliance{{/str}}</label>
-            <select class="custom-select form-select" id="lcc-renewals-field" name="certfield">
-                {{#fields}}<option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/fields}}
-            </select>
+        <div class="lcc-rn-tools">
+            <label class="lcc-rn-label">{{#str}}renewals:search, local_chronifycompliance{{/str}}
+                <input type="search" form="lcc-rn-search" name="search" value="{{search}}" class="lcc-rn-search"
+                    placeholder="{{#str}}renewals:search:placeholder, local_chronifycompliance{{/str}}">
+            </label>
+            <label class="lcc-rn-label">{{#str}}renewals:field, local_chronifycompliance{{/str}}
+                <select name="certfield" class="lcc-rn-select">
+                    {{#fields}}<option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/fields}}
+                </select>
+            </label>
+            <a class="lcc-rn-report lcc-tp-strong" href="{{reporturl}}">{{#str}}renewals:openreport, local_chronifycompliance{{/str}}</a>
         </div>
-        {{#hasrows}}
-        <table class="generaltable">
-            <thead>
-                <tr>
-                    <th scope="col">{{#str}}course{{/str}}</th>
-                    <th scope="col">{{#str}}renewals:months, local_chronifycompliance{{/str}}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{#rows}}
-                <tr>
-                    <td><label for="lcc-renewal-{{id}}">{{name}}</label> <span class="text-muted">{{shortname}}</span></td>
-                    <td><input type="number" min="0" max="{{max}}" class="form-control" style="max-width: 8rem;"
-                        id="lcc-renewal-{{id}}" name="months[{{id}}]" value="{{months}}"></td>
-                </tr>
-                {{/rows}}
-            </tbody>
-        </table>
-        {{/hasrows}}
-        {{^hasrows}}<p>{{#str}}renewals:nocourses, local_chronifycompliance{{/str}}</p>{{/hasrows}}
-        <button type="submit" class="btn btn-primary">{{#str}}savechanges{{/str}}</button>
+        <div class="lcc-tp-tablewrap" tabindex="0">
+            <table class="lcc-tp-table lcc-rn-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}course{{/str}}</th>
+                        <th scope="col">{{#str}}renewals:col:months, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}renewals:col:reset, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}renewals:col:when, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right">{{#str}}renewals:col:due, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}renewals:col:last, local_chronifycompliance{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr data-course="{{id}}">
+                        <td><a class="lcc-tp-strong" href="{{url}}">{{name}}</a><div class="lcc-tp-comp">{{meta}}</div></td>
+                        <td><input type="number" min="0" max="{{max}}" class="lcc-rn-months" name="months[{{id}}]" value="{{months}}"
+                            aria-label="{{#str}}renewals:months:label, local_chronifycompliance, {{name}}{{/str}}"></td>
+                        <td><label class="lcc-rn-switch"><input type="checkbox" name="reset[{{id}}]" value="1"{{#on}} checked{{/on}}
+                            data-action="reset" aria-label="{{#str}}renewals:reset:label, local_chronifycompliance, {{name}}{{/str}}"><i aria-hidden="true"><i></i></i></label></td>
+                        <td><select name="when[{{id}}]" class="lcc-rn-select lcc-rn-when"{{^on}} disabled{{/on}}
+                            aria-label="{{#str}}renewals:when:label, local_chronifycompliance, {{name}}{{/str}}">
+                            {{#modes}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/modes}}
+                        </select></td>
+                        <td class="lcc-tp-right">{{#on}}<b>{{due}}</b>{{/on}}{{^on}}<span class="lcc-tp-muted">{{due}}</span>{{/on}}</td>
+                        <td>{{#last}}{{last}}<div class="lcc-rn-history"><a href="{{historyurl}}">{{#str}}renewals:history, local_chronifycompliance{{/str}}</a></div>{{/last}}{{^last}}<span class="lcc-tp-soft">{{#str}}never{{/str}}</span>{{/last}}</td>
+                    </tr>
+                    {{/rows}}
+                    {{^hasrows}}<tr><td colspan="6" class="lcc-tp-soft">{{#str}}renewals:nocourses, local_chronifycompliance{{/str}}</td></tr>{{/hasrows}}
+                </tbody>
+            </table>
+            <div class="lcc-tp-tablenote">{{tablenote}}</div>
+        </div>
+        <div class="lcc-rn-cards">
+            <section class="lcc-rn-card">
+                <h2>{{#str}}renewals:does, local_chronifycompliance{{/str}}</h2>
+                <ul><li>{{#str}}renewals:does:1, local_chronifycompliance{{/str}}</li><li>{{#str}}renewals:does:2, local_chronifycompliance{{/str}}</li><li>{{#str}}renewals:does:3, local_chronifycompliance{{/str}}</li></ul>
+            </section>
+            <section class="lcc-rn-card">
+                <h2>{{#str}}renewals:stays, local_chronifycompliance{{/str}}</h2>
+                <ul><li>{{#str}}renewals:stays:1, local_chronifycompliance{{/str}}</li><li>{{#str}}renewals:stays:2, local_chronifycompliance{{/str}}</li><li>{{#str}}renewals:stays:3, local_chronifycompliance{{/str}}</li></ul>
+            </section>
+            <section class="lcc-rn-card">
+                <h2>{{#str}}renewals:told, local_chronifycompliance{{/str}}</h2>
+                <p>{{{notifytext}}}</p>
+                <div class="lcc-rn-cardlink"><a class="lcc-tp-strong" href="{{notifyurl}}">{{#str}}renewals:opennotifications, local_chronifycompliance{{/str}}</a></div>
+            </section>
+        </div>
+        <div class="lcc-rn-buttons">
+            <button type="submit" class="lcc-tp-btn lcc-tp-btn-lime">{{#str}}savechanges{{/str}}</button>
+            <a class="lcc-tp-btn" href="{{cancelurl}}">{{#str}}cancel{{/str}}</a>
+        </div>
     </form>
+    {{/confirm}}
 </div>
+{{#js}}
+require(['local_chronifycompliance/renewals'], function(renewals) {
+    renewals.init('[data-region="renewals"]');
+});
+{{/js}}

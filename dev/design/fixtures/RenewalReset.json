@@ -1,0 +1,122 @@
+{
+ "template": "local_chronifycompliance/renewals",
+ "active": "reports",
+ "heading": "4 courses renew. Reset when due is on for 2.",
+ "actionurl": "#",
+ "searchurl": "#",
+ "search": "",
+ "sesskey": "x",
+ "max": 120,
+ "reporturl": "#",
+ "tablenote": "Courses with completion tracking. Empty months: the course is not followed.",
+ "fields": [
+  {
+   "key": "department",
+   "label": "Department",
+   "selected": true
+  }
+ ],
+ "notifytext": "Learners get <b>Your training is open again</b> when that notification is on. It is off now.",
+ "notifyurl": "#",
+ "cancelurl": "#",
+ "hasrows": true,
+ "confirm": null,
+ "rows": [
+  {
+   "id": 1,
+   "name": "Fire safety refresher",
+   "url": "#",
+   "meta": "FIRE · 212 PEOPLE",
+   "months": 12,
+   "on": true,
+   "hasperiod": true,
+   "due": "23",
+   "last": "1 Dec 2026, 18 people",
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Safeguarding 2026",
+   "url": "#",
+   "meta": "SAFE26 · 160 PEOPLE",
+   "months": 24,
+   "on": true,
+   "hasperiod": true,
+   "due": "4",
+   "last": "28 Nov 2026, 6 people",
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": false
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Manual handling",
+   "url": "#",
+   "meta": "MANHAND · 96 PEOPLE",
+   "months": 12,
+   "on": false,
+   "hasperiod": true,
+   "due": "11 due",
+   "last": null,
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Data protection basics",
+   "url": "#",
+   "meta": "GDPR1 · 318 PEOPLE",
+   "months": 12,
+   "on": false,
+   "hasperiod": true,
+   "due": "0 due",
+   "last": null,
+   "historyurl": "#",
+   "modes": [
+    {
+     "value": "before",
+     "label": "30 days before it lapses",
+     "selected": true
+    },
+    {
+     "value": "day",
+     "label": "On the day it lapses",
+     "selected": false
+    }
+   ]
+  }
+ ]
+}

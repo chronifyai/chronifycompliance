@@ -103,6 +103,103 @@ if ($action === 'recheck' || $action === 'analyzescorm') {
     );
 }
 
+if ($action === 'recertreset' || $action === 'recertcsv') {
+    require_sesskey();
+    require_capability('local/chronifycompliance:applyfix', $context);
+    $trainingurl = new moodle_url($url, ['tab' => 'training']);
+    if ($action === 'recertcsv') {
+        require_once($CFG->libdir . '/csvlib.class.php');
+        $records = \local_chronifycompliance\recert\history::for_course((int) $course->id);
+        $ids = [];
+        foreach ($records as $record) {
+            $ids[] = (int) $record->userid;
+            $ids[] = (int) $record->resetby;
+        }
+        $names = \local_chronifycompliance\output\course_view::users($ids);
+        $csv = new csv_export_writer();
+        $csv->set_filename('past-completions-' . $course->shortname);
+        $csv->add_data([get_string('coursereport:tr:col:learner', 'local_chronifycompliance'),
+            get_string('renewals:col:completed', 'local_chronifycompliance'),
+            get_string('coursereport:tr:col:grade', 'local_chronifycompliance'),
+            get_string('coursereport:tr:col:certificate', 'local_chronifycompliance'),
+            get_string('renewals:col:resetdate', 'local_chronifycompliance'),
+            get_string('coursereport:tr:col:how', 'local_chronifycompliance')]);
+        foreach ($records as $record) {
+            $cells = \local_chronifycompliance\output\course_view::past_cells($record, $names);
+            $csv->add_data([$names[(int) $record->userid] ?? '', $cells['completed'], $cells['grade'], $cells['certificate'],
+                $cells['reset'], $cells['how']]);
+        }
+        $csv->download_file();
+        die();
+    }
+    // The chosen learners, or everyone ready with Choose all; only people ready to take it again are reset.
+    $ready = array_map(
+        fn($r) => (int) $r->userid,
+        \local_chronifycompliance\recert\ready::people((int) $course->id, time())
+    );
+    if (optional_param('all', 0, PARAM_BOOL)) {
+        $userids = $ready;
+    } else {
+        $chosen = optional_param_array('users', [], PARAM_INT) ?: explode(',', optional_param('userids', '', PARAM_SEQUENCE));
+        $userids = array_values(array_intersect($ready, array_map('intval', $chosen)));
+    }
+    if (!$userids) {
+        redirect(
+            $trainingurl,
+            get_string('coursereport:tr:nonechosen', 'local_chronifycompliance'),
+            null,
+            \core\output\notification::NOTIFY_WARNING
+        );
+    }
+    if (!optional_param('confirm', 0, PARAM_BOOL)) {
+        // Preview: how many, what is reset and what is kept, then confirm.
+        $continue = new moodle_url($url, ['action' => 'recertreset', 'confirm' => 1, 'userids' => implode(',', $userids),
+            'sesskey' => sesskey()]);
+        echo $OUTPUT->header();
+        echo $OUTPUT->confirm(
+            get_string(
+                count($userids) === 1 ? 'coursereport:tr:confirm:one' : 'coursereport:tr:confirm',
+                'local_chronifycompliance',
+                (object) ['count' => count($userids), 'course' => format_string($course->fullname),
+                'activities' => count(\local_chronifycompliance\fix\completion_reset::criteria_cmids((int) $course->id))]
+            ),
+            new single_button(
+                $continue,
+                get_string(
+                    count($userids) === 1 ? 'coursereport:tr:resetnow:one' : 'coursereport:tr:resetnow',
+                    'local_chronifycompliance',
+                    count($userids)
+                ),
+                'post',
+                single_button::BUTTON_PRIMARY
+            ),
+            $trainingurl
+        );
+        echo $OUTPUT->footer();
+        die();
+    }
+    $done = 0;
+    foreach ($userids as $userid) {
+        if (
+            \local_chronifycompliance\fix\fixer::reset_completion(
+                (int) $course->id,
+                $userid,
+                \local_chronifycompliance\recert\history::NOW,
+                (int) $USER->id
+            )
+        ) {
+            $done++;
+        }
+    }
+    \local_chronifycompliance\data\refresher::request('certifications');
+    redirect(
+        $trainingurl,
+        get_string('coursereport:tr:resetdone', 'local_chronifycompliance', $done),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+
 if ($action === 'checklinks') {
     require_sesskey();
     require_capability('local/chronifycompliance:checklinks', $context);

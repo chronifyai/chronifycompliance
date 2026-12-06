@@ -266,7 +266,41 @@ class learner_tabs {
             'certcount' => get_string('learnerreport:tr:issued', self::C, count($certs)),
             'coming' => $coming,
             'hascoming' => (bool) $coming,
+            'past' => self::export_past($userid),
+            'haspast' => (bool) \local_chronifycompliance\recert\history::for_user($userid),
         ];
+    }
+
+    /**
+     * Past completions kept when a course was opened again for renewal.
+     *
+     * @param int $userid
+     * @return array
+     */
+    private static function export_past(int $userid): array {
+        global $DB;
+        $records = \local_chronifycompliance\recert\history::for_user($userid);
+        if (!$records) {
+            return [];
+        }
+        $courses = $DB->get_records_list(
+            'course',
+            'id',
+            array_unique(array_map(fn($r) => (int) $r->courseid, $records)),
+            '',
+            'id, fullname'
+        );
+        $users = course_view::users(array_map(fn($r) => (int) $r->resetby, $records));
+        $rows = [];
+        foreach ($records as $record) {
+            $courseid = (int) $record->courseid;
+            $rows[] = [
+                'course' => isset($courses[$courseid]) ? format_string($courses[$courseid]->fullname) : '',
+                'url' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid, 'tab' => 'training']))
+                    ->out(false),
+            ] + course_view::past_cells($record, $users);
+        }
+        return $rows;
     }
 
     /**

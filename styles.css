@@ -8383,3 +8383,280 @@ textarea.lcc-nt-box {
     flex: 1 1 420px;
     min-width: 0;
 }
+
+/* Renewal periods and the Reset when due confirm dialog (RenewalReset, RecertConfirm boards). */
+.lcc-rn-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+.lcc-app .lcc-rn-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-rn-search {
+    width: 280px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #9aa0a8;
+    border-radius: 0;
+    font-size: 14px;
+    min-height: 40px;
+    box-sizing: border-box;
+    color: var(--lcc-ink);
+    background: var(--lcc-surface);
+}
+.lcc-app .lcc-rn-select {
+    padding: 9px 12px;
+    border: 1px solid #9aa0a8;
+    border-radius: 0;
+    font-size: 14px;
+    min-height: 40px;
+    color: var(--lcc-ink);
+    background: var(--lcc-surface);
+    box-sizing: border-box;
+}
+.lcc-app .lcc-rn-table .lcc-rn-select {
+    padding: 8px 10px;
+}
+.lcc-app .lcc-rn-select:disabled {
+    color: #9aa0a8;
+}
+.lcc-app .lcc-rn-report {
+    margin-left: auto;
+    font-size: 14px;
+    padding-bottom: 10px;
+}
+.lcc-tp-table.lcc-rn-table {
+    min-width: 960px;
+}
+.lcc-tp-table.lcc-rn-ptable {
+    min-width: 760px;
+}
+.lcc-app .lcc-rn-months {
+    width: 72px;
+    padding: 8px 10px;
+    border: 1px solid #9aa0a8;
+    border-radius: 0;
+    font-size: 14px;
+    min-height: 40px;
+    box-sizing: border-box;
+    color: var(--lcc-ink);
+    background: var(--lcc-surface);
+}
+.lcc-app .lcc-rn-switch {
+    position: relative;
+    display: inline-flex;
+    margin: 0;
+    vertical-align: middle;
+}
+.lcc-rn-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.lcc-rn-switch > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 22px;
+    border: 1px solid #9aa0a8;
+    background: var(--lcc-surface);
+    padding: 2px;
+    box-sizing: border-box;
+}
+.lcc-rn-switch > i > i {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: #9aa0a8;
+}
+.lcc-rn-switch input:checked + i {
+    border-color: var(--lcc-ink);
+    background: #c6f432;
+    justify-content: flex-end;
+}
+.lcc-rn-switch input:checked + i > i {
+    background: var(--lcc-ink);
+}
+.lcc-rn-switch input:focus-visible + i {
+    outline: 2px solid var(--lcc-ink);
+    outline-offset: 2px;
+}
+.lcc-rn-history {
+    margin-top: 2px;
+    font-size: 13px;
+}
+.lcc-rn-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.lcc-rn-card {
+    flex: 1 1 300px;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 18px 20px;
+}
+.lcc-app .lcc-rn-card h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.lcc-rn-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.lcc-rn-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--lcc-ink-2);
+}
+.lcc-rn-card p b {
+    color: var(--lcc-ink);
+}
+.lcc-rn-cardlink {
+    margin-top: 10px;
+    font-size: 14px;
+}
+.lcc-rn-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lcc-rn-overlay {
+    background: rgba(13, 17, 23, .45);
+    padding: 40px 36px;
+    display: flex;
+    justify-content: center;
+}
+.lcc-rn-dialog {
+    background: var(--lcc-surface);
+    border: 2px solid var(--lcc-ink);
+    width: 100%;
+    max-width: 860px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+}
+.lcc-rn-kicker {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    color: var(--lcc-faint);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-app .lcc-rn-dialogtitle {
+    margin: 6px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+}
+.lcc-rn-dialogintro {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+    line-height: 1.5;
+}
+.lcc-rn-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.lcc-rn-pairitem {
+    flex: 1 1 300px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.lcc-rn-pairitem.lcc-rn-soft {
+    color: var(--lcc-ink-2);
+}
+.lcc-rn-pairitem.lcc-rn-soft b {
+    color: var(--lcc-ink);
+}
+.lcc-rn-box {
+    background: #f5f6f7;
+    border: 1px solid var(--lcc-line);
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.lcc-rn-card {
+    box-sizing: content-box;
+}
+.lcc-app .lcc-rn a {
+    text-decoration: underline;
+}
+.lcc-app .lcc-rn .lcc-tp-btn {
+    text-decoration: none;
+}
+.lcc-app .lcc-rn-select {
+    width: auto;
+}
+.lcc-rn-dialog {
+    box-sizing: content-box;
+}
+.lcc-rn-kicker {
+    line-height: 19px;
+}
+.lcc-rn-overlay {
+    padding-top: 42px;
+}
+.lcc-tp-table.lcc-cr-readytable {
+    min-width: 700px;
+}
+.lcc-tp-table.lcc-cr-pasttable {
+    min-width: 760px;
+}
+.lcc-app .lcc-cr-check {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--lcc-ink);
+    vertical-align: middle;
+}
+.lcc-cr-resetstate {
+    font-size: 13px;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-cr-resetstate a {
+    font-weight: 600;
+}
+.lcc-cr-resetrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.lcc-cr-resetrow > span {
+    font-size: 13px;
+    color: var(--lcc-ink-2);
+}
+.lcc-tp-table.lcc-cr-readytable td {
+    height: 49px;
+}
+.lcc-app .lcc-cr-ready a,
+.lcc-app .lcc-cr-past a {
+    text-decoration: underline;
+}
+.lcc-app .lcc-lr-past a {
+    text-decoration: underline;
+}

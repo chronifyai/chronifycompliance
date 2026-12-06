@@ -56,6 +56,38 @@ class fix_log {
     }
 
     /**
+     * Record a change that belongs to no finding, such as opening a course again for renewal.
+     *
+     * @param int $courseid
+     * @param string $checkid Name of the action, in place of a check id.
+     * @param string $fixtype
+     * @param array $before
+     * @param array $after
+     * @param int $userid Who chose it, 0 for a scheduled task.
+     * @return int Fix log id.
+     */
+    public static function record_action(
+        int $courseid,
+        string $checkid,
+        string $fixtype,
+        array $before,
+        array $after,
+        int $userid
+    ): int {
+        $record = new fixlog_record(0, (object) [
+            'findingid' => 0,
+            'courseid' => $courseid,
+            'cmid' => null,
+            'checkid' => $checkid,
+            'fixtype' => $fixtype,
+            'userid' => $userid,
+            'valuebefore' => json_encode($before),
+            'valueafter' => json_encode($after),
+        ]);
+        return (int) $record->create()->get('id');
+    }
+
+    /**
      * Get a fix log record.
      *
      * @param int $id

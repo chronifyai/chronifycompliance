@@ -98,18 +98,19 @@ class fixer {
         if ($log->undone) {
             throw new \moodle_exception('error:fixalreadyundone', 'local_chronifycompliance');
         }
-        $check = check_registry::get_check($log->checkid);
-        if (!$check) {
+        $check = $log->checkid === completion_reset::CHECKID ? null : check_registry::get_check($log->checkid);
+        if (!$check && $log->checkid !== completion_reset::CHECKID) {
             throw new \moodle_exception('error:checknotfound', 'local_chronifycompliance', '', $log->checkid);
         }
 
         $transaction = $DB->start_delegated_transaction();
         $before = json_decode((string) $log->valuebefore, true) ?: [];
         $after = json_decode((string) $log->valueafter, true) ?: [];
-        $result = $check->undo_fix($log->fixtype, $before, $after, $log);
+        $result = $check ? $check->undo_fix($log->fixtype, $before, $after, $log)
+            : completion_reset::undo($before, $fixlogid);
         if ($result->success) {
             fix_log::mark_undone($fixlogid, $userid);
-            $finding = finding_store::get((int) $log->findingid, IGNORE_MISSING);
+            $finding = $log->findingid ? finding_store::get((int) $log->findingid, IGNORE_MISSING) : null;
             if ($finding && $finding->status === finding::STATUS_FIXED) {
                 finding_store::set_status($finding->id, finding::STATUS_OPEN);
             }
@@ -128,6 +129,41 @@ class fixer {
             );
         }
         return $result;
+    }
+
+    /**
+     * Open a course again for one person whose renewal is due: one transaction, one fix log entry, undo.
+     * Course completion and the activity completions the course needs are cleared; the past completion is kept.
+     *
+     * @param int $courseid
+     * @param int $userid
+     * @param string $how history::DUE (nightly task) or history::NOW (an administrator)
+     * @param int $byuserid Who chose it, 0 for the nightly task.
+     * @param int|null $now
+     * @return int|null Fix log id, null when the person had no completion to reset.
+     */
+    public static function reset_completion(int $courseid, int $userid, string $how, int $byuserid, ?int $now = null): ?int {
+        global $DB;
+        self::load_libraries();
+        $now = $now ?? time();
+        $transaction = $DB->start_delegated_transaction();
+        $before = completion_reset::state($courseid, $userid);
+        if ($before === null) {
+            $transaction->allow_commit();
+            return null;
+        }
+        $fixlogid = fix_log::record_action(
+            $courseid,
+            completion_reset::CHECKID,
+            completion_reset::FIXTYPE,
+            $before,
+            ['reset' => $now, 'how' => $how],
+            $byuserid
+        );
+        completion_reset::apply($courseid, $before, $how, $byuserid, $fixlogid, $now);
+        $transaction->allow_commit();
+        self::log_event(\local_chronifycompliance\event\fix_applied::class, $fixlogid, $courseid, completion_reset::CHECKID, 0);
+        return $fixlogid;
     }
 
     /**

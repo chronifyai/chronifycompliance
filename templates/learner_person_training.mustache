@@ -25,7 +25,9 @@
         "required": [{"course": "Fire safety", "url": "#", "why": "Enrolled in the course", "status": {"label": "Overdue",
             "status": "overdue"}, "due": "21 Nov 2026", "completed": "", "renews": "Every year", "cert": null, "shade": "crit"}],
         "hasrequired": true, "certificates": [], "hascertificates": false, "certcount": "0 issued",
-        "coming": [{"label": "Overdue", "tone": "crit", "text": "<b>Fire safety</b> was due on 21 Nov 2026."}], "hascoming": true
+        "coming": [{"label": "Overdue", "tone": "crit", "text": "<b>Fire safety</b> was due on 21 Nov 2026."}], "hascoming": true,
+        "past": [{"course": "Fire safety", "url": "#", "completed": "19 Nov 2025", "grade": "92%", "certificate": "Fire safety 2025",
+            "reset": "20 Oct 2026", "how": "Reset when due"}], "haspast": true
     }
 }}
 <div class="lcc-dnums" style="grid-template-columns: repeat(4, minmax(0, 1fr));" data-region="learner-numbers">
@@ -54,6 +56,26 @@
     {{/hasrequired}}
     {{^hasrequired}}<p class="lcc-lr-empty">{{#str}}learnerreport:tr:norequired, local_chronifycompliance{{/str}}</p>{{/hasrequired}}
 </section>
+{{#haspast}}
+<section class="lcc-tp-stack lcc-lr-past" data-region="learner-past">
+    <div class="lcc-tp-sechead"><h2>{{#str}}coursereport:tr:past, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:tr:pastsub, local_chronifycompliance{{/str}}</span></div>
+    <div class="lcc-tp-tablewrap" tabindex="0">
+        <table class="lcc-tp-table lcc-cr-pasttable">
+            <thead><tr>
+                <th scope="col">{{#str}}learnerreport:tr:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}renewals:col:completed, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="lcc-tp-right">{{#str}}coursereport:tr:col:grade, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}coursereport:tr:col:certificate, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}renewals:col:resetdate, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}coursereport:tr:col:how, local_chronifycompliance{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#past}}<tr><td><a class="lcc-tp-strong" href="{{url}}">{{course}}</a></td><td>{{completed}}</td><td class="lcc-tp-right">{{grade}}</td><td>{{certificate}}</td><td>{{reset}}</td><td>{{how}}</td></tr>{{/past}}
+            </tbody>
+        </table>
+    </div>
+</section>
+{{/haspast}}
 <div class="lcc-lr-two">
     <section class="lcc-lr-section" data-region="learner-certificates">
         <div class="lcc-lr-sechead"><h2>{{#str}}learnerreport:tr:certificates, local_chronifycompliance{{/str}}</h2><span>{{certcount}}</span></div>

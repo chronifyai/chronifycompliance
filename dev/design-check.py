@@ -42,7 +42,7 @@ FONTS = """<style>
 
 
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
-STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade')
+STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory')
 
 
 def board_html(path):
@@ -82,7 +82,8 @@ def main():
             page.wait_for_timeout(300)
             a = os.path.join(out, board + '.a.png')
             box = page.evaluate("(() => { const m = document.querySelector('main').getBoundingClientRect();"
-                                " const s = document.querySelector('main > section').getBoundingClientRect();"
+                                " const s = (document.querySelector('main > section') || document.querySelector('main').lastElementChild)"
+                                ".getBoundingClientRect();"
                                 " return [m.left, m.top, m.width, s.bottom - m.top]; })()")
             page.set_viewport_size({'width': 1280, 'height': int(box[1] + box[3]) + 10})
             page.screenshot(path=a, clip={'x': box[0], 'y': box[1], 'width': box[2], 'height': box[3]})

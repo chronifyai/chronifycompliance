@@ -91,6 +91,7 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `template` | Filter templates saved by administrators, private to each | Until the administrator deletes them. Deleted users: at once |
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |
 | `fwreview` | Reviews of a framework mapping recorded on the site: who reviewed it, their role and note | Kept as the review history. Frameworks no longer shipped: at the next cleanup. Deleted users: at once |
+| `recert` | Past completions kept when a course was opened again for renewal: completion date, grade, certificate, when and how it was reset, and who chose Reset now | Kept as the audit record. Undone resets: kept, marked undone. Deleted users and courses: at once |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |
 

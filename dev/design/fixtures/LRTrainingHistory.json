@@ -1,0 +1,237 @@
+{
+ "searchaction": "#",
+ "search": "",
+ "matches": [],
+ "hasmatches": false,
+ "searched": false,
+ "catalogurl": "#",
+ "person": {
+  "id": 5,
+  "name": "Maria Lopez",
+  "headline": "Maria Lopez has completed 2 of her 4 courses. 1 required course is overdue.",
+  "email": "maria.lopez@northfield.example",
+  "suspended": false,
+  "lastaccess": "Last access today, 9:12 AM",
+  "created": "Account created 4 Mar 2025",
+  "fields": [
+   {
+    "label": "Department",
+    "value": "Care services"
+   },
+   {
+    "label": "Site",
+    "value": "Northfield North"
+   },
+   {
+    "label": "Manager",
+    "value": "Tom Becker"
+   },
+   {
+    "label": "Job title",
+    "value": "Care assistant"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": true,
+    "count": 1
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "training": {
+   "numbers": [
+    {
+     "label": "Required courses",
+     "value": "3",
+     "sub": "Set on Required training",
+     "tone": "info"
+    },
+    {
+     "label": "Up to date",
+     "value": "1",
+     "sub": "Data protection",
+     "tone": "ok"
+    },
+    {
+     "label": "Due in 30 days",
+     "value": "1",
+     "sub": "Safeguarding",
+     "tone": "warn"
+    },
+    {
+     "label": "Overdue",
+     "value": "1",
+     "sub": "12 days",
+     "tone": "crit"
+    }
+   ],
+   "required": [
+    {
+     "course": "Fire safety refresher",
+     "url": "#",
+     "why": "Job title: Care assistant",
+     "status": {
+      "status": "overdue",
+      "label": "Overdue"
+     },
+     "due": "21 Nov 2026",
+     "completed": "Last 19 Nov 2025",
+     "renews": "Every year",
+     "cert": {
+      "status": "lapsed",
+      "label": "Lapsed"
+     },
+     "shade": "crit"
+    },
+    {
+     "course": "Safeguarding 2026",
+     "url": "#",
+     "why": "Everyone in Care services",
+     "status": {
+      "status": "duesoon",
+      "label": "Due soon"
+     },
+     "due": "15 Dec 2026",
+     "completed": "",
+     "renews": "Every 2 years",
+     "cert": null,
+     "shade": "warn"
+    },
+    {
+     "course": "Data protection basics",
+     "url": "#",
+     "why": "Everyone",
+     "status": {
+      "status": "completed",
+      "label": "Completed"
+     },
+     "due": "",
+     "completed": "1 Oct 2026",
+     "renews": "1 Oct 2027",
+     "cert": {
+      "status": "valid",
+      "label": "Valid"
+     },
+     "shade": ""
+    }
+   ],
+   "hasrequired": true,
+   "certificates": [
+    {
+     "name": "Data protection 2026",
+     "course": "Data protection basics",
+     "issued": "1 Oct 2026",
+     "expires": "1 Oct 2027",
+     "state": {
+      "status": "valid",
+      "label": "Valid"
+     }
+    },
+    {
+     "name": "Fire safety 2025",
+     "course": "Fire safety refresher",
+     "issued": "19 Nov 2025",
+     "expires": "19 Nov 2026",
+     "state": {
+      "status": "lapsed",
+      "label": "Lapsed"
+     }
+    },
+    {
+     "name": "Induction complete",
+     "course": "New Starter Induction",
+     "issued": "12 Sep 2026",
+     "expires": "Never",
+     "state": {
+      "status": "valid",
+      "label": "Valid"
+     }
+    }
+   ],
+   "hascertificates": true,
+   "certcount": "3 issued",
+   "coming": [
+    {
+     "label": "Overdue",
+     "tone": "crit",
+     "text": "<b>Fire safety refresher</b> lapsed on 19 Nov 2026. She needs to complete it again."
+    },
+    {
+     "label": "In 12 days",
+     "tone": "warn",
+     "text": "<b>Safeguarding 2026</b> is due on 15 Dec 2026. She is 80% through."
+    },
+    {
+     "label": "In 10 months",
+     "tone": "ok",
+     "text": "<b>Data protection basics</b> renews on 1 Oct 2027."
+    }
+   ],
+   "hascoming": true,
+   "past": [
+    {
+     "course": "Fire safety refresher",
+     "url": "#",
+     "completed": "19 Nov 2025",
+     "grade": "92%",
+     "certificate": "Fire safety 2025",
+     "reset": "20 Oct 2026",
+     "how": "Reset when due"
+    },
+    {
+     "course": "Fire safety refresher",
+     "url": "#",
+     "completed": "12 Nov 2024",
+     "grade": "85%",
+     "certificate": "Fire safety 2024",
+     "reset": "13 Oct 2025",
+     "how": "Reset when due"
+    },
+    {
+     "course": "Safeguarding 2026",
+     "url": "#",
+     "completed": "2 Dec 2024",
+     "grade": "100%",
+     "certificate": "Safeguarding 2024",
+     "reset": "2 Nov 2026",
+     "how": "Reset now, by Tom Becker"
+    }
+   ],
+   "haspast": true
+  }
+ }
+}
