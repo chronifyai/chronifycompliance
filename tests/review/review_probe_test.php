@@ -458,8 +458,8 @@ final class review_probe_test extends \advanced_testcase {
         $this->assertSame(
             ['adminmfa', 'availableupdates', 'corevulnerabilities', 'datarequests', 'dataretention', 'debugdisplay',
                 'exposedfiles', 'guestaccess', 'inactiveadmins', 'logging', 'passwordstrength', 'personaldata',
-                'privacyofficer', 'profilevisibility', 'riskyroles', 'selfregistration', 'sessioncookies', 'sitepolicy',
-                'webservices', 'wstokens'],
+                'pluginabandoned', 'pluginunsupported', 'pluginvulnerable', 'privacyofficer', 'profilevisibility', 'riskyroles',
+                'selfregistration', 'sessioncookies', 'sitepolicy', 'webservices', 'wstokens'],
             $ids
         );
     }

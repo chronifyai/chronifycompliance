@@ -43,7 +43,8 @@ class security_view implements \core\output\named_templatable, \renderable {
         'selfregistration' => 'access', 'guestaccess' => 'access', 'riskyroles' => 'access', 'personaldata' => 'access',
         'profilevisibility' => 'access',
         'privacyofficer' => 'privacy', 'sitepolicy' => 'privacy', 'dataretention' => 'privacy', 'datarequests' => 'privacy',
-        'corevulnerabilities' => 'updates', 'availableupdates' => 'updates',
+        'corevulnerabilities' => 'updates', 'availableupdates' => 'updates', 'pluginvulnerable' => 'updates',
+        'pluginabandoned' => 'updates', 'pluginunsupported' => 'updates',
         'exposedfiles' => 'server',
     ];
     /** @var string[] Filters of the summary tiles. */

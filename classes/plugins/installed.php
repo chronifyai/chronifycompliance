@@ -29,6 +29,9 @@ class installed {
     /** @var int Years without a newer release after which an add-on counts as no longer kept up to date. */
     public const ABANDONED_YEARS = 3;
 
+    /** @var string Setting with plugin records that tests and demo scenarios use in place of the site's own. */
+    public const DEMO_SETTING = 'demoplugins';
+
     /** @var \stdClass[]|null Plugins for tests, or null to read the site. */
     private static ?array $override = null;
 
@@ -56,9 +59,10 @@ class installed {
      * @return \stdClass[] Keyed by component (see describe()).
      */
     public static function all(): array {
-        if (self::$override !== null) {
+        $override = self::$override ?? self::demo();
+        if ($override !== null) {
             $plugins = [];
-            foreach (self::$override as $plugin) {
+            foreach ($override as $plugin) {
                 $plugins[$plugin->component] = $plugin;
             }
             return $plugins;
@@ -75,6 +79,36 @@ class installed {
         }
         uasort($plugins, fn($a, $b) => strcasecmp($a->name, $b->name));
         return $plugins;
+    }
+
+    /**
+     * Plugin records a demo scenario stored, read only on PHPUnit and Behat test sites.
+     *
+     * @return \stdClass[]|null
+     */
+    private static function demo(): ?array {
+        if (!(defined('PHPUNIT_TEST') && PHPUNIT_TEST) && !defined('BEHAT_SITE_RUNNING')) {
+            return null;
+        }
+        $json = get_config('local_chronifycompliance', self::DEMO_SETTING);
+        $records = $json ? json_decode($json) : null;
+        return is_array($records) ? $records : null;
+    }
+
+    /**
+     * Store plugin records for a demo scenario (test sites only), or none to go back to the site's own.
+     *
+     * @param array[] $records Values as describe() returns them; missing keys take the defaults of a current add-on.
+     */
+    public static function set_demo(array $records): void {
+        $full = [];
+        foreach ($records as $record) {
+            $version = (int) ($record['version'] ?? 2026010100);
+            $full[] = $record + ['type' => strtok($record['component'], '_'), 'name' => $record['component'], 'version' => $version,
+                'release' => '1.0.0', 'released' => self::release_date($version), 'supported' => null, 'standard' => false,
+                'status' => \core_plugin_manager::PLUGIN_STATUS_UPTODATE, 'newer' => null];
+        }
+        set_config(self::DEMO_SETTING, $full ? json_encode($full) : null, 'local_chronifycompliance');
     }
 
     /**

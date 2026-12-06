@@ -147,7 +147,7 @@ class section_dashboard {
     private static function panel_security(): array {
         $component = 'local_chronifycompliance';
         $section = \local_chronifycompliance\score\health_score::section(sections::PACKS[sections::SECURITY]);
-        $critical = fix_help::count_criticals(sections::TEAMS[sections::SECURITY]);
+        $critical = fix_help::count_criticals(sections::PACKS[sections::SECURITY]);
         $rows = [];
         if ($section->score !== null) {
             $rows[] = ['label' => get_string('overview:security:score', $component), 'value' => (string) $section->score];
@@ -347,7 +347,7 @@ class section_dashboard {
      */
     private static function export_security(string $tabs): array {
         $component = 'local_chronifycompliance';
-        $critical = fix_help::count_criticals(sections::TEAMS[sections::SECURITY]);
+        $critical = fix_help::count_criticals(sections::PACKS[sections::SECURITY]);
         if ($critical) {
             $key = $critical === 1 ? 'section:security:title:one' : 'section:security:title';
             $headline = get_string($key, $component, $critical);

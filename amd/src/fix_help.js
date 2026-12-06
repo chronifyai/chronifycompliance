@@ -80,6 +80,7 @@ class Panel {
         this.contextid = parseInt(button.dataset.contextid, 10);
         this.scope = button.dataset.scope || '';
         this.team = button.dataset.team || '';
+        this.section = button.dataset.section || '';
         this.framework = button.dataset.framework || '';
         this.control = button.dataset.control || '';
         this.opener = button;
@@ -119,7 +120,7 @@ class Panel {
         const pending = new Pending('local_chronifycompliance/fix_help:load');
         try {
             const args = Object.assign({findingid: this.findingid, view, scope: this.scope, team: this.team,
-                framework: this.framework, control: this.control}, extra);
+                section: this.section, framework: this.framework, control: this.control}, extra);
             const html = await Fragment.loadFragment('local_chronifycompliance', 'fixhelp', this.contextid, args);
             await this.modal.setBody(html);
             await this.modal.getBodyPromise();

@@ -124,7 +124,7 @@ final class fix_for_me_test extends \advanced_testcase {
         $this->assertStringContainsString('security critical', $button['label']);
         $this->assertSame('expert', $button['view']);
         $this->assertSame('criticals', $button['scope']);
-        $this->assertSame('kanonik', $button['team']);
+        $this->assertSame('chronify', $button['team']);
 
         // A course without completion conditions adds the completion button, first.
         set_config('enabled_nocriteria', 1, 'local_chronifycompliance');
@@ -137,6 +137,6 @@ final class fix_for_me_test extends \advanced_testcase {
         $data = (new main_dashboard($security))->export_for_template($PAGE->get_renderer('core'));
         $output = $PAGE->get_renderer('core');
         $html = $output->render_from_template('local_chronifycompliance/fix_for_me', $data['fixallcriticals'][0]);
-        $this->assertStringContainsString('data-scope="criticals" data-team="kanonik"', $html);
+        $this->assertStringContainsString('data-scope="criticals" data-team="chronify" data-section="security"', $html);
     }
 }

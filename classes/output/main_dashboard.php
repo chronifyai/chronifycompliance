@@ -48,7 +48,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
     /** @var string[] Section => invitation shown at the bottom of its dashboard. */
     private const INVITATIONS = [
         sections::COMPLETION => ['completion', 'https://chronifyai.com'],
-        sections::SECURITY => ['compliance', 'https://kanonik.ai'],
+        sections::SECURITY => ['compliance', 'https://chronifyai.com'],
     ];
 
     /**
@@ -131,23 +131,25 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['hasactions'] = (bool) $data['actions'];
         $data['frameworks'] = $this->section === sections::SECURITY ? $this->export_frameworks() : [];
         $data['hasframeworks'] = (bool) $data['frameworks'];
-        // Fix all criticals on a section's dashboard, for its expert team: completion criticals to ChronifyAI Experts,
-        // security and site criticals to Kanonik Experts. The button shows only when the team has critical problems.
+        // Fix all criticals on a section's dashboard: an email to ChronifyAI Experts about that section's critical problems.
+        // The button shows only when the section has critical problems.
         $criticals = array_sum(array_map(fn($pack) => (int) $pack->critical, (array) ($score->packs ?? [])));
         $data['fixallcriticals'] = [];
-        foreach ($overview ? [] : [sections::TEAMS[$this->section]] as $team) {
-            $count = fix_help::count_criticals($team);
-            $first = $count ? fix_help::get_criticals(1, $team) : [];
+        if (!$overview) {
+            $packs = sections::PACKS[$this->section];
+            $count = fix_help::count_criticals($packs);
+            $first = $count ? fix_help::get_criticals(1, $packs) : [];
             if ($first) {
                 $data['fixallcriticals'][] = finding_exporter::fix_for_me(
                     get_string(
-                        'dashboard:fixcriticals:' . $team . ($count === 1 ? ':one' : ''),
+                        'dashboard:fixcriticals:' . $this->section . ($count === 1 ? ':one' : ''),
                         'local_chronifycompliance',
                         $count
                     ),
                     (int) reset($first)->id,
                     'lcc-btn-lime'
-                ) + ['view' => 'expert', 'scope' => 'criticals', 'team' => $team];
+                ) + ['view' => 'expert', 'scope' => 'criticals', 'team' => sections::TEAMS[$this->section],
+                    'section' => $this->section];
             }
         }
         $data['hasfixallcriticals'] = (bool) $data['fixallcriticals'];
