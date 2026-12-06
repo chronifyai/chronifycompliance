@@ -59,6 +59,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_acsum', 'local_chronifycompliance_acact', 'local_chronifycompliance_timecourse',
         'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite', 'local_chronifycompliance_cscore',
         'local_chronifycompliance_msglog', 'local_chronifycompliance_cweek', 'local_chronifycompliance_nlog',
+        'local_chronifycompliance_askpair',
     ];
     /** @var string Who was told about which problem; user id 0 is what a change notification saw. */
     private const NOTIFY_TABLE = 'local_chronifycompliance_nsent';
@@ -100,6 +101,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_pkg' => ['usermodified'],
         'local_chronifycompliance_connect' => ['usermodified'],
         'local_chronifycompliance_nrule' => ['usermodified'],
+        'local_chronifycompliance_askword' => ['usermodified'],
     ];
 
     /**
@@ -362,6 +364,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'usermodified' => 'privacy:metadata:nrule:usermodified',
             'timemodified' => 'privacy:metadata:nrule:timemodified',
         ], 'privacy:metadata:nrule');
+        $collection->add_database_table('local_chronifycompliance_askword', [
+            'usermodified' => 'privacy:metadata:askword:usermodified',
+            'timemodified' => 'privacy:metadata:askword:timemodified',
+        ], 'privacy:metadata:askword');
         $collection->add_database_table('local_chronifycompliance_people', [
             'userid' => 'privacy:metadata:people:userid',
             'timecreated' => 'privacy:metadata:people:timecreated',
