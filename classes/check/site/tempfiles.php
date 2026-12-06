@@ -21,7 +21,8 @@ use local_chronifycompliance\check\finding;
 use local_chronifycompliance\check\site_check;
 
 /**
- * The temp, cache and trash folders in moodledata hold over 5 GB.
+ * The temp, cache and trash folders in moodledata hold over 5 GB (Warning), or grow week on week: at least a quarter
+ * and 1 GB more than a week before (Info). Sizes come from the nightly task Note server sizes.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -30,6 +31,10 @@ use local_chronifycompliance\check\site_check;
 class tempfiles extends site_check {
     /** @var int Bytes over which it is a warning. */
     public const MAX_BYTES = 5 * 1024 * 1024 * 1024;
+    /** @var float Growth over a week that counts. */
+    public const GROWTH = 0.25;
+    /** @var int Bytes the folders must have grown at least. */
+    public const MIN_GROWTH = 1024 * 1024 * 1024;
 
     /**
      * Check id.
@@ -68,12 +73,42 @@ class tempfiles extends site_check {
             }
         }
         if ($total <= self::MAX_BYTES) {
-            return [];
+            return $this->growth($total);
         }
         return [$this->security_finding(
             $complete ? 'check:tempfiles:message' : 'check:tempfiles:messageatleast',
             ['size' => display_size($total), 'folders' => implode(', ', $parts)],
             new \moodle_url('/admin/purgecaches.php')
+        )];
+    }
+
+    /**
+     * Info when the folders grew week on week.
+     *
+     * @param int $total Bytes now.
+     * @return finding[]
+     */
+    private function growth(int $total): array {
+        $history = server::folder_history();
+        $before = null;
+        // The day nearest to a week ago, 6 to 8 days back.
+        foreach ([7, 6, 8] as $days) {
+            $day = date('Ymd', time() - $days * DAYSECS);
+            if (isset($history[$day])) {
+                $before = (int) $history[$day];
+                break;
+            }
+        }
+        if ($before === null || $before <= 0 || $total - $before < self::MIN_GROWTH || $total < $before * (1 + self::GROWTH)) {
+            return [];
+        }
+        return [$this->security_finding(
+            'check:tempfiles:messagegrowing',
+            ['size' => display_size($total), 'before' => display_size($before),
+                'percent' => round(100 * ($total - $before) / $before)],
+            new \moodle_url('/admin/purgecaches.php'),
+            ['case' => 'growing'],
+            self::SEVERITY_INFO
         )];
     }
 }
