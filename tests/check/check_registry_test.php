@@ -118,8 +118,9 @@ final class check_registry_test extends \advanced_testcase {
                 'scormgradenoscore', 'scormheavy', 'scormmultibuild', 'scormmultisco', 'scormnostatus', 'scormpassgrade',
                 'scormquiz', 'scormreplaced', 'scormrequireview', 'scormstage', 'scormstatusmismatch', 'scormsuspenddata',
             ],
-            base_check::PACK_SITE => ['backupstatus', 'caching', 'completiondisabled', 'completiontasks', 'coreperformance',
-                'cronstale', 'failingtasks', 'logretention', 'phpdbsupport', 'upgradeready'],
+            base_check::PACK_SITE => ['adhocbacklog', 'backupage', 'backupstatus', 'caching', 'completiondisabled',
+                'completiontasks', 'coreperformance', 'cronstale', 'diskspace', 'failingtasks', 'largecourses', 'logretention',
+                'opcache', 'phpdbsupport', 'sessionstore', 'tempfiles', 'upgradeready'],
             base_check::PACK_SECURITY => ['adminmfa', 'availableupdates', 'coresecurity', 'corevulnerabilities', 'datarequests',
                 'dataretention', 'debugdisplay', 'exposedfiles', 'guestaccess', 'inactiveadmins', 'logging', 'passwordstrength',
                 'personaldata', 'pluginabandoned', 'pluginunsupported', 'pluginvulnerable', 'privacyofficer', 'profilevisibility',
@@ -130,7 +131,7 @@ final class check_registry_test extends \advanced_testcase {
         foreach ($expected as $pack => $ids) {
             $this->assertSame($ids, $actual[$pack], "Checks of pack {$pack}");
         }
-        $this->assertCount(73, check_registry::get_checks());
+        $this->assertCount(80, check_registry::get_checks());
     }
 
     /**
@@ -143,7 +144,7 @@ final class check_registry_test extends \advanced_testcase {
             $this->assertSame(base_check::PACK_SCORM, $check->get_pack());
         }
         $both = check_registry::get_checks(null, false, [base_check::PACK_SITE, base_check::PACK_COMPLETION]);
-        $this->assertCount(37, $both);
+        $this->assertCount(44, $both);
         $this->assertCount(24, check_registry::get_checks(null, false, [base_check::PACK_SECURITY]));
         foreach (base_check::get_packs() as $pack) {
             $this->assertNotEmpty(base_check::get_pack_name($pack));

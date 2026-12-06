@@ -45,7 +45,8 @@ class security_view implements \core\output\named_templatable, \renderable {
         'privacyofficer' => 'privacy', 'sitepolicy' => 'privacy', 'dataretention' => 'privacy', 'datarequests' => 'privacy',
         'corevulnerabilities' => 'updates', 'availableupdates' => 'updates', 'pluginvulnerable' => 'updates',
         'pluginabandoned' => 'updates', 'pluginunsupported' => 'updates',
-        'exposedfiles' => 'server',
+        'exposedfiles' => 'server', 'opcache' => 'server', 'diskspace' => 'server', 'tempfiles' => 'server',
+        'adhocbacklog' => 'server', 'sessionstore' => 'server', 'largecourses' => 'server', 'backupage' => 'server',
     ];
     /** @var string[] Filters of the summary tiles. */
     public const FILTERS = ['', 'critical', 'warning', 'passed'];

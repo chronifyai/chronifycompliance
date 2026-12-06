@@ -3,7 +3,7 @@
 One free Moodle plugin that checks course completion, SCORM, content, security and framework controls,
 shows one health score for the site, reports on learning across the whole site, and fixes what it finds.
 
-- **73 checks in four packs:** Completion (27), Content and SCORM (12), Site and performance (10) and Security (24).
+- **80 checks in four packs:** Completion (27), Content and SCORM (12), Site and performance (17) and Security (24).
   Every check, what it means and how to fix it: [docs/checks.md](docs/checks.md).
 - **One health score** from 0 to 100, with a score per pack and a weekly trend.
 - **Fixes with preview and undo.** One click fixes for course settings, guided fixes with steps and Check again for
@@ -20,7 +20,7 @@ shows one health score for the site, reports on learning across the whole site, 
   notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
   administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 
-Version 1.32.2. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.33.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -30,7 +30,7 @@ Version 1.32.2. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.32.2.zip`.
+1. Download `local_chronifycompliance-1.33.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

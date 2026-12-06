@@ -116,6 +116,8 @@ class page {
      */
     public static function open(string $active, bool $sidemenu = true, ?string $help = null, ?string $tab = null): string {
         global $OUTPUT, $PAGE;
+        // Opcache as web requests see it, for the opcache check (tasks run on the command line).
+        \local_chronifycompliance\check\site\server::note_opcache();
         $vars = palette::for_page();
         $class = 'lcc-app' . ($sidemenu ? '' : ' lcc-app-focus');
         if (!$vars && palette::get_mode() === palette::MODE_THEME) {

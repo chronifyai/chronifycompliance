@@ -28,9 +28,18 @@ across every course they learn in or teach, with a PDF for an audit file.
 **SCORM that reports what Moodle™ expects.** 12 content and SCORM checks read each package (version, SCOs, mastery
 score, authoring tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
 
-**A safer site.** 21 security checks and 10 site checks cover administrator accounts, multi-factor authentication,
-password policy, roles, exposed files, privacy settings, web services, cron, backups and known Moodle™ security
+**A safer, healthier site.** 24 security checks and 17 site checks cover administrator accounts, multi-factor
+authentication, password policy, roles, exposed files, privacy settings, web services, add-on plugins with known
+security problems or no recent release, cron, backups, disk space, opcache, the task queue and known Moodle™ security
 issues. Guided fixes walk you through each change and show it before anything is saved.
+
+**Ready for the next upgrade.** Choose a Moodle™ version and get the plan: the server changes it needs, each add-on
+plugin with what to do first, your theme and the steps in order, as CSV or PDF. It reads the plugins installed on your
+site and Moodle™'s own update check.
+
+**Renewals that run themselves.** Give a course a renewal period and, if you choose, it opens again for each person
+when their renewal is due. Only completion is reset; grades, attempts and certificates stay, and every past completion
+is kept for audits.
 
 **Frameworks.** NIST CSF 2.0, GDPR and FERPA controls are mapped to the checks, each linked to its official text, so
 you can see which controls Moodle™ meets today, record your own review and export the evidence as PDF or CSV.

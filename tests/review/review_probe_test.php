@@ -445,8 +445,9 @@ final class review_probe_test extends \advanced_testcase {
             }
         }
         sort($ids);
-        $this->assertSame(['backupstatus', 'caching', 'completiondisabled', 'completiontasks', 'cronstale', 'failingtasks',
-            'logretention', 'phpdbsupport', 'upgradeready'], $ids);
+        $this->assertSame(['adhocbacklog', 'backupage', 'backupstatus', 'caching', 'completiondisabled', 'completiontasks',
+            'cronstale', 'diskspace', 'failingtasks', 'largecourses', 'logretention', 'opcache', 'phpdbsupport', 'sessionstore',
+            'tempfiles', 'upgradeready'], $ids);
 
         $ids = [];
         foreach (\core\check\manager::get_checks('security') as $check) {
