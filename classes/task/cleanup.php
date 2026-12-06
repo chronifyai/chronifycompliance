@@ -106,6 +106,19 @@ class cleanup extends \core\task\scheduled_task {
             $counts['frameworkreviews'] = $this->delete('local_chronifycompliance_fwreview', "framework {$notin}", $params);
         }
 
+        // Early warnings per day past their days, and terms of categories that no longer exist.
+        $counts['warnday'] = $this->delete(
+            \local_chronifycompliance\warn\measures::TABLE_DAY,
+            'day < :oldday',
+            ['oldday' => \local_chronifycompliance\data\dataset::day_of($now
+                - \local_chronifycompliance\warn\measures::KEEP_DAYS * DAYSECS)]
+        );
+        $counts['terms'] = $this->delete(
+            \local_chronifycompliance\warn\terms::TABLE,
+            'NOT EXISTS (SELECT 1 FROM {course_categories} cc WHERE cc.id = categoryid)',
+            []
+        );
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',

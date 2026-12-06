@@ -23,6 +23,7 @@
  */
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/csvlib.class.php');
 
 use local_chronifycompliance\ask\builder;
 use local_chronifycompliance\ask\pool;
@@ -122,15 +123,74 @@ if ($id) {
     if (!$dash) {
         throw new moodle_exception('invalidparameter');
     }
-    $view = new dash_view(format_string($dash->name), $dash->items, gallery::YOURS, $id, '', $editing);
+    $view = new dash_view(
+        format_string($dash->name),
+        $dash->items,
+        gallery::YOURS,
+        $id,
+        '',
+        $editing,
+        \local_chronifycompliance\warn\measures::for_items($dash->items)
+    );
 } else if ($ready !== '') {
     $dash = gallery::ready()[$ready] ?? null;
     if (!$dash) {
         throw new moodle_exception('invalidparameter');
     }
-    $view = new dash_view(get_string('dash:ready:' . $ready, $component), $dash['items'], $dash['role'], 0, $ready);
+    $view = new dash_view(
+        get_string('dash:ready:' . $ready, $component),
+        $dash['items'],
+        $dash['role'],
+        0,
+        $ready,
+        false,
+        $dash['measures']
+    );
 } else {
     $view = new dash_gallery(optional_param('tab', '', PARAM_ALPHA));
+}
+
+// The list for advisors: all of it as CSV, or sent to each advisor through prepared messages.
+if (($action === 'csv' || $action === 'advisors') && $view instanceof dash_view && $view->has_explanation()) {
+    require_sesskey();
+    $explainer = $view->explainer();
+    $rows = $explainer->advisor_list(0)['rows'];
+    if ($action === 'csv') {
+        \core\session\manager::write_close();
+        $writer = new \csv_export_writer();
+        $writer->set_filename(clean_filename(get_string('warn:advisors', $component)));
+        $writer->add_data([get_string('warn:col:learner', $component), get_string('warn:col:advisor', $component),
+            get_string('warn:col:courses', $component), get_string('warn:col:lastaccess', $component)]);
+        foreach ($rows as $row) {
+            $writer->add_data([$row['name'], $row['advisors'], implode(', ', $row['courses']), $row['lastaccess']]);
+        }
+        $writer->download_file();
+        die();
+    }
+    require_capability('local/chronifycompliance:sendcoursemessage', context_system::instance());
+    $grouped = \local_chronifycompliance\warn\advisors::by_advisor($rows);
+    $title = get_string('warn:advisors:title', $component, (object) ['dashboard' => $view->get_name(),
+        'measure' => $view->get_measure_name()]);
+    if (!optional_param('confirm', 0, PARAM_BOOL)) {
+        echo $OUTPUT->header();
+        $lines = [];
+        foreach ($grouped as $group) {
+            $lines[] = html_writer::tag('li', s(fullname($group['advisor'])) . ': ' . count($group['rows']));
+        }
+        $message = get_string($grouped ? 'warn:advisors:confirm' : 'warn:advisors:noone', $component, (object) [
+            'advisors' => count($grouped), 'people' => count($rows)]) . ($lines ? html_writer::tag('ul', implode('', $lines)) : '');
+        if ($grouped) {
+            echo $OUTPUT->confirm($message, new moodle_url($url, ['action' => 'advisors', 'confirm' => 1,
+                'sesskey' => sesskey()]), $url);
+        } else {
+            echo $OUTPUT->notification($message, 'info');
+            echo $OUTPUT->continue_button($url);
+        }
+        echo $OUTPUT->footer();
+        die();
+    }
+    $sent = \local_chronifycompliance\warn\advisors::send($grouped, $USER, $title);
+    redirect($url, get_string('warn:advisors:sent', $component, $sent), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
 echo $OUTPUT->header();

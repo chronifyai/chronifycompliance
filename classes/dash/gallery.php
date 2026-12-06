@@ -41,15 +41,15 @@ class gallery {
     public const YOURS = 'yours';
     /** @var string[] Tabs of the gallery, after All. */
     public const TABS = [self::LEADERS, self::MANAGERS, self::ADVISORS, self::TEACHERS, self::YOURS];
-    /** @var array Key => role and questions (q, and fixed details d). */
+    /** @var array Key => role, early warning measures explained (main first) and questions (q, and fixed details d). */
     public const READY = [
-        'firstweeks' => ['role' => self::MANAGERS, 'items' => [
+        'firstweeks' => ['role' => self::MANAGERS, 'measures' => ['notstarted', 'behind', 'withdrew'], 'items' => [
             ['q' => 'hasntstartedterm'], ['q' => 'coursesloselearnersfirst'], ['q' => 'courseslowestcompletionrate'],
         ]],
-        'advisees' => ['role' => self::ADVISORS, 'items' => [
+        'advisees' => ['role' => self::ADVISORS, 'measures' => ['notstarted', 'overdue', 'behind'], 'items' => [
             ['q' => 'hasntstartedterm'], ['q' => 'peopleoverdue'], ['q' => 'neverloggedin'],
         ]],
-        'compliance' => ['role' => self::LEADERS, 'items' => [
+        'compliance' => ['role' => self::LEADERS, 'measures' => ['overdue'], 'items' => [
             ['q' => 'peopleoverdue'], ['q' => 'coursesmostoverdue'], ['q' => 'alreadylapsed'],
         ]],
         'mycourses' => ['role' => self::TEACHERS, 'items' => [
@@ -73,7 +73,7 @@ class gallery {
             if (array_filter($items, fn($i) => !pool::allowed($i['q']))) {
                 continue;
             }
-            $out[$key] = ['role' => $dash['role'], 'items' => $items];
+            $out[$key] = ['role' => $dash['role'], 'items' => $items, 'measures' => $dash['measures'] ?? []];
         }
         return $out;
     }

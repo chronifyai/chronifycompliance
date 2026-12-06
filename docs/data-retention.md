@@ -95,6 +95,9 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `askpair` | Ask: which question people chose for a phrase, and how often (no user ids) | Questions gone from the pool: at the next cleanup. Chosen once: one year |
 | `askword` | Ask: the site's own phrasings and who changed them last | Until an administrator removes them |
 | `dash` | Dashboards each person saved from Ask or copied from the gallery, private to each | Until the person deletes them. Deleted users: at once |
+| `term` | Term dates per course category, and who changed them last | Until an administrator removes them |
+| `withdraw` | Withdrawals dataset: unenrolments per course and week (counts only) | Weeks past the data retention period |
+| `warnday` | Early warnings per course and day (counts only) | 120 days |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |
 
