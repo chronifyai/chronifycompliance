@@ -49,10 +49,10 @@ class pool {
 
     /** @var string[] Pages a program manager or teacher may be led to. */
     public const COURSE_PAGES = ['reports', 'report', 'coursereport', 'person', 'courseprogress', 'help', 'ask', 'export',
-        'dashboards', 'builder'];
+        'dashboards', 'builder', 'briefing'];
     /** @var string[] Pages an advisor may be led to. */
     public const PEOPLE_PAGES = ['reports', 'report', 'person', 'courseprogress', 'help', 'ask', 'export', 'dashboards',
-        'builder'];
+        'builder', 'briefing'];
 
     /** @var array|null The pool of this request. */
     private static ?array $data = null;

@@ -72,7 +72,7 @@ class answerer {
         'reports' => ['/local/chronifycompliance/reports.php', [], 'nav:reports'],
         'dashboards' => ['/local/chronifycompliance/dashboards.php', [], 'dash:gallery:heading'],
         'builder' => ['/local/chronifycompliance/builder.php', [], 'ask:build:heading'],
-        'briefing' => ['/local/chronifycompliance/index.php', [], 'nav:dashboard'],
+        'briefing' => ['/local/chronifycompliance/dashboards.php', [], 'dash:gallery:heading'],
         'help' => ['/local/chronifycompliance/help.php', [], 'nav:help'],
         'setup' => ['/local/chronifycompliance/setup.php', [], 'nav:help', 'start'],
         'ask' => ['/local/chronifycompliance/index.php', [], 'ask:title', 'ask'],
@@ -124,9 +124,9 @@ class answerer {
             }
         }
         $answer = new answer_context($q, $details, $now);
-        if ($q['kind'] === 'lookup') {
+        if ($q['kind'] === 'lookup' && $id !== 'makebriefingmeeting') {
             self::lookup($answer);
-        } else if ($q['kind'] === 'howto') {
+        } else if ($q['kind'] === 'howto' || $id === 'makebriefingmeeting') {
             self::howto($answer);
         } else if ($id === 'hasntstartedterm') {
             // An early warning: not started since the start of term, by course.
@@ -953,7 +953,10 @@ class answerer {
                 return;
             }
         }
-        if (in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates'], true)) {
+        if (
+            in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
+                'sendeverymonday', 'makebriefingmeeting'], true)
+        ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);
             return;

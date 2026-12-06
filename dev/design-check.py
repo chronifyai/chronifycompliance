@@ -43,7 +43,7 @@ FONTS = """<style>
 
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
 STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory',
-           'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView')
+           'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView', 'Briefing')
 
 
 def board_html(path):
@@ -82,7 +82,13 @@ def main():
             page.goto('file://' + tmp)
             page.wait_for_timeout(300)
             a = os.path.join(out, board + '.a.png')
-            box = page.evaluate("(() => { const m = document.querySelector('main').getBoundingClientRect();"
+            # A board drawn as a printed page has no main: its page is the first box.
+            box = page.evaluate("(() => { const p = document.querySelector('main') ? null"
+                                " : document.querySelector('x-dc > div, body > div');"
+                                " if (p) { const r = p.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }"
+                                " return null; })()") or None
+            if box is None:
+                box = page.evaluate("(() => { const m = document.querySelector('main').getBoundingClientRect();"
                                 " const s = (document.querySelector('main > section') || document.querySelector('main').lastElementChild)"
                                 ".getBoundingClientRect();"
                                 " return [m.left, m.top, m.width, s.bottom - m.top]; })()")

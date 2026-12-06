@@ -43,6 +43,14 @@ $messageproviders = [
             'airnotifier' => MESSAGE_DISALLOWED,
         ],
     ],
+    // A dashboard its owner set to Every Monday: its briefing.
+    'dashboard' => [
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'airnotifier' => MESSAGE_PERMITTED,
+        ],
+    ],
 ];
 
 foreach (\local_chronifycompliance\notify\registry::all() as $notification) {

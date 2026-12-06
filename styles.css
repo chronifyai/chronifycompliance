@@ -9328,3 +9328,115 @@ textarea.lcc-nt-box {
 .lcc-app .lcc-dv .lcc-tp-tablenote a {
     text-decoration: underline;
 }
+
+/* The meeting briefing (Briefing board): a US letter page. */
+.lcc-br-tools {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.lcc-designed.lcc-br {
+    width: 816px;
+    min-height: 1056px;
+    box-sizing: border-box;
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: #fff;
+    color: var(--lcc-ink, #0d1117);
+    font-family: Geist, system-ui, sans-serif;
+}
+.lcc-br-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--lcc-ink, #0d1117);
+    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #4a4f57;
+}
+.lcc-br .lcc-br-h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+.lcc-br .lcc-br-h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.lcc-br .lcc-br-charttitle {
+    margin-bottom: 10px;
+}
+.lcc-br-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.lcc-br-ol {
+    padding-left: 20px;
+}
+.lcc-br .lcc-br-bars {
+    height: 140px;
+}
+.lcc-br-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--lcc-line, #d5d8dd);
+    font-size: 11px;
+    color: #5f646c;
+}
+@media print {
+    .lcc-br-tools {
+        display: none;
+    }
+}
+.lcc-app .lcc-dv-schedule {
+    position: relative;
+}
+.lcc-app .lcc-dv-schedule summary {
+    list-style: none;
+    cursor: pointer;
+}
+.lcc-app .lcc-dv-schedule summary::-webkit-details-marker {
+    display: none;
+}
+.lcc-app .lcc-dv-schedulemenu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 5;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--lcc-ink, #0d1117);
+    box-shadow: 0 8px 20px rgba(13, 17, 23, .14);
+}
+.lcc-app .lcc-dv-schedulemenu a {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--lcc-ink, #0d1117);
+    text-decoration: none;
+}
+.lcc-app .lcc-dv-schedulemenu a[aria-current] {
+    font-weight: 700;
+    background: #eef7d2;
+}
+.lcc-br .lcc-br-tiles .lcc-tp-tile {
+    padding-bottom: 19px;
+}
+.lcc-br .lcc-br-h2,
+.lcc-br .lcc-br-h1 {
+    font-family: Geist, system-ui, sans-serif;
+}
+.lcc-br .lcc-br-h2 {
+    line-height: 1.3;
+}
