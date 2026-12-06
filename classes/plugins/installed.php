@@ -26,6 +26,8 @@ namespace local_chronifycompliance\plugins;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class installed {
+    /** @var int[] Moodle branches in release order, from the oldest this plugin supports. */
+    public const BRANCHES = [405, 500, 501, 502, 503];
     /** @var int Years without a newer release after which an add-on counts as no longer kept up to date. */
     public const ABANDONED_YEARS = 3;
 
@@ -203,6 +205,30 @@ class installed {
      */
     public static function current_branch(): int {
         return self::branch(moodle_major_version());
+    }
+
+    /**
+     * The branch after this one, or null when this is the newest known.
+     *
+     * @param int $branch
+     * @return int|null
+     */
+    public static function next_branch(int $branch): ?int {
+        foreach (self::BRANCHES as $known) {
+            if ($known > $branch) {
+                return $known;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The newest known branch.
+     *
+     * @return int
+     */
+    public static function latest_branch(): int {
+        return max(max(self::BRANCHES), self::current_branch());
     }
 
     /**

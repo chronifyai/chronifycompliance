@@ -1,0 +1,112 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/plugins_view
+
+    Security and Compliance, Plugins: every add-on plugin with its risk, what it declares and the newest release known.
+
+    Example context (json):
+    {
+        "kicker": "Security and Compliance", "heading": "3 add-on plugins need a look", "note": "Every add-on plugin.",
+        "tabs": {"label": "Security and Compliance", "items": [{"key": "plugins", "label": "Plugins", "url": "#", "active": true}]},
+        "downloadurl": "#",
+        "tiles": [{"label": "Known security problem", "value": 1, "sub": "Critical", "kind": "red"}],
+        "filters": [{"label": "All 24", "url": "#", "active": true}],
+        "moodle": "4.5", "next": "5.0", "hasnext": true,
+        "rows": [{"name": "Configurable Reports", "component": "block_configurable_reports", "type": "Block",
+            "installed": "4.1.0 · 10 Mar 2025", "newest": "5.3.1 · 2 Nov 2026", "nonewer": false,
+            "declares": {"kind": "green", "text": "Yes"}, "declaresnext": {"kind": "green", "text": "Yes"},
+            "risk": {"badge": "Critical", "kind": "red", "detail": "Known security problem, fixed in 5.3.1"},
+            "state": "", "statefine": false, "action": {"text": "Update", "url": "#"}}],
+        "hasrows": true, "tablenote": "Showing 1 of 24.",
+        "replacements": [{"anchor": "lcc-replace-block_dedication", "old": "Course dedication", "component": "block_dedication",
+            "new": "Time spent, in this plugin", "carries": "Time per learner.", "misses": "The block.", "helpurl": "#"}],
+        "hasreplacements": true, "footnote": "Nothing is sent from your site."
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp" data-region="plugins-view">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+        <div class="lcc-tp-headright"><a class="lcc-tp-btn" href="{{downloadurl}}">{{#str}}plugins:download, local_chronifycompliance{{/str}}</a></div>
+        {{#tabs}}{{> local_chronifycompliance/section_tabs }}{{/tabs}}
+    </header>
+    <div class="lcc-tp-body">
+        <div class="lcc-tp-tiles lcc-tp-tiles4">
+            {{#tiles}}
+            <div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}</b><span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span></div>
+            {{/tiles}}
+        </div>
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-chips" role="group" aria-label="{{#str}}plugins:filter, local_chronifycompliance{{/str}}">
+                {{#filters}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/filters}}
+            </div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-tp-table-wide">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}plugins:col:plugin, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}plugins:col:type, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}plugins:col:installed, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}plugins:col:newest, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}plugins:col:declares, local_chronifycompliance, {{moodle}}{{/str}}</th>
+                            {{#hasnext}}<th scope="col">{{#str}}plugins:col:declares, local_chronifycompliance, {{next}}{{/str}}</th>{{/hasnext}}
+                            <th scope="col">{{#str}}plugins:col:risk, local_chronifycompliance{{/str}}</th>
+                            <th scope="col" class="lcc-tp-right"><span class="sr-only visually-hidden">{{#str}}plugins:col:action, local_chronifycompliance{{/str}}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr>
+                            <td><b class="lcc-tp-name">{{name}}</b><div class="lcc-tp-comp">{{component}}</div></td>
+                            <td>{{type}}</td>
+                            <td>{{installed}}</td>
+                            <td>{{^nonewer}}{{newest}}{{/nonewer}}{{#nonewer}}<span class="lcc-tp-soft">{{#str}}plugins:nonewer, local_chronifycompliance{{/str}}</span>{{/nonewer}}</td>
+                            {{#declares}}<td>{{#kind}}<span class="lcc-tp-badge" data-kind="{{kind}}">{{text}}</span>{{/kind}}{{^kind}}<span class="lcc-tp-mono">{{text}}</span>{{/kind}}</td>{{/declares}}
+                            {{#hasnext}}{{#declaresnext}}<td>{{#kind}}<span class="lcc-tp-badge" data-kind="{{kind}}">{{text}}</span>{{/kind}}{{^kind}}<span class="lcc-tp-mono">{{text}}</span>{{/kind}}</td>{{/declaresnext}}{{/hasnext}}
+                            <td>{{#risk}}<span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span><div class="lcc-tp-detail">{{detail}}</div>{{/risk}}{{^risk}}<span class="lcc-tp-mono{{#statefine}} is-fine{{/statefine}}">{{state}}</span>{{/risk}}</td>
+                            <td class="lcc-tp-right">{{#action}}<a class="lcc-tp-strong" href="{{url}}">{{text}}</a>{{/action}}</td>
+                        </tr>
+                        {{/rows}}
+                        {{^hasrows}}<tr><td colspan="8" class="lcc-tp-soft">{{#str}}plugins:none, local_chronifycompliance{{/str}}</td></tr>{{/hasrows}}
+                    </tbody>
+                </table>
+                <div class="lcc-tp-tablenote">{{tablenote}}</div>
+            </div>
+        </section>
+        {{#hasreplacements}}
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}plugins:replacements, local_chronifycompliance{{/str}}</h2><span>{{#str}}plugins:replacements:note, local_chronifycompliance{{/str}}</span></div>
+            <div class="lcc-tp-cards">
+                {{#replacements}}
+                <section class="lcc-tp-card" id="{{anchor}}">
+                    <div class="lcc-tp-cardtitle"><b>{{old}}</b><span aria-hidden="true">&#8594;</span><b>{{new}}</b></div>
+                    <div class="lcc-tp-comp">{{component}}</div>
+                    <div class="lcc-tp-cardtext"><b>{{#str}}plugins:carries, local_chronifycompliance{{/str}}</b> {{carries}}</div>
+                    <div class="lcc-tp-cardtext lcc-tp-muted"><b>{{#str}}plugins:misses, local_chronifycompliance{{/str}}</b> {{misses}}</div>
+                    <div class="lcc-tp-cardbuttons"><a class="lcc-tp-btn" href="{{helpurl}}">{{#str}}plugins:howto, local_chronifycompliance{{/str}}</a></div>
+                </section>
+                {{/replacements}}
+            </div>
+        </section>
+        {{/hasreplacements}}
+        <p class="lcc-tp-footnote">{{footnote}}</p>
+    </div>
+</div>

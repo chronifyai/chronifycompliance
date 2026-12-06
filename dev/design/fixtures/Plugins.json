@@ -1,0 +1,299 @@
+{
+ "template": "local_chronifycompliance/plugins_view",
+ "active": "security",
+ "kicker": "Security and Compliance",
+ "heading": "3 add-on plugins need a look",
+ "note": "Every add-on plugin on your site, with known security problems and support for this version and the next.",
+ "tabs": {
+  "label": "Security and Compliance",
+  "items": [
+   {
+    "key": "dashboard",
+    "label": "Dashboard",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "checks",
+    "label": "Security checks",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "upgrade",
+    "label": "Upgrade readiness",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "plugins",
+    "label": "Plugins",
+    "url": "#",
+    "active": true
+   },
+   {
+    "key": "frameworks",
+    "label": "Frameworks",
+    "url": "#",
+    "active": false
+   }
+  ]
+ },
+ "downloadurl": "#",
+ "tiles": [
+  {
+   "label": "Known security problem",
+   "value": 1,
+   "sub": "Critical",
+   "kind": "red"
+  },
+  {
+   "label": "No release in 3 years",
+   "value": 1,
+   "sub": "Warning",
+   "kind": "amber"
+  },
+  {
+   "label": "Not declared for 4.5",
+   "value": 1,
+   "sub": "Warning",
+   "kind": "amber"
+  },
+  {
+   "label": "Add-on plugins",
+   "value": 24,
+   "sub": "21 with nothing to do",
+   "kind": "green"
+  }
+ ],
+ "filters": [
+  {
+   "label": "All 24",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Needs a look 3",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Security 1",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "No release in 3 years 1",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Not declared for 4.5 1",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Update available 4",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "No versions declared 1",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "moodle": "4.5",
+ "next": "5.0",
+ "hasnext": true,
+ "rows": [
+  {
+   "name": "Configurable Reports",
+   "component": "block_configurable_reports",
+   "type": "Block",
+   "installed": "4.1.0 · 10 Mar 2025",
+   "newest": "5.3.1 · 2 Nov 2026",
+   "nonewer": false,
+   "declares": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "declaresnext": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "risk": {
+    "badge": "Critical",
+    "kind": "red",
+    "detail": "Known security problem, fixed in 5.3.1"
+   },
+   "state": "",
+   "statefine": false,
+   "action": {
+    "text": "Update",
+    "url": "#"
+   }
+  },
+  {
+   "name": "Course dedication",
+   "component": "block_dedication",
+   "type": "Block",
+   "installed": "3.2 · 2 Feb 2023",
+   "newest": "",
+   "nonewer": true,
+   "declares": {
+    "kind": "red",
+    "text": "No"
+   },
+   "declaresnext": {
+    "kind": "red",
+    "text": "No"
+   },
+   "risk": {
+    "badge": "Warning",
+    "kind": "amber",
+    "detail": "No release in 3 years"
+   },
+   "state": "",
+   "statefine": false,
+   "action": {
+    "text": "See replacement",
+    "url": "#"
+   }
+  },
+  {
+   "name": "Reengagement",
+   "component": "mod_reengagement",
+   "type": "Activity",
+   "installed": "4.4.1 · 11 Jun 2024",
+   "newest": "",
+   "nonewer": true,
+   "declares": {
+    "kind": "red",
+    "text": "No"
+   },
+   "declaresnext": {
+    "kind": "red",
+    "text": "No"
+   },
+   "risk": {
+    "badge": "Warning",
+    "kind": "amber",
+    "detail": "Declares Moodle™ 4.0 to 4.4"
+   },
+   "state": "",
+   "statefine": false,
+   "action": {
+    "text": "See replacement",
+    "url": "#"
+   }
+  },
+  {
+   "name": "Level Up XP",
+   "component": "block_xp",
+   "type": "Block",
+   "installed": "19.2 · 4 Jun 2025",
+   "newest": "19.6 · 14 Oct 2026",
+   "nonewer": false,
+   "declares": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "declaresnext": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "risk": null,
+   "state": "Update available",
+   "statefine": false,
+   "action": {
+    "text": "Update",
+    "url": "#"
+   }
+  },
+  {
+   "name": "Northfield HR sync",
+   "component": "local_nfhrsync",
+   "type": "Local",
+   "installed": "1.0 · 19 May 2024",
+   "newest": "",
+   "nonewer": true,
+   "declares": {
+    "kind": "",
+    "text": "Not declared"
+   },
+   "declaresnext": {
+    "kind": "",
+    "text": "Not declared"
+   },
+   "risk": null,
+   "state": "Not declared",
+   "statefine": false,
+   "action": null
+  },
+  {
+   "name": "Tiles format",
+   "component": "format_tiles",
+   "type": "Course format",
+   "installed": "4.5.0 · 12 Aug 2026",
+   "newest": "",
+   "nonewer": true,
+   "declares": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "declaresnext": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "risk": null,
+   "state": "Nothing to do",
+   "statefine": true,
+   "action": null
+  },
+  {
+   "name": "Attendance",
+   "component": "mod_attendance",
+   "type": "Activity",
+   "installed": "4.5.6 · 3 Nov 2026",
+   "newest": "",
+   "nonewer": true,
+   "declares": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "declaresnext": {
+    "kind": "green",
+    "text": "Yes"
+   },
+   "risk": null,
+   "state": "Nothing to do",
+   "statefine": true,
+   "action": null
+  }
+ ],
+ "hasrows": true,
+ "tablenote": "Showing 7 of 24. Newest known: from the update check of Moodle™, last run today at 2:10 AM.",
+ "replacements": [
+  {
+   "anchor": "r1",
+   "old": "Course dedication",
+   "component": "block_dedication",
+   "new": "Time spent, in this plugin",
+   "carries": "time per learner, course and activity, measured from real activity and estimated from the logs before it started.",
+   "misses": "the block on the course page. Teachers open Time spent from the course report instead.",
+   "helpurl": "#"
+  },
+  {
+   "anchor": "r2",
+   "old": "Reengagement",
+   "component": "mod_reengagement",
+   "new": "Notifications, in this plugin",
+   "carries": "reminders when a learner stops or falls behind, sent through Moodle™ notifications.",
+   "misses": "a message written for one activity. Notifications use one text per kind, which you can edit.",
+   "helpurl": "#"
+  }
+ ],
+ "hasreplacements": true,
+ "footnote": "From the plugins installed on your site, what each declares it supports, and the update check of Moodle™. Known security problems come from a list that ships with this plugin. Nothing is sent from your site."
+}
