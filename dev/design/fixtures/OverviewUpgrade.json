@@ -1,0 +1,73 @@
+{
+ "template": "local_chronifycompliance/plugins_overview",
+ "active": "dashboard",
+ "standalone": true,
+ "kicker": "Chronify.Compliance · Northfield Learning",
+ "heading": "Overview",
+ "note": "Two panels on the Overview, next to Completion, Security and Compliance, Reports and Notifications. Each opens its tab under Security and Compliance.",
+ "upgrade": {
+  "meta": "to Moodle™ 5.3",
+  "url": "#",
+  "tiles": [
+   {
+    "label": "Steps first",
+    "value": "5",
+    "of": "",
+    "note": "Not ready yet",
+    "tone": "crit"
+   },
+   {
+    "label": "Plugins ready",
+    "value": "18",
+    "of": "of 24",
+    "note": "",
+    "tone": ""
+   },
+   {
+    "label": "No 5.3 release",
+    "value": "2",
+    "of": "",
+    "note": "Decide",
+    "tone": "warn"
+   }
+  ],
+  "item": {
+   "level": "warning",
+   "label": "Next step",
+   "title": "Raise PHP from 8.1.30 to 8.3.0 or later",
+   "detail": "Moodle™ 5.3 needs PHP 8.3.0 or later. Your server runs 8.1.30."
+  },
+  "checked": "Checked with the update check of Moodle™, last run today at 2:10 AM."
+ },
+ "plugins": {
+  "meta": "24 add-on plugins",
+  "url": "#",
+  "tiles": [
+   {
+    "label": "Security problem",
+    "value": "1",
+    "note": "Critical",
+    "tone": "crit"
+   },
+   {
+    "label": "Need a look",
+    "value": "3",
+    "note": "",
+    "tone": ""
+   },
+   {
+    "label": "Updates available",
+    "value": "4",
+    "note": "",
+    "tone": ""
+   }
+  ],
+  "item": {
+   "level": "critical",
+   "label": "Critical",
+   "title": "Configurable Reports has a known security problem",
+   "detail": "Fixed in its 5.3.1 release."
+  },
+  "replacements": "Replacements: Course dedication, Reengagement have a supported way out."
+ }
+}

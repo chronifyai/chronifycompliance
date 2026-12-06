@@ -1,0 +1,161 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/upgrade_view
+
+    Security and Compliance, Upgrade readiness: one answer for a target version, the plan, plugins and server items.
+
+    Example context (json):
+    {
+        "kicker": "Security and Compliance", "heading": "Not ready for Moodle 5.3 yet: 5 steps first", "note": "What to do.",
+        "tabs": {"label": "Security and Compliance", "items": [{"key": "upgrade", "label": "Upgrade readiness", "url": "#", "active": true}]},
+        "from": "From Moodle 4.5.8 to", "targets": [{"label": "5.3, the latest", "url": "#", "active": true}],
+        "checkurl": "#", "csvurl": "#", "pdfurl": "#",
+        "tiles": [{"label": "Add-on plugins ready", "value": 18, "of": "of 24", "sub": "Ready for 5.3", "kind": "green"}],
+        "stepscount": "5 steps · nothing changed yet", "hassteps": true,
+        "steps": [{"number": 1, "title": "Raise PHP", "text": "Needs 8.3.", "badge": "Server team", "kind": "gray", "link": "What to ask for", "url": "#"}],
+        "expertname": "ChronifyAI Experts", "experturl": "#",
+        "filters": [{"label": "Needs a look 6", "url": "#", "active": true}], "moodle": "5.3", "total": 24, "pluginsurl": "#",
+        "rows": [{"name": "Tiles format", "component": "format_tiles", "installed": "12 Aug 2026", "newest": "", "nonewer": true,
+            "declares": "4.5 to 5.1", "badge": "No 5.3 release yet", "kind": "red", "extra": "", "extralink": null, "look": true, "detailsurl": "#"}],
+        "tablenote": "Showing 6.", "hasserver": true,
+        "serverrows": [{"item": "PHP", "now": "8.1.30", "needs": "8.3.0 or later", "badge": "Raise first", "kind": "red"}],
+        "themerow": null, "folderrow": null, "newest": false, "footnote": "Nothing is sent from your site."
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp" data-region="upgrade-view">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+        {{#tabs}}{{> local_chronifycompliance/section_tabs }}{{/tabs}}
+    </header>
+    <div class="lcc-tp-body">
+        {{^newest}}
+        <div class="lcc-tp-target">
+            <span class="lcc-tp-from">{{from}}</span>
+            <div class="lcc-tp-seg" role="group" aria-label="{{#str}}upgrade:target, local_chronifycompliance{{/str}}">
+                {{#targets}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/targets}}
+            </div>
+            <span class="lcc-tp-targetend">
+                <a class="lcc-tp-btn" href="{{checkurl}}">{{#str}}upgrade:checkagain, local_chronifycompliance{{/str}}</a>
+                <details class="lcc-tp-menu">
+                    <summary class="lcc-tp-btn">{{#str}}upgrade:download, local_chronifycompliance{{/str}} &#9662;</summary>
+                    <div class="lcc-tp-menulist">
+                        <a href="{{pdfurl}}">{{#str}}upgrade:download:pdf, local_chronifycompliance{{/str}}</a>
+                        <a href="{{csvurl}}">{{#str}}upgrade:download:csv, local_chronifycompliance{{/str}}</a>
+                    </div>
+                </details>
+            </span>
+        </div>
+        <div class="lcc-tp-tiles lcc-tp-tiles4">
+            {{#tiles}}
+            <div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}{{#of}}<small> {{of}}</small>{{/of}}</b><span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span></div>
+            {{/tiles}}
+        </div>
+        <div class="lcc-tp-split">
+            <section class="lcc-tp-plan">
+                <div class="lcc-tp-planhead"><h2>{{#str}}upgrade:plan, local_chronifycompliance{{/str}}</h2><span>{{stepscount}}</span></div>
+                {{#steps}}
+                <div class="lcc-tp-step">
+                    <span class="lcc-tp-stepno">{{number}}</span>
+                    <div><div class="lcc-tp-steptitle">{{title}}</div><div class="lcc-tp-steptext">{{text}}</div><div class="lcc-tp-stepbadge"><span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span></div></div>
+                    <a class="lcc-tp-steplink" href="{{url}}">{{link}}</a>
+                </div>
+                {{/steps}}
+                {{^hassteps}}<p class="lcc-tp-steptext">{{#str}}upgrade:nosteps, local_chronifycompliance{{/str}}</p>{{/hassteps}}
+            </section>
+            <div class="lcc-tp-side">
+                <section class="lcc-tp-box">
+                    <h2>{{#str}}upgrade:checks, local_chronifycompliance{{/str}}</h2>
+                    <ul>
+                        <li>{{#str}}upgrade:checks:declares, local_chronifycompliance{{/str}}</li>
+                        <li>{{#str}}upgrade:checks:newer, local_chronifycompliance{{/str}}</li>
+                        <li>{{#str}}upgrade:checks:server, local_chronifycompliance{{/str}}</li>
+                        <li>{{#str}}upgrade:checks:folder, local_chronifycompliance{{/str}}</li>
+                        <li>{{#str}}upgrade:checks:waiting, local_chronifycompliance{{/str}}</li>
+                    </ul>
+                    <p>{{#str}}upgrade:checks:note, local_chronifycompliance{{/str}}</p>
+                </section>
+                <aside class="lcc-tp-aside">
+                    <h2>{{#str}}upgrade:expert:title, local_chronifycompliance{{/str}}</h2>
+                    <p>{{#str}}upgrade:expert:text, local_chronifycompliance{{/str}}</p>
+                    <a class="lcc-tp-btn lcc-tp-btn-lime" href="{{experturl}}">{{#str}}upgrade:expert:button, local_chronifycompliance, {{expertname}}{{/str}}</a>
+                </aside>
+            </div>
+        </div>
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}upgrade:plugins, local_chronifycompliance{{/str}}</h2><span>{{#str}}upgrade:installed, local_chronifycompliance, {{total}}{{/str}}</span><span class="lcc-tp-secend"><a class="lcc-tp-strong" href="{{pluginsurl}}">{{#str}}upgrade:openplugins, local_chronifycompliance{{/str}}</a></span></div>
+            <div class="lcc-tp-chips" role="group" aria-label="{{#str}}plugins:filter, local_chronifycompliance{{/str}}">
+                {{#filters}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/filters}}
+            </div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}plugins:col:plugin, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}plugins:col:installed, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:newest, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:declares, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:for, local_chronifycompliance, {{moodle}}{{/str}}</th>
+                            <th scope="col" class="lcc-tp-right"><span class="sr-only visually-hidden">{{#str}}plugins:col:action, local_chronifycompliance{{/str}}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr>
+                            <td><b class="lcc-tp-name">{{name}}</b><div class="lcc-tp-comp">{{component}}</div></td>
+                            <td>{{installed}}</td>
+                            <td>{{^nonewer}}{{newest}}{{/nonewer}}{{#nonewer}}<span class="lcc-tp-soft">{{#str}}plugins:nonewer, local_chronifycompliance{{/str}}</span>{{/nonewer}}</td>
+                            <td>{{declares}}</td>
+                            <td><span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span>{{#extra}}<div class="lcc-tp-detail lcc-tp-crit">{{extra}}</div>{{/extra}}{{#extralink}}<div class="lcc-tp-detail"><a href="{{url}}">{{text}}</a></div>{{/extralink}}</td>
+                            <td class="lcc-tp-right">{{#look}}<a class="lcc-tp-strong" href="{{detailsurl}}">{{#str}}upgrade:details, local_chronifycompliance{{/str}}</a>{{/look}}</td>
+                        </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+                <div class="lcc-tp-tablenote">{{tablenote}}</div>
+            </div>
+        </section>
+        {{#hasserver}}
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}upgrade:server, local_chronifycompliance{{/str}}</h2></div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-tp-table-mid">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}upgrade:col:item, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:now, local_chronifycompliance{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:needs, local_chronifycompliance, {{moodle}}{{/str}}</th>
+                            <th scope="col">{{#str}}upgrade:col:for, local_chronifycompliance, {{moodle}}{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#serverrows}}<tr><td>{{item}}</td><td>{{now}}</td><td>{{needs}}</td><td><span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span></td></tr>{{/serverrows}}
+                        {{#themerow}}<tr><td>{{item}}</td><td>{{now}}</td><td>{{needs}}</td><td><span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span></td></tr>{{/themerow}}
+                        {{#folderrow}}<tr><td>{{item}}</td><td>{{now}}</td><td>{{needs}}</td><td><span class="lcc-tp-badge" data-kind="{{kind}}">{{badge}}</span></td></tr>{{/folderrow}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {{/hasserver}}
+        {{/newest}}
+        <p class="lcc-tp-footnote">{{footnote}}</p>
+    </div>
+</div>

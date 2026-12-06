@@ -60,6 +60,35 @@ if (!empty($SESSION->local_chronifycompliance_lastfix)) {
     );
 }
 
+// Upgrade readiness: the plan for a later Moodle version, or its CSV or PDF.
+if (optional_param('tab', '', PARAM_ALPHA) === 'upgrade') {
+    $target = optional_param('target', 0, PARAM_INT);
+    $upgradefilter = optional_param('filter', 'look', PARAM_ALPHA);
+    $view = new \local_chronifycompliance\output\upgrade_view($target, $upgradefilter === 'all' ? '' : $upgradefilter);
+    $download = optional_param('download', '', PARAM_ALPHA);
+    if ($download === 'csv') {
+        require_once($CFG->libdir . '/csvlib.class.php');
+        $writer = new csv_export_writer();
+        $writer->set_filename('upgrade-plan-' . date('Y-m-d'));
+        foreach ($view->csv() as $line) {
+            $writer->add_data($line);
+        }
+        $writer->download_file();
+        die();
+    }
+    if ($download === 'pdf') {
+        send_file($view->pdf(), 'upgrade-plan-' . date('Y-m-d') . '.pdf', 0, 0, true, true, 'application/pdf');
+        die();
+    }
+    $PAGE->set_url(\local_chronifycompliance\output\upgrade_view::url(array_filter(['target' => $target])));
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('security', true, 'upgrade', 'upgrade');
+    echo $OUTPUT->render($view);
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
+}
+
 // Plugins: every add-on plugin with its risk, or its CSV.
 if (optional_param('tab', '', PARAM_ALPHA) === 'plugins') {
     if (optional_param('download', '', PARAM_ALPHA) === 'csv') {

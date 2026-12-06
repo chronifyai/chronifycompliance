@@ -7875,6 +7875,7 @@ textarea.lcc-nt-box {
 .lcc-tp .lcc-tp-head .lcc-kicker {
     letter-spacing: .04em;
     margin-bottom: 0;
+    line-height: 19px;
 }
 .lcc-tp .lcc-tp-head .lcc-h1 {
     margin-top: 6px;
@@ -8165,4 +8166,220 @@ textarea.lcc-nt-box {
 }
 .lcc-tp-table.lcc-tp-table-wide {
     min-width: 1000px;
+}
+.lcc-tp-table.lcc-tp-table-mid {
+    min-width: 760px;
+}
+.lcc-tp-target {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 14px 18px;
+}
+.lcc-tp-from {
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+}
+.lcc-tp-seg {
+    display: inline-flex;
+    border: 1px solid var(--lcc-ink);
+    font-size: 14px;
+}
+.lcc-app .lcc-tp-seg a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 14px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+    font-weight: 500;
+    background: var(--lcc-surface);
+}
+.lcc-app .lcc-tp-seg a + a {
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .lcc-tp-seg a.is-active {
+    background: var(--lcc-ink);
+    color: var(--lcc-surface);
+    font-weight: 600;
+}
+.lcc-tp-targetend {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.lcc-tp-menu {
+    position: relative;
+}
+.lcc-tp-menu > summary {
+    list-style: none;
+    cursor: pointer;
+}
+.lcc-tp-menu > summary::-webkit-details-marker {
+    display: none;
+}
+.lcc-tp-menulist {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 5;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-ink);
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+.lcc-app .lcc-tp-menulist a {
+    padding: 10px 14px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+    font-size: 14px;
+}
+.lcc-app .lcc-tp-menulist a:hover {
+    background: var(--lcc-ground);
+}
+.lcc-tp-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-start;
+}
+.lcc-tp-plan {
+    flex: 3 1 520px;
+    min-width: 0;
+}
+.lcc-tp-planhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--lcc-ink);
+    padding-bottom: 10px;
+}
+.lcc-app .lcc-tp-planhead h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.lcc-tp-planhead > span {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-faint);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-tp-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-tp-stepno {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--lcc-ink);
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+.lcc-tp-steptitle {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.lcc-tp-steptext {
+    font-size: 14px;
+    color: var(--lcc-ink-2);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+.lcc-tp-stepbadge {
+    margin-top: 6px;
+}
+.lcc-app .lcc-tp-steplink {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 6px;
+    color: var(--lcc-ink);
+}
+.lcc-tp-side {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.lcc-tp-box {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 18px 20px;
+}
+.lcc-app .lcc-tp-box h2,
+.lcc-app .lcc-tp-aside h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.lcc-tp-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--lcc-ink-2);
+}
+.lcc-tp-box p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+    line-height: 1.5;
+}
+.lcc-tp-aside {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    border-left: 4px solid var(--lcc-lime-dot);
+    padding: 20px 22px;
+}
+.lcc-app .lcc-tp-aside h2 {
+    margin-bottom: 6px;
+}
+.lcc-tp-aside p {
+    margin: 0 0 14px;
+    color: var(--lcc-ink-2);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.lcc-tp-crit {
+    color: var(--lcc-crit);
+}
+.lcc-nt-tilenote[data-tone="crit"] {
+    color: var(--lcc-crit);
+}
+.lcc-tp-of {
+    font-size: 16px;
+    color: var(--lcc-muted);
+    letter-spacing: 0;
+}
+.lcc-nt-item.lcc-tp-ovitem {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 4px 0;
+    border: 0;
+}
+.lcc-tp-ovpair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: stretch;
+}
+.lcc-tp-ovpair > .lcc-nt-ovpanel {
+    flex: 1 1 420px;
+    min-width: 0;
 }
