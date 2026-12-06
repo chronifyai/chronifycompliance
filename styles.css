@@ -8706,7 +8706,7 @@ textarea.lcc-nt-box {
     box-shadow: none;
 }
 .lcc-app .lcc-ask-key {
-    font-family: "Geist Mono", ui-monospace, monospace;
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
     font-size: 11px;
     color: #5f646c;
     background: transparent;
@@ -8756,7 +8756,7 @@ textarea.lcc-nt-box {
     background: #f7fbea;
 }
 .lcc-ask-bestkicker {
-    font-family: "Geist Mono", ui-monospace, monospace;
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
     font-size: 11px;
     color: #2f6b00;
     letter-spacing: .04em;
@@ -8784,7 +8784,7 @@ textarea.lcc-nt-box {
 }
 .lcc-ask-kind {
     min-width: 74px;
-    font-family: "Geist Mono", ui-monospace, monospace;
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
     font-size: 10px;
     color: #4a4f57;
     letter-spacing: .04em;
@@ -8971,7 +8971,7 @@ textarea.lcc-nt-box {
     min-width: 0;
 }
 .lcc-app .lcc-ask-arealabel {
-    font-family: "Geist Mono", ui-monospace, monospace;
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
     font-size: 10px;
     color: #5f646c;
     letter-spacing: .06em;
@@ -9063,7 +9063,7 @@ textarea.lcc-nt-box {
     gap: 6px;
     margin: 0;
     min-width: 0;
-    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-family: var(--lcc-mono, "Chronify Geist Mono", "Geist Mono", monospace);
     font-size: 12px;
     letter-spacing: .04em;
     text-transform: uppercase;
@@ -9075,7 +9075,7 @@ textarea.lcc-nt-box {
     border: 1px solid var(--lcc-ink, #0d1117);
     border-radius: 0;
     background: #fff;
-    font-family: var(--lcc-font, Geist, system-ui, sans-serif);
+    font-family: var(--lcc-font, "Chronify Geist", Geist, system-ui, sans-serif);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0;
@@ -9136,7 +9136,7 @@ textarea.lcc-nt-box {
     text-decoration: none;
 }
 .lcc-app .lcc-dg-role {
-    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-family: var(--lcc-mono, "Chronify Geist Mono", "Geist Mono", monospace);
     font-size: 11px;
     letter-spacing: .04em;
     text-transform: uppercase;
@@ -9304,13 +9304,13 @@ textarea.lcc-nt-box {
     background: var(--lcc-ink, #0d1117);
 }
 .lcc-app .lcc-dv-barvalue {
-    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-family: var(--lcc-mono, "Chronify Geist Mono", "Geist Mono", monospace);
     font-size: 12px;
 }
 .lcc-app .lcc-dv-barlabel {
     max-width: 100%;
     overflow-wrap: anywhere;
-    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-family: var(--lcc-mono, "Chronify Geist Mono", "Geist Mono", monospace);
     font-size: 10px;
     text-align: center;
     text-transform: uppercase;
@@ -9345,7 +9345,7 @@ textarea.lcc-nt-box {
     gap: 22px;
     background: #fff;
     color: var(--lcc-ink, #0d1117);
-    font-family: Geist, system-ui, sans-serif;
+    font-family: "Chronify Geist", Geist, system-ui, sans-serif;
 }
 .lcc-br-top {
     display: flex;
@@ -9353,7 +9353,7 @@ textarea.lcc-nt-box {
     align-items: baseline;
     padding-bottom: 12px;
     border-bottom: 2px solid var(--lcc-ink, #0d1117);
-    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-family: var(--lcc-mono, "Chronify Geist Mono", "Geist Mono", monospace);
     font-size: 11px;
     letter-spacing: .04em;
     text-transform: uppercase;
@@ -9435,8 +9435,142 @@ textarea.lcc-nt-box {
 }
 .lcc-br .lcc-br-h2,
 .lcc-br .lcc-br-h1 {
-    font-family: Geist, system-ui, sans-serif;
+    font-family: "Chronify Geist", Geist, system-ui, sans-serif;
 }
 .lcc-br .lcc-br-h2 {
     line-height: 1.3;
+}
+
+/* This course this week (TeacherBlock board): the block, or the panel above the course content. */
+.lcc-designed.lcc-tb {
+    box-sizing: content-box;
+    font-size: 16px;
+    line-height: normal;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #d5d8dd;
+    color: #0d1117;
+    font-family: "Chronify Geist", Geist, system-ui, sans-serif;
+    text-align: left;
+}
+.block .lcc-designed.lcc-tb {
+    max-width: none;
+    padding: 0;
+    border: 0;
+}
+.lcc-tb-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+.lcc-tb-head b {
+    font-size: 15px;
+}
+.lcc-tb-head span {
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #5f646c;
+}
+.lcc-tb-ask {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid #9aa0a8;
+}
+.lcc-tb-ask label {
+    flex: 1;
+    display: flex;
+    margin: 0;
+}
+.lcc-tb-ask input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 14px;
+}
+.lcc-tb-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #d5d8dd;
+}
+.lcc-tb-tile {
+    padding: 10px 12px;
+}
+.lcc-tb-tile:nth-child(even) {
+    border-left: 1px solid #e3e5e9;
+}
+.lcc-tb-tile:nth-child(n + 3) {
+    border-top: 1px solid #e3e5e9;
+}
+.lcc-tb-tile div {
+    font-size: 12px;
+    color: #4a4f57;
+}
+.lcc-tb-tile b {
+    font-size: 22px;
+}
+.lcc-tb-next {
+    font-size: 14px;
+    line-height: 1.5;
+}
+.lcc-tb-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.lcc-tb-actions .lcc-tb-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #0d1117;
+    border-radius: 2px;
+    color: #0d1117;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.lcc-tb-actions .lcc-tb-button:hover,
+.lcc-tb-actions .lcc-tb-button:focus {
+    background: #eef7d2;
+    color: #0d1117;
+}
+.lcc-tb-actions .lcc-tb-link {
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d1117;
+    text-decoration: underline;
+}
+.lcc-tb-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 16px;
+}
+.lcc-tb-panel[hidden] {
+    display: none;
+}
+@media (max-width: 767px) {
+    .lcc-tb-panel {
+        display: block;
+    }
+    .lcc-designed.lcc-tb {
+        max-width: none;
+    }
 }

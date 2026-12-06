@@ -43,7 +43,7 @@ FONTS = """<style>
 
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
 STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory',
-           'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView', 'Briefing')
+           'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView', 'Briefing', 'TeacherBlock')
 
 
 def board_html(path):
@@ -82,9 +82,11 @@ def main():
             page.goto('file://' + tmp)
             page.wait_for_timeout(300)
             a = os.path.join(out, board + '.a.png')
-            # A board drawn as a printed page has no main: its page is the first box.
-            box = page.evaluate("(() => { const p = document.querySelector('main') ? null"
-                                " : document.querySelector('x-dc > div, body > div');"
+            # A board of the teacher block is its aside; a board drawn as a printed page has no main: its page is the
+            # first box.
+            box = page.evaluate("(() => { const p = document.querySelector('aside[aria-label=\"Chronify.Compliance\"]')"
+                                " || (document.querySelector('main') ? null"
+                                " : document.querySelector('x-dc > div, body > div'));"
                                 " if (p) { const r = p.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }"
                                 " return null; })()") or None
             if box is None:

@@ -18,6 +18,10 @@ shows one health score for the site, reports on learning across the whole site, 
 - **Ask:** one search box at the top of every page that answers questions from the plugin's own data, with no AI and
   nothing sent. A question builder (who, what, where, when, group by) for what is not typed, ready made dashboards for
   leaders, program managers, advisors, teachers and administrators, and dashboards of your own saved from any answer.
+- **For teachers inside Moodle™:** This course this week on the course page (stuck learners, work to grade, not started,
+  unanswered posts, the next thing to do and Ask about this course) and My courses this week on the Dashboard, through
+  the companion block `block_chronifycompliance` (in `companion/`, its own ZIP from `dev/build-block-zip.sh`), or above
+  the course content without the block when *This course this week without the block* is on.
 - **Measured time:** active time on every page, paused after 60 seconds without activity, in 16 reports.
 - **31 notifications** to administrators, teachers, learners, managers and a compliance contact, through Moodle's own
   notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to

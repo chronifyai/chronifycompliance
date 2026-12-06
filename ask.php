@@ -31,6 +31,18 @@ use local_chronifycompliance\ask\suggest;
 require_login(null, false);
 $typed = \core_text::substr(trim(optional_param('q', '', PARAM_TEXT)), 0, 200);
 $id = optional_param('id', '', PARAM_ALPHANUM);
+// Asked from This course this week: the question is about that course.
+$courseid = optional_param('c', 0, PARAM_INT);
+if ($courseid && $typed !== '' && \local_chronifycompliance\teacher\block::can_see_course($courseid)) {
+    $coursename = format_string(
+        (string) $DB->get_field('course', 'fullname', ['id' => $courseid]),
+        true,
+        ['context' => context_course::instance($courseid)]
+    );
+    if ($coursename !== '' && !str_contains(core_text::strtolower($typed), core_text::strtolower($coursename))) {
+        $typed = core_text::substr($typed . ' ' . get_string('ask:incourse', 'local_chronifycompliance', $coursename), 0, 200);
+    }
+}
 // Details given with a question by the question builder or a dashboard: d[blank] = value, checked against the view.
 $given = $id !== '' ? \local_chronifycompliance\ask\builder::from_values(optional_param_array('d', [], PARAM_RAW)) : [];
 if ($typed === '' && $id !== '' && isset(\local_chronifycompliance\ask\pool::questions()[$id])) {
