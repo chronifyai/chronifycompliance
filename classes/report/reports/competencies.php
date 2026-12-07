@@ -324,4 +324,13 @@ class competencies extends designed_report {
             'sort' => ['proficient', SORT_ASC],
         ];
     }
+
+    /**
+     * Reports about the whole site are for leaders only.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [];
+    }
 }

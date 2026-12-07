@@ -47,6 +47,11 @@ class pool {
     public const REQUIRED_PAGES = ['overview', 'completion', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals',
         'required', 'notifications', 'data', 'reports', 'coursereport', 'person', 'scorm', 'links', 'help', 'setup'];
 
+    /** @var string[] Pages a program manager or teacher may be led to. */
+    public const COURSE_PAGES = ['reports', 'report', 'coursereport', 'person', 'courseprogress', 'help', 'ask', 'export'];
+    /** @var string[] Pages an advisor may be led to. */
+    public const PEOPLE_PAGES = ['reports', 'report', 'person', 'courseprogress', 'help', 'ask', 'export'];
+
     /** @var array|null The pool of this request. */
     private static ?array $data = null;
 
@@ -133,6 +138,43 @@ class pool {
             'checks' => array_keys(\local_chronifycompliance\check\check_registry::get_checks()),
             'notifications' => array_keys(\local_chronifycompliance\notify\registry::all()),
         ];
+    }
+
+    /**
+     * Whether a person may ask a question: leaders by its capability; program managers, teachers and advisors when
+     * every report, page and check it reads is in their view.
+     *
+     * @param string $id
+     * @param int|null $userid Current user when null.
+     * @return bool
+     */
+    public static function allowed(string $id, ?int $userid = null): bool {
+        $q = self::questions()[$id] ?? null;
+        if (!$q) {
+            return false;
+        }
+        $scope = \local_chronifycompliance\local\scope::for_user($userid);
+        if ($scope->site) {
+            return has_capability($q['capability'], \context_system::instance(), $userid);
+        }
+        if (!$scope->any() || in_array('check', $q['blanks'], true) && !$scope->covers_courses()) {
+            return false;
+        }
+        foreach ($q['reads'] as $read) {
+            [$type, $name] = explode(':', $read, 2);
+            $ok = match ($type) {
+                'report' => ($report = \local_chronifycompliance\report\report_registry::get_report($name))
+                    && $report->allowed($scope),
+                'page' => in_array($name, $scope->covers_courses() ? self::COURSE_PAGES : self::PEOPLE_PAGES, true),
+                'check' => $scope->covers_courses() && ($check = \local_chronifycompliance\check\check_registry::get_check($name))
+                    && $check->get_scope() !== \local_chronifycompliance\check\base_check::SCOPE_SITE,
+                default => false,
+            };
+            if (!$ok) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

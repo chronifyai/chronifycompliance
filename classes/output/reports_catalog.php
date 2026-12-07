@@ -73,10 +73,13 @@ class reports_catalog implements renderable, templatable {
         $prefs = catalog_prefs::get();
         $sort = in_array($this->sort, catalog_prefs::SORTS, true) ? $this->sort : $prefs['sort'];
         $data = summary_store::get();
-        $reports = report_registry::get_reports();
+        $reports = report_registry::get_allowed_reports();
 
         $pinned = [];
         foreach ($prefs['pins'] as $id) {
+            if (!isset($reports[$id])) {
+                continue;
+            }
             $pinned[] = $this->tile($reports[$id], $data, true, (int) $USER->id);
         }
 
@@ -102,6 +105,9 @@ class reports_catalog implements renderable, templatable {
 
         $recent = [];
         foreach ($prefs['recent'] as $item) {
+            if (!isset($reports[$item['report']])) {
+                continue;
+            }
             $report = $reports[$item['report']];
             $template = !empty($item['template']) ? template_store::get_template((int) $item['template'], (int) $USER->id) : null;
             $recent[] = [
@@ -162,15 +168,18 @@ class reports_catalog implements renderable, templatable {
     private function tile(base_report $report, array $data, bool $pinned, int $userid): array {
         $component = 'local_chronifycompliance';
         $id = $report->get_id();
-        $summary = $data['reports'][$id] ?? null;
-        $look = summary_store::look($report, $data);
+        // The tiles' figures are the whole site's: a limited view shows the reports without them.
+        $limited = \local_chronifycompliance\local\scope::for_user()->limited();
+        $summary = $limited ? null : ($data['reports'][$id] ?? null);
+        $look = $limited ? null : summary_store::look($report, $data);
         $templates = [];
         if ($pinned) {
             foreach (template_store::get_templates($userid, $id) as $t) {
                 $templates[] = ['name' => format_string($t->name), 'url' => self::template_url($report, $t)];
             }
         }
-        $ready = !empty($summary['ready']);
+        $ready = $limited || !empty($summary['ready']);
+        $summary = !empty($summary['ready']) ? $summary : null;
         return [
             'id' => $id,
             'name' => $report->get_name(),
@@ -181,10 +190,10 @@ class reports_catalog implements renderable, templatable {
             'pinlabel' => get_string($pinned ? 'reports:unpin' : 'reports:pin', $component, $report->get_name()),
             'ready' => $ready,
             'loading' => $data['time'] && !$ready,
-            'value' => $ready ? $summary['value'] : null,
-            'label' => $ready ? $summary['label'] : null,
-            'stats' => $ready ? $summary['stats'] : [],
-            'chart' => $pinned && $ready ? self::svg($summary['chart'] ?? null) : null,
+            'value' => $summary ? $summary['value'] : null,
+            'label' => $summary ? $summary['label'] : null,
+            'stats' => $summary ? $summary['stats'] : [],
+            'chart' => $pinned && $summary ? self::svg($summary['chart'] ?? null) : null,
             'look' => $look['text'] ?? null,
             'lookpercent' => $look['percent'] ?? 0,
             'templates' => $templates,

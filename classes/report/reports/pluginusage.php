@@ -167,4 +167,13 @@ class pluginusage extends base_report {
             'sort' => ['courses', SORT_DESC],
         ];
     }
+
+    /**
+     * Reports about the whole site are for leaders only.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [];
+    }
 }

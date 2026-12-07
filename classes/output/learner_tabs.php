@@ -101,7 +101,7 @@ class learner_tabs {
         $userid = (int) $this->person->user->id;
         $n = $this->person->numbers();
         $tracking = timetrack::enabled();
-        $times = $tracking ? time_data::courses($userid) : [];
+        $times = $tracking ? $this->person->mine(time_data::courses($userid), true) : [];
         $focus = $this->person->focus();
 
         $numbers = [
@@ -208,7 +208,7 @@ class learner_tabs {
     private function export_training(): array {
         $userid = (int) $this->person->user->id;
         $now = time();
-        $required = training_data::required($userid, $now);
+        $required = $this->person->mine(training_data::required($userid, $now));
         $count = fn($status) => array_values(array_filter($required, fn($r) => $r->status === $status));
         $done = array_values(array_filter($required, fn($r) => $r->status === person::COMPLETED));
         $soon = $count(training_data::DUE_SOON);
@@ -241,13 +241,13 @@ class learner_tabs {
             ];
         }
         $certs = [];
-        foreach (training_data::certificates($userid, $now) as $c) {
+        foreach ($this->person->mine(training_data::certificates($userid, $now)) as $c) {
             $certs[] = ['name' => $c->name, 'course' => $c->course, 'issued' => designed_report::short_date($c->timecompleted),
                 'expires' => $c->expires ? designed_report::short_date($c->expires) : get_string('learnerreport:tr:never', self::C),
                 'state' => self::status($c->state)];
         }
         $coming = [];
-        foreach (training_data::coming_up($userid, 5, $now) as $item) {
+        foreach ($this->person->mine(training_data::coming_up($userid, 5, $now)) as $item) {
             $a = (object) ['course' => s($item->course), 'date' => designed_report::short_date($item->time)];
             $past = $item->time < $now;
             $days = (int) ceil(abs($item->time - $now) / DAYSECS);
@@ -316,7 +316,7 @@ class learner_tabs {
         $learning = $this->person->learning();
         $teaching = $this->person->teaching();
         $site = time_data::site($userid);
-        $percourse30 = time_data::per_course($userid, $from30);
+        $percourse30 = $this->person->mine(time_data::per_course($userid, $from30), true);
         $sum = fn($courses) => array_sum(array_intersect_key($percourse30, $courses));
         $days30 = time_data::active_days($userid, 0, $from30);
         $start = timetrack::start_day();
@@ -374,9 +374,9 @@ class learner_tabs {
         ]];
 
         // Time per course, last 90 days.
-        $times = time_data::courses($userid);
+        $times = $this->person->mine(time_data::courses($userid), true);
         $rows = [];
-        foreach (time_data::per_course($userid, $from90) as $courseid => $seconds) {
+        foreach ($this->person->mine(time_data::per_course($userid, $from90), true) as $courseid => $seconds) {
             if (isset($teaching[$courseid])) {
                 $name = $teaching[$courseid]->fullname;
                 $tone = 'ink';
@@ -499,7 +499,7 @@ class learner_tabs {
         $userid = (int) $this->person->user->id;
         $learning = $this->person->learning();
         $grades = activity_data::grades($userid, array_keys($learning));
-        $quizzes = activity_data::quizzes($userid);
+        $quizzes = $this->person->mine(activity_data::quizzes($userid));
         $assigns = activity_data::assignments($userid, array_keys($learning));
         $names = self::course_names(array_merge(array_column($quizzes, 'courseid'), array_column($assigns, 'courseid')));
 
@@ -588,8 +588,8 @@ class learner_tabs {
         $userid = (int) $this->person->user->id;
         $now = time();
         $teaching = $this->person->teaching();
-        $forums = activity_data::forums($userid, $now - 90 * DAYSECS);
-        $badges = activity_data::badges($userid);
+        $forums = $this->person->mine(activity_data::forums($userid, $now - 90 * DAYSECS));
+        $badges = $this->person->mine(activity_data::badges($userid));
         $comps = activity_data::competencies($userid);
         $names = self::course_names(array_merge(array_column($forums, 'courseid'), array_column($badges, 'courseid')));
         $forumrows = [];

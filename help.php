@@ -28,8 +28,11 @@ require_once($CFG->libdir . '/filelib.php');
 require_login(null, false);
 $url = new moodle_url('/local/chronifycompliance/help.php');
 $component = 'local_chronifycompliance';
-\local_chronifycompliance\local\page::setup_site($url, get_string('nav:help', $component));
-require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+\local_chronifycompliance\local\page::setup_site(
+    $url,
+    get_string('nav:help', $component),
+    \local_chronifycompliance\local\page::SCOPED
+);
 
 if (optional_param('format', '', PARAM_ALPHA) === 'pdf') {
     \core\session\manager::write_close();

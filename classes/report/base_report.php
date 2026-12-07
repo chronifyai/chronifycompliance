@@ -282,6 +282,44 @@ abstract class base_report {
     }
 
     /**
+     * Limited views that may open the report: scope::COURSES (program managers and teachers, cut to their courses)
+     * and scope::PEOPLE (advisors, cut to their people). Leaders see every report. Reports about the site as a whole
+     * return none.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [\local_chronifycompliance\local\scope::COURSES];
+    }
+
+    /**
+     * Whether a person may open the report: the site, or a limited view the report is made for.
+     *
+     * @param \local_chronifycompliance\local\scope|null $scope Current user when null.
+     * @return bool
+     */
+    public function allowed(?\local_chronifycompliance\local\scope $scope = null): bool {
+        $scope ??= \local_chronifycompliance\local\scope::for_user();
+        if ($scope->site) {
+            return true;
+        }
+        $roles = $this->get_roles();
+        return ($scope->covers_courses() && in_array(\local_chronifycompliance\local\scope::COURSES, $roles, true))
+            || ($scope->people && in_array(\local_chronifycompliance\local\scope::PEOPLE, $roles, true));
+    }
+
+    /**
+     * The person's scope on a table with a course and a user column.
+     *
+     * @param string $alias Table alias.
+     * @return array [sql, params]
+     */
+    protected static function scope_where(string $alias): array {
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        return filters::within_scope($scope->course_sql("{$alias}.courseid"), $scope->user_sql("{$alias}.userid"));
+    }
+
+    /**
      * Whether the report can be shown on this site, for example when the plugin it reads is installed.
      *
      * @return bool

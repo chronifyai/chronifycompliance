@@ -340,7 +340,7 @@ class report_export {
             get_string('learnerreport:col:risk', $c), get_string('learnerreport:col:time', $c),
             get_string('learnerreport:col:due', $c), get_string('learnerreport:col:completed', $c),
             get_string('learnerreport:col:waiting', $c)];
-        $times = time_data::courses((int) $this->person->user->id);
+        $times = $this->person->mine(time_data::courses((int) $this->person->user->id), true);
         $time = fn($id) => isset($times[$id]) && $times[$id]->seconds !== null
             ? \local_chronifycompliance\report\base_report::active_time($times[$id]->seconds, $times[$id]->est) : '';
         $date = fn($t) => $t ? userdate($t, get_string('strftimedatefullshort', 'langconfig')) : '';

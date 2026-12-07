@@ -35,7 +35,7 @@ $id = optional_param('id', '', PARAM_ALPHANUM);
 // Suggestions as you type.
 if (optional_param('suggest', 0, PARAM_BOOL)) {
     require_sesskey();
-    require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+    \local_chronifycompliance\local\scope::require_any();
     \core\session\manager::write_close();
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(suggest::for($typed));
@@ -43,7 +43,11 @@ if (optional_param('suggest', 0, PARAM_BOOL)) {
 }
 
 $url = new moodle_url('/local/chronifycompliance/ask.php', array_filter(['q' => $typed, 'id' => $id]));
-\local_chronifycompliance\local\page::setup_site($url, get_string('ask:title', 'local_chronifycompliance'));
+\local_chronifycompliance\local\page::setup_site(
+    $url,
+    get_string('ask:title', 'local_chronifycompliance'),
+    \local_chronifycompliance\local\page::SCOPED
+);
 if ($typed === '') {
     redirect(new moodle_url('/local/chronifycompliance/index.php'));
 }

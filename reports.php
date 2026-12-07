@@ -34,11 +34,20 @@ require(__DIR__ . '/../../config.php');
 require_login(null, false);
 \local_chronifycompliance\local\page::setup_site(
     new moodle_url('/local/chronifycompliance/reports.php'),
-    get_string('nav:reports', 'local_chronifycompliance')
+    get_string('nav:reports', 'local_chronifycompliance'),
+    \local_chronifycompliance\local\page::SCOPED
 );
-require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
 $reportid = optional_param('report', '', PARAM_ALPHANUM);
+// A report outside the person's view (a report about the whole site, for a teacher) is not shown.
+if ($reportid !== '' && ($asked = report_registry::get_report($reportid)) && !$asked->allowed()) {
+    throw new required_capability_exception(
+        context_system::instance(),
+        'local/chronifycompliance:viewsitereport',
+        'nopermissions',
+        ''
+    );
+}
 $action = optional_param('action', '', PARAM_ALPHA);
 
 // Pin or unpin a report from its tile or its page, then go back where the star was.

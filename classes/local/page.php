@@ -37,6 +37,8 @@ class page {
 
     /** @var string Capability that shows the top menu item and the site pages. */
     public const CAPABILITY = 'local/chronifycompliance:viewsitereport';
+    /** @var string Pages open to every view of the plugin (leaders, program managers, teachers, advisors). */
+    public const SCOPED = 'scoped';
 
     /** @var string Body class that scopes the plugin's styles. */
     public const BODY_CLASS = 'local-chronifycompliance-app';
@@ -46,14 +48,19 @@ class page {
      *
      * @param moodle_url $url Address of the page.
      * @param string $title Page title.
-     * @param string $capability Capability needed in the system context.
+     * @param string $capability Capability needed in the system context; SCOPED for pages every view may open (Reports,
+     *     Ask, the learner and course reports, Help), each then cut to what the person covers.
      * @return context_system
      */
     public static function setup_site(moodle_url $url, string $title, string $capability = self::CAPABILITY): context_system {
         global $PAGE;
         require_login(null, false);
         $context = context_system::instance();
-        require_capability($capability, $context);
+        if ($capability === self::SCOPED) {
+            scope::require_any();
+        } else {
+            require_capability($capability, $context);
+        }
         $PAGE->set_context($context);
         $PAGE->set_url($url);
         self::setup_common($title);
@@ -102,7 +109,7 @@ class page {
         if (!isloggedin() || isguestuser() || during_initial_install()) {
             return false;
         }
-        return has_capability(self::CAPABILITY, context_system::instance());
+        return scope::for_user()->any();
     }
 
     /**
@@ -145,7 +152,7 @@ class page {
      */
     public static function ask_strip(?string $help, string $typed = ''): string {
         global $OUTPUT, $PAGE;
-        if (!has_capability(self::CAPABILITY, context_system::instance())) {
+        if (!scope::for_user()->any()) {
             return $help ? self::help_link($help) : '';
         }
         $PAGE->requires->js_call_amd('local_chronifycompliance/ask', 'init', ['[data-region="ask-strip"]']);

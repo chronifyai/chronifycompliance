@@ -31,6 +31,20 @@ $capabilities = [
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [],
     ],
+    // Program managers: the reports, people and courses of their categories.
+    'local/chronifycompliance:viewcategoryreport' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_COURSECAT,
+        'archetypes' => [],
+    ],
+    // Advisors: the people they are assigned to (mentor role in the person's user context, or an advisor cohort).
+    'local/chronifycompliance:viewadvisees' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_USER,
+        'archetypes' => [],
+    ],
     'local/chronifycompliance:viewlearnerdiagnostic' => [
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',

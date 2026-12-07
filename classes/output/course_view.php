@@ -1554,14 +1554,19 @@ class course_view implements \core\output\named_templatable, \renderable {
             return [];
         }
         $like = '%' . $DB->sql_like_escape($search) . '%';
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        if (!$scope->covers_courses()) {
+            return [];
+        }
+        [$scopesql, $scopeparams] = $scope->course_sql('c.id');
         $courses = $DB->get_records_sql(
             "SELECT c.id, c.fullname, c.category, cc.name AS categoryname
                FROM {course} c
           LEFT JOIN {course_categories} cc ON cc.id = c.category
               WHERE c.id <> :site AND (" . $DB->sql_like('c.fullname', ':name', false) . " OR "
-                . $DB->sql_like('c.shortname', ':short', false) . " OR c.idnumber = :idnumber)
+                . $DB->sql_like('c.shortname', ':short', false) . " OR c.idnumber = :idnumber) AND {$scopesql}
            ORDER BY c.fullname",
-            ['site' => SITEID, 'name' => $like, 'short' => $like, 'idnumber' => $search],
+            ['site' => SITEID, 'name' => $like, 'short' => $like, 'idnumber' => $search] + $scopeparams,
             0,
             $limit
         );

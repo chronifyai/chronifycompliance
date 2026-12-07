@@ -120,7 +120,7 @@ class learner_report implements \core\output\named_templatable, \renderable {
             'hasmatches' => (bool) $this->matches,
             'searched' => $this->search !== '',
             'user' => $this->user ? ['id' => (int) $this->user->id, 'fullname' => fullname($this->user)] : null,
-            'fullreporturl' => $this->user && has_capability('local/chronifycompliance:viewsitereport', \context_system::instance())
+            'fullreporturl' => $this->user && \local_chronifycompliance\local\scope::for_user()->allows_user((int) $this->user->id)
                 ? learner_person::url((int) $this->user->id)->out(false) : null,
             'explanation' => $this->explanation ? [
                 'enabled' => $this->explanation['enabled'],

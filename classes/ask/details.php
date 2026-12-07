@@ -177,6 +177,61 @@ class details {
      * @return array[] Candidates, each: blank, value, label, from, to (word positions, to exclusive), score.
      */
     public static function find(array $words, string $raw, array $vocabulary, ?int $now = null): array {
+        return self::in_view(self::find_all($words, $raw, $vocabulary, $now));
+    }
+
+    /**
+     * Keep the details a limited view may see: its courses, categories, people and reports, and no checks of the site.
+     *
+     * @param array[] $candidates
+     * @return array[]
+     */
+    public static function in_view(array $candidates): array {
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        if ($scope->site) {
+            return $candidates;
+        }
+        $categories = null;
+        return array_values(array_filter($candidates, function ($c) use ($scope, &$categories) {
+            $value = $c['value'];
+            switch ($c['blank']) {
+                case 'course':
+                    return $scope->allows_course((int) $value);
+                case 'category':
+                    $categories ??= $scope->filter_categories(\core_course_category::make_categories_list());
+                    return isset($categories[(int) $value]);
+                case 'person':
+                    return $scope->allows_user((int) $value);
+                case 'report':
+                    $report = \local_chronifycompliance\report\report_registry::get_report((string) $value);
+                    return $report && $report->allowed($scope);
+                case 'check':
+                    $check = \local_chronifycompliance\check\check_registry::get_check((string) $value);
+                    return $scope->covers_courses() && $check
+                        && $check->get_scope() !== \local_chronifycompliance\check\base_check::SCOPE_SITE;
+                case 'plugin':
+                case 'framework':
+                case 'control':
+                case 'notification':
+                case 'dataset':
+                case 'version':
+                    return false;
+                default:
+                    return true;
+            }
+        }));
+    }
+
+    /**
+     * Every detail found in what was typed, for the whole site.
+     *
+     * @param string[] $words
+     * @param string $raw
+     * @param string[] $vocabulary
+     * @param int|null $now
+     * @return array[]
+     */
+    private static function find_all(array $words, string $raw, array $vocabulary, ?int $now = null): array {
         $now ??= time();
         // Names are matched on the words without the small ones; positions are given back in all the words.
         $keep = [];

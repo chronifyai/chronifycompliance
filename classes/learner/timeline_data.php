@@ -62,9 +62,21 @@ class timeline_data {
         $courses = $learning + $teaching;
         $name = fn($courseid) => isset($courses[$courseid]) ? $courses[$courseid]->fullname : '';
         $events = [];
-        $add = function (int $time, string $kind, string $filter, array $a) use (&$events, $since, $now, $filters) {
+        $add = function (
+            int $time,
+            string $kind,
+            string $filter,
+            array $a,
+            int $courseid = 0
+        ) use (
+            &$events,
+            $since,
+            $now,
+            $filters
+        ) {
             if ($time >= $since && $time <= $now && in_array($filter, $filters, true)) {
-                $events[] = (object) ['time' => $time, 'kind' => $kind, 'filter' => $filter, 'a' => (object) $a];
+                $events[] = (object) ['time' => $time, 'kind' => $kind, 'filter' => $filter, 'a' => (object) $a,
+                    'courseid' => $courseid];
             }
         };
         foreach ($learning as $c) {
@@ -75,12 +87,12 @@ class timeline_data {
         }
         foreach (training_data::required($userid, $now) as $r) {
             if ($r->status === person::OVERDUE && $r->due && !$r->timecompleted) {
-                $add($r->due, 'overdue', self::DUE, ['course' => $r->name]);
+                $add($r->due, 'overdue', self::DUE, ['course' => $r->name], (int) $r->courseid);
             }
         }
         foreach (training_data::certificates($userid, $now) as $cert) {
             if ($cert->state === training_data::LAPSED) {
-                $add($cert->expires, 'lapsed', self::DUE, ['course' => $cert->name, 'sub' => $cert->course]);
+                $add($cert->expires, 'lapsed', self::DUE, ['course' => $cert->name, 'sub' => $cert->course], (int) $cert->courseid);
             }
         }
         $pass = dataset::get_complete_pass('quizzes');
@@ -94,7 +106,7 @@ class timeline_data {
         foreach ($rs as $r) {
             $add((int) $r->timefinish, 'quiz', self::ATTEMPTS, ['name' => (string) $r->name, 'attempt' => (int) $r->attempt,
                 'score' => round((float) $r->score) . '%', 'course' => $name((int) $r->courseid),
-                'passed' => (int) $r->passed]);
+                'passed' => (int) $r->passed], (int) $r->courseid);
         }
         $rs->close();
         $pass = dataset::get_complete_pass('assignments');
@@ -110,7 +122,8 @@ class timeline_data {
                 (int) $r->timesubmitted,
                 (int) $r->late ? 'submittedlate' : 'submitted',
                 self::ATTEMPTS,
-                ['name' => (string) $r->name, 'course' => $name((int) $r->courseid)]
+                ['name' => (string) $r->name, 'course' => $name((int) $r->courseid)],
+                (int) $r->courseid
             );
         }
         $rs->close();
@@ -132,7 +145,13 @@ class timeline_data {
             }
             $rs->close();
             foreach ($graded as $g) {
-                $add($g['time'], 'graded', self::TEACHING, ['count' => $g['count'], 'course' => $name($g['courseid'])]);
+                $add(
+                    $g['time'],
+                    'graded',
+                    self::TEACHING,
+                    ['count' => $g['count'], 'course' => $name($g['courseid'])],
+                    $g['courseid']
+                );
             }
         }
         $pass = dataset::get_complete_pass('badges');
@@ -147,6 +166,7 @@ class timeline_data {
             $add((int) $r->dateissued, 'badge', self::COMPLETIONS, ['name' => (string) $r->name]);
         }
         $rs->close();
+        $events = array_values($person->mine($events));
         usort($events, fn($a, $b) => $b->time <=> $a->time);
         return $events;
     }

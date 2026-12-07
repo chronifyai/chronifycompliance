@@ -161,15 +161,36 @@ role if others should see or fix things.
 
 | Capability | Context |
 |---|---|
-| `local/chronifycompliance:viewcoursereport` | Course |
+| `local/chronifycompliance:viewcoursereport` | Course (teachers: their courses) |
+| `local/chronifycompliance:viewcategoryreport` | Category (program managers: their categories) |
+| `local/chronifycompliance:viewadvisees` | User, or System with advisor cohorts (advisors: the people they advise) |
 | `local/chronifycompliance:viewlearnerdiagnostic` | Course |
 | `local/chronifycompliance:ignorefinding` | Course |
 | `local/chronifycompliance:applyfix` | Course |
 | `local/chronifycompliance:checklinks` | Course |
 | `local/chronifycompliance:sendcoursemessage` | Course |
 | `local/chronifycompliance:managenotifications` | System (notifications that reach learners also need site configuration) |
-| `local/chronifycompliance:viewsitereport` | System |
+| `local/chronifycompliance:viewsitereport` | System (leaders: the whole site) |
 | `local/chronifycompliance:runscan` | System |
+
+### Views by role
+
+Leaders with `viewsitereport` see the whole site. Everyone else sees a limited view, worked out from their roles
+(see `classes/local/scope.php`):
+
+- **Program managers** (`viewcategoryreport` on a category) see the courses in that category and the ones inside it.
+- **Teachers** (`viewcoursereport` on a course) see their courses.
+- **Advisors** (`viewadvisees`) see the people they advise: give the advisor role in each person's user context (as for
+  the Moodle™ mentor role), or choose advisor cohorts in the settings, so that an advisor who is a member of one of those
+  cohorts sees its other members.
+
+A limited view opens Reports, Ask, the course report of its courses, the learner report of its people, and Help.
+Reports about the whole site (logins, site load, plugins, storage, AI usage, badges, competencies, drop off points)
+stay with leaders; the others are cut to the view's courses, and the reports about people (Course progress, User
+access, Overdue training, Certifications) to an advisor's people. A learner report seen by a program manager or
+teacher shows that person in their own courses only. Ask offers only the questions, courses, people and reports in the
+view. The report tiles and side menu counts are the whole site's figures, so a limited view shows the tiles without
+them.
 
 ## Configuration
 

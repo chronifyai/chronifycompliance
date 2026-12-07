@@ -32,8 +32,20 @@ $tab = optional_param('tab', learner_person::TAB_SUMMARY, PARAM_ALPHA);
 $search = trim(optional_param('q', '', PARAM_NOTAGS));
 
 $url = new moodle_url('/local/chronifycompliance/person.php', array_filter(['id' => $userid, 'tab' => $tab]));
-\local_chronifycompliance\local\page::setup_site($url, get_string('learnerreport:title', 'local_chronifycompliance'));
-require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
+\local_chronifycompliance\local\page::setup_site(
+    $url,
+    get_string('learnerreport:title', 'local_chronifycompliance'),
+    \local_chronifycompliance\local\page::SCOPED
+);
+// A program manager or teacher sees the people of their courses, an advisor their own people.
+if ($userid && !\local_chronifycompliance\local\scope::for_user()->allows_user($userid)) {
+    throw new required_capability_exception(
+        context_system::instance(),
+        'local/chronifycompliance:viewsitereport',
+        'nopermissions',
+        ''
+    );
+}
 
 // Suggestions for Find a learner on the Reports page: name, email and where each person stands.
 if (optional_param('suggest', 0, PARAM_BOOL)) {

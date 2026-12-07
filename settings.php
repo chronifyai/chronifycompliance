@@ -138,6 +138,24 @@ if ($hassiteconfig) {
             \local_chronifycompliance\local\palette::MODE_CUSTOM
         );
 
+        // Access: advisor cohorts, for advisors who are not given the mentor role person by person.
+        $settings->add(new admin_setting_heading(
+            "{$component}/accessheading",
+            new lang_string('settings:access', $component),
+            new lang_string('settings:access_desc', $component)
+        ));
+        $cohorts = [];
+        foreach ($DB->get_records('cohort', null, 'name', 'id, name, contextid') as $cohort) {
+            $cohorts[$cohort->id] = format_string($cohort->name, true, ['context' => context::instance_by_id($cohort->contextid)]);
+        }
+        $settings->add(new admin_setting_configmultiselect(
+            "{$component}/" . \local_chronifycompliance\local\scope::COHORT_SETTING,
+            new lang_string('settings:advisorcohorts', $component),
+            new lang_string('settings:advisorcohorts_desc', $component),
+            [],
+            $cohorts
+        ));
+
         $settings->add(new admin_setting_heading(
             "{$component}/scanheading",
             new lang_string('settings:scanning', $component),

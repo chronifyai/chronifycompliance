@@ -39,4 +39,11 @@ $definitions = [
         'staticacceleration' => true,
         'staticaccelerationsize' => 4,
     ],
+    // What each person may see (site, categories, courses, people), worked out at most every 5 minutes per session.
+    'scope' => [
+        'mode' => cache_store::MODE_SESSION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 300,
+    ],
 ];

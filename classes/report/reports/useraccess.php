@@ -241,4 +241,13 @@ class useraccess extends base_report {
         return "COALESCE((SELECT ut.{$column} FROM {" . \local_chronifycompliance\data\datasets\usertime::TABLE_USER . "} ut
                            WHERE ut.pass = {$pass} AND ut.userid = {alias}.userid), 0)";
     }
+
+    /**
+     * Program managers, teachers and advisors, each cut to what they cover.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [\local_chronifycompliance\local\scope::COURSES, \local_chronifycompliance\local\scope::PEOPLE];
+    }
 }

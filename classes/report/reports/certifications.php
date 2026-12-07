@@ -151,8 +151,9 @@ class certifications extends designed_report {
      * @return array [sql, params]
      */
     private function where(filters $filters, string $alias): array {
-        $where = "{$alias}.pass = :pass";
-        $params = ['pass' => $this->pass()];
+        [$scopesql, $params] = self::scope_where($alias);
+        $where = "{$alias}.pass = :pass AND {$scopesql}";
+        $params['pass'] = $this->pass();
         if ($cert = self::extra($filters, 'cert')) {
             $where .= " AND {$alias}.certkey = :cert";
             $params['cert'] = $cert;
@@ -351,5 +352,14 @@ class certifications extends designed_report {
             'columns' => $columns,
             'sort' => ['expires', SORT_ASC],
         ];
+    }
+
+    /**
+     * Program managers, teachers and advisors, each cut to what they cover.
+     *
+     * @return string[]
+     */
+    public function get_roles(): array {
+        return [\local_chronifycompliance\local\scope::COURSES, \local_chronifycompliance\local\scope::PEOPLE];
     }
 }

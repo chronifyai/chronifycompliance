@@ -70,6 +70,32 @@ class person {
      */
     public function __construct(int $userid) {
         $this->user = \core_user::get_user($userid, '*', MUST_EXIST);
+        // A program manager or teacher sees this person in their own courses only; leaders and the person's advisor
+        // see every course.
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        if (!$scope->site && !in_array((int) $userid, $scope->people, true)) {
+            $this->allowed = array_flip($scope->course_ids() ?? []);
+        }
+    }
+
+    /** @var array|null Course id => true for the courses the viewer may see of this person, null for all. */
+    private ?array $allowed = null;
+
+    /**
+     * Keep the rows about courses the viewer may see (rows with no course, such as site badges, stay).
+     *
+     * @param array $rows Objects with courseid, or keyed by course id when $keyed
+     * @param bool $keyed
+     * @return array
+     */
+    public function mine(array $rows, bool $keyed = false): array {
+        if ($this->allowed === null) {
+            return $rows;
+        }
+        return array_filter($rows, function ($row, $key) use ($keyed) {
+            $courseid = $keyed ? (int) $key : (int) ($row->courseid ?? 0);
+            return $courseid === 0 || isset($this->allowed[$courseid]);
+        }, ARRAY_FILTER_USE_BOTH);
     }
 
     /**
@@ -127,6 +153,7 @@ class person {
             '',
             'courseid, due'
         );
+        $rows = $this->mine($rows, true);
         $required = required::get();
         $risk = new risk_score();
         $now = time();
@@ -218,6 +245,7 @@ class person {
               WHERE t.pass = :pass AND t.teacherid = :userid",
             ['pass' => $pass, 'pass2' => $pass, 'pass3' => $pass, 'userid' => $this->user->id]
         );
+        $rows = $this->mine($rows, true);
         $out = [];
         foreach ($rows as $row) {
             $waiting = (int) $row->waiting;

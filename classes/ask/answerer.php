@@ -106,7 +106,9 @@ class answerer {
         if (!$q) {
             throw new \moodle_exception('invalidparameter');
         }
-        require_capability($q['capability'], \context_system::instance());
+        if (!pool::allowed($id)) {
+            throw new \required_capability_exception(\context_system::instance(), $q['capability'], 'nopermissions', '');
+        }
         $text = pool::text($id);
         foreach ($details as $blank => $d) {
             $text = str_replace('{' . $blank . '}', $d['label'], $text);
@@ -182,6 +184,12 @@ class answerer {
             $where .= ' AND courseid = :course';
             $params['course'] = (int) $a->details['course']['value'];
         }
+        $scope = \local_chronifycompliance\local\scope::for_user();
+        if ($scope->limited()) {
+            [$scopesql, $scopeparams] = $scope->course_sql('courseid');
+            $where .= " AND {$scopesql}";
+            $params += $scopeparams;
+        }
         $rows = $DB->get_records_select('local_chronifycompliance_finding', $where, $params, 'severity DESC, id', '*', 0, 200);
         $total = $DB->count_records_select('local_chronifycompliance_finding', $where, $params);
         $critical = count(array_filter($rows, fn($r) => (int) $r->severity === base_check::SEVERITY_CRITICAL));
@@ -218,6 +226,9 @@ class answerer {
                 '/local/chronifycompliance/guided.php',
                 ['id' => reset($rows)->id]
             ));
+        }
+        if ($scope->limited()) {
+            return;
         }
         $pack = check_registry::get_check($ids[0])->get_pack();
         $a->link(get_string(in_array($pack, [base_check::PACK_SECURITY, base_check::PACK_SITE], true)
@@ -454,7 +465,15 @@ class answerer {
                 if (isset($a->details['course'])) {
                     self::course($a, (int) $a->details['course']['value']);
                 } else {
-                    $week = \local_chronifycompliance\course\week::get(self::ITEMS);
+                    $scope = \local_chronifycompliance\local\scope::for_user();
+                    $week = \local_chronifycompliance\course\week::get($scope->site ? self::ITEMS : 100);
+                    if ($scope->limited()) {
+                        $week['courses'] = array_slice(array_values(array_filter(
+                            $week['courses'],
+                            fn($row) => $scope->allows_course((int) $row->courseid)
+                        )), 0, self::ITEMS);
+                        $week['total'] = count($week['courses']);
+                    }
                     $a->sentence = get_string('ask:answer:week', self::C, $week['total']);
                     foreach ($week['courses'] as $row) {
                         $a->item(
@@ -530,6 +549,19 @@ class answerer {
                 }
                 break;
             case 'reports':
+                if (\local_chronifycompliance\local\scope::for_user()->limited()) {
+                    // The catalog's figures are the whole site's: a limited view gets the reports it may open.
+                    $reports = report_registry::get_allowed_reports();
+                    $a->sentence = get_string('ask:answer:reportsyours', self::C, count($reports));
+                    foreach (array_slice($reports, 0, self::ITEMS, true) as $id => $report) {
+                        $a->item(
+                            $report->get_name(),
+                            new moodle_url('/local/chronifycompliance/reports.php', ['report' => $id]),
+                            $report->get_question()
+                        );
+                    }
+                    break;
+                }
                 $data = \local_chronifycompliance\report\summary_store::get();
                 $look = [];
                 foreach (report_registry::get_reports() as $id => $report) {
@@ -771,7 +803,9 @@ class answerer {
      */
     private static function person(answer_context $a, int $userid): void {
         global $DB;
-        $required = \local_chronifycompliance\learner\training_data::required($userid, $a->now);
+        $required = (new \local_chronifycompliance\learner\person($userid))->mine(
+            \local_chronifycompliance\learner\training_data::required($userid, $a->now)
+        );
         $overdue = array_filter($required, fn($r) => $r->status === \local_chronifycompliance\learner\person::OVERDUE);
         $user = \core_user::get_user($userid);
         $a->sentence = get_string('ask:answer:person', self::C, (object) ['name' => $a->details['person']['label'],
