@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.5 (2026-12-07): Course pages look like every other page
+
+- The course report, Why not complete and SCORM analysis no longer open as pages of the course. Themes that show
+  course pages differently (narrower, with a Back button) now show them like every other page of the plugin, with
+  the full side menu. Who may open them is still checked for the course.
+
 ## 1.37.4 (2026-12-07): No Ask button in the Moodle™ top bar
 
 - The plugin no longer adds an Ask button to the Moodle™ top bar. Ask stays as the search box at the top of every page
