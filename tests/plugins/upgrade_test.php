@@ -142,19 +142,24 @@ final class upgrade_test extends \advanced_testcase {
         $PAGE->set_url('/local/chronifycompliance/index.php');
         $output = $PAGE->get_renderer('core');
         $data = \local_chronifycompliance\output\plugins_overview::export($output, self::SERVER);
-        $this->assertSame('2 add-on plugins', $data['plugins']['meta']);
-        $this->assertSame('Configurable Reports has a known security problem', $data['plugins']['item']['title']);
-        $this->assertStringContainsString('Course dedication', $data['plugins']['replacements']);
+        $this->assertSame('Configurable Reports has a known security problem', $data['plugins']['title']);
+        $this->assertStringStartsWith('2 add-on plugins.', $data['plugins']['note']);
+        $this->assertStringContainsString('Course dedication', $data['plugins']['note']);
+        $this->assertTrue($data['plugins']['rows'][0]['critical']);
         if (installed::current_branch() < 503) {
-            $this->assertSame('to Moodle™ 5.3', $data['upgrade']['meta']);
-            $this->assertNotNull($data['upgrade']['item']);
+            $this->assertStringContainsString('Moodle™ 5.3', $data['upgrade']['title']);
+            $this->assertCount(3, $data['upgrade']['rows']);
         } else {
-            $this->assertNull($data['upgrade']);
+            $this->assertSame(get_string('overview:upgrade:title:newest', 'local_chronifycompliance'), $data['upgrade']['title']);
         }
         $courseid = \local_chronifycompliance\tests\demo\seeder::seed(['healthy'])['healthy'];
         \local_chronifycompliance\check\course_auditor::audit($courseid, true);
         $dashboard = (new \local_chronifycompliance\output\main_dashboard())->export_for_template($output);
-        $this->assertSame('2 add-on plugins', $dashboard['overview']['stagetpanels']['plugins']['meta']);
+        $site = array_column($dashboard['overview']['groups'], null, 'key')['site'];
+        $this->assertSame(
+            'Configurable Reports has a known security problem',
+            array_column($site['panels'], null, 'key')['plugins']['title']
+        );
         $html = $output->render_from_template('local_chronifycompliance/main_dashboard', $dashboard);
         $this->assertStringContainsString('data-panel="plugins"', $html);
     }

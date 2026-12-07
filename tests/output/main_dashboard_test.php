@@ -91,11 +91,19 @@ final class main_dashboard_test extends \advanced_testcase {
         $this->assertSame($score->overall, $data['score']['value']);
         $this->assertNull($data['score']['change'], 'No snapshot from last week');
 
-        // The Overview leads to the sections: no pack tiles or buttons of its own, a panel per section.
+        // The Overview leads to the sections: no pack tiles or buttons of its own, three rows of three panels.
         $this->assertSame([], $data['packs']);
         $this->assertSame([], $data['fixallcriticals']);
-        $this->assertSame(['completion', 'security', 'reports', 'data'], array_column($data['overview']['panels'], 'key'));
-        $panels = array_column($data['overview']['panels'], null, 'key');
+        $this->assertSame(['learning', 'site', 'plugin'], array_column($data['overview']['groups'], 'key'));
+        $panels = array_column(array_merge(...array_column($data['overview']['groups'], 'panels')), null, 'key');
+        $this->assertSame(
+            ['completion', 'reports', 'wave', 'security', 'upgrade', 'plugins', 'notifications', 'data', 'health'],
+            array_keys($panels)
+        );
+        $this->assertSame(get_string('overview:wave:title:none', 'local_chronifycompliance'), $panels['wave']['title']);
+        $this->assertSame(get_string('overview:health:title:wait', 'local_chronifycompliance'), $panels['health']['title']);
+        $this->assertSame('', $panels['health']['url']);
+        $this->assertCount(3, $data['overview']['askchips']);
         $critical = \local_chronifycompliance\local\dashboard_data::get_summary()['critical'];
         $this->assertSame(
             get_string('completion:headline:critical', 'local_chronifycompliance', $critical),
@@ -112,7 +120,7 @@ final class main_dashboard_test extends \advanced_testcase {
             $this->assertTrue($action['hasmain']);
             $this->assertNotNull($action['tag'], 'Each problem names its section');
         }
-        $this->assertFalse($data['trend']['haschart']);
+        $this->assertNull($data['trend'], 'The Overview shows the trend in its Health score panel');
 
         // A fixable problem in one course gets Preview fix; others link to the course or the course list.
         $nopass = array_column($data['actions'], null, 'checkid')['nopassgrade'] ?? null;
@@ -127,7 +135,14 @@ final class main_dashboard_test extends \advanced_testcase {
                 'critical' => 0, 'warning' => 0, 'info' => 0],
         ]);
         $data = (new main_dashboard())->export_for_template($output);
-        $this->assertTrue($data['trend']['haschart']);
+        $health = array_column($data['overview']['groups'][2]['panels'], null, 'key')['health'];
+        $this->assertTrue($health['chart']['haschart']);
+        $change = $score->overall - 3 - 60;
+        $key = 'overview:health:' . ($change > 0 ? 'up' : ($change < 0 ? 'down' : 'same')) . (abs($change) === 1 ? ':one' : '');
+        $this->assertSame(
+            get_string($key, 'local_chronifycompliance', (object) ['points' => abs($change), 'weeks' => 2]),
+            $health['title']
+        );
         $this->assertSame(get_string('dashboard:score:up', 'local_chronifycompliance', 3), $data['score']['change']);
 
         $html = $output->render(new main_dashboard());

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.37.0 (2026-12-07): The Overview, organized
+
+- The Overview now reads in the order you act: the health score, then Do these first next to Courses that need a look
+  this week, then three rows of three panels: Learning (Completion, Reports, Renewal wave), Site (Security and
+  Compliance, Upgrade readiness, Plugins) and This plugin (Notifications, Data processing, Health score). Every panel
+  has the same shape, so the rows line up; a part with nothing to report keeps its place and says so.
+- The heading reads Your Learning Environment at a glance. The scan in progress shows inside the Data processing
+  panel, the 12 week chart inside the Health score panel. The large Ask box gives way to three questions to try, next
+  to the Ask box at the top of every page. The page keeps to a comfortable width on wide screens.
+- Built from the OverviewGrid board (`dev/design-check.py`), with the Help page and its screenshots updated.
+
 ## 1.36.1 (2026-12-07): Fixes
 
 - Upgrade readiness and the Overview named two or three plugins with a string that did not exist, which showed a

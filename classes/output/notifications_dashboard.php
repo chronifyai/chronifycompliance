@@ -279,4 +279,32 @@ class notifications_dashboard implements \core\output\named_templatable, \render
             'next' => $next,
         ];
     }
+
+    /**
+     * The Notifications panel of the Overview: how many are on, what was sent this week, what needs a look and what is next.
+     *
+     * @return array A panel, see section_dashboard::panel().
+     */
+    public static function overview_panel(): array {
+        $data = self::overview();
+        $all = registry::all();
+        $on = count(array_filter($all, fn($n) => registry::rule($n)->enabled));
+        $title = get_string('overview:notify:title', self::C, (object) ['on' => $on, 'all' => count($all)]);
+        $note = $data['next'] ? get_string('notify:ov:nextlabel', self::C) . ' ' . $data['next']
+            : get_string('overview:notify:note', self::C);
+        $rows = [];
+        foreach ($data['tiles'] as $i => $tile) {
+            $rows[] = ['label' => $tile['label'], 'value' => (string) $tile['value'],
+                'critical' => $i === 1 && (int) $tile['value'] > 0];
+        }
+        return section_dashboard::panel(
+            'notifications',
+            $title,
+            $note,
+            $rows,
+            null,
+            $data['url'],
+            get_string('notify:ov:open', self::C)
+        );
+    }
 }

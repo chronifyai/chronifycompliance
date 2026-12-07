@@ -126,7 +126,9 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         // The Overview leads to the sections: their packs, buttons and cards are on their own dashboards.
         $overview = $this->section === null;
         $data['packs'] = $overview ? [] : $this->export_packs($score);
-        $data['trend'] = $this->section === sections::COMPLETION ? null : $this->export_trend($history);
+        $trend = $this->export_trend($history);
+        // The Overview shows the trend in its Health score panel.
+        $data['trend'] = $this->section === sections::COMPLETION || $overview ? null : $trend;
         $data['actions'] = $this->export_actions($points);
         $data['hasactions'] = (bool) $data['actions'];
         $data['frameworks'] = $this->section === sections::SECURITY ? $this->export_frameworks() : [];
@@ -155,13 +157,18 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $data['hasfixallcriticals'] = (bool) $data['fixallcriticals'];
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         if ($overview) {
-            $data['overview'] = section_dashboard::export_overview($score, $output);
-            $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
-                ? notifications_dashboard::overview() : null;
-            $data['overview']['stagetpanels'] = plugins_overview::export($output);
-            $wave = \local_chronifycompliance\recert\wave::export(\local_chronifycompliance\recert\wave::for_user(time()));
-            $data['overview']['wave'] = $wave ? $wave + ['panel' => true] : null;
-            $data['overview']['askhero'] = self::ask_hero();
+            $plugins = plugins_overview::export($output);
+            $data['overview'] = section_dashboard::export_overview($score, $output, [
+                'notifications' => has_capability(notifications_view::CAPABILITY, $context)
+                    ? notifications_dashboard::overview_panel() : null,
+                'upgrade' => $plugins['upgrade'],
+                'plugins' => $plugins['plugins'],
+                'health' => $this->health_panel($trend),
+                'scan' => $active !== null ? ['cancancel' => $data['cancancel'], 'scanurl' => $data['scanurl'],
+                    'sesskey' => $data['sesskey']] : null,
+            ]);
+            $data['overview']['askchips'] = self::ask_chips();
+            $data['overview']['hasaskchips'] = (bool) $data['overview']['askchips'];
             $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
@@ -291,6 +298,9 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             'last' => userdate($last->timecreated, $format) . ' · ' . (int) $last->score,
             'label' => get_string('dashboard:trend:label', 'local_chronifycompliance', [
                 'from' => (int) $first->score, 'to' => (int) $last->score, 'weeks' => $count]),
+            'from' => (int) $first->score,
+            'to' => (int) $last->score,
+            'weeks' => $count,
         ];
     }
 
@@ -476,49 +486,55 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         return array_map(fn($i) => ['on' => $i < $on], range(0, 9));
     }
 
-    /** @var array Example questions under the Overview's Ask, by area. */
-    public const ASK_EXAMPLES = [
-        'completion' => ['peopleoverdue', 'cantlearnerscompletecourse'],
-        'security' => ['alladministratorsusemulti', 'moodleversionaffectedknown'],
-        'upgrades' => ['readyupgradeversion', 'pluginsknownsecurityproblems'],
-        'people' => ['hasntstartedcourse', 'persondoing'],
-        'courses' => ['coursesneedlookweek', 'coursesstartsoonready'],
-        'site' => ['cronrunning', 'notificationsweresentperiod'],
-    ];
+    /**
+     * The Health score panel of the Overview: the change over the stored weeks and the chart.
+     *
+     * @param array $trend From export_trend().
+     * @return array
+     */
+    private function health_panel(array $trend): array {
+        $component = 'local_chronifycompliance';
+        if (empty($trend['haschart'])) {
+            $panel = section_dashboard::panel(
+                'health',
+                get_string('overview:health:title:wait', $component),
+                get_string('dashboard:trend:wait', $component),
+                [],
+                get_string('overview:health', $component),
+                ''
+            );
+            return $panel;
+        }
+        $change = $trend['to'] - $trend['from'];
+        $a = (object) ['points' => abs($change), 'weeks' => $trend['weeks']];
+        $title = get_string('overview:health:' . ($change > 0 ? 'up' : ($change < 0 ? 'down' : 'same'))
+            . (abs($change) === 1 ? ':one' : ''), $component, $a);
+        $panel = section_dashboard::panel('health', $title, $trend['title'], [], get_string('overview:health', $component), '');
+        $panel['chart'] = $trend;
+        return $panel;
+    }
 
     /**
-     * The Overview's Ask: the field, example questions by area and the person's recent questions (OverviewAsk board).
+     * Three questions to try on the Overview, each opening its answer.
      *
      * @return array
      */
-    public static function ask_hero(): array {
-        $component = 'local_chronifycompliance';
-        $areas = [];
-        foreach (self::ASK_EXAMPLES as $area => $ids) {
-            $questions = [];
-            foreach ($ids as $id) {
-                $text = preg_replace('/\s*\{[a-z]+\}/', '', \local_chronifycompliance\ask\pool::text($id));
-                $text = preg_replace('/\s+(in|to|of|for|with)\?$/', '?', $text);
-                $questions[] = ['text' => $text, 'url' => (new \moodle_url(
-                    '/local/chronifycompliance/ask.php',
-                    ['q' => $text, 'id' => $id]
-                ))->out(false)];
-            }
-            $areas[] = ['label' => get_string('ask:area:short:' . $area, $component), 'questions' => $questions];
+    public static function ask_chips(): array {
+        if (!\local_chronifycompliance\local\scope::for_user()->any()) {
+            return [];
         }
-        $recent = [];
-        foreach (\local_chronifycompliance\ask\recent::get() as $r) {
-            $recent[] = ['text' => $r['q'], 'url' => (new \moodle_url(
+        $chips = [];
+        foreach (self::ASK_CHIPS as $id) {
+            $text = preg_replace('/\s*\{[a-z]+\}/', '', \local_chronifycompliance\ask\pool::text($id));
+            $text = preg_replace('/\s+(in|to|of|for|with)\?$/', '?', $text);
+            $chips[] = ['text' => $text, 'url' => (new \moodle_url(
                 '/local/chronifycompliance/ask.php',
-                ['q' => $r['q'], 'id' => $r['id']]
+                ['q' => $text, 'id' => $id]
             ))->out(false)];
         }
-        return [
-            'actionurl' => (new \moodle_url('/local/chronifycompliance/ask.php'))->out(false),
-            'areas' => $areas,
-            'recent' => $recent,
-            'hasrecent' => (bool) $recent,
-            'builderurl' => (new \moodle_url('/local/chronifycompliance/builder.php'))->out(false),
-        ];
+        return $chips;
     }
+
+    /** @var string[] Questions to try on the Overview. */
+    public const ASK_CHIPS = ['peopleoverdue', 'coursesneedlookweek', 'readyupgradeversion'];
 }

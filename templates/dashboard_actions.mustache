@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/dashboard_actions
+
+    Do these first: the top problems by points, on the Overview and each section's dashboard.
+
+    Example context (json):
+    {
+        "overview": null, "hasactions": true, "seeall": {"text": "See all 41", "url": "#"},
+        "actions": [{"checkid": "nopassgrade", "severity": "critical", "severitylabel": "Critical",
+            "points": "6 points", "gain": "+6", "text": "Pass grade missing in 4 courses", "description": "Why it matters.", "tag": null,
+            "fixid": null, "url": "#", "linktext": "Review courses", "fixforme": null}]
+    }
+}}
+<div class="lcc-section-head">
+    <h2>{{#str}}dashboard:actions, local_chronifycompliance{{/str}}</h2>
+    <span class="lcc-kicker mb-0">{{#overview}}{{#str}}dashboard:actions:site, local_chronifycompliance{{/str}}{{/overview}}{{^overview}}{{#str}}dashboard:actions:sorted, local_chronifycompliance{{/str}}{{/overview}}</span>
+</div>
+{{#hasactions}}
+    <ol class="lcc-ledger">
+        {{#actions}}
+            <li class="lcc-ledger-row lcc-action" data-checkid="{{checkid}}">
+                <span class="lcc-ledger-gain lcc-mono lcc-sev-{{severity}}" title="{{points}}">{{gain}}</span>
+                <div class="lcc-ledger-text">
+                    <div class="lcc-ledger-title">{{text}}</div>
+                    <div class="lcc-sev lcc-sev-{{severity}}">{{severitylabel}}{{#tag}} <span class="lcc-tag">{{tag}}</span>{{/tag}} <span class="lcd-visually-hidden">{{#str}}dashboard:action:gain, local_chronifycompliance, {{points}}{{/str}}</span></div>
+                    <details class="lcc-why">
+                        <summary>{{#str}}report:whythismatters, local_chronifycompliance{{/str}}</summary>
+                        <p>{{description}}</p>
+                    </details>
+                </div>
+                <div class="lcc-ledger-action">
+                    {{#fixid}}
+                        <button type="button" class="btn btn-primary" data-action="cd-preview-fix" data-findingid="{{fixid}}">
+                            {{#str}}report:previewfix, local_chronifycompliance{{/str}}
+                        </button>
+                    {{/fixid}}
+                    {{^fixid}}{{#url}}<a class="btn btn-secondary" href="{{url}}">{{linktext}}</a>{{/url}}{{/fixid}}
+                    {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
+                </div>
+            </li>
+        {{/actions}}
+    </ol>
+{{/hasactions}}
+{{^hasactions}}<p class="text-muted mb-0">{{#str}}dashboard:actions:none, local_chronifycompliance{{/str}}</p>{{/hasactions}}
+{{#seeall}}<a class="lcc-seeall" href="{{url}}">{{text}} <span aria-hidden="true">&rarr;</span></a>{{/seeall}}
