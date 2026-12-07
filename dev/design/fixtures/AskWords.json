@@ -1,0 +1,72 @@
+{
+ "template": "local_chronifycompliance/askwords",
+ "active": "reports",
+ "ask": true,
+ "help": "start",
+ "typed": "",
+ "actionurl": "#",
+ "sesskey": "x",
+ "meanings": [
+  {
+   "value": "x",
+   "label": "Job title is Care assistant"
+  }
+ ],
+ "words": [
+  {
+   "word": "residents",
+   "means": "learners",
+   "added": "Ana Ruiz, 2 Dec 2026",
+   "removeurl": "#"
+  },
+  {
+   "word": "night shift",
+   "means": "Profile field Shift is Night",
+   "added": "Ana Ruiz, 2 Dec 2026",
+   "removeurl": "#"
+  },
+  {
+   "word": "mandatory",
+   "means": "required training",
+   "added": "Tom Becker, 18 Nov 2026",
+   "removeurl": "#"
+  },
+  {
+   "word": "north site",
+   "means": "Cohort Northfield North",
+   "added": "Tom Becker, 18 Nov 2026",
+   "removeurl": "#"
+  }
+ ],
+ "haswords": true,
+ "wordcount": "4 added",
+ "pairs": [
+  {
+   "typed": "who is late",
+   "question": "How many people are overdue?",
+   "count": 42,
+   "forgeturl": "#"
+  },
+  {
+   "typed": "scorm broken",
+   "question": "Which SCORM packages don't record progress?",
+   "count": 17,
+   "forgeturl": "#"
+  },
+  {
+   "typed": "fire course",
+   "question": "How is Fire safety refresher doing?",
+   "count": 15,
+   "forgeturl": "#"
+  },
+  {
+   "typed": "can we update moodle",
+   "question": "Are we ready to upgrade to 5.3?",
+   "count": 9,
+   "forgeturl": "#"
+  }
+ ],
+ "haspairs": true,
+ "paircount": "128 pairings",
+ "forgetallurl": "#"
+}

@@ -135,7 +135,7 @@ final class matcher_test extends \advanced_testcase {
         $result = matcher::match('banana smoothie recipe', 3);
         $this->assertTrue($result['nothing']);
         $this->assertCount(3, $result['matches']);
-        $this->assertSame(['matches' => [], 'nothing' => true], matcher::match('  ?! '));
+        $this->assertSame(['matches' => [], 'nothing' => true, 'found' => [], 'understood' => []], matcher::match('  ?! '));
     }
 
     /**
@@ -175,7 +175,9 @@ final class matcher_test extends \advanced_testcase {
      */
     public function test_access(): void {
         $user = $this->getDataGenerator()->create_user();
-        $this->assertSame(['matches' => [], 'nothing' => true], matcher::match('health score', 3, (int) $user->id));
+        $result = matcher::match('health score', 3, (int) $user->id);
+        $this->assertSame([], $result['matches']);
+        $this->assertTrue($result['nothing']);
         $this->assertSame('healthscore', matcher::match('health score', 3)['matches'][0]['id']);
     }
 }

@@ -128,8 +128,36 @@ class page {
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
             . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
             . \html_writer::start_div('lcc-main')
-            . ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active)))
+            . (self::$ask ? self::ask_strip($active === 'help' ? null : ($help ?? help_content::anchor_for($active)))
+                : ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active))))
             . self::time_notice();
+    }
+
+    /** @var bool Whether pages show Ask at the top (design previews of boards drawn before Ask turn it off). */
+    public static bool $ask = true;
+
+    /**
+     * Ask at the top of the page, with the Help link beside it.
+     *
+     * @param string|null $help Help section, null on the Help page itself.
+     * @param string $typed What was typed, on the Ask page.
+     * @return string
+     */
+    public static function ask_strip(?string $help, string $typed = ''): string {
+        global $OUTPUT, $PAGE;
+        if (!has_capability(self::CAPABILITY, context_system::instance())) {
+            return $help ? self::help_link($help) : '';
+        }
+        $PAGE->requires->js_call_amd('local_chronifycompliance/ask', 'init', ['[data-region="ask-strip"]']);
+        return $OUTPUT->render_from_template('local_chronifycompliance/ask_strip', [
+            'actionurl' => (new \moodle_url('/local/chronifycompliance/ask.php'))->out(false),
+            'typed' => $typed !== '' ? $typed : optional_param('q', '', PARAM_TEXT),
+            'helpurl' => $help ? (new \moodle_url(
+                '/local/chronifycompliance/help.php',
+                null,
+                clean_param($help, PARAM_ALPHANUMEXT)
+            ))->out(false) : null,
+        ]);
     }
 
     /**

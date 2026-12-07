@@ -1,0 +1,217 @@
+{
+ "template": "local_chronifycompliance/ask_view",
+ "active": "reports",
+ "ask": true,
+ "help": "start",
+ "typed": "nursing kids not logged in since monday",
+ "askwordsurl": null,
+ "isanswer": true,
+ "isnothing": false,
+ "kicker": "Ask · Answer",
+ "heading": "Learners who haven't logged in",
+ "note": "Worked out from the plugin's data as of 3:40 PM today. You see only what you have access to.",
+ "sentence": "Learners who haven't logged in <span class=\"lcc-ask-slot\">in Nursing</span><span class=\"lcc-ask-slot\">since Monday 30 November</span>",
+ "lead": "38 of 612 learners in Nursing haven't logged in since Monday. 21 of them are in Nursing practice 1.",
+ "sub": "That is 6%, up from 4% the week before. 9 of the 38 have a required course due in the next 14 days.",
+ "tone": "warn",
+ "needs": null,
+ "hastiles": true,
+ "tilecount": 3,
+ "tiles": [
+  {
+   "label": "Haven't logged in",
+   "value": "38",
+   "sub": "UP FROM 25",
+   "kind": "red"
+  },
+  {
+   "label": "Due within 14 days",
+   "value": "9",
+   "sub": "REQUIRED TRAINING",
+   "kind": "amber"
+  },
+  {
+   "label": "Never logged in",
+   "value": "4",
+   "sub": null,
+   "kind": ""
+  }
+ ],
+ "cols": [
+  "Learner",
+  "Course",
+  "Last access",
+  "State"
+ ],
+ "rows": [
+  {
+   "cells": [
+    {
+     "text": "Priya Shah",
+     "url": "#",
+     "badge": null
+    },
+    {
+     "text": "Nursing practice 1",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "28 Nov 2026",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "AT RISK",
+     "url": null,
+     "badge": true,
+     "kind": "red"
+    }
+   ]
+  },
+  {
+   "cells": [
+    {
+     "text": "Daniel Kim",
+     "url": "#",
+     "badge": null
+    },
+    {
+     "text": "Anatomy basics",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "27 Nov 2026",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "AT RISK",
+     "url": null,
+     "badge": true,
+     "kind": "red"
+    }
+   ]
+  },
+  {
+   "cells": [
+    {
+     "text": "Grace Mensah",
+     "url": "#",
+     "badge": null
+    },
+    {
+     "text": "Nursing practice 1",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "25 Nov 2026",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "AT RISK",
+     "url": null,
+     "badge": true,
+     "kind": "red"
+    }
+   ]
+  },
+  {
+   "cells": [
+    {
+     "text": "Leo Martins",
+     "url": "#",
+     "badge": null
+    },
+    {
+     "text": "Pharmacology 1",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "24 Nov 2026",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "FALLING BEHIND",
+     "url": null,
+     "badge": true,
+     "kind": "amber"
+    }
+   ]
+  },
+  {
+   "cells": [
+    {
+     "text": "Sara Novak",
+     "url": "#",
+     "badge": null
+    },
+    {
+     "text": "Anatomy basics",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "Never",
+     "url": null,
+     "badge": null
+    },
+    {
+     "text": "NOT STARTED",
+     "url": null,
+     "badge": true,
+     "kind": "amber"
+    }
+   ]
+  }
+ ],
+ "hasrows": true,
+ "foot": "The first 5 of 38. <a href=\"#\">Open all in User access</a>, filtered to Nursing and since 30 November.",
+ "hasactions": true,
+ "actions": [
+  {
+   "text": "Message the 38",
+   "url": "#",
+   "primary": true
+  },
+  {
+   "text": "Send the list to advisors",
+   "url": "#",
+   "primary": false
+  },
+  {
+   "text": "Save as a dashboard",
+   "url": "#",
+   "primary": false
+  },
+  {
+   "text": "Email me every Monday",
+   "url": "#",
+   "primary": false
+  }
+ ],
+ "hasrelated": true,
+ "related": [
+  {
+   "text": "Who hasn't started a course in Nursing?",
+   "url": "#"
+  },
+  {
+   "text": "Who is falling behind in Nursing?",
+   "url": "#"
+  },
+  {
+   "text": "Which courses lose learners in the first week?",
+   "url": "#"
+  },
+  {
+   "text": "How is Nursing practice 1 doing?",
+   "url": "#"
+  }
+ ]
+}

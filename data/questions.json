@@ -2413,6 +2413,28 @@
     "page:check"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "teachaskword",
+   "number": 196,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:askwords"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "whatcanask",
+   "number": 197,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:ask"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

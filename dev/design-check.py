@@ -42,7 +42,8 @@ FONTS = """<style>
 
 
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
-STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory')
+STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory',
+           'AskAnswer', 'AskNothing', 'AskWords')
 
 
 def board_html(path):
@@ -94,7 +95,19 @@ def main():
                                        '{display:none !important}')
             page.wait_for_timeout(500)
             b = os.path.join(out, board + '.b.png')
-            page.locator('.lcc-designed').screenshot(path=b)
+            if not page.locator('.lcc-designed').count():
+                print('%-20s no preview (no fixture for this board)' % board)
+                os.remove(a)
+                os.remove(tmp)
+                continue
+            # Ask boards draw the Ask strip at the top of main: take it with the screen.
+            box = page.evaluate("(() => { const d = document.querySelector('.lcc-designed').getBoundingClientRect();"
+                                " const t = document.querySelector('.lcc-ask-strip');"
+                                " const top = t ? t.getBoundingClientRect().top + window.scrollY : d.top + window.scrollY;"
+                                " return [d.left, top, d.width, d.bottom + window.scrollY - top]; })()")
+            page.set_viewport_size({'width': 1280, 'height': int(box[1] + box[3]) + 10})
+            page.screenshot(path=b, clip={'x': box[0], 'y': box[1], 'width': box[2], 'height': box[3]})
+            page.set_viewport_size({'width': 1280, 'height': 1000})
             ia, ib = Image.open(a).convert('RGB'), Image.open(b).convert('RGB')
             # Allow the frame to sit a pixel or two apart (the board's side menu is 220 to 222 pixels wide).
             w, h = min(ia.width, ib.width) - 4, min(ia.height, ib.height) - 4

@@ -146,4 +146,58 @@ class learned {
         $DB->delete_records_select(self::TABLE_PAIR, 'count = 1 AND timemodified < :old', ['old' => $now - YEARSECS]);
         return $before - $DB->count_records(self::TABLE_PAIR);
     }
+
+    /**
+     * The site's own phrasings with who added them.
+     *
+     * @return \stdClass[] word, means, usermodified, timemodified
+     */
+    public static function words_list(): array {
+        global $DB;
+        return array_values($DB->get_records(self::TABLE_WORD, null, 'word'));
+    }
+
+    /**
+     * Pairings people chose, most chosen first.
+     *
+     * @param int $limit
+     * @return \stdClass[] id, phrase, question, count
+     */
+    public static function pairs(int $limit = 0): array {
+        global $DB;
+        return array_values($DB->get_records(self::TABLE_PAIR, null, 'count DESC, id', '*', 0, $limit));
+    }
+
+    /**
+     * Forget one pairing, or all of them.
+     *
+     * @param int|null $id
+     */
+    public static function forget(?int $id = null): void {
+        global $DB;
+        if ($id === null) {
+            $DB->delete_records(self::TABLE_PAIR);
+        } else {
+            $DB->delete_records(self::TABLE_PAIR, ['id' => $id]);
+        }
+    }
+
+    /**
+     * What a phrasing can mean: the pool's words, and cohorts and profile values of the site.
+     *
+     * @return array value => label
+     */
+    public static function meanings(): array {
+        $out = [];
+        foreach (array_keys(pool::synonyms()) as $word) {
+            $out[$word] = $word;
+        }
+        foreach (details::catalogue() as $entry) {
+            if ($entry['blank'] === 'group' && count($out) < 400) {
+                $out[\core_text::strtolower($entry['label'])] = $entry['label'];
+            }
+        }
+        \core_collator::asort($out);
+        return $out;
+    }
 }

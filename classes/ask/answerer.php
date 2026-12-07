@@ -74,6 +74,8 @@ class answerer {
         'briefing' => ['/local/chronifycompliance/index.php', [], 'nav:dashboard'],
         'help' => ['/local/chronifycompliance/help.php', [], 'nav:help'],
         'setup' => ['/local/chronifycompliance/setup.php', [], 'nav:help', 'start'],
+        'ask' => ['/local/chronifycompliance/index.php', [], 'ask:title', 'ask'],
+        'askwords' => ['/local/chronifycompliance/askwords.php', [], 'ask:words:title'],
     ];
     /** @var array Help sections that answer the How to questions. */
     private const HELP = [
@@ -849,6 +851,11 @@ class answerer {
                 ));
                 return;
             }
+        }
+        if (in_array($a->q['id'], ['teachaskword', 'whatcanask'], true)) {
+            $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
+            self::page_link($a, $a->q['reads']);
+            return;
         }
         if ($anchor) {
             $a->sentence = self::help_text($anchor);

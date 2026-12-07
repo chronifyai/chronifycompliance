@@ -400,6 +400,10 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             \local_chronifycompliance\report\catalog_prefs::PREFERENCE,
             'privacy:metadata:preference:reports'
         );
+        $collection->add_user_preference(
+            \local_chronifycompliance\ask\recent::PREFERENCE,
+            'privacy:metadata:preference:askrecent'
+        );
         return $collection;
     }
 
@@ -428,6 +432,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 \local_chronifycompliance\fixhelp\progress::PREFERENCE,
                 $progress,
                 get_string('privacy:metadata:preference:fixhelp', 'local_chronifycompliance')
+            );
+        }
+        $recent = get_user_preferences(\local_chronifycompliance\ask\recent::PREFERENCE, null, $userid);
+        if ($recent) {
+            writer::export_user_preference(
+                'local_chronifycompliance',
+                \local_chronifycompliance\ask\recent::PREFERENCE,
+                $recent,
+                get_string('privacy:metadata:preference:askrecent', 'local_chronifycompliance')
             );
         }
         $reports = get_user_preferences(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, null, $userid);

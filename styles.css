@@ -8660,3 +8660,374 @@ textarea.lcc-nt-box {
 .lcc-app .lcc-lr-past a {
     text-decoration: underline;
 }
+
+/* Ask: the strip at the top of every page, its suggestions, the answer, nothing fits, Ask words and the Overview's field. */
+.lcc-app .lcc-ask-strip {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 36px;
+    background: #fff;
+    border-bottom: 1px solid var(--lcc-line, #d5d8dd);
+}
+.lcc-app .lcc-ask-field {
+    position: relative;
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #9aa0a8;
+    color: var(--lcc-ink, #0d1117);
+}
+.lcc-app .lcc-ask-field:focus-within {
+    border: 2px solid var(--lcc-ink, #0d1117);
+    padding: 0 11px;
+}
+.lcc-app .lcc-ask-label {
+    flex: 1;
+    display: flex;
+    margin: 0;
+}
+.lcc-app .lcc-ask-field input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 15px;
+    color: var(--lcc-ink, #0d1117);
+    box-shadow: none;
+}
+.lcc-app .lcc-ask-key {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: #5f646c;
+    background: transparent;
+    border: 1px solid var(--lcc-line, #d5d8dd);
+    border-radius: 0;
+    padding: 1px 6px;
+    box-shadow: none;
+}
+.lcc-app .lcc-ask-help {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lcc-ink, #0d1117);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.lcc-app .lcc-ask-help:hover,
+.lcc-app .lcc-ask-help:focus {
+    text-decoration: underline;
+}
+.lcc-ask-list {
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: calc(100% + 8px);
+    z-index: 5;
+    background: #fff;
+    border: 2px solid var(--lcc-ink, #0d1117);
+    box-shadow: 0 12px 28px rgba(13, 17, 23, .18);
+    text-align: left;
+}
+.lcc-ask-list[hidden] {
+    display: none;
+}
+.lcc-ask-list a {
+    color: var(--lcc-ink, #0d1117);
+    text-decoration: none;
+}
+.lcc-ask-best {
+    display: flex;
+    outline-offset: -3px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #f7fbea;
+}
+.lcc-ask-bestkicker {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: #2f6b00;
+    letter-spacing: .04em;
+}
+.lcc-ask-bestq {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 2;
+}
+.lcc-ask-bestwhy {
+    font-size: 13px;
+    color: #3a3f47;
+}
+.lcc-ask-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid #e3e5e9;
+}
+.lcc-ask-item:hover,
+.lcc-ask-item.is-active,
+.lcc-ask-best.is-active {
+    background: #eef7d2;
+}
+.lcc-ask-kind {
+    min-width: 74px;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: #4a4f57;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-ask-text {
+    font-size: 14px;
+}
+.lcc-ask-meta {
+    margin-left: auto;
+    font-size: 12px;
+    color: #5f646c;
+}
+.lcc-ask-hints {
+    display: flex;
+    gap: 16px;
+    padding: 10px 16px;
+    border-top: 1px solid #e3e5e9;
+    font-size: 13px;
+    color: #4a4f57;
+}
+.lcc-ask-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 3px 9px;
+    box-sizing: border-box;
+    background: #eef7d2;
+    border: 1px solid var(--lcc-ink, #0d1117);
+    font-weight: 700;
+    color: var(--lcc-ink, #0d1117);
+    line-height: 1.5;
+}
+.lcc-ask-slot::after {
+    content: "\25BE";
+    font-size: 10px;
+}
+.lcc-ask-slot.is-open {
+    background: #fff;
+    border-style: dashed;
+    font-weight: 600;
+}
+.lcc-app .lcc-ask-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 24px;
+    background: #fff;
+    border: 1px solid var(--lcc-line, #d5d8dd);
+}
+.lcc-app .lcc-ask-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 2;
+    color: #3a3f47;
+}
+.lcc-app .lcc-ask-lead {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+}
+.lcc-app .lcc-ask-sub {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #3a3f47;
+}
+.lcc-app .lcc-ask-actions,
+.lcc-app .lcc-ask-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lcc-app .lcc-ask-chips {
+    gap: 8px;
+}
+.lcc-app .lcc-ask-chips a,
+.lcc-app .lcc-ask-chip {
+    padding: 7px 11px;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid var(--lcc-line, #d5d8dd);
+    color: var(--lcc-ink, #0d1117);
+    text-decoration: none;
+}
+.lcc-app .lcc-ask-chips a:hover,
+.lcc-app .lcc-ask-chip:hover {
+    border-color: var(--lcc-ink, #0d1117);
+}
+.lcc-app .lcc-ask-answer > .lcc-ask-nothingtitle {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.lcc-app .lcc-ask-understood {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.lcc-app .lcc-ask-word {
+    padding: 0 4px;
+    background: #eef7d2;
+}
+.lcc-app .lcc-ask-unknown {
+    text-decoration: underline wavy #c2300f;
+}
+.lcc-app .lcc-ask-builder {
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--lcc-line, #d5d8dd);
+    border-left: 4px solid #79941e;
+}
+.lcc-app .lcc-ask-builder h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.lcc-app .lcc-ask-builder p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3a3f47;
+}
+.lcc-app .lcc-ask-addrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+.lcc-app .lcc-ask-addrow label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+}
+.lcc-app .lcc-ask-addrow input,
+.lcc-app .lcc-ask-addrow select {
+    min-height: 40px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    border: 1px solid #9aa0a8;
+    font-size: 14px;
+    background: #fff;
+}
+.lcc-app .lcc-ask-wordinput {
+    width: 220px;
+}
+.lcc-app .lcc-ask-hero {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 6px;
+}
+.lcc-app .lcc-ask-big,
+.lcc-app .lcc-ask-big:focus-within {
+    gap: 12px;
+    min-height: 60px;
+    padding: 0 8px 0 16px;
+    border: 2px solid var(--lcc-ink, #0d1117);
+    box-shadow: 4px 4px 0 #c6f432;
+}
+.lcc-app .lcc-ask-big input[type="search"] {
+    min-height: 52px;
+    font-size: 18px;
+}
+.lcc-app .lcc-ask-areas {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+.lcc-app .lcc-ask-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.lcc-app .lcc-ask-arealabel {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: #5f646c;
+    letter-spacing: .06em;
+}
+.lcc-app .lcc-ask-area a {
+    align-self: flex-start;
+    padding-bottom: 1px;
+    font-size: 13px;
+    color: var(--lcc-ink, #0d1117);
+    text-decoration: none;
+    border-bottom: 1px solid #c9cdd3;
+}
+.lcc-app .lcc-ask-area a:hover {
+    border-bottom-color: var(--lcc-ink, #0d1117);
+}
+.lcc-app .lcc-ask-recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4a4f57;
+}
+.lcc-app .lcc-ask-recent .lcc-ask-chip {
+    padding: 5px 10px;
+}
+.lcc-app .lcc-ask-build {
+    margin-left: auto;
+}
+.lcc-ask-topbar {
+    display: flex;
+    align-items: center;
+}
+.lcc-ask-topbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 7px 12px;
+    background: #fff;
+    border: 1px solid #d5d8dd;
+    font-size: 13px;
+    color: #3a3f47;
+    text-decoration: none;
+}
+.lcc-ask-topbtn:hover,
+.lcc-ask-topbtn:focus {
+    color: #0d1117;
+    border-color: #0d1117;
+    text-decoration: none;
+}
+@media (max-width: 900px) {
+    .lcc-app .lcc-ask-areas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lcc-app .lcc-ask-strip {
+        padding: 10px 16px;
+    }
+}

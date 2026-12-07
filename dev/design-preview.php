@@ -128,6 +128,7 @@ $context = [
 ];
 
 echo $OUTPUT->header();
+\local_chronifycompliance\local\page::$ask = false;
 echo \local_chronifycompliance\local\page::open('reports', true, null);
 echo $OUTPUT->render_from_template('local_chronifycompliance/report_designed', $context);
 echo \local_chronifycompliance\local\page::close();

@@ -85,6 +85,21 @@ function local_chronifycompliance_extend_navigation_course(navigation_node $navi
 }
 
 /**
+ * The Ask button in the top bar, for people who can see the plugin: it opens Ask from any page of the site.
+ *
+ * @param renderer_base $renderer
+ * @return string
+ */
+function local_chronifycompliance_render_navbar_output(renderer_base $renderer): string {
+    if (!\local_chronifycompliance\local\page::show_primary_item()) {
+        return '';
+    }
+    return $renderer->render_from_template('local_chronifycompliance/ask_topbar', [
+        'url' => (new moodle_url('/local/chronifycompliance/index.php', null, 'ask'))->out(false),
+    ]);
+}
+
+/**
  * User preferences of the plugin: when each invitation was dismissed.
  *
  * @return array
@@ -99,6 +114,12 @@ function local_chronifycompliance_user_preferences(): array {
             'permissioncallback' => [core_user::class, 'is_current_user'],
         ];
     }
+    $preferences[\local_chronifycompliance\ask\recent::PREFERENCE] = [
+        'type' => PARAM_RAW,
+        'null' => NULL_ALLOWED,
+        'default' => null,
+        'permissioncallback' => [core_user::class, 'is_current_user'],
+    ];
     return $preferences;
 }
 

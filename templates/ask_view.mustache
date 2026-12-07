@@ -1,0 +1,112 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/ask_view
+
+    Ask: the answer to a question (AskAnswer board), or what was understood and the closest questions (AskNothing board).
+
+    Example context (json):
+    {
+        "typed": "who is overdue", "askwordsurl": "#", "isanswer": true, "kicker": "Ask · Answer",
+        "heading": "How many people are overdue", "note": "Worked out from the plugin's data as of 3:40 PM.",
+        "sentence": "How many people are overdue?", "lead": "41 learners are overdue.", "sub": "", "tone": "warn",
+        "needs": null, "tiles": [], "hastiles": false, "cols": ["Name", "Detail"],
+        "rows": [{"cells": [{"text": "Fire safety refresher", "url": "#", "strong": true, "badge": null},
+            {"text": "9 overdue", "url": null, "strong": false, "badge": null}]}],
+        "hasrows": true, "foot": "", "actions": [{"text": "Open Overdue training", "url": "#", "primary": true}],
+        "hasactions": true, "related": [{"text": "Who is overdue in a course?", "url": "#"}], "hasrelated": true
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ask" data-region="ask-view">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+    </header>
+    <div class="lcc-tp-body">
+        {{#isanswer}}
+        <section class="lcc-ask-answer" data-region="ask-answer" data-tone="{{tone}}">
+            <div class="lcc-ask-sentence">{{{sentence}}}</div>
+            <p class="lcc-ask-lead">{{lead}}</p>
+            {{#sub}}<p class="lcc-ask-sub">{{sub}}</p>{{/sub}}
+            {{#hastiles}}
+            <div class="lcc-tp-tiles lcc-ask-tiles" style="grid-template-columns: repeat({{tilecount}}, minmax(0, 1fr));">
+                {{#tiles}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}</b>{{#sub}}<span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span>{{/sub}}</div>{{/tiles}}
+            </div>
+            {{/hastiles}}
+            {{#hasrows}}
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-ask-table">
+                    <thead><tr>{{#cols}}<th scope="col">{{.}}</th>{{/cols}}</tr></thead>
+                    <tbody>
+                        {{#rows}}<tr>{{#cells}}<td>{{#badge}}<span class="lcc-tp-badge" data-kind="{{kind}}">{{text}}</span>{{/badge}}{{^badge}}{{#url}}<a class="lcc-tp-strong" href="{{url}}">{{text}}</a>{{/url}}{{^url}}{{text}}{{/url}}{{/badge}}</td>{{/cells}}</tr>{{/rows}}
+                    </tbody>
+                </table>
+                {{#foot}}<div class="lcc-tp-tablenote">{{{foot}}}</div>{{/foot}}
+            </div>
+            {{/hasrows}}
+            {{#hasactions}}
+            <div class="lcc-ask-actions">
+                {{#actions}}<a class="lcc-tp-btn{{#primary}} lcc-tp-btn-lime{{/primary}}" href="{{url}}">{{text}}</a>{{/actions}}
+            </div>
+            {{/hasactions}}
+        </section>
+        {{#hasrelated}}
+        <section class="lcc-tp-stack lcc-ask-related">
+            <div class="lcc-tp-sechead"><h2>{{#str}}ask:related, local_chronifycompliance{{/str}}</h2></div>
+            <div class="lcc-ask-chips">{{#related}}<a href="{{url}}">{{text}}</a>{{/related}}</div>
+        </section>
+        {{/hasrelated}}
+        {{/isanswer}}
+        {{#isnothing}}
+        <section class="lcc-ask-answer" data-region="ask-nothing">
+            <h2 class="lcc-ask-nothingtitle">{{#str}}ask:nothing, local_chronifycompliance{{/str}}</h2>
+            <p class="lcc-ask-understood">
+                {{#hasunderstood}}{{#str}}ask:nothing:understood, local_chronifycompliance{{/str}} {{#understood}}<b class="lcc-ask-word">{{text}}</b> {{/understood}}{{/hasunderstood}}
+                {{#hasunknown}}{{#str}}ask:nothing:unknown, local_chronifycompliance{{/str}} {{#unknown}}<span class="lcc-ask-unknown">{{text}}</span> {{/unknown}}{{/hasunknown}}
+            </p>
+        </section>
+        {{#hasclosest}}
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}ask:closest, local_chronifycompliance{{/str}}</h2></div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-ask-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}ask:col:question, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:col:uses, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right"><span class="sr-only visually-hidden">{{#str}}ask:answerit, local_chronifycompliance{{/str}}</span></th>
+                    </tr></thead>
+                    <tbody>
+                        {{#closest}}<tr><td>{{{html}}}</td><td>{{uses}}</td><td class="lcc-tp-right"><a class="lcc-tp-strong" href="{{url}}">{{#str}}ask:answerit, local_chronifycompliance{{/str}}</a></td></tr>{{/closest}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {{/hasclosest}}
+        {{#builder}}
+        <section class="lcc-ask-builder">
+            <h2>{{#str}}ask:builder, local_chronifycompliance{{/str}}</h2>
+            <p>{{text}}</p>
+            <a class="lcc-tp-btn lcc-tp-btn-lime" href="{{url}}">{{#str}}ask:builder:open, local_chronifycompliance{{/str}}</a>
+        </section>
+        {{/builder}}
+        {{#askwordsurl}}<p class="lcc-tp-footnote">{{#str}}ask:nothing:words, local_chronifycompliance, {{askwordsurl}}{{/str}}</p>{{/askwordsurl}}
+        {{/isnothing}}
+    </div>
+</div>

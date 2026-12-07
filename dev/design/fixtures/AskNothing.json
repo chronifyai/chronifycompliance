@@ -1,0 +1,56 @@
+{
+ "template": "local_chronifycompliance/ask_view",
+ "active": "reports",
+ "ask": true,
+ "help": "start",
+ "typed": "compare nursing first years on night shifts with last spring",
+ "askwordsurl": "#",
+ "isanswer": false,
+ "isnothing": true,
+ "kicker": "Ask",
+ "heading": "compare nursing first years on night shifts with last spring",
+ "note": "What Ask understood, the closest questions, and a way to build the rest.",
+ "hasunderstood": true,
+ "understood": [
+  {
+   "text": "Nursing"
+  },
+  {
+   "text": "first year"
+  },
+  {
+   "text": "compare"
+  },
+  {
+   "text": "last spring"
+  }
+ ],
+ "hasunknown": true,
+ "unknown": [
+  {
+   "text": "night shifts"
+  }
+ ],
+ "hasclosest": true,
+ "closest": [
+  {
+   "html": "Completion rate of <b>Nursing first year</b> this term against <b>last spring</b>",
+   "uses": "4 of 5 words",
+   "url": "#"
+  },
+  {
+   "html": "Learners falling behind in <b>Nursing first year</b>",
+   "uses": "2 of 5 words",
+   "url": "#"
+  },
+  {
+   "html": "How does <b>Nursing practice 1</b> compare with its category?",
+   "uses": "2 of 5 words",
+   "url": "#"
+  }
+ ],
+ "builder": {
+  "text": "Opens the question builder with Nursing first year, compare and last spring already set. Night shifts may be a profile field: pick it there.",
+  "url": "#"
+ }
+}
