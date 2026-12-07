@@ -1812,7 +1812,7 @@
         <INDEX NAME="week" UNIQUE="false" FIELDS="week"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_chronifycompliance_warnday" COMMENT="Early warnings per course and day: enrolments, not started, falling behind and overdue (counts only), for what changed week on week.">
+    <TABLE NAME="local_chronifycompliance_warnday" COMMENT="Early warnings per course and day: enrolments, not started, falling behind, overdue and completed (counts only), for what changed week on week and the forecast's last run. Kept 400 days.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="day" TYPE="int" LENGTH="8" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="YYYYMMDD."/>
@@ -1821,6 +1821,7 @@
         <FIELD NAME="notstarted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="behind" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="overdue" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="completed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Learners who completed the course, for the forecast's last run."/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>

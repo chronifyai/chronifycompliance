@@ -171,6 +171,7 @@ class renewals_view implements \renderable, \templatable {
         }
         $due = due::counts(array_values(array_filter($ids, fn($id) => isset($periods[$id]))), $modes, $this->now);
         $last = history::last_resets();
+        $wave = \local_chronifycompliance\recert\wave::get($this->now);
         $rows = [];
         foreach ($courses as $course) {
             $id = (int) $course->id;
@@ -194,6 +195,7 @@ class renewals_view implements \renderable, \templatable {
                 'hasperiod' => isset($periods[$id]),
                 'due' => isset($periods[$id]) ? ($on ? (string) ($due[$id] ?? 0)
                     : get_string('renewals:due', self::C, $due[$id] ?? 0)) : '',
+                'wave' => isset($periods[$id]) ? \local_chronifycompliance\recert\wave::mini($wave, $id) : null,
                 'last' => isset($last[$id]) ? get_string('renewals:last', self::C, [
                     'date' => userdate($last[$id]['time'], get_string('strftimedate', 'langconfig')),
                     'people' => $last[$id]['people']]) : null,

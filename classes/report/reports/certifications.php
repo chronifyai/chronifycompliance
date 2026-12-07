@@ -148,12 +148,16 @@ class certifications extends designed_report {
      *
      * @param filters $filters
      * @param string $alias Alias of the certifications table.
+     * @param bool $pass Whether to limit to the current pass (the renewal wave adds its own).
      * @return array [sql, params]
      */
-    private function where(filters $filters, string $alias): array {
+    private function where(filters $filters, string $alias, bool $pass = true): array {
         [$scopesql, $params] = self::scope_where($alias);
-        $where = "{$alias}.pass = :pass AND {$scopesql}";
-        $params['pass'] = $this->pass();
+        $where = $scopesql;
+        if ($pass) {
+            $where = "{$alias}.pass = :pass AND {$scopesql}";
+            $params['pass'] = $this->pass();
+        }
         if ($cert = self::extra($filters, 'cert')) {
             $where .= " AND {$alias}.certkey = :cert";
             $params['cert'] = $cert;
@@ -288,6 +292,19 @@ class certifications extends designed_report {
                 'chart' => design::columns($cols, 180),
             ]],
         ]];
+    }
+
+    /**
+     * The renewal wave above the cards, for the chosen certification and profile field value.
+     *
+     * @param filters $filters
+     * @return array|null [template, context]
+     */
+    public function get_lead_panel(filters $filters): ?array {
+        $wave = \local_chronifycompliance\recert\wave::export(
+            \local_chronifycompliance\recert\wave::get(time(), $this->where($filters, 'c', false))
+        );
+        return $wave ? ['local_chronifycompliance/renewal_wave', $wave + ['panel' => false]] : null;
     }
 
     /**

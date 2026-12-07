@@ -60,12 +60,14 @@
                 <svg viewBox="0 0 {{width}} {{height}}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                     {{#grid}}<line x1="0" x2="{{width}}" y1="{{y}}" y2="{{y}}" class="lcc-dline-grid" vector-effect="non-scaling-stroke"></line>{{/grid}}
                     <polygon points="{{area}}" class="lcc-dline-area"></polygon>
+                    {{#dashedpoints}}<polyline points="{{dashedpoints}}" class="lcc-dline-compare" vector-effect="non-scaling-stroke"></polyline>{{/dashedpoints}}
                     <polyline points="{{points}}" class="lcc-dline-path" vector-effect="non-scaling-stroke"></polyline>
                 </svg>
                 <span class="lcc-dline-dot" style="top: {{lasttop}}px;"></span>
             </div>
             <div class="lcc-dline-labels lcc-dmono">{{#labels}}<span>{{label}}</span>{{/labels}}</div>
         </div>
+        {{#dashedlegend}}<div class="lcc-dline-legend"><span><i class="is-this"></i>{{this}}</span><span><i class="is-other"></i>{{other}}</span></div>{{/dashedlegend}}
     {{/chart.line}}
     {{#chart.stack}}
         <div class="lcc-dstack">

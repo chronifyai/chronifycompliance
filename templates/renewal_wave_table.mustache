@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/renewal_wave_table
+
+    The courses that bring most of the renewal wave, with their busiest month and whether Reset when due is on.
+
+    Example context (json):
+    {
+        "rows": [{"name": "Fire safety refresher", "total": "86", "month": "January", "on": false, "url": "#", "setupurl": "#"}]
+    }
+}}
+<div class="lcc-wave-tablewrap" tabindex="0">
+    <table class="lcc-wave-table">
+        <thead><tr>
+            <th scope="col">{{#str}}wave:col:course, local_chronifycompliance{{/str}}</th>
+            <th scope="col" class="is-right">{{#str}}wave:col:due, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}wave:col:month, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}wave:col:reset, local_chronifycompliance{{/str}}</th>
+        </tr></thead>
+        <tbody>{{#rows}}<tr>
+            <td><a href="{{url}}">{{name}}</a></td>
+            <td class="is-right">{{total}}</td>
+            <td>{{month}}</td>
+            <td>{{#on}}<span class="lcc-wave-tag is-on">{{#str}}wave:on, local_chronifycompliance{{/str}}</span>{{/on}}{{^on}}<span class="lcc-wave-tag">{{#str}}wave:off, local_chronifycompliance{{/str}}</span> <a href="{{setupurl}}" class="lcc-wave-rowsetup">{{#str}}wave:setup, local_chronifycompliance{{/str}}</a>{{/on}}</td>
+        </tr>{{/rows}}</tbody>
+    </table>
+</div>

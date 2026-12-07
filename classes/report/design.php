@@ -83,20 +83,31 @@ class design {
      * @param float[] $values
      * @param string[] $labels Spread under the chart.
      * @param int $height Pixels.
+     * @param array|null $compare A second line, dashed, at the same points (null where unknown), with legend: [values,
+     *     name of this line, name of the second line].
      * @return array
      */
-    public static function line(array $values, array $labels, int $height = 180): array {
+    public static function line(array $values, array $labels, int $height = 180, ?array $compare = null): array {
         $values = array_values(array_map('floatval', $values));
         if (count($values) < 2) {
             $values = array_pad($values, 2, $values[0] ?? 0.0);
         }
-        $max = (max($values) ?: 1) * 1.15;
+        $others = $compare ? array_values($compare[0]) : [];
+        $max = (max(array_merge($values, array_filter($others, fn($v) => $v !== null))) ?: 1) * 1.15;
         $w = self::LINE_WIDTH;
         $points = [];
         foreach ($values as $i => $v) {
             $points[] = round($i * $w / (count($values) - 1), 1) . ',' . round($height - $v * $height / $max, 1);
         }
+        $comparepoints = [];
+        foreach ($others as $i => $v) {
+            if ($v !== null && $i < count($values)) {
+                $comparepoints[] = round($i * $w / (count($values) - 1), 1) . ',' . round($height - $v * $height / $max, 1);
+            }
+        }
         return ['line' => [
+            'dashedpoints' => count($comparepoints) > 1 ? implode(' ', $comparepoints) : null,
+            'dashedlegend' => count($comparepoints) > 1 ? ['this' => $compare[1], 'other' => $compare[2]] : null,
             'height' => $height,
             'width' => $w,
             'values' => $values,

@@ -117,6 +117,7 @@
                         <th scope="col">{{#str}}renewals:col:reset, local_chronifycompliance{{/str}}</th>
                         <th scope="col">{{#str}}renewals:col:when, local_chronifycompliance{{/str}}</th>
                         <th scope="col" class="lcc-tp-right">{{#str}}renewals:col:due, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right">{{#str}}renewals:col:next90, local_chronifycompliance{{/str}}</th>
                         <th scope="col">{{#str}}renewals:col:last, local_chronifycompliance{{/str}}</th>
                     </tr>
                 </thead>
@@ -133,6 +134,7 @@
                             {{#modes}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/modes}}
                         </select></td>
                         <td class="lcc-tp-right">{{#on}}<b>{{due}}</b>{{/on}}{{^on}}<span class="lcc-tp-muted">{{due}}</span>{{/on}}</td>
+                        <td>{{#wave}}<div class="lcc-tp-mini">{{#bars}}<div><i style="height: {{height}}px;"></i><span>{{label}}</span></div>{{/bars}}<b>{{total}}</b></div>{{/wave}}</td>
                         <td>{{#last}}{{last}}<div class="lcc-rn-history"><a href="{{historyurl}}">{{#str}}renewals:history, local_chronifycompliance{{/str}}</a></div>{{/last}}{{^last}}<span class="lcc-tp-soft">{{#str}}never{{/str}}</span>{{/last}}</td>
                     </tr>
                     {{/rows}}

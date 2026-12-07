@@ -73,6 +73,26 @@ class explainer {
     }
 
     /**
+     * The same week of the previous term, when the population has terms and that day was kept.
+     *
+     * @param string $measure
+     * @return array|null name, count
+     */
+    public function last_term(string $measure): ?array {
+        $term = $this->pop->term($this->now);
+        if (!$term || (int) $term->timeend < $this->now) {
+            return null;
+        }
+        $prev = $this->pop->term((int) $term->timestart - 1);
+        if (!$prev || (int) $prev->id === (int) $term->id) {
+            return null;
+        }
+        $day = \local_chronifycompliance\data\dataset::day_of((int) $prev->timestart + $this->now - (int) $term->timestart);
+        $count = measures::on_day($measure, $this->pop, $day);
+        return $count === null ? null : ['name' => format_string($prev->name), 'count' => $count];
+    }
+
+    /**
      * Counts of a measure by course, worked out once.
      *
      * @param string $measure
@@ -177,6 +197,11 @@ class explainer {
                 self::C,
                 (object) ['phrase' => $phrase, 'before' => number_format($before)]
             );
+        }
+        $last = $this->last_term($measure);
+        if ($last) {
+            $changed .= ' ' . get_string('warn:lastterm', self::C, (object) ['term' => $last['name'],
+                'count' => number_format($last['count'])]);
         }
         $why = null;
         $next = $total ? get_string('warn:next:message', self::C, number_format($total)) : get_string('warn:next:none', self::C);

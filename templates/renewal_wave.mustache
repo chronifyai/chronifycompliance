@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/renewal_wave
+
+    The renewal wave (RenewalWave and RepCertificationsV boards): who comes due in the next 90 days by month, split by
+    Reset when due, and the courses that bring most. As a panel on the Overview (panel true) or a card at the top of
+    Certifications and renewals.
+
+    Example context (json):
+    {
+        "panel": true, "standalone": false, "total": "214",
+        "busy": "January is the busy month: 112 learners come due, 86 of them in Fire safety refresher.",
+        "busyshort": "214 come due. January is the busy month: 112, 86 of them in Fire safety refresher",
+        "bars": [{"label": "DEC", "display": "38", "on": 27, "off": 20}],
+        "rows": [{"name": "Fire safety refresher", "total": "86", "month": "January", "on": true, "url": "#", "setupurl": "#"}],
+        "covered": "108 will be opened again on their own by Reset when due. The other 106 need someone to act.",
+        "setupurl": "#", "reporturl": "#"
+    }
+}}
+{{#standalone}}<div class="local-chronifycompliance-reports lcc-designed lcc-nt"><header class="lcc-nt-head"><div class="lcc-nt-headtext"><div class="lcc-nt-kicker">{{kicker}}</div><h1 class="lcc-nt-h1">{{heading}}</h1></div></header><div class="lcc-nt-body"><div class="lcc-tp-ovpair">{{/standalone}}
+{{#panel}}
+<section class="lcc-nt lcc-nt-panel lcc-nt-ovpanel lcc-wave" data-panel="wave" aria-labelledby="lcc-ovpanel-wave">
+    <div class="lcc-nt-panelhead">
+        <h2 id="lcc-ovpanel-wave">{{#str}}wave:title, local_chronifycompliance{{/str}}</h2>
+        <span>{{#str}}wave:meta, local_chronifycompliance, {{total}}{{/str}}</span>
+        <a class="lcc-nt-ovlink" href="{{reporturl}}">{{#str}}wave:open, local_chronifycompliance{{/str}}</a>
+    </div>
+    <div class="lcc-wave-busy">{{busy}}</div>
+    {{> local_chronifycompliance/renewal_wave_bars }}
+    {{> local_chronifycompliance/renewal_wave_table }}
+    <div class="lcc-wave-note">{{covered}}</div>
+</section>
+{{/panel}}
+{{^panel}}
+<section class="lcc-dcard lcc-wave" data-region="renewal-wave">
+    <div class="lcc-wave-cardhead">
+        <div>
+            <h2 class="lcc-dcard-title">{{#str}}wave:titlelong, local_chronifycompliance{{/str}}</h2>
+            <div class="lcc-dcard-sub">{{busyshort}}</div>
+        </div>
+        <a href="{{setupurl}}" class="lcc-wave-setup">{{#str}}wave:setupreset, local_chronifycompliance{{/str}}</a>
+    </div>
+    <div class="lcc-wave-grid">
+        <div>{{> local_chronifycompliance/renewal_wave_bars }}</div>
+        {{> local_chronifycompliance/renewal_wave_table }}
+    </div>
+    <div class="lcc-wave-note">{{covered}}</div>
+</section>
+{{/panel}}
+{{#standalone}}</div></div></div>{{/standalone}}

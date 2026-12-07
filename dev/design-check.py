@@ -42,7 +42,7 @@ FONTS = """<style>
 
 
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
-STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalReset', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory',
+STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalResetV', 'RenewalWave', 'RecertConfirm', 'OverviewUpgrade', 'CRTrainingReset', 'LRTrainingHistory',
            'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView', 'Briefing', 'TeacherBlock',
            'ExplainDismiss', 'CRLearnersV')
 
