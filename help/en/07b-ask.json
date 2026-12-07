@@ -4,7 +4,7 @@
  "number": 8,
  "blocks": [
   {
-   "p": "Ask is the search box at the top of every page of the plugin, and the Ask button in the Moodle™ top bar. Type a question in your own words; Ask finds the closest question it knows and answers it from the plugin's own data. It uses no AI and sends nothing outside your site. Press / on any page of the site to start typing."
+   "p": "Ask is the search box at the top of every page of the plugin. Type a question in your own words; Ask finds the closest question it knows and answers it from the plugin's own data. It uses no AI and sends nothing outside your site. Press / on any page of the site to start typing."
   },
   {
    "figure": "askanswer",
