@@ -57,6 +57,18 @@
     {{/hasrequired}}
     {{^hasrequired}}<p class="lcc-lr-empty">{{#str}}learnerreport:tr:norequired, local_chronifycompliance{{/str}}</p>{{/hasrequired}}
 </section>
+{{#suggested}}
+<section class="lcc-sq-course" data-region="learner-suggested">
+    <div class="lcc-sq-coursehead"><div><h2 class="lcc-sq-h2">{{title}}</h2><div class="lcc-sq-sub">{{#str}}suggest:forsub, local_chronifycompliance{{/str}}</div></div></div>
+    {{#rows}}
+    <div class="lcc-sg-row">
+        <span class="lcc-why-band lcc-why-band-medium">{{#str}}suggest:tag, local_chronifycompliance{{/str}}</span>
+        <div><div class="lcc-sg-what">{{what}}</div><div class="lcc-sq-sub">{{detail}}</div></div>
+        <a class="lcc-nt-btn" href="{{url}}">{{#str}}suggest:open, local_chronifycompliance{{/str}}</a>
+    </div>
+    {{/rows}}
+</section>
+{{/suggested}}
 {{#haspast}}
 <section class="lcc-tp-stack lcc-lr-past" data-region="learner-past">
     <div class="lcc-tp-sechead"><h2>{{#str}}coursereport:tr:past, local_chronifycompliance{{/str}}</h2><span>{{#str}}learnerreport:tr:pastsub, local_chronifycompliance{{/str}}</span></div>

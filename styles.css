@@ -10920,3 +10920,50 @@ textarea.lcc-nt-box {
     color: var(--lcc-muted);
     line-height: 1.5;
 }
+
+.lcc-lr-tllink {
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}
+
+.lcc-lr-tlcancel .lcc-ct-dismiss {
+    color: var(--lcc-ink);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.lcc-sg-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.lcc-sg-row .lcc-why-band {
+    justify-self: start;
+}
+
+.lcc-sg-what {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.lcc-sg-table {
+    min-width: 760px;
+}
+
+.lcc-sg-table .lcc-ro-reason {
+    font-size: 13px;
+}
+
+.lcc-sg-table a.lcc-ro-strong,
+.lcc-sq-course .lcc-sq-open,
+.lcc-sq-coursetable .lcc-nt-edit {
+    text-decoration: underline;
+}
+
+.lcc-designed [data-region="course-rules"] ~ .lcc-sq-course,
+.lcc-cr-two + .lcc-sq-course {
+    margin-top: -8px;
+}

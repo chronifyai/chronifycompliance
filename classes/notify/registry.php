@@ -31,8 +31,8 @@ final class registry {
     public const PAUSED = 'notifypaused';
 
     /** @var string[] Order in the list, most urgent first in each receiver. */
-    public const ORDER = ['critsecurity', 'tasksfailing', 'weeklydigest', 'healthdrop', 'fwnotmet', 'mappingupdated',
-        'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners', 'reachout', 'quizquestion',
+    public const ORDER = ['critsecurity', 'tasksfailing', 'weeklydigest', 'healthdrop', 'contentadmin', 'fwnotmet', 'mappingupdated',
+        'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners', 'reachout', 'contentteacher', 'quizquestion',
         'scormstopped', 'brokenlinks', 'duesoon', 'overdue', 'certlapse', 'stuck', 'inactive', 'enrolledrequired', 'startsoon',
         'welcomeback', 'completionconfirmed', 'teamsummary', 'teamoverdue', 'teamlapsing', 'teamcompletion', 'datarequests',
         'controlchanged', 'quarterlyreview'];

@@ -86,11 +86,16 @@ class finder {
             self::skipped($course),
             self::slow($course)
         );
+        // A finding seen before keeps the time it was first found, for the timeline and notifications.
+        $seen = [];
+        foreach ($DB->get_records(self::TABLE, ['courseid' => $id], '', 'id, kind, itemid, timecreated') as $old) {
+            $seen[self::key($old->kind, (int) $old->itemid)] = (int) $old->timecreated;
+        }
         $transaction = $DB->start_delegated_transaction();
         $DB->delete_records(self::TABLE, ['courseid' => $id]);
         foreach ($rows as $row) {
             $row['courseid'] = $id;
-            $row['timecreated'] = $now;
+            $row['timecreated'] = $seen[self::key($row['kind'], (int) $row['itemid'])] ?? $now;
             $row['facts'] = json_encode($row['facts'] ?? []);
             $DB->insert_record(self::TABLE, $row);
         }

@@ -88,6 +88,7 @@ $string['ask:answer:sendeverymonday'] = 'Under any answer of Ask, Email me every
 $string['ask:answer:sent'] = '{$a->count} notifications were sent since {$a->date}.';
 $string['ask:answer:settermdates'] = 'On Term dates, add each term\'s start and end for a category. Its subcategories share it unless they have their own. Early warnings count from the first week of the term.';
 $string['ask:answer:since'] = 'Counted since the start of term on {$a}.';
+$string['ask:answer:suggestedresets'] = 'On the course report\'s Training tab, Suggested for learners lists overdue people close to finishing whose remaining activity changed after their result, and lapsed renewals. Preview the reset shows who and what before anything changes; each reset is in the fix history and can be undone.';
 $string['ask:answer:teachaskword'] = 'On Ask words, add what people type and what it means, for example a course nickname or a department name. Ask also learns from the suggestions people pick.';
 $string['ask:answer:timeoff'] = 'Time tracking is off. Times are estimated from clicks.';
 $string['ask:answer:timeon'] = 'Time tracking is on: active time on every page, paused after 60 seconds without activity.';
@@ -657,6 +658,8 @@ $string['ask:q:startedcompletedpassedcourse'] = 'How many started, completed and
 $string['ask:q:startedcompletedpassedcourse:also'] = 'scorm results';
 $string['ask:q:stuckcourse'] = 'Who is stuck in {course}?';
 $string['ask:q:stuckcourse:also'] = 'stopped at an activity';
+$string['ask:q:suggestedresets'] = 'Who could finish with a reset?';
+$string['ask:q:suggestedresets:also'] = 'suggested resets, take the new version, retake activity, renewal lapsed reset';
 $string['ask:q:teachaskword'] = 'How do I teach Ask a word our site uses?';
 $string['ask:q:teachaskword:also'] = 'add a word to Ask';
 $string['ask:q:teachershaventvisitedtheir'] = 'Which teachers haven\'t visited their courses?';
@@ -1665,25 +1668,31 @@ $string['coursereport:tl:filter:due'] = 'Due dates and renewals';
 $string['coursereport:tl:filter:enrolments'] = 'Enrolments';
 $string['coursereport:tl:filter:forums'] = 'Forums';
 $string['coursereport:tl:filter:health'] = 'Health';
-$string['coursereport:tl:filter:messages'] = 'Messages';
+$string['coursereport:tl:filter:messages'] = 'Content and nudges';
 $string['coursereport:tl:filter:teacher'] = 'Teacher changes';
 $string['coursereport:tl:forum'] = '{$a->name} asked: {$a->subject}';
 $string['coursereport:tl:healthdown'] = 'Health fell from {$a->from} to {$a->to}';
 $string['coursereport:tl:healthup'] = 'Health rose from {$a->from} to {$a->to}';
 $string['coursereport:tl:kind:completed'] = 'Completed';
+$string['coursereport:tl:kind:content'] = 'Content';
 $string['coursereport:tl:kind:due'] = 'Due';
 $string['coursereport:tl:kind:edit'] = 'Teacher edit';
 $string['coursereport:tl:kind:enrolled'] = 'Enrolled';
 $string['coursereport:tl:kind:forum'] = 'Forum';
 $string['coursereport:tl:kind:health'] = 'Health';
 $string['coursereport:tl:kind:message'] = 'Message';
+$string['coursereport:tl:kind:nudge'] = 'Nudge';
 $string['coursereport:tl:kind:overdue'] = 'Overdue';
+$string['coursereport:tl:kind:sending'] = '{$a} · sending';
 $string['coursereport:tl:message'] = '{$a->what} sent to {$a->count} people';
 $string['coursereport:tl:messagecancelled'] = '{$a} were cancelled before their usual time.';
 $string['coursereport:tl:messagemanagers'] = '{$a} copies to managers';
 $string['coursereport:tl:messagepending'] = '{$a->what} to {$a->count} learners, {$a->pending} still to send by {$a->by}';
+$string['coursereport:tl:nudge'] = 'The {$a->name} sequence reached {$a->count} learners';
+$string['coursereport:tl:nudgemoved'] = '{$a} moved within 3 days';
 $string['coursereport:tl:overdue'] = '{$a} learners became overdue';
 $string['coursereport:tl:overdue1'] = '1 learner became overdue';
+$string['coursereport:tl:seecontent'] = 'See it on the Content tab';
 $string['coursereport:tl:someone'] = 'Someone';
 $string['coursereport:tl:today'] = 'Today {$a}';
 $string['coursereport:tl:unanswered'] = 'Unanswered for {$a} days';
@@ -2889,6 +2898,8 @@ $string['messageprovider:dashboard'] = 'Dashboards sent to you every Monday';
 $string['messageprovider:nbrokenlinks'] = 'Chronify.Compliance: broken links in your course';
 $string['messageprovider:ncertlapse'] = 'Chronify.Compliance: your certificate lapses soon';
 $string['messageprovider:ncompletionconfirmed'] = 'Chronify.Compliance: your course completion is recorded';
+$string['messageprovider:ncontentadmin'] = 'Chronify.Compliance: content health this week';
+$string['messageprovider:ncontentteacher'] = 'Chronify.Compliance: content in your course needs a look';
 $string['messageprovider:ncontrolchanged'] = 'Chronify.Compliance: a framework control changed';
 $string['messageprovider:ncritsecurity'] = 'Chronify.Compliance: critical security problem found';
 $string['messageprovider:ndatarequests'] = 'Chronify.Compliance: data requests waiting';
@@ -2996,6 +3007,34 @@ Open the course: {$a->link}
 {$a->site}';
 $string['notify:completionconfirmed:who'] = 'Learners who finish a course';
 $string['notify:compliancenote'] = 'Compliance notifications (data requests waiting, a framework control changed, a mapping to review) go to people you choose on Coverage.';
+$string['notify:contentadmin:examplecourses'] = 'Fire safety refresher (3), Food hygiene level 2 (2), Manual handling (1)';
+$string['notify:contentadmin:limit'] = 'Weekly';
+$string['notify:contentadmin:name'] = 'Content health this week';
+$string['notify:contentadmin:subject'] = '{$a->count} activities need a look this week';
+$string['notify:contentadmin:text'] = 'Hi {$a->firstname},
+
+In the last 7 days {$a->count} activities became dead ends, started losing learners or have a question most get wrong. Most in: {$a->courses}.
+
+Each course\'s Content tab shows what to change: {$a->link}
+
+{$a->site}';
+$string['notify:contentadmin:when'] = 'Monday {$a->hour}, when something new was found';
+$string['notify:contentadmin:who'] = 'Site administrators';
+$string['notify:contentadmin:worth'] = 'activities started losing learners this week';
+$string['notify:contentteacher:exampledetail'] = '31% of learners who reach it leave, was 12% before the 1 Dec edit.';
+$string['notify:contentteacher:examplefinding'] = 'More learners leave at the Module 4 video';
+$string['notify:contentteacher:limit'] = 'Once per activity';
+$string['notify:contentteacher:name'] = 'Content needs a look';
+$string['notify:contentteacher:subject'] = '{$a->course}: {$a->finding}';
+$string['notify:contentteacher:text'] = 'Hi {$a->firstname},
+
+{$a->finding} in {$a->course}. {$a->detail}
+
+Open the course: {$a->link}
+
+{$a->site}';
+$string['notify:contentteacher:when'] = 'Daily {$a->hour}, after the night\'s content check';
+$string['notify:contentteacher:worth'] = 'activities in courses are dead ends or lose learners';
 $string['notify:controlchanged:example'] = 'Art. 30 Records of processing activities';
 $string['notify:controlchanged:limit'] = 'Once per change';
 $string['notify:controlchanged:name'] = 'A framework control changed';
@@ -3360,10 +3399,12 @@ $string['notify:ph:coursecount'] = 'number of courses';
 $string['notify:ph:critical'] = 'open critical problems';
 $string['notify:ph:dataset'] = 'dataset';
 $string['notify:ph:days'] = 'days';
+$string['notify:ph:detail'] = 'what we see';
 $string['notify:ph:duedate'] = 'date';
 $string['notify:ph:duein'] = 'when it is due';
 $string['notify:ph:duesoon'] = 'due soon';
 $string['notify:ph:error'] = 'error';
+$string['notify:ph:finding'] = 'what changed';
 $string['notify:ph:firstname'] = 'first name';
 $string['notify:ph:fixed'] = 'fixes applied';
 $string['notify:ph:framework'] = 'framework';
@@ -5765,6 +5806,28 @@ $string['severity:warning'] = 'Warning';
 $string['stage:frameshort'] = 'the {$a->stage} stage is taller than the {$a->frame} frame';
 $string['stage:popupsmall'] = 'the {$a->stage} stage is larger than the {$a->frame} pop-up window';
 $string['stage:sidetoc'] = 'the side table of contents takes about {$a->toc} px from the {$a->stage} stage';
+$string['suggest:activity:preview'] = 'This clears the result {$a->name} has in {$a->activity} so they can take it again. Grades and attempts stay. You can undo it from the fix history until they are marked again.';
+$string['suggest:activity:what'] = 'Reset {$a->activity} so they can take the new version';
+$string['suggest:activity:why1'] = 'Overdue since {$a->due} with {$a->done} of {$a->total} activities done';
+$string['suggest:activity:why2'] = 'Their result in {$a->activity} is from before the {$a->changed} change';
+$string['suggest:col:done'] = 'DONE';
+$string['suggest:col:suggested'] = 'SUGGESTED';
+$string['suggest:done'] = 'Reset for {$a}. You can undo it from the fix history.';
+$string['suggest:for'] = 'Suggested for {$a}';
+$string['suggest:forsub'] = 'From the course report. Nothing changes until someone confirms it there';
+$string['suggest:gone'] = 'This is no longer suggested. Nothing changed.';
+$string['suggest:history:name'] = 'Reset {$a->activity}: {$a->name}';
+$string['suggest:open'] = 'Open on the course report';
+$string['suggest:preview'] = 'Preview the reset';
+$string['suggest:renewal:preview'] = 'A reset opens the course again for {$a->name} and keeps the past completion, grades and certificate. You can undo it until they start again.';
+$string['suggest:renewal:what'] = 'Reset completion for this year\'s renewal';
+$string['suggest:renewal:whatcourse'] = 'Reset {$a->course} for this year\'s renewal';
+$string['suggest:renewal:why'] = 'Completed in {$a->year}, renewal lapsed {$a->lapsed}';
+$string['suggest:sub'] = 'People close to finishing who fell past due. Each reset shows who and what before anything changes, and can be undone';
+$string['suggest:tag'] = 'RESET';
+$string['suggest:title'] = 'Suggested for learners';
+$string['suggest:undo:nothing'] = 'There is nothing to put back.';
+$string['suggest:undo:started'] = 'They were marked again in this activity since the reset, so it stays.';
 $string['task:analyzequeue'] = 'Chronify.Compliance: analyze queued SCORM packages';
 $string['task:auditcourse'] = 'Chronify.Compliance: audit courses';
 $string['task:checkcourse'] = 'Chronify.Compliance: check one course';

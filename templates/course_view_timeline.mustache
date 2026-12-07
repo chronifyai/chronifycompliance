@@ -39,7 +39,7 @@
             {{#events}}<li>
                 <span class="lcc-lr-tlwhen">{{when}}</span>
                 <span class="lcc-lr-tlmark"><i class="lcc-lr-tldot lcc-lr-tl-{{tone}}"></i><i class="lcc-lr-tlline"></i></span>
-                <div class="lcc-lr-tlbody"><div class="lcc-lr-tlkind">{{kind}}</div><div class="lcc-lr-tltext">{{text}}</div>{{#sub}}<div class="lcc-lr-tlsub">{{sub}}</div>{{/sub}}{{#cancel}}<form method="post" action="{{url}}" class="lcc-lr-tlcancel"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="cancelmessage"><input type="hidden" name="log" value="{{logid}}"><button type="submit" class="lcc-ct-dismiss">{{#str}}coursereport:tl:cancelrest, local_chronifycompliance{{/str}}</button></form>{{/cancel}}</div>
+                <div class="lcc-lr-tlbody"><div class="lcc-lr-tlkind">{{kind}}</div><div class="lcc-lr-tltext">{{text}}</div>{{#sub}}<div class="lcc-lr-tlsub">{{sub}}{{#link}} <a class="lcc-lr-tllink" href="{{url}}">{{text}}</a>{{/link}}</div>{{/sub}}{{^sub}}{{#link}}<div class="lcc-lr-tlsub"><a class="lcc-lr-tllink" href="{{url}}">{{text}}</a></div>{{/link}}{{/sub}}{{#cancel}}<form method="post" action="{{url}}" class="lcc-lr-tlcancel"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="cancelmessage"><input type="hidden" name="log" value="{{logid}}"><button type="submit" class="lcc-ct-dismiss">{{#str}}coursereport:tl:cancelrest, local_chronifycompliance{{/str}}</button></form>{{/cancel}}</div>
             </li>{{/events}}
         </ol>
     {{/hasevents}}

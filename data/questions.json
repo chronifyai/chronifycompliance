@@ -2600,6 +2600,17 @@
     "page:reachout"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "suggestedresets",
+   "number": 213,
+   "area": "training",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

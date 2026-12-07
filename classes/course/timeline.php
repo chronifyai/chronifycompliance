@@ -189,6 +189,54 @@ final class timeline {
                         'cancelled' => (int) ($m->cancelled ?? 0)]];
             }
         }
+        if (isset($want[self::MESSAGES])) {
+            // Content findings, when first found.
+            foreach (
+                $DB->get_records_select(
+                    \local_chronifycompliance\content\finder::TABLE,
+                    'courseid = :courseid AND timecreated >= :from AND kind IN (:d, :t, :q)',
+                    ['courseid' => $id, 'from' => $from, 'd' => \local_chronifycompliance\content\finder::DEADEND,
+                        't' => \local_chronifycompliance\content\finder::TROUBLE,
+                        'q' => \local_chronifycompliance\content\finder::QUESTION],
+                    'timecreated DESC',
+                    '*',
+                    0,
+                    self::MAX_EVENTS
+                ) as $f
+            ) {
+                $f->facts = (array) json_decode((string) $f->facts, true);
+                $f->key = \local_chronifycompliance\content\finder::key($f->kind, (int) $f->itemid);
+                $f->dismissal = null;
+                $events[] = ['time' => (int) $f->timecreated, 'kind' => self::MESSAGES, 'type' => 'content',
+                    'tone' => $f->kind === \local_chronifycompliance\content\finder::QUESTION ? 'amber' : 'crit', 'finding' => $f];
+            }
+            // Nudges: how many each sequence reached on a day, and how many of them moved within 3 days.
+            $steps = $DB->get_records_select(
+                \local_chronifycompliance\notify\sequences\membership::TABLE,
+                'courseid = :courseid AND step > 0 AND timestep >= :from',
+                ['courseid' => $id, 'from' => $from],
+                '',
+                'id, seqkey, timestep, timestopped, reason'
+            );
+            $byday = [];
+            foreach ($steps as $s) {
+                $k = $s->seqkey . '|' . $day((int) $s->timestep);
+                $byday[$k] ??= ['time' => 0, 'count' => 0, 'moved' => 0, 'key' => $s->seqkey];
+                $byday[$k]['time'] = max($byday[$k]['time'], (int) $s->timestep);
+                $byday[$k]['count']++;
+                if (
+                    in_array($s->reason, [\local_chronifycompliance\notify\sequences\membership::MOVED,
+                        \local_chronifycompliance\notify\sequences\membership::COMPLETED], true)
+                        && (int) $s->timestopped <= (int) $s->timestep + 3 * DAYSECS
+                ) {
+                    $byday[$k]['moved']++;
+                }
+            }
+            foreach ($byday as $n) {
+                $events[] = ['time' => $n['time'], 'kind' => self::MESSAGES, 'type' => 'nudge', 'tone' => 'lime',
+                    'extra' => $n];
+            }
+        }
         usort($events, fn($a, $b) => $b['time'] <=> $a['time']);
         return array_slice($events, 0, self::MAX_EVENTS);
     }

@@ -329,7 +329,33 @@ class learner_tabs {
             'hascoming' => (bool) $coming,
             'past' => self::export_past($userid),
             'haspast' => (bool) \local_chronifycompliance\recert\history::for_user($userid),
+            'suggested' => $this->export_suggested($userid, $now),
         ];
+    }
+
+    /**
+     * Suggested for the person: resets from the course report, where someone confirms them.
+     *
+     * @param int $userid
+     * @param int $now
+     * @return array|null
+     */
+    private function export_suggested(int $userid, int $now): ?array {
+        global $DB;
+        $user = $DB->get_record('user', ['id' => $userid]);
+        if (!$user) {
+            return null;
+        }
+        $rows = [];
+        foreach (\local_chronifycompliance\course\suggest::for_user($userid, $now) as $s) {
+            if (!\local_chronifycompliance\local\scope::for_user()->allows_course($s->courseid)) {
+                continue;
+            }
+            $words = \local_chronifycompliance\course\suggest::words($s, $user);
+            $rows[] = ['what' => $words['whatcourse'], 'detail' => implode('. ', $words['why']) . '. ' . $words['preview'],
+                'url' => course_view::url($s->courseid, course_view::TAB_TRAINING)->out(false)];
+        }
+        return $rows ? ['title' => get_string('suggest:for', self::C, $user->firstname), 'rows' => $rows] : null;
     }
 
     /**

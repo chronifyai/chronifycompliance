@@ -205,7 +205,7 @@ class course_report implements \core\output\named_templatable, \renderable {
         foreach ($records as $record) {
             if ($record->checkid === $reset) {
                 $people[] = (int) (json_decode((string) $record->valuebefore, true)['completion']['userid'] ?? 0);
-            } else if ($record->checkid === $dismiss) {
+            } else if (in_array($record->checkid, [$dismiss, \local_chronifycompliance\fix\activity_reset::CHECKID], true)) {
                 $people[] = (int) (json_decode((string) $record->valuebefore, true)['userid'] ?? 0);
             }
         }
@@ -233,6 +233,13 @@ class course_report implements \core\output\named_templatable, \renderable {
                 $person = (int) (json_decode((string) $record->valuebefore, true)['userid'] ?? 0);
                 $checkname = get_string('dismiss:history:name', $component) . ': '
                     . (isset($people[$person]) ? fullname($people[$person]) : get_string('unknownuser'));
+            } else if ($record->checkid === \local_chronifycompliance\fix\activity_reset::CHECKID) {
+                $before = json_decode((string) $record->valuebefore, true);
+                $person = (int) ($before['userid'] ?? 0);
+                $cmid = (int) ($before['coursemoduleid'] ?? 0);
+                $checkname = get_string('suggest:history:name', $component, (object) [
+                    'activity' => isset($cms[$cmid]) ? $cms[$cmid]->get_formatted_name() : '',
+                    'name' => isset($people[$person]) ? fullname($people[$person]) : get_string('unknownuser')]);
             }
             $rows[] = [
                 'fixlogid' => (int) $record->id,
