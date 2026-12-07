@@ -70,7 +70,8 @@ class answerer {
         'data' => ['/local/chronifycompliance/data.php', [], 'nav:data'],
         'report' => ['/local/chronifycompliance/reports.php', [], 'nav:reports'],
         'reports' => ['/local/chronifycompliance/reports.php', [], 'nav:reports'],
-        'dashboards' => ['/local/chronifycompliance/reports.php', [], 'nav:reports'],
+        'dashboards' => ['/local/chronifycompliance/dashboards.php', [], 'dash:gallery:heading'],
+        'builder' => ['/local/chronifycompliance/builder.php', [], 'ask:build:heading'],
         'briefing' => ['/local/chronifycompliance/index.php', [], 'nav:dashboard'],
         'help' => ['/local/chronifycompliance/help.php', [], 'nav:help'],
         'setup' => ['/local/chronifycompliance/setup.php', [], 'nav:help', 'start'],
@@ -258,6 +259,9 @@ class answerer {
             [, $field, $value] = explode(':', $a->details['group']['value'], 3);
             $values['profile'] = [$field => [$value]];
         }
+        if (isset($a->details['by'])) {
+            $values['showby'] = $a->details['by']['value'];
+        }
         if (isset($a->details['period'])) {
             [$from, $to] = array_map('intval', explode('-', $a->details['period']['value']));
             $days = max(1, (int) ceil((max($to, $a->now) - $from) / DAYSECS));
@@ -292,7 +296,11 @@ class answerer {
                 'value' => strip_tags((string) $h['value'])]);
         }
         $lead = $report->get_headline($filters);
-        $a->sentence = trim(($lead ? strip_tags($lead) . ' ' : '') . implode(' ', $parts));
+        $lead = $lead ? trim(strip_tags($lead)) : '';
+        if ($lead !== '' && !preg_match('/[.?!]$/u', $lead)) {
+            $lead .= '.';
+        }
+        $a->sentence = trim($lead . ' ' . implode(' ', $parts));
         if ($a->kind === 'list') {
             $table = \local_chronifycompliance\output\designed_table::export($report, $filters, $url);
             foreach (array_slice($table['rows'] ?? [], 0, self::ITEMS) as $row) {
@@ -886,7 +894,7 @@ class answerer {
                 return;
             }
         }
-        if (in_array($a->q['id'], ['teachaskword', 'whatcanask'], true)) {
+        if (in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard'], true)) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);
             return;

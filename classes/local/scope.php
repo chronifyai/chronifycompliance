@@ -76,7 +76,8 @@ class scope {
     public static function for_user(?int $userid = null): self {
         global $USER;
         $userid ??= (int) $USER->id;
-        if (!isset(self::$cache[$userid])) {
+        // Tests reuse user ids after each reset, so they work it out every time.
+        if (!isset(self::$cache[$userid]) || (defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
             // The current person's scope is kept in their session for 5 minutes, since the top bar asks on every page.
             $testing = defined('PHPUNIT_TEST') && PHPUNIT_TEST;
             $session = $userid === (int) $USER->id && !$testing ? \cache::make('local_chronifycompliance', 'scope') : null;

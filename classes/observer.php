@@ -112,6 +112,7 @@ class observer {
                 $dataset->delete_user($userid);
             }
             $DB->delete_records(\local_chronifycompliance\report\template_store::TABLE, ['userid' => $userid]);
+            $DB->delete_records(\local_chronifycompliance\dash\store::TABLE, ['userid' => $userid]);
             \local_chronifycompliance\local\timetrack::delete_user($userid);
             \local_chronifycompliance\recert\history::delete_user($userid);
         });

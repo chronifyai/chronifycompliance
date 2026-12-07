@@ -1,0 +1,74 @@
+{
+ "template": "local_chronifycompliance/builder_view",
+ "active": "reports",
+ "ask": true,
+ "help": "ask",
+ "typed": "",
+ "actionurl": "#",
+ "sentence": "Show <span class=\"lcc-ask-slot\">learners</span> who <span class=\"lcc-ask-slot\">haven't started</span> in <span class=\"lcc-ask-slot\">Nursing first year</span> since <span class=\"lcc-ask-slot\">the start of term</span> by <span class=\"lcc-ask-slot\">course</span>",
+ "who": [
+  {
+   "value": "x",
+   "label": "Learners",
+   "selected": true
+  }
+ ],
+ "what": [
+  {
+   "value": "x",
+   "label": "Haven't started",
+   "selected": true
+  }
+ ],
+ "where": [
+  {
+   "value": "x",
+   "label": "Cohort: Nursing first year",
+   "selected": true
+  }
+ ],
+ "where2": null,
+ "when": [
+  {
+   "value": "x",
+   "label": "Since the start of term",
+   "selected": true
+  }
+ ],
+ "by": [
+  {
+   "value": "x",
+   "label": "Course",
+   "selected": true
+  }
+ ],
+ "cols": 5,
+ "canadd": true,
+ "preview": "Matches <b>57 learners</b> in 6 courses.",
+ "kinds": [
+  {
+   "who": "Learners",
+   "what": "Haven't started, falling behind, stuck, overdue, completed, lapsed",
+   "where": "Course, category, cohort, group, profile field",
+   "when": "Today, this week, this term, since a date"
+  },
+  {
+   "who": "Teachers",
+   "what": "Haven't visited, grading waiting, slow to reply",
+   "where": "Course, category",
+   "when": "This week, last 30 days"
+  },
+  {
+   "who": "Courses",
+   "what": "Not ready, lowest completion, losing learners, inactive",
+   "where": "Category, starting soon",
+   "when": "This term, last term"
+  },
+  {
+   "who": "Site",
+   "what": "Problems, checks, plugins, upgrades, notifications",
+   "where": "Security, site, frameworks",
+   "when": "Since a date"
+  }
+ ]
+}

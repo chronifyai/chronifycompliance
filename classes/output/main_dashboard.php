@@ -516,8 +516,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             'areas' => $areas,
             'recent' => $recent,
             'hasrecent' => (bool) $recent,
-            'builderurl' => \local_chronifycompliance\output\ask_view::BUILDER
-                ? (new \moodle_url('/local/chronifycompliance/ask.php', ['build' => 1]))->out(false) : null,
+            'builderurl' => (new \moodle_url('/local/chronifycompliance/builder.php'))->out(false),
         ];
     }
 }

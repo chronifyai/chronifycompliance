@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/builder_view
+
+    The question builder (QuestionBuilder board): the sentence, five dropdowns, the answer's first sentence and what can
+    be asked about.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sentence": "Show <span class=\"lcc-ask-slot\">learners</span>", "cols": 5, "canadd": true,
+        "who": [{"value": "learners", "label": "Learners", "selected": true}],
+        "what": [{"value": "notstarted", "label": "Haven't started", "selected": true}],
+        "where": [{"value": "", "label": "Everywhere", "selected": true}], "where2": null,
+        "when": [{"value": "", "label": "Any time", "selected": true}],
+        "by": [{"value": "course", "label": "Course", "selected": true}],
+        "preview": "Matches 57 learners.",
+        "kinds": [{"who": "Learners", "what": "Haven't started", "where": "Course", "when": "This week"}]
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ask" data-region="ask-builder">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{#str}}ask:build:kicker, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-h1">{{#str}}ask:build:heading, local_chronifycompliance{{/str}}</h1>
+            <p class="lcc-tp-note">{{#str}}ask:build:note, local_chronifycompliance{{/str}}</p>
+        </div>
+    </header>
+    <div class="lcc-tp-body">
+        <form method="get" action="{{actionurl}}" class="lcc-qb-card" data-region="builder-form">
+            <input type="hidden" name="preview" value="1" data-region="builder-preview">
+            <div class="lcc-qb-sentence" aria-live="polite">{{{sentence}}}</div>
+            <div class="lcc-qb-selects" style="grid-template-columns: repeat({{cols}}, minmax(0, 1fr));">
+                <label>{{#str}}ask:build:col:who, local_chronifycompliance{{/str}}<select name="who" data-autosubmit>{{#who}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/who}}</select></label>
+                <label>{{#str}}ask:build:col:what, local_chronifycompliance{{/str}}<select name="what" data-autosubmit>{{#what}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/what}}</select></label>
+                <label>{{#str}}ask:build:col:where, local_chronifycompliance{{/str}}<select name="where" data-autosubmit>{{#where}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/where}}</select></label>
+                {{#where2}}<label>{{#str}}ask:build:col:and, local_chronifycompliance{{/str}}<select name="where2" data-autosubmit>{{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}</select></label>{{/where2}}
+                <label>{{#str}}ask:build:col:when, local_chronifycompliance{{/str}}<select name="when" data-autosubmit>{{#when}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/when}}</select></label>
+                <label>{{#str}}ask:build:col:by, local_chronifycompliance{{/str}}<select name="by" data-autosubmit>{{#by}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/by}}</select></label>
+            </div>
+            <div class="lcc-qb-actions">
+                <button type="submit" name="go" value="1" class="lcc-tp-btn lcc-tp-btn-lime">{{#str}}ask:build:go, local_chronifycompliance{{/str}}</button>
+                {{#canadd}}<button type="submit" name="morefilter" value="1" class="lcc-tp-btn">{{#str}}ask:build:addfilter, local_chronifycompliance{{/str}}</button>{{/canadd}}
+                {{#preview}}<span class="lcc-qb-preview">{{{preview}}}</span>{{/preview}}
+            </div>
+        </form>
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}ask:build:about, local_chronifycompliance{{/str}}</h2></div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-qb-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}ask:build:col:who, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:build:col:what, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:build:col:where, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ask:build:col:when, local_chronifycompliance{{/str}}</th>
+                    </tr></thead>
+                    <tbody>{{#kinds}}<tr><td>{{who}}</td><td>{{what}}</td><td>{{where}}</td><td>{{when}}</td></tr>{{/kinds}}</tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+{{#js}}
+document.querySelectorAll('[data-region="builder-form"] [data-autosubmit]').forEach(function(select) {
+    select.addEventListener('change', function() {
+        select.form.submit();
+    });
+});
+{{/js}}

@@ -31,6 +31,11 @@ use local_chronifycompliance\ask\suggest;
 require_login(null, false);
 $typed = \core_text::substr(trim(optional_param('q', '', PARAM_TEXT)), 0, 200);
 $id = optional_param('id', '', PARAM_ALPHANUM);
+// Details given with a question by the question builder or a dashboard: d[blank] = value, checked against the view.
+$given = $id !== '' ? \local_chronifycompliance\ask\builder::from_values(optional_param_array('d', [], PARAM_RAW)) : [];
+if ($typed === '' && $id !== '' && isset(\local_chronifycompliance\ask\pool::questions()[$id])) {
+    $typed = \local_chronifycompliance\ask\pool::text($id);
+}
 
 // Suggestions as you type.
 if (optional_param('suggest', 0, PARAM_BOOL)) {
@@ -42,7 +47,8 @@ if (optional_param('suggest', 0, PARAM_BOOL)) {
     die();
 }
 
-$url = new moodle_url('/local/chronifycompliance/ask.php', array_filter(['q' => $typed, 'id' => $id]));
+$url = new moodle_url('/local/chronifycompliance/ask.php', array_filter(['q' => $typed, 'id' => $id])
+    + \local_chronifycompliance\output\ask_view::detail_params($given));
 \local_chronifycompliance\local\page::setup_site(
     $url,
     get_string('ask:title', 'local_chronifycompliance'),
@@ -64,6 +70,6 @@ $PAGE->navbar->add(get_string('ask:title', 'local_chronifycompliance'), $url);
 
 echo $OUTPUT->header();
 echo \local_chronifycompliance\local\page::open('reports', true, 'ask');
-echo $OUTPUT->render(new \local_chronifycompliance\output\ask_view($typed, $id));
+echo $OUTPUT->render(new \local_chronifycompliance\output\ask_view($typed, $id, $given));
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

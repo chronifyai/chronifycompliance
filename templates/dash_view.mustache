@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/dash_view
+
+    One dashboard: its questions answered, each with its sentence, first rows and where to go.
+
+    Example context (json):
+    {
+        "kicker": "Reports · Dashboards · Yours", "heading": "Nursing first week", "note": "Data as of 3:40 PM.",
+        "galleryurl": "#", "own": true, "editing": false, "editurl": "#", "doneurl": "#", "copyurl": null,
+        "renameurl": "#", "deleteurl": "#", "addurl": "#", "sesskey": "x", "haspanels": true,
+        "panels": [{"question": "How many people are overdue?", "sentence": "41 learners are overdue.", "tone": "warn",
+            "rows": [{"text": "Fire safety", "url": "#", "meta": "9 overdue"}], "hasrows": true, "more": "",
+            "link": {"text": "Open Overdue training", "url": "#"}, "askurl": "#", "removeurl": null}]
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-dv" data-region="dash-view">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker"><a href="{{galleryurl}}">{{kicker}}</a></div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+        <div class="lcc-tp-headright">
+            {{#copyurl}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{copyurl}}">{{#str}}dash:copy, local_chronifycompliance{{/str}}</a>{{/copyurl}}
+            {{#own}}{{^editing}}<a class="lcc-tp-btn" href="{{editurl}}">{{#str}}edit{{/str}}</a>{{/editing}}{{/own}}
+            {{#editing}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{doneurl}}">{{#str}}dash:done, local_chronifycompliance{{/str}}</a>{{/editing}}
+        </div>
+    </header>
+    <div class="lcc-tp-body">
+        {{#editing}}
+        <section class="lcc-dv-edit">
+            <form method="post" action="{{renameurl}}" class="lcc-ask-addrow">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="rename">
+                <label>{{#str}}dash:name, local_chronifycompliance{{/str}}<input type="text" name="name" value="{{heading}}" maxlength="100" required class="lcc-dv-name"></label>
+                <button type="submit" class="lcc-tp-btn">{{#str}}dash:rename, local_chronifycompliance{{/str}}</button>
+                <a class="lcc-tp-btn" href="{{addurl}}">{{#str}}dash:add, local_chronifycompliance{{/str}}</a>
+                {{#deleteurl}}<a class="lcc-tp-btn lcc-dv-delete" href="{{deleteurl}}">{{#str}}dash:delete, local_chronifycompliance{{/str}}</a>{{/deleteurl}}
+            </form>
+        </section>
+        {{/editing}}
+        {{#haspanels}}
+        <div class="lcc-dv-panels">
+            {{#panels}}
+            <section class="lcc-dv-panel" data-tone="{{tone}}">
+                <div class="lcc-dv-panelhead">
+                    <h2><a href="{{askurl}}">{{question}}</a></h2>
+                    {{#removeurl}}<a class="lcc-dv-remove" href="{{removeurl}}">{{#str}}remove{{/str}}</a>{{/removeurl}}
+                </div>
+                <p class="lcc-dv-sentence">{{sentence}}</p>
+                {{#hasrows}}
+                <ul class="lcc-dv-rows">
+                    {{#rows}}<li>{{#url}}<a href="{{url}}">{{text}}</a>{{/url}}{{^url}}<span>{{text}}</span>{{/url}}{{#meta}}<span class="lcc-dv-meta">{{meta}}</span>{{/meta}}</li>{{/rows}}
+                </ul>
+                {{/hasrows}}
+                {{#more}}<p class="lcc-dv-more">{{more}}</p>{{/more}}
+                {{#link}}<a class="lcc-tp-strong lcc-dv-link" href="{{url}}">{{text}}</a>{{/link}}
+            </section>
+            {{/panels}}
+        </div>
+        {{/haspanels}}
+        {{^haspanels}}<p class="lcc-tp-footnote">{{#str}}dash:empty, local_chronifycompliance{{/str}}</p>{{/haspanels}}
+    </div>
+</div>

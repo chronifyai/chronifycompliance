@@ -1,0 +1,91 @@
+{
+ "template": "local_chronifycompliance/dash_gallery",
+ "active": "reports",
+ "ask": true,
+ "help": "reports",
+ "typed": "",
+ "newurl": "#",
+ "tabs": [
+  {
+   "label": "All",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Leaders",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Program managers",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Advisors",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Teachers",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Yours",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "cards": [
+  {
+   "url": "#",
+   "role": "PROGRAM MANAGERS",
+   "name": "First weeks of term",
+   "text": "Not started, falling behind and withdrawals by course, from week one.",
+   "badge": "READY MADE",
+   "badgekind": ""
+  },
+  {
+   "url": "#",
+   "role": "ADVISORS",
+   "name": "My advisees",
+   "text": "The people you advise who need a word this week, with a list to work through.",
+   "badge": "READY MADE",
+   "badgekind": ""
+  },
+  {
+   "url": "#",
+   "role": "LEADERS",
+   "name": "Compliance training",
+   "text": "Required training done, overdue and lapsing, by department.",
+   "badge": "READY MADE",
+   "badgekind": ""
+  },
+  {
+   "url": "#",
+   "role": "TEACHERS",
+   "name": "My courses this week",
+   "text": "Stuck learners, grading waiting and unanswered posts in your courses.",
+   "badge": "READY MADE",
+   "badgekind": ""
+  },
+  {
+   "url": "#",
+   "role": "ADMINISTRATORS",
+   "name": "Site health",
+   "text": "Problems, upgrades, plugins and failing tasks in one place.",
+   "badge": "READY MADE",
+   "badgekind": ""
+  },
+  {
+   "url": "#",
+   "role": "YOURS",
+   "name": "Nursing first week",
+   "text": "Saved from Ask on 30 Nov. Sent every Monday at 7:00 AM.",
+   "badge": "EVERY MONDAY",
+   "badgekind": "green"
+  }
+ ],
+ "hascards": true
+}

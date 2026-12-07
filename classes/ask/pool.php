@@ -42,15 +42,17 @@ class pool {
     public const PAGES = ['overview', 'findings', 'completion', 'coursereport', 'check', 'fixhelp', 'fix', 'fixlog', 'ignores',
         'readiness', 'scorm', 'links', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals', 'recert', 'required',
         'notifications', 'courseprogress', 'withdrawals', 'terms', 'person', 'settings', 'export', 'data', 'report', 'reports',
-        'dashboards', 'briefing', 'help', 'setup', 'ask', 'askwords'];
+        'dashboards', 'briefing', 'help', 'setup', 'ask', 'askwords', 'builder'];
     /** @var string[] Pages every pool must lead to at least once. */
     public const REQUIRED_PAGES = ['overview', 'completion', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals',
         'required', 'notifications', 'data', 'reports', 'coursereport', 'person', 'scorm', 'links', 'help', 'setup'];
 
     /** @var string[] Pages a program manager or teacher may be led to. */
-    public const COURSE_PAGES = ['reports', 'report', 'coursereport', 'person', 'courseprogress', 'help', 'ask', 'export'];
+    public const COURSE_PAGES = ['reports', 'report', 'coursereport', 'person', 'courseprogress', 'help', 'ask', 'export',
+        'dashboards', 'builder'];
     /** @var string[] Pages an advisor may be led to. */
-    public const PEOPLE_PAGES = ['reports', 'report', 'person', 'courseprogress', 'help', 'ask', 'export'];
+    public const PEOPLE_PAGES = ['reports', 'report', 'person', 'courseprogress', 'help', 'ask', 'export', 'dashboards',
+        'builder'];
 
     /** @var array|null The pool of this request. */
     private static ?array $data = null;

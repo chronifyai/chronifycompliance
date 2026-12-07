@@ -37,20 +37,21 @@ class ask_view implements \renderable, \templatable {
     public const RELATED = 4;
     /** @var int Closest questions when nothing fits. */
     public const CLOSEST = 3;
-    /** @var bool Whether the question builder exists yet (U6). */
-    public const BUILDER = false;
 
     /**
      * Constructor.
      *
      * @param string $typed What was typed.
      * @param string $id The question chosen, or '' for the best match.
+     * @param array $given Details given with the chosen question, as builder::from_values() makes them.
      */
     public function __construct(
         /** @var string What was typed. */
         private string $typed,
         /** @var string Question chosen. */
-        private string $id = ''
+        private string $id = '',
+        /** @var array Details given with the question (builder, dashboards): blank => [value, label]. */
+        private array $given = []
     ) {
     }
 
@@ -63,7 +64,9 @@ class ask_view implements \renderable, \templatable {
     public function export_for_template(\renderer_base $output): array {
         $result = matcher::match($this->typed, max(self::RELATED, self::CLOSEST) + 1);
         $chosen = null;
-        if ($this->id !== '') {
+        if ($this->id !== '' && $this->given && \local_chronifycompliance\ask\pool::allowed($this->id)) {
+            $chosen = ['id' => $this->id, 'details' => $this->given];
+        } else if ($this->id !== '') {
             $only = matcher::match($this->typed, 1, null, null, $this->id);
             $chosen = $only['matches'][0] ?? null;
         } else if (!$result['nothing']) {
@@ -95,6 +98,12 @@ class ask_view implements \renderable, \templatable {
         foreach ($answer['links'] as $i => $link) {
             $actions[] = ['text' => $link['text'], 'url' => $link['url'], 'primary' => $i === 0];
         }
+        if (!$answer['needs']) {
+            $actions[] = ['text' => get_string('ask:savedash', self::C), 'primary' => false, 'url' => (new moodle_url(
+                '/local/chronifycompliance/dashboards.php',
+                ['action' => 'save', 'q' => $match['id'], 'sesskey' => sesskey()] + self::detail_params($match['details'])
+            ))->out(false)];
+        }
         $related = [];
         foreach ($result['matches'] as $other) {
             if ($other['id'] !== $match['id'] && count($related) < self::RELATED) {
@@ -124,6 +133,20 @@ class ask_view implements \renderable, \templatable {
             'related' => $related,
             'hasrelated' => (bool) $related,
         ];
+    }
+
+    /**
+     * Details as address parameters: d[blank] = value.
+     *
+     * @param array $details blank => [value, label]
+     * @return array
+     */
+    public static function detail_params(array $details): array {
+        $out = [];
+        foreach (\local_chronifycompliance\ask\builder::to_values($details) as $blank => $value) {
+            $out['d[' . $blank . ']'] = $value;
+        }
+        return $out;
     }
 
     /**
@@ -180,9 +203,10 @@ class ask_view implements \renderable, \templatable {
             'hasunknown' => (bool) $unknown,
             'closest' => $closest,
             'hasclosest' => (bool) $closest,
-            'builder' => self::BUILDER ? ['text' => get_string('ask:builder:text', self::C),
-                'url' => (new moodle_url('/local/chronifycompliance/ask.php', ['build' => 1, 'q' => $this->typed]))->out(false)]
-                : null,
+            'builder' => ['text' => get_string('ask:builder:text', self::C), 'url' => (new moodle_url(
+                '/local/chronifycompliance/builder.php',
+                \local_chronifycompliance\ask\builder::from_found($result['found'])
+            ))->out(false)],
         ];
     }
 }

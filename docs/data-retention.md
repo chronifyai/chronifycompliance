@@ -94,6 +94,7 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `recert` | Past completions kept when a course was opened again for renewal: completion date, grade, certificate, when and how it was reset, and who chose Reset now | Kept as the audit record. Undone resets: kept, marked undone. Deleted users and courses: at once |
 | `askpair` | Ask: which question people chose for a phrase, and how often (no user ids) | Questions gone from the pool: at the next cleanup. Chosen once: one year |
 | `askword` | Ask: the site's own phrasings and who changed them last | Until an administrator removes them |
+| `dash` | Dashboards each person saved from Ask or copied from the gallery, private to each | Until the person deletes them. Deleted users: at once |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |
 
