@@ -5,6 +5,9 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-24.04
+    env:
+      # The companion block is its own plugin with its own ZIP; the local plugin's checks leave it out.
+      IGNORE_PATHS: companion
 
     services:
       postgres:

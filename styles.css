@@ -8694,7 +8694,8 @@ textarea.lcc-nt-box {
     display: flex;
     margin: 0;
 }
-.lcc-app .lcc-ask-field input[type="search"] {
+.lcc-app .lcc-ask-field input[type="search"],
+.lcc-app .lcc-ask-field input[type="text"] {
     flex: 1;
     min-width: 0;
     min-height: 42px;
@@ -8955,7 +8956,8 @@ textarea.lcc-nt-box {
     border: 2px solid var(--lcc-ink, #0d1117);
     box-shadow: 4px 4px 0 #c6f432;
 }
-.lcc-app .lcc-ask-big input[type="search"] {
+.lcc-app .lcc-ask-big input[type="search"],
+.lcc-app .lcc-ask-big input[type="text"] {
     min-height: 52px;
     font-size: 18px;
 }
@@ -9023,6 +9025,7 @@ textarea.lcc-nt-box {
     border-color: #0d1117;
     text-decoration: none;
 }
+
 @media (max-width: 900px) {
     .lcc-app .lcc-ask-areas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9237,6 +9240,7 @@ textarea.lcc-nt-box {
 .lcc-app .lcc-dv-name {
     width: 320px;
 }
+
 @media (max-width: 900px) {
     .lcc-app .lcc-dv-panels,
     .lcc-app .lcc-qb-selects {
@@ -9393,6 +9397,7 @@ textarea.lcc-nt-box {
     font-size: 11px;
     color: #5f646c;
 }
+
 @media print {
     .lcc-br-tools {
         display: none;
@@ -9566,6 +9571,7 @@ textarea.lcc-nt-box {
 .lcc-tb-panel[hidden] {
     display: none;
 }
+
 @media (max-width: 767px) {
     .lcc-tb-panel {
         display: block;

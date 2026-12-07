@@ -26,7 +26,7 @@
     <form method="get" action="{{actionurl}}" role="search" class="lcc-ask-field" aria-label="{{#str}}ask:label, local_chronifycompliance{{/str}}">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
         <label class="lcc-ask-label"><span class="sr-only visually-hidden">{{#str}}ask:label, local_chronifycompliance{{/str}}</span>
-            <input type="search" name="q" value="{{typed}}" autocomplete="off" data-region="ask-input" role="combobox"
+            <input type="text" name="q" value="{{typed}}" autocomplete="off" enterkeyhint="search" data-region="ask-input" role="combobox"
                 aria-autocomplete="list" aria-expanded="false" aria-controls="lcc-ask-list"
                 placeholder="{{#str}}ask:placeholder, local_chronifycompliance{{/str}}">
         </label>
