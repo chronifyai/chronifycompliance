@@ -66,7 +66,7 @@ if ($userid) {
 $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="learner-diagnostic"]']);
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('completion', !\local_chronifycompliance\local\page::from_course(), 'whynot');
+echo \local_chronifycompliance\local\page::open('completion', true, 'whynot', 'courses');
 echo \local_chronifycompliance\local\page::head(
     get_string('nav:completion', 'local_chronifycompliance') . ' › '
         . format_string($course->shortname, true, ['context' => $context])
