@@ -23,7 +23,7 @@
     {
         "numbers": [{"label": "Required for", "value": 212, "sub": "1 rule", "tone": "info"}], "numbercount": 1,
         "rules": [{"who": "Everyone enrolled, within 30 days", "people": 212, "completed": 144, "overdue": 9}],
-        "hasrules": true, "rulecount": "1 rule", "seton": "Set on the Required training page.", "lapses": null,
+        "hasrules": true, "rulecount": "1 rule", "seton": "Set on the Required training page.", "lapses": null, "nudges": null,
         "ready": {"rows": [{"userid": 3, "name": "Maria Lopez", "url": "#", "completed": "19 Nov 2025", "lapses": "19 Nov 2026",
             "state": "Lapsed", "kind": "red", "checked": false}], "hasrows": true, "total": 41, "canreset": true,
             "resetstate": "Reset when due is off for this course.", "chosen": "0 of 41 chosen.", "chooseall": "Choose all 41",
@@ -57,6 +57,7 @@
     </section>
     {{#lapses}}{{> local_chronifycompliance/design_card }}{{/lapses}}
 </div>
+{{#nudges}}{{> local_chronifycompliance/course_view_nudges }}{{/nudges}}
 {{#ready}}
 <form method="post" action="{{actionurl}}" class="lcc-tp-stack lcc-cr-ready" data-region="course-ready" data-total="{{total}}">
     <input type="hidden" name="sesskey" value="{{sesskey}}">

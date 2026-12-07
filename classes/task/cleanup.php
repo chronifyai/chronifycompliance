@@ -126,6 +126,13 @@ class cleanup extends \core\task\scheduled_task {
             []
         );
 
+        // Nudge sequences: who left over 90 days ago, and people in courses that no longer exist.
+        $counts['seqin'] = $this->delete(
+            \local_chronifycompliance\notify\sequences\membership::TABLE,
+            '(timestopped > 0 AND timestopped < :seqold) OR NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)',
+            ['seqold' => $now - \local_chronifycompliance\notify\sequences\membership::KEEP_DAYS * DAYSECS]
+        );
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',

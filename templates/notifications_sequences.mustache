@@ -1,0 +1,108 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_sequences
+
+    Notifications: sequences. The site switch, four figures, the three sequences with their steps and who moved after
+    each step. The editor opens over it.
+
+    Example context (json):
+    {
+        "kicker": "Notifications · Sequences", "heading": "3 sequences, 2 on. 61 people moved after a nudge this month",
+        "tabs": [{"label": "Sequences", "url": "#", "active": true}],
+        "siteon": true, "canswitch": true, "sitetitle": "Sequences are on for this site", "sitedetail": "12 courses use them.",
+        "tiles": [{"label": "In a sequence now", "value": "75", "note": "In 12 courses", "tone": ""}],
+        "rows": [{"id": "seqstuck", "name": "Stuck", "who": "No progress for 7 days", "on": true,
+            "chips": [{"when": "DAY 7", "title": "What to do next", "first": true}], "in": "41", "sent": "63", "moved": "24",
+            "movedpercent": "38%", "editurl": "#"}],
+        "bars": [{"label": "First step", "width": 38, "value": "38% · 54"}], "hasbars": true,
+        "actionurl": "#", "sesskey": "abc", "drawer": null
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-nt" data-region="notifications-sequences">
+    <header class="lcc-nt-head">
+        <div class="lcc-nt-headtext">
+            <div class="lcc-nt-kicker">{{kicker}}</div>
+            <h1 class="lcc-nt-h1">{{heading}}</h1>
+        </div>
+        {{> local_chronifycompliance/notifications_tabs }}
+    </header>
+    <section class="lcc-nt-body">
+        <form class="lcc-sq-site" method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="seqsite">
+            <button type="submit" class="lcc-nt-switch" aria-pressed="{{#siteon}}true{{/siteon}}{{^siteon}}false{{/siteon}}"
+                aria-label="{{#str}}seq:siteswitch, local_chronifycompliance{{/str}}"{{^canswitch}} disabled{{/canswitch}}><i></i></button>
+            <b>{{sitetitle}}</b>
+            <span class="lcc-sq-sitedetail">{{sitedetail}}</span>
+            <span class="lcc-sq-sitenote">{{#str}}seq:sitenote, local_chronifycompliance{{/str}}</span>
+        </form>
+        <div class="lcc-nt-tiles lcc-nt-tiles4">
+            {{#tiles}}
+            <div class="lcc-nt-tile">
+                <div class="lcc-nt-tilelabel">{{label}}</div>
+                <b class="lcc-nt-tilevalue">{{value}}</b>
+                <span class="lcc-nt-tilenote" data-tone="{{tone}}">{{note}}</span>
+            </div>
+            {{/tiles}}
+        </div>
+        <form class="lcc-nt-tablewrap lcc-sq-tablewrap" method="post" action="{{actionurl}}" tabindex="0">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="seqtoggle">
+            <table class="lcc-nt-table lcc-sq-table">
+                <thead>
+                    <tr>
+                        <th>{{#str}}notify:col:on, local_chronifycompliance{{/str}}</th>
+                        <th>{{#str}}seq:col:sequence, local_chronifycompliance{{/str}}</th>
+                        <th>{{#str}}seq:col:steps, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}seq:col:in, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}seq:col:sent, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num">{{#str}}seq:col:moved, local_chronifycompliance{{/str}}</th>
+                        <th class="lcc-nt-num"><span class="sr-only">{{#str}}notify:edit, local_chronifycompliance{{/str}}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr>
+                        <td><button type="submit" name="id" value="{{id}}" class="lcc-nt-switch"
+                            aria-pressed="{{#on}}true{{/on}}{{^on}}false{{/on}}" aria-label="{{name}}"{{^canswitch}} disabled{{/canswitch}}><i></i></button></td>
+                        <td><b>{{name}}</b><div class="lcc-sq-who">{{who}}</div></td>
+                        <td><div class="lcc-sq-chips">{{#chips}}{{^first}}<span class="lcc-sq-arrow" aria-hidden="true">&#8250;</span>{{/first}}<span class="lcc-sq-chip"><b>{{when}}</b> {{title}}</span>{{/chips}}</div></td>
+                        <td class="lcc-nt-num lcc-nt-mono">{{in}}</td>
+                        <td class="lcc-nt-num lcc-nt-mono">{{sent}}</td>
+                        <td class="lcc-nt-num">{{#moved}}<span class="lcc-dmono">{{moved}}</span> <div class="lcc-sq-who">{{movedpercent}}</div>{{/moved}}</td>
+                        <td class="lcc-nt-num"><a href="{{editurl}}" class="lcc-nt-edit">{{#str}}notify:edit, local_chronifycompliance{{/str}}<span class="sr-only"> {{name}}</span></a></td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </form>
+        <section class="lcc-nt-panel lcc-sq-moved">
+            <div><h2 class="lcc-sq-h2">{{#str}}seq:movedtitle, local_chronifycompliance{{/str}}</h2><div class="lcc-sq-sub">{{#str}}seq:movedsub, local_chronifycompliance{{/str}}</div></div>
+            {{#bars}}
+            <div class="lcc-sq-bar">
+                <span class="lcc-sq-barlabel">{{label}}</span>
+                <span class="lcc-sq-bartrack"><i style="width: {{width}}%"></i></span>
+                <span class="lcc-sq-barvalue">{{value}}</span>
+            </div>
+            {{/bars}}
+            {{^hasbars}}<p class="lcc-sq-sub">{{#str}}seq:movednone, local_chronifycompliance{{/str}}</p>{{/hasbars}}
+        </section>
+        <p class="lcc-sq-foot">{{#str}}seq:foot, local_chronifycompliance{{/str}}</p>
+    </section>
+    {{#drawer}}{{> local_chronifycompliance/notifications_sequence_edit }}{{/drawer}}
+</div>

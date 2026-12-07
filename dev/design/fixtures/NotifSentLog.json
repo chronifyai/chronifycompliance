@@ -15,6 +15,11 @@
    "active": false
   },
   {
+   "label": "Sequences",
+   "url": "#",
+   "active": false
+  },
+  {
    "label": "Sent log",
    "url": "#",
    "active": true

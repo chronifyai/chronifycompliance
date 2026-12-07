@@ -63,6 +63,7 @@ $string['ask:answer:noscore'] = 'There is no health score yet. It appears after 
 $string['ask:answer:notifications'] = '{$a->on} of {$a->count} notifications are on.';
 $string['ask:answer:notifoff'] = '{$a->name} is off. When on, it goes to: {$a->who}.';
 $string['ask:answer:notifon'] = '{$a->name} is on. It goes to: {$a->who}.';
+$string['ask:answer:nudgesequences'] = '{$a->in} people are in a nudge sequence now, and {$a->moved} moved after a nudge in the last 30 days.';
 $string['ask:answer:openpage'] = 'Open {$a} to see this.';
 $string['ask:answer:past'] = '{$a} past completions are kept.';
 $string['ask:answer:person'] = '{$a->name} has {$a->required} required courses, {$a->overdue} overdue. Last access: {$a->last}.';
@@ -88,6 +89,7 @@ $string['ask:answer:since'] = 'Counted since the start of term on {$a}.';
 $string['ask:answer:teachaskword'] = 'On Ask words, add what people type and what it means, for example a course nickname or a department name. Ask also learns from the suggestions people pick.';
 $string['ask:answer:timeoff'] = 'Time tracking is off. Times are estimated from clicks.';
 $string['ask:answer:timeon'] = 'Time tracking is on: active time on every page, paused after 60 seconds without activity.';
+$string['ask:answer:turnonsequences'] = 'An administrator turns sequences on in Notifications, Sequences, then turns on Not started, Stuck or Due soon and chooses the courses. A course can also turn each one on or off under Nudges for this course on its Training tab. Steps go at each person\'s usual time and stop when they move.';
 $string['ask:answer:upgradeready'] = 'Your site is ready for Moodle™ {$a->version}: nothing needs doing first.';
 $string['ask:answer:upgradesteps'] = 'Before Moodle™ {$a->version}: {$a->steps} steps. {$a->ready} of {$a->total} add-on plugins are ready. Moodle™ {$a->version} needs PHP {$a->php}.';
 $string['ask:answer:usuallyactive'] = 'The learner report\'s Time tab shows Usually active: when the person is on the site, by hour of the week over the last 60 days, and the time a message set to their usual time reaches them.';
@@ -519,6 +521,8 @@ $string['ask:q:notificationson'] = 'Which notifications are on?';
 $string['ask:q:notificationson:also'] = 'active alerts';
 $string['ask:q:notificationsweresentperiod'] = 'How many notifications were sent in {period}?';
 $string['ask:q:notificationsweresentperiod:also'] = 'sent this week';
+$string['ask:q:nudgesequences'] = 'How many people are in a nudge sequence?';
+$string['ask:q:nudgesequences:also'] = 'sequences, nudges, reminders in progress, moved after a reminder';
 $string['ask:q:opcache'] = 'Is opcache on?';
 $string['ask:q:opcache:also'] = 'php opcache';
 $string['ask:q:openreport'] = 'Open {report}';
@@ -667,6 +671,8 @@ $string['ask:q:timetrackingmeasure'] = 'Is time tracking on, and what does it me
 $string['ask:q:timetrackingmeasure:also'] = 'how time is counted';
 $string['ask:q:turnnotification'] = 'How do I turn on {notification}?';
 $string['ask:q:turnnotification:also'] = 'enable {notification}';
+$string['ask:q:turnonsequences'] = 'How do I send learners a series of reminders?';
+$string['ask:q:turnonsequences:also'] = 'nudge sequence, drip reminders, follow up, not started reminder, stuck reminder';
 $string['ask:q:undofix'] = 'How do I undo a fix?';
 $string['ask:q:undofix:also'] = 'undo the change on {course}';
 $string['ask:q:useplugin'] = 'Who can use this plugin?';
@@ -2906,6 +2912,7 @@ $string['messageprovider:nteamsummary'] = 'Chronify.Compliance: team summary';
 $string['messageprovider:nunansweredforum'] = 'Chronify.Compliance: unanswered forum questions';
 $string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
 $string['messageprovider:nwelcomeback'] = 'Chronify.Compliance: welcome back to your course';
+$string['messageprovider:sequence'] = 'A step of a nudge sequence (Not started, Stuck, Due soon)';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
 $string['nav:dashboard'] = 'Overview';
@@ -3458,6 +3465,7 @@ $string['notify:tab:coverage'] = 'Coverage';
 $string['notify:tab:dashboard'] = 'Dashboard';
 $string['notify:tab:list'] = 'Notifications';
 $string['notify:tab:log'] = 'Sent log';
+$string['notify:tab:sequences'] = 'Sequences';
 $string['notify:tag:admin'] = 'Admin';
 $string['notify:tag:compliance'] = 'Compliance';
 $string['notify:tag:learner'] = 'Learner';
@@ -3942,6 +3950,12 @@ $string['privacy:metadata:recert:userid'] = 'The person whose completion was kep
 $string['privacy:metadata:scan'] = 'Scans of all courses.';
 $string['privacy:metadata:scan:startedby'] = 'The user who started the scan.';
 $string['privacy:metadata:scan:timestarted'] = 'When the scan was started.';
+$string['privacy:metadata:seqin'] = 'Who is in which nudge sequence in which course, so each step goes out once and stops when they move.';
+$string['privacy:metadata:seqin:courseid'] = 'The course.';
+$string['privacy:metadata:seqin:reason'] = 'Why they left the sequence.';
+$string['privacy:metadata:seqin:step'] = 'The last step they reached.';
+$string['privacy:metadata:seqin:timejoined'] = 'When they joined.';
+$string['privacy:metadata:seqin:userid'] = 'The person.';
 $string['privacy:metadata:sesday'] = 'Estimated time in a course per day, from clicks grouped into sessions, for the Time spent and Teacher activity reports. Single clicks are not stored.';
 $string['privacy:metadata:sesday:courseid'] = 'The course.';
 $string['privacy:metadata:sesday:day'] = 'The day.';
@@ -5316,6 +5330,201 @@ $string['security:tile:critical'] = '{$a} critical';
 $string['security:tile:passed'] = '{$a} passed';
 $string['security:tile:warning'] = '{$a} warnings';
 $string['security:view:frameworks'] = 'Frameworks';
+$string['seq:barvalue'] = '{$a->percent}% · {$a->count}';
+$string['seq:col:in'] = 'IN IT NOW';
+$string['seq:col:moved'] = 'MOVED AFTER A NUDGE';
+$string['seq:col:sent'] = 'SENT, 7 DAYS';
+$string['seq:col:sequence'] = 'SEQUENCE';
+$string['seq:col:steps'] = 'STEPS';
+$string['seq:course:and'] = 'and ';
+$string['seq:course:atstep'] = 'At {$a}';
+$string['seq:course:before'] = '{$a->days} {$a->and}{$a->last} days before the due date';
+$string['seq:course:col:moved'] = 'MOVED, 30 DAYS';
+$string['seq:course:col:people'] = 'People';
+$string['seq:course:day1'] = 'Day {$a}';
+$string['seq:course:dayn'] = 'day {$a}';
+$string['seq:course:intitle'] = 'In {$a} now';
+$string['seq:course:more'] = 'And {$a} more.';
+$string['seq:course:nobody'] = 'Nobody right now.';
+$string['seq:course:nostep'] = 'Waiting for the first step';
+$string['seq:course:open'] = 'Open Sequences';
+$string['seq:course:siteoff'] = 'Sequences are off for this site. An administrator turns them on in Notifications, Sequences.';
+$string['seq:course:sub'] = 'Sequences from Notifications that run here. Each step stops when the learner moves';
+$string['seq:course:thenteacher'] = '{$a->steps}, then a note to you on day {$a->day}';
+$string['seq:course:title'] = 'Nudges for this course';
+$string['seq:course:turnedoff'] = '{$a} is off in this course.';
+$string['seq:course:turnedon'] = '{$a} is on in this course. People join within 15 minutes.';
+$string['seq:course:whoin'] = 'Who is in it';
+$string['seq:course:whowould'] = 'Who would join';
+$string['seq:course:wouldjoin'] = 'Would join';
+$string['seq:course:wouldtitle'] = 'Would join {$a}';
+$string['seq:day'] = 'DAY {$a}';
+$string['seq:daysbefore'] = '{$a} DAYS';
+$string['seq:duesoon'] = 'Due soon';
+$string['seq:duesoon:1'] = 'Heads up';
+$string['seq:duesoon:1:subject'] = '{$a->course} is due on {$a->due}';
+$string['seq:duesoon:1:text'] = 'Hi {$a->firstname},
+
+{$a->course} is due on {$a->due} and is less than half done. A little time this week keeps it easy.
+
+Pick up where you left off: {$a->link}
+
+{$a->site}';
+$string['seq:duesoon:2'] = 'Reminder with time left';
+$string['seq:duesoon:2:subject'] = 'One week left for {$a->course}';
+$string['seq:duesoon:2:text'] = 'Hi {$a->firstname},
+
+{$a->course} is due on {$a->due}. Most people finish what is left in a session or two.
+
+If something is in the way, reply to {$a->teacher}, your teacher.
+
+{$a->link}
+
+{$a->site}';
+$string['seq:duesoon:3'] = 'Note to the teacher';
+$string['seq:duesoon:3:subject'] = '{$a->learner} may miss {$a->course}';
+$string['seq:duesoon:3:text'] = '{$a->learner} has {$a->course} due on {$a->due} and is less than half done. The reminders did not move them yet.
+
+A word from you may help: {$a->link}
+
+{$a->site}';
+$string['seq:duesoon:who'] = 'Required training due within 14 days and under half done';
+$string['seq:edit:addstep'] = 'Add a step';
+$string['seq:edit:choosecourses'] = 'Choose courses';
+$string['seq:edit:close'] = 'Close';
+$string['seq:edit:courses'] = 'Courses';
+$string['seq:edit:coursesnote'] = 'The sequence runs only in the courses chosen here. A course can also turn it on or off on its Training tab.';
+$string['seq:edit:how'] = 'Sent with Moodle™ notifications, so each person chooses web, email or the app. A step a person turned off is counted on Sent log as skipped.';
+$string['seq:edit:nobodynow'] = 'Nobody is in this sequence now. The preview uses you.';
+$string['seq:edit:peoplenow'] = 'People in this sequence now';
+$string['seq:edit:steps'] = 'STEPS';
+$string['seq:edit:stops'] = 'STOP WHEN THE PERSON';
+$string['seq:edit:subject'] = 'Subject';
+$string['seq:edit:to'] = 'Send to';
+$string['seq:edit:usual'] = 'At their usual time, when it is known (else 8:00 AM, site time zone)';
+$string['seq:edit:wait'] = 'Wait';
+$string['seq:edit:when'] = 'WHEN TO SEND';
+$string['seq:edit:who'] = 'Who joins';
+$string['seq:extra'] = 'Another reminder';
+$string['seq:extra:subject'] = 'A reminder about {$a->course}';
+$string['seq:extra:text'] = 'Hi {$a->firstname},
+
+A reminder about {$a->course}. Pick up where you left off: {$a->link}
+
+If something is in the way, reply to {$a->teacher}, your teacher.
+
+{$a->site}';
+$string['seq:extrateacher'] = 'Another note to the teacher';
+$string['seq:extrateacher:subject'] = '{$a->learner} still has not moved in {$a->course}';
+$string['seq:extrateacher:text'] = '{$a->learner} still has not moved in {$a->course} after the reminders.
+
+{$a->link}
+
+{$a->site}';
+$string['seq:foot'] = 'A person leaves a sequence the moment they open the course, finish the activity it is about or complete the course. Steps go through Moodle™ notifications at the person\'s usual time when it is known, never on Saturday or Sunday, within the daily cap and not while Pause all is on. A person is in one sequence per course at a time.';
+$string['seq:heading'] = '{$a->total} sequences, {$a->on} on. {$a->moved} people moved after a nudge this month';
+$string['seq:headingnone'] = '{$a->total} sequences, {$a->on} on';
+$string['seq:incourses'] = 'In {$a} courses';
+$string['seq:movednone'] = 'Nobody has left a sequence in the last 30 days yet.';
+$string['seq:movedsub'] = 'Left the sequence by opening the course, finishing the activity or completing the course, last 30 days';
+$string['seq:movedtitle'] = 'Who moved after each step';
+$string['seq:nocourses'] = 'No courses chosen yet';
+$string['seq:notstarted'] = 'Not started';
+$string['seq:notstarted:1'] = 'Reminder';
+$string['seq:notstarted:1:subject'] = '{$a->course} is ready for you';
+$string['seq:notstarted:1:text'] = 'Hi {$a->firstname},
+
+You are enrolled in {$a->course} and have not opened it yet. The first step is {$a->nextstep}.
+
+Start here: {$a->link}
+
+{$a->site}';
+$string['seq:notstarted:2'] = 'Second reminder';
+$string['seq:notstarted:2:subject'] = 'Still waiting for you: {$a->course}';
+$string['seq:notstarted:2:text'] = 'Hi {$a->firstname},
+
+{$a->course} is still waiting for you. Starting takes a few minutes.
+
+If something is in the way, reply to {$a->teacher}, your teacher.
+
+{$a->link}
+
+{$a->site}';
+$string['seq:notstarted:3'] = 'Note to the teacher';
+$string['seq:notstarted:3:subject'] = '{$a->learner} has not started {$a->course}';
+$string['seq:notstarted:3:text'] = '{$a->learner} was enrolled in {$a->course} two weeks ago and has not opened it. Two reminders went out.
+
+A word from you may help: {$a->link}
+
+{$a->site}';
+$string['seq:notstarted:who'] = 'Learners enrolled in a course they have not opened';
+$string['seq:placeholders:duesoon'] = 'Placeholders: first name, course, due date, teacher, learner, link.';
+$string['seq:placeholders:notstarted'] = 'Placeholders: first name, course, next step, teacher, learner, link.';
+$string['seq:placeholders:stuck'] = 'Placeholders: first name, course, activity, time left, teacher, learner, link.';
+$string['seq:sampleactivity'] = 'Module 3';
+$string['seq:samplenext'] = 'Module 3 lesson';
+$string['seq:samplereasons'] = 'No visit in 12 days';
+$string['seq:sendto:learner'] = 'The learner';
+$string['seq:sendto:teacher'] = 'The teachers of the course';
+$string['seq:sitedetail'] = '{$a} courses use them. A course turns each sequence on or off on its Training tab.';
+$string['seq:sitenote'] = 'Reaches learners directly. Only an administrator can turn it on.';
+$string['seq:siteoff'] = 'Sequences are off for this site';
+$string['seq:siteon'] = 'Sequences are on for this site';
+$string['seq:siteswitch'] = 'Sequences for this site';
+$string['seq:siteturnedoff'] = 'Sequences are off. Nobody gets another step.';
+$string['seq:siteturnedon'] = 'Sequences are on. People join in the courses that use them within 15 minutes.';
+$string['seq:standardtext'] = '{$a->name}: {$a->step}';
+$string['seq:step:first'] = 'First step';
+$string['seq:step:last'] = 'Last step';
+$string['seq:step:second'] = 'Second step';
+$string['seq:stop:complete'] = 'Completes the course';
+$string['seq:stop:duesoon'] = 'Gets past half of the course';
+$string['seq:stop:notstarted'] = 'Opens an activity';
+$string['seq:stop:open'] = 'Opens the course';
+$string['seq:stop:stuck'] = 'Finishes the activity they stopped at';
+$string['seq:stuck'] = 'Stuck';
+$string['seq:stuck:1'] = 'What to do next';
+$string['seq:stuck:1:subject'] = 'Your next step in {$a->course}';
+$string['seq:stuck:1:text'] = 'Hi {$a->firstname},
+
+You stopped at {$a->activity} a week ago. Most people finish it in about {$a->timeleft}.
+
+Next: {$a->activity}.
+
+If something is in the way, reply to {$a->teacher}, your teacher.
+
+{$a->site}';
+$string['seq:stuck:2'] = 'Offer help';
+$string['seq:stuck:2:subject'] = 'Can we help with {$a->course}?';
+$string['seq:stuck:2:text'] = 'Hi {$a->firstname},
+
+You have been at {$a->activity} in {$a->course} for two weeks. If it is unclear or something is not working, {$a->teacher} can help.
+
+Pick up where you left off: {$a->link}
+
+{$a->site}';
+$string['seq:stuck:3'] = 'Note to the teacher';
+$string['seq:stuck:3:subject'] = '{$a->learner} is stuck in {$a->course}';
+$string['seq:stuck:3:text'] = '{$a->learner} stopped at {$a->activity} in {$a->course} three weeks ago. Two reminders went out.
+
+A word from you may help: {$a->link}
+
+{$a->site}';
+$string['seq:stuck:who'] = 'No progress for 7 days at the same activity';
+$string['seq:tile:cap'] = 'Within the daily cap';
+$string['seq:tile:ended'] = 'Stopped at the last step';
+$string['seq:tile:in'] = 'In a sequence now';
+$string['seq:tile:incourses'] = 'In {$a} courses';
+$string['seq:tile:moved'] = 'Moved after a nudge';
+$string['seq:tile:movedpercent'] = '{$a}% in 30 days';
+$string['seq:tile:sent'] = 'Sent this week';
+$string['seq:tile:teachertold'] = 'Teacher told';
+$string['seq:to:learner'] = 'To the learner';
+$string['seq:to:teacher'] = 'To the teachers of the course, with the reasons';
+$string['seq:wait:duesoon'] = 'days before the due date';
+$string['seq:wait:notstarted'] = 'days after they were enrolled';
+$string['seq:wait:stuck'] = 'days after they stop';
+$string['seq:yourteacher'] = 'your teacher';
 $string['settings:access'] = 'Access';
 $string['settings:access_desc'] = 'Leaders see the whole site. Program managers see their categories, teachers their courses, and advisors the people they advise. Give each role its capability in Site administration, Users, Permissions.';
 $string['settings:access_risk_days'] = 'At risk after (days without access)';
@@ -5512,6 +5721,7 @@ $string['task:recertify'] = 'Chronify.Compliance: open courses again for renewal
 $string['task:refreshdataset'] = 'Refresh one dataset of Chronify.Compliance';
 $string['task:refreshdatasets'] = 'Refresh the Chronify.Compliance data';
 $string['task:reportsummaries'] = 'Chronify.Compliance: summaries for the reports catalog';
+$string['task:runsequences'] = 'Run nudge sequences';
 $string['task:scansite'] = 'Chronify.Compliance: scan all courses';
 $string['task:schedulelinkchecks'] = 'Chronify.Compliance: check links of new courses';
 $string['task:scoresnapshot'] = 'Store the weekly Chronify.Compliance health score';

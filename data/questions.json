@@ -2567,6 +2567,28 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "nudgesequences",
+   "number": 210,
+   "area": "notifications",
+   "kind": "number",
+   "blanks": [],
+   "reads": [
+    "page:sequences"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "turnonsequences",
+   "number": 211,
+   "area": "notifications",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:sequences"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

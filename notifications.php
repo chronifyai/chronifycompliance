@@ -79,6 +79,79 @@ if ($action === 'skip' && confirm_sesskey()) {
     }
     redirect(notifications_view::url(['tab' => 'dashboard']));
 }
+if (str_starts_with($action, 'seq') && confirm_sesskey()) {
+    $here = \local_chronifycompliance\output\notifications_sequences::class;
+    if ($action === 'seqsite') {
+        if (!$here::can_switch()) {
+            throw new required_capability_exception($context, notifications_view::LEARNER_CAPABILITY, 'nopermissions', '');
+        }
+        $on = !\local_chronifycompliance\notify\sequences\sequence::site_on();
+        set_config(\local_chronifycompliance\notify\sequences\sequence::SITE_SETTING, (int) $on, $component);
+        redirect(
+            $here::url(),
+            get_string($on ? 'seq:siteturnedon' : 'seq:siteturnedoff', $component),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
+    $id = required_param('id', PARAM_ALPHANUMEXT);
+    $s = \local_chronifycompliance\notify\sequences\membership::get(preg_replace('/^seq/', '', $id));
+    if (!$s) {
+        throw new moodle_exception('invalidparameter');
+    }
+    if ($action === 'seqtoggle') {
+        if (!$here::can_switch()) {
+            throw new required_capability_exception($context, notifications_view::LEARNER_CAPABILITY, 'nopermissions', '');
+        }
+        registry::save($s, ['enabled' => !registry::rule($s)->enabled]);
+        redirect($here::url());
+    }
+    $step = optional_param('step', 1, PARAM_INT);
+    $posted = [
+        'wait' => optional_param('wait', null, PARAM_INT),
+        'to' => optional_param('to', '', PARAM_ALPHA),
+        'usual' => optional_param('usual', 0, PARAM_BOOL),
+        'noweekends' => optional_param('noweekends', 0, PARAM_BOOL),
+        'enabled' => optional_param('enabled', 0, PARAM_BOOL),
+    ];
+    $message = optional_param('message', null, PARAM_RAW);
+    if ($message !== null) {
+        $posted['message'] = $message;
+        $posted['subject'] = optional_param('subject', '', PARAM_TEXT);
+    }
+    if (optional_param('chosecourses', 0, PARAM_BOOL)) {
+        $posted['courseids'] = optional_param_array('courseids', [], PARAM_INT);
+    }
+    $previewuser = optional_param('previewuser', 0, PARAM_INT);
+    if ($action === 'seqaddstep') {
+        $here::save($s, $step, $posted);
+        $new = $here::add_step($s);
+        redirect($here::url(['edit' => $s->get_key(), 'step' => $new, 'preview' => $previewuser]));
+    }
+    if ($action === 'seqtest') {
+        $settings = $here::save($s, $step, $posted);
+        $user = $DB->get_record('user', ['id' => $previewuser, 'deleted' => 0]) ?: $USER;
+        $item = $s->sample($user);
+        $item->a['step'] = max(1, $step);
+        $item->level = max(1, $step);
+        $sent = sender::send($s, $item, $USER, $settings, true);
+        redirect(
+            $here::url(['edit' => $s->get_key(), 'step' => $step, 'preview' => $previewuser]),
+            get_string($sent ? 'notify:edit:testsent' : 'notify:edit:testfailed', $component),
+            null,
+            $sent ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_WARNING
+        );
+    }
+    if ($action === 'seqsave') {
+        $here::save($s, $step, $posted);
+        redirect(
+            $here::url(),
+            get_string('notify:edit:saved', $component, $s->get_name()),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
+}
 if ($tab === 'log' && optional_param('export', 0, PARAM_BOOL)) {
     (new \local_chronifycompliance\output\notifications_log(optional_param('days', 30, PARAM_INT)))->download();
     die();
@@ -143,13 +216,17 @@ if ($action !== '' && confirm_sesskey()) {
     }
 }
 
-if ($edit !== '' && !registry::get($edit)) {
+if ($edit !== '' && !registry::get($edit) && $tab !== 'sequences') {
     $edit = '';
 }
 echo $OUTPUT->header();
 echo \local_chronifycompliance\local\page::open('notifications');
 echo match ($tab) {
     'dashboard' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_dashboard()),
+    'sequences' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_sequences(
+        optional_param('edit', '', PARAM_ALPHA),
+        ['step' => optional_param('step', 1, PARAM_INT)] + $options
+    )),
     'log' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_log(optional_param('days', 30, PARAM_INT))),
     'coverage' => $OUTPUT->render(new \local_chronifycompliance\output\notifications_coverage(
         optional_param('who', '', PARAM_ALPHA),
