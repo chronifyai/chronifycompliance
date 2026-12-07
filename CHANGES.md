@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.3 (2026-12-07): Every course name opens its report
+
+- Course names in Time spent, Teacher activity and Attendance open the course report in the plugin, like every
+  other report. They used to open the course.
+- SCORM analysis keeps the side menu, with Completion, SCORM packages marked.
+
 ## 1.37.2 (2026-12-07): Course reports stay in the plugin
 
 - On Completion, Courses, a course name now opens its course report in the plugin instead of the course itself.
