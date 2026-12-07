@@ -8,7 +8,7 @@ Chronify.Compliance
 
 ## Short description (one line)
 
-One health score for your Moodle™ site: completion, SCORM, security and framework checks, 34 reports and notifications, with fixes you preview and can undo.
+One health score for your Moodle™ site: completion, SCORM, security and framework checks, 34 reports, Ask, dashboards and notifications, with fixes you preview and can undo.
 
 ## Description
 
@@ -49,6 +49,20 @@ Mappings are prepared by Kanonik; controls that live outside Moodle™ are marke
 grading, quizzes, engagement, forums, measured time, teachers, accessibility and the site itself, opened from a
 catalog of tiles that shows which ones changed the worrying way this week. They read the plugin's own summary
 tables, so they open in under a second even on sites with millions of log rows.
+
+**Ask, in your own words.** One search box on every page answers questions such as who is overdue, are we ready to
+upgrade or is cron running, from the plugin's own data, with no AI and nothing sent. A question builder covers what is
+easier to pick than to type, and any answer can be kept on a dashboard of your own, sent to you every Monday or turned
+into a one page briefing for a meeting.
+
+**Early warnings that explain themselves.** Ready made dashboards for leaders, program managers, advisors and teachers
+show who has not started, who is falling behind and which courses lose learners in the first week, from the start of
+each term. Each says what changed since last week, why (the course that stands out against the others) and what to do
+next, with a list for advisors.
+
+**The right view for each role.** Program managers see their categories, teachers their courses and advisors the
+people they advise, in every report, answer and dashboard. Teachers also get This course this week on their course
+page and Dashboard, through a small companion block or a panel you turn on.
 
 **Notifications to the right person.** 31 notifications to administrators, teachers, learners, managers and a
 compliance contact, through Moodle™ notifications so each person chooses web, email or the app. Everything is off
@@ -95,9 +109,11 @@ Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Ma
 | `screenshots/07-frameworks.png` | NIST CSF 2.0 controls met inside Moodle™, with your own review and the evidence export |
 | `screenshots/08-reports.png` | The reports catalog: pinned reports and the ones that changed this week |
 | `screenshots/09-overdue-training.png` | Overdue training, one of 34 reports, with filters and export to CSV, Excel and PDF |
-| `screenshots/10-notifications.png` | The Notifications dashboard: what is on, what was sent and what needs a look |
-| `screenshots/11-notification-edit.png` | Changing a notification, with a preview as a real person and Send me a test |
-| `screenshots/12-mobile-overview.png` | Every screen works on a phone |
+| `screenshots/10-ask.png` | Ask: a question in your own words, answered from the plugin's own data |
+| `screenshots/11-dashboard.png` | A ready made dashboard: what changed, why and what to do next |
+| `screenshots/12-notifications.png` | The Notifications dashboard: what is on, what was sent and what needs a look |
+| `screenshots/13-notification-edit.png` | Changing a notification, with a preview as a real person and Send me a test |
+| `screenshots/14-mobile-overview.png` | Every screen works on a phone |
 
 Screenshots were taken on a test site with 100,000 users and 318 courses of generated data
 (`dev/marketplace-screenshots.py`).
@@ -109,3 +125,5 @@ Screenshots were taken on a test site with 100,000 users and 318 courses of gene
 - Kanonik confirms the revision of `data/frameworks/nistcsf2.json`, `gdpr.json` and `ferpa.json`.
 - Tune the score on 5 sites (step F6).
 - Build the ZIP with `dev/build-zip.sh` and install it on a clean site.
+- The companion block `block_chronifycompliance` needs its own listing (Blocks); its ZIP comes from
+  `dev/build-block-zip.sh` and its README is in `companion/block_chronifycompliance/`.

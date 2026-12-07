@@ -46,8 +46,10 @@ def main():
         ('07-frameworks', 'frameworks.php'),
         ('08-reports', 'reports.php'),
         ('09-overdue-training', 'reports.php?report=overduetraining'),
-        ('10-notifications', 'notifications.php'),
-        ('11-notification-edit', 'notifications.php?tab=list&f=learner&edit=duesoon'),
+        ('10-ask', 'ask.php?q=how+many+people+are+overdue'),
+        ('11-dashboard', 'dashboards.php?ready=firstweeks'),
+        ('12-notifications', 'notifications.php'),
+        ('13-notification-edit', 'notifications.php?tab=list&f=learner&edit=duesoon'),
     ]
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
@@ -66,8 +68,8 @@ def main():
         phone.goto(args.base + '/devlogin.php')
         phone.goto(args.base + PLUGIN + 'index.php', wait_until='networkidle')
         phone.wait_for_timeout(800)
-        phone.screenshot(path=os.path.join(OUT, '12-mobile-overview.png'))
-        print('12-mobile-overview')
+        phone.screenshot(path=os.path.join(OUT, '14-mobile-overview.png'))
+        print('14-mobile-overview')
         browser.close()
 
 

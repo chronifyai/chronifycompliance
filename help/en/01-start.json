@@ -10,7 +10,7 @@
    "id": "access"
   },
   {
-   "p": "Only Moodle™ site administrators. Teachers and other roles do not see the plugin. Optional settings can show teachers a warning banner on their course page and send them a notification about new critical problems."
+   "p": "Site administrators, and anyone given the plugin's capabilities. Leaders see the whole site; program managers, teachers and advisors see a limited view of the courses or people their role covers (see Who sees what). Optional settings can show teachers a warning banner on their course page, This course this week, and a notification about new critical problems."
   },
   {
    "h3": "The first scan",
@@ -37,6 +37,10 @@
     [
      "overview",
      "Overview and health score"
+    ],
+    [
+     "views",
+     "Who sees what"
     ],
     [
      "data",

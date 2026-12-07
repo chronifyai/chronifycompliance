@@ -1,6 +1,6 @@
 {
  "id": "notifications",
- "number": 8,
+ "number": 9,
  "title": "Notifications",
  "subs": [
   ["notifdashboard", "Notifications dashboard"],

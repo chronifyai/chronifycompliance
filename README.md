@@ -27,7 +27,7 @@ shows one health score for the site, reports on learning across the whole site, 
   notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
   administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 
-Version 1.33.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.34.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ Version 1.33.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.33.0.zip`.
+1. Download `local_chronifycompliance-1.34.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

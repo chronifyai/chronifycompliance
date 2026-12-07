@@ -12,6 +12,10 @@
      "Plugin colors: Chronify (lime), Match my theme (your theme's brand color), or a custom color. Charts follow the same choice."
     ],
     [
+     "Access",
+     "Advisor cohorts: an advisor who is a member of one of these cohorts sees its other members. This course this week on course pages and My courses this week on the Dashboard show the teacher panel without the block; both are off by default."
+    ],
+    [
      "Scanning and load control",
      "Re-check courses after changes, courses per scan task, seconds between batches, and Pause all scans."
     ],
@@ -50,6 +54,9 @@
    ]
   },
   {
+   "p": "Term dates (per category, for the early warnings) and Ask words (your site's own words for Ask) are pages of their own under the plugin's admin pages."
+  },
+  {
    "related": [
     [
      "reports",
@@ -62,5 +69,5 @@
    ]
   }
  ],
- "number": 10
+ "number": 11
 }

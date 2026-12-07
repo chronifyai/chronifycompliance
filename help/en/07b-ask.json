@@ -1,0 +1,431 @@
+{
+ "id": "ask",
+ "title": "Ask and dashboards",
+ "number": 8,
+ "blocks": [
+  {
+   "p": "Ask is the search box at the top of every page of the plugin, and the Ask button in the Moodle™ top bar. Type a question in your own words; Ask finds the closest question it knows and answers it from the plugin's own data. It uses no AI and sends nothing outside your site. Press / on any page of the site to start typing."
+  },
+  {
+   "figure": "askanswer",
+   "caption": "An answer: the question with its details, the answer, and where to go next.",
+   "marks": [
+    [
+     8,
+     36
+    ],
+    [
+     50,
+     270
+    ],
+    [
+     50,
+     320
+    ],
+    [
+     50,
+     440
+    ],
+    [
+     50,
+     572
+    ]
+   ],
+   "legend": [
+    [
+     "Ask.",
+     "Type a question; suggestions appear as you type. Enter answers the best match."
+    ],
+    [
+     "The question.",
+     "What Ask understood, with the course, group or period as chips."
+    ],
+    [
+     "The answer.",
+     "A short answer worked out from the numbers."
+    ],
+    [
+     "Numbers.",
+     "The headline numbers behind it, where the answer has them."
+    ],
+    [
+     "Rows.",
+     "The first rows, with the report, course or person to open."
+    ]
+   ]
+  },
+  {
+   "h3": "As you type",
+   "id": "askbar"
+  },
+  {
+   "p": "Suggestions show the best match first, with the details Ask found in what you typed, then other questions, courses, people, reports and a Help search. Use the arrow keys to move, Enter to answer and Esc to close. Under an answer, Save as a dashboard keeps it, and Email me every Monday sends it to you each week."
+  },
+  {
+   "h3": "When nothing fits",
+   "id": "asknothing"
+  },
+  {
+   "figure": "asknothing",
+   "caption": "Nothing fits: what Ask understood and the closest questions.",
+   "marks": [
+    [
+     50,
+     310
+    ],
+    [
+     24,
+     412
+    ],
+    [
+     24,
+     594
+    ]
+   ],
+   "legend": [
+    [
+     "Understood.",
+     "The words Ask knew, and the ones it did not."
+    ],
+    [
+     "Closest questions.",
+     "Questions that use most of what you typed, with Answer."
+    ],
+    [
+     "Build it yourself.",
+     "Opens the question builder with what was understood already set."
+    ]
+   ]
+  },
+  {
+   "h3": "Ask words",
+   "id": "askwords"
+  },
+  {
+   "figure": "askwords",
+   "caption": "Ask words: your site's own words, and what Ask learned from use.",
+   "marks": [
+    [
+     24,
+     278
+    ],
+    [
+     24,
+     352
+    ],
+    [
+     950,
+     578
+    ]
+   ],
+   "legend": [
+    [
+     "Add a word.",
+     "What people type, and what it means, for example residents means learners."
+    ],
+    [
+     "Your words.",
+     "The words added on this site, with who added them."
+    ],
+    [
+     "Forget all.",
+     "Clears what Ask learned from the suggestions people picked. Only the words, the question and a count are kept."
+    ]
+   ]
+  },
+  {
+   "h3": "Question builder",
+   "id": "builder"
+  },
+  {
+   "figure": "builder",
+   "caption": "The question builder: pick the words, then Show the answer.",
+   "marks": [
+    [
+     50,
+     268
+    ],
+    [
+     50,
+     378
+    ],
+    [
+     50,
+     462
+    ],
+    [
+     330,
+     474
+    ],
+    [
+     24,
+     586
+    ]
+   ],
+   "legend": [
+    [
+     "The sentence.",
+     "What Ask will answer, with your choices as chips."
+    ],
+    [
+     "Who, what, where, when, group by.",
+     "Where lists only the categories, cohorts and courses you may see. Add a filter gives a second Where."
+    ],
+    [
+     "Show the answer.",
+     "Opens the answer for these choices."
+    ],
+    [
+     "Now.",
+     "The first sentence of the answer, as you change the choices."
+    ],
+    [
+     "What you can ask about.",
+     "Every kind of question the builder knows."
+    ]
+   ]
+  },
+  {
+   "h3": "Dashboards",
+   "id": "dashboards"
+  },
+  {
+   "figure": "dashgallery",
+   "caption": "Dashboards: ready made ones for each role, and your own.",
+   "marks": [
+    [
+     870,
+     128
+    ],
+    [
+     24,
+     220
+    ],
+    [
+     24,
+     306
+    ],
+    [
+     526,
+     666
+    ]
+   ],
+   "legend": [
+    [
+     "New dashboard.",
+     "Opens the question builder; save any answer as a dashboard."
+    ],
+    [
+     "Tabs.",
+     "All, a tab per role, and Yours."
+    ],
+    [
+     "Ready made.",
+     "Shown when every question on it is in your view. Make it mine copies it."
+    ],
+    [
+     "Yours.",
+     "The dashboards you saved, with when they are sent."
+    ]
+   ]
+  },
+  {
+   "h3": "One dashboard and what it shows",
+   "id": "dashboard"
+  },
+  {
+   "figure": "dashview",
+   "caption": "A dashboard: numbers, what this shows, the chart by course and the list for advisors.",
+   "marks": [
+    [
+     592,
+     128
+    ],
+    [
+     24,
+     268
+    ],
+    [
+     24,
+     402
+    ],
+    [
+     528,
+     402
+    ]
+   ],
+   "legend": [
+    [
+     "Briefing and schedule.",
+     "Make a briefing for a meeting; Every Monday sends it to you each week. Edit renames it and adds or removes questions."
+    ],
+    [
+     "Numbers.",
+     "Each early warning now, with the change since last week."
+    ],
+    [
+     "What this shows.",
+     "What changed, why, and what to do next, in sentences built from the numbers."
+    ],
+    [
+     "By course.",
+     "The main warning by course, the biggest first."
+    ]
+   ]
+  },
+  {
+   "p": "Why names the course that holds the most when it holds at least twice the median of the other courses, or half of all, and the open problem in that course. For advisors lists the people outside that course with their advisor, as a CSV, and Send the list to advisors sends each advisor their part from your own account."
+  },
+  {
+   "h3": "Early warnings and term dates",
+   "id": "terms"
+  },
+  {
+   "p": "The early warnings are not started (never opened the course and nothing completed), falling behind (high risk), overdue on required training, and withdrew in the first week of an enrolment. Set the start and end of each term per category on Term dates; subcategories share the term unless they have their own. A dashboard about a course or category counts from the start of its current term, others from the last 30 days."
+  },
+  {
+   "h3": "Meeting briefing and the Monday email",
+   "id": "briefing"
+  },
+  {
+   "figure": "briefing",
+   "caption": "The briefing: one page to print or download as a PDF.",
+   "marks": [
+    [
+     52,
+     110
+    ],
+    [
+     52,
+     200
+    ],
+    [
+     52,
+     368
+    ],
+    [
+     52,
+     490
+    ],
+    [
+     52,
+     662
+    ]
+   ],
+   "legend": [
+    [
+     "Headline.",
+     "The dashboard and its main warning."
+    ],
+    [
+     "Numbers.",
+     "With the change since last week."
+    ],
+    [
+     "What changed.",
+     "Each rise or drop, and the course that stands out."
+    ],
+    [
+     "Five actions.",
+     "Fix, message, ask advisors, look at withdrawals, review again."
+    ],
+    [
+     "By course.",
+     "The chart of the dashboard."
+    ]
+   ]
+  },
+  {
+   "p": "A dashboard set to Every Monday is sent at 7:00 AM as a Moodle™ notification, so each person chooses web, email or the app in their notification preferences. It is worked out as its owner, so it holds only what they may see."
+  },
+  {
+   "h3": "Who sees what",
+   "id": "views"
+  },
+  {
+   "p": "Leaders with the site report capability see the whole site. Everyone else sees a limited view: Reports, Ask, the course and learner reports of what they cover, dashboards and Help."
+  },
+  {
+   "dl": [
+    [
+     "Program managers",
+     "View category reports on a category: the courses in it and the ones inside it."
+    ],
+    [
+     "Teachers",
+     "View the course report on their courses."
+    ],
+    [
+     "Advisors",
+     "View advisees: the people they are given the advisor role for (in each person's user context), or who share an advisor cohort with them (Settings, Access)."
+    ]
+   ]
+  },
+  {
+   "p": "Reports about the whole site stay with leaders, and the report tiles show no site figures to a limited view. A learner report seen by a teacher shows the person in that teacher's courses only."
+  },
+  {
+   "h3": "For teachers inside Moodle™",
+   "id": "teacherblock"
+  },
+  {
+   "figure": "teacherblock",
+   "caption": "This course this week, on the course page.",
+   "marks": [
+    [
+     8,
+     54
+    ],
+    [
+     8,
+     106
+    ],
+    [
+     8,
+     245
+    ],
+    [
+     8,
+     299
+    ]
+   ],
+   "legend": [
+    [
+     "Ask about this course.",
+     "The question is asked about this course."
+    ],
+    [
+     "This week.",
+     "Stuck learners, work to grade, not started and forum posts with no reply."
+    ],
+    [
+     "Next.",
+     "The next thing to do, from the same numbers."
+    ],
+    [
+     "Message.",
+     "Prepare a message to the stuck learners; Open my course report for the rest."
+    ]
+   ]
+  },
+  {
+   "p": "Add the Chronify.Compliance block (a separate small plugin, block_chronifycompliance) to course pages and the Dashboard, or turn on This course this week on course pages and My courses this week on the Dashboard in the settings to show the same panel without the block. Each is off by default."
+  },
+  {
+   "related": [
+    [
+     "reports",
+     "Reports"
+    ],
+    [
+     "access",
+     "Who can see it"
+    ],
+    [
+     "settings",
+     "Settings"
+    ]
+   ]
+  }
+ ]
+}
