@@ -10627,7 +10627,8 @@ textarea.lcc-nt-box {
 }
 
 [data-region="sequence-edit"] .lcc-nt-drawer {
-    width: min(640px, 100%);
+    width: 640px;
+    max-width: 100%;
 }
 
 .lcc-sq-stephead a {
