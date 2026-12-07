@@ -1,0 +1,259 @@
+{
+ "template": "local_chronifycompliance/course_view",
+ "catalogurl": "#",
+ "searchaction": "#",
+ "course": {
+  "id": 5,
+  "name": "Fire safety refresher",
+  "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+  "status": {
+   "status": "running",
+   "label": "Running"
+  },
+  "who": [
+   "212 learners",
+   "2 teachers: Tom Becker, Ana Ruiz",
+   "Last edited 28 Nov by Ana Ruiz"
+  ],
+  "facts": [
+   {
+    "label": "Category",
+    "value": "Health and safety"
+   },
+   {
+    "label": "Format",
+    "value": "Self paced"
+   },
+   {
+    "label": "Started",
+    "value": "3 Nov 2026"
+   },
+   {
+    "label": "Due",
+    "value": "31 Jan 2027"
+   },
+   {
+    "label": "Renews",
+    "value": "Every year"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Learners",
+    "url": "#",
+    "active": false,
+    "count": 21
+   },
+   {
+    "label": "Activities",
+    "url": "#",
+    "active": true,
+    "count": null
+   },
+   {
+    "label": "Content",
+    "url": "#",
+    "active": false,
+    "count": 4
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Teachers",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Health",
+    "url": "#",
+    "active": false,
+    "count": 2
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "courseurl": "#",
+  "health": null,
+  "summary": null,
+  "activities": {
+   "stops": {
+    "title": "Where learners stop",
+    "sub": "Share of learners who completed each activity, in course order",
+    "chart": {
+     "hbars": {
+      "labelwidth": 190,
+      "rows": [
+       {
+        "label": "1. Welcome video",
+        "raw": 98,
+        "width": 100,
+        "display": "98%",
+        "tone": "ink"
+       },
+       {
+        "label": "2. Module 1",
+        "raw": 94,
+        "width": 95.9,
+        "display": "94%",
+        "tone": "ink"
+       },
+       {
+        "label": "3. Module 1 check",
+        "raw": 90,
+        "width": 91.8,
+        "display": "90%",
+        "tone": "ink"
+       },
+       {
+        "label": "4. Module 2",
+        "raw": 84,
+        "width": 85.7,
+        "display": "84%",
+        "tone": "ink"
+       },
+       {
+        "label": "5. Module 2 check",
+        "raw": 76,
+        "width": 77.6,
+        "display": "76%",
+        "tone": "warn"
+       },
+       {
+        "label": "6. Module 3 (SCORM)",
+        "raw": 61,
+        "width": 62.2,
+        "display": "61%",
+        "tone": "crit"
+       },
+       {
+        "label": "7. Risk assessment upload",
+        "raw": 58,
+        "width": 59.2,
+        "display": "58%",
+        "tone": "ink"
+       },
+       {
+        "label": "8. Final quiz",
+        "raw": 55,
+        "width": 56.1,
+        "display": "55%",
+        "tone": "ink"
+       }
+      ]
+     }
+    },
+    "note": "Biggest drop: Module 2 check to Module 3, 15 points. 14 learners stopped there for more than 7 days."
+   },
+   "rows": [
+    {
+     "name": "Module 3",
+     "url": "#",
+     "type": "SCORM",
+     "percent": "61%",
+     "median": "38 min",
+     "expected": "20 min",
+     "flag": {
+      "status": "stuck",
+      "label": "Stuck"
+     },
+     "flagtext": "",
+     "shade": "crit",
+     "slow": true
+    },
+    {
+     "name": "Module 2 check",
+     "url": "#",
+     "type": "Quiz",
+     "percent": "76%",
+     "median": "14 min",
+     "expected": "10 min",
+     "flag": {
+      "status": "review",
+      "label": "Review"
+     },
+     "flagtext": "",
+     "shade": "warn",
+     "slow": false
+    },
+    {
+     "name": "Risk assessment upload",
+     "url": "#",
+     "type": "Assignment",
+     "percent": "58%",
+     "median": "22 min",
+     "expected": "20 min",
+     "flag": null,
+     "flagtext": "23 to grade",
+     "shade": "",
+     "slow": false
+    },
+    {
+     "name": "Further reading",
+     "url": "#",
+     "type": "Page",
+     "percent": "9%",
+     "median": "1 min",
+     "expected": "5 min",
+     "flag": {
+      "status": "review",
+      "label": "Skipped"
+     },
+     "flagtext": "",
+     "shade": "",
+     "slow": false
+    },
+    {
+     "name": "Module 1",
+     "url": "#",
+     "type": "Page",
+     "percent": "94%",
+     "median": "11 min",
+     "expected": "10 min",
+     "flag": null,
+     "flagtext": "",
+     "shade": "",
+     "slow": false
+    }
+   ],
+   "hasrows": true,
+   "note": "Expected time is set per activity or taken from the last run. Flags: Stuck, Review (over twice the expected time or a weak question), Skipped (most learners who reach it do not open it), Slow (over 3 times the activities around it).",
+   "contenturl": "#"
+  }
+ }
+}

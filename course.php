@@ -249,6 +249,53 @@ if ($action === 'dismissrisk' || $action === 'undismissrisk') {
     );
 }
 
+if ($tab === 'content' && optional_param('csv', 0, PARAM_BOOL)) {
+    require_once($CFG->libdir . '/csvlib.class.php');
+    $csv = new csv_export_writer();
+    $csv->set_filename('content-findings-' . $course->shortname);
+    foreach (\local_chronifycompliance\content\view::csv($course) as $row) {
+        $csv->add_data($row);
+    }
+    $csv->download_file();
+}
+
+if ($action === 'dismisscontent') {
+    require_sesskey();
+    $key = required_param('key', PARAM_INT);
+    $reasons = array_slice(explode(',', required_param('reasons', PARAM_TEXT)), 0, 2);
+    \local_chronifycompliance\fix\fixer::dismiss_label(
+        \local_chronifycompliance\fix\label_dismiss::KIND_CONTENT,
+        (int) $course->id,
+        0,
+        $key,
+        $reasons,
+        '',
+        (int) $USER->id
+    );
+    redirect(
+        new moodle_url($url, array_filter(['tab' => 'content', 'f' => optional_param('f', '', PARAM_ALPHA)])),
+        get_string('content:dismissed', 'local_chronifycompliance'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+
+if ($action === 'undismisscontent') {
+    require_sesskey();
+    $fixlogid = required_param('fixlogid', PARAM_INT);
+    $log = \local_chronifycompliance\fix\fix_log::get($fixlogid);
+    if ($log->checkid !== \local_chronifycompliance\fix\label_dismiss::CHECKID || (int) $log->courseid !== (int) $course->id) {
+        throw new moodle_exception('invalidparameter');
+    }
+    \local_chronifycompliance\fix\fixer::undo($fixlogid, (int) $USER->id);
+    redirect(
+        new moodle_url($url, ['tab' => 'content', 'f' => 'dismissed']),
+        get_string('content:shownagain', 'local_chronifycompliance'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+
 if ($action === 'checklinks') {
     require_sesskey();
     require_capability('local/chronifycompliance:checklinks', $context);

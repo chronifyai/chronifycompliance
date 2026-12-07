@@ -247,6 +247,10 @@ class dropoff extends designed_report {
                 'title' => $s('card:steps'),
                 'sub' => $s('card:steps:sub'),
                 'note' => $note,
+                'notelink' => $course && $note ? ['text' => $s('card:steps:content'), 'url' => (new \moodle_url(
+                    '/local/chronifycompliance/course.php',
+                    ['id' => (int) $course->courseid, 'tab' => 'content']
+                ))->out(false)] : null,
                 'chart' => design::steps($rows, $s('card:steps:started'), $s('card:steps:stopped')),
             ]],
         ]];

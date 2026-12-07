@@ -1853,5 +1853,26 @@
         <INDEX NAME="timeended" UNIQUE="false" FIELDS="timeended"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_content" COMMENT="Content findings per course module: dead ends, will cause trouble, questions to review, skipped and slow content, refreshed nightly (task note_content). No user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="16" NOTNULL="true" SEQUENCE="false" COMMENT="deadend, trouble, question, skipped or slow."/>
+        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course module, or the question for a question."/>
+        <FIELD NAME="name" TYPE="char" LENGTH="1333" NOTNULL="false" SEQUENCE="false" COMMENT="Activity or question name."/>
+        <FIELD NAME="value" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="The finding's number: learners blocked, percent who leave, wrong or skip, separation, or times the neighbours."/>
+        <FIELD NAME="base" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="What it is compared with: the earlier leave rate, percent wrong, learners who reached it, or the neighbours' seconds."/>
+        <FIELD NAME="learners" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Learners affected: blocked or left."/>
+        <FIELD NAME="facts" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="More numbers as JSON."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

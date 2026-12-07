@@ -34,3 +34,15 @@
     {{#weekly}}{{> local_chronifycompliance/design_card }}{{/weekly}}
     {{#complete}}{{> local_chronifycompliance/design_card }}{{/complete}}
 </div>
+{{#peractivity}}
+<section class="lcc-dcard" data-region="time-per-activity">
+    <div>
+        <h2 class="lcc-dcard-title">{{#str}}coursereport:ti:peractivity, local_chronifycompliance{{/str}}</h2>
+        <div class="lcc-dcard-sub">{{#str}}coursereport:ti:peractivitysub, local_chronifycompliance{{/str}}</div>
+    </div>
+    <div class="lcc-ti-acts">
+        {{#rows}}<div class="lcc-ti-act"><span class="lcc-dmono">{{index}}</span><span>{{name}}{{#slow}}<span class="lcc-cr-actslow">{{#str}}coursereport:act:tag:slow, local_chronifycompliance{{/str}} {{times}}</span>{{/slow}}</span><span class="lcc-dtrack"><i class="lcc-dfill-{{#slow}}crit{{/slow}}{{^slow}}ink{{/slow}}" style="width: {{width}}%;"></i></span><span class="lcc-dmono">{{minutes}}</span></div>{{/rows}}
+    </div>
+    {{#note}}<div class="lcc-dcard-note">{{note}} {{#contenturl}}<a href="{{contenturl}}" class="lcc-strong">{{#str}}coursereport:ti:seecontent, local_chronifycompliance{{/str}}</a>{{/contenturl}}</div>{{/note}}
+</section>
+{{/peractivity}}

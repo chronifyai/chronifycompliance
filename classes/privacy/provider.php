@@ -60,6 +60,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite', 'local_chronifycompliance_cscore',
         'local_chronifycompliance_msglog', 'local_chronifycompliance_cweek', 'local_chronifycompliance_nlog',
         'local_chronifycompliance_askpair', 'local_chronifycompliance_withdraw', 'local_chronifycompliance_warnday',
+        'local_chronifycompliance_content',
     ];
     /** @var string Who was told about which problem; user id 0 is what a change notification saw. */
     private const NOTIFY_TABLE = 'local_chronifycompliance_nsent';

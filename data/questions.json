@@ -2512,6 +2512,28 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "fixcoursecontent",
+   "number": 205,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "contentskippedslow",
+   "number": 206,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

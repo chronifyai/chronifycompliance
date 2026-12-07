@@ -48,12 +48,12 @@
                         <td class="is-right">{{percent}}</td>
                         <td class="is-right">{{median}}</td>
                         <td class="is-right">{{expected}}</td>
-                        <td>{{#flag}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/flag}}{{flagtext}}</td>
+                        <td>{{#flag}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/flag}}{{flagtext}}{{#slow}}<span class="lcc-cr-actslow">{{#str}}coursereport:act:tag:slow, local_chronifycompliance{{/str}}</span>{{/slow}}</td>
                     </tr>
                 {{/rows}}
             </tbody>
         </table>
     {{/hasrows}}
     {{^hasrows}}<p class="lcc-lr-empty">{{#str}}coursereport:act:none, local_chronifycompliance{{/str}}</p>{{/hasrows}}
-    <div class="lcc-dtable-foot">{{note}}</div>
+    <div class="lcc-dtable-foot">{{note}} {{#contenturl}}{{#str}}coursereport:act:contentlink, local_chronifycompliance, {{contenturl}}{{/str}}{{/contenturl}}</div>
 </div>

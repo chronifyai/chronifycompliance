@@ -39,6 +39,8 @@ class course_view implements \core\output\named_templatable, \renderable {
     public const TAB_ACTIVITIES = 'activities';
     /** @var string Tab: grades, quizzes, assignments and questions. */
     public const TAB_ASSESSMENT = 'assessment';
+    /** @var string Content tab. */
+    public const TAB_CONTENT = 'content';
     /** @var string Tab: active learners, forums, H5P, feedback and badges. */
     public const TAB_ENGAGEMENT = 'engagement';
     /** @var string Tab: time in the course, while time tracking is on. */
@@ -52,7 +54,7 @@ class course_view implements \core\output\named_templatable, \renderable {
     /** @var string Tab: what happened, newest first. */
     public const TAB_TIMELINE = 'timeline';
     /** @var string[] Tabs in order. */
-    public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_ASSESSMENT,
+    public const TABS = [self::TAB_SUMMARY, self::TAB_LEARNERS, self::TAB_ACTIVITIES, self::TAB_CONTENT, self::TAB_ASSESSMENT,
         self::TAB_ENGAGEMENT, self::TAB_TIME, self::TAB_TRAINING, self::TAB_TEACHERS, self::TAB_HEALTH, self::TAB_TIMELINE];
     /** @var int Learners on one page of the Learners tab. */
     public const PER_PAGE = 50;
@@ -148,7 +150,11 @@ class course_view implements \core\output\named_templatable, \renderable {
         }
         $this->kinds = $kinds === null ? \local_chronifycompliance\course\timeline::KINDS
             : array_values(array_intersect(\local_chronifycompliance\course\timeline::KINDS, $kinds));
-        $all = $tab === self::TAB_TRAINING && in_array($status, [self::ALL_READY, self::ALL_PAST], true);
+        $all = ($tab === self::TAB_TRAINING && in_array($status, [self::ALL_READY, self::ALL_PAST], true))
+            || ($tab === self::TAB_CONTENT && in_array($status, array_merge(
+                \local_chronifycompliance\content\view::FILTERS,
+                [\local_chronifycompliance\content\view::DISMISSED]
+            ), true));
         $learnerfilters = array_merge(
             \local_chronifycompliance\course\learners::STATUSES,
             [\local_chronifycompliance\course\learners::WATCH]
@@ -236,6 +242,7 @@ class course_view implements \core\output\named_templatable, \renderable {
                 self::TAB_HEALTH => count($f['criticals']) ?: null,
                 self::TAB_LEARNERS => $f['overdue']['count'] ?: null,
                 self::TAB_TEACHERS => $f['grading']['week'] ?: null,
+                self::TAB_CONTENT => \local_chronifycompliance\content\view::count_to_fix($id) ?: null,
                 default => null,
             };
             $tabs[] = ['label' => get_string('coursereport:tab:' . $t, self::C), 'url' => self::url($id, $t)->out(false),
@@ -264,6 +271,12 @@ class course_view implements \core\output\named_templatable, \renderable {
                     ? $this->export_summary() : null,
                 'learners' => !$this->export && $this->tab === self::TAB_LEARNERS ? $this->export_learners($output) : null,
                 'activities' => !$this->export && $this->tab === self::TAB_ACTIVITIES ? $this->export_activities() : null,
+                'content' => !$this->export && $this->tab === self::TAB_CONTENT ? \local_chronifycompliance\content\view::export(
+                    $this->course,
+                    $this->status,
+                    $f['learners']['learners'],
+                    true
+                ) + ['actionurl' => self::url($id, self::TAB_CONTENT)->out(false), 'sesskey' => sesskey()] : null,
                 'assessment' => !$this->export && $this->tab === self::TAB_ASSESSMENT ? $this->export_assessment() : null,
                 'engagement' => !$this->export && $this->tab === self::TAB_ENGAGEMENT ? $this->export_engagement() : null,
                 'time' => !$this->export && $this->tab === self::TAB_TIME ? $this->export_time() : null,
@@ -658,12 +671,14 @@ class course_view implements \core\output\named_templatable, \renderable {
         $sorted = $list;
         usort($sorted, fn($a, $b) => [$rank($a), $a->position] <=> [$rank($b), $b->position]);
         $modinfo = get_fast_modinfo($this->course);
+        $tags = \local_chronifycompliance\content\view::tags((int) $this->course->id);
         $rows = [];
         foreach ($sorted as $a) {
             $cm = $modinfo->cms[$a->cmid] ?? null;
             $flag = null;
             $text = '';
             $shade = '';
+            $found = $tags[$a->cmid] ?? [];
             if (isset($a->flags['stuck'])) {
                 $flag = ['status' => 'stuck', 'label' => get_string('coursereport:act:flag:stuck', self::C)];
                 $shade = 'crit';
@@ -672,8 +687,8 @@ class course_view implements \core\output\named_templatable, \renderable {
                 $shade = 'warn';
             } else if (isset($a->flags['grade'])) {
                 $text = get_string('coursereport:act:flag:grade', self::C, $a->waiting);
-            } else if (isset($a->flags['rare'])) {
-                $text = get_string('coursereport:act:flag:rare', self::C);
+            } else if (isset($found[\local_chronifycompliance\content\finder::SKIPPED])) {
+                $flag = ['status' => 'review', 'label' => get_string('coursereport:act:tag:skipped', self::C)];
             }
             $rows[] = [
                 'name' => $a->name,
@@ -684,6 +699,7 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'expected' => $a->expected ? self::minutes($a->expected) : '',
                 'flag' => $flag,
                 'flagtext' => $text,
+                'slow' => isset($found[\local_chronifycompliance\content\finder::SLOW]),
                 'shade' => $shade,
             ];
         }
@@ -697,7 +713,8 @@ class course_view implements \core\output\named_templatable, \renderable {
             'rows' => $rows,
             'hasrows' => (bool) $rows,
             'note' => get_string('coursereport:act:note', self::C, (object) ['times' => 2,
-                'percent' => (int) (\local_chronifycompliance\course\activities::RARE * 100)]),
+                'slow' => (int) \local_chronifycompliance\content\finder::SLOW_TIMES]),
+            'contenturl' => self::url((int) $this->course->id, self::TAB_CONTENT)->out(false),
         ];
     }
 
@@ -960,6 +977,49 @@ class course_view implements \core\output\named_templatable, \renderable {
                     ? get_string('coursereport:ti:mediannote', self::C, self::hours((int) summary::median($completed)))
                     : get_string('coursereport:ti:nocompletions', self::C)),
             ],
+            'peractivity' => $this->time_per_activity(),
+        ];
+    }
+
+    /**
+     * Time per activity in course order, slow ones in red with how many times their neighbours they take.
+     *
+     * @return array|null rows (index, name, width, minutes, slow, times), note, contenturl
+     */
+    private function time_per_activity(): ?array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $times = $DB->get_records_menu(\local_chronifycompliance\data\datasets\cmtime::TABLE, ['pass' =>
+            \local_chronifycompliance\data\dataset::get_complete_pass('cmtime'), 'courseid' => $id], '', 'cmid, median');
+        if (!$times) {
+            return null;
+        }
+        $slow = [];
+        foreach (\local_chronifycompliance\content\view::findings($id) as $f) {
+            if ($f->kind === \local_chronifycompliance\content\finder::SLOW && !$f->dismissal) {
+                $slow[(int) $f->cmid] = (float) $f->value;
+            }
+        }
+        $max = max($times) ?: 1;
+        $rows = [];
+        $worst = null;
+        foreach (get_fast_modinfo($this->course)->get_cms() as $cm) {
+            if (empty($times[$cm->id])) {
+                continue;
+            }
+            $isslow = isset($slow[$cm->id]);
+            $rows[] = ['index' => count($rows) + 1, 'name' => $cm->get_name(), 'width' => round($times[$cm->id] / $max * 100),
+                'minutes' => self::minutes((int) $times[$cm->id]), 'slow' => $isslow,
+                'times' => $isslow ? format_float($slow[$cm->id], 1, true, true) . "\u{00D7}" : ''];
+            if ($isslow && (!$worst || $slow[$cm->id] > $worst[1])) {
+                $worst = [$cm->get_name(), $slow[$cm->id]];
+            }
+        }
+        return [
+            'rows' => $rows,
+            'note' => $worst ? get_string('coursereport:ti:slownote', self::C, (object) ['name' => $worst[0],
+                'times' => format_float($worst[1], 1, true, true)]) : '',
+            'contenturl' => $worst ? self::url($id, self::TAB_CONTENT, ['f' => 'slow'])->out(false) : null,
         ];
     }
 

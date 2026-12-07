@@ -1,0 +1,375 @@
+{
+ "template": "local_chronifycompliance/course_view",
+ "catalogurl": "#",
+ "searchaction": "#",
+ "course": {
+  "id": 5,
+  "name": "Fire safety refresher",
+  "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+  "status": {
+   "status": "running",
+   "label": "Running"
+  },
+  "who": [
+   "212 learners",
+   "2 teachers: Tom Becker, Ana Ruiz",
+   "Last edited 28 Nov by Ana Ruiz"
+  ],
+  "facts": [
+   {
+    "label": "Category",
+    "value": "Health and safety"
+   },
+   {
+    "label": "Format",
+    "value": "Self paced"
+   },
+   {
+    "label": "Started",
+    "value": "3 Nov 2026"
+   },
+   {
+    "label": "Due",
+    "value": "31 Jan 2027"
+   },
+   {
+    "label": "Renews",
+    "value": "Every year"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Learners",
+    "url": "#",
+    "active": false,
+    "count": 21
+   },
+   {
+    "label": "Activities",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Content",
+    "url": "#",
+    "active": true,
+    "count": 4
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Teachers",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Health",
+    "url": "#",
+    "active": false,
+    "count": 2
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "courseurl": "#",
+  "health": null,
+  "summary": null,
+  "learners": null,
+  "content": {
+   "numbers": [
+    {
+     "label": "Content findings",
+     "value": "9",
+     "sub": "1 critical",
+     "tone": "crit"
+    },
+    {
+     "label": "Learners affected",
+     "value": "61",
+     "sub": "29% of learners",
+     "tone": "warn"
+    },
+    {
+     "label": "Questions to review",
+     "value": "3",
+     "sub": "of 46 questions",
+     "tone": ""
+    },
+    {
+     "label": "Dismissed",
+     "value": "2",
+     "sub": "still watched",
+     "tone": ""
+    }
+   ],
+   "segments": [
+    {
+     "label": "All",
+     "count": 9,
+     "url": "#",
+     "active": true
+    },
+    {
+     "label": "Will cause trouble",
+     "count": 1,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Dead ends",
+     "count": 1,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Questions",
+     "count": 3,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Skipped",
+     "count": 2,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Slow",
+     "count": 2,
+     "url": "#",
+     "active": false
+    }
+   ],
+   "dismissedlink": {
+    "label": "Dismissed 2",
+    "url": "#",
+    "active": false
+   },
+   "csvurl": "#",
+   "actionurl": "#",
+   "sesskey": "x",
+   "rows": [
+    {
+     "index": 1,
+     "tone": "crit",
+     "tag": "DEAD END",
+     "title": "Learners cannot get past Module 3 SCORM package",
+     "detail": "The package never reports completion, so its completion condition is never met. 14 learners have waited at the next step for over a week.",
+     "number": "14",
+     "unit": "LEARNERS BLOCKED",
+     "action": {
+      "text": "Fix it for me",
+      "url": "#",
+      "primary": true
+     },
+     "dismiss": {
+      "key": 0,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 2,
+     "tone": "crit",
+     "tag": "WILL CAUSE TROUBLE",
+     "title": "Module 4 video: learners leave here",
+     "detail": "Since the edit on 1 Dec by Ana Ruiz, 31% of learners who reach it leave the course here, up from 12%.",
+     "number": "31%",
+     "unit": "LEAVE HERE",
+     "action": {
+      "text": "See the change",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 1,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 3,
+     "tone": "warn",
+     "tag": "QUESTION",
+     "title": "Question 7 (Module 2 check): 88% get it wrong",
+     "detail": "Most learners miss it, so the answer key or the wording may be wrong.",
+     "number": "88%",
+     "unit": "WRONG",
+     "action": {
+      "text": "Review the question",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 2,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 4,
+     "tone": "warn",
+     "tag": "QUESTION",
+     "title": "Question 9 (Final quiz): stronger learners get it wrong more often",
+     "detail": "Learners with high scores on the rest of the quiz miss it more than those with low scores. The wording may mislead.",
+     "number": "-0.18",
+     "unit": "SEPARATION",
+     "action": {
+      "text": "Review the question",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 3,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 5,
+     "tone": "info",
+     "tag": "QUESTION",
+     "title": "Question 3 (Module 2 check) does not separate strong from weak learners",
+     "detail": "Almost everyone gets it right. It adds length without telling you who understood.",
+     "number": "0.03",
+     "unit": "SEPARATION",
+     "action": {
+      "text": "Review the question",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 4,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 6,
+     "tone": "warn",
+     "tag": "SKIPPED",
+     "title": "Fire extinguisher types (page): 62% skip it",
+     "detail": "Only 38% of learners who reached it opened it. It is not needed for completion.",
+     "number": "62%",
+     "unit": "SKIP IT",
+     "action": {
+      "text": "Open settings",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 5,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 7,
+     "tone": "info",
+     "tag": "SKIPPED",
+     "title": "Evacuation map (file): 71% skip it",
+     "detail": "Only 29% of learners who reached it opened it. It is not needed for completion.",
+     "number": "71%",
+     "unit": "SKIP IT",
+     "action": {
+      "text": "Open settings",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 6,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 8,
+     "tone": "warn",
+     "tag": "SLOW",
+     "title": "Module 3 lesson takes 3.4 times as long as the activities around it",
+     "detail": "Median 41 min, while the activities before and after take 12 min.",
+     "number": "3.4×",
+     "unit": "NEIGHBOURS",
+     "action": {
+      "text": "See time per activity",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 7,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    },
+    {
+     "index": 9,
+     "tone": "info",
+     "tag": "SLOW",
+     "title": "Module 2 reading takes 3.1 times as long as the activities around it",
+     "detail": "Median 28 min, while the activities before and after take 9 min.",
+     "number": "3.1×",
+     "unit": "NEIGHBOURS",
+     "action": {
+      "text": "See time per activity",
+      "url": "#",
+      "primary": false
+     },
+     "dismiss": {
+      "key": 8,
+      "reasons": "x,1",
+      "filter": ""
+     },
+     "undo": null
+    }
+   ],
+   "hasrows": true,
+   "empty": "",
+   "note": "Will cause trouble compares the last 14 days with the 28 days before, or the time after a change to the activity with the time before it. Separation is how much better learners who do well on the rest of the quiz do on this question: under 0.1 tells little, below 0 points the wrong way. Skipped counts learners who reached the activity or one after it. Slow compares the median time with the activities before and after it. A dismissed finding comes back when its numbers get worse."
+  }
+ }
+}

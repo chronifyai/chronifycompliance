@@ -1,0 +1,86 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_view_content
+
+    Course report, Content tab (CRContent board): what to fix in the content, worst first, each with its number, why
+    it matters, the fix and Dismiss.
+
+    Example context (json):
+    {
+        "numbers": [{"label": "Content findings", "value": "9", "sub": "1 critical", "tone": "crit"}],
+        "segments": [{"label": "All", "count": 9, "url": "#", "active": true}],
+        "dismissedlink": {"label": "Dismissed 2", "url": "#", "active": false}, "csvurl": "#",
+        "actionurl": "#", "sesskey": "x", "hasrows": true, "empty": "", "note": "How it is worked out.",
+        "rows": [{"index": 1, "tone": "crit", "tag": "DEAD END", "title": "Learners cannot get past Module 3",
+            "detail": "14 learners wait at the next step.", "number": "14", "unit": "LEARNERS BLOCKED",
+            "action": {"text": "Fix it for me", "url": "#", "primary": true},
+            "dismiss": {"key": 120, "reasons": "deadend,14", "filter": ""}, "undo": null}]
+    }
+}}
+<div class="lcc-dnums lcc-ct-nums" style="grid-template-columns: repeat(4, minmax(0, 1fr));" data-region="content-numbers">
+    {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#sub}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{sub}}</span>{{/sub}}</div>{{/numbers}}
+</div>
+<div class="lcc-cr-segbar">
+    <div class="lcc-cr-segs" data-region="content-segments">
+        {{#segments}}<a href="{{url}}"{{#active}} class="is-active" aria-current="true"{{/active}}>{{label}} <span class="lcc-dmono">{{count}}</span></a>{{/segments}}
+    </div>
+    <span class="lcc-cr-segactions">
+        {{#dismissedlink}}<a href="{{url}}" class="lcc-ct-dismissedlink"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/dismissedlink}}
+        <a class="lcc-dbtn" href="{{csvurl}}">{{#str}}content:csv, local_chronifycompliance{{/str}}</a>
+    </span>
+</div>
+<div class="lcc-ct-list" data-region="course-content">
+    <div class="lcc-ct-kicker">{{#str}}content:kicker, local_chronifycompliance{{/str}}</div>
+    {{#hasrows}}
+    <ol>
+        {{#rows}}
+        <li class="lcc-ct-row">
+            <b class="lcc-ct-index">{{index}}</b>
+            <span><span class="lcc-ct-tag" data-tone="{{tone}}">{{tag}}</span></span>
+            <div><div class="lcc-ct-title">{{title}}</div><div class="lcc-ct-detail">{{detail}}</div></div>
+            <div class="lcc-ct-number"><b>{{number}}</b><div>{{unit}}</div></div>
+            <div class="lcc-ct-actions">
+                {{#action}}<a class="lcc-dbtn lcc-dbtn-strong{{#primary}} lcc-dbtn-ink{{/primary}}" href="{{url}}">{{text}}</a>{{/action}}
+                {{#dismiss}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="tab" value="content">
+                    <input type="hidden" name="action" value="dismisscontent">
+                    <input type="hidden" name="key" value="{{key}}">
+                    <input type="hidden" name="reasons" value="{{reasons}}">
+                    {{#filter}}<input type="hidden" name="f" value="{{filter}}">{{/filter}}
+                    <button type="submit" class="lcc-ct-dismiss">{{#str}}content:dismiss, local_chronifycompliance{{/str}}</button>
+                </form>
+                {{/dismiss}}
+                {{#undo}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="tab" value="content">
+                    <input type="hidden" name="action" value="undismisscontent">
+                    <input type="hidden" name="fixlogid" value="{{fixlogid}}">
+                    <button type="submit" class="lcc-ct-dismiss" title="{{note}}">{{#str}}content:showagain, local_chronifycompliance{{/str}}</button>
+                </form>
+                {{/undo}}
+            </div>
+        </li>
+        {{/rows}}
+    </ol>
+    {{/hasrows}}
+    {{^hasrows}}<p class="lcc-lr-empty">{{empty}}</p>{{/hasrows}}
+</div>
+<p class="lcc-ct-note">{{note}}</p>
