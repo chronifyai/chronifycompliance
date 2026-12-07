@@ -130,6 +130,27 @@ Every site check has a demo site scenario with a failing and a passing state, ex
 
 The site checks also appear in *Site administration > Reports > System status*, except the two that read Moodle's own checks.
 
+### PHP opcache (`opcache`) · Warning
+PHP opcache is off, or under 5% of its memory is free (or it reports itself full), so the server keeps compiling Moodle™'s code again. Read as the plugin's pages last saw it, because tasks run on the command line, which has its own opcache settings; a note older than 30 days is not used. **Fix:** turn on opcache and give it more memory (`opcache.memory_consumption`) on the web server. A server change: the plugin changes nothing.
+
+### Free disk space (`diskspace`) · Warning or Critical
+Free space where moodledata lives is under 10% or under 5 GB (Warning), or under 5% (Critical). **Fix:** free up space or give the server a larger disk. A server change: the plugin changes nothing.
+
+### Temp, cache and trash folders (`tempfiles`) · Warning
+The temp, cache and trash folders in moodledata hold over 5 GB. At most 200,000 files are read, so a huge folder is reported as "at least". **Fix:** purge the caches, and check that the scheduled tasks that clean temp files and the trash run.
+
+### Ad hoc task queue (`adhocbacklog`) · Warning
+An ad hoc task has waited over an hour, or more than 1,000 are due and not started. **Fix:** *Ad hoc tasks*: see what waits, and give cron more runners or time.
+
+### Session store (`sessionstore`) · Info
+Sessions are kept in the database or in files while 1,000 or more people were active in the last 30 days. **Fix:** a session store such as Redis or Memcached (*Session handling*). A server change: the plugin changes nothing.
+
+### Large courses (`largecourses`) · Info
+Courses using over 5 GB of files each, from the storage data (Storage report), with the share kept in backups. **Fix:** remove old course backups and files no longer used.
+
+### Age of the newest backup (`backupage`) · Warning
+Automated backups are on, but the newest successful one is over 7 days old, or none has finished yet. Nothing is reported while no automated backup has run. **Fix:** *Backups report*: see why they fail or do not run, and check cron.
+
 ## Security
 
 ### Moodle security checks (`coresecurity`) · per result

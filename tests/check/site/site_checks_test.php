@@ -166,6 +166,9 @@ final class site_checks_test extends \advanced_testcase {
         set_config('backup_auto_active', 1, 'backup');
         // Depends on the PHP and database of the machine running the tests.
         set_config('enabled_phpdbsupport', 0, 'local_chronifycompliance');
+        // Depend on the disk of the machine running the tests (health_checks_test uses a made up server).
+        set_config('enabled_diskspace', 0, 'local_chronifycompliance');
+        set_config('enabled_tempfiles', 0, 'local_chronifycompliance');
         // Moodle's own checks have their own test (core_import_check_test).
         set_config('enabled_coreperformance', 0, 'local_chronifycompliance');
         foreach (\local_chronifycompliance\check\check_registry::get_checks(null, false, ['security']) as $id => $check) {

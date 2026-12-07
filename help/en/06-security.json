@@ -15,6 +15,14 @@
    "Guided security setup"
   ],
   [
+   "upgrade",
+   "Upgrade readiness"
+  ],
+  [
+   "plugins",
+   "Plugins"
+  ],
+  [
    "frameworks",
    "Frameworks"
   ],
@@ -144,6 +152,76 @@
   },
   {
    "p": "Security changes are never applied automatically. Start setup walks you through the decision (for example the lockout threshold or the password rules), shows a preview of every setting it changes, and applies them only when you confirm. Every change can be undone from the Fixed tab."
+  },
+  {
+   "h3": "Upgrade readiness",
+   "id": "upgrade"
+  },
+  {
+   "p": "Upgrade readiness tells you whether your site can move to a newer Moodle™ version: choose the version, and the plan lists the server changes it needs (PHP, database, settings), each add-on plugin with what to do (ready, update first, no release yet, declares no versions, waiting) and your theme. It reads the plugins installed on your site and Moodle™'s own update check, the same data as Site administration, Plugins overview. Nothing is downloaded by this plugin. Download as CSV or PDF for the person who runs the upgrade, or ask ChronifyAI Experts for help."
+  },
+  {
+   "figure": "upgrade",
+   "caption": "Upgrade readiness for the next Moodle™ version.",
+   "marks": [
+    [
+     36,
+     232
+    ],
+    [
+     36,
+     463
+    ]
+   ],
+   "legend": [
+    [
+     "Version.",
+     "The Moodle™ version to check against."
+    ],
+    [
+     "Plan.",
+     "The steps in order, with what blocks the upgrade first."
+    ]
+   ]
+  },
+  {
+   "h3": "Plugins",
+   "id": "plugins"
+  },
+  {
+   "p": "Plugins lists every add-on plugin on your site with its version, the newest release Moodle™'s update check knows, whether it declares support for this Moodle™ version and the next, and its risk: a known security problem, no release for 3 years, or no support for this version. Filters show only what needs a look. Where a plugin does something Chronify.Compliance already does, a card says what carries over and what does not. Download the list as a CSV file."
+  },
+  {
+   "figure": "plugins",
+   "caption": "Plugins: every add-on plugin with its risk.",
+   "marks": [
+    [
+     36,
+     232
+    ],
+    [
+     36,
+     367
+    ],
+    [
+     37,
+     410
+    ]
+   ],
+   "legend": [
+    [
+     "Totals.",
+     "Plugins with a known security problem, without releases, without support and with updates."
+    ],
+    [
+     "Filters.",
+     "Only the plugins that need a look, or one kind of risk."
+    ],
+    [
+     "Table.",
+     "Each plugin, what it declares, the newest release and its risk."
+    ]
+   ]
   },
   {
    "h3": "Frameworks",

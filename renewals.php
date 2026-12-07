@@ -107,7 +107,7 @@ if ($confirm && optional_param('download', '', PARAM_ALPHA) === 'csv') {
 
 $PAGE->navbar->add(get_string('renewals:title', $component), $url);
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports', true, null);
+echo \local_chronifycompliance\local\page::open('reports', true, 'renewals');
 echo $OUTPUT->render_from_template('local_chronifycompliance/renewals', $view->export_for_template($OUTPUT));
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.33.0 (2026-12-06): Upgrades, plugins, recertification and site health (Stage T)
+
+- T1: the plugins installed on the site, read from Moodle™'s own plugin manager and update check, the same data as
+  Plugins overview. Nothing is downloaded by this plugin. Plugin advisories and replacements ship in
+  `data/plugin-advisories.json` and `data/plugin-replacements.json`.
+- T2: three security checks, `pluginvulnerable` (a known security problem in the installed release), `pluginabandoned`
+  (no release for 3 years) and `pluginunsupported` (does not declare support for this Moodle™ version). Ask an expert
+  goes to ChronifyAI Experts for every check; Kanonik Experts keep framework controls not met and Need another
+  framework. Fix all criticals is one button per section dashboard.
+- T3: Plugins, a new tab of Security and Compliance built from the Plugins board: every add-on plugin with its risk,
+  filters, replacements and a CSV.
+- T4 and T5: Upgrade readiness, a new tab built from the UpgradeReady board: choose a Moodle™ version and get the
+  server changes, each plugin with what to do, the theme and the steps in order, as CSV or PDF; two Overview panels
+  (OverviewUpgrade board).
+- T6 and T7: recertification. Renewal periods gain Reset when due per course (off by default, 30 days before or on the
+  day), confirmed the first time with who would be reset in the next 30 days. The nightly task Open courses again for
+  renewal resets through the fixer, one transaction and fix log entry per learner, with undo while the person has not
+  started again. Only completion is reset: grades, attempts and certificates stay. Past completions are kept in the new
+  table `recert` and shown in the course report and learner report. Reset now on the course report's Training tab.
+  Certificate lapses soon gains the Your training is open again variant.
+- T8: seven site health checks, `opcache`, `diskspace`, `tempfiles`, `adhocbacklog`, `sessionstore`, `largecourses`
+  and `backupage`, with demo site scenarios. 80 checks in all.
+- T9: Help sections Upgrade readiness, Plugins and Renewal periods and resets with new screenshots.
+
 ## 1.32.2 (2026-12-05): Coverage on real sites
 
 - Coverage lists at most three names, then how many more, in the note about site level managers, the compliance

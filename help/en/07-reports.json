@@ -3,16 +3,16 @@
  "title": "Reports",
  "subs": [
   [
-   "report-aiusage",
-   "AI usage"
-  ],
-  [
    "report-accessibility",
    "Accessibility"
   ],
   [
    "report-activeusers",
    "Active users"
+  ],
+  [
+   "report-aiusage",
+   "AI usage"
   ],
   [
    "report-assignments",
@@ -121,6 +121,10 @@
   [
    "report-quizzes",
    "Quizzes"
+  ],
+  [
+   "renewals",
+   "Renewal periods and resets"
   ],
   [
    "risk",
@@ -819,27 +823,31 @@
    "id": "report-certifications"
   },
   {
-   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period: go to Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods, and enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
+   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period on the Renewal periods page (Reports, then Renewal periods, or Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods): enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
   },
   {
    "figure": "renewals",
-   "caption": "Renewal periods, searching for refresher courses.",
+   "caption": "Renewal periods: how long a completion stays valid, and Reset when due.",
    "marks": [
     [
-     4,
-     110
+     36,
+     213
     ],
     [
-     4,
-     162
+     328,
+     217
     ],
     [
-     640,
-     280
+     245,
+     325
     ],
     [
-     4,
-     400
+     357,
+     334
+    ],
+    [
+     483,
+     325
     ]
    ],
    "legend": [
@@ -849,15 +857,19 @@
     ],
     [
      "Profile field.",
-     "The field the report shows as a column and offers as a dropdown, Department by default."
+     "The field the Certifications and renewals report shows as a column and offers as a dropdown, Department by default."
     ],
     [
      "Months valid.",
      "How long a completion stays valid. Leave it empty to stop following the course."
     ],
     [
-     "Save changes.",
-     "The report is refreshed soon after you save."
+     "Reset when due.",
+     "Opens the course again for each person when their renewal is due. Off until you turn it on for a course."
+    ],
+    [
+     "When.",
+     "30 days before the renewal lapses, or on the day it lapses."
     ]
    ]
   },
@@ -916,6 +928,94 @@
   },
   {
    "p": "On Course progress and User access, set the filters, press Save as template and name it. The template keeps the filters in the bar as they are, run or not. Press a template to apply it; the x deletes it after asking. Templates are private to each administrator."
+  },
+  {
+   "h3": "Renewal periods and resets",
+   "id": "renewals"
+  },
+  {
+   "p": "When a renewal is due, people need to complete the course again. Reset when due does that for you: each night the task Open courses again for renewal clears the course completion and the activity completions the course needs for everyone due, so they can take it again. Grades, quiz, SCORM and assignment attempts, certificates already issued, enrolments and groups stay as they are. Before a reset, the completion date, final grade and certificate are kept, and the course report and learner report show every past completion, so an audit sees the whole record."
+  },
+  {
+   "p": "The first time you turn on Reset when due for a course, the page shows who would be reset in the next 30 days, tonight first, and asks you to confirm. Download the list gives everyone as a CSV file."
+  },
+  {
+   "figure": "recertconfirm",
+   "caption": "Turning on Reset when due for a course: who would be reset in the next 30 days.",
+   "marks": [
+    [
+     100,
+     264
+    ],
+    [
+     101,
+     365
+    ],
+    [
+     100,
+     706
+    ]
+   ],
+   "legend": [
+    [
+     "How many.",
+     "Everyone whose course opens again in the next 30 days, and how many of them tonight."
+    ],
+    [
+     "Who.",
+     "The first people with their completion, when their renewal lapses and when the course opens again."
+    ],
+    [
+     "Reset and kept.",
+     "What is cleared and what stays."
+    ]
+   ]
+  },
+  {
+   "p": "To reset people by hand, open the course report's Training tab. Ready to take it again lists everyone whose renewal has lapsed or lapses within 60 days. Choose people, or Choose all, then Reset now: a preview says how many and what is cleared before anything changes. Past completions lists every completion kept, with a CSV download."
+  },
+  {
+   "figure": "coursetrainingreset",
+   "caption": "The course report's Training tab: Ready to take it again.",
+   "marks": [
+    [
+     711,
+     5
+    ],
+    [
+     17,
+     80
+    ],
+    [
+     110,
+     272
+    ],
+    [
+     4,
+     309
+    ]
+   ],
+   "legend": [
+    [
+     "Reset when due.",
+     "Whether the course opens again by itself, with a link to change it."
+    ],
+    [
+     "Choose.",
+     "The learners to reset now."
+    ],
+    [
+     "Choose all.",
+     "Everyone ready to take it again, also those not shown."
+    ],
+    [
+     "Reset now.",
+     "Shows a preview, then opens the course again for the people chosen."
+    ]
+   ]
+  },
+  {
+   "p": "Every reset goes in the fix history of the course (the course's problems page, Fixed). Undo puts the completion back while the person has not started the course again. Learners can be told with the notification Certificate lapses soon, which also sends Your training is open again when a course opens again for them. It is off until you turn it on."
   },
   {
    "h3": "Risk score",

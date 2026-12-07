@@ -101,8 +101,17 @@ SHOTS = {
                                                                               '[data-region="report-table"]']),
     'designedreport': ('reports.php?report=assignments&x%5Bscope%5D=k5', [], '.lcc-main',
                        ['.lcc-dhead', '.lcc-dbar', '.lcc-dnums', '.lcc-dcard', '.lcc-dtable']),
-    'renewals': ('renewals.php?search=refresher', [], '.local-chronifycompliance-renewals',
-                 ['#lcc-renewals-search', '#lcc-renewals-field', '.generaltable', '.btn-primary']),
+    'renewals': ('dev/learner-preview.php?board=RenewalReset', [], '.lcc-main',
+                 ['.lcc-rn-search', '.lcc-rn-tools .lcc-rn-select', '.lcc-rn-months', '.lcc-rn-switch', '.lcc-rn-when',
+                  '.lcc-rn-buttons .lcc-tp-btn-lime']),
+    'recertconfirm': ('dev/learner-preview.php?board=RecertConfirm', [], '.lcc-main',
+                      ['.lcc-rn-dialogtitle', '.lcc-rn-ptable', '.lcc-rn-pair', '.lcc-rn-buttons .lcc-tp-btn-lime']),
+    'coursetrainingreset': ('dev/learner-preview.php?board=CRTrainingReset', [], '[data-region="course-ready"]',
+                            ['.lcc-cr-resetstate', '.lcc-cr-check', '[data-action="ready-all"]', '[data-region="ready-button"]']),
+    'plugins': ('dev/learner-preview.php?board=Plugins', [], '.lcc-main',
+                ['.lcc-tp-tiles', '.lcc-tp-chips', '.lcc-tp-table', '.lcc-tp-cards']),
+    'upgrade': ('dev/learner-preview.php?board=UpgradeReady', [], '.lcc-main',
+                ['.lcc-tp-target', '.lcc-tp-plan', '.lcc-tp-table']),
     'required': ('required.php?search=refresher', [], '.local-chronifycompliance-renewals',
                  ['#lcc-required-search', '.generaltable th:nth-child(2)', '.generaltable th:nth-child(4)', '.local-chronifycompliance-renewals form[method="post"] .btn-primary']),
     'data': ('data.php', [], '.lcc-main', ['.lcc-head', '.lcc-head-actions', 'table', '.lcc-data-row']),
@@ -145,7 +154,7 @@ def main() -> None:
             area = page.locator(region).first
             box = area.bounding_box()
             clip = {'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': min(box['height'], HEIGHT)}
-            save(page.screenshot(clip=clip), name)
+            save(page.screenshot(clip=clip, full_page=True), name)
             found = {}
             for selector in marks:
                 element = page.locator(selector).first
