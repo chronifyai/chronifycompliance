@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/plugins_overview
+
+    The Upgrade readiness and Plugins panels on the Overview.
+
+    Example context (json):
+    {
+        "standalone": false,
+        "upgrade": {"meta": "to Moodle 5.3", "url": "#", "tiles": [{"label": "Steps first", "value": "5", "of": "", "note": "Not ready yet", "tone": "crit"}],
+            "item": {"level": "warning", "label": "Next step", "title": "Raise PHP", "detail": "Ask the server team."}, "checked": "Checked now."},
+        "plugins": {"meta": "24 add-on plugins", "url": "#", "tiles": [{"label": "Security problem", "value": "1", "note": "Critical", "tone": "crit"}],
+            "item": null, "replacements": ""}
+    }
+}}
+{{#standalone}}<div class="local-chronifycompliance-reports lcc-designed lcc-nt"><header class="lcc-nt-head"><div class="lcc-nt-headtext"><div class="lcc-nt-kicker">{{kicker}}</div><h1 class="lcc-nt-h1">{{heading}}</h1></div></header><div class="lcc-nt-body"><div class="lcc-tp-ovpair">{{/standalone}}
+{{#upgrade}}
+<section class="lcc-nt lcc-nt-panel lcc-nt-ovpanel" data-panel="upgrade" aria-labelledby="lcc-ovpanel-upgrade">
+    <div class="lcc-nt-panelhead">
+        <h2 id="lcc-ovpanel-upgrade">{{#str}}section:tab:upgrade, local_chronifycompliance{{/str}}</h2>
+        <span>{{meta}}</span>
+        <a class="lcc-nt-ovlink" href="{{url}}">{{#str}}upgrade:ov:open, local_chronifycompliance{{/str}}</a>
+    </div>
+    <div class="lcc-nt-tiles lcc-nt-tiles3">
+        {{#tiles}}<div class="lcc-nt-tile"><div class="lcc-nt-tilelabel">{{label}}</div><b class="lcc-nt-tilevalue">{{value}}{{#of}}<small class="lcc-tp-of"> {{of}}</small>{{/of}}</b>{{#note}}<span class="lcc-nt-tilenote" data-tone="{{tone}}">{{note}}</span>{{/note}}</div>{{/tiles}}
+    </div>
+    {{#item}}<div class="lcc-nt-item lcc-tp-ovitem"><span class="lcc-nt-level" data-level="{{level}}">{{label}}</span><div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}}</div></div></div>{{/item}}
+    <div class="lcc-nt-ovnext">{{checked}}</div>
+</section>
+{{/upgrade}}
+{{#plugins}}
+<section class="lcc-nt lcc-nt-panel lcc-nt-ovpanel" data-panel="plugins" aria-labelledby="lcc-ovpanel-plugins">
+    <div class="lcc-nt-panelhead">
+        <h2 id="lcc-ovpanel-plugins">{{#str}}section:tab:plugins, local_chronifycompliance{{/str}}</h2>
+        <span>{{meta}}</span>
+        <a class="lcc-nt-ovlink" href="{{url}}">{{#str}}plugins:ov:open, local_chronifycompliance{{/str}}</a>
+    </div>
+    <div class="lcc-nt-tiles lcc-nt-tiles3">
+        {{#tiles}}<div class="lcc-nt-tile"><div class="lcc-nt-tilelabel">{{label}}</div><b class="lcc-nt-tilevalue">{{value}}</b>{{#note}}<span class="lcc-nt-tilenote" data-tone="{{tone}}">{{note}}</span>{{/note}}</div>{{/tiles}}
+    </div>
+    {{#item}}<div class="lcc-nt-item lcc-tp-ovitem"><span class="lcc-nt-level" data-level="{{level}}">{{label}}</span><div><div class="lcc-nt-itemtitle">{{title}}</div><div class="lcc-nt-itemdetail">{{detail}}</div></div></div>{{/item}}
+    {{#replacements}}<div class="lcc-nt-ovnext">{{replacements}}</div>{{/replacements}}
+</section>
+{{/plugins}}
+{{#standalone}}</div><p class="lcc-nt-note">{{note}}</p></div></div>{{/standalone}}

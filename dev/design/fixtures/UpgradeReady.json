@@ -1,0 +1,325 @@
+{
+ "template": "local_chronifycompliance/upgrade_view",
+ "active": "security",
+ "kicker": "Security and Compliance",
+ "heading": "Not ready for Moodle™ 5.3 yet: 5 steps first",
+ "note": "What to do before you upgrade, in order: plugins, server and site.",
+ "tabs": {
+  "label": "Security and Compliance",
+  "items": [
+   {
+    "key": "dashboard",
+    "label": "Dashboard",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "checks",
+    "label": "Security checks",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "upgrade",
+    "label": "Upgrade readiness",
+    "url": "#",
+    "active": true
+   },
+   {
+    "key": "plugins",
+    "label": "Plugins",
+    "url": "#",
+    "active": false
+   },
+   {
+    "key": "frameworks",
+    "label": "Frameworks",
+    "url": "#",
+    "active": false
+   }
+  ]
+ },
+ "from": "From Moodle™ 4.5.8 to",
+ "targets": [
+  {
+   "label": "5.0, the next version",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "5.3, the latest",
+   "url": "#",
+   "active": true
+  }
+ ],
+ "checkurl": "#",
+ "csvurl": "#",
+ "pdfurl": "#",
+ "tiles": [
+  {
+   "label": "Add-on plugins ready",
+   "value": 18,
+   "of": "of 24",
+   "sub": "Ready for 5.3",
+   "kind": "green"
+  },
+  {
+   "label": "Update first",
+   "value": 3,
+   "of": "",
+   "sub": "Newer release exists",
+   "kind": "amber"
+  },
+  {
+   "label": "No 5.3 release yet",
+   "value": 2,
+   "of": "",
+   "sub": "Decide before you upgrade",
+   "kind": "red"
+  },
+  {
+   "label": "Server",
+   "value": 1,
+   "of": "",
+   "sub": "To change first",
+   "kind": "red"
+  }
+ ],
+ "stepscount": "5 steps · nothing changed yet",
+ "hassteps": true,
+ "steps": [
+  {
+   "number": 1,
+   "title": "Raise PHP from 8.1.30 to 8.3.0 or later",
+   "text": "Moodle™ 5.3 needs PHP 8.3.0 or later. Your server runs 8.1.30.",
+   "badge": "Server team",
+   "kind": "gray",
+   "link": "What to ask for",
+   "url": "#"
+  },
+  {
+   "number": 2,
+   "title": "Update 3 plugins to their newest releases",
+   "text": "Configurable Reports, Level Up XP and Zoom meeting have newer releases. Update them, then check again: the new releases may declare 5.3.",
+   "badge": "Before the upgrade",
+   "kind": "amber",
+   "link": "See the 3",
+   "url": "#"
+  },
+  {
+   "number": 3,
+   "title": "Decide about 2 plugins with no 5.3 release",
+   "text": "Course dedication and Tiles format do not declare 5.3 and nothing newer is known: wait for their releases, or move to an earlier version for now. Time spent, in this plugin replaces Course dedication.",
+   "badge": "Your decision",
+   "kind": "red",
+   "link": "See the 2",
+   "url": "#"
+  },
+  {
+   "number": 4,
+   "title": "Check Northfield HR sync",
+   "text": "It declares no supported Moodle™ versions in its version.php, so nothing says it works on 5.3. Whoever made it can tell you.",
+   "badge": "Ask the maker",
+   "kind": "gray",
+   "link": "Plugin details",
+   "url": "#"
+  },
+  {
+   "number": 5,
+   "title": "Plan the folder move",
+   "text": "From 5.1, add-on plugins live under the public folder. Moving from your version, the server team moves your 24 add-on plugins there during the upgrade.",
+   "badge": "During the upgrade",
+   "kind": "gray",
+   "link": "How it works",
+   "url": "#"
+  }
+ ],
+ "expertname": "ChronifyAI Experts",
+ "experturl": "#",
+ "filters": [
+  {
+   "label": "All 24",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Update first 3",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "No 5.3 release yet 2",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Declares no versions 1",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Needs a look 6",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Ready 18",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "moodle": "5.3",
+ "total": 24,
+ "pluginsurl": "#",
+ "rows": [
+  {
+   "name": "Course dedication",
+   "component": "block_dedication",
+   "installed": "2 Feb 2023",
+   "newest": "",
+   "nonewer": true,
+   "declares": "1.9 to 4.4",
+   "badge": "No 5.3 release yet",
+   "kind": "red",
+   "extra": "",
+   "extralink": {
+    "text": "Replace with Time spent, in this plugin",
+    "url": "#"
+   },
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Tiles format",
+   "component": "format_tiles",
+   "installed": "12 Aug 2026",
+   "newest": "",
+   "nonewer": true,
+   "declares": "4.5 to 5.1",
+   "badge": "No 5.3 release yet",
+   "kind": "red",
+   "extra": "",
+   "extralink": null,
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Configurable Reports",
+   "component": "block_configurable_reports",
+   "installed": "10 Mar 2025",
+   "newest": "2 Nov 2026",
+   "nonewer": false,
+   "declares": "4.0 to 4.5",
+   "badge": "Update first",
+   "kind": "amber",
+   "extra": "Also fixes a security problem",
+   "extralink": null,
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Level Up XP",
+   "component": "block_xp",
+   "installed": "4 Jun 2025",
+   "newest": "14 Oct 2026",
+   "nonewer": false,
+   "declares": "2.7 to 4.5",
+   "badge": "Update first",
+   "kind": "amber",
+   "extra": "",
+   "extralink": null,
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Zoom meeting",
+   "component": "mod_zoom",
+   "installed": "1 Jul 2025",
+   "newest": "20 Nov 2026",
+   "nonewer": false,
+   "declares": "3.4 to 4.5",
+   "badge": "Update first",
+   "kind": "amber",
+   "extra": "",
+   "extralink": null,
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Northfield HR sync",
+   "component": "local_nfhrsync",
+   "installed": "19 May 2024",
+   "newest": "",
+   "nonewer": true,
+   "declares": "Not declared",
+   "badge": "Declares no versions",
+   "kind": "gray",
+   "extra": "",
+   "extralink": null,
+   "look": true,
+   "detailsurl": "#"
+  },
+  {
+   "name": "Custom certificate",
+   "component": "mod_customcert",
+   "installed": "14 Nov 2026",
+   "newest": "",
+   "nonewer": true,
+   "declares": "2.9 to 5.3",
+   "badge": "Ready",
+   "kind": "green",
+   "extra": "",
+   "extralink": null,
+   "look": false,
+   "detailsurl": "#"
+  }
+ ],
+ "tablenote": "Showing the 6 that need a look and 1 ready. 17 more are ready for 5.3.",
+ "hasserver": true,
+ "serverrows": [
+  {
+   "item": "PHP",
+   "now": "8.1.30",
+   "needs": "8.3.0 or later",
+   "badge": "Change first",
+   "kind": "red"
+  },
+  {
+   "item": "PostgreSQL",
+   "now": "17.2",
+   "needs": "17 or later",
+   "badge": "Ready",
+   "kind": "green"
+  },
+  {
+   "item": "PHP max_input_vars",
+   "now": "5000",
+   "needs": "5000 or later",
+   "badge": "Ready",
+   "kind": "green"
+  },
+  {
+   "item": "PHP sodium extension",
+   "now": "On",
+   "needs": "On",
+   "badge": "Ready",
+   "kind": "green"
+  }
+ ],
+ "themerow": {
+  "item": "Theme",
+  "now": "Moove, 14 Oct 2026",
+  "needs": "Declares 5.3",
+  "badge": "Ready",
+  "kind": "green"
+ },
+ "folderrow": {
+  "item": "Folder layout",
+  "now": "Plugins in the Moodle™ folder",
+  "needs": "Plugins under public",
+  "badge": "Move during the upgrade",
+  "kind": "amber"
+ },
+ "newest": false,
+ "footnote": "From the plugins installed on your site, what each declares it supports, and the update check of Moodle™, last run today at 2:10 AM. Nothing is sent from your site."
+}

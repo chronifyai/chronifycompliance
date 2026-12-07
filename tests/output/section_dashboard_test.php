@@ -176,8 +176,9 @@ final class section_dashboard_test extends \advanced_testcase {
         $items = array_column($data['items'], null, 'key');
         $this->assertTrue($items['security']['open']);
         $this->assertFalse($items['security']['active']);
-        $this->assertSame(['dashboard', 'checks', 'plugins', 'frameworks'], array_column($items['security']['subs'], 'key'));
-        $this->assertSame([false, true, false, false], array_column($items['security']['subs'], 'active'));
+        $subs = array_column($items['security']['subs'], 'key');
+        $this->assertSame(['dashboard', 'checks', 'upgrade', 'plugins', 'frameworks'], $subs);
+        $this->assertSame([false, true, false, false, false], array_column($items['security']['subs'], 'active'));
         $this->assertSame([], $items['completion']['subs']);
 
         $score = health_score::site();
