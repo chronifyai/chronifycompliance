@@ -128,8 +128,9 @@ class person {
     /**
      * Courses they learn in: every enrolment from the progress dataset, without the courses they teach.
      *
-     * @return \stdClass[] Keyed by course id: courseid, fullname, category, required, progress, risk, band, due,
-     *     timeenrolled, timecompleted, lastactivity, status, overdue (days)
+     * @return \stdClass[] Keyed by course id: courseid, fullname, category, required, progress, risk, band (LOW when the
+     *     label was dismissed), reasons, parts, dismissed, finishby, nextcmid, nextmins, due, timeenrolled,
+     *     timecompleted, lastactivity, status, overdue (days)
      */
     public function learning(): array {
         global $DB;
@@ -137,7 +138,8 @@ class person {
             return $this->learning;
         }
         $rows = $DB->get_records_sql(
-            "SELECT p.courseid, p.progress, p.risk, p.timeenrolled, p.timecompleted, p.lastactivity, p.lastaccess,
+            "SELECT p.courseid, p.progress, p.risk, p.reasons, p.parts, p.dismissed, p.finishby, p.nextcmid, p.nextmins,
+                    p.timeenrolled, p.timecompleted, p.lastactivity, p.lastaccess,
                     c.fullname, cc.name AS category
                FROM {" . progress::TABLE . "} p
                JOIN {course} c ON c.id = p.courseid
@@ -174,7 +176,14 @@ class person {
                 'required' => isset($required[$courseid]),
                 'progress' => (int) round((float) $row->progress),
                 'risk' => $row->risk === null ? null : (int) $row->risk,
-                'band' => $row->risk === null ? '' : $risk->band((int) $row->risk),
+                'band' => $row->risk === null ? '' : ((int) $row->dismissed ? risk_score::LOW
+                    : $risk->band((int) $row->risk)),
+                'reasons' => (int) $row->dismissed ? [] : array_values(array_filter(explode(',', (string) $row->reasons))),
+                'parts' => (string) $row->parts,
+                'dismissed' => (int) $row->dismissed === 1,
+                'finishby' => (int) $row->finishby,
+                'nextcmid' => (int) $row->nextcmid,
+                'nextmins' => (int) $row->nextmins,
                 'due' => (int) ($due[$courseid] ?? 0),
                 'timeenrolled' => (int) $row->timeenrolled,
                 'timecompleted' => (int) $row->timecompleted,
@@ -295,16 +304,28 @@ class person {
     /**
      * The numbers at the top of Summary.
      *
-     * @return \stdClass learning, teaching, completed, overdue, highest (risk or null), highestcourse
+     * @return \stdClass learning, teaching, completed, overdue, highest (risk or null), highestcourse, band (the highest
+     *     risk band of open courses, '' when none), bandcount (courses in that band), bandcourse (its course when one)
      */
     public function numbers(): \stdClass {
         $learning = $this->learning();
         $highest = null;
         $highestcourse = '';
+        $bands = [];
         foreach ($learning as $c) {
             if (!$c->timecompleted && $c->risk !== null && ($highest === null || $c->risk > $highest)) {
                 $highest = $c->risk;
                 $highestcourse = $c->fullname;
+            }
+            if (!$c->timecompleted && $c->band !== '') {
+                $bands[$c->band][] = $c->fullname;
+            }
+        }
+        $band = '';
+        foreach ([risk_score::HIGH, risk_score::MEDIUM, risk_score::LOW] as $b) {
+            if (isset($bands[$b])) {
+                $band = $b;
+                break;
             }
         }
         return (object) [
@@ -314,6 +335,9 @@ class person {
             'overdue' => count(array_filter($learning, fn($c) => $c->status === self::OVERDUE)),
             'highest' => $highest,
             'highestcourse' => $highestcourse,
+            'band' => $band,
+            'bandcount' => $band === '' ? 0 : count($bands[$band]),
+            'bandcourse' => $band !== '' && count($bands[$band]) === 1 ? $bands[$band][0] : '',
         ];
     }
 

@@ -114,7 +114,7 @@ class report_export {
                     $rows = [];
                     foreach ($data['learning'] as $r) {
                         $rows[] = [$r['course'], get_string('learnerreport:role:learner', self::C), $r['status']['label'],
-                            $r['progress'], $esc($r['time']), $r['completed']];
+                            $r['progress'], $esc($r['time']), $r['finish']['date'] ?? ''];
                     }
                     foreach ($data['teaching'] as $r) {
                         $rows[] = [$r['course'], get_string('learnerreport:role:teacher', self::C), $r['status']['label'], '',
@@ -123,7 +123,7 @@ class report_export {
                     $html .= self::table(get_string('learnerreport:pdf:courses', self::C), [
                         get_string('learnerreport:col:course', self::C), get_string('learnerreport:col:role', self::C),
                         get_string('learnerreport:col:status', self::C), get_string('learnerreport:col:progress', self::C),
-                        get_string('learnerreport:col:time', self::C), get_string('learnerreport:col:completed', self::C)], $rows);
+                        get_string('learnerreport:col:time', self::C), get_string('coursereport:lr:col:finishby', self::C)], $rows);
                     $rows = array_map(fn($r) => [$r['name'], $r['course'], $r['severitylabel']], $data['problems']);
                     if ($rows) {
                         $html .= self::table(get_string('learnerreport:problems', self::C), [

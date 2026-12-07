@@ -64,7 +64,7 @@ class block {
      *
      * @param int $courseid
      * @param int|null $now
-     * @return array stuck (count, top), grading, notstarted, unanswered
+     * @return array atrisk (count, tally of first reasons), stuck (count, top), grading, notstarted, unanswered
      */
     public static function figures(int $courseid, ?int $now = null): array {
         global $DB;
@@ -73,7 +73,15 @@ class block {
             'pass = :pass AND courseid = :courseid AND timecompleted = 0 AND lastaccess = 0 AND done = 0',
             ['pass' => dataset::get_complete_pass('progress'), 'courseid' => $courseid]
         );
+        $high = (int) (new \local_chronifycompliance\report\risk_score())->get('risk_band_high');
+        $reasons = $DB->get_fieldset_select(
+            \local_chronifycompliance\data\datasets\progress::TABLE,
+            'reasons',
+            'pass = :pass AND courseid = :courseid AND timecompleted = 0 AND dismissed = 0 AND risk >= :high',
+            ['pass' => dataset::get_complete_pass('progress'), 'courseid' => $courseid, 'high' => $high]
+        );
         return [
+            'atrisk' => ['count' => count($reasons), 'tally' => self::tally($reasons)],
             'stuck' => summary::stuck($courseid, $now),
             'grading' => summary::grading($courseid, $now)['waiting'],
             'notstarted' => $notstarted,
@@ -126,10 +134,15 @@ class block {
         if (!$ids) {
             return null;
         }
-        $total = ['stuck' => ['count' => 0, 'top' => null], 'grading' => 0, 'notstarted' => 0, 'unanswered' => 0];
+        $total = ['atrisk' => ['count' => 0, 'tally' => []], 'stuck' => ['count' => 0, 'top' => null], 'grading' => 0,
+            'notstarted' => 0, 'unanswered' => 0];
         $best = null;
         foreach ($ids as $id) {
             $f = self::figures($id, $now);
+            $total['atrisk']['count'] += $f['atrisk']['count'];
+            foreach ($f['atrisk']['tally'] as $reason => $n) {
+                $total['atrisk']['tally'][$reason] = ($total['atrisk']['tally'][$reason] ?? 0) + $n;
+            }
             $total['stuck']['count'] += $f['stuck']['count'];
             $total['grading'] += $f['grading'];
             $total['notstarted'] += $f['notstarted'];
@@ -151,6 +164,40 @@ class block {
             $next,
             $actions
         );
+    }
+
+    /**
+     * The At risk box: the count and the most common first reason, or null when nobody is at risk.
+     *
+     * @param array $atrisk count, tally
+     * @return array|null
+     */
+    private static function at_risk(array $atrisk): ?array {
+        if (!$atrisk['count']) {
+            return null;
+        }
+        $tally = $atrisk['tally'];
+        arsort($tally);
+        $top = array_key_first($tally);
+        $why = $top === null ? '' : get_string('teacherblock:atrisk:most', self::C, get_string('risk:short:' . $top, self::C));
+        return ['count' => number_format($atrisk['count']), 'why' => $why];
+    }
+
+    /**
+     * How many at risk learners have each reason first.
+     *
+     * @param array $reasons Comma separated reason codes, one per learner.
+     * @return array Reason => count.
+     */
+    private static function tally(array $reasons): array {
+        $tally = [];
+        foreach ($reasons as $list) {
+            $first = explode(',', (string) $list)[0];
+            if ($first !== '') {
+                $tally[$first] = ($tally[$first] ?? 0) + 1;
+            }
+        }
+        return $tally;
     }
 
     /**
@@ -232,6 +279,7 @@ class block {
             'askurl' => (new moodle_url('/local/chronifycompliance/ask.php'))->out(false),
             'courseid' => $courseid ?: null,
             'tiles' => $tiles,
+            'atrisk' => self::at_risk($f['atrisk']),
             'next' => $next,
             'actions' => $actions,
         ];

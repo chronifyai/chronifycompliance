@@ -24,6 +24,8 @@ use local_chronifycompliance\fix\label_dismiss;
 #[\PHPUnit\Framework\Attributes\CoversClass(progress::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(label_dismiss::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(risk_explain::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\course\learners::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_chronifycompliance\teacher\block::class)]
 /**
  * Step V1: the risk score's reasons, finish by and next step in the progress data, dismissed labels and the panel
  * that explains a label.
@@ -35,6 +37,8 @@ use local_chronifycompliance\fix\label_dismiss;
  * @covers \local_chronifycompliance\data\datasets\progress
  * @covers \local_chronifycompliance\fix\label_dismiss
  * @covers \local_chronifycompliance\course\risk_explain
+ * @covers \local_chronifycompliance\course\learners
+ * @covers \local_chronifycompliance\teacher\block
  */
 final class risk_data_test extends \advanced_testcase {
     /** @var int Pass of the other datasets' facts. */
@@ -265,5 +269,75 @@ final class risk_data_test extends \advanced_testcase {
         $this->assertFalse($data['candismiss']);
         $this->assertStringContainsString('Off sick', $data['dismissed']['text']);
         $this->assertNull(risk_explain::explain($this->course, $this->getDataGenerator()->create_user()), 'No data, no panel');
+    }
+
+    /**
+     * Step V2: risk, reasons, Finish by and Next step in the Learners tab, the learner report, the two reports and the
+     * teacher block; a dismissed label leaves At risk.
+     */
+    public function test_screens(): void {
+        global $PAGE;
+        $this->preventResetByRollback();
+        $this->setAdminUser();
+        $this->course_facts();
+        set_config('risk_band_high', 60, 'local_chronifycompliance');
+        $james = $this->learner(['enrolled' => 32, 'access' => 22, 'done' => 1, 'missed' => 1, 'late' => 1, 'furthest' => 1,
+            'quiz' => [80.0, 76.0, 40.0, 40.0]]);
+        $ava = $this->learner(['enrolled' => 3, 'firstname' => 'Ava']);
+        $row = $this->load((int) $james->id);
+        $this->assertGreaterThanOrEqual(60, (int) $row->risk);
+
+        // Learners tab: the risk tag with reasons, Finish by, and the next step for the open learner.
+        $learners = new \local_chronifycompliance\course\learners($this->course);
+        $rows = array_column($learners->all(), null, 'userid');
+        $this->assertSame('high', $rows[$james->id]->band);
+        $this->assertSame(explode(',', $row->reasons), $rows[$james->id]->reasons);
+        $this->assertSame('overdue', $rows[$james->id]->status, 'Missed deadlines: Overdue comes before At risk');
+        $PAGE->set_url('/local/chronifycompliance/course.php', ['id' => $this->course->id]);
+        $PAGE->set_context(\context_course::instance($this->course->id));
+        $view = (new \local_chronifycompliance\output\course_view($this->course, 'learners'))->with_open((int) $james->id);
+        $html = $PAGE->get_renderer('local_chronifycompliance')->render($view);
+        $this->assertStringContainsString('Not back for 22 days', $html);
+        $this->assertStringContainsString('Finish by', $html);
+        $this->assertStringContainsString('Module 2', $html, 'The next step names the activity');
+
+        // Course progress and User access say why and when.
+        $parts = (object) ['riskparts' => $row->parts, 'riskdismissed' => 0, 'riskvalue' => $row->risk];
+        $text = \local_chronifycompliance\report\reports\courseprogress::reasons_text($row->reasons, $parts);
+        $this->assertStringContainsString('Not back for 22 days', $text);
+        $this->assertSame('', \local_chronifycompliance\report\reports\courseprogress::finish_text(time(), time()));
+        $this->assertSame('Not at this pace', \local_chronifycompliance\report\reports\courseprogress::finish_text(-1, 0));
+        $top = \local_chronifycompliance\report\reports\useraccess::top_risk((int) $james->id);
+        $this->assertSame($text, $top->reasons);
+        $this->assertSame(userdate((int) $row->finishby, get_string('strftimedate', 'langconfig')), $top->finishby);
+
+        // Teacher block: the At risk box with the most common first reason.
+        $f = \local_chronifycompliance\teacher\block::figures((int) $this->course->id);
+        $this->assertSame(1, $f['atrisk']['count']);
+        $block = \local_chronifycompliance\teacher\block::for_course($this->course);
+        $this->assertSame('1', $block['atrisk']['count']);
+        $this->assertStringStartsWith('Most ', $block['atrisk']['why']);
+
+        // Learner report: the tag in the learning table, and a next step.
+        $person = new \local_chronifycompliance\learner\person((int) $james->id);
+        $summary = (new \local_chronifycompliance\output\learner_tabs($person, $PAGE->get_renderer('core')))->export('summary');
+        $this->assertSame('high', $summary['learning'][0]['risk']['band']);
+        $this->assertNotEmpty($summary['learning'][0]['finish']);
+
+        // Dismissed: no longer At risk anywhere, Ava untouched.
+        fixer::dismiss_label(
+            label_dismiss::KIND_RISK,
+            (int) $this->course->id,
+            (int) $james->id,
+            0,
+            explode(',', $row->reasons),
+            '',
+            2
+        );
+        $rows = array_column((new \local_chronifycompliance\course\learners($this->course))->all(), null, 'userid');
+        $this->assertSame('low', $rows[$james->id]->band);
+        $this->assertSame(0, \local_chronifycompliance\teacher\block::figures((int) $this->course->id)['atrisk']['count']);
+        $this->assertNull(\local_chronifycompliance\teacher\block::for_course($this->course)['atrisk']);
+        $this->assertSame('', \local_chronifycompliance\report\reports\useraccess::top_risk((int) $ava->id)->reasons);
     }
 }

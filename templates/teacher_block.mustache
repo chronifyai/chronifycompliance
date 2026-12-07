@@ -24,6 +24,7 @@
     {
         "title": "This course this week", "placeholder": "Ask about this course", "askurl": "#", "courseid": 2,
         "tiles": [{"label": "Stuck", "value": "14"}, {"label": "To grade", "value": "9"}],
+        "atrisk": {"count": "5", "why": "Most not back for a while"},
         "next": "14 learners stopped at Module 3 quiz for 7 days.",
         "actions": [{"text": "Message the 14", "url": "#", "button": true}, {"text": "Open my course report", "url": "#",
             "button": false}]
@@ -37,6 +38,7 @@
             <input type="search" name="q" placeholder="{{placeholder}}" autocomplete="off"></label>
     </form>
     <div class="lcc-tb-tiles">{{#tiles}}<div class="lcc-tb-tile"><div>{{label}}</div><b>{{value}}</b></div>{{/tiles}}</div>
+    {{#atrisk}}<div class="lcc-tb-risk"><b>{{count}}</b><div><b>{{#str}}teacherblock:atrisk, local_chronifycompliance{{/str}}</b>{{#why}}<br>{{why}}{{/why}}</div></div>{{/atrisk}}
     <div class="lcc-tb-next"><b>{{#str}}teacherblock:next, local_chronifycompliance{{/str}}</b> {{next}}</div>
     <div class="lcc-tb-actions">
         {{#actions}}<a href="{{url}}" class="{{#button}}lcc-tb-button{{/button}}{{^button}}lcc-tb-link{{/button}}">{{text}}</a>{{/actions}}

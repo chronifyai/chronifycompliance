@@ -18,7 +18,7 @@
  * Development only (not in the release ZIP): a learner report board's tab drawn by the plugin with the board's sample
  * values (dev/design/fixtures/LR*.json, the template context), for dev/design-check.py.
  *
- * Open /local/chronifycompliance/dev/learner-preview.php?board=LRSummary as an administrator.
+ * Open /local/chronifycompliance/dev/learner-preview.php?board=LRSummaryV as an administrator.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}

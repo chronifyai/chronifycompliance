@@ -81,7 +81,7 @@
     {
      "label": "Enrolled",
      "value": "6",
-     "sub": "4 learner · 2 teacher",
+     "sub": "4 learner \u00b7 2 teacher",
      "tone": "info"
     },
     {
@@ -97,9 +97,9 @@
      "tone": "crit"
     },
     {
-     "label": "Highest risk",
-     "value": "64",
-     "sub": "Fire safety refresher",
+     "label": "Watch",
+     "value": "1",
+     "sub": "FIRE SAFETY REFRESHER",
      "tone": "warn"
     },
     {
@@ -115,47 +115,82 @@
     {
      "course": "Fire safety refresher",
      "url": "#",
-     "sub": "Required · Health and safety",
+     "sub": "Required \u00b7 Health and safety",
      "status": {
       "status": "overdue",
       "label": "Overdue"
      },
      "progress": "35%",
-     "risk": 64,
+     "risk": {
+      "band": "medium",
+      "label": "WATCH",
+      "url": "#",
+      "reasons": [
+       {
+        "text": "Missed a deadline"
+       },
+       {
+        "text": "Quiz grades down"
+       }
+      ]
+     },
      "time": "4.9 h <span class=\"lcc-pace lcc-pace-slow\">Slow</span>",
      "due": "21 Nov 2026",
      "completed": "",
-     "shade": "crit"
+     "shade": "crit",
+     "finish": {
+      "date": "14 Jan",
+      "late": true,
+      "sub": "After the due date"
+     },
+     "next": "Module 3 lesson, about 25 min."
     },
     {
      "course": "Safeguarding 2026",
      "url": "#",
-     "sub": "Required · Care",
+     "sub": "Required \u00b7 Care",
      "status": {
       "status": "inprogress",
       "label": "In progress"
      },
      "progress": "80%",
-     "risk": 22,
+     "risk": {
+      "band": "low",
+      "label": "ON TRACK",
+      "url": "#",
+      "reasons": []
+     },
      "time": "2.1 h <span class=\"lcc-pace lcc-pace-ontime\">On time</span>",
      "due": "15 Dec 2026",
      "completed": "",
-     "shade": ""
+     "shade": "",
+     "finish": {
+      "date": "9 Dec",
+      "late": false,
+      "sub": ""
+     },
+     "next": "Final quiz, about 15 min."
     },
     {
      "course": "Data protection basics",
      "url": "#",
-     "sub": "Required · Compliance",
+     "sub": "Required \u00b7 Compliance",
      "status": {
       "status": "completed",
       "label": "Completed"
      },
      "progress": "100%",
-     "risk": 0,
+     "risk": null,
      "time": "0.2 h <span class=\"lcc-pace lcc-pace-fast\">Fast</span>",
      "due": "",
      "completed": "1 Oct 2026",
-     "shade": ""
+     "shade": "",
+     "finish": {
+      "date": "Done 1 Oct 2026",
+      "late": false,
+      "sub": ""
+     },
+     "next": null
     },
     {
      "course": "New Starter Induction",
@@ -166,11 +201,17 @@
       "label": "Completed"
      },
      "progress": "100%",
-     "risk": 0,
+     "risk": null,
      "time": "3.2 h <span class=\"lcc-pace lcc-pace-ontime\">On time</span>",
      "due": "",
      "completed": "12 Sep 2026",
-     "shade": ""
+     "shade": "",
+     "finish": {
+      "date": "Done 12 Sep 2026",
+      "late": false,
+      "sub": ""
+     },
+     "next": null
     }
    ],
    "haslearning": true,
@@ -228,7 +269,8 @@
    ],
    "hasproblems": true,
    "problemcount": "2 from checks in her courses",
-   "completionurl": "#"
+   "completionurl": "#",
+   "nextstep": "Module 3 lesson, about 25 min."
   }
  }
 }

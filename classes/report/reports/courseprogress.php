@@ -257,6 +257,13 @@ class courseprogress extends base_report {
                 self::course_column('{alias}.courseid', 'lccc'),
                 ['name' => 'progress', 'title' => $title('progress'), 'type' => self::PROGRESS, 'field' => '{alias}.progress'],
                 ['name' => 'risk', 'title' => $title('risk'), 'type' => self::RISK, 'field' => '{alias}.risk'],
+                ['name' => 'reasons', 'title' => $title('reasons'), 'type' => self::TEXT, 'field' => '{alias}.reasons',
+                    'sortable' => false, 'extra' => ['riskparts' => '{alias}.parts', 'riskdismissed' => '{alias}.dismissed',
+                        'riskvalue' => '{alias}.risk', 'riskdone' => '{alias}.timecompleted'],
+                    'format' => fn($v, $row) => self::reasons_text($v, $row)],
+                ['name' => 'finishby', 'title' => $title('finishby'), 'type' => self::INT, 'field' => '{alias}.finishby',
+                    'extra' => ['finishdone' => '{alias}.timecompleted'],
+                    'format' => fn($v, $row) => self::finish_text((int) $v, (int) ($row->finishdone ?? 0))],
                 ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'field' => self::time_sql('{alias}'),
                     'extra' => ['timeest' => self::time_sql('{alias}', 'estseconds'), 'timedone' => '{alias}.timecompleted',
                         'timeusual' => self::usual_sql('{alias}', 'mediancompleted'),
@@ -277,6 +284,48 @@ class courseprogress extends base_report {
             'rowclass' => "CASE WHEN {alias}.timecompleted > 0 THEN 'lcc-row-done'
                                 WHEN {alias}.risk >= {$high} THEN 'lcc-row-risk' ELSE '' END",
         ];
+    }
+
+    /**
+     * Why the risk score is what it is, in words: the top reasons for Watch and At risk, or Dismissed.
+     *
+     * @param string|null $reasons Comma separated reason codes.
+     * @param \stdClass $row With riskparts, riskdismissed, riskvalue and riskdone.
+     * @return string
+     */
+    public static function reasons_text(?string $reasons, \stdClass $row): string {
+        if ((int) ($row->riskdone ?? 0) > 0) {
+            return '';
+        }
+        if ((int) ($row->riskdismissed ?? 0)) {
+            return get_string('report:courseprogress:dismissed', 'local_chronifycompliance');
+        }
+        if ((new risk_score())->band((int) ($row->riskvalue ?? 0)) === risk_score::LOW) {
+            return '';
+        }
+        $parts = risk_score::decode($row->riskparts ?? null);
+        $out = [];
+        foreach (array_filter(explode(',', (string) $reasons)) as $code) {
+            $out[] = \local_chronifycompliance\course\risk_explain::reason($code, $parts[$code]['facts'] ?? []);
+        }
+        return implode('; ', $out);
+    }
+
+    /**
+     * Finish by: the date at the learner's own pace, Not at this pace, or nothing when done or unknown.
+     *
+     * @param int $finishby Time, -1 beyond two years, 0 unknown.
+     * @param int $done Time completed.
+     * @return string
+     */
+    public static function finish_text(int $finishby, int $done): string {
+        if ($done > 0 || $finishby === 0) {
+            return '';
+        }
+        if ($finishby === -1) {
+            return get_string('coursereport:lr:nopace', 'local_chronifycompliance');
+        }
+        return userdate($finishby, get_string('strftimedate', 'langconfig'));
     }
 
     /**

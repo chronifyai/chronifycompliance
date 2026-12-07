@@ -17,6 +17,7 @@
 namespace local_chronifycompliance\output;
 
 use local_chronifycompliance\check\base_check;
+use local_chronifycompliance\course\risk_explain;
 use local_chronifycompliance\learner\activity_data;
 use local_chronifycompliance\learner\person;
 use local_chronifycompliance\learner\time_data;
@@ -26,6 +27,7 @@ use local_chronifycompliance\local\timetrack;
 use local_chronifycompliance\report\base_report;
 use local_chronifycompliance\report\design;
 use local_chronifycompliance\report\designed_report;
+use local_chronifycompliance\report\risk_score;
 use moodle_url;
 use renderer_base;
 
@@ -93,6 +95,28 @@ class learner_tabs {
     }
 
     /**
+     * Finish by of a learning course: the day at their pace, red when after the due date, or the day they completed it.
+     *
+     * @param \stdClass $c A course of person::learning().
+     * @return array|null ['date', 'late', 'sub']
+     */
+    private static function finish(\stdClass $c): ?array {
+        if ($c->timecompleted) {
+            return ['date' => get_string('learnerreport:done', self::C, designed_report::short_date($c->timecompleted)),
+                'late' => false, 'sub' => ''];
+        }
+        if ($c->finishby === -1) {
+            return ['date' => get_string('coursereport:lr:nopace', self::C), 'late' => true, 'sub' => ''];
+        }
+        if ($c->finishby > 0) {
+            $late = $c->due > 0 && $c->finishby > $c->due;
+            return ['date' => designed_report::short_date($c->finishby), 'late' => $late,
+                'sub' => $late ? get_string('coursereport:lr:afterdue', self::C) : ''];
+        }
+        return null;
+    }
+
+    /**
      * Summary: where they stand, the numbers, the courses they learn in and teach, and problems from checks.
      *
      * @return array
@@ -111,9 +135,9 @@ class learner_tabs {
                 'sub' => get_string('learnerreport:num:completedsub', self::C, $n->learning), 'tone' => 'ok'],
             ['label' => get_string('learnerreport:num:overdue', self::C), 'value' => $n->overdue,
                 'sub' => get_string('learnerreport:num:overduesub', self::C), 'tone' => $n->overdue ? 'crit' : 'info'],
-            ['label' => get_string('learnerreport:num:highestrisk', self::C),
-                'value' => $n->highest === null ? '0' : $n->highest, 'sub' => $n->highestcourse,
-                'tone' => $n->highest !== null && $n->highest >= 40 ? 'warn' : 'info'],
+            ['label' => $n->band === '' ? get_string('risk:band:high', self::C) : risk_explain::band_label($n->band),
+                'value' => $n->bandcount, 'sub' => \core_text::strtoupper($n->bandcourse),
+                'tone' => $n->band === risk_score::HIGH ? 'crit' : ($n->band === risk_score::MEDIUM ? 'warn' : 'info')],
         ];
         if ($tracking) {
             $site = time_data::site($userid);
@@ -130,6 +154,8 @@ class learner_tabs {
                 continue;
             }
             $sub = $c->required ? get_string('learnerreport:requiredin', self::C, $c->category) : $c->category;
+            $parts = risk_score::decode($c->parts);
+            $cm = $c->nextcmid && !$c->timecompleted ? (get_fast_modinfo($c->courseid)->cms[$c->nextcmid] ?? null) : null;
             $learning[] = [
                 'course' => $c->fullname,
                 'url' => (new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $c->courseid,
@@ -137,10 +163,24 @@ class learner_tabs {
                 'sub' => $sub,
                 'status' => self::status($c->status),
                 'progress' => $c->progress . '%',
-                'risk' => $c->risk === null ? '' : $c->risk,
+                'risk' => $c->timecompleted || $c->band === '' ? null : [
+                    'band' => $c->band,
+                    'label' => \core_text::strtoupper(risk_explain::band_label($c->band)),
+                    'url' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $c->courseid,
+                        'tab' => 'learners', 'why' => $userid]))->out(false),
+                    'reasons' => array_map(
+                        fn($r) => ['text' => risk_explain::reason($r, $parts[$r]['facts'] ?? [])],
+                        array_slice($c->reasons, 0, 2)
+                    ),
+                ],
                 'time' => self::time_html($times[$c->courseid] ?? null),
                 'due' => $c->due && !$c->timecompleted ? designed_report::short_date($c->due) : '',
-                'completed' => designed_report::short_date($c->timecompleted),
+                'finish' => self::finish($c),
+                'next' => $cm ? get_string(
+                    $c->nextmins ? 'coursereport:lr:next' : 'coursereport:lr:nextnotime',
+                    self::C,
+                    (object) ['name' => $cm->get_formatted_name(), 'minutes' => $c->nextmins]
+                ) : null,
                 'shade' => $c->status === person::OVERDUE ? 'crit' : ($c->status === person::AT_RISK ? 'warn' : ''),
             ];
         }
@@ -174,9 +214,19 @@ class learner_tabs {
             ];
         }
 
+        $focusnext = null;
+        if ($focus && $focus->nextcmid) {
+            $cm = get_fast_modinfo($focus->courseid)->cms[$focus->nextcmid] ?? null;
+            $focusnext = $cm ? get_string(
+                $focus->nextmins ? 'coursereport:lr:next' : 'coursereport:lr:nextnotime',
+                self::C,
+                (object) ['name' => $cm->get_formatted_name(), 'minutes' => $focus->nextmins]
+            ) : null;
+        }
         return [
             'standing' => $this->person->standing(),
             'help' => $this->person->help(),
+            'nextstep' => $focusnext,
             'explainurl' => $focus ? (new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $focus->courseid,
                 'userid' => $userid]))->out(false) : null,
             'explainlabel' => $focus ? get_string('learnerreport:explain', self::C, $focus->fullname) : '',
@@ -225,8 +275,17 @@ class learner_tabs {
                 'tone' => 'crit'],
         ];
         $rows = [];
+        $learning = $this->person->learning();
         foreach ($required as $r) {
             $completed = designed_report::short_date($r->timecompleted);
+            $c = $learning[(int) $r->courseid] ?? null;
+            $finish = null;
+            if ($c && !$c->timecompleted && $c->finishby !== 0) {
+                $late = $c->finishby === -1 || ($r->due > 0 && $c->finishby > $r->due);
+                $finish = ['date' => $c->finishby === -1 ? get_string('coursereport:lr:nopace', self::C)
+                    : designed_report::short_date($c->finishby), 'late' => $late,
+                    'sub' => get_string('learnerreport:tr:atpace', self::C)];
+            }
             $rows[] = [
                 'course' => $r->name,
                 'url' => (new moodle_url('/local/chronifycompliance/learner.php', ['courseid' => $r->courseid,
@@ -234,6 +293,7 @@ class learner_tabs {
                 'why' => $r->why,
                 'status' => self::status($r->status === training_data::DUE_SOON ? 'duesoon' : $r->status),
                 'due' => designed_report::short_date($r->due),
+                'finish' => $finish,
                 'completed' => $completed && $r->lastonly ? get_string('learnerreport:tr:last', self::C, $completed) : $completed,
                 'renews' => self::every($r->months),
                 'cert' => $r->certstate ? self::status($r->certstate) : null,
@@ -261,6 +321,7 @@ class learner_tabs {
             'numbers' => $numbers,
             'required' => $rows,
             'hasrequired' => (bool) $rows,
+            'showfinish' => (bool) array_filter(array_column($rows, 'finish')),
             'certificates' => $certs,
             'hascertificates' => (bool) $certs,
             'certcount' => get_string('learnerreport:tr:issued', self::C, count($certs)),
