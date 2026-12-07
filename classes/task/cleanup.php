@@ -214,6 +214,9 @@ class cleanup extends \core\task\scheduled_task {
             }
         }
 
+        // Ask: pairings of questions gone from the pool, and pairings chosen once a year ago or more.
+        $counts['askpairs'] = \local_chronifycompliance\ask\learned::cleanup($now);
+
         // Rows of deleted courses (normally removed by the course_deleted observer).
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',

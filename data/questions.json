@@ -37,13 +37,16 @@
   "not started": [
    "never opened",
    "hasn't begun",
+   "haven't begun",
+   "hasn't started",
+   "haven't started",
+   "not begun",
    "no progress"
   ],
   "falling behind": [
    "at risk",
    "struggling",
-   "behind",
-   "slow"
+   "behind"
   ],
   "inactive": [
    "not logged in",

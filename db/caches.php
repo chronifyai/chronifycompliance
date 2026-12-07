@@ -32,4 +32,11 @@ $definitions = [
         'staticacceleration' => true,
         'staticaccelerationsize' => 50,
     ],
+    // Ask: names on the site that fill the blanks of questions (courses, categories, checks, reports...).
+    'askdetails' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'staticacceleration' => true,
+        'staticaccelerationsize' => 4,
+    ],
 ];

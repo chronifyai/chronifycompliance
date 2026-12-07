@@ -1723,5 +1723,37 @@
         <INDEX NAME="usertime" UNIQUE="false" FIELDS="userid, timereset"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_askpair" COMMENT="Ask: which question people chose for a phrase. Only the phrase, the question and a count, no user ids.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="phrase" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="The canonical words of what was typed."/>
+        <FIELD NAME="question" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="count" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="phrasequestion" UNIQUE="true" FIELDS="phrase, question"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_askword" COMMENT="Ask: the site's own phrasings, for example residents means learners.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="word" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="means" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="word" UNIQUE="true" FIELDS="word"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>
