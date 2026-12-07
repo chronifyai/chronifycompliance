@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/reachout
+
+    Reach out: up to five learners per course to reach out to this week, for a teacher.
+
+    Example context (json):
+    {
+        "heading": "7 learners to reach out to this week, in 2 of your courses", "reportsurl": "#",
+        "dataasof": "Data as of 4:00 AM.", "csvurl": "#",
+        "chips": [{"label": "All", "count": 7, "active": true, "url": "#"}], "contacted": false, "contactedurl": "#",
+        "courses": [{"id": 2, "name": "Fire safety refresher", "count": 5, "sub": "212 learners, 21 at risk",
+            "reporturl": "#", "hasrows": true, "rows": [{"userid": 3, "name": "Maria Lopez", "url": "#",
+            "group": "Care services", "band": "high", "label": "AT RISK", "reasons": [{"text": "Not back for 4 days"}],
+            "lastaccess": "2 Dec", "next": "Module 3 lesson", "minutes": "About 25 min", "messageurl": "#",
+            "contacted": "", "contactid": 0, "canundo": false}]}],
+        "hascourses": true, "actionurl": "#", "sesskey": "abc"
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-nt lcc-ro" data-region="reachout">
+    <header class="lcc-ro-head">
+        <div class="lcc-ro-headtext">
+            <div class="lcc-ro-kicker"><a href="{{reportsurl}}">{{#str}}reachout:reports, local_chronifycompliance{{/str}}</a> &#8250; {{#str}}reachout:kicker, local_chronifycompliance{{/str}}</div>
+            <h1 class="lcc-ro-h1">{{heading}}</h1>
+            <div class="lcc-ro-meta"><span>{{#str}}reachout:howpicked, local_chronifycompliance{{/str}}</span><span>{{#str}}reachout:ready, local_chronifycompliance{{/str}}</span></div>
+            {{#dataasof}}<p class="lcc-ro-asof">{{dataasof}}</p>{{/dataasof}}
+        </div>
+        <div class="lcc-ro-headbuttons"><a class="lcc-nt-btn" href="{{csvurl}}">{{#str}}reachout:csv, local_chronifycompliance{{/str}}</a></div>
+    </header>
+    <section class="lcc-ro-body">
+        <div class="lcc-ro-chips">
+            {{#chips}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}} <span>{{count}}</span></a>{{/chips}}
+            <a class="lcc-ro-toggle" role="checkbox" aria-checked="{{#contacted}}true{{/contacted}}{{^contacted}}false{{/contacted}}" href="{{contactedurl}}"><i aria-hidden="true"></i>{{#str}}reachout:showcontacted, local_chronifycompliance{{/str}}</a>
+        </div>
+        {{#courses}}
+        <section class="lcc-ro-course">
+            <div class="lcc-ro-coursehead">
+                <div><h2>{{name}}</h2><div class="lcc-ro-sub">{{sub}}</div></div>
+                <a class="lcc-ro-strong" href="{{reporturl}}">{{#str}}reachout:openreport, local_chronifycompliance{{/str}}</a>
+            </div>
+            <div class="lcc-ro-tablewrap" tabindex="0">
+                <table class="lcc-ro-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}reachout:col:learner, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}reachout:col:why, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-ro-right">{{#str}}reachout:col:lastaccess, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}reachout:col:next, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-ro-right"><span class="sr-only">{{#str}}reachout:col:actions, local_chronifycompliance{{/str}}</span></th>
+                    </tr></thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr{{#contacted}} class="is-contacted"{{/contacted}}>
+                            <td><a class="lcc-ro-strong" href="{{url}}">{{name}}</a>{{#group}}<div class="lcc-ro-sub">{{group}}</div>{{/group}}</td>
+                            <td><span class="lcc-why-band lcc-why-band-{{band}}">{{label}}</span>{{#reasons}}<div class="lcc-ro-reason">{{text}}</div>{{/reasons}}</td>
+                            <td class="lcc-ro-right">{{lastaccess}}</td>
+                            <td>{{next}}{{#minutes}}<div class="lcc-ro-sub">{{minutes}}</div>{{/minutes}}</td>
+                            <td class="lcc-ro-right">
+                                {{^contacted}}
+                                <form class="lcc-ro-actions" method="post" action="{{actionurl}}">
+                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                    <input type="hidden" name="courseid" value="{{id}}">
+                                    <input type="hidden" name="learner" value="{{userid}}">
+                                    <a class="lcc-nt-btn lcc-nt-btn-lime" href="{{messageurl}}">{{#str}}reachout:message, local_chronifycompliance{{/str}}<span class="sr-only"> {{name}}</span></a>
+                                    <button type="submit" class="lcc-nt-btn" name="action" value="contacted">{{#str}}reachout:markcontacted, local_chronifycompliance{{/str}}<span class="sr-only"> {{name}}</span></button>
+                                    <button type="submit" class="lcc-ro-dismiss" name="action" value="dismiss">{{#str}}reachout:dismiss, local_chronifycompliance{{/str}}<span class="sr-only"> {{name}}</span></button>
+                                </form>
+                                {{/contacted}}
+                                {{#contacted}}
+                                <form class="lcc-ro-actions" method="post" action="{{actionurl}}">
+                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                    <input type="hidden" name="contact" value="{{contactid}}">
+                                    <span class="lcc-ro-contacted">{{contacted}}</span>
+                                    {{#canundo}}<button type="submit" class="lcc-ro-dismiss" name="action" value="undo">{{#str}}reachout:undo, local_chronifycompliance{{/str}}</button>{{/canundo}}
+                                </form>
+                                {{/contacted}}
+                            </td>
+                        </tr>
+                        {{/rows}}
+                        {{^hasrows}}<tr><td colspan="5" class="lcc-ro-sub">{{#str}}reachout:nobody, local_chronifycompliance{{/str}}</td></tr>{{/hasrows}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {{/courses}}
+        {{^hascourses}}<p class="lcc-ro-sub">{{#str}}reachout:none, local_chronifycompliance{{/str}}</p>{{/hascourses}}
+        <p class="lcc-ro-foot">{{#str}}reachout:foot, local_chronifycompliance{{/str}}</p>
+    </section>
+</div>

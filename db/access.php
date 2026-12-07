@@ -45,6 +45,13 @@ $capabilities = [
         'contextlevel' => CONTEXT_USER,
         'archetypes' => [],
     ],
+    // Teachers: Reach out, the learners to reach out to this week in their courses.
+    'local/chronifycompliance:viewreachout' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_COURSE,
+        'archetypes' => [],
+    ],
     'local/chronifycompliance:viewlearnerdiagnostic' => [
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',

@@ -32,7 +32,7 @@ final class registry {
 
     /** @var string[] Order in the list, most urgent first in each receiver. */
     public const ORDER = ['critsecurity', 'tasksfailing', 'weeklydigest', 'healthdrop', 'fwnotmet', 'mappingupdated',
-        'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners', 'quizquestion',
+        'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners', 'reachout', 'quizquestion',
         'scormstopped', 'brokenlinks', 'duesoon', 'overdue', 'certlapse', 'stuck', 'inactive', 'enrolledrequired', 'startsoon',
         'welcomeback', 'completionconfirmed', 'teamsummary', 'teamoverdue', 'teamlapsing', 'teamcompletion', 'datarequests',
         'controlchanged', 'quarterlyreview'];

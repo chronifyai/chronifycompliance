@@ -1,0 +1,230 @@
+{
+ "template": "local_chronifycompliance/reachout",
+ "active": "reports",
+ "heading": "7 learners to reach out to this week, in 2 of your courses",
+ "reportsurl": "#",
+ "dataasof": "Data as of 4:00 AM.",
+ "csvurl": "#",
+ "chips": [
+  {
+   "label": "All",
+   "count": 7,
+   "active": true,
+   "url": "#"
+  },
+  {
+   "label": "Fire safety refresher",
+   "count": 5,
+   "active": false,
+   "url": "#"
+  },
+  {
+   "label": "Food hygiene level 2",
+   "count": 2,
+   "active": false,
+   "url": "#"
+  },
+  {
+   "label": "Manual handling",
+   "count": 0,
+   "active": false,
+   "url": "#"
+  }
+ ],
+ "contacted": true,
+ "contactedurl": "#",
+ "courses": [
+  {
+   "id": 2,
+   "name": "Fire safety refresher",
+   "count": 5,
+   "sub": "212 learners, 21 at risk. Due 31 Jan 2027",
+   "reporturl": "#",
+   "rows": [
+    {
+     "userid": 3,
+     "name": "Maria Lopez",
+     "url": "#",
+     "group": "Care services",
+     "band": "high",
+     "label": "AT RISK",
+     "reasons": [
+      {
+       "text": "Missed a deadline"
+      },
+      {
+       "text": "Not back for 4 days"
+      },
+      {
+       "text": "Quiz grades down"
+      }
+     ],
+     "lastaccess": "2 Dec",
+     "next": "Module 3 lesson",
+     "minutes": "About 25 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 4,
+     "name": "James Okafor",
+     "url": "#",
+     "group": "Kitchen",
+     "band": "high",
+     "label": "AT RISK",
+     "reasons": [
+      {
+       "text": "Missed 2 deadlines"
+      },
+      {
+       "text": "Not back for 18 days"
+      }
+     ],
+     "lastaccess": "14 Nov",
+     "next": "Module 2 check",
+     "minutes": "About 15 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 5,
+     "name": "Priya Shah",
+     "url": "#",
+     "group": "Care services",
+     "band": "high",
+     "label": "AT RISK",
+     "reasons": [
+      {
+       "text": "Nothing done lately"
+      }
+     ],
+     "lastaccess": "Yesterday",
+     "next": "Module 3 lesson",
+     "minutes": "About 25 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 6,
+     "name": "Ava Novak",
+     "url": "#",
+     "group": "Care services",
+     "band": "medium",
+     "label": "WATCH",
+     "reasons": [
+      {
+       "text": "Not started, enrolled 14 days ago"
+      }
+     ],
+     "lastaccess": "Never",
+     "next": "Welcome video",
+     "minutes": "About 5 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 7,
+     "name": "Leo Martin",
+     "url": "#",
+     "group": "Facilities",
+     "band": "medium",
+     "label": "WATCH",
+     "reasons": [
+      {
+       "text": "Behind the expected pace"
+      }
+     ],
+     "lastaccess": "25 Nov",
+     "next": "Module 2 check",
+     "minutes": "About 15 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    }
+   ],
+   "hasrows": true
+  },
+  {
+   "id": 3,
+   "name": "Food hygiene level 2",
+   "count": 2,
+   "sub": "64 learners, 6 at risk",
+   "reporturl": "#",
+   "rows": [
+    {
+     "userid": 3,
+     "name": "Noah Kim",
+     "url": "#",
+     "group": "Kitchen",
+     "band": "high",
+     "label": "AT RISK",
+     "reasons": [
+      {
+       "text": "No activity in the first week"
+      }
+     ],
+     "lastaccess": "Never",
+     "next": "Unit 1 video",
+     "minutes": "About 8 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 4,
+     "name": "Emma Brown",
+     "url": "#",
+     "group": "Kitchen",
+     "band": "medium",
+     "label": "WATCH",
+     "reasons": [
+      {
+       "text": "Quiz grades down"
+      }
+     ],
+     "lastaccess": "3 Dec",
+     "next": "Unit 4 quiz",
+     "minutes": "About 10 min",
+     "messageurl": "#",
+     "contacted": "",
+     "contactid": 0,
+     "canundo": false
+    },
+    {
+     "userid": 5,
+     "name": "Omar Haddad",
+     "url": "#",
+     "group": "Kitchen",
+     "band": "high",
+     "label": "AT RISK",
+     "reasons": [
+      {
+       "text": "Missed a deadline"
+      }
+     ],
+     "lastaccess": "28 Nov",
+     "next": "Unit 3 reading",
+     "minutes": "",
+     "messageurl": "#",
+     "contacted": "CONTACTED 2 DEC BY YOU",
+     "contactid": 1,
+     "canundo": true
+    }
+   ],
+   "hasrows": true
+  }
+ ],
+ "hascourses": true,
+ "actionurl": "#",
+ "sesskey": "abc"
+}
