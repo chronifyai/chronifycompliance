@@ -23,6 +23,7 @@ use local_chronifycompliance\fixhelp\guide_builder;
 use local_chronifycompliance\fixhelp\progress;
 use local_chronifycompliance\fixhelp\recheck;
 use local_chronifycompliance\local\finding_store;
+use local_chronifycompliance\local\sections;
 
 /**
  * The Fix it for me panel: choose a guided fix or an expert, the steps, the Check again result, the email to the
@@ -55,8 +56,9 @@ class fix_help {
         $summary = $guide->export(progress::get((int) $finding->id));
         $severity = finding_exporter::SEVERITIES[$finding->severity] ?? 'info';
         $scope = (string) ($args['scope'] ?? '');
+        $section = sections::is_section((string) ($args['section'] ?? '')) ? (string) $args['section'] : null;
         $team = match ($scope) {
-            'criticals' => expert::clean_team($args['team'] ?? null),
+            'criticals' => expert::TEAM_CHRONIFY,
             'control' => expert::TEAM_KANONIK,
             default => expert::team_for_check($finding->checkid),
         };
@@ -85,7 +87,7 @@ class fix_help {
             $data['others'] = (int) ($args['others'] ?? 0);
         } else if ($view === 'expert') {
             if ($scope === 'criticals') {
-                $data += self::export_criticals($team);
+                $data += self::export_criticals($section);
             } else if (
                 $scope === 'control' && ($gap = frameworks_view::get_gap(
                     (string) ($args['framework'] ?? ''),
@@ -137,18 +139,21 @@ class fix_help {
     }
 
     /**
-     * The email about every open critical problem one team helps with, all ticked.
+     * The email to ChronifyAI Experts about every open critical problem of a section (or of the site), all ticked.
      *
-     * @param string $team
+     * @param string|null $section A section key, or null for every pack.
      * @return array
      */
-    private static function export_criticals(string $team): array {
-        $findings = self::get_criticals(self::CRITICALS, $team);
-        $count = self::count_criticals($team);
+    private static function export_criticals(?string $section): array {
+        $packs = $section ? sections::PACKS[$section] : null;
+        $findings = self::get_criticals(self::CRITICALS, $packs);
+        $count = self::count_criticals($packs);
+        $key = $section ?? sections::COMPLETION;
+        $team = expert::TEAM_CHRONIFY;
         $subject = get_string(
             'fixhelp:email:subject',
             'local_chronifycompliance',
-            get_string('fixhelp:email:criticals:' . $team, 'local_chronifycompliance', $count)
+            get_string('fixhelp:email:criticals:' . $key, 'local_chronifycompliance', $count)
         );
         return self::sender() + [
             'problems' => array_map(fn(finding $f) => self::problem($f, true), $findings),
@@ -158,11 +163,7 @@ class fix_help {
                 'local_chronifycompliance',
                 ['name' => expert::name($team), 'count' => $count]
             ),
-            'otherteam' => get_string(
-                'fixhelp:expert:otherteam:' . $team,
-                'local_chronifycompliance',
-                expert::name($team === expert::TEAM_KANONIK ? expert::TEAM_CHRONIFY : expert::TEAM_KANONIK)
-            ),
+            'otherteam' => $section ? get_string('fixhelp:expert:othersection:' . $section, 'local_chronifycompliance') : null,
         ];
     }
 
@@ -212,14 +213,14 @@ class fix_help {
     }
 
     /**
-     * Where clause of the open critical problems one team helps with.
+     * Where clause of the open critical problems of some packs.
      *
-     * @param string $team
-     * @return array [sql, params], or null sql when the team has no checks.
+     * @param string[]|null $packs Packs, or null for every pack.
+     * @return array [sql, params], or null sql when no check is in those packs.
      */
-    private static function criticals_where(string $team): array {
+    private static function criticals_where(?array $packs): array {
         global $DB;
-        $ids = expert::checkids($team);
+        $ids = array_keys(check_registry::get_checks(null, false, $packs));
         if (!$ids) {
             return [null, []];
         }
@@ -230,15 +231,15 @@ class fix_help {
     }
 
     /**
-     * Open critical problems one team helps with, site problems first.
+     * Open critical problems of some packs, site problems first.
      *
      * @param int $limit
-     * @param string $team
+     * @param string[]|null $packs Packs, or null for every pack.
      * @return finding[]
      */
-    public static function get_criticals(int $limit, string $team = expert::TEAM_CHRONIFY): array {
+    public static function get_criticals(int $limit, ?array $packs = null): array {
         global $DB;
-        [$where, $params] = self::criticals_where($team);
+        [$where, $params] = self::criticals_where($packs);
         if ($where === null) {
             return [];
         }
@@ -247,14 +248,14 @@ class fix_help {
     }
 
     /**
-     * How many open critical problems one team helps with.
+     * How many open critical problems some packs have.
      *
-     * @param string $team
+     * @param string[]|null $packs Packs, or null for every pack.
      * @return int
      */
-    public static function count_criticals(string $team): int {
+    public static function count_criticals(?array $packs = null): int {
         global $DB;
-        [$where, $params] = self::criticals_where($team);
+        [$where, $params] = self::criticals_where($packs);
         return $where === null ? 0 : $DB->count_records_select('local_chronifycompliance_finding', $where, $params);
     }
 

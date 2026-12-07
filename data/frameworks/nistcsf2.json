@@ -3,17 +3,22 @@
     "id": "nistcsf2",
     "name": "NIST CSF 2.0",
     "version": "2.0",
-    "revision": "3",
+    "revision": "4",
     "source": "https://www.nist.gov/cyberframework",
     "scope": "Moodle™ controls checked against NIST CSF 2.0. Most of the framework covers your whole organization; those controls are outside Moodle™, are not listed here and need your own evidence.",
     "prepared": {
         "by": "Kanonik",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
     },
     "changes": {
         "3": [
             "PR.AA-05",
             "PR.DS-11"
+        ],
+        "4": [
+            "ID.AM-08",
+            "ID.RA-01",
+            "PR.PS-02"
         ]
     },
     "groups": [
@@ -336,7 +341,9 @@
             "checks": [
                 "phpdbsupport",
                 "upgradeready",
-                "availableupdates"
+                "availableupdates",
+                "pluginunsupported",
+                "pluginabandoned"
             ],
             "rule": "all",
             "note": "The Moodle™ part: PHP and database versions are still supported, plugins are ready for the next upgrade, and updates are applied.",
@@ -349,7 +356,8 @@
             "checks": [
                 "corevulnerabilities",
                 "availableupdates",
-                "coresecurity"
+                "coresecurity",
+                "pluginvulnerable"
             ],
             "rule": "all",
             "note": "Known Moodle™ security issues for the installed version, available updates, and Moodle™'s own security checks. Hosting, network and other systems need their own scans.",
@@ -582,7 +590,10 @@
                 "availableupdates",
                 "corevulnerabilities",
                 "phpdbsupport",
-                "upgradeready"
+                "upgradeready",
+                "pluginvulnerable",
+                "pluginunsupported",
+                "pluginabandoned"
             ],
             "rule": "all",
             "note": "Moodle™ and plugins are kept up to date and on supported PHP and database versions.",

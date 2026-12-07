@@ -151,7 +151,7 @@ final class section_dashboard_test extends \advanced_testcase {
         $data = (new main_dashboard(sections::SECURITY))->export_for_template($output);
         $this->assertSame([base_check::PACK_SECURITY, base_check::PACK_SITE], array_column($data['packs'], 'pack'));
         foreach ($data['fixallcriticals'] as $button) {
-            $this->assertSame('kanonik', $button['team']);
+            $this->assertSame('chronify', $button['team']);
         }
         $this->assertFalse($data['trend']['haschart']);
         $checks = \local_chronifycompliance\check\check_registry::get_checks(null, true, sections::PACKS[sections::SECURITY]);

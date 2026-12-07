@@ -44,7 +44,7 @@ class sections {
     /** @var string[] Section => the expert team that helps with it. */
     public const TEAMS = [
         self::COMPLETION => expert::TEAM_CHRONIFY,
-        self::SECURITY => expert::TEAM_KANONIK,
+        self::SECURITY => expert::TEAM_CHRONIFY,
     ];
 
     /**

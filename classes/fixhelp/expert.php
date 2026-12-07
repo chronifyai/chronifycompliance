@@ -16,13 +16,12 @@
 
 namespace local_chronifycompliance\fixhelp;
 
-use local_chronifycompliance\check\base_check;
 use local_chronifycompliance\check\check_registry;
 use local_chronifycompliance\check\finding;
 
 /**
- * Ask an expert: which team the request goes to (ChronifyAI Experts for completion, SCORM and content, Kanonik Experts
- * for security, site checks and frameworks), the email the administrator sends from their own mail app, and the
+ * Ask an expert: which team the request goes to (ChronifyAI Experts for every check, Kanonik Experts for framework
+ * controls that are not met and for other frameworks), the email the administrator sends from their own mail app, and the
  * record that they sent it. The plugin itself sends nothing.
  *
  * @package    local_chronifycompliance
@@ -39,8 +38,9 @@ class expert {
         self::TEAM_CHRONIFY => ['name' => 'ChronifyAI Experts', 'address' => 'hello@chronifyai.com'],
         self::TEAM_KANONIK => ['name' => 'Kanonik Experts', 'address' => 'hello@kanonik.ai'],
     ];
-    /** @var string[] Packs Kanonik Experts help with. */
-    public const KANONIK_PACKS = [base_check::PACK_SECURITY, base_check::PACK_SITE];
+    /** @var string[] Packs Kanonik Experts help with: none since Stage T. Every check goes to ChronifyAI Experts; Kanonik
+     *  Experts help with framework controls that are not met and with other frameworks. */
+    public const KANONIK_PACKS = [];
     /** @var string Where completion requests go. */
     public const ADDRESS = 'hello@chronifyai.com';
     /** @var string Name of the completion team. */

@@ -3,16 +3,19 @@
     "id": "gdpr",
     "name": "GDPR",
     "version": "Regulation (EU) 2016/679",
-    "revision": "2",
+    "revision": "3",
     "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     "scope": "Moodle™ controls checked against the GDPR obligations of a controller (Articles 5 to 49). Legal bases, contracts and breach response are outside Moodle™ and need your own evidence.",
     "prepared": {
         "by": "Kanonik",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
     },
     "changes": {
         "2": [
             "Art. 5(1)(f)",
+            "Art. 32"
+        ],
+        "3": [
             "Art. 32"
         ]
     },
@@ -295,7 +298,8 @@
                 "sessioncookies",
                 "corevulnerabilities",
                 "availableupdates",
-                "backupstatus"
+                "backupstatus",
+                "pluginvulnerable"
             ],
             "rule": "all",
             "note": "Login security, roles, exposed files, debug output, session cookies, known security issues, updates and backups.",

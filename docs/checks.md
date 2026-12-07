@@ -195,6 +195,17 @@ Compares this Moodle release with the Moodle security announcements shipped in `
 ### Available updates (`availableupdates`) · Warning or Info
 Reads what Moodle's own update check already stored: a newer build of this Moodle version (Warning, it carries the security fixes), plugin updates (Info), update notifications off or not checked for 7 days (Info). The plugin makes no web request. **Fix:** *Notifications* and *Plugins overview*.
 
+### Add-on plugins with known security problems (`pluginvulnerable`) · Critical, or Warning
+Installed add-on plugins whose release is older than the fix of an advisory in `data/plugin-advisories.json`, a list kept by hand and updated with each release (Critical), or whose release cannot be compared with it (Warning). One finding per plugin. **Fix:** update the plugin from *Plugins overview*.
+
+### Add-on plugins no longer kept up to date (`pluginabandoned`) · Warning
+Add-on plugins whose installed release is more than 3 years old, by the date in its version number, when Moodle's own update check knows nothing newer. One finding per plugin. **Fix:** a supported replacement (`data/plugin-replacements.json`), or uninstall.
+
+### Add-on plugins not declared for this version (`pluginunsupported`) · Warning
+Add-on plugins whose installed release declares a supported range in its version.php that leaves out the running Moodle version. Plugins that declare no range are not judged. **Fix:** a newer release (named when the update check knows one), or ask the maintainer.
+
+All three read the plugins installed on the site through Moodle's plugin manager and the newer releases Moodle's own update check stored; the plugin makes no web request.
+
 The vulnerability list is rebuilt before each release with `php dev/build-vulnerability-list.php`, which reads https://moodle.org/security/ (or saved pages with `--input`) and merges new announcements into the list; nothing is removed.
 
 One click setting fixes show the exact change and a warning first, change only that one setting, are logged in *Reports > Config changes*, and can be undone from the fix history; undo is refused when the setting was changed again since.

@@ -30,8 +30,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
 #[\PHPUnit\Framework\Attributes\CoversClass(expert::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(fix_help::class)]
 /**
- * Two expert teams: ChronifyAI Experts for completion, SCORM and content, Kanonik Experts for security, site checks
- * and framework gaps.
+ * Two expert teams: ChronifyAI Experts for every check, Kanonik Experts for framework controls that are not met.
  *
  * @package    local_chronifycompliance
  * @category   test
@@ -64,53 +63,48 @@ final class teams_test extends \advanced_testcase {
     }
 
     /**
-     * The check's pack decides the team.
+     * Every check goes to ChronifyAI Experts; Kanonik Experts keep framework gaps.
      */
     public function test_team_for_check(): void {
         $this->resetAfterTest();
-        $this->assertSame(expert::TEAM_KANONIK, expert::team_for_check('adminmfa'), 'Security');
-        $this->assertSame(expert::TEAM_KANONIK, expert::team_for_check('cronstale'), 'Site');
-        $this->assertSame(expert::TEAM_CHRONIFY, expert::team_for_check('nocriteria'), 'Completion');
-        $this->assertSame(expert::TEAM_CHRONIFY, expert::team_for_check('scormnostatus'), 'SCORM');
-        $this->assertSame(expert::TEAM_CHRONIFY, expert::team_for_check('unknown'));
-        $all = array_keys(check_registry::get_checks());
-        $kanonik = expert::checkids(expert::TEAM_KANONIK);
-        $chronify = expert::checkids(expert::TEAM_CHRONIFY);
-        $this->assertSame([], array_intersect($kanonik, $chronify));
-        $this->assertEqualsCanonicalizing($all, array_merge($kanonik, $chronify), 'Every check has one team');
+        foreach (['adminmfa', 'cronstale', 'nocriteria', 'scormnostatus', 'pluginvulnerable', 'unknown'] as $id) {
+            $this->assertSame(expert::TEAM_CHRONIFY, expert::team_for_check($id), $id);
+        }
+        $this->assertSame([], expert::checkids(expert::TEAM_KANONIK));
+        $this->assertEqualsCanonicalizing(array_keys(check_registry::get_checks()), expert::checkids(expert::TEAM_CHRONIFY));
         $this->assertSame('Kanonik Experts', expert::name('kanonik'));
         $this->assertSame('hello@kanonik.ai', expert::address('kanonik'));
         $this->assertSame('hello@chronifyai.com', expert::address('nonsense'), 'Unknown teams fall back');
     }
 
     /**
-     * A security problem writes to Kanonik Experts and offers only the problems they help with; requests record the
-     * team and the badge names it.
+     * A security problem writes to ChronifyAI Experts with the other open site problems; requests record the team and
+     * the badge names it.
      */
     public function test_security_problem(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $findings = $this->site(['exposedfiles', 'inactiveadmins', 'completiontasks']);
         $data = fix_help::export($findings['exposedfiles'], 'expert');
-        $this->assertSame('kanonik', $data['team']);
-        $this->assertStringContainsString('Kanonik Experts <hello@kanonik.ai>', $data['emailto']);
-        $this->assertSame('Ask Kanonik Experts to fix this', $data['title']);
-        $this->assertTrue($data['onlyteam']);
+        $this->assertSame('chronify', $data['team']);
+        $this->assertStringContainsString('ChronifyAI Experts <hello@chronifyai.com>', $data['emailto']);
+        $this->assertSame('Ask ChronifyAI Experts to fix this', $data['title']);
+        $this->assertFalse($data['onlyteam']);
         $ids = array_column($data['problems'], 'id');
         $this->assertSame((int) $findings['exposedfiles']->id, $ids[0]);
-        $this->assertContains((int) $findings['completiontasks']->id, $ids, 'Site checks go to Kanonik Experts too');
+        $this->assertContains((int) $findings['completiontasks']->id, $ids, 'Site checks are offered too');
 
         $choose = fix_help::export($findings['exposedfiles'], 'choose');
-        $this->assertSame('Kanonik Experts', $choose['expertname']);
+        $this->assertSame('ChronifyAI Experts', $choose['expertname']);
         $this->assertStringContainsString('Kanonik Experts', $choose['teamsnote']);
 
         expert::record([$findings['exposedfiles']], (int) get_admin()->id);
         $label = expert::get_asked_label((int) $findings['exposedfiles']->id, (int) SITEID);
-        $this->assertStringStartsWith('Kanonik Experts asked ', $label);
+        $this->assertStringStartsWith('ChronifyAI Experts asked ', $label);
     }
 
     /**
-     * Fix all criticals has one email per team, each with only its team's critical problems.
+     * Fix all criticals has one email per section, both to ChronifyAI Experts, each with only its section's problems.
      */
     public function test_criticals(): void {
         $this->resetAfterTest();
@@ -118,22 +112,27 @@ final class teams_test extends \advanced_testcase {
         $site = $this->site(['exposedfiles']);
         $courseid = seeder::seed(['nocriteria'])['nocriteria'];
         course_auditor::audit($courseid, true);
-        $this->assertGreaterThan(0, fix_help::count_criticals(expert::TEAM_KANONIK));
-        $this->assertGreaterThan(0, fix_help::count_criticals(expert::TEAM_CHRONIFY));
+        $securitypacks = \local_chronifycompliance\local\sections::PACKS['security'];
+        $completionpacks = \local_chronifycompliance\local\sections::PACKS['completion'];
+        $this->assertGreaterThan(0, fix_help::count_criticals($securitypacks));
+        $this->assertGreaterThan(0, fix_help::count_criticals($completionpacks));
+        $this->assertSame(fix_help::count_criticals(), fix_help::count_criticals($securitypacks)
+            + fix_help::count_criticals($completionpacks));
 
-        $kanonik = fix_help::export($site['exposedfiles'], 'expert', ['scope' => 'criticals', 'team' => 'kanonik']);
-        $this->assertContains((int) $site['exposedfiles']->id, array_column($kanonik['problems'], 'id'));
-        $this->assertCount(fix_help::count_criticals(expert::TEAM_KANONIK), $kanonik['problems']);
-        $this->assertStringContainsString('hello@kanonik.ai', $kanonik['emailto']);
-        $this->assertStringContainsString('ChronifyAI Experts', $kanonik['otherteam']);
+        $security = fix_help::export($site['exposedfiles'], 'expert', ['scope' => 'criticals', 'section' => 'security']);
+        $this->assertContains((int) $site['exposedfiles']->id, array_column($security['problems'], 'id'));
+        $this->assertCount(fix_help::count_criticals($securitypacks), $security['problems']);
+        $this->assertStringContainsString('hello@chronifyai.com', $security['emailto']);
+        $this->assertStringContainsString('Completion dashboard', $security['otherteam']);
+        $this->assertStringContainsString('critical security and site problems', $security['subject']);
 
-        $first = fix_help::get_criticals(1, expert::TEAM_CHRONIFY)[0];
-        $chronify = fix_help::export($first, 'expert', ['scope' => 'criticals', 'team' => 'chronify']);
-        $this->assertStringContainsString('hello@chronifyai.com', $chronify['emailto']);
-        foreach ($chronify['problems'] as $problem) {
+        $first = fix_help::get_criticals(1, $completionpacks)[0];
+        $completion = fix_help::export($first, 'expert', ['scope' => 'criticals', 'section' => 'completion']);
+        $this->assertStringContainsString('hello@chronifyai.com', $completion['emailto']);
+        foreach ($completion['problems'] as $problem) {
             $this->assertNotSame((int) $site['exposedfiles']->id, $problem['id']);
         }
-        $this->assertStringContainsString('critical completion problems', $chronify['subject']);
+        $this->assertStringContainsString('critical completion problems', $completion['subject']);
     }
 
     /**
