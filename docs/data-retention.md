@@ -92,6 +92,7 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `expert` | Requests the administrator sent to an expert team (ChronifyAI Experts or Kanonik Experts) from their own mail app (Ask an expert) | One year, or until the problem is gone. Deleted courses: at once |
 | `fwreview` | Reviews of a framework mapping recorded on the site: who reviewed it, their role and note | Kept as the review history. Frameworks no longer shipped: at the next cleanup. Deleted users: at once |
 | `recert` | Past completions kept when a course was opened again for renewal: completion date, grade, certificate, when and how it was reset, and who chose Reset now | Kept as the audit record. Undone resets: kept, marked undone. Deleted users and courses: at once |
+| `dismiss` | Risk labels someone dismissed for a learner, with the note and the reasons at the time | Until a new reason appears or it is undone, then one year. Deleted courses and users: at once |
 | `askpair` | Ask: which question people chose for a phrase, and how often (no user ids) | Questions gone from the pool: at the next cleanup. Chosen once: one year |
 | `askword` | Ask: the site's own phrasings and who changed them last | Until an administrator removes them |
 | `dash` | Dashboards each person saved from Ask or copied from the gallery, private to each | Until the person deletes them. Deleted users: at once |

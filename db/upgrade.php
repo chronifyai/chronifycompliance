@@ -836,5 +836,57 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123122, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123125) {
+        // Step V1: risk score with seven parts and its reasons, finish by, next step, and dismissed labels.
+        $table = new xmldb_table('local_chronifycompliance_progress');
+        $fields = [
+            new xmldb_field('reasons', XMLDB_TYPE_CHAR, '60', null, null, null, null, 'risk'),
+            new xmldb_field('parts', XMLDB_TYPE_TEXT, null, null, null, null, null, 'reasons'),
+            new xmldb_field('dismissed', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'parts'),
+            new xmldb_field('finishby', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'dismissed'),
+            new xmldb_field('nextcmid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'finishby'),
+            new xmldb_field('nextmins', XMLDB_TYPE_INTEGER, '5', null, XMLDB_NOTNULL, null, '0', 'nextcmid'),
+        ];
+        foreach ($fields as $field) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+        $table = new xmldb_table('local_chronifycompliance_dismiss');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('kind', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('itemid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('reasons', XMLDB_TYPE_CHAR, '60', null, null, null, null);
+        $table->add_field('note', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('byuserid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('fixlogid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timeended', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('kindcourseuser', XMLDB_INDEX_NOTUNIQUE, ['kind', 'courseid', 'userid']);
+        $table->add_index('userid', XMLDB_INDEX_NOTUNIQUE, ['userid']);
+        $table->add_index('timeended', XMLDB_INDEX_NOTUNIQUE, ['timeended']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        // Sites that kept the four old default points move to the new defaults, so the seven parts add up to 100.
+        $old = \local_chronifycompliance\report\risk_score::OLD_DEFAULTS;
+        $stored = (array) get_config('local_chronifycompliance');
+        $kept = true;
+        foreach ($old as $name => $value) {
+            if (isset($stored[$name]) && (string) $stored[$name] !== (string) $value) {
+                $kept = false;
+            }
+        }
+        if ($kept) {
+            foreach (array_keys($old) as $name) {
+                set_config($name, \local_chronifycompliance\report\risk_score::DEFAULTS[$name], 'local_chronifycompliance');
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026123125, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

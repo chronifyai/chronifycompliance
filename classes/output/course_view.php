@@ -63,6 +63,20 @@ class course_view implements \core\output\named_templatable, \renderable {
     /** @var bool Show the export choices instead of the tab. */
     private bool $export = false;
 
+    /** @var int Learner whose risk label is explained in a panel, 0 for none. */
+    private int $why = 0;
+
+    /**
+     * Explain a learner's risk label in a panel over the Learners tab.
+     *
+     * @param int $userid
+     * @return self
+     */
+    public function with_why(int $userid): self {
+        $this->why = $userid;
+        return $this;
+    }
+
     /**
      * Show the export choices instead of the tab.
      *
@@ -239,6 +253,7 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'health' => !$this->export && $this->tab === self::TAB_HEALTH ? $this->export_health() : null,
                 'timeline' => !$this->export && $this->tab === self::TAB_TIMELINE ? $this->export_timeline() : null,
                 'message' => $this->message !== '' ? $this->export_message() : null,
+                'why' => $this->why ? $this->export_why() : null,
             ],
         ];
     }
@@ -492,6 +507,34 @@ class course_view implements \core\output\named_templatable, \renderable {
             ) : '',
             'note' => get_string('coursereport:lr:note', self::C, (object) ['learners' => summary::STUCK_LEARNERS,
                 'days' => summary::STUCK_DAYS]),
+        ];
+    }
+
+    /**
+     * The panel that explains a learner's risk label, with Dismiss.
+     *
+     * @return array|null
+     */
+    public function export_why(): ?array {
+        global $DB;
+        if (!\local_chronifycompliance\local\scope::for_user()->allows_user($this->why)) {
+            return null;
+        }
+        $user = $DB->get_record('user', ['id' => $this->why, 'deleted' => 0]);
+        $data = $user ? \local_chronifycompliance\course\risk_explain::explain($this->course, $user) : null;
+        if (!$data) {
+            return null;
+        }
+        $id = (int) $this->course->id;
+        $back = self::url($id, self::TAB_LEARNERS, $this->status === '' ? [] : ['f' => $this->status]);
+        return $data + [
+            'courseid' => $id,
+            'sesskey' => sesskey(),
+            'actionurl' => (new moodle_url('/local/chronifycompliance/course.php'))->out(false),
+            'status' => $this->status,
+            'cancelurl' => $back->out(false),
+            'remindurl' => $this->can_message() ? self::url($id, self::TAB_LEARNERS, ['f' => 'atrisk',
+                'message' => \local_chronifycompliance\course\message::AT_RISK])->out(false) : null,
         ];
     }
 

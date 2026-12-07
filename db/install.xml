@@ -495,6 +495,12 @@
         <FIELD NAME="lastaccess" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last time the learner opened the course, 0 if never."/>
         <FIELD NAME="lastactivity" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last change to an activity completion of the learner in the course."/>
         <FIELD NAME="risk" TYPE="int" LENGTH="3" NOTNULL="false" SEQUENCE="false" COMMENT="Risk score 0 to 100 when the refresh ran, null when completed."/>
+        <FIELD NAME="reasons" TYPE="char" LENGTH="60" NOTNULL="false" SEQUENCE="false" COMMENT="The parts of the risk score that gave points, largest first, comma separated (step V1)."/>
+        <FIELD NAME="parts" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Every part of the risk score with its points and the facts behind it, JSON (step V1)."/>
+        <FIELD NAME="dismissed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when someone dismissed the risk label and no new reason appeared since."/>
+        <FIELD NAME="finishby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Day the learner finishes at their own pace (or the usual pace), 0 unknown, -1 not within two years."/>
+        <FIELD NAME="nextcmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Next activity in course order after the furthest one reached, 0 when none."/>
+        <FIELD NAME="nextmins" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Usual minutes the next activity takes, 0 when not measured."/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
@@ -1821,6 +1827,29 @@
       </KEYS>
       <INDEXES>
         <INDEX NAME="daycourse" UNIQUE="true" FIELDS="day, courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_chronifycompliance_dismiss" COMMENT="Labels someone dismissed: a learner's risk in a course, or a content finding. Kept until the reasons change, then 12 months.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="risk for a learner's risk label, content for a content finding."/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The learner whose label was dismissed, 0 for a content finding."/>
+        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course module of a content finding, 0 for a risk label."/>
+        <FIELD NAME="reasons" TYPE="char" LENGTH="60" NOTNULL="false" SEQUENCE="false" COMMENT="The reasons shown when it was dismissed, comma separated."/>
+        <FIELD NAME="note" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Why it was dismissed, as typed."/>
+        <FIELD NAME="byuserid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who dismissed it."/>
+        <FIELD NAME="fixlogid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Fix log entry, undone when the dismissal is undone."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeended" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When a new reason appeared or it was undone, 0 while it holds."/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="kindcourseuser" UNIQUE="false" FIELDS="kind, courseid, userid"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+        <INDEX NAME="timeended" UNIQUE="false" FIELDS="timeended"/>
       </INDEXES>
     </TABLE>
   </TABLES>
