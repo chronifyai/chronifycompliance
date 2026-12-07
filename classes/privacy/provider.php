@@ -78,12 +78,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_progress', 'local_chronifycompliance_asub', 'local_chronifycompliance_gfact',
         'local_chronifycompliance_qatt', 'local_chronifycompliance_modview', 'local_chronifycompliance_dropuser',
         'local_chronifycompliance_ctime', 'local_chronifycompliance_fpost', 'local_chronifycompliance_hatt',
-        'local_chronifycompliance_sesday', 'local_chronifycompliance_attlog', 'local_chronifycompliance_attuser'];
+        'local_chronifycompliance_sesday', 'local_chronifycompliance_attlog', 'local_chronifycompliance_attuser',
+        'local_chronifycompliance_recert'];
     /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
     private const STAFF_TABLES = [
         'local_chronifycompliance_asub' => ['graderid'],
         'local_chronifycompliance_aitem' => ['teacherid'],
         'local_chronifycompliance_gteacher' => ['teacherid'],
+        'local_chronifycompliance_recert' => ['resetby'],
     ];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
@@ -332,6 +334,15 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'timefinish' => 'privacy:metadata:qatt:timefinish',
             'duration' => 'privacy:metadata:qatt:duration',
         ], 'privacy:metadata:qatt');
+        $collection->add_database_table('local_chronifycompliance_recert', [
+            'userid' => 'privacy:metadata:recert:userid',
+            'courseid' => 'privacy:metadata:recert:courseid',
+            'timecompleted' => 'privacy:metadata:recert:timecompleted',
+            'grade' => 'privacy:metadata:recert:grade',
+            'certificate' => 'privacy:metadata:recert:certificate',
+            'timereset' => 'privacy:metadata:recert:timereset',
+            'resetby' => 'privacy:metadata:recert:resetby',
+        ], 'privacy:metadata:recert');
         $collection->add_database_table('local_chronifycompliance_fwreview', [
             'userid' => 'privacy:metadata:fwreview:userid',
             'name' => 'privacy:metadata:fwreview:name',

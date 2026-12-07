@@ -21,6 +21,7 @@ use local_chronifycompliance\notify\item;
 
 /**
  * Certificate lapses soon: 30 days before a completion or certificate expires, to its holder. Once.
+ * Variant Your training is open again: the day a course was opened again for renewal (Reset when due or Reset now).
  *
  * @package    local_chronifycompliance
  * @copyright  2026 Sebale {@link https://sebale.net}
@@ -29,6 +30,8 @@ use local_chronifycompliance\notify\item;
 class certlapse extends learner_base {
     /** @var int Days before it lapses. */
     public const DAYS = 30;
+    /** @var string The Your training is open again variant. */
+    public const OPEN = 'open';
 
     /**
      * Id.
@@ -88,7 +91,41 @@ class certlapse extends learner_base {
             );
         }
         $rows->close();
+        $resets = \local_chronifycompliance\recert\history::since($now - DAYSECS);
+        $names = $resets ? self::names(array_map(fn($r) => (int) $r->courseid, $resets)) : [];
+        foreach ($resets as $reset) {
+            if (!self::covers($settings, (int) $reset->courseid)) {
+                continue;
+            }
+            $items[] = new item(
+                'open:' . $reset->courseid . ':' . $reset->timereset,
+                [(int) $reset->userid],
+                ['course' => $names[(int) $reset->courseid] ?? '', 'duedate' => '', 'variant' => self::OPEN],
+                self::course_url((int) $reset->courseid),
+                1,
+                (int) $reset->courseid
+            );
+        }
         return $items;
+    }
+
+    /**
+     * The open again variant has its own words; the edited text is for the lapse message.
+     *
+     * @param item $item
+     * @param \stdClass $user
+     * @param array $settings
+     * @return array
+     */
+    public function compose(item $item, \stdClass $user, array $settings): array {
+        if (($item->a['variant'] ?? '') !== self::OPEN) {
+            return parent::compose($item, $user, $settings);
+        }
+        global $SITE;
+        $a = (object) ['firstname' => $user->firstname, 'course' => $item->a['course'], 'link' => $item->url->out(false),
+            'site' => format_string($SITE->fullname)];
+        return ['subject' => get_string('notify:certlapse:open:subject', self::C, $a),
+            'text' => get_string('notify:certlapse:open:text', self::C, $a), 'url' => $item->url, 'html' => null];
     }
 
     /**
@@ -108,7 +145,7 @@ class certlapse extends learner_base {
      * @return array|null
      */
     public function measure(int $now): ?array {
-        $count = count($this->find([], $now));
+        $count = count(array_filter($this->find([], $now), fn($item) => ($item->a['variant'] ?? '') !== self::OPEN));
         return ['value' => $count, 'display' => (string) $count];
     }
 }

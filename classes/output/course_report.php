@@ -194,19 +194,42 @@ class course_report implements \core\output\named_templatable, \renderable {
             '',
             implode(',', \core_user\fields::get_name_fields()) . ', id'
         ) : [];
-        $name = fn(int $userid) => isset($users[$userid]) ? fullname($users[$userid]) : get_string('unknownuser');
+        $name = fn(int $userid) => isset($users[$userid]) ? fullname($users[$userid])
+            : get_string($userid ? 'unknownuser' : 'recert:history:task', $userid ? '' : $component);
         $cms = $this->modinfo->get_cms();
         $latest = [];
         $rows = [];
+        $reset = \local_chronifycompliance\fix\completion_reset::CHECKID;
+        $people = [];
+        foreach ($records as $record) {
+            if ($record->checkid === $reset) {
+                $people[] = (int) (json_decode((string) $record->valuebefore, true)['completion']['userid'] ?? 0);
+            }
+        }
+        $people = $people ? $DB->get_records_list(
+            'user',
+            'id',
+            array_unique($people),
+            '',
+            implode(',', \core_user\fields::get_name_fields()) . ', id'
+        ) : [];
         foreach ($records as $record) {
             $check = check_registry::get_check($record->checkid);
-            $undoable = $canfix && !$record->undone && !isset($latest[$record->findingid]);
+            // Each reset for renewal is its own change; for a finding only its latest fix can be undone.
+            $key = $record->findingid ? 'f' . $record->findingid : 'l' . $record->id;
+            $undoable = $canfix && !$record->undone && !isset($latest[$key]);
             if (!$record->undone) {
-                $latest[$record->findingid] = true;
+                $latest[$key] = true;
+            }
+            $checkname = $check ? $check->get_name() : $record->checkid;
+            if ($record->checkid === $reset) {
+                $person = (int) (json_decode((string) $record->valuebefore, true)['completion']['userid'] ?? 0);
+                $checkname = get_string('recert:history:name', $component) . ': '
+                    . (isset($people[$person]) ? fullname($people[$person]) : get_string('unknownuser'));
             }
             $rows[] = [
                 'fixlogid' => (int) $record->id,
-                'checkname' => $check ? $check->get_name() : $record->checkid,
+                'checkname' => $checkname,
                 'cmname' => $record->cmid && isset($cms[$record->cmid]) ? $cms[$record->cmid]->get_formatted_name() : null,
                 'applied' => get_string('report:history:applied', $component, ['time' => userdate(
                     (int) $record->timecreated,

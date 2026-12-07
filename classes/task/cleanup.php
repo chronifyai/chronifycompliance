@@ -130,7 +130,7 @@ class cleanup extends \core\task\scheduled_task {
             'local_chronifycompliance_dropuser', 'local_chronifycompliance_ctime', 'local_chronifycompliance_cert',
             'local_chronifycompliance_bissue', 'local_chronifycompliance_ucomp', 'local_chronifycompliance_fpost',
             'local_chronifycompliance_hatt', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesday',
-            'local_chronifycompliance_sesstate'];
+            'local_chronifycompliance_sesstate', 'local_chronifycompliance_recert'];
         foreach ($activity as $table) {
             $counts['deletedusers_' . $table] = $this->delete(
                 $table,
@@ -218,7 +218,7 @@ class cleanup extends \core\task\scheduled_task {
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',
                 'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck', 'local_chronifycompliance_msglog',
-                'local_chronifycompliance_cweek'] as $table
+                'local_chronifycompliance_cweek', 'local_chronifycompliance_recert'] as $table
         ) {
             $counts[$table] = $this->delete(
                 $table,

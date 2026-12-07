@@ -74,6 +74,13 @@ class course_view implements \core\output\named_templatable, \renderable {
         return $this;
     }
 
+    /** @var string Training tab: everyone ready to take it again. */
+    public const ALL_READY = 'ready';
+    /** @var string Training tab: every past completion. */
+    public const ALL_PAST = 'past';
+    /** @var int Rows of Ready to take it again and Past completions before Show all. */
+    public const RECERT_ROWS = 10;
+
     /**
      * Constructor.
      *
@@ -112,7 +119,8 @@ class course_view implements \core\output\named_templatable, \renderable {
         }
         $this->kinds = $kinds === null ? \local_chronifycompliance\course\timeline::KINDS
             : array_values(array_intersect(\local_chronifycompliance\course\timeline::KINDS, $kinds));
-        if (!in_array($status, \local_chronifycompliance\course\learners::STATUSES, true)) {
+        $all = $tab === self::TAB_TRAINING && in_array($status, [self::ALL_READY, self::ALL_PAST], true);
+        if (!$all && !in_array($status, \local_chronifycompliance\course\learners::STATUSES, true)) {
             $this->status = '';
         }
         if (!in_array($tab, self::visible_tabs(), true)) {
@@ -872,6 +880,8 @@ class course_view implements \core\output\named_templatable, \renderable {
             }
         }
         return [
+            'ready' => $months ? $this->export_ready() : null,
+            'past' => $this->export_past(),
             'numbers' => $numbers,
             'numbercount' => count($numbers),
             'rules' => $rule ? [['who' => $who, 'people' => $t['people'], 'completed' => $t['completed'],
@@ -890,6 +900,131 @@ class course_view implements \core\output\named_templatable, \renderable {
                     : get_string('coursereport:tr:nolapses', self::C, \local_chronifycompliance\course\training::MONTHS),
             ],
         ];
+    }
+
+    /**
+     * Training tab: people ready to take the course again, with Reset now for those chosen.
+     *
+     * @return array
+     */
+    private function export_ready(): array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $now = time();
+        $all = $this->status === self::ALL_READY;
+        $total = \local_chronifycompliance\recert\ready::count($id, $now);
+        $people = \local_chronifycompliance\recert\ready::people($id, $now, $all ? 0 : self::RECERT_ROWS);
+        $users = self::users(array_map(fn($r) => (int) $r->userid, $people));
+        $rows = [];
+        foreach ($people as $row) {
+            $userid = (int) $row->userid;
+            $days = (int) ceil(((int) $row->expires - $now) / DAYSECS);
+            $rows[] = [
+                'userid' => $userid,
+                'name' => $users[$userid] ?? get_string('unknownuser'),
+                'url' => (new moodle_url('/local/chronifycompliance/person.php', ['id' => $userid, 'tab' => 'training']))
+                    ->out(false),
+                'completed' => designed_report::short_date((int) $row->timecompleted),
+                'lapses' => designed_report::short_date((int) $row->expires),
+                'state' => $days <= 0 ? get_string('coursereport:tr:lapsed', self::C)
+                    : get_string($days === 1 ? 'coursereport:tr:lapsesin1' : 'coursereport:tr:lapsesin', self::C, $days),
+                'kind' => $days <= 0 ? 'red' : 'amber',
+                'checked' => false,
+            ];
+        }
+        $mode = \local_chronifycompliance\local\renewals::resets()[$id] ?? null;
+        $renewals = new moodle_url('/local/chronifycompliance/renewals.php', ['search' => $this->course->shortname]);
+        $canreset = has_capability('local/chronifycompliance:applyfix', \context_course::instance($id));
+        return [
+            'rows' => $rows,
+            'hasrows' => (bool) $rows,
+            'total' => $total,
+            'canreset' => $canreset && $rows,
+            'resetstate' => $mode ? get_string('coursereport:tr:reseton:' . $mode, self::C, $renewals->out())
+                : get_string('coursereport:tr:resetoff', self::C, $renewals->out()),
+            'chosen' => get_string('coursereport:tr:chosen', self::C, ['chosen' => 0, 'total' => $total]),
+            'chooseall' => $total > count($rows) || $total > 1 ? get_string('coursereport:tr:chooseall', self::C, $total) : '',
+            'showall' => !$all && $total > count($rows) ? self::url($id, self::TAB_TRAINING, ['f' => self::ALL_READY])->out(false)
+                : '',
+            'button' => get_string('coursereport:tr:resetnow', self::C, 0),
+            'actionurl' => self::url($id, self::TAB_TRAINING)->out(false),
+            'sesskey' => sesskey(),
+        ];
+    }
+
+    /**
+     * Training tab: past completions kept when a completion was reset.
+     *
+     * @return array
+     */
+    private function export_past(): array {
+        $id = (int) $this->course->id;
+        $all = $this->status === self::ALL_PAST;
+        $total = \local_chronifycompliance\recert\history::count_course($id);
+        $records = \local_chronifycompliance\recert\history::for_course($id, $all ? 0 : self::RECERT_ROWS);
+        $userids = [];
+        foreach ($records as $record) {
+            $userids[] = (int) $record->userid;
+            $userids[] = (int) $record->resetby;
+        }
+        $users = self::users($userids);
+        $rows = [];
+        foreach ($records as $record) {
+            $rows[] = [
+                'name' => $users[(int) $record->userid] ?? get_string('unknownuser'),
+                'url' => (new moodle_url('/local/chronifycompliance/person.php', ['id' => $record->userid, 'tab' => 'training']))
+                    ->out(false),
+            ] + self::past_cells($record, $users);
+        }
+        return [
+            'rows' => $rows,
+            'hasrows' => (bool) $rows,
+            'downloadurl' => (new moodle_url('/local/chronifycompliance/course.php', ['id' => $id, 'action' => 'recertcsv',
+                'sesskey' => sesskey()]))->out(false),
+            'foot' => $rows ? get_string('coursereport:tr:pastshown', self::C, ['shown' => count($rows), 'total' => $total]) : '',
+            'showall' => !$all && $total > count($rows) ? self::url($id, self::TAB_TRAINING, ['f' => self::ALL_PAST])->out(false)
+                : '',
+        ];
+    }
+
+    /**
+     * Completed, grade, certificate, reset and how of a past completion, as people read them.
+     *
+     * @param \stdClass $record A row of recert\history.
+     * @param array $users user id => full name
+     * @return array completed, grade, certificate, reset, how
+     */
+    public static function past_cells(\stdClass $record, array $users): array {
+        $by = (int) $record->resetby;
+        return [
+            'completed' => designed_report::short_date((int) $record->timecompleted),
+            'grade' => $record->grade === null ? '' : round((float) $record->grade * 100) . '%',
+            'certificate' => $record->certificate === null ? '' : format_string($record->certificate),
+            'reset' => designed_report::short_date((int) $record->timereset),
+            'how' => $record->how === \local_chronifycompliance\recert\history::DUE
+                ? get_string('coursereport:tr:how:due', self::C)
+                : ($by && isset($users[$by]) ? get_string('coursereport:tr:how:nowby', self::C, $users[$by])
+                    : get_string('coursereport:tr:how:now', self::C)),
+        ];
+    }
+
+    /**
+     * Full names of people.
+     *
+     * @param int[] $userids
+     * @return array user id => full name
+     */
+    public static function users(array $userids): array {
+        global $DB;
+        $userids = array_values(array_unique(array_filter($userids)));
+        $out = [];
+        $fields = implode(',', \core_user\fields::get_name_fields()) . ', id';
+        foreach (array_chunk($userids, 1000) as $chunk) {
+            foreach ($DB->get_records_list('user', 'id', $chunk, '', $fields) as $user) {
+                $out[(int) $user->id] = fullname($user);
+            }
+        }
+        return $out;
     }
 
     /**

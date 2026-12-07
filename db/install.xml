@@ -1698,5 +1698,30 @@
         <INDEX NAME="notiftime" UNIQUE="false" FIELDS="notification, timecreated"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_chronifycompliance_recert" COMMENT="Past completions kept when a course was opened again for renewal (Reset when due or Reset now), for audits.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timecompleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The completion that was reset."/>
+        <FIELD NAME="grade" TYPE="number" LENGTH="10" NOTNULL="false" SEQUENCE="false" DECIMALS="5" COMMENT="Final course grade as a fraction of the maximum, null when there was none."/>
+        <FIELD NAME="certificate" TYPE="char" LENGTH="1333" NOTNULL="false" SEQUENCE="false" COMMENT="Name of the certificate issued for that completion, if any."/>
+        <FIELD NAME="timereset" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="how" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="due: Reset when due, now: Reset now."/>
+        <FIELD NAME="resetby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who chose Reset now, 0 for the nightly task."/>
+        <FIELD NAME="fixlogid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="undone" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="fixlogid" TYPE="foreign" FIELDS="fixlogid" REFTABLE="local_chronifycompliance_fixlog" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseuser" UNIQUE="false" FIELDS="courseid, userid"/>
+        <INDEX NAME="usertime" UNIQUE="false" FIELDS="userid, timereset"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>
