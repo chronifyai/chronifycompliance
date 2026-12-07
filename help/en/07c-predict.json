@@ -1,0 +1,197 @@
+{
+ "id": "predict",
+ "title": "Risk, forecasts and content",
+ "number": 9,
+ "blocks": [
+  {
+   "p": "The plugin works out what is likely to happen to each learner and course, and what to do about it, every night from its own data. Every label shows the facts behind it in plain words, and a teacher can dismiss a label that does not fit. It uses no AI and sends nothing outside your site."
+  },
+  {
+   "h3": "At risk, with the reasons",
+   "id": "risk"
+  },
+  {
+   "figure": "courselearners",
+   "caption": "The Learners tab of a course report: risk with reasons, Finish by and the next step.",
+   "marks": [
+    [
+     40,
+     450
+    ],
+    [
+     292,
+     590
+    ],
+    [
+     800,
+     604
+    ],
+    [
+     40,
+     668
+    ]
+   ],
+   "legend": [
+    [
+     "Filters.",
+     "At risk, Watch and the other statuses, with how many each holds."
+    ],
+    [
+     "Risk.",
+     "At risk or Watch with the top two reasons. Press it to see why."
+    ],
+    [
+     "Finish by.",
+     "When the learner finishes at their own pace; red when that is after the due date."
+    ],
+    [
+     "Next step.",
+     "For the open learner: the next activity, how long it usually takes, and a reminder."
+    ]
+   ]
+  },
+  {
+   "p": "The risk score adds up seven parts: last access, pace, never started, missed deadlines, quiz trend, nothing done lately and no activity in the first week. Each has points and a threshold in the settings (Risk score). Under 40 is On track, 40 up to 70 Watch, 70 and over At risk. The same tag shows on the learner report, and Course progress and User access have a Why at risk and a Finish by column. The teacher block shows how many are at risk and the most common reason."
+  },
+  {
+   "h3": "Why, and Dismiss",
+   "id": "riskwhy"
+  },
+  {
+   "figure": "riskwhy",
+   "caption": "Why a learner is at risk: the reasons, how the score is made, and Dismiss.",
+   "marks": [
+    [
+     34,
+     82
+    ],
+    [
+     34,
+     305
+    ]
+   ],
+   "legend": [
+    [
+     "The label.",
+     "The band and the score, with where the band starts."
+    ],
+    [
+     "How the score is made.",
+     "Every part with what the plugin sees and its points."
+    ]
+   ]
+  },
+  {
+   "p": "Dismiss for this learner with an optional note when the label does not fit, for example someone on leave. The learner shows as On track until a new reason appears, and the dismissal is kept in the fix history, where it can be undone."
+  },
+  {
+   "h3": "Forecast against the last run",
+   "id": "lastrun"
+  },
+  {
+   "p": "The Forecast on a course report's Summary draws this run next to the same weeks of the last run: the previous term of the course's category when term dates are set, otherwise the same weeks a year ago. It says how far ahead or behind the last run was at this week and where it ended. The plugin keeps the daily counts for 400 days, so the comparison appears once a course has a term or a year of history. Early warning dashboards add the same week of the previous term."
+  },
+  {
+   "h3": "What to fix in the content",
+   "id": "content"
+  },
+  {
+   "figure": "coursecontent",
+   "caption": "The Content tab of a course report: what to fix in the content, worst first.",
+   "marks": [
+    [
+     40,
+     450
+    ],
+    [
+     40,
+     592
+    ],
+    [
+     96,
+     716
+    ],
+    [
+     760,
+     714
+    ],
+    [
+     840,
+     714
+    ]
+   ],
+   "legend": [
+    [
+     "Numbers.",
+     "Findings, learners affected, questions to review and dismissed findings."
+    ],
+    [
+     "Filters.",
+     "Will cause trouble, dead ends, questions, skipped and slow."
+    ],
+    [
+     "The finding.",
+     "What it is and why it matters."
+    ],
+    [
+     "The number.",
+     "Learners blocked, the share who leave or skip, how often a question is wrong, or how many times slower."
+    ],
+    [
+     "The fix.",
+     "Opens the fix: the guided fix, the change, the question, the settings or time per activity. Dismiss hides it until its numbers get worse."
+    ]
+   ]
+  },
+  {
+   "p": "Dead ends are activities learners cannot get past because their completion has a problem. Will cause trouble means more learners who reach an activity leave the course there than before: the last 14 days against the 28 days before, or the time after an edit against the time before it. Questions most get wrong or that do not separate strong from weak learners come from the quiz attempts. Skipped content is not needed for completion and most learners who reach it never open it. Slow activities take over 3 times as long as the activities around them; the Activities and Time tabs tag them too. The findings are worked out every night by the task Content findings per course."
+  },
+  {
+   "h3": "Renewal wave",
+   "id": "renewalwave"
+  },
+  {
+   "figure": "renewalwave",
+   "caption": "The renewal wave on the Overview: who comes due in the next 90 days.",
+   "marks": [
+    [
+     26,
+     61
+    ],
+    [
+     26,
+     118
+    ],
+    [
+     26,
+     328
+    ],
+    [
+     26,
+     497
+    ]
+   ],
+   "legend": [
+    [
+     "The busy month.",
+     "The month with most renewals and the course that brings most of them."
+    ],
+    [
+     "By month.",
+     "Due each month, split by whether Reset when due is on."
+    ],
+    [
+     "Courses.",
+     "The courses with most renewals, their busiest month and Reset when due."
+    ],
+    [
+     "Who acts.",
+     "How many reopen on their own and how many need someone to act."
+    ]
+   ]
+  },
+  {
+   "p": "The same wave is at the top of Certifications and renewals, and the Renewal periods page shows each course's next 90 days next to Reset when due, so you see the load before turning it on."
+  }
+ ]
+}

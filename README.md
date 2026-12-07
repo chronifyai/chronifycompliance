@@ -13,7 +13,7 @@ shows one health score for the site, reports on learning across the whole site, 
   Each mapping is prepared by Kanonik from the official text and reviewed by your organization for your site.
   See [docs/frameworks.md](docs/frameworks.md).
 - **34 reports** on completion, progress, assessment, engagement, time, training and the site, opened from a
-  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in ten tabs. Reports read the plugin's own
+  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in eleven tabs. Reports read the plugin's own
   tables, so they open in under a second on large sites.
 - **Ask:** one search box at the top of every page that answers questions from the plugin's own data, with no AI and
   nothing sent. A question builder (who, what, where, when, group by) for what is not typed, ready made dashboards for

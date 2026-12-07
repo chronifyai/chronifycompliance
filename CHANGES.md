@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.35.0 (2026-12-06): Risk with reasons, forecasts and content (Stage V, first half)
+
+- V1: risk score, version 2. Seven parts with points and thresholds in the settings (last access 30, pace 20, never
+  started 15, missed deadlines 15, quiz trend 10, quiet 5, week one 5); Course progress keeps the top three reasons, a
+  Finish by date at each learner's own pace and the next step. Why this label explains a label part by part, with
+  Dismiss and a note (new table `dismiss`, in the fix history with undo).
+- V2: risk with reasons, Finish by and the next step on the course report's Learners tab (with a Watch filter), the
+  learner report, Course progress and User access (Why at risk, Finish by) and the teacher block (At risk).
+- V3: the forecast against the same weeks of the last run (the previous term, or a year ago; `warnday` now keeps
+  completions for 400 days), the same week of the previous term on early warning dashboards, and the renewal wave
+  (next 90 days by month and course, split by Reset when due) on the Overview, Certifications and renewals and Renewal
+  periods.
+- V4: the course report's Content tab: dead ends, content that will cause trouble, questions most get wrong or that do
+  not separate, content most skip and slow activities, worst first, each with the fix and Dismiss (new table
+  `content`, nightly task Content findings per course). Skipped and Slow tags on the Activities tab, time per activity
+  on the Time tab.
+- V4r: Help section Risk, forecasts and content with four screenshots, Marketplace text, measurements.
+
 ## 1.34.0 (2026-12-06): Ask, dashboards, roles and the teacher block (Stage U)
 
 - U1 to U3: Ask. A pool of 199 questions, each matched to what people type (with Ask words an administrator can add

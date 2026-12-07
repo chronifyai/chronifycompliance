@@ -1,69 +1,286 @@
 {
  "id": "notifications",
- "number": 9,
+ "number": 10,
  "title": "Notifications",
  "subs": [
-  ["notifdashboard", "Notifications dashboard"],
-  ["notiflist", "Turning notifications on and off"],
-  ["notifedit", "Changing a notification"],
-  ["notiflog", "Sent log"],
-  ["notifcoverage", "Coverage"],
-  ["notifrules", "How notifications are sent"]
+  [
+   "notifdashboard",
+   "Notifications dashboard"
+  ],
+  [
+   "notiflist",
+   "Turning notifications on and off"
+  ],
+  [
+   "notifedit",
+   "Changing a notification"
+  ],
+  [
+   "notiflog",
+   "Sent log"
+  ],
+  [
+   "notifcoverage",
+   "Coverage"
+  ],
+  [
+   "notifrules",
+   "How notifications are sent"
+  ]
  ],
  "blocks": [
-  {"p": "Notifications tell administrators, teachers, learners, managers and your compliance contact about what needs their attention, through Moodle™ notifications on your own site. Nothing is sent outside the site. Everything is off until you turn it on, except the two critical alerts to administrators."},
-  {"h3": "Notifications dashboard", "id": "notifdashboard"},
-  {"p": "Notifications opens on its dashboard: what is on, what was sent, what stops some notifications from arriving, and what is coming up in the next 7 days."},
-  {"figure": "notifdash", "caption": "The Notifications dashboard.",
-   "marks": [[618, 60], [690, 180], [40, 245], [40, 415], [542, 415]],
+  {
+   "p": "Notifications tell administrators, teachers, learners, managers and your compliance contact about what needs their attention, through Moodle™ notifications on your own site. Nothing is sent outside the site. Everything is off until you turn it on, except the two critical alerts to administrators."
+  },
+  {
+   "h3": "Notifications dashboard",
+   "id": "notifdashboard"
+  },
+  {
+   "p": "Notifications opens on its dashboard: what is on, what was sent, what stops some notifications from arriving, and what is coming up in the next 7 days."
+  },
+  {
+   "figure": "notifdash",
+   "caption": "The Notifications dashboard.",
+   "marks": [
+    [
+     618,
+     60
+    ],
+    [
+     690,
+     180
+    ],
+    [
+     40,
+     245
+    ],
+    [
+     40,
+     415
+    ],
+    [
+     542,
+     415
+    ]
+   ],
    "legend": [
-    ["Tabs.", "Dashboard, Notifications, Sent log and Coverage."],
-    ["Pause all notifications.", "Stops every notification at once, critical alerts too, until you turn it off again."],
-    ["Figures.", "Notifications on, sent in 30 days, people who could not be reached, overdue learners who finished within 7 days of a reminder, and things that need a look."],
-    ["Needs a look.", "What stops some notifications from arriving: cron not running, a category with no one in the Manager role, an administrator without email for critical alerts."],
-    ["Did it help?", "What each notification is meant to change, when it was turned on and today. Shown once it has run for 4 weeks."]
-   ]},
-  {"p": "Below these, Coming up lists the daily, weekly and monthly notifications due in the next 7 days, with Preview and Skip this once. Worth turning on suggests notifications that are off but would have something to say today. A tile for each receiver and Sent per week show the last 13 weeks."},
-  {"h3": "Turning notifications on and off", "id": "notiflist"},
-  {"figure": "notiflist", "caption": "The Notifications tab: every notification by receiver.",
-   "marks": [[40, 145], [57, 290], [120, 290], [988, 292]],
+    [
+     "Tabs.",
+     "Dashboard, Notifications, Sent log and Coverage."
+    ],
+    [
+     "Pause all notifications.",
+     "Stops every notification at once, critical alerts too, until you turn it off again."
+    ],
+    [
+     "Figures.",
+     "Notifications on, sent in 30 days, people who could not be reached, overdue learners who finished within 7 days of a reminder, and things that need a look."
+    ],
+    [
+     "Needs a look.",
+     "What stops some notifications from arriving: cron not running, a category with no one in the Manager role, an administrator without email for critical alerts."
+    ],
+    [
+     "Did it help?",
+     "What each notification is meant to change, when it was turned on and today. Shown once it has run for 4 weeks."
+    ]
+   ]
+  },
+  {
+   "p": "Below these, Coming up lists the daily, weekly and monthly notifications due in the next 7 days, with Preview and Skip this once. Worth turning on suggests notifications that are off but would have something to say today. A tile for each receiver and Sent per week show the last 13 weeks."
+  },
+  {
+   "h3": "Turning notifications on and off",
+   "id": "notiflist"
+  },
+  {
+   "figure": "notiflist",
+   "caption": "The Notifications tab: every notification by receiver.",
+   "marks": [
+    [
+     40,
+     145
+    ],
+    [
+     57,
+     290
+    ],
+    [
+     120,
+     290
+    ],
+    [
+     988,
+     292
+    ]
+   ],
    "legend": [
-    ["Filters.", "All, the ones that are on, or one receiver."],
-    ["Switch.", "Turns the notification on or off right away."],
-    ["On by default.", "The two critical alerts to administrators start on."],
-    ["Edit.", "Opens the notification to change when it is sent, the limit, the courses and the text, and to preview it."]
-   ]},
-  {"p": "Notifications that reach learners directly can be turned on only by a site administrator. Each one shows who gets it, when it is sent, its limit and how many were sent in the last 30 days."},
-  {"h3": "Changing a notification", "id": "notifedit"},
-  {"figure": "notifedit", "caption": "Changing a notification, with a preview as a real person.",
-   "marks": [[32, 110], [32, 228], [32, 410], [32, 606]],
+    [
+     "Filters.",
+     "All, the ones that are on, or one receiver."
+    ],
+    [
+     "Switch.",
+     "Turns the notification on or off right away."
+    ],
+    [
+     "On by default.",
+     "The two critical alerts to administrators start on."
+    ],
+    [
+     "Edit.",
+     "Opens the notification to change when it is sent, the limit, the courses and the text, and to preview it."
+    ]
+   ]
+  },
+  {
+   "p": "Notifications that reach learners directly can be turned on only by a site administrator. Each one shows who gets it, when it is sent, its limit and how many were sent in the last 30 days."
+  },
+  {
+   "h3": "Changing a notification",
+   "id": "notifedit"
+  },
+  {
+   "figure": "notifedit",
+   "caption": "Changing a notification, with a preview as a real person.",
+   "marks": [
+    [
+     32,
+     110
+    ],
+    [
+     32,
+     228
+    ],
+    [
+     32,
+     410
+    ],
+    [
+     32,
+     606
+    ]
+   ],
    "legend": [
-    ["On.", "Turn it on or off. A note says when it reaches learners directly."],
-    ["When, time, limit and courses.", "The day and time in the site's time zone, how many times one person is told about the same problem, and which courses it covers."],
-    ["Weekends and finishing.", "Nothing is sent on Saturday or Sunday unless you allow it, except critical alerts. Learner reminders stop when the learner finishes."],
-    ["Preview.", "The message as the first person it would go to now sees it, and through which channel. Preview as another person shows it for someone else."]
-   ]},
-  {"p": "Edit the text to write your own message with placeholders such as first name and course. Send me a test sends the message, with your unsaved changes, to your own account."},
-  {"h3": "Sent log", "id": "notiflog"},
-  {"figure": "notiflog", "caption": "The Sent log: counts and dates only.",
-   "marks": [[40, 178], [915, 178], [40, 240], [40, 750]],
+    [
+     "On.",
+     "Turn it on or off. A note says when it reaches learners directly."
+    ],
+    [
+     "When, time, limit and courses.",
+     "The day and time in the site's time zone, how many times one person is told about the same problem, and which courses it covers."
+    ],
+    [
+     "Weekends and finishing.",
+     "Nothing is sent on Saturday or Sunday unless you allow it, except critical alerts. Learner reminders stop when the learner finishes."
+    ],
+    [
+     "Preview.",
+     "The message as the first person it would go to now sees it, and through which channel. Preview as another person shows it for someone else."
+    ]
+   ]
+  },
+  {
+   "p": "Edit the text to write your own message with placeholders such as first name and course. Send me a test sends the message, with your unsaved changes, to your own account."
+  },
+  {
+   "h3": "Sent log",
+   "id": "notiflog"
+  },
+  {
+   "figure": "notiflog",
+   "caption": "The Sent log: counts and dates only.",
+   "marks": [
+    [
+     40,
+     178
+    ],
+    [
+     915,
+     178
+    ],
+    [
+     40,
+     240
+    ],
+    [
+     40,
+     750
+    ]
+   ],
    "legend": [
-    ["Period.", "7 days, 30 days, 90 days or 1 year."],
-    ["Export CSV.", "The whole period as a spreadsheet."],
-    ["Each run.", "When it ran, the notification, the receivers, how many were sent and skipped, through web, email and the app, and why some were skipped."],
-    ["What is kept.", "Counts and dates only, for 12 months. The text and names are not stored."]
-   ]},
-  {"h3": "Coverage", "id": "notifcoverage"},
-  {"figure": "notifcoverage", "caption": "Coverage: who your notifications can actually reach.",
-   "marks": [[60, 195], [60, 275], [60, 345], [40, 640]],
+    [
+     "Period.",
+     "7 days, 30 days, 90 days or 1 year."
+    ],
+    [
+     "Export CSV.",
+     "The whole period as a spreadsheet."
+    ],
+    [
+     "Each run.",
+     "When it ran, the notification, the receivers, how many were sent and skipped, through web, email and the app, and why some were skipped."
+    ],
+    [
+     "What is kept.",
+     "Counts and dates only, for 12 months. The text and names are not stored."
+    ]
+   ]
+  },
+  {
+   "h3": "Coverage",
+   "id": "notifcoverage"
+  },
+  {
+   "figure": "notifcoverage",
+   "caption": "Coverage: who your notifications can actually reach.",
+   "marks": [
+    [
+     60,
+     195
+    ],
+    [
+     60,
+     275
+    ],
+    [
+     60,
+     345
+    ],
+    [
+     40,
+     640
+    ]
+   ],
    "legend": [
-    ["Administrators.", "How many can get critical alerts, and who gets them on the web only."],
-    ["Learners.", "Learners on required training who can get reminders. See who lists those who turned the notification off or are suspended."],
-    ["Managers.", "Categories with someone in the Manager role. A manager on a category covers its courses and subcategories; a manager at system level covers every category."],
-    ["Managers by category.", "Each top category with its managers and learners."]
-   ]},
-  {"p": "Compliance notifications (data requests waiting, a framework control changed, the quarterly review) go to the compliance contact you choose here. With nobody chosen they go to the site's privacy officers, or to the site administrators when there are none."},
-  {"h3": "How notifications are sent", "id": "notifrules"},
-  {"p": "Each person is told once about each problem, again only when it gets worse, up to the limit you set, and at most 5 notifications a day from the plugin apart from critical alerts. When the reason is gone (the course is finished, the work is graded, the problem is fixed) the notification stops. Each person chooses web, email or the Moodle™ app in their own notification preferences, and people who turned a notification off are counted as skipped on the Sent log. Prepared messages from the course report stay available for anything you want to send yourself."}
+    [
+     "Administrators.",
+     "How many can get critical alerts, and who gets them on the web only."
+    ],
+    [
+     "Learners.",
+     "Learners on required training who can get reminders. See who lists those who turned the notification off or are suspended."
+    ],
+    [
+     "Managers.",
+     "Categories with someone in the Manager role. A manager on a category covers its courses and subcategories; a manager at system level covers every category."
+    ],
+    [
+     "Managers by category.",
+     "Each top category with its managers and learners."
+    ]
+   ]
+  },
+  {
+   "p": "Compliance notifications (data requests waiting, a framework control changed, the quarterly review) go to the compliance contact you choose here. With nobody chosen they go to the site's privacy officers, or to the site administrators when there are none."
+  },
+  {
+   "h3": "How notifications are sent",
+   "id": "notifrules"
+  },
+  {
+   "p": "Each person is told once about each problem, again only when it gets worse, up to the limit you set, and at most 5 notifications a day from the plugin apart from critical alerts. When the reason is gone (the course is finished, the work is graded, the problem is fixed) the notification stops. Each person chooses web, email or the Moodle™ app in their own notification preferences, and people who turned a notification off are counted as skipped on the Sent log. Prepared messages from the course report stay available for anything you want to send yourself."
+  }
  ]
 }
