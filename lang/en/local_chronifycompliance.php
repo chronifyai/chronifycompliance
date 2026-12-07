@@ -2929,6 +2929,7 @@ $string['messageprovider:nteamsummary'] = 'Chronify.Compliance: team summary';
 $string['messageprovider:nunansweredforum'] = 'Chronify.Compliance: unanswered forum questions';
 $string['messageprovider:nweeklydigest'] = 'Chronify.Compliance: weekly course digest';
 $string['messageprovider:nwelcomeback'] = 'Chronify.Compliance: welcome back to your course';
+$string['messageprovider:nyourweek'] = 'Chronify.Compliance: your week in your courses';
 $string['messageprovider:sequence'] = 'A step of a nudge sequence (Not started, Stuck, Due soon)';
 $string['nav:completion'] = 'Completion';
 $string['nav:critical'] = '{$a} critical';
@@ -3396,6 +3397,7 @@ $string['notify:ph:control'] = 'control';
 $string['notify:ph:count'] = 'number of courses';
 $string['notify:ph:course'] = 'course';
 $string['notify:ph:coursecount'] = 'number of courses';
+$string['notify:ph:courses'] = 'the courses, each with its next step';
 $string['notify:ph:critical'] = 'open critical problems';
 $string['notify:ph:dataset'] = 'dataset';
 $string['notify:ph:days'] = 'days';
@@ -3653,6 +3655,30 @@ $string['notify:when:weekly'] = '{$a->day} {$a->hour}';
 $string['notify:who:compliance'] = 'Compliance contact';
 $string['notify:who:managers'] = 'Manager role, by category';
 $string['notify:who:teachers'] = 'Teachers of the course';
+$string['notify:yourweek:courses'] = 'Every course, or the courses chosen here';
+$string['notify:yourweek:due'] = 'Due {$a->due}.';
+$string['notify:yourweek:examplecourses'] = '- Fire safety refresher, 60% done. Next: Module 3 lesson, about 25 minutes. Due 15 Dec.
+- Food hygiene level 2, 20% done. Next: Unit 2 video, about 8 minutes.';
+$string['notify:yourweek:limit'] = 'Weekly';
+$string['notify:yourweek:line'] = '{$a->course}, {$a->progress}% done.';
+$string['notify:yourweek:more'] = 'And {$a} more courses.';
+$string['notify:yourweek:name'] = 'Your week';
+$string['notify:yourweek:next'] = 'Next: {$a->next}.';
+$string['notify:yourweek:nextmins'] = 'Next: {$a->next}, about {$a->minutes} minutes.';
+$string['notify:yourweek:subject'] = 'Your week: {$a->count} courses in progress';
+$string['notify:yourweek:text'] = 'Hi {$a->firstname},
+
+Here is where you are this week:
+
+{$a->courses}
+
+Pick up where you left off: {$a->link}
+
+{$a->site}';
+$string['notify:yourweek:when'] = 'Monday {$a->hour}';
+$string['notify:yourweek:who'] = 'Learners with courses in progress';
+$string['notify:yourweek:whodetail'] = 'Learners active in a course in the last 30 days or with it due within 30 days. Each gets up to three courses, soonest due first, with the next step. Teachers of a course are left out.';
+$string['notify:yourweek:worth'] = 'learners have courses in progress this week';
 $string['overview:completion:critical'] = 'Courses with critical problems';
 $string['overview:completion:done'] = 'Completions, last 30 days';
 $string['overview:completion:note'] = 'Completion score {$a}, with course content.';
