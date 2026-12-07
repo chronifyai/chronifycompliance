@@ -167,8 +167,6 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 'scan' => $active !== null ? ['cancancel' => $data['cancancel'], 'scanurl' => $data['scanurl'],
                     'sesskey' => $data['sesskey']] : null,
             ]);
-            $data['overview']['askchips'] = self::ask_chips();
-            $data['overview']['hasaskchips'] = (bool) $data['overview']['askchips'];
             $data['week'] = section_dashboard::export_week();
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
@@ -513,28 +511,4 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
         $panel['chart'] = $trend;
         return $panel;
     }
-
-    /**
-     * Three questions to try on the Overview, each opening its answer.
-     *
-     * @return array
-     */
-    public static function ask_chips(): array {
-        if (!\local_chronifycompliance\local\scope::for_user()->any()) {
-            return [];
-        }
-        $chips = [];
-        foreach (self::ASK_CHIPS as $id) {
-            $text = preg_replace('/\s*\{[a-z]+\}/', '', \local_chronifycompliance\ask\pool::text($id));
-            $text = preg_replace('/\s+(in|to|of|for|with)\?$/', '?', $text);
-            $chips[] = ['text' => $text, 'url' => (new \moodle_url(
-                '/local/chronifycompliance/ask.php',
-                ['q' => $text, 'id' => $id]
-            ))->out(false)];
-        }
-        return $chips;
-    }
-
-    /** @var string[] Questions to try on the Overview. */
-    public const ASK_CHIPS = ['peopleoverdue', 'coursesneedlookweek', 'readyupgradeversion'];
 }

@@ -4787,69 +4787,17 @@ a.lcd-tile:focus {
     color: var(--lcc-ink);
     text-decoration: underline;
 }
-/* Overview: act first, then three rows of three panels (OverviewGrid board). */
-.lcc-ov {
-    max-width: 1244px;
-    margin: 0 auto;
-    padding: 28px 32px 40px;
+/* Overview: act first, then three rows of three panels (OverviewGrid board), full width like every page. */
+.lcc-ov-body {
+    padding: 28px 36px 40px;
     display: flex;
     flex-direction: column;
     gap: 22px;
 }
-.lcc-ov > .lcc-head {
-    background: none;
-    border: 0;
-    padding: 0;
-    align-items: flex-end;
-    gap: 16px 24px;
-}
-.lcc-ov > .lcc-head .lcc-head-text {
-    flex: 1 1 560px;
-}
-.lcc-ov .lcc-kicker {
+.lcc-ov-body .lcc-kicker {
     font-size: 11px;
-    color: var(--lcc-faint);
     letter-spacing: .04em;
     margin-bottom: 0;
-}
-.lcc-ov .lcc-h1 {
-    margin: 6px 0 0;
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -.03em;
-    line-height: 1.1;
-}
-.lcc-ov .lcc-head-note {
-    margin: 8px 0 0;
-    font-size: 14px;
-    color: var(--lcc-ink-2);
-}
-.lcc-ov-try {
-    flex: 0 1 460px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.lcc-ov-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-.lcc-app .lcc-ov-chips a {
-    font-size: 12px;
-    border: 1px solid var(--lcc-line);
-    background: var(--lcc-surface);
-    color: var(--lcc-ink);
-    padding: 3px 8px;
-    text-decoration: none;
-}
-.lcc-app .lcc-ov-chips a:hover {
-    border-color: var(--lcc-ink);
-}
-.lcc-ov > .lcc-scoreband {
-    background: var(--lcc-surface);
-    border: 1px solid var(--lcc-line);
-    padding: 22px 26px 18px;
 }
 .lcc-ov-act {
     display: flex;
@@ -4998,9 +4946,6 @@ a.lcd-tile:focus {
     font-weight: 400;
     color: var(--lcc-ink);
 }
-.lcc-ov .lcc-scoreband .local-chronifycompliance-dataage {
-    margin-bottom: 0 !important;
-}
 .lcc-ovpanel-scan .progress {
     height: 4px !important;
     border-radius: 0;
@@ -5032,7 +4977,7 @@ a.lcd-tile:focus {
 }
 
 @media (max-width: 699.98px) {
-    .lcc-ov {
+    .lcc-ov-body {
         padding: 20px 16px 32px;
     }
     .lcc-ovpanels {

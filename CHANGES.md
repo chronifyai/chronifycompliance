@@ -7,8 +7,8 @@
   Compliance, Upgrade readiness, Plugins) and This plugin (Notifications, Data processing, Health score). Every panel
   has the same shape, so the rows line up; a part with nothing to report keeps its place and says so.
 - The heading reads Your Learning Environment at a glance. The scan in progress shows inside the Data processing
-  panel, the 12 week chart inside the Health score panel. The large Ask box gives way to three questions to try, next
-  to the Ask box at the top of every page. The page keeps to a comfortable width on wide screens.
+  panel, the 12 week chart inside the Health score panel. The large Ask box on the Overview is gone: the Ask box at
+  the top of every page stays. The page stays full width, like every other page.
 - Built from the OverviewGrid board (`dev/design-check.py`), with the Help page and its screenshots updated.
 
 ## 1.36.1 (2026-12-07): Fixes

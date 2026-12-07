@@ -385,22 +385,7 @@
      }
     ]
    }
-  ],
-  "askchips": [
-   {
-    "text": "How many people are overdue?",
-    "url": "#"
-   },
-   {
-    "text": "Which courses need a look this week?",
-    "url": "#"
-   },
-   {
-    "text": "Are we ready to upgrade?",
-    "url": "#"
-   }
-  ],
-  "hasaskchips": true
+  ]
  },
  "week": {
   "rows": [

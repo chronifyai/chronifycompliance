@@ -107,12 +107,6 @@
                     <h1 class="lcc-h1">{{headline}}</h1>
                     <p class="lcc-head-note">{{note}}</p>
                 </div>
-                {{#hasaskchips}}
-                    <div class="lcc-ov-try">
-                        <span class="lcc-kicker mb-0">{{#str}}overview:try, local_chronifycompliance{{/str}}</span>
-                        <div class="lcc-ov-chips">{{#askchips}}<a href="{{url}}">{{text}}</a>{{/askchips}}</div>
-                    </div>
-                {{/hasaskchips}}
             </header>
         {{/overview}}
         {{#score}}
@@ -149,20 +143,22 @@
         {{/score}}
 
         {{#overview}}
-            <div class="lcc-ov-act">
-                <section class="lcc-queue lcc-ov-card" data-region="top-actions">
-                    {{> local_chronifycompliance/dashboard_actions }}
-                </section>
-                {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
-            </div>
-            {{#groups}}
-                <div class="lcc-ovgroup" data-group="{{key}}">
-                    <div class="lcc-ovgroup-head"><h2>{{title}}</h2><span>{{note}}</span></div>
-                    <div class="lcc-ovpanels" data-region="overview-panels">
-                        {{#panels}}{{> local_chronifycompliance/overview_panel }}{{/panels}}
-                    </div>
+            <div class="lcc-ov-body">
+                <div class="lcc-ov-act">
+                    <section class="lcc-queue lcc-ov-card" data-region="top-actions">
+                        {{> local_chronifycompliance/dashboard_actions }}
+                    </section>
+                    {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
                 </div>
-            {{/groups}}
+                {{#groups}}
+                    <div class="lcc-ovgroup" data-group="{{key}}">
+                        <div class="lcc-ovgroup-head"><h2>{{title}}</h2><span>{{note}}</span></div>
+                        <div class="lcc-ovpanels" data-region="overview-panels">
+                            {{#panels}}{{> local_chronifycompliance/overview_panel }}{{/panels}}
+                        </div>
+                    </div>
+                {{/groups}}
+            </div>
         {{/overview}}
         {{^overview}}
         <div class="lcc-strip lcc-packs">

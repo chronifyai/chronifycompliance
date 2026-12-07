@@ -103,7 +103,6 @@ final class main_dashboard_test extends \advanced_testcase {
         $this->assertSame(get_string('overview:wave:title:none', 'local_chronifycompliance'), $panels['wave']['title']);
         $this->assertSame(get_string('overview:health:title:wait', 'local_chronifycompliance'), $panels['health']['title']);
         $this->assertSame('', $panels['health']['url']);
-        $this->assertCount(3, $data['overview']['askchips']);
         $critical = \local_chronifycompliance\local\dashboard_data::get_summary()['critical'];
         $this->assertSame(
             get_string('completion:headline:critical', 'local_chronifycompliance', $critical),

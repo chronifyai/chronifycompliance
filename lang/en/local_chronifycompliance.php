@@ -3728,7 +3728,6 @@ $string['overview:security:score'] = 'Security and site score';
 $string['overview:security:title'] = '{$a} critical security problems';
 $string['overview:security:title:none'] = 'No critical security problems';
 $string['overview:security:title:one'] = '1 critical security problem';
-$string['overview:try'] = 'Try asking';
 $string['overview:upgrade:title'] = '{$a->steps} steps before Moodle™ {$a->version}';
 $string['overview:upgrade:title:newest'] = 'Your site runs the newest Moodle™ release';
 $string['overview:upgrade:title:one'] = '1 step before Moodle™ {$a->version}';
