@@ -45,6 +45,8 @@ abstract class base_report {
     public const TAG_ENGAGEMENT = 'engagement';
     /** @var string Tile tag: required training and overdue renewals. */
     public const TAG_COMPLIANCE = 'compliance';
+    /** @var string Tag: course design. */
+    public const TAG_DESIGN = 'design';
 
     /** @var string Column type: whole number. */
     public const INT = 'int';

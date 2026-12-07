@@ -228,7 +228,7 @@ class report_view implements \core\output\named_templatable, \renderable {
             'numbercount' => count($numbers),
             'cardrows' => $rows,
             'leadpanel' => $lead ? $output->render_from_template($lead[0], $lead[1]) : null,
-            'designedtable' => designed_table::export(
+            'designedtable' => !$report->has_table() ? null : designed_table::export(
                 $report,
                 $f,
                 $url,

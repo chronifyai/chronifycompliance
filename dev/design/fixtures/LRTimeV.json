@@ -803,6 +803,550 @@
       ]
      }
     }
+   },
+   "usual": {
+    "rows": [
+     {
+      "day": "MON",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "TUE",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 2
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "WED",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 2
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "THU",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 3
+       },
+       {
+        "level": 2
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "FRI",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "SAT",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     },
+     {
+      "day": "SUN",
+      "cells": [
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 1
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       },
+       {
+        "level": 0
+       }
+      ]
+     }
+    ],
+    "text": "Most active Tuesday to Thursday, 7 PM to 9 PM. Prepared messages set to their usual time reach Maria at 7:00 PM."
    }
   }
  }

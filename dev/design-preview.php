@@ -90,13 +90,13 @@ foreach ($fx['cardrows'] as $row) {
     $rows[] = ['ratio' => $row['ratio'], 'two' => count($row['cards']) > 1, 'cards' => array_map($cards, $row['cards'])];
 }
 $head = [];
-foreach ($fx['table']['cols'] as $i => $col) {
+foreach ($fx['table']['cols'] ?? [] as $i => $col) {
     $sorted = $i === $fx['table']['sortcol'];
     $head[] = ['title' => trim($col), 'right' => str_ends_with($col, ' '), 'sortable' => true, 'sorted' => $sorted,
         'ariasort' => $sorted ? 'descending' : null, 'arrow' => $sorted ? "\u{25BC}" : "\u{2195}", 'url' => '#'];
 }
 $tablerows = [];
-foreach ($fx['table']['rows'] as $row) {
+foreach ($fx['table']['rows'] ?? [] as $row) {
     $cells = [];
     foreach ($row as $i => $cell) {
         $tone = null;
@@ -124,8 +124,8 @@ $context = [
     'leadpanel' => isset($fx['wave']) ? $OUTPUT->render_from_template(
         'local_chronifycompliance/renewal_wave',
         $fx['wave'] + ['panel' => false]
-    ) : null,
-    'designedtable' => ['head' => $head, 'rows' => $tablerows, 'hasrows' => true,
+    ) : (isset($fx['lead']) ? $OUTPUT->render_from_template($fx['lead']['template'], $fx['lead']['context']) : null),
+    'designedtable' => !isset($fx['table']) ? null : ['head' => $head, 'rows' => $tablerows, 'hasrows' => true,
         'showing' => 'Showing 1 to ' . count($tablerows) . ' of 186',
         'pages' => [['label' => 1, 'active' => true, 'url' => '#'], ['label' => 2, 'active' => false, 'url' => '#'],
             ['label' => 3, 'active' => false, 'url' => '#']], 'prev' => null, 'next' => '#'],

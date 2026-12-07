@@ -12,7 +12,7 @@ shows one health score for the site, reports on learning across the whole site, 
 - **Frameworks:** NIST CSF 2.0, GDPR and FERPA controls mapped to the checks, with an evidence export (PDF and CSV).
   Each mapping is prepared by Kanonik from the official text and reviewed by your organization for your site.
   See [docs/frameworks.md](docs/frameworks.md).
-- **34 reports** on completion, progress, assessment, engagement, time, training and the site, opened from a
+- **35 reports** on completion, progress, assessment, engagement, time, training and the site, opened from a
   catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in eleven tabs. Reports read the plugin's own
   tables, so they open in under a second on large sites.
 - **Ask:** one search box at the top of every page that answers questions from the plugin's own data, with no AI and
@@ -65,7 +65,7 @@ without the Site administration tabs.
 | SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |
 | Security and Compliance | A dashboard, security findings by group with guided fixes, and the Frameworks view |
 | Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
-| Reports | A catalog of tiles (recently opened, pinned, needs a look), 34 reports with filters and CSV, Excel or PDF export, and Find a learner |
+| Reports | A catalog of tiles (recently opened, pinned, needs a look), 35 reports with filters and CSV, Excel or PDF export, and Find a learner |
 | Required training and Renewal periods | Which courses each group of people must take, and how often they renew |
 | Notifications | A dashboard (needs a look, did it help, coming up, worth turning on), every notification by receiver with on and off, the edit panel with a preview as a real person and Send me a test, the sent log and coverage |
 | Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
@@ -92,7 +92,7 @@ Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 ## Data layer
 
 Pages, reports and checks never read the large Moodle tables (logs, SCORM tracking, files) while a page loads.
-36 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
+37 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
 
 | Dataset | Source | Fills |
 | --- | --- | --- |

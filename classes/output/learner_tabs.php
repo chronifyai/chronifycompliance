@@ -491,6 +491,7 @@ class learner_tabs {
         }
         $visits = time_data::visits($userid);
         return [
+            'usual' => \local_chronifycompliance\local\activehours::export($userid, $this->person->user->firstname, $now),
             'note' => $start ? get_string('learnerreport:time:note', self::C, time_data::day_date($start))
                 : get_string('learner:time:noteestimate', self::C),
             'numbers' => $numbers,

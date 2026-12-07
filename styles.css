@@ -10239,3 +10239,196 @@ textarea.lcc-nt-box {
 .lcc-ct-actions a.lcc-dbtn-ink:hover {
     color: #fff;
 }
+
+/* Usually active on the learner report's Time tab (step V5, LRTimeV board). */
+.lcc-ah-grid {
+    display: grid;
+    grid-template-columns: 40px repeat(24, minmax(0, 1fr));
+    gap: 3px;
+    align-items: center;
+}
+
+.lcc-ah-hour {
+    font-size: 9px;
+    color: #5f646c;
+    text-align: center;
+}
+
+.lcc-ah-day {
+    font-size: 10px;
+    color: #4a4f57;
+}
+
+.lcc-ah-cell {
+    display: block;
+    height: 16px;
+}
+
+.lcc-ah-cell[data-level="0"],
+.lcc-ah-legend i[data-level="0"] {
+    background: #f0f2f4;
+}
+
+.lcc-ah-cell[data-level="1"],
+.lcc-ah-legend i[data-level="1"] {
+    background: #d9eba6;
+}
+
+.lcc-ah-cell[data-level="2"],
+.lcc-ah-legend i[data-level="2"] {
+    background: #a9cf3c;
+}
+
+.lcc-ah-cell[data-level="3"],
+.lcc-ah-legend i[data-level="3"] {
+    background: #5f7f00;
+}
+
+.lcc-ah-legend {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    color: #3a3f47;
+}
+
+.lcc-ah-legend i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+}
+
+.lcc-ah-text {
+    font-size: 14px;
+    color: #3a3f47;
+}
+
+/* Prepared messages: when to send (step V5, CRMessageV board). */
+.lcc-cr-msgwhen {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lcc-cr-msgwhen legend {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+.lcc-cr-msgwhen label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 32px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.lcc-cr-msgwhen input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--lcc-ink);
+}
+
+.lcc-cr-msgform .lcc-cr-sendnow,
+.lcc-cr-msgform:has(input[name="when"][value="now"]:checked) .lcc-cr-sendusual {
+    display: none;
+}
+
+.lcc-cr-msgform:has(input[name="when"][value="now"]:checked) .lcc-cr-sendnow {
+    display: inline;
+}
+.lcc-lr-tlcancel {
+    margin: 4px 0 0;
+}
+
+/* What works (step V5, RepWhatWorks board). */
+.lcc-ww-table {
+    min-width: 900px;
+}
+
+.lcc-ww-courses {
+    min-width: 760px;
+}
+
+.lcc-ww-table td b {
+    font-weight: 600;
+}
+
+.lcc-ww-diff {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: center;
+}
+
+.lcc-ww-track {
+    display: block;
+    height: 12px;
+    background: #f0f2f4;
+}
+
+.lcc-ww-track i {
+    display: block;
+    height: 12px;
+}
+
+.lcc-ww-track i.is-up {
+    background: #8db600;
+}
+
+.lcc-ww-track i.is-down {
+    background: var(--lcc-crit);
+}
+
+.lcc-ww-diff b {
+    font-size: 13px;
+    text-align: right;
+}
+
+.lcc-wave-table a.lcc-ww-link {
+    font-weight: 600;
+}
+
+.lcc-ww-hidden {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #4a4f57;
+    border-top: 1px solid #e3e5e9;
+}
+
+.lcc-ww-cat {
+    font-size: 12px;
+    color: #4a4f57;
+    margin-top: 2px;
+}
+
+.lcc-ww-note {
+    margin: 0;
+    font-size: 13px;
+    color: #4a4f57;
+    line-height: 1.5;
+}
+
+.lcc-cr-sev[data-severity="idea"] {
+    color: #4a4f57;
+}
+
+.lcc-ww-table .lcc-dmono {
+    font-size: 14px;
+}
+
+.lcc-ww-table a,
+.lcc-ww-courses a {
+    color: var(--lcc-ink);
+    text-decoration: underline;
+}
+
+.lcc-ww-courses td:first-child a {
+    font-weight: 600;
+}

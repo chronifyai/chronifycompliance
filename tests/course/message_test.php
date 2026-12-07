@@ -87,7 +87,7 @@ final class message_test extends \advanced_testcase {
         $sink = $this->redirectMessages();
         $events = $this->redirectEvents();
         $result = message::send($course, $sender, message::OVERDUE, $text, true);
-        $this->assertSame(['queued' => false, 'count' => 3], $result);
+        $this->assertSame(['queued' => false, 'count' => 3, 'now' => 3, 'later' => 0, 'by' => 0], $result);
         $messages = $sink->get_messages();
         $this->assertCount(4, $messages);
         $tomanager = array_values(array_filter($messages, fn($m) => (int) $m->useridto === (int) $manager->id));
@@ -111,7 +111,8 @@ final class message_test extends \advanced_testcase {
         $this->setAdminUser();
         $sink = $this->redirectMessages();
         $result = message::send($course, get_admin(), message::OVERDUE, 'Hi {firstname}', false);
-        $this->assertSame(['queued' => true, 'count' => message::SEND_NOW + 1], $result);
+        $this->assertSame(['queued' => true, 'count' => message::SEND_NOW + 1, 'now' => message::SEND_NOW + 1, 'later' => 0,
+            'by' => 0], $result);
         $this->assertCount(0, $sink->get_messages());
         $this->expectOutputRegex("/prepared message sent to 51 people/");
         $this->runAdhocTasks(\local_chronifycompliance\task\send_course_message::class);

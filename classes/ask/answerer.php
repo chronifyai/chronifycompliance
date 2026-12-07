@@ -954,6 +954,13 @@ class answerer {
                 return;
             }
         }
+        if ($a->q['id'] === 'whatworks') {
+            $works = new \local_chronifycompliance\report\reports\whatworks();
+            $a->sentence = (string) $works->get_headline(\local_chronifycompliance\report\filters::from_array([])) . '. '
+                . get_string('ask:answer:whatworks', self::C);
+            self::page_link($a, $a->q['reads']);
+            return;
+        }
         if ($a->q['id'] === 'renewalwave') {
             $wave = \local_chronifycompliance\recert\wave::export(
                 \local_chronifycompliance\recert\wave::for_user(time())
@@ -966,7 +973,7 @@ class answerer {
         if (
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
                 'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
-                'comparelastrun', 'fixcoursecontent', 'contentskippedslow'], true)
+                'comparelastrun', 'fixcoursecontent', 'contentskippedslow', 'usuallyactive', 'sendatusualtime'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

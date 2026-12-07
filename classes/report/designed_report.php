@@ -94,6 +94,15 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * Whether the page shows the standard table under the cards (downloads always use it).
+     *
+     * @return bool
+     */
+    public function has_table(): bool {
+        return true;
+    }
+
+    /**
      * A panel of its own above the cards, when the report has one.
      *
      * @param filters $filters

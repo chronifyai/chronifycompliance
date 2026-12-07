@@ -49,13 +49,19 @@
     "label": "Learners",
     "url": "#",
     "active": false,
-    "count": 9
+    "count": 21
    },
    {
     "label": "Activities",
     "url": "#",
     "active": false,
     "count": null
+   },
+   {
+    "label": "Content",
+    "url": "#",
+    "active": false,
+    "count": 4
    },
    {
     "label": "Assessment",
@@ -185,6 +191,26 @@
      "url": "#",
      "action": "Review the question",
      "primary": false
+    },
+    {
+     "n": 5,
+     "severity": "warning",
+     "severitylabel": "Warning",
+     "text": "21 learners are at risk of not finishing",
+     "why": "Most common reasons: not back for a while (12), behind the expected pace (8), missed a deadline (6).",
+     "url": "#",
+     "action": "See who",
+     "primary": false
+    },
+    {
+     "n": 6,
+     "severity": "idea",
+     "severitylabel": "Idea",
+     "text": "Courses with a quiz in the first week finish 18 points higher",
+     "why": "This course does not have it. A difference across 214 courses, not a promise.",
+     "url": "#",
+     "action": "See What works",
+     "primary": false
     }
    ],
    "forecast": {
@@ -247,10 +273,15 @@
        {
         "label": "TODAY"
        }
-      ]
+      ],
+      "dashedpoints": "0.0,124.0 125.0,104.0 250.0,86.0 375.0,70.0 500.0,56.0 625.0,45.0 750.0,36.0 875.0,28.0 1000.0,22.0",
+      "dashedlegend": {
+       "this": "This run",
+       "other": "Same weeks of last year's run"
+      }
      }
     },
-    "note": "At this pace, 81% complete by 31 Jan. Your target is 95%: about 30 more learners need to finish."
+    "note": "At this pace, 81% complete by 31 Jan. Your target is 95%: about 30 more learners need to finish. Last year's run was 3 points ahead at this week and ended at 79%."
    },
    "compare": {
     "title": "Compared with similar courses",
