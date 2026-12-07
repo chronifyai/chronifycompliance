@@ -60,6 +60,28 @@ if (!empty($SESSION->local_chronifycompliance_lastfix)) {
     );
 }
 
+// Plugins: every add-on plugin with its risk, or its CSV.
+if (optional_param('tab', '', PARAM_ALPHA) === 'plugins') {
+    if (optional_param('download', '', PARAM_ALPHA) === 'csv') {
+        require_once($CFG->libdir . '/csvlib.class.php');
+        $writer = new csv_export_writer();
+        $writer->set_filename('plugins-' . date('Y-m-d'));
+        foreach (\local_chronifycompliance\output\plugins_view::csv() as $line) {
+            $writer->add_data($line);
+        }
+        $writer->download_file();
+        die();
+    }
+    $pluginfilter = optional_param('filter', '', PARAM_ALPHA);
+    $PAGE->set_url(\local_chronifycompliance\output\plugins_view::url(array_filter(['filter' => $pluginfilter])));
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('security', true, 'plugins', 'plugins');
+    echo $OUTPUT->render(new \local_chronifycompliance\output\plugins_view($pluginfilter));
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
+}
+
 // The section opens on its dashboard; a filter or a group opens the checks.
 $checks = optional_param('tab', '', PARAM_ALPHA) === 'checks' || $filter !== '' || $group !== '';
 if (!$checks) {

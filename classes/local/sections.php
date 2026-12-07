@@ -76,6 +76,7 @@ class sections {
             return [
                 'dashboard' => new moodle_url($base . 'security.php'),
                 'checks' => new moodle_url($base . 'security.php', ['tab' => 'checks']),
+                'plugins' => new moodle_url($base . 'security.php', ['tab' => 'plugins']),
                 'frameworks' => new moodle_url($base . 'frameworks.php'),
             ];
         }
