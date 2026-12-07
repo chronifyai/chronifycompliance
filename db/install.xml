@@ -1761,8 +1761,8 @@
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who saved it; only they see it."/>
         <FIELD NAME="name" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="items" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Questions with their details, JSON: list of q (question id) and d (blank =&gt; value)."/>
-        <FIELD NAME="source" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Ready made dashboard it was copied from, or empty."/>
-        <FIELD NAME="schedule" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="When it is sent (step U8), empty for never."/>
+        <FIELD NAME="source" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="Ready made dashboard it was copied from, or empty."/>
+        <FIELD NAME="schedule" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="When it is sent (step U8), empty for never."/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
