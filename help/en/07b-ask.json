@@ -190,6 +190,9 @@
    "id": "dashboards"
   },
   {
+   "p": "Open Dashboards under Reports in the side menu."
+  },
+  {
    "figure": "dashgallery",
    "caption": "Dashboards: ready made ones for each role, and your own.",
    "marks": [

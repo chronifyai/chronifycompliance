@@ -10,6 +10,9 @@
   panel, the 12 week chart inside the Health score panel. The large Ask box on the Overview is gone: the Ask box at
   the top of every page stays. The page stays full width, like every other page.
 - Built from the OverviewGrid board (`dev/design-check.py`), with the Help page and its screenshots updated.
+- Reports: clicking Reports opens its Overview, with Overview and Dashboards under Reports in the side menu (the
+  Dashboards button in the header is gone). Find a learner or a course has the Learner and Course switch joined to the
+  search box, with Recently opened on the same line. Search reports moves to the All reports line, before Sort by.
 
 ## 1.36.1 (2026-12-07): Fixes
 

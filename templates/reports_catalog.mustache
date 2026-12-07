@@ -41,33 +41,31 @@
             <div class="lcc-kicker">{{#str}}nav:reports, local_chronifycompliance{{/str}} · {{dataage}}</div>
             <h1 class="lcc-h1">{{#str}}reports:catalog:title, local_chronifycompliance{{/str}}</h1>
         </div>
-        <div class="lcc-head-actions">
-            <a class="btn btn-secondary lcc-catalog-dash" href="{{dashboardsurl}}">{{#str}}dash:gallery:heading, local_chronifycompliance{{/str}}</a>
-            <label class="sr-only visually-hidden" for="lcc-catalog-search">{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}</label>
-            <input type="search" id="lcc-catalog-search" class="form-control lcc-catalog-search" data-region="catalog-search"
-                placeholder="{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}">
-        </div>
     </header>
     <div class="lcc-body lcc-catalog">
         {{#preparing}}<div class="alert alert-info">{{#str}}reports:catalog:preparingtext, local_chronifycompliance{{/str}}</div>{{/preparing}}
-        <form class="lcc-lr-findcat" method="get" action="{{learnerurl}}" role="search" data-region="learner-find"
-            data-learner-action="{{learnerurl}}" data-course-action="{{courseurl}}">
-            <label for="lcc-learner-find">{{#str}}reports:find:both, local_chronifycompliance{{/str}}</label>
-            <span class="lcc-dseg lcc-findmode" role="group" aria-label="{{#str}}reports:find:both, local_chronifycompliance{{/str}}">
-                <button type="button" class="is-active" aria-pressed="true" data-mode="learner">{{#str}}reports:find:learner, local_chronifycompliance{{/str}}</button><button type="button" aria-pressed="false" data-mode="course">{{#str}}reports:find:course, local_chronifycompliance{{/str}}</button>
-            </span>
-            <input type="search" id="lcc-learner-find" name="q" autocomplete="off" placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
-                aria-controls="lcc-learner-find-list" data-suggest="{{learnersuggest}}" data-learner-suggest="{{learnersuggest}}"
-                data-course-suggest="{{coursesuggest}}" data-learner-placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
-                data-course-placeholder="{{#str}}coursereport:findhelp, local_chronifycompliance{{/str}}">
-            <div id="lcc-learner-find-list" class="lcc-lr-suggest" role="listbox" data-region="learner-suggest" hidden></div>
-        </form>
-        {{#hasrecent}}
-            <nav class="lcc-catalog-recent" aria-label="{{#str}}reports:recent, local_chronifycompliance{{/str}}">
-                <span class="lcc-mono-label">{{#str}}reports:recent, local_chronifycompliance{{/str}}</span>
-                {{#recent}}<a href="{{url}}" class="lcc-recent-chip">{{name}} <span class="lcc-mono-label">{{when}}</span></a>{{/recent}}
-            </nav>
-        {{/hasrecent}}
+        <div class="lcc-catalog-findrow">
+            <form class="lcc-lr-findcat" method="get" action="{{learnerurl}}" role="search" data-region="learner-find"
+                data-learner-action="{{learnerurl}}" data-course-action="{{courseurl}}">
+                <label for="lcc-learner-find">{{#str}}reports:find:both, local_chronifycompliance{{/str}}</label>
+                <div class="lcc-findfield">
+                    <span class="lcc-dseg lcc-findmode" role="group" aria-label="{{#str}}reports:find:both, local_chronifycompliance{{/str}}">
+                        <button type="button" class="is-active" aria-pressed="true" data-mode="learner">{{#str}}reports:find:learner, local_chronifycompliance{{/str}}</button><button type="button" aria-pressed="false" data-mode="course">{{#str}}reports:find:course, local_chronifycompliance{{/str}}</button>
+                    </span>
+                    <input type="search" id="lcc-learner-find" name="q" autocomplete="off" placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                        aria-controls="lcc-learner-find-list" data-suggest="{{learnersuggest}}" data-learner-suggest="{{learnersuggest}}"
+                        data-course-suggest="{{coursesuggest}}" data-learner-placeholder="{{#str}}learnerreport:findhelp, local_chronifycompliance{{/str}}"
+                        data-course-placeholder="{{#str}}coursereport:findhelp, local_chronifycompliance{{/str}}">
+                </div>
+                <div id="lcc-learner-find-list" class="lcc-lr-suggest" role="listbox" data-region="learner-suggest" hidden></div>
+            </form>
+            {{#hasrecent}}
+                <nav class="lcc-catalog-recent" aria-label="{{#str}}reports:recent, local_chronifycompliance{{/str}}">
+                    <span class="lcc-mono-label">{{#str}}reports:recent, local_chronifycompliance{{/str}}</span>
+                    {{#recent}}<a href="{{url}}" class="lcc-recent-chip">{{name}} <span class="lcc-mono-label">{{when}}</span></a>{{/recent}}
+                </nav>
+            {{/hasrecent}}
+        </div>
         {{#haspinned}}
             <div class="lcc-catalog-pinned" data-region="catalog-pinned">
                 {{#pinned}}
@@ -108,6 +106,9 @@
                 <p class="lcc-catalog-summary">{{summaryline}}</p>
             </div>
             <div class="lcc-catalog-sort">
+                <label class="sr-only visually-hidden" for="lcc-catalog-search">{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}</label>
+                <input type="search" id="lcc-catalog-search" class="form-control lcc-catalog-search" data-region="catalog-search"
+                    placeholder="{{#str}}reports:catalog:search, local_chronifycompliance{{/str}}">
                 <span class="lcc-mono-label" id="lcc-catalog-sortlabel">{{#str}}reports:sortby, local_chronifycompliance{{/str}}</span>
                 <div class="lcc-seg" role="group" aria-labelledby="lcc-catalog-sortlabel" data-region="catalog-sort">
                     {{#sorts}}<a class="lcc-seg-item{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/sorts}}

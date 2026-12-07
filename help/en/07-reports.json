@@ -173,23 +173,23 @@
    "marks": [
     [
      13,
-     189
+     290
     ],
     [
      13,
-     250
+     352
     ],
     [
-     952,
-     270
+     470,
+     372
     ],
     [
-     652,
-     498
+     300,
+     655
     ],
     [
      13,
-     564
+     740
     ]
    ],
    "legend": [
@@ -206,8 +206,8 @@
      "Pin or unpin a report, on its tile or on the report itself. Each administrator has their own pins."
     ],
     [
-     "Sort by.",
-     "Needs a look puts reports that changed since last week first. Most used follows what you open most. A to Z sorts by name. Your choice is kept."
+     "Search and Sort by.",
+     "Search reports finds a report by name, question or tag. Needs a look puts reports that changed since last week first. Most used follows what you open most. A to Z sorts by name. Your choice is kept."
     ],
     [
      "Needs a look.",
