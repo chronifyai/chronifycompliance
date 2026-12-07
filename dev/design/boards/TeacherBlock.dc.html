@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher block on the course page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F7}
+a{color:#0D1117}a:hover{color:#3A3F47}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family:Geist,system-ui,sans-serif;color:#0D1117;background:#F5F6F7;min-height:860px">
+<div style="height:52px;background:#FFFFFF;border-bottom:1px solid #D5D8DD;display:flex;align-items:center;gap:24px;padding:0 24px;font-size:14px;color:#4A4F57"><span style="font-weight:700;color:#0D1117">Northfield Learning</span><span>Home</span><span>Dashboard</span><span>My courses</span><span style="color:#0D1117;font-weight:600;box-shadow:inset 0 -2px 0 #0D1117;padding:16px 0">Fire safety refresher</span><span style="margin-left:auto;font-size:12px;color:#5F646C">Moodle header from your theme</span></div>
+<div style="display:flex;flex-wrap:wrap;min-height:808px">
+<main style="flex:1;padding:28px 36px;display:flex;gap:28px;align-items:flex-start;background:#F5F6F7"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px"><span style="font-size:13px;color:#5F646C">My courses &#8250; Fire safety refresher</span><h1 style="margin:0;font-size:28px;font-weight:700">Fire safety refresher</h1><section style="background:#FFFFFF;border:1px solid #D5D8DD;padding:16px 18px"><b>Welcome</b><div style="font-size:14px;color:#4A4F57;margin-top:6px">Announcements, Course guide</div></section><section style="background:#FFFFFF;border:1px solid #D5D8DD;padding:16px 18px"><b>Module 1: Fire risks</b><div style="font-size:14px;color:#4A4F57;margin-top:6px">Video, Quiz</div></section><section style="background:#FFFFFF;border:1px solid #D5D8DD;padding:16px 18px"><b>Module 2: Prevention</b><div style="font-size:14px;color:#4A4F57;margin-top:6px">Page, SCORM package</div></section><section style="background:#FFFFFF;border:1px solid #D5D8DD;padding:16px 18px"><b>Module 3: What to do in a fire</b><div style="font-size:14px;color:#4A4F57;margin-top:6px">Lesson, Module 3 quiz</div></section></div><aside aria-label="Chronify.Compliance" style="width:320px;flex:none;background:#FFFFFF;border:1px solid #D5D8DD;padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-family:Geist,system-ui,sans-serif"><div style="display:flex;align-items:baseline;justify-content:space-between"><b style="font-size:15px">This course this week</b><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#5F646C;letter-spacing:.04em">CHRONIFY.COMPLIANCE</span></div><form role="search" aria-label="Ask about this course" style="display:flex;align-items:center;gap:8px;border:1px solid #9AA0A8;padding:0 10px;min-height:40px"><label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Ask</span><input type="search" placeholder="Ask about this course" style="flex:1;border:0;outline:0;font-size:14px;min-height:36px"></label></form><div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #D5D8DD"><div style="padding:10px 12px"><div style="font-size:12px;color:#4A4F57">Stuck</div><b style="font-size:22px">14</b></div><div style="padding:10px 12px;border-left:1px solid #E3E5E9"><div style="font-size:12px;color:#4A4F57">To grade</div><b style="font-size:22px">9</b></div><div style="padding:10px 12px;border-top:1px solid #E3E5E9"><div style="font-size:12px;color:#4A4F57">Not started</div><b style="font-size:22px">6</b></div><div style="padding:10px 12px;border-top:1px solid #E3E5E9;border-left:1px solid #E3E5E9"><div style="font-size:12px;color:#4A4F57">Unanswered posts</div><b style="font-size:22px">3</b></div></div><div style="font-size:14px;line-height:1.5"><b>Next:</b> 14 learners stopped at Module 3 quiz for 7 days. Most get question 4 wrong.</div><div style="display:flex;flex-direction:column;gap:8px"><button type="button" style="background:#FFFFFF;color:#0D1117;border:1px solid #0D1117;font-weight:600;padding:10px 16px;font-size:14px;min-height:44px;border-radius:2px">Message the 14</button><a href="#" style="font-size:14px;font-weight:600">Open my course report</a></div></aside></main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

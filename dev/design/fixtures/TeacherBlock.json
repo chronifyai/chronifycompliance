@@ -1,0 +1,40 @@
+{
+ "template": "local_chronifycompliance/teacher_block",
+ "active": "reports",
+ "ask": false,
+ "title": "This course this week",
+ "placeholder": "Ask about this course",
+ "askurl": "#",
+ "courseid": 2,
+ "tiles": [
+  {
+   "label": "Stuck",
+   "value": "14"
+  },
+  {
+   "label": "To grade",
+   "value": "9"
+  },
+  {
+   "label": "Not started",
+   "value": "6"
+  },
+  {
+   "label": "Unanswered posts",
+   "value": "3"
+  }
+ ],
+ "next": "14 learners stopped at Module 3 quiz for 7 days. Most get question 4 wrong.",
+ "actions": [
+  {
+   "text": "Message the 14",
+   "url": "#",
+   "button": true
+  },
+  {
+   "text": "Open my course report",
+   "url": "#",
+   "button": false
+  }
+ ]
+}

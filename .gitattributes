@@ -6,3 +6,4 @@
 /.moodle-plugin-ci.yml export-ignore
 /CLAUDE.md export-ignore
 /phpunit.xml export-ignore
+/companion export-ignore

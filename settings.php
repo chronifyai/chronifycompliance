@@ -154,6 +154,18 @@ if ($hassiteconfig) {
         foreach ($DB->get_records('cohort', null, 'name', 'id, name, contextid') as $cohort) {
             $cohorts[$cohort->id] = format_string($cohort->name, true, ['context' => context::instance_by_id($cohort->contextid)]);
         }
+        $settings->add(new admin_setting_configcheckbox(
+            "{$component}/" . \local_chronifycompliance\teacher\block::SETTING,
+            new lang_string('settings:teacherpanel', $component),
+            new lang_string('settings:teacherpanel_desc', $component),
+            0
+        ));
+        $settings->add(new admin_setting_configcheckbox(
+            "{$component}/" . \local_chronifycompliance\teacher\block::SETTING_MY,
+            new lang_string('settings:teacherpanelmy', $component),
+            new lang_string('settings:teacherpanelmy_desc', $component),
+            0
+        ));
         $settings->add(new admin_setting_configmultiselect(
             "{$component}/" . \local_chronifycompliance\local\scope::COHORT_SETTING,
             new lang_string('settings:advisorcohorts', $component),

@@ -85,6 +85,11 @@ class hook_callbacks {
             // Measuring time must never break a page.
             debugging('Chronify.Compliance time tracking: ' . $e->getMessage(), DEBUG_DEVELOPER);
         }
+        try {
+            self::teacher_panel($hook);
+        } catch (\Throwable $e) {
+            debugging('Chronify.Compliance teacher panel: ' . $e->getMessage(), DEBUG_DEVELOPER);
+        }
         // The / key opens Ask from any page, for people who can see the plugin.
         if (page::show_primary_item()) {
             $PAGE->requires->js_call_amd(
@@ -93,6 +98,44 @@ class hook_callbacks {
                 [(new \moodle_url('/local/chronifycompliance/index.php', null, 'ask'))->out(false)]
             );
         }
+    }
+
+    /**
+     * This course this week above the course content, and the teacher's courses on the Dashboard, when the setting is
+     * on (for sites without the block plugin). Not shown where the block is already on the page.
+     *
+     * @param before_footer_html_generation $hook
+     */
+    private static function teacher_panel(before_footer_html_generation $hook): void {
+        global $PAGE, $OUTPUT;
+        if (during_initial_install() || !isloggedin() || isguestuser()) {
+            return;
+        }
+        $course = str_starts_with((string) $PAGE->pagetype, 'course-view-')
+            && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING);
+        $dashboard = $PAGE->pagetype === 'my-index'
+            && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING_MY);
+        if (!$course && !$dashboard) {
+            return;
+        }
+        if ($PAGE->blocks->is_block_present('chronifycompliance')) {
+            return;
+        }
+        $data = null;
+        if ($course && \local_chronifycompliance\teacher\block::can_see_course((int) $PAGE->course->id)) {
+            $data = \local_chronifycompliance\teacher\block::for_course($PAGE->course);
+        } else if ($dashboard) {
+            $data = \local_chronifycompliance\teacher\block::for_dashboard();
+        }
+        if (!$data) {
+            return;
+        }
+        $hook->add_html(\html_writer::div(
+            $OUTPUT->render_from_template('local_chronifycompliance/teacher_block', $data),
+            'lcc-tb-panel',
+            ['data-region' => 'lcc-teacher-panel', 'hidden' => 'hidden']
+        ));
+        $PAGE->requires->js_call_amd('local_chronifycompliance/teacher_panel', 'init');
     }
 
     /**
