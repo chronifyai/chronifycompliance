@@ -32,6 +32,7 @@ $string['activehours:range'] = '{$a->from} to {$a->to}';
 $string['activehours:sub'] = 'When they are on the site, by hour of the week, last 60 days, site time zone';
 $string['activehours:text'] = 'Most active {$a->days}, {$a->from} to {$a->to}. Prepared messages set to their usual time reach {$a->name} at {$a->send}.';
 $string['activehours:title'] = 'Usually active';
+$string['and'] = '{$a->one} and {$a->two}';
 $string['ask:answer:broken'] = '{$a} broken links';
 $string['ask:answer:buildquestion'] = 'Open the question builder, pick who, what, where, when and how to group it, then Show the answer. Ask answers it from the plugin\'s own data.';
 $string['ask:answer:checkcourses'] = '{$a->names}: {$a->count} problems in {$a->courses} courses. {$a->message}';
