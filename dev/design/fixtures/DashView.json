@@ -1,0 +1,137 @@
+{
+ "template": "local_chronifycompliance/dash_view",
+ "active": "reports",
+ "ask": true,
+ "help": "reports",
+ "typed": "",
+ "kicker": "Reports › Dashboards › Yours",
+ "heading": "Nursing first week",
+ "note": "Nursing first year cohort, since the start of term on 23 November. Data as of 3:40 PM.",
+ "galleryurl": "#",
+ "own": true,
+ "editing": false,
+ "editurl": "#",
+ "doneurl": "#",
+ "copyurl": null,
+ "renameurl": "#",
+ "deleteurl": "#",
+ "addurl": "#",
+ "sesskey": "x",
+ "haspanels": false,
+ "panels": [],
+ "explain": {
+  "tiles": [
+   {
+    "label": "Not started",
+    "value": "46",
+    "sub": "Up from 31",
+    "kind": "red"
+   },
+   {
+    "label": "Falling behind",
+    "value": "23",
+    "sub": "Down from 27",
+    "kind": "green"
+   },
+   {
+    "label": "Withdrew in week one",
+    "value": "7",
+    "sub": "2 courses",
+    "kind": "amber"
+   },
+   {
+    "label": "First years",
+    "value": "214",
+    "sub": "",
+    "kind": ""
+   }
+  ],
+  "tilecount": 4,
+  "changed": "46 first years haven't started a course, up from 31 last week.",
+  "why": "Nursing practice 1 holds 21 of them, 3 times the median of the other courses. Its first activity opens a SCORM package that sends no status.",
+  "next": "Fix the SCORM package, then message the 21. Send advisors the other 25.",
+  "actions": [
+   {
+    "text": "Fix the SCORM package",
+    "url": "#",
+    "primary": true
+   },
+   {
+    "text": "Send the list to advisors",
+    "url": "#",
+    "primary": false
+   }
+  ],
+  "hasactions": true,
+  "chart": {
+   "title": "Not started, by course",
+   "bars": [
+    {
+     "label": "Nursing practice 1",
+     "value": 21,
+     "height": 126,
+     "dark": true
+    },
+    {
+     "label": "Anatomy",
+     "value": 11,
+     "height": 66,
+     "dark": true
+    },
+    {
+     "label": "Pharmacology",
+     "value": 8,
+     "height": 48,
+     "dark": false
+    },
+    {
+     "label": "Ethics",
+     "value": 4,
+     "height": 24,
+     "dark": false
+    },
+    {
+     "label": "ICT",
+     "value": 2,
+     "height": 12,
+     "dark": false
+    }
+   ]
+  },
+  "hasbars": true,
+  "advisors": {
+   "sub": "25 people outside Nursing practice 1",
+   "measure": "Not started",
+   "csvurl": "#",
+   "foot": "3 of 25.",
+   "rows": [
+    {
+     "name": "Sara Novak",
+     "url": "#",
+     "advisors": "Mia Clarke",
+     "coursetext": "Anatomy basics",
+     "lastaccess": "Never"
+    },
+    {
+     "name": "Omar Haddad",
+     "url": "#",
+     "advisors": "Mia Clarke",
+     "coursetext": "Pharmacology 1",
+     "lastaccess": "26 Nov 2026"
+    },
+    {
+     "name": "Lucy Park",
+     "url": "#",
+     "advisors": "Ben Ortiz",
+     "coursetext": "Anatomy basics, Ethics",
+     "lastaccess": "24 Nov 2026"
+    }
+   ]
+  }
+ },
+ "briefingurl": "#",
+ "schedule": {
+  "url": "#",
+  "label": "Every Monday, 7:00 AM"
+ }
+}

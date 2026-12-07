@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/terms
+
+    Term dates per course category, for the early warnings from the first week of a term.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "x", "id": 0, "name": "", "start": "", "end": "",
+        "categories": [{"id": 1, "name": "Nursing", "selected": false}],
+        "hasrows": true, "rows": [{"category": "Nursing", "name": "Autumn 2026", "start": "23/11/26", "end": "19/12/26",
+            "current": true, "editurl": "#", "deleteurl": "#"}]
+    }
+}}
+<div class="local-chronifycompliance-renewals">
+    <h2>{{#str}}terms:title, local_chronifycompliance{{/str}}</h2>
+    <p>{{#str}}terms:intro, local_chronifycompliance{{/str}}</p>
+    {{#hasrows}}
+    <table class="generaltable">
+        <thead><tr>
+            <th scope="col">{{#str}}category{{/str}}</th>
+            <th scope="col">{{#str}}terms:name, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}terms:start, local_chronifycompliance{{/str}}</th>
+            <th scope="col">{{#str}}terms:end, local_chronifycompliance{{/str}}</th>
+            <th scope="col"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
+        </tr></thead>
+        <tbody>
+            {{#rows}}<tr><td>{{category}}</td><td>{{name}}{{#current}} <span class="badge bg-success badge-success">{{#str}}terms:current, local_chronifycompliance{{/str}}</span>{{/current}}</td><td>{{start}}</td><td>{{end}}</td>
+                <td><a href="{{editurl}}">{{#str}}edit{{/str}}</a> · <a href="{{deleteurl}}">{{#str}}delete{{/str}}</a></td></tr>{{/rows}}
+        </tbody>
+    </table>
+    {{/hasrows}}
+    {{^hasrows}}<p class="text-muted">{{#str}}terms:none, local_chronifycompliance{{/str}}</p>{{/hasrows}}
+    <h3>{{#id}}{{#str}}terms:edit, local_chronifycompliance{{/str}}{{/id}}{{^id}}{{#str}}terms:add, local_chronifycompliance{{/str}}{{/id}}</h3>
+    <form method="post" action="{{actionurl}}" class="lcc-terms-form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="save" value="1">
+        <input type="hidden" name="id" value="{{id}}">
+        <div class="mb-2"><label for="lcc-term-category">{{#str}}category{{/str}}</label>
+            <select class="form-select custom-select" id="lcc-term-category" name="category">{{#categories}}<option value="{{id}}"{{#selected}} selected{{/selected}}>{{name}}</option>{{/categories}}</select></div>
+        <div class="mb-2"><label for="lcc-term-name">{{#str}}terms:name, local_chronifycompliance{{/str}}</label>
+            <input type="text" class="form-control" id="lcc-term-name" name="name" value="{{name}}" maxlength="100" required></div>
+        <div class="mb-2"><label for="lcc-term-start">{{#str}}terms:start, local_chronifycompliance{{/str}}</label>
+            <input type="date" class="form-control" id="lcc-term-start" name="start" value="{{start}}" required></div>
+        <div class="mb-3"><label for="lcc-term-end">{{#str}}terms:end, local_chronifycompliance{{/str}}</label>
+            <input type="date" class="form-control" id="lcc-term-end" name="end" value="{{end}}" required></div>
+        <button type="submit" class="btn btn-primary">{{#str}}savechanges{{/str}}</button>
+    </form>
+</div>

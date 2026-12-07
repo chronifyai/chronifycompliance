@@ -92,6 +92,7 @@ class observer {
             $DB->delete_records(\local_chronifycompliance\score\health_score::TABLE_COURSE, ['courseid' => $courseid]);
             $DB->delete_records(\local_chronifycompliance\course\message::TABLE, ['courseid' => $courseid]);
             $DB->delete_records(\local_chronifycompliance\course\week::TABLE, ['courseid' => $courseid]);
+            $DB->delete_records(\local_chronifycompliance\warn\measures::TABLE_DAY, ['courseid' => $courseid]);
             \local_chronifycompliance\local\timetrack::delete_course($courseid);
             \local_chronifycompliance\recert\history::delete_course($courseid);
         });

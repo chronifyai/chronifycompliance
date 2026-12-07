@@ -100,6 +100,12 @@ if ($hassiteconfig) {
         'moodle/site:config'
     ));
     $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
+        'local_chronifycompliance_terms',
+        new lang_string('terms:title', $component),
+        new moodle_url('/local/chronifycompliance/terms.php'),
+        'moodle/site:config'
+    ));
+    $ADMIN->add('local_chronifycompliance_category', new admin_externalpage(
         'local_chronifycompliance_required',
         new lang_string('required:title', $component),
         new moodle_url('/local/chronifycompliance/required.php'),

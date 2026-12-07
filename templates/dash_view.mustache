@@ -22,7 +22,7 @@
     Example context (json):
     {
         "kicker": "Reports · Dashboards · Yours", "heading": "Nursing first week", "note": "Data as of 3:40 PM.",
-        "galleryurl": "#", "own": true, "editing": false, "editurl": "#", "doneurl": "#", "copyurl": null,
+        "galleryurl": "#", "own": true, "explain": null, "briefingurl": null, "schedule": null, "editing": false, "editurl": "#", "doneurl": "#", "copyurl": null,
         "renameurl": "#", "deleteurl": "#", "addurl": "#", "sesskey": "x", "haspanels": true,
         "panels": [{"question": "How many people are overdue?", "sentence": "41 learners are overdue.", "tone": "warn",
             "rows": [{"text": "Fire safety", "url": "#", "meta": "9 overdue"}], "hasrows": true, "more": "",
@@ -37,6 +37,8 @@
             <p class="lcc-tp-note">{{note}}</p>
         </div>
         <div class="lcc-tp-headright">
+            {{#briefingurl}}<a class="lcc-tp-btn" href="{{briefingurl}}">{{#str}}dash:briefing, local_chronifycompliance{{/str}}</a>{{/briefingurl}}
+            {{#schedule}}<a class="lcc-tp-btn" href="{{url}}">{{label}} <span aria-hidden="true">&#9662;</span></a>{{/schedule}}
             {{#copyurl}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{copyurl}}">{{#str}}dash:copy, local_chronifycompliance{{/str}}</a>{{/copyurl}}
             {{#own}}{{^editing}}<a class="lcc-tp-btn" href="{{editurl}}">{{#str}}edit{{/str}}</a>{{/editing}}{{/own}}
             {{#editing}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{doneurl}}">{{#str}}dash:done, local_chronifycompliance{{/str}}</a>{{/editing}}
@@ -55,6 +57,45 @@
             </form>
         </section>
         {{/editing}}
+        {{#explain}}
+        <div class="lcc-tp-tiles lcc-dv-tiles" style="grid-template-columns: repeat({{tilecount}}, minmax(0, 1fr));">
+            {{#tiles}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}</b>{{#sub}}<span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span>{{/sub}}</div>{{/tiles}}
+        </div>
+        <div class="lcc-dv-row">
+            <section class="lcc-dv-why">
+                <h2>{{#str}}warn:shows, local_chronifycompliance{{/str}}</h2>
+                <div class="lcc-dv-line"><b>{{#str}}warn:shows:changed, local_chronifycompliance{{/str}}</b> {{changed}}</div>
+                {{#why}}<div class="lcc-dv-line"><b>{{#str}}warn:shows:why, local_chronifycompliance{{/str}}</b> {{why}}</div>{{/why}}
+                <div class="lcc-dv-line"><b>{{#str}}warn:shows:next, local_chronifycompliance{{/str}}</b> {{next}}</div>
+                {{#hasactions}}<div class="lcc-dv-actions">{{#actions}}<a class="lcc-tp-btn{{#primary}} lcc-tp-btn-lime{{/primary}}" href="{{url}}">{{text}}</a>{{/actions}}</div>{{/hasactions}}
+            </section>
+            {{#hasbars}}
+            <section class="lcc-dv-chart">
+                <h2>{{chart.title}}</h2>
+                <div class="lcc-dv-bars">
+                    {{#chart.bars}}<div class="lcc-dv-bar"><span class="lcc-dv-barvalue">{{value}}</span><i style="height: {{height}}px;"{{#dark}} class="is-dark"{{/dark}}></i><span class="lcc-dv-barlabel">{{label}}</span></div>{{/chart.bars}}
+                </div>
+            </section>
+            {{/hasbars}}
+        </div>
+        {{#advisors}}
+        <section class="lcc-tp-stack">
+            <div class="lcc-tp-sechead"><h2>{{#str}}warn:advisors, local_chronifycompliance{{/str}}</h2><span>{{sub}}</span><span class="lcc-tp-secend"><a class="lcc-dv-csv" href="{{csvurl}}">{{#str}}warn:csv, local_chronifycompliance{{/str}}</a></span></div>
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-dv-table">
+                    <thead><tr>
+                        <th scope="col">{{#str}}warn:col:learner, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}warn:col:advisor, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{measure}}</th>
+                        <th scope="col">{{#str}}warn:col:lastaccess, local_chronifycompliance{{/str}}</th>
+                    </tr></thead>
+                    <tbody>{{#rows}}<tr><td><a class="lcc-dv-person" href="{{url}}">{{name}}</a></td><td>{{advisors}}</td><td>{{coursetext}}</td><td>{{lastaccess}}</td></tr>{{/rows}}</tbody>
+                </table>
+                {{#foot}}<div class="lcc-tp-tablenote">{{foot}} <a href="{{csvurl}}">{{#str}}warn:showall, local_chronifycompliance{{/str}}</a></div>{{/foot}}
+            </div>
+        </section>
+        {{/advisors}}
+        {{/explain}}
         {{#haspanels}}
         <div class="lcc-dv-panels">
             {{#panels}}
@@ -75,6 +116,6 @@
             {{/panels}}
         </div>
         {{/haspanels}}
-        {{^haspanels}}<p class="lcc-tp-footnote">{{#str}}dash:empty, local_chronifycompliance{{/str}}</p>{{/haspanels}}
+        {{^haspanels}}{{^explain}}<p class="lcc-tp-footnote">{{#str}}dash:empty, local_chronifycompliance{{/str}}</p>{{/explain}}{{/haspanels}}
     </div>
 </div>

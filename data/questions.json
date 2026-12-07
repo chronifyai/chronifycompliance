@@ -2446,6 +2446,17 @@
     "page:builder"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "settermdates",
+   "number": 199,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:terms"
+   ],
+   "capability": "moodle/site:config"
   }
  ]
 }

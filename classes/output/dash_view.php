@@ -42,6 +42,7 @@ class dash_view implements \renderable, \templatable {
      * @param int $id Saved dashboard id, 0 for a ready made one.
      * @param string $ready Ready made key, '' for a saved one.
      * @param bool $editing Whether the rename and remove controls show.
+     * @param string[] $measures Early warning measures explained, the main one first.
      */
     public function __construct(
         /** @var string Name. */
@@ -55,8 +56,87 @@ class dash_view implements \renderable, \templatable {
         /** @var string Ready made key. */
         private string $ready = '',
         /** @var bool Editing. */
-        private bool $editing = false
+        private bool $editing = false,
+        /** @var string[] Early warning measures explained, main first; none for no explanation. */
+        private array $measures = []
     ) {
+    }
+
+    /**
+     * Whether the dashboard explains early warnings.
+     *
+     * @return bool
+     */
+    public function has_explanation(): bool {
+        return (bool) $this->measures;
+    }
+
+    /**
+     * Name of the dashboard.
+     *
+     * @return string
+     */
+    public function get_name(): string {
+        return $this->name;
+    }
+
+    /**
+     * Name of the main measure.
+     *
+     * @return string
+     */
+    public function get_measure_name(): string {
+        return $this->measures ? get_string('warn:measure:' . $this->measures[0], self::C) : '';
+    }
+
+    /**
+     * The explainer of this dashboard.
+     *
+     * @return \local_chronifycompliance\warn\explainer
+     */
+    public function explainer(): \local_chronifycompliance\warn\explainer {
+        return new \local_chronifycompliance\warn\explainer(
+            $this->measures,
+            new \local_chronifycompliance\warn\population(\local_chronifycompliance\warn\measures::details_of($this->items))
+        );
+    }
+
+    /**
+     * Tiles, what this shows, the chart and the list for advisors.
+     *
+     * @param moodle_url $base Address of the dashboard.
+     * @return array
+     */
+    private function explain(moodle_url $base): array {
+        $explainer = $this->explainer();
+        $system = \context_system::instance();
+        $cansend = has_capability('local/chronifycompliance:sendcoursemessage', $system);
+        $explanation = $explainer->explanation(
+            has_capability('local/chronifycompliance:applyfix', $system),
+            $cansend,
+            new moodle_url($base, ['action' => 'advisors', 'sesskey' => sesskey()])
+        );
+        $list = $explainer->advisor_list();
+        $rows = array_map(fn($r) => $r + ['coursetext' => implode(', ', $r['courses'])], $list['rows']);
+        $tiles = $explainer->tiles();
+        $chart = $explainer->chart();
+        return [
+            'note' => $explainer->note(),
+            'tiles' => $tiles,
+            'tilecount' => count($tiles),
+            'changed' => $explanation['changed'],
+            'why' => $explanation['why'],
+            'next' => $explanation['next'],
+            'actions' => $explanation['actions'],
+            'hasactions' => (bool) $explanation['actions'],
+            'chart' => $chart,
+            'hasbars' => (bool) $chart['bars'],
+            'advisors' => $list['total'] ? ['sub' => $list['sub'], 'rows' => $rows,
+                'measure' => get_string('warn:measure:' . $this->measures[0], self::C),
+                'csvurl' => (new moodle_url($base, ['action' => 'csv', 'sesskey' => sesskey()]))->out(false),
+                'foot' => count($rows) < $list['total'] ? get_string('warn:advisors:foot', self::C, (object) [
+                    'shown' => count($rows), 'total' => number_format($list['total'])]) : ''] : null,
+        ];
     }
 
     /**
@@ -93,10 +173,15 @@ class dash_view implements \renderable, \templatable {
                     'sesskey' => sesskey(), 'edit' => 1]))->out(false) : null,
             ];
         }
+        $explain = $this->measures ? $this->explain($base) : null;
         return [
             'kicker' => get_string('dash:kicker', self::C, get_string('dash:role:' . $this->role, self::C)),
             'heading' => $this->name,
-            'note' => get_string('dash:note', self::C, userdate(time(), get_string('strftimetime', 'langconfig'))),
+            'note' => $explain['note'] ?? get_string('dash:note', self::C, userdate(time(), get_string(
+                'strftimetime',
+                'langconfig'
+            ))),
+            'explain' => $explain,
             'galleryurl' => (new moodle_url(dash_gallery::URL))->out(false),
             'own' => (bool) $this->id,
             'editing' => $this->editing,

@@ -9243,3 +9243,88 @@ textarea.lcc-nt-box {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* A dashboard's explanation (DashView board): tiles, what this shows, the chart by course and the list for advisors. */
+.lcc-app .lcc-dv-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.lcc-app .lcc-dv-why,
+.lcc-app .lcc-dv-chart {
+    flex: 1 1 380px;
+    min-width: 0;
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid var(--lcc-line, #d5d8dd);
+}
+.lcc-app .lcc-dv-why {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-app .lcc-dv-why h2,
+.lcc-app .lcc-dv-chart h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+.lcc-app .lcc-dv-chart h2 {
+    margin-bottom: 14px;
+}
+.lcc-app .lcc-dv-line {
+    font-size: 15px;
+    line-height: 1.6;
+}
+.lcc-app .lcc-dv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lcc-app .lcc-dv-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 180px;
+}
+.lcc-app .lcc-dv-bar {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.lcc-app .lcc-dv-bar i {
+    display: block;
+    width: 100%;
+    background: #9aa0a8;
+}
+.lcc-app .lcc-dv-bar i.is-dark {
+    background: var(--lcc-ink, #0d1117);
+}
+.lcc-app .lcc-dv-barvalue {
+    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-size: 12px;
+}
+.lcc-app .lcc-dv-barlabel {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-family: var(--lcc-mono, "Geist Mono", monospace);
+    font-size: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #5f646c;
+}
+.lcc-app .lcc-dv-person {
+    font-weight: 600;
+    text-decoration: underline;
+}
+.lcc-app .lcc-dv-csv {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.lcc-app .lcc-dv .lcc-tp-tablenote a {
+    text-decoration: underline;
+}

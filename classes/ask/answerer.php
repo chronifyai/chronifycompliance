@@ -62,7 +62,7 @@ class answerer {
         'notifications' => ['/local/chronifycompliance/notifications.php', [], 'nav:notifications'],
         'courseprogress' => ['/local/chronifycompliance/reports.php', ['report' => 'courseprogress'], 'report:courseprogress:name'],
         'withdrawals' => ['/local/chronifycompliance/reports.php', ['report' => 'enrolmenthealth'], 'report:enrolmenthealth:name'],
-        'terms' => ['/local/chronifycompliance/reports.php', ['report' => 'courseprogress'], 'report:courseprogress:name'],
+        'terms' => ['/local/chronifycompliance/terms.php', [], 'terms:title'],
         'person' => ['/local/chronifycompliance/reports.php', [], 'nav:reports'],
         'coursereport' => ['/local/chronifycompliance/course.php', [], 'nav:reports'],
         'settings' => ['/admin/settings.php', ['section' => 'local_chronifycompliance'], 'settings'],
@@ -128,6 +128,9 @@ class answerer {
             self::lookup($answer);
         } else if ($q['kind'] === 'howto') {
             self::howto($answer);
+        } else if ($id === 'hasntstartedterm') {
+            // An early warning: not started since the start of term, by course.
+            self::from_page($answer, 'terms');
         } else if (isset($details['check'])) {
             // Questions about a check by name read that check.
             self::from_checks($answer);
@@ -274,6 +277,56 @@ class answerer {
             }
         }
         return filters::from_array($values);
+    }
+
+    /**
+     * An early warning: a measure since the start of term (or the last 30 days), the courses with most, and what
+     * stands out.
+     *
+     * @param answer_context $a
+     * @param string $measure
+     */
+    private static function early_warning(answer_context $a, string $measure): void {
+        global $DB;
+        $pop = new \local_chronifycompliance\warn\population(array_intersect_key(
+            $a->details,
+            array_flip(['course', 'category', 'group'])
+        ));
+        $explainer = new \local_chronifycompliance\warn\explainer([$measure], $pop, $a->now);
+        $counts = $explainer->counts($measure);
+        $explanation = $explainer->explanation(false, false, null);
+        $term = $pop->term($a->now);
+        $a->sentence = $explanation['changed'] . ($term ? ' ' . get_string('ask:answer:since', self::C, userdate(
+            (int) $term->timestart,
+            get_string('strftimedatefullshort', 'langconfig')
+        )) : '') . ($explanation['why'] ? ' ' . $explanation['why'] : '');
+        $a->tone = $counts ? 'warn' : 'ok';
+        $names = $counts ? $DB->get_records_list(
+            'course',
+            'id',
+            array_slice(array_keys($counts), 0, self::ITEMS),
+            '',
+            'id, fullname'
+        ) : [];
+        foreach (array_slice($counts, 0, self::ITEMS, true) as $courseid => $count) {
+            if (isset($names[$courseid])) {
+                $a->item(
+                    format_string($names[$courseid]->fullname, true, ['context' => \context_system::instance()]),
+                    \local_chronifycompliance\output\course_view::url((int) $courseid),
+                    get_string('warn:measure:count', self::C, (object) ['count' => $count,
+                    'measure' => \core_text::strtolower(get_string(
+                        'warn:measure:' . $measure,
+                        self::C
+                    ))])
+                );
+            }
+        }
+        if (isset(\local_chronifycompliance\dash\gallery::ready()['firstweeks'])) {
+            $a->link(get_string('dash:ready:firstweeks', self::C), new moodle_url(
+                '/local/chronifycompliance/dashboards.php',
+                ['ready' => 'firstweeks']
+            ));
+        }
     }
 
     /**
@@ -550,6 +603,12 @@ class answerer {
                         ), get_string('ask:answer:problems', self::C, $row->n));
                     }
                 }
+                break;
+            case 'withdrawals':
+                self::early_warning($a, \local_chronifycompliance\warn\measures::WITHDREW);
+                break;
+            case 'terms':
+                self::early_warning($a, \local_chronifycompliance\warn\measures::NOTSTARTED);
                 break;
             case 'person':
                 if (isset($a->details['person'])) {
@@ -894,7 +953,7 @@ class answerer {
                 return;
             }
         }
-        if (in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard'], true)) {
+        if (in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates'], true)) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);
             return;

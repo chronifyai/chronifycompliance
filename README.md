@@ -88,12 +88,13 @@ Site 20, Content 15. Healthy from 80, needs attention from 50, at risk below.
 ## Data layer
 
 Pages, reports and checks never read the large Moodle tables (logs, SCORM tracking, files) while a page loads.
-35 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
+36 datasets copy and summarise them into the plugin's own tables in the background. The main ones:
 
 | Dataset | Source | Fills |
 | --- | --- | --- |
 | Activity, logins and completions | standard log | events per user, course and day; daily site totals; latest completion per user and course |
 | Enrolments | enrolments and role assignments | enrolments per course, method and status |
+| Withdrawals | standard log (unenrolments only) | unenrolments per course and week, by the week of the enrolment |
 | Storage | file storage | file count and size per course and component |
 | Plugins | plugin settings and activities | add-ons, where they are used and how often |
 | SCORM | SCORM tracking | attempts and statuses per activity |
