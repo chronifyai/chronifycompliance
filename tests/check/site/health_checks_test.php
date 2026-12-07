@@ -110,10 +110,28 @@ final class health_checks_test extends \advanced_testcase {
         $finding = $this->run_check('tempfiles')[0];
         $this->assertSame('check:tempfiles:messageatleast', $finding->messagekey);
         $this->assertStringContainsString('temp', $finding->messageparams['folders']);
-        // The real folders of the test site are small.
+        // Grown a quarter and over 1 GB in a week: Info.
+        $week = date('Ymd', time() - 7 * DAYSECS);
+        server::set_demo(['folders' => ['temp' => [3 * self::GB, true]], 'history' => [$week => 2 * self::GB]]);
+        $finding = $this->run_check('tempfiles')[0];
+        $this->assertSame('check:tempfiles:messagegrowing', $finding->messagekey);
+        $this->assertSame(base_check::SEVERITY_INFO, $finding->severity);
+        $this->assertEquals(50, $finding->messageparams['percent']);
+        // Small growth, or no week old note: nothing.
+        server::set_demo(['folders' => ['temp' => [2.2 * self::GB, true]], 'history' => [$week => 2 * self::GB]]);
+        $this->assertSame([], $this->run_check('tempfiles'));
+        server::set_demo(['folders' => ['temp' => [3 * self::GB, true]], 'history' => [date('Ymd') => 2 * self::GB]]);
+        $this->assertSame([], $this->run_check('tempfiles'));
+
+        // The nightly task notes the real folders of the test site, which are small, and keeps 60 days of totals.
         server::set_demo(null);
-        $folders = server::folders();
-        $this->assertSame(['temp', 'cache', 'trashdir'], array_keys($folders));
+        set_config(server::FOLDERS_SETTING, json_encode(['time' => 0, 'folders' => [],
+            'days' => ['20200101' => 5, date('Ymd', time() - DAYSECS) => 7]]), 'local_chronifycompliance');
+        (new \local_chronifycompliance\task\note_server())->execute();
+        $this->expectOutputRegex('/folders hold/');
+        $history = server::folder_history();
+        $this->assertSame([date('Ymd', time() - DAYSECS), date('Ymd')], array_map('strval', array_keys($history)));
+        $this->assertSame(['temp', 'cache', 'trashdir'], array_keys(server::folders()));
     }
 
     /**

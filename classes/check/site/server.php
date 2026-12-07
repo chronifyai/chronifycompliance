@@ -34,6 +34,10 @@ class server {
     public const OPCACHE_EVERY = HOURSECS;
     /** @var int Files read at most when adding up a folder, so a huge cache folder cannot hold up the checks. */
     public const MAX_FILES = 200000;
+    /** @var string Config: folder sizes the nightly task noted, and their total per day. */
+    public const FOLDERS_SETTING = 'foldersizes';
+    /** @var int Days of totals kept. */
+    public const KEEP_DAYS = 60;
 
     /**
      * The made up server, when a test set one.
@@ -118,11 +122,69 @@ class server {
      * @return array folder => [bytes, complete (false when MAX_FILES stopped the count)]
      */
     public static function folders(): array {
-        global $CFG;
         $demo = self::demo();
         if ($demo !== null) {
             return $demo['folders'] ?? [];
         }
+        $note = self::folder_note();
+        if ($note && (int) ($note['time'] ?? 0) > time() - 2 * DAYSECS && is_array($note['folders'] ?? null)) {
+            return $note['folders'];
+        }
+        return self::measure_folders();
+    }
+
+    /**
+     * What the nightly task noted.
+     *
+     * @return array|null time, folders, days (YYYYMMDD => total bytes)
+     */
+    private static function folder_note(): ?array {
+        $value = json_decode((string) get_config('local_chronifycompliance', self::FOLDERS_SETTING), true);
+        return is_array($value) ? $value : null;
+    }
+
+    /**
+     * Total size of the folders per day, as the nightly task noted it.
+     *
+     * @return array YYYYMMDD => bytes
+     */
+    public static function folder_history(): array {
+        $demo = self::demo();
+        if ($demo !== null) {
+            return $demo['history'] ?? [];
+        }
+        return array_map('intval', (array) (self::folder_note()['days'] ?? []));
+    }
+
+    /**
+     * Note the size of the folders and today's total (the nightly task note_server).
+     *
+     * @param int|null $now
+     * @return array The folders measured.
+     */
+    public static function note_folders(?int $now = null): array {
+        $now ??= time();
+        $folders = self::measure_folders();
+        $days = (array) (self::folder_note()['days'] ?? []);
+        $days[date('Ymd', $now)] = (int) array_sum(array_map(fn($f) => (int) $f[0], $folders));
+        ksort($days);
+        $oldest = date('Ymd', $now - self::KEEP_DAYS * DAYSECS);
+        $days = array_filter($days, fn($day) => (string) $day >= $oldest, ARRAY_FILTER_USE_KEY);
+        set_config(
+            self::FOLDERS_SETTING,
+            json_encode(['time' => $now, 'folders' => $folders, 'days' => $days]),
+            'local_chronifycompliance'
+        );
+        return $folders;
+    }
+
+    /**
+     * Add up the folders now.
+     *
+     * @return array folder => [bytes, complete]
+     */
+    private static function measure_folders(): array {
+        global $CFG;
         $out = [];
         $budget = self::MAX_FILES;
         $dirs = ['temp' => $CFG->tempdir ?? $CFG->dataroot . '/temp', 'cache' => $CFG->cachedir ?? $CFG->dataroot . '/cache',

@@ -22,6 +22,8 @@
   Certificate lapses soon gains the Your training is open again variant.
 - T8: seven site health checks, `opcache`, `diskspace`, `tempfiles`, `adhocbacklog`, `sessionstore`, `largecourses`
   and `backupage`, with demo site scenarios. 80 checks in all.
+- T8b: `tempfiles` also tells when the folders grow week on week (Info); the nightly task Note the size of the temp,
+  cache and trash folders adds them up and keeps 60 days of totals.
 - T9: Help sections Upgrade readiness, Plugins and Renewal periods and resets with new screenshots.
 
 ## 1.32.2 (2026-12-05): Coverage on real sites

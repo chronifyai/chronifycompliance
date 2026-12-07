@@ -136,8 +136,8 @@ PHP opcache is off, or under 5% of its memory is free (or it reports itself full
 ### Free disk space (`diskspace`) · Warning or Critical
 Free space where moodledata lives is under 10% or under 5 GB (Warning), or under 5% (Critical). **Fix:** free up space or give the server a larger disk. A server change: the plugin changes nothing.
 
-### Temp, cache and trash folders (`tempfiles`) · Warning
-The temp, cache and trash folders in moodledata hold over 5 GB. At most 200,000 files are read, so a huge folder is reported as "at least". **Fix:** purge the caches, and check that the scheduled tasks that clean temp files and the trash run.
+### Temp, cache and trash folders (`tempfiles`) · Warning or Info
+The temp, cache and trash folders in moodledata hold over 5 GB (Warning), or grew by a quarter and at least 1 GB since a week before (Info). The nightly task *Note the size of the temp, cache and trash folders* adds them up and keeps 60 days of totals; the check reads that note. At most 200,000 files are read, so a huge folder is reported as "at least". **Fix:** purge the caches, and check that the scheduled tasks that clean temp files and the trash run.
 
 ### Ad hoc task queue (`adhocbacklog`) · Warning
 An ad hoc task has waited over an hour, or more than 1,000 are due and not started. **Fix:** *Ad hoc tasks*: see what waits, and give cron more runners or time.
