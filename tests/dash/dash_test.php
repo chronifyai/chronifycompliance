@@ -24,6 +24,7 @@ use local_chronifycompliance\output\dash_view;
 #[\PHPUnit\Framework\Attributes\CoversClass(store::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(gallery::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(builder::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(briefing::class)]
 /**
  * Tests of the question builder, the dashboard gallery and saved dashboards.
  *
@@ -34,6 +35,7 @@ use local_chronifycompliance\output\dash_view;
  * @covers \local_chronifycompliance\dash\store
  * @covers \local_chronifycompliance\dash\gallery
  * @covers \local_chronifycompliance\ask\builder
+ * @covers \local_chronifycompliance\dash\briefing
  */
 final class dash_test extends \advanced_testcase {
     /**
@@ -139,5 +141,47 @@ final class dash_test extends \advanced_testcase {
         $this->setUser($teacher);
         // Compliance training reads reports a teacher sees for their own courses.
         $this->assertSame(['compliance', 'mycourses'], array_keys(gallery::ready()));
+    }
+
+    /**
+     * The briefing of a dashboard, its PDF, and the Monday email to the owner.
+     */
+    public function test_briefing_and_monday(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course(['fullname' => 'Anatomy basics']);
+        $pass = 1000;
+        set_config('pass_progress', $pass, 'local_chronifycompliance');
+        for ($i = 0; $i < 3; $i++) {
+            $user = $gen->create_user();
+            $DB->insert_record(\local_chronifycompliance\data\datasets\progress::TABLE, ['pass' => $pass,
+                'userid' => $user->id, 'courseid' => $course->id, 'timeenrolled' => time(), 'timecompleted' => 0, 'done' => 0,
+                'total' => 4, 'progress' => 0, 'lastaccess' => 0, 'lastactivity' => 0, 'risk' => 10]);
+        }
+        $this->setAdminUser();
+        $items = [['q' => 'hasntstartedterm', 'd' => []]];
+        $b = (new briefing('First week', $items, ['notstarted']))->export();
+        $this->assertSame('First week: 3 enrolments haven\'t started', $b['headline']);
+        $this->assertSame('Not started', $b['tiles'][0]['label']);
+        $this->assertNotEmpty($b['actions']);
+        $this->assertStringStartsWith('%PDF', (new briefing('First week', $items, ['notstarted']))->pdf());
+        $plain = (new briefing('Lapsed', [['q' => 'alreadylapsed', 'd' => []]], []))->export();
+        $this->assertCount(1, $plain['changed']);
+
+        $id = store::create(2, 'First week', $items);
+        store::set_schedule($id, 2, store::SCHEDULE_MONDAY);
+        store::create(2, 'Not sent', $items);
+        $this->assertSame([$id], array_map('intval', array_keys(store::scheduled())));
+        $sink = $this->redirectMessages();
+        $this->expectOutputRegex('/1 dashboards sent/');
+        (new \local_chronifycompliance\task\send_dashboards())->execute();
+        $messages = $sink->get_messages();
+        $this->assertCount(1, $messages);
+        $this->assertSame('dashboard', $messages[0]->eventtype);
+        $this->assertStringContainsString('3 enrolments', $messages[0]->subject);
+        store::set_schedule($id, 2, '');
+        $this->assertSame([], store::scheduled());
     }
 }

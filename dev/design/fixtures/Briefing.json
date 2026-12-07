@@ -1,0 +1,97 @@
+{
+ "template": "local_chronifycompliance/dash_briefing",
+ "active": "reports",
+ "ask": false,
+ "site": "Northfield Learning",
+ "date": "Monday 7 December 2026",
+ "headline": "Nursing first week: 46 first years haven't started, most in one course",
+ "hastiles": true,
+ "tilecount": 3,
+ "tiles": [
+  {
+   "label": "Not started",
+   "value": "46",
+   "sub": "Up from 31",
+   "kind": "red"
+  },
+  {
+   "label": "Falling behind",
+   "value": "23",
+   "sub": "Down from 27",
+   "kind": "green"
+  },
+  {
+   "label": "Withdrew in week one",
+   "value": "7",
+   "sub": "",
+   "kind": ""
+  }
+ ],
+ "haschanged": true,
+ "changed": [
+  {
+   "text": "Not started rose by 15 in a week."
+  },
+  {
+   "text": "Nursing practice 1 holds 21 of the 46, 3 times the median."
+  },
+  {
+   "text": "Falling behind dropped by 4 after Thursday's reminders."
+  }
+ ],
+ "hasactions": true,
+ "actions": [
+  {
+   "text": "Fix the SCORM package in Nursing practice 1 (owner: Ana Ruiz)"
+  },
+  {
+   "text": "Message the 21 learners in Nursing practice 1"
+  },
+  {
+   "text": "Advisors contact the other 25 by Wednesday"
+  },
+  {
+   "text": "Check why 7 withdrew from Anatomy basics and Ethics"
+  },
+  {
+   "text": "Review again on Monday 14 December"
+  }
+ ],
+ "chart": {
+  "title": "Not started, by course",
+  "bars": [
+   {
+    "label": "Nursing practice 1",
+    "value": 21,
+    "height": 126,
+    "dark": true
+   },
+   {
+    "label": "Anatomy",
+    "value": 11,
+    "height": 66,
+    "dark": true
+   },
+   {
+    "label": "Pharmacology",
+    "value": 8,
+    "height": 48,
+    "dark": false
+   },
+   {
+    "label": "Ethics",
+    "value": 4,
+    "height": 24,
+    "dark": false
+   },
+   {
+    "label": "ICT",
+    "value": 2,
+    "height": 12,
+    "dark": false
+   }
+  ]
+ },
+ "foot": "From Chronify.Compliance, data as of 7 December 2026, 4:00 AM. Counts from the plugin's own data.",
+ "pdfurl": null
+}

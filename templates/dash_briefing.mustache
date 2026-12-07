@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/dash_briefing
+
+    The meeting briefing of a dashboard (Briefing board): one page to print or download as a PDF.
+
+    Example context (json):
+    {
+        "site": "Northfield Learning", "date": "Monday 7 December 2026", "headline": "Nursing first week",
+        "hastiles": true, "tilecount": 1, "tiles": [{"label": "Not started", "value": "46", "sub": "Up from 31", "kind": "red"}],
+        "haschanged": true, "changed": [{"text": "Not started rose by 15 in a week."}],
+        "hasactions": true, "actions": [{"text": "Message the 21 learners"}],
+        "chart": null, "foot": "From Chronify.Compliance.", "pdfurl": "#", "backurl": "#"
+    }
+}}
+{{#pdfurl}}
+<div class="lcc-br-tools">
+    <a class="lcc-tp-btn" href="{{backurl}}">{{#str}}brief:back, local_chronifycompliance{{/str}}</a>
+    <a class="lcc-tp-btn lcc-tp-btn-lime" href="{{pdfurl}}">{{#str}}brief:pdf, local_chronifycompliance{{/str}}</a>
+</div>
+{{/pdfurl}}
+<div class="lcc-designed lcc-br" data-region="briefing">
+    <div class="lcc-br-top"><span>{{#str}}brief:kicker, local_chronifycompliance, {{site}}{{/str}}</span><span>{{date}}</span></div>
+    <h1 class="lcc-br-h1">{{headline}}</h1>
+    {{#hastiles}}
+    <div class="lcc-tp-tiles lcc-br-tiles" style="grid-template-columns: repeat({{tilecount}}, minmax(0, 1fr));">
+        {{#tiles}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}</b>{{#sub}}<span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span>{{/sub}}</div>{{/tiles}}
+    </div>
+    {{/hastiles}}
+    {{#haschanged}}
+    <section><h2 class="lcc-br-h2">{{#str}}brief:changed, local_chronifycompliance{{/str}}</h2>
+        <ul class="lcc-br-list">{{#changed}}<li>{{text}}</li>{{/changed}}</ul></section>
+    {{/haschanged}}
+    {{#hasactions}}
+    <section><h2 class="lcc-br-h2">{{#str}}brief:actions, local_chronifycompliance{{/str}}</h2>
+        <ol class="lcc-br-list lcc-br-ol">{{#actions}}<li>{{text}}</li>{{/actions}}</ol></section>
+    {{/hasactions}}
+    {{#chart}}
+    <section><h2 class="lcc-br-h2 lcc-br-charttitle">{{title}}</h2>
+        <div class="lcc-dv-bars lcc-br-bars">
+            {{#bars}}<div class="lcc-dv-bar"><span class="lcc-dv-barvalue">{{value}}</span><i style="height: {{height}}px;"{{#dark}} class="is-dark"{{/dark}}></i><span class="lcc-dv-barlabel">{{label}}</span></div>{{/bars}}
+        </div>
+    </section>
+    {{/chart}}
+    <div class="lcc-br-foot">{{foot}}</div>
+</div>

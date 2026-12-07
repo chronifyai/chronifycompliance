@@ -134,6 +134,15 @@ $tasks = [
         'month' => '*',
     ],
     [
+        'classname' => '\local_chronifycompliance\task\send_dashboards',
+        'blocking' => 0,
+        'minute' => '0',
+        'hour' => '7',
+        'day' => '*',
+        'dayofweek' => '1',
+        'month' => '*',
+    ],
+    [
         'classname' => '\local_chronifycompliance\task\send_notifications',
         'blocking' => 0,
         'minute' => '*/5',

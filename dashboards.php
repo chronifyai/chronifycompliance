@@ -24,6 +24,7 @@
 
 require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/csvlib.class.php');
+require_once($CFG->libdir . '/filelib.php');
 
 use local_chronifycompliance\ask\builder;
 use local_chronifycompliance\ask\pool;
@@ -64,9 +65,13 @@ if ($action === 'save') {
         $name = str_replace('{' . $blank . '}', $d['label'], $name);
     }
     $newid = store::create($userid, rtrim($name, '?'), [['q' => $q, 'd' => $details]]);
+    $monday = optional_param('schedule', '', PARAM_ALPHA) === store::SCHEDULE_MONDAY;
+    if ($monday) {
+        store::set_schedule($newid, $userid, store::SCHEDULE_MONDAY);
+    }
     redirect(
         new moodle_url(dash_gallery::URL, ['id' => $newid]),
-        get_string('dash:savedmessage', $component),
+        get_string($monday ? 'dash:schedule:saved' : 'dash:savedmessage', $component),
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );
@@ -85,6 +90,13 @@ if ($action === 'copy') {
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );
+}
+if ($id && $action === 'schedule') {
+    require_sesskey();
+    $schedule = optional_param('schedule', '', PARAM_ALPHA);
+    store::set_schedule($id, $userid, $schedule);
+    redirect(new moodle_url(dash_gallery::URL, ['id' => $id]), get_string($schedule === store::SCHEDULE_MONDAY
+        ? 'dash:schedule:saved' : 'dash:schedule:stopped', $component), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 if ($id && in_array($action, ['rename', 'remove'], true)) {
     require_sesskey();
@@ -148,6 +160,26 @@ if ($id) {
     );
 } else {
     $view = new dash_gallery(optional_param('tab', '', PARAM_ALPHA));
+}
+
+// The meeting briefing: a page to print, and the same as a PDF.
+if (($action === 'briefing' || $action === 'briefingpdf') && $view instanceof dash_view) {
+    $briefing = $view->briefing();
+    if ($action === 'briefingpdf') {
+        \core\session\manager::write_close();
+        send_file($briefing->pdf(), clean_filename($view->get_name() . '.pdf'), 0, 0, true, true, 'application/pdf');
+        die();
+    }
+    $PAGE->navbar->add(get_string('dash:briefing', $component));
+    echo $OUTPUT->header();
+    echo \local_chronifycompliance\local\page::open('reports', false, 'reports');
+    echo $OUTPUT->render_from_template('local_chronifycompliance/dash_briefing', $briefing->export() + [
+        'pdfurl' => (new moodle_url($url, ['action' => 'briefingpdf']))->out(false),
+        'backurl' => $url->out(false),
+    ]);
+    echo \local_chronifycompliance\local\page::close();
+    echo $OUTPUT->footer();
+    die();
 }
 
 // The list for advisors: all of it as CSV, or sent to each advisor through prepared messages.

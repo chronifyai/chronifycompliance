@@ -22,7 +22,7 @@
     Example context (json):
     {
         "kicker": "Reports · Dashboards · Yours", "heading": "Nursing first week", "note": "Data as of 3:40 PM.",
-        "galleryurl": "#", "own": true, "explain": null, "briefingurl": null, "schedule": null, "editing": false, "editurl": "#", "doneurl": "#", "copyurl": null,
+        "galleryurl": "#", "own": true, "explain": null, "briefingurl": null, "schedule": {"label": "Every Monday, 7:00 AM", "url": "#", "options": [{"label": "Every Monday, 7:00 AM", "url": "#", "active": true}]}, "editing": false, "editurl": "#", "doneurl": "#", "copyurl": null,
         "renameurl": "#", "deleteurl": "#", "addurl": "#", "sesskey": "x", "haspanels": true,
         "panels": [{"question": "How many people are overdue?", "sentence": "41 learners are overdue.", "tone": "warn",
             "rows": [{"text": "Fire safety", "url": "#", "meta": "9 overdue"}], "hasrows": true, "more": "",
@@ -38,7 +38,12 @@
         </div>
         <div class="lcc-tp-headright">
             {{#briefingurl}}<a class="lcc-tp-btn" href="{{briefingurl}}">{{#str}}dash:briefing, local_chronifycompliance{{/str}}</a>{{/briefingurl}}
-            {{#schedule}}<a class="lcc-tp-btn" href="{{url}}">{{label}} <span aria-hidden="true">&#9662;</span></a>{{/schedule}}
+            {{#schedule}}
+            <details class="lcc-dv-schedule">
+                <summary class="lcc-tp-btn">{{label}} <span aria-hidden="true">&#9662;</span></summary>
+                <div class="lcc-dv-schedulemenu">{{#options}}<a href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/options}}</div>
+            </details>
+            {{/schedule}}
             {{#copyurl}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{copyurl}}">{{#str}}dash:copy, local_chronifycompliance{{/str}}</a>{{/copyurl}}
             {{#own}}{{^editing}}<a class="lcc-tp-btn" href="{{editurl}}">{{#str}}edit{{/str}}</a>{{/editing}}{{/own}}
             {{#editing}}<a class="lcc-tp-btn lcc-tp-btn-lime" href="{{doneurl}}">{{#str}}dash:done, local_chronifycompliance{{/str}}</a>{{/editing}}

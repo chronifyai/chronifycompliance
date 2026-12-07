@@ -63,6 +63,15 @@ class dash_view implements \renderable, \templatable {
     }
 
     /**
+     * The meeting briefing of this dashboard.
+     *
+     * @return \local_chronifycompliance\dash\briefing
+     */
+    public function briefing(): \local_chronifycompliance\dash\briefing {
+        return new \local_chronifycompliance\dash\briefing($this->name, $this->items, $this->measures);
+    }
+
+    /**
      * Whether the dashboard explains early warnings.
      *
      * @return bool
@@ -140,6 +149,25 @@ class dash_view implements \renderable, \templatable {
     }
 
     /**
+     * The schedule button: when the dashboard is sent, and the choices.
+     *
+     * @param moodle_url $base
+     * @return array label, options (label, url, active)
+     */
+    private function schedule_menu(moodle_url $base): array {
+        global $USER;
+        $current = \local_chronifycompliance\dash\store::get($this->id, (int) $USER->id)->schedule ?? '';
+        $options = [];
+        foreach ([\local_chronifycompliance\dash\store::SCHEDULE_MONDAY, ''] as $value) {
+            $options[] = ['label' => get_string('dash:schedule:' . ($value ?: 'never'), self::C), 'active' => $value === $current,
+                'url' => (new moodle_url($base, ['action' => 'schedule', 'schedule' => $value, 'sesskey' => sesskey()]))
+                    ->out(false)];
+        }
+        return ['label' => get_string('dash:schedule:' . ($current ?: 'off'), self::C), 'options' => $options,
+            'url' => $options[$current ? 1 : 0]['url']];
+    }
+
+    /**
      * Template data.
      *
      * @param \renderer_base $output
@@ -182,6 +210,8 @@ class dash_view implements \renderable, \templatable {
                 'langconfig'
             ))),
             'explain' => $explain,
+            'briefingurl' => (new moodle_url($base, ['action' => 'briefing']))->out(false),
+            'schedule' => $this->id ? $this->schedule_menu($base) : null,
             'galleryurl' => (new moodle_url(dash_gallery::URL))->out(false),
             'own' => (bool) $this->id,
             'editing' => $this->editing,

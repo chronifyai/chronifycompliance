@@ -103,6 +103,11 @@ class ask_view implements \renderable, \templatable {
                 '/local/chronifycompliance/dashboards.php',
                 ['action' => 'save', 'q' => $match['id'], 'sesskey' => sesskey()] + self::detail_params($match['details'])
             ))->out(false)];
+            $actions[] = ['text' => get_string('ask:monday', self::C), 'primary' => false, 'url' => (new moodle_url(
+                '/local/chronifycompliance/dashboards.php',
+                ['action' => 'save', 'q' => $match['id'], 'schedule' => \local_chronifycompliance\dash\store::SCHEDULE_MONDAY,
+                    'sesskey' => sesskey()] + self::detail_params($match['details'])
+            ))->out(false)];
         }
         $related = [];
         foreach ($result['matches'] as $other) {

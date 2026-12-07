@@ -31,6 +31,8 @@ class store {
     public const MAX_ITEMS = 12;
     /** @var int Longest name. */
     public const MAX_NAME = 100;
+    /** @var string Sent every Monday at 7:00 AM. */
+    public const SCHEDULE_MONDAY = 'monday';
 
     /**
      * Save a new dashboard.
@@ -132,6 +134,36 @@ class store {
         if (self::get($id, $userid) && trim($name) !== '') {
             $DB->update_record(self::TABLE, ['id' => $id, 'name' => self::name($name), 'timemodified' => time()]);
         }
+    }
+
+    /**
+     * When a dashboard is sent: SCHEDULE_MONDAY or '' for never.
+     *
+     * @param int $id
+     * @param int $userid
+     * @param string $schedule
+     */
+    public static function set_schedule(int $id, int $userid, string $schedule): void {
+        global $DB;
+        if (self::get($id, $userid)) {
+            $DB->update_record(self::TABLE, ['id' => $id, 'schedule' => $schedule === self::SCHEDULE_MONDAY
+                ? self::SCHEDULE_MONDAY : '', 'timemodified' => time()]);
+        }
+    }
+
+    /**
+     * Dashboards sent on a schedule.
+     *
+     * @param string $schedule
+     * @return \stdClass[] With items decoded.
+     */
+    public static function scheduled(string $schedule = self::SCHEDULE_MONDAY): array {
+        global $DB;
+        $records = $DB->get_records(self::TABLE, ['schedule' => $schedule], 'userid, id');
+        foreach ($records as $record) {
+            $record->items = self::clean_items((array) json_decode($record->items, true));
+        }
+        return $records;
     }
 
     /**

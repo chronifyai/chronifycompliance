@@ -131,7 +131,19 @@
  },
  "briefingurl": "#",
  "schedule": {
+  "label": "Every Monday, 7:00 AM",
   "url": "#",
-  "label": "Every Monday, 7:00 AM"
+  "options": [
+   {
+    "label": "Every Monday, 7:00 AM",
+    "url": "#",
+    "active": true
+   },
+   {
+    "label": "Not sent",
+    "url": "#",
+    "active": false
+   }
+  ]
  }
 }
