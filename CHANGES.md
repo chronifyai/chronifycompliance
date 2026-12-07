@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36.1 (2026-12-07): Fixes
+
+- Upgrade readiness and the Overview named two or three plugins with a string that did not exist, which showed a
+  debugging message on sites with debugging on. Ask words opened with a missing template. A new test checks that every
+  string and template the screens name exists.
+
 ## 1.36.0 (2026-12-07): Suggest and act (Stage V, second half)
 
 - V5: What works, a report of course patterns across the site (10 courses on each side, spoken of as associations;
