@@ -139,6 +139,13 @@ SHOTS = {
                        '.lcc-ct-row .lcc-ct-number', '.lcc-ct-row .lcc-ct-actions']),
     'renewalwave': ('dev/learner-preview.php?board=RenewalWave', [], '.lcc-wave',
                     ['.lcc-wave-busy', '.lcc-wave-bars', '.lcc-wave-table', '.lcc-wave-note']),
+    'notifsequences': ('dev/learner-preview.php?board=NotifSequences', [], '.lcc-main',
+                       ['.lcc-sq-site', '.lcc-nt-tiles4', '.lcc-sq-chips', '.lcc-sq-moved']),
+    'reachout': ('dev/learner-preview.php?board=ReachOut', [], '.lcc-main',
+                 ['.lcc-ro-chips', '.lcc-why-band', '.lcc-ro-actions .lcc-nt-btn-lime', '.lcc-ro-actions button']),
+    'suggested': ('dev/learner-preview.php?board=CRTrainingV', [], '[data-region="course-suggested"]',
+                  ['[data-region="course-suggested"] .lcc-ro-reason', '[data-region="course-suggested"] td.lcc-ro-right',
+                   '[data-region="course-suggested"] .lcc-nt-btn']),
     'teacherblock': ('dev/learner-preview.php?board=TeacherBlockV', [], 'aside.lcc-tb',
                      ['.lcc-tb-ask', '.lcc-tb-tiles', '.lcc-tb-next', '.lcc-tb-button']),
 }

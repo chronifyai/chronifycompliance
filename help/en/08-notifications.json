@@ -276,6 +276,55 @@
    "p": "Compliance notifications (data requests waiting, a framework control changed, the quarterly review) go to the compliance contact you choose here. With nobody chosen they go to the site's privacy officers, or to the site administrators when there are none."
   },
   {
+   "h3": "Nudge sequences",
+   "id": "sequences"
+  },
+  {
+   "figure": "notifsequences",
+   "caption": "Notifications, Sequences: the site switch, what the sequences did this month and their steps.",
+   "marks": [
+    [
+     36,
+     206
+    ],
+    [
+     36,
+     306
+    ],
+    [
+     333,
+     485
+    ]
+   ],
+   "legend": [
+    [
+     "Site switch.",
+     "Sequences reach learners directly, so only an administrator can turn them on."
+    ],
+    [
+     "This month.",
+     "Who is in a sequence now, steps sent this week, who moved after a nudge and who reached the end."
+    ],
+    [
+     "Steps.",
+     "Each sequence's steps, days apart, to the learner and at the end to the teachers."
+    ]
+   ]
+  },
+  {
+   "p": "Three ready sequences send a few steps a set number of days apart: Not started (3 and 7 days after enrolment, then a note to the teacher on day 14), Stuck (7 and 14 days after a learner stopped at an activity, then the teacher on day 21) and Due soon (14 and 7 days before required training is due when it is less than half done, then the teacher 2 days before). Edit changes the wait, who a step goes to and its text, with a preview as a real person and Send me a test. A person is in one sequence per course at a time and leaves the moment they open the course, finish the activity or complete the course."
+  },
+  {
+   "p": "Sequences are off until an administrator turns them on for the site, then each sequence and each course: here with Choose courses, or on the course report's Training tab under Nudges for this course, where a teacher of the course can switch them too. Steps go at each person's usual time when it is known (else 8:00 AM, site time zone), never on Saturday or Sunday, within the daily cap and not while Pause all is on."
+  },
+  {
+   "h3": "Your week, Reach out and content alerts",
+   "id": "weekly"
+  },
+  {
+   "p": "Your week (learners, Monday) lists up to three courses in progress with the next step and the due date; like every learner notification it is off until an administrator turns it on, and it can be limited to chosen courses. Reach out this week (teachers, Monday) says how many learners in their courses could use a word. Content needs a look (teachers) and Content health this week (administrators) tell when an activity becomes a dead end, starts losing learners or has a question most get wrong."
+  },
+  {
    "h3": "How notifications are sent",
    "id": "notifrules"
   },

@@ -32,6 +32,13 @@ with the same weeks of its last run, and the Content tab lists what to fix in th
 activities where more learners leave than before, quiz questions most get wrong, content most skip and slow
 activities. The renewal wave shows who comes due in the next 90 days and how many Reset when due covers.
 
+**From knowing to doing.** Teachers get Reach out: up to five learners per course to contact this week, each with the
+reason and the next step. Nudge sequences remind learners who have not started, are stuck or are close to a due date,
+a few days apart and at each person's usual time, and stop the moment they move; a note goes to the teacher at the
+end. Suggested resets let someone close to finishing take a changed activity again or open a lapsed renewal, always
+previewed and undoable. What works shows the course patterns linked with more learners finishing. Everything that
+reaches learners is off until you turn it on.
+
 **SCORM that reports what Moodle™ expects.** 12 content and SCORM checks read each package (version, SCOs, mastery
 score, authoring tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.
 
@@ -52,7 +59,7 @@ is kept for audits.
 you can see which controls Moodle™ meets today, record your own review and export the evidence as PDF or CSV.
 Mappings are prepared by Kanonik; controls that live outside Moodle™ are marked as such.
 
-**34 reports** on completion, progress, overdue and required training, certifications and renewals, assessment,
+**35 reports** on completion, progress, overdue and required training, certifications and renewals, assessment,
 grading, quizzes, engagement, forums, measured time, teachers, accessibility and the site itself, opened from a
 catalog of tiles that shows which ones changed the worrying way this week. They read the plugin's own summary
 tables, so they open in under a second even on sites with millions of log rows.
@@ -115,7 +122,7 @@ Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Ma
 | `screenshots/06-security.png` | The Security and Compliance dashboard, with the problems that cost the most points first |
 | `screenshots/07-frameworks.png` | NIST CSF 2.0 controls met inside Moodle™, with your own review and the evidence export |
 | `screenshots/08-reports.png` | The reports catalog: pinned reports and the ones that changed this week |
-| `screenshots/09-overdue-training.png` | Overdue training, one of 34 reports, with filters and export to CSV, Excel and PDF |
+| `screenshots/09-overdue-training.png` | Overdue training, one of 35 reports, with filters and export to CSV, Excel and PDF |
 | `screenshots/10-ask.png` | Ask: a question in your own words, answered from the plugin's own data |
 | `screenshots/11-dashboard.png` | A ready made dashboard: what changed, why and what to do next |
 | `screenshots/12-notifications.png` | The Notifications dashboard: what is on, what was sent and what needs a look |

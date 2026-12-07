@@ -192,6 +192,92 @@
   },
   {
    "p": "The same wave is at the top of Certifications and renewals, and the Renewal periods page shows each course's next 90 days next to Reset when due, so you see the load before turning it on."
+  },
+  {
+   "h3": "Reach out",
+   "id": "reachout"
+  },
+  {
+   "figure": "reachout",
+   "caption": "Reach out: up to five learners per course to reach out to this week.",
+   "marks": [
+    [
+     32,
+     219
+    ],
+    [
+     191,
+     387
+    ],
+    [
+     642,
+     401
+    ],
+    [
+     801,
+     401
+    ]
+   ],
+   "legend": [
+    [
+     "Courses.",
+     "All your courses, or one, and Show contacted."
+    ],
+    [
+     "Why.",
+     "At risk or Watch with the reasons, the last access and the next step."
+    ],
+    [
+     "Send a message.",
+     "Opens Moodle™ messaging with the learner, from your account."
+    ],
+    [
+     "Mark as contacted.",
+     "Keeps them off the list for 14 days unless a new reason appears. Dismiss hides them until their reasons change."
+    ]
+   ]
+  },
+  {
+   "p": "Reach out is for teachers: give the Reach out capability (it has no defaults) to the teacher role in the courses where it should show. Learners are picked from the risk score, At risk first, then Watch, then the longest since last access, up to five per course. The teacher block links to it with how many there are this week."
+  },
+  {
+   "h3": "Suggested resets",
+   "id": "suggested"
+  },
+  {
+   "figure": "suggested",
+   "caption": "Suggested for learners on the course report's Training tab.",
+   "marks": [
+    [
+     143,
+     119
+    ],
+    [
+     448,
+     102
+    ],
+    [
+     827,
+     115
+    ]
+   ],
+   "legend": [
+    [
+     "Why.",
+     "What makes the reset worth it."
+    ],
+    [
+     "Done.",
+     "How much of the course they finished."
+    ],
+    [
+     "Preview the reset.",
+     "Shows who and what before anything changes."
+    ]
+   ]
+  },
+  {
+   "p": "Suggestions are resets only, never due date extensions. Take the new version: an overdue learner with 80% or more done whose remaining activity changed after their result; the reset clears that result so they can take it again, and grades and attempts stay. Lapsed renewal: the course opens again for this year's renewal and the past completion is kept. Every reset goes through the fix history and can be undone; the learner report shows the same suggestions with a link to the course report, where someone confirms them."
   }
  ]
 }
