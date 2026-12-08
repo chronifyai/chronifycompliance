@@ -60,7 +60,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_timecm', 'local_chronifycompliance_timesite', 'local_chronifycompliance_cscore',
         'local_chronifycompliance_msglog', 'local_chronifycompliance_cweek', 'local_chronifycompliance_nlog',
         'local_chronifycompliance_askpair', 'local_chronifycompliance_withdraw', 'local_chronifycompliance_warnday',
-        'local_chronifycompliance_content',
+        'local_chronifycompliance_content', 'local_chronifycompliance_pattern',
     ];
     /** @var string Who was told about which problem; user id 0 is what a change notification saw. */
     private const NOTIFY_TABLE = 'local_chronifycompliance_nsent';
@@ -96,7 +96,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_ucomp', 'local_chronifycompliance_msgfact', 'local_chronifycompliance_sesstate',
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
-        'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash'];
+        'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash',
+        'local_chronifycompliance_activehour'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -274,6 +275,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'day' => 'privacy:metadata:timeday:day',
             'seconds' => 'privacy:metadata:timeday:seconds',
         ], 'privacy:metadata:timeday');
+        $collection->add_database_table('local_chronifycompliance_activehour', [
+            'userid' => 'privacy:metadata:activehour:userid',
+            'counts' => 'privacy:metadata:activehour:counts',
+            'usualhour' => 'privacy:metadata:activehour:usualhour',
+        ], 'privacy:metadata:activehour');
         $collection->add_database_table('local_chronifycompliance_timesess', [
             'userid' => 'privacy:metadata:timesess:userid',
             'timestart' => 'privacy:metadata:timesess:timestart',
@@ -713,6 +719,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($days as $t) {
                     $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
                         'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                $hours = $DB->get_record('local_chronifycompliance_activehour', ['userid' => $userid]);
+                if ($hours) {
+                    $data['usuallyactive'] = ['countsbyhourofweek' => $hours->counts,
+                        'usualhour' => (int) $hours->usualhour >= 0 ? (int) $hours->usualhour : null];
                 }
                 foreach ($DB->get_records('local_chronifycompliance_timesess', ['userid' => $userid], 'timestart') as $t) {
                     $data['sessions'][] = ['start' => transform::datetime($t->timestart), 'end' => transform::datetime($t->timeend),

@@ -2534,6 +2534,39 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "whatworks",
+   "number": 207,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "report:whatworks"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "usuallyactive",
+   "number": 208,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:person"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "sendatusualtime",
+   "number": 209,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

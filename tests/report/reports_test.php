@@ -336,7 +336,7 @@ final class reports_test extends \advanced_testcase {
             'completionrates', 'timetocomplete', 'overduetraining', 'certifications', 'badges', 'competencies',
             'inactivecourses', 'coursereadiness', 'teacheractivity', 'accessibility', 'enrolmenthealth', 'storage',
             'pluginusage', 'scormoverview', 'logins', 'aiusage', 'siteload', 'assignments', 'needsgrading', 'grades',
-            'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p', 'feedback', 'messages'];
+            'gradedistribution', 'quizzes', 'questionbank', 'forums', 'h5p', 'feedback', 'messages', 'whatworks'];
         // Reports that read another plugin show only when it is there (the Accessibility toolkit left Moodle 5).
         $missing = [];
         if (!\local_chronifycompliance\data\datasets\accessibility::is_installed()) {

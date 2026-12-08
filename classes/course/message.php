@@ -64,7 +64,8 @@ final class message {
             }
         } else if (in_array($kind, [self::OVERDUE, self::STUCK, self::AT_RISK], true)) {
             foreach ((new learners($course))->with_status($kind) as $userid => $l) {
-                $rows[$userid] = (object) ['progress' => $l->progress, 'due' => $l->due, 'waiting' => 0];
+                $rows[$userid] = (object) ['progress' => $l->progress, 'due' => $l->due, 'waiting' => 0,
+                    'stopped' => $l->stopped, 'left' => $l->left, 'reasons' => $l->reasons, 'parts' => $l->parts];
             }
         }
         if (!$rows) {
@@ -117,11 +118,32 @@ final class message {
             '{progress}' => $recipient->progress . '%',
             '{due}' => $recipient->due ? userdate($recipient->due, $date) : '',
             '{waiting}' => (string) $recipient->waiting,
+            '{stoppedat}' => (string) ($recipient->stopped ?? ''),
+            '{timeleft}' => !empty($recipient->left) ? format_time((int) $recipient->left) : '',
+            '{reasons}' => self::reasons_text($recipient),
             '{coursename}' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
             '{courselink}' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
             '{gradinglink}' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id,
                 'tab' => 'assessment']))->out(false),
         ]);
+    }
+
+    /**
+     * A recipient's risk reasons in plain words, joined: not back for 22 days, behind the expected pace.
+     *
+     * @param \stdClass $recipient
+     * @return string
+     */
+    private static function reasons_text(\stdClass $recipient): string {
+        $parts = \local_chronifycompliance\report\risk_score::decode($recipient->parts ?? null);
+        $out = [];
+        foreach ($recipient->reasons ?? [] as $code) {
+            $out[] = \core_text::strtolower(\local_chronifycompliance\course\risk_explain::reason(
+                $code,
+                $parts[$code]['facts'] ?? []
+            ));
+        }
+        return implode(', ', $out);
     }
 
     /**
@@ -181,7 +203,9 @@ final class message {
     }
 
     /**
-     * Send a prepared message now, or queue it for a background task when it goes to many people.
+     * Send a prepared message now, or queue it for a background task when it goes to many people. At their usual
+     * time: each person whose usual hour is known gets it at that hour within 24 hours, through ad hoc tasks from the
+     * sender's account; the others get it now.
      *
      * @param \stdClass $course
      * @param \stdClass $sender
@@ -189,7 +213,9 @@ final class message {
      * @param string $text Edited text with placeholders.
      * @param bool $managers Also send a copy to each person's manager.
      * @param int $teacherid For teachers: one teacher, 0 for all with work waiting.
-     * @return array queued (bool), count (recipients).
+     * @param bool $usual Send at each person's usual time.
+     * @param int|null $now
+     * @return array queued (bool), count (recipients), now (sent or queued now), later (scheduled), by (last send time).
      */
     public static function send(
         \stdClass $course,
@@ -197,19 +223,115 @@ final class message {
         string $kind,
         string $text,
         bool $managers,
-        int $teacherid = 0
+        int $teacherid = 0,
+        bool $usual = false,
+        ?int $now = null
     ): array {
+        global $DB;
+        $now ??= time();
         $recipients = self::recipients($course, $kind, $teacherid);
-        if (count($recipients) > self::SEND_NOW) {
-            $task = new \local_chronifycompliance\task\send_course_message();
-            $task->set_custom_data(['courseid' => (int) $course->id, 'senderid' => (int) $sender->id, 'kind' => $kind,
-                'text' => $text, 'managers' => $managers, 'teacherid' => $teacherid]);
-            $task->set_userid((int) $sender->id);
-            \core\task\manager::queue_adhoc_task($task);
-            return ['queued' => true, 'count' => count($recipients)];
+        if (!$usual || $kind === self::TEACHER) {
+            if (count($recipients) > self::SEND_NOW) {
+                self::queue($course, $sender, $kind, $text, $managers, $teacherid, null, 0, $now);
+                return ['queued' => true, 'count' => count($recipients), 'now' => count($recipients), 'later' => 0, 'by' => 0];
+            }
+            $sent = self::deliver($course, $sender, $kind, $text, $managers, $recipients);
+            return ['queued' => false, 'count' => $sent, 'now' => $sent, 'later' => 0, 'by' => 0];
         }
-        $sent = self::deliver($course, $sender, $kind, $text, $managers, $recipients);
-        return ['queued' => false, 'count' => $sent];
+        $hours = \local_chronifycompliance\local\activehours::usual_hours(array_keys($recipients));
+        $groups = [];
+        $nowids = [];
+        foreach (array_keys($recipients) as $userid) {
+            if (isset($hours[$userid])) {
+                $groups[\local_chronifycompliance\local\activehours::next_at($hours[$userid], $now)][] = $userid;
+            } else {
+                $nowids[] = $userid;
+            }
+        }
+        $later = array_sum(array_map('count', $groups));
+        $by = $groups ? max(array_keys($groups)) : 0;
+        $logid = (int) $DB->insert_record(self::TABLE, ['courseid' => (int) $course->id, 'kind' => $kind, 'recipients' => 0,
+            'managers' => 0, 'pending' => $later, 'lastsend' => $by, 'cancelled' => 0, 'timecreated' => $now]);
+        if ($nowids) {
+            if (count($nowids) > self::SEND_NOW) {
+                self::queue($course, $sender, $kind, $text, $managers, 0, $nowids, $logid, $now);
+            } else {
+                self::deliver(
+                    $course,
+                    $sender,
+                    $kind,
+                    $text,
+                    $managers,
+                    array_intersect_key($recipients, array_flip($nowids)),
+                    $logid
+                );
+            }
+        }
+        foreach ($groups as $time => $ids) {
+            self::queue($course, $sender, $kind, $text, $managers, 0, $ids, $logid, $time, true);
+        }
+        return ['queued' => false, 'count' => count($recipients), 'now' => count($nowids), 'later' => $later, 'by' => $by];
+    }
+
+    /**
+     * Queue the ad hoc task that sends the message, now or at a time.
+     *
+     * @param \stdClass $course
+     * @param \stdClass $sender
+     * @param string $kind
+     * @param string $text
+     * @param bool $managers
+     * @param int $teacherid
+     * @param int[]|null $userids Only these people, null for everyone it is for when it runs.
+     * @param int $logid The message's log row, 0 to add one when it is sent.
+     * @param int $time When to run.
+     * @param bool $scheduled Whether these people wait for their usual time (counted as still to send).
+     */
+    private static function queue(
+        \stdClass $course,
+        \stdClass $sender,
+        string $kind,
+        string $text,
+        bool $managers,
+        int $teacherid,
+        ?array $userids,
+        int $logid,
+        int $time,
+        bool $scheduled = false
+    ): void {
+        $task = new \local_chronifycompliance\task\send_course_message();
+        $task->set_custom_data(['courseid' => (int) $course->id, 'senderid' => (int) $sender->id, 'kind' => $kind,
+            'text' => $text, 'managers' => $managers, 'teacherid' => $teacherid, 'userids' => $userids, 'logid' => $logid,
+            'scheduled' => $scheduled]);
+        $task->set_userid((int) $sender->id);
+        $task->set_next_run_time($time);
+        \core\task\manager::queue_adhoc_task($task);
+    }
+
+    /**
+     * Stop the messages of a log row still waiting for their usual time.
+     *
+     * @param int $logid
+     * @param int $courseid
+     * @return int People who will not get it.
+     */
+    public static function cancel(int $logid, int $courseid): int {
+        global $DB;
+        $log = $DB->get_record(self::TABLE, ['id' => $logid, 'courseid' => $courseid]);
+        if (!$log) {
+            return 0;
+        }
+        $cancelled = 0;
+        $tasks = $DB->get_records('task_adhoc', ['classname' => '\\' . \local_chronifycompliance\task\send_course_message::class]);
+        foreach ($tasks as $task) {
+            $data = json_decode((string) $task->customdata, true);
+            if ((int) ($data['logid'] ?? 0) === $logid && !empty($data['scheduled'])) {
+                $cancelled += count((array) ($data['userids'] ?? []));
+                $DB->delete_records('task_adhoc', ['id' => $task->id]);
+            }
+        }
+        $DB->update_record(self::TABLE, ['id' => $logid, 'pending' => 0, 'cancelled' => (int) $log->cancelled + $cancelled]);
+        return $cancelled;
     }
 
     /**
@@ -221,6 +343,8 @@ final class message {
      * @param string $text
      * @param bool $managers
      * @param \stdClass[] $recipients From recipients().
+     * @param int $logid The message's log row to add the counts to, 0 to add a row.
+     * @param int $waited People of this delivery who waited for their usual time (no longer still to send).
      * @return int Messages delivered to recipients.
      */
     public static function deliver(
@@ -229,7 +353,9 @@ final class message {
         string $kind,
         string $text,
         bool $managers,
-        array $recipients
+        array $recipients,
+        int $logid = 0,
+        int $waited = 0
     ): int {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/message/lib.php');
@@ -251,8 +377,14 @@ final class message {
                 }
             }
         }
-        $DB->insert_record(self::TABLE, ['courseid' => (int) $course->id, 'kind' => $kind, 'recipients' => $sent,
-            'managers' => $copies, 'timecreated' => time()]);
+        $log = $logid ? $DB->get_record(self::TABLE, ['id' => $logid]) : null;
+        if ($log) {
+            $DB->update_record(self::TABLE, ['id' => $log->id, 'recipients' => (int) $log->recipients + $sent,
+                'managers' => (int) $log->managers + $copies, 'pending' => max(0, (int) $log->pending - $waited)]);
+        } else {
+            $DB->insert_record(self::TABLE, ['courseid' => (int) $course->id, 'kind' => $kind, 'recipients' => $sent,
+                'managers' => $copies, 'timecreated' => time()]);
+        }
         \local_chronifycompliance\event\course_message_sent::create([
             'context' => \context_course::instance($course->id),
             'other' => ['kind' => $kind, 'recipients' => $sent, 'managers' => $copies],

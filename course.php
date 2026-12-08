@@ -324,20 +324,34 @@ if ($action === 'sendmessage') {
         $kind,
         required_param('text', PARAM_TEXT),
         optional_param('managers', 0, PARAM_BOOL),
-        optional_param('teacher', 0, PARAM_INT)
+        optional_param('teacher', 0, PARAM_INT),
+        optional_param('when', 'now', PARAM_ALPHA) === 'usual'
     );
     $back = \local_chronifycompliance\output\course_view::url(
         (int) $course->id,
         optional_param('return', 'summary', PARAM_ALPHA),
         array_filter(['f' => optional_param('f', '', PARAM_ALPHA)])
     );
-    redirect(
-        $back,
-        get_string(
+    if ($result['later']) {
+        $done = get_string('coursereport:msg:sentlater', 'local_chronifycompliance', (object) ['now' => $result['now'],
+            'later' => $result['later'], 'by' => userdate($result['by'], get_string('strftimedaydatetime', 'langconfig'))]);
+    } else {
+        $done = get_string(
             $result['queued'] ? 'coursereport:msg:queued' : 'coursereport:msg:sent',
             'local_chronifycompliance',
             $result['count']
-        ),
+        );
+    }
+    redirect($back, $done, null, \core\output\notification::NOTIFY_SUCCESS);
+}
+
+if ($action === 'cancelmessage') {
+    require_sesskey();
+    require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    $cancelled = \local_chronifycompliance\course\message::cancel(required_param('log', PARAM_INT), (int) $course->id);
+    redirect(
+        new moodle_url($url, ['tab' => 'timeline']),
+        get_string('coursereport:msg:cancelled', 'local_chronifycompliance', $cancelled),
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );

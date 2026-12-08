@@ -51,13 +51,22 @@
             <label class="lcc-cr-msgfield" for="lcc-cr-msgtext">{{#str}}coursereport:msg:message, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{#str}}coursereport:msg:edit, local_chronifycompliance{{/str}}</span></label>
             <div class="lcc-cr-msgtextwrap">
                 <div class="lcc-dmono lcc-cr-msgboxlabel">{{#toteachers}}{{#str}}coursereport:msg:boxlabelteacher, local_chronifycompliance{{/str}}{{/toteachers}}{{^toteachers}}{{#str}}coursereport:msg:boxlabel, local_chronifycompliance{{/str}}{{/toteachers}}</div>
-                <textarea id="lcc-cr-msgtext" name="text" rows="10" maxlength="5000">{{text}}</textarea>
+                <textarea id="lcc-cr-msgtext" name="text" rows="11" maxlength="5000">{{text}}</textarea>
             </div>
+            {{#when}}
+            <fieldset class="lcc-cr-msgwhen">
+                <legend>{{#str}}coursereport:msg:when, local_chronifycompliance{{/str}}</legend>
+                <label><input type="radio" name="when" value="now"{{^usual}} checked{{/usual}}>{{#str}}coursereport:msg:whennow, local_chronifycompliance{{/str}}</label>
+                {{#usual}}<label><input type="radio" name="when" value="usual" checked>{{#str}}coursereport:msg:whenusual, local_chronifycompliance{{/str}}</label>{{/usual}}
+                <span class="lcc-cr-msghint">{{known}}</span>
+            </fieldset>
+            {{/when}}
+            {{#placeholders}}<div class="lcc-cr-msghint">{{placeholders}}</div>{{/placeholders}}
             {{#managers}}<label class="lcc-cr-msgcheck"><input type="checkbox" name="managers" value="1"><span>{{managers}}</span></label>{{/managers}}
             <div class="lcc-cr-msghow"><span class="lcc-dmono">{{#str}}coursereport:msg:how, local_chronifycompliance{{/str}}</span><br>{{how}}</div>
         </div>
         <div class="lcc-cr-msgfoot">
-            {{#hasrecipients}}<button type="submit" class="lcc-dbtn lcc-dbtn-ink">{{send}}</button>{{/hasrecipients}}
+            {{#hasrecipients}}<button type="submit" class="lcc-dbtn lcc-dbtn-ink">{{#when.usual}}<span class="lcc-cr-sendusual">{{sendusual}}</span><span class="lcc-cr-sendnow">{{send}}</span>{{/when.usual}}{{^when.usual}}{{send}}{{/when.usual}}</button>{{/hasrecipients}}
             {{^hasrecipients}}<span class="lcc-cr-msghint">{{#str}}coursereport:msg:nobody, local_chronifycompliance{{/str}}</span>{{/hasrecipients}}
             <button type="button" class="lcc-dbtn" data-action="copytoclipboard" data-clipboard-target="#lcc-cr-msgtext"
                 data-clipboard-success-message="{{#str}}learner:copied, local_chronifycompliance{{/str}}">{{#str}}coursereport:msg:copytext, local_chronifycompliance{{/str}}</button>

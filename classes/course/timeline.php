@@ -184,7 +184,9 @@ final class timeline {
         if (isset($want[self::MESSAGES])) {
             foreach (message::sent($id, $from) as $m) {
                 $events[] = ['time' => (int) $m->timecreated, 'kind' => self::MESSAGES, 'type' => 'message', 'tone' => 'white',
-                    'extra' => ['kind' => $m->kind, 'count' => (int) $m->recipients, 'managers' => (int) $m->managers]];
+                    'extra' => ['kind' => $m->kind, 'count' => (int) $m->recipients, 'managers' => (int) $m->managers,
+                        'pending' => (int) ($m->pending ?? 0), 'lastsend' => (int) ($m->lastsend ?? 0), 'logid' => (int) $m->id,
+                        'cancelled' => (int) ($m->cancelled ?? 0)]];
             }
         }
         usort($events, fn($a, $b) => $b['time'] <=> $a['time']);

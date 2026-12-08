@@ -99,6 +99,8 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `term` | Term dates per course category, and who changed them last | Until an administrator removes them |
 | `withdraw` | Withdrawals dataset: unenrolments per course and week (counts only) | Weeks past the data retention period |
 | `content` | Content findings per course module (no user data), replaced every night | Current only; removed with the course |
+| `pattern` | Course design patterns and outcomes for What works (no user data) | Current pass only |
+| `activehour` | Each person's events by hour of the week over the last 60 days | Replaced every week; removed with the person |
 | `warnday` | Early warnings and completions per course and day (counts only), for week on week changes and the forecast's last run | 400 days |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |
 | `datasum` | Site totals per dataset, day and metric (no user data) | Daily data retention |

@@ -157,6 +157,10 @@
   [
    "report-useraccess",
    "User access"
+  ],
+  [
+   "report-whatworks",
+   "What works"
   ]
  ],
  "blocks": [
@@ -921,6 +925,13 @@
   },
   {
    "p": "Counts the messages people sent in the period, who sent them and whether they were read within 7 days. A private message counts in a course both people share, as learner to learner, learner to teacher or teacher to learner; group conversations count in the group’s course. The report reads only who sent a message and when, never what it says, and keeps the last 365 days."
+  },
+  {
+   "h3": "What works",
+   "id": "report-whatworks"
+  },
+  {
+   "p": "Compares course design patterns with completion and drop off in the first week: a quiz in the first week, due dates on every graded activity, assignments graded within 7 days, fewer than 6 activities a week, completion tracking on every activity and a welcome post from the teacher. A pattern shows only when at least 10 courses have it and 10 do not, and the differences are between courses, not proof that a pattern causes them. Courses that could use the strongest patterns are listed, and each course report shows its one most useful pattern on the Summary tab. Worked out every night by the dataset Course patterns."
   },
   {
    "h3": "Filter templates",

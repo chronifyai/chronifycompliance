@@ -1,0 +1,150 @@
+{
+ "board": "RepWhatWorks",
+ "tag": "DESIGN",
+ "name": "What works",
+ "headline": "Courses with a quiz in the first week finish 18 points higher",
+ "description": "Course design patterns across the site, compared on completion and drop off in the first week. A pattern shows only when at least 10 courses have it and 10 do not. These are differences between courses, not proof that the pattern causes them.",
+ "period": false,
+ "selects": [
+  {
+   "label": "Category",
+   "value": "All categories"
+  },
+  {
+   "label": "Format",
+   "value": "All formats"
+  },
+  {
+   "label": "Courses that ended",
+   "value": "In the last 12 months"
+  }
+ ],
+ "numbers": [
+  {
+   "label": "Courses compared",
+   "value": "214",
+   "sub": "ENDED IN 12 MONTHS",
+   "tone": "info"
+  },
+  {
+   "label": "Patterns shown",
+   "value": "6",
+   "sub": "",
+   "tone": ""
+  },
+  {
+   "label": "Strongest",
+   "value": "Week one quiz",
+   "sub": "+18 POINTS",
+   "tone": "ok"
+  },
+  {
+   "label": "Your courses missing it",
+   "value": "152",
+   "sub": "OF 214",
+   "tone": ""
+  }
+ ],
+ "cardrows": [],
+ "lead": {
+  "template": "local_chronifycompliance/whatworks_panel",
+  "context": {
+   "rows": [
+    {
+     "label": "A quiz or check in the first week",
+     "courses": "62 / 152",
+     "with": "81%",
+     "without": "63%",
+     "width": 100,
+     "up": true,
+     "diff": "+18",
+     "drop": "9% / 21%",
+     "url": "#"
+    },
+    {
+     "label": "Due dates on every graded activity",
+     "courses": "88 / 126",
+     "with": "79%",
+     "without": "66%",
+     "width": 72,
+     "up": true,
+     "diff": "+13",
+     "drop": "12% / 18%",
+     "url": "#"
+    },
+    {
+     "label": "Assignments graded within 7 days",
+     "courses": "41 / 97",
+     "with": "84%",
+     "without": "72%",
+     "width": 67,
+     "up": true,
+     "diff": "+12",
+     "drop": "10% / 14%",
+     "url": "#"
+    },
+    {
+     "label": "Fewer than 6 activities a week",
+     "courses": "120 / 94",
+     "with": "76%",
+     "without": "67%",
+     "width": 50,
+     "up": true,
+     "diff": "+9",
+     "drop": "13% / 17%",
+     "url": "#"
+    },
+    {
+     "label": "Completion tracking on every activity",
+     "courses": "150 / 64",
+     "with": "74%",
+     "without": "68%",
+     "width": 33,
+     "up": true,
+     "diff": "+6",
+     "drop": "14% / 15%",
+     "url": "#"
+    },
+    {
+     "label": "A welcome post from the teacher",
+     "courses": "33 / 181",
+     "with": "72%",
+     "without": "70%",
+     "width": 11,
+     "up": true,
+     "diff": "+2",
+     "drop": "15% / 15%",
+     "url": "#"
+    }
+   ],
+   "hasrows": true,
+   "hidden": "",
+   "courses": [
+    {
+     "name": "Fire safety refresher",
+     "category": "Health and safety",
+     "missing": "A quiz in the first week, assignments graded within 7 days",
+     "completion": "68%",
+     "url": "#"
+    },
+    {
+     "name": "Safeguarding 2026",
+     "category": "Care",
+     "missing": "A quiz in the first week, due dates on every graded activity",
+     "completion": "45%",
+     "url": "#"
+    },
+    {
+     "name": "Food hygiene level 2",
+     "category": "Kitchen",
+     "missing": "Fewer than 6 activities a week",
+     "completion": "71%",
+     "url": "#"
+    }
+   ],
+   "hascourses": true,
+   "showing": "Showing 3 of 41 courses missing one of the strongest patterns.",
+   "note": "Patterns are worked out every night from course settings and outcomes: completion of learners enrolled at least 30 days before the course ended, and the share who stopped in their first 7 days. Courses with fewer than 10 learners are left out."
+  }
+ }
+}

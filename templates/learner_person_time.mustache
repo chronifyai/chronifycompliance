@@ -38,3 +38,17 @@
     {{#row2}}{{> local_chronifycompliance/design_card }}{{/row2}}
 </div>
 {{#visits}}{{> local_chronifycompliance/design_card }}{{/visits}}
+{{#usual}}
+<section class="lcc-dcard" data-region="learner-usual">
+    <div>
+        <h2 class="lcc-dcard-title">{{#str}}activehours:title, local_chronifycompliance{{/str}}</h2>
+        <div class="lcc-dcard-sub">{{#str}}activehours:sub, local_chronifycompliance{{/str}}</div>
+    </div>
+    <div class="lcc-ah-grid" role="img" aria-label="{{text}}">
+        <span></span>{{#str}}activehours:hours, local_chronifycompliance{{/str}}
+        {{#rows}}<span class="lcc-dmono lcc-ah-day">{{day}}</span>{{#cells}}<i class="lcc-ah-cell" data-level="{{level}}"></i>{{/cells}}{{/rows}}
+    </div>
+    <div class="lcc-ah-legend">{{#str}}activehours:less, local_chronifycompliance{{/str}}<i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i>{{#str}}activehours:more, local_chronifycompliance{{/str}}</div>
+    <div class="lcc-ah-text">{{text}}</div>
+</section>
+{{/usual}}

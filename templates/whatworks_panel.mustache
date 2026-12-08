@@ -1,0 +1,91 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/whatworks_panel
+
+    What works (RepWhatWorks board): patterns against completion, the courses that could use the strongest ones, and
+    how it is worked out.
+
+    Example context (json):
+    {
+        "rows": [{"label": "A quiz or check in the first week", "courses": "62 / 152", "with": "81%", "without": "63%",
+            "width": 100, "up": true, "diff": "+18", "drop": "9% / 21%", "url": "#"}],
+        "hasrows": true, "hidden": "Hidden, fewer than 10 courses on one side: a welcome post from the teacher (4).",
+        "courses": [{"name": "Fire safety refresher", "category": "Health and safety",
+            "missing": "A quiz in the first week", "completion": "68%", "url": "#"}],
+        "hascourses": true, "showing": "Showing 1 of 41 courses missing one of the three strongest patterns.",
+        "note": "Patterns are worked out every night."
+    }
+}}
+<section class="lcc-dcard" data-region="whatworks-patterns">
+    <div>
+        <h2 class="lcc-dcard-title">{{#str}}report:whatworks:patterns, local_chronifycompliance{{/str}}</h2>
+        <div class="lcc-dcard-sub">{{#str}}report:whatworks:patterns:sub, local_chronifycompliance{{/str}}</div>
+    </div>
+    {{#hasrows}}
+    <div class="lcc-wave-tablewrap" tabindex="0">
+        <table class="lcc-wave-table lcc-ww-table">
+            <thead><tr>
+                <th scope="col">{{#str}}report:whatworks:col:pattern, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}report:whatworks:col:withwithout, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}report:whatworks:col:with, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}report:whatworks:col:without, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}report:whatworks:col:diff, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}report:whatworks:col:drop, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right"><span class="sr-only visually-hidden">{{#str}}report:whatworks:col:courses, local_chronifycompliance{{/str}}</span></th>
+            </tr></thead>
+            <tbody>{{#rows}}<tr>
+                <td><b>{{label}}</b></td>
+                <td class="is-right"><span class="lcc-dmono">{{courses}}</span></td>
+                <td class="is-right">{{with}}</td>
+                <td class="is-right">{{without}}</td>
+                <td><div class="lcc-ww-diff"><span class="lcc-ww-track"><i class="{{#up}}is-up{{/up}}{{^up}}is-down{{/up}}" style="width: {{width}}%;"></i></span><b class="lcc-dmono">{{diff}}</b></div></td>
+                <td class="is-right">{{drop}}</td>
+                <td class="is-right"><a href="{{url}}" class="lcc-ww-link">{{#str}}report:whatworks:col:courses, local_chronifycompliance{{/str}}</a></td>
+            </tr>{{/rows}}</tbody>
+        </table>
+        {{#hidden}}<div class="lcc-ww-hidden">{{hidden}}</div>{{/hidden}}
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}<p class="lcc-lr-empty">{{#str}}report:whatworks:nopatterns, local_chronifycompliance{{/str}}</p>{{#hidden}}<div class="lcc-ww-hidden">{{hidden}}</div>{{/hidden}}{{/hasrows}}
+</section>
+{{#hascourses}}
+<section class="lcc-dcard" id="lcc-ww-courses" data-region="whatworks-courses">
+    <div>
+        <h2 class="lcc-dcard-title">{{#str}}report:whatworks:missing, local_chronifycompliance{{/str}}</h2>
+        <div class="lcc-dcard-sub">{{#str}}report:whatworks:missing:sub, local_chronifycompliance{{/str}}</div>
+    </div>
+    <div class="lcc-wave-tablewrap" tabindex="0">
+        <table class="lcc-wave-table lcc-ww-courses">
+            <thead><tr>
+                <th scope="col">{{#str}}report:whatworks:col:course, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}report:whatworks:col:missing, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}report:whatworks:col:completion, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right"><span class="sr-only visually-hidden">{{#str}}report:whatworks:open, local_chronifycompliance{{/str}}</span></th>
+            </tr></thead>
+            <tbody>{{#courses}}<tr>
+                <td><a href="{{url}}">{{name}}</a><div class="lcc-ww-cat">{{category}}</div></td>
+                <td>{{missing}}</td>
+                <td class="is-right">{{completion}}</td>
+                <td class="is-right"><a href="{{url}}" class="lcc-ww-link">{{#str}}report:whatworks:open, local_chronifycompliance{{/str}}</a></td>
+            </tr>{{/courses}}</tbody>
+        </table>
+        <div class="lcc-ww-hidden">{{showing}}</div>
+    </div>
+</section>
+{{/hascourses}}
+<p class="lcc-ww-note">{{note}}</p>

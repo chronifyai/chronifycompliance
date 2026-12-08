@@ -1,0 +1,283 @@
+{
+ "template": "local_chronifycompliance/course_view",
+ "catalogurl": "#",
+ "searchaction": "#",
+ "course": {
+  "id": 5,
+  "name": "Fire safety refresher",
+  "headline": "Fire safety refresher is 68% complete. 9 learners are overdue and 14 are stuck at Module 3.",
+  "status": {
+   "status": "running",
+   "label": "Running"
+  },
+  "who": [
+   "212 learners",
+   "2 teachers: Tom Becker, Ana Ruiz",
+   "Last edited 28 Nov by Ana Ruiz"
+  ],
+  "facts": [
+   {
+    "label": "Category",
+    "value": "Health and safety"
+   },
+   {
+    "label": "Format",
+    "value": "Self paced"
+   },
+   {
+    "label": "Started",
+    "value": "3 Nov 2026"
+   },
+   {
+    "label": "Due",
+    "value": "31 Jan 2027"
+   },
+   {
+    "label": "Renews",
+    "value": "Every year"
+   }
+  ],
+  "dataage": "<p class=\"local-chronifycompliance-dataage\">Data as of 4:00 AM today. <button type=\"button\" class=\"btn btn-link\">Refresh now</button></p>",
+  "tabs": [
+   {
+    "label": "Summary",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Learners",
+    "url": "#",
+    "active": true,
+    "count": 9
+   },
+   {
+    "label": "Activities",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Assessment",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Engagement",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Time",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Training",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Teachers",
+    "url": "#",
+    "active": false,
+    "count": null
+   },
+   {
+    "label": "Health",
+    "url": "#",
+    "active": false,
+    "count": 2
+   },
+   {
+    "label": "Timeline",
+    "url": "#",
+    "active": false,
+    "count": null
+   }
+  ],
+  "summarytext": "",
+  "exporturl": "#",
+  "courseurl": "#",
+  "health": null,
+  "summary": null,
+  "learners": {
+   "segments": [
+    {
+     "label": "All",
+     "count": 212,
+     "url": "#",
+     "active": true
+    },
+    {
+     "label": "Overdue",
+     "count": 9,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Stuck",
+     "count": 14,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "At risk",
+     "count": 21,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Not started",
+     "count": 12,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "In progress",
+     "count": 31,
+     "url": "#",
+     "active": false
+    },
+    {
+     "label": "Completed",
+     "count": 144,
+     "url": "#",
+     "active": false
+    }
+   ],
+   "rows": [
+    {
+     "name": "Maria Lopez",
+     "url": "#",
+     "department": "Care services",
+     "status": "overdue",
+     "statuslabel": "Overdue",
+     "shade": "crit",
+     "progress": "35%",
+     "stopped": "Module 3",
+     "time": "4.9 h",
+     "pace": "Slow",
+     "lastaccess": "2 Dec",
+     "due": "21 Nov"
+    },
+    {
+     "name": "James Okafor",
+     "url": "#",
+     "department": "Kitchen",
+     "status": "overdue",
+     "statuslabel": "Overdue",
+     "shade": "crit",
+     "progress": "20%",
+     "stopped": "Module 2 check",
+     "time": "1.1 h",
+     "pace": "",
+     "lastaccess": "14 Nov",
+     "due": "21 Nov"
+    },
+    {
+     "name": "Priya Shah",
+     "url": "#",
+     "department": "Care services",
+     "status": "stuck",
+     "statuslabel": "Stuck",
+     "shade": "crit",
+     "progress": "60%",
+     "stopped": "Module 3",
+     "time": "2.2 h",
+     "pace": "On time",
+     "lastaccess": "Yesterday",
+     "due": "31 Jan"
+    },
+    {
+     "name": "Leo Martin",
+     "url": "#",
+     "department": "Facilities",
+     "status": "atrisk",
+     "statuslabel": "At risk",
+     "shade": "warn",
+     "progress": "40%",
+     "stopped": "Module 2 check",
+     "time": "1.8 h",
+     "pace": "",
+     "lastaccess": "25 Nov",
+     "due": "31 Jan"
+    },
+    {
+     "name": "Ava Novak",
+     "url": "#",
+     "department": "Care services",
+     "status": "notstarted",
+     "statuslabel": "Not started",
+     "shade": "",
+     "progress": "0%",
+     "stopped": "",
+     "time": "",
+     "pace": "",
+     "lastaccess": "Never",
+     "due": "31 Jan"
+    },
+    {
+     "name": "Sam Clarke",
+     "url": "#",
+     "department": "Kitchen",
+     "status": "completed",
+     "statuslabel": "Completed",
+     "shade": "",
+     "progress": "100%",
+     "stopped": "",
+     "time": "0.3 h",
+     "pace": "Fast",
+     "lastaccess": "1 Dec",
+     "due": ""
+    }
+   ],
+   "hasrows": true,
+   "shown": "Showing 6 of 212. Names open the learner report.",
+   "paging": "",
+   "note": "",
+   "actions": [
+    {
+     "label": "Prepare a reminder to 9 overdue",
+     "url": "#",
+     "primary": true
+    },
+    {
+     "label": "Filters",
+     "url": "#",
+     "primary": false
+    }
+   ]
+  },
+  "message": {
+   "kind": "overdue",
+   "courseid": 5,
+   "tab": "learners",
+   "status": "",
+   "teacherid": 0,
+   "sesskey": "abc",
+   "actionurl": "#",
+   "title": "Remind 9 overdue learners",
+   "intro": "A reminder to the 9 overdue learners. Read it, change anything, then send it. Nothing is sent until you press Send.",
+   "to": "9 overdue learners: Maria Lopez, James Okafor and 7 more",
+   "changeurl": "#",
+   "text": "Hi {firstname},\n\nFire safety refresher was due on 21 November and is required for your role. You are {progress} through and stopped at {stoppedat}, about {timeleft} from the end. Module 3 had a problem that is now fixed, so you can carry on where you stopped.\n\nOpen the course: {courselink}\n\nThank you,\nDana Ruiz",
+   "managers": "Also send a copy to their managers (profile field Manager)",
+   "hasrecipients": true,
+   "send": "Send to 9 learners",
+   "cancelurl": "#",
+   "toteachers": false,
+   "how": "Sent through Moodle™ messaging from your account, so replies come to you. Learners who turned off messages get it as a notification. At their usual time: a background task sends each message from your account within 24 hours, 2 of them now. Until the last one goes, the course timeline shows Reminder to 9 learners, 7 still to send, with Cancel the rest. After you press the button you see: Sent to 2 now. 7 more go out at their usual time by 7 Dec, 7:00 PM.",
+   "when": {
+    "known": "Known for 7 of the 9. The other 2 get it now.",
+    "usual": true
+   },
+   "placeholders": "Placeholders: {firstname}, {progress}, {stoppedat}, {timeleft}, {reasons}, {courselink}. {reasons} writes their risk reasons in plain words.",
+   "sendusual": "Send to 9 learners at their usual time"
+  }
+ }
+}

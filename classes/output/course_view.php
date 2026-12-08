@@ -1523,15 +1523,22 @@ class course_view implements \core\output\named_templatable, \renderable {
                     $sub = $e['unanswered'] ? get_string('coursereport:tl:unanswered', self::C, $e['unanswered']) : '';
                     break;
                 case 'message':
-                    $text = get_string('coursereport:tl:message', self::C, (object) ['what' => get_string(
-                        'coursereport:tl:what:' . $e['extra']['kind'],
-                        self::C
-                    ), 'count' => $e['extra']['count']]);
-                    $sub = $e['extra']['managers'] ? get_string(
-                        'coursereport:tl:messagemanagers',
-                        self::C,
-                        $e['extra']['managers']
-                    ) : '';
+                    $x = $e['extra'];
+                    $what = get_string('coursereport:tl:what:' . $x['kind'], self::C);
+                    if ($x['pending']) {
+                        $text = get_string('coursereport:tl:messagepending', self::C, (object) ['what' => $what,
+                            'count' => $x['count'] + $x['pending'], 'pending' => $x['pending'],
+                            'by' => userdate($x['lastsend'], get_string('strftimedaydatetime', 'langconfig'))]);
+                        $cancel = $this->can_message() ? ['logid' => $x['logid'], 'sesskey' => sesskey(),
+                            'url' => self::url($id, self::TAB_TIMELINE)->out(false)] : null;
+                    } else {
+                        $text = get_string('coursereport:tl:message', self::C, (object) ['what' => $what,
+                            'count' => $x['count']]);
+                    }
+                    $sub = $x['managers'] ? get_string('coursereport:tl:messagemanagers', self::C, $x['managers']) : '';
+                    if ($x['cancelled']) {
+                        $sub = trim($sub . ' ' . get_string('coursereport:tl:messagecancelled', self::C, $x['cancelled']));
+                    }
                     break;
                 case 'health':
                     $text = get_string($e['extra']['to'] < $e['extra']['from'] ? 'coursereport:tl:healthdown'
@@ -1551,7 +1558,9 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'tone' => $e['tone'],
                 'text' => $text,
                 'sub' => $sub,
+                'cancel' => $cancel ?? null,
             ];
+            $cancel = null;
         }
         $periods = [];
         foreach (\local_chronifycompliance\course\timeline::PERIODS as $days) {
@@ -1663,7 +1672,30 @@ class course_view implements \core\output\named_templatable, \renderable {
         $field = $kind === \local_chronifycompliance\course\message::TEACHER ? null
             : \local_chronifycompliance\course\message::manager_field();
         $waiting = array_sum(array_map(fn($r) => $r->waiting, $recipients));
+        $learnerkind = $kind !== \local_chronifycompliance\course\message::TEACHER;
+        $when = null;
+        $how = get_string('coursereport:msg:howtext', self::C, get_string('coursereport:tl:message', self::C, (object) [
+            'what' => get_string('coursereport:tl:what:' . $kind, self::C), 'count' => $count]));
+        if ($learnerkind && $count) {
+            $hours = \local_chronifycompliance\local\activehours::usual_hours(array_keys($recipients));
+            $known = count($hours);
+            $now = time();
+            $by = $hours ? max(array_map(fn($h) => \local_chronifycompliance\local\activehours::next_at($h, $now), $hours)) : 0;
+            $when = [
+                'known' => $known ? get_string('coursereport:msg:known', self::C, (object) ['known' => $known, 'count' => $count,
+                    'rest' => $count - $known]) : get_string('coursereport:msg:knownnone', self::C),
+                'usual' => $known > 0,
+            ];
+            if ($known) {
+                $how = get_string('coursereport:msg:howusual', self::C, (object) ['now' => $count - $known, 'count' => $count,
+                    'later' => $known, 'what' => get_string('coursereport:tl:what:' . $kind, self::C),
+                    'by' => userdate($by, get_string('strftimedaydatetime', 'langconfig'))]);
+            }
+        }
         return [
+            'when' => $when,
+            'placeholders' => $learnerkind ? get_string('coursereport:msg:placeholders', self::C) : '',
+            'sendusual' => get_string('coursereport:msg:sendusual', self::C, $count),
             'kind' => $kind,
             'toteachers' => $kind === \local_chronifycompliance\course\message::TEACHER,
             'courseid' => (int) $this->course->id,
@@ -1685,8 +1717,7 @@ class course_view implements \core\output\named_templatable, \renderable {
             'text' => \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER),
             'managers' => $field ? get_string('coursereport:msg:managers', self::C, format_string($field->name)) : '',
             'hasrecipients' => $count > 0,
-            'how' => get_string('coursereport:msg:howtext', self::C, get_string('coursereport:tl:message', self::C, (object) [
-                'what' => get_string('coursereport:tl:what:' . $kind, self::C), 'count' => $count])),
+            'how' => $how,
             'send' => get_string($count === 1 ? 'coursereport:msg:send1' : 'coursereport:msg:send', self::C, $count),
             'cancelurl' => $back->out(false),
         ];
@@ -1878,9 +1909,17 @@ class course_view implements \core\output\named_templatable, \renderable {
             ), $atrisk['why'], self::url($id, self::TAB_LEARNERS, ['f' => 'atrisk'])->out(false),
                 get_string('coursereport:next:seewho', self::C)];
         }
+        $hint = \local_chronifycompliance\report\whatworks::hint($id);
+        if ($hint) {
+            $steps[] = ['idea', get_string('report:whatworks:p:' . $hint['pattern'] . ':hint', self::C, $hint['diff']),
+                get_string('coursereport:next:hintwhy', self::C, $hint['courses']),
+                (new moodle_url('/local/chronifycompliance/reports.php', ['report' => 'whatworks']))->out(false),
+                get_string('coursereport:next:seewhatworks', self::C)];
+        }
         $out = [];
         foreach ($steps as $i => [$severity, $text, $why, $url, $action]) {
-            $out[] = ['n' => $i + 1, 'severity' => $severity, 'severitylabel' => get_string('severity:' . $severity, self::C),
+            $out[] = ['n' => $i + 1, 'severity' => $severity, 'severitylabel' => $severity === 'idea'
+                ? get_string('coursereport:next:idea', self::C) : get_string('severity:' . $severity, self::C),
                 'text' => $text, 'why' => $why, 'url' => $url, 'action' => $action, 'primary' => $i === 0];
         }
         return $out;

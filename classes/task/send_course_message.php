@@ -49,7 +49,21 @@ class send_course_message extends \core\task\adhoc_task {
             return;
         }
         $recipients = message::recipients($course, $data['kind'], (int) ($data['teacherid'] ?? 0));
-        $sent = message::deliver($course, $sender, $data['kind'], (string) $data['text'], !empty($data['managers']), $recipients);
+        $userids = isset($data['userids']) && is_array($data['userids']) ? array_map('intval', $data['userids']) : null;
+        if ($userids !== null) {
+            // Sent at their usual time: only these people, and only if they still need it.
+            $recipients = array_intersect_key($recipients, array_flip($userids));
+        }
+        $sent = message::deliver(
+            $course,
+            $sender,
+            $data['kind'],
+            (string) $data['text'],
+            !empty($data['managers']),
+            $recipients,
+            (int) ($data['logid'] ?? 0),
+            !empty($data['scheduled']) && $userids !== null ? count($userids) : 0
+        );
         mtrace("Chronify.Compliance: prepared message sent to {$sent} people.");
     }
 }

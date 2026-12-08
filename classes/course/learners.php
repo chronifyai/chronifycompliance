@@ -151,6 +151,8 @@ final class learners {
                 'nextmins' => (int) $row->nextmins,
                 'due' => (int) $row->due,
                 'stopped' => !$completed && $next ? (string) ($names[$next] ?? '') : '',
+                'left' => !$completed && $usual && (int) $usual->mediancompleted > 0
+                    ? (int) round((int) $usual->mediancompleted * (100 - (int) $row->progress) / 100) : 0,
                 'seconds' => $seconds,
                 'estseconds' => (int) $row->estseconds,
                 'pace' => $seconds === null || !$usual ? '' : usertime::pace(
