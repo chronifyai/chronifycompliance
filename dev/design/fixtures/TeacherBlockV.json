@@ -32,9 +32,18 @@
    "button": true
   },
   {
+   "text": "Reach out to 5 this week",
+   "url": "#",
+   "button": false
+  },
+  {
    "text": "Open my course report",
    "url": "#",
    "button": false
   }
- ]
+ ],
+ "atrisk": {
+  "count": "5",
+  "why": "Most not back for a while"
+ }
 }

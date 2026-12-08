@@ -139,7 +139,7 @@ SHOTS = {
                        '.lcc-ct-row .lcc-ct-number', '.lcc-ct-row .lcc-ct-actions']),
     'renewalwave': ('dev/learner-preview.php?board=RenewalWave', [], '.lcc-wave',
                     ['.lcc-wave-busy', '.lcc-wave-bars', '.lcc-wave-table', '.lcc-wave-note']),
-    'teacherblock': ('dev/learner-preview.php?board=TeacherBlock', [], 'aside.lcc-tb',
+    'teacherblock': ('dev/learner-preview.php?board=TeacherBlockV', [], 'aside.lcc-tb',
                      ['.lcc-tb-ask', '.lcc-tb-tiles', '.lcc-tb-next', '.lcc-tb-button']),
 }
 HEIGHT = 760

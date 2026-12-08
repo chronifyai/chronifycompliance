@@ -61,6 +61,7 @@ class answerer {
         'required' => ['/local/chronifycompliance/required.php', [], 'required:title'],
         'notifications' => ['/local/chronifycompliance/notifications.php', [], 'nav:notifications'],
         'sequences' => ['/local/chronifycompliance/notifications.php', ['tab' => 'sequences'], 'notify:tab:sequences'],
+        'reachout' => ['/local/chronifycompliance/reachout.php', [], 'reachout:title'],
         'courseprogress' => ['/local/chronifycompliance/reports.php', ['report' => 'courseprogress'], 'report:courseprogress:name'],
         'withdrawals' => ['/local/chronifycompliance/reports.php', ['report' => 'enrolmenthealth'], 'report:enrolmenthealth:name'],
         'terms' => ['/local/chronifycompliance/terms.php', [], 'terms:title'],
@@ -959,6 +960,13 @@ class answerer {
             $works = new \local_chronifycompliance\report\reports\whatworks();
             $a->sentence = (string) $works->get_headline(\local_chronifycompliance\report\filters::from_array([])) . '. '
                 . get_string('ask:answer:whatworks', self::C);
+            self::page_link($a, $a->q['reads']);
+            return;
+        }
+        if ($a->q['id'] === 'reachoutweek') {
+            global $USER;
+            $count = \local_chronifycompliance\reach\reachout::count_for((int) $USER->id);
+            $a->sentence = get_string($count ? 'ask:answer:reachoutweek' : 'ask:answer:reachoutweek:none', self::C, $count);
             self::page_link($a, $a->q['reads']);
             return;
         }

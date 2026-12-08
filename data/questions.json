@@ -2589,6 +2589,17 @@
     "page:sequences"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "reachoutweek",
+   "number": 212,
+   "area": "progress",
+   "kind": "list",
+   "blanks": [],
+   "reads": [
+    "page:reachout"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

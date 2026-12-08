@@ -71,7 +71,7 @@ next, with a list for advisors.
 people they advise, in every report, answer and dashboard. Teachers also get This course this week on their course
 page and Dashboard, through a small companion block or a panel you turn on.
 
-**Notifications to the right person.** 31 notifications to administrators, teachers, learners, managers and a
+**Notifications to the right person.** 32 notifications to administrators, teachers, learners, managers and a
 compliance contact, through Moodle™ notifications so each person chooses web, email or the app. Everything is off
 until you turn it on, except the two critical alerts to administrators. Each person is told once per problem, within
 a limit, never on weekends except critical alerts. A preview as a real person, Send me a test, a sent log, coverage

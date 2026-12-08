@@ -133,6 +133,13 @@ class cleanup extends \core\task\scheduled_task {
             ['seqold' => $now - \local_chronifycompliance\notify\sequences\membership::KEEP_DAYS * DAYSECS]
         );
 
+        // Reach out: contacts over 90 days old.
+        $counts['contact'] = $this->delete(
+            \local_chronifycompliance\reach\reachout::TABLE,
+            'timecreated < :contactold',
+            ['contactold' => $now - \local_chronifycompliance\reach\reachout::KEEP_DAYS * DAYSECS]
+        );
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',

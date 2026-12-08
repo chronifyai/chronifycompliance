@@ -107,6 +107,14 @@ class block {
                 'url' => course_view::url($id, course_view::TAB_LEARNERS, ['message' => message::STUCK, 'f' => message::STUCK])
                     ->out(false)];
         }
+        $context = \context_course::instance($id);
+        if (has_capability(\local_chronifycompliance\reach\reachout::CAPABILITY, $context)) {
+            $reach = \local_chronifycompliance\reach\reachout::count_course($id, $now);
+            if ($reach) {
+                $actions[] = ['text' => get_string('teacherblock:reachout', self::C, $reach), 'button' => false,
+                    'url' => (new \moodle_url('/local/chronifycompliance/reachout.php', ['course' => $id]))->out(false)];
+            }
+        }
         $actions[] = ['text' => get_string('teacherblock:report', self::C), 'button' => false,
             'url' => course_view::url($id)->out(false)];
         return self::context(

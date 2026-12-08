@@ -89,6 +89,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_gteacher' => ['teacherid'],
         'local_chronifycompliance_recert' => ['resetby'],
         'local_chronifycompliance_dismiss' => ['byuserid'],
+        'local_chronifycompliance_contact' => ['byuserid'],
     ];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
@@ -97,7 +98,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
         'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash',
-        'local_chronifycompliance_activehour', 'local_chronifycompliance_seqin'];
+        'local_chronifycompliance_activehour', 'local_chronifycompliance_seqin',
+        'local_chronifycompliance_contact'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -280,6 +282,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'counts' => 'privacy:metadata:activehour:counts',
             'usualhour' => 'privacy:metadata:activehour:usualhour',
         ], 'privacy:metadata:activehour');
+        $collection->add_database_table('local_chronifycompliance_contact', [
+            'userid' => 'privacy:metadata:contact:userid',
+            'courseid' => 'privacy:metadata:contact:courseid',
+            'byuserid' => 'privacy:metadata:contact:byuserid',
+            'timecreated' => 'privacy:metadata:contact:timecreated',
+        ], 'privacy:metadata:contact');
         $collection->add_database_table('local_chronifycompliance_seqin', [
             'userid' => 'privacy:metadata:seqin:userid',
             'courseid' => 'privacy:metadata:seqin:courseid',
@@ -726,6 +734,9 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($days as $t) {
                     $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
                         'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_contact', ['userid' => $userid], 'timecreated') as $c) {
+                    $data['contacted'][] = ['course' => (int) $c->courseid, 'when' => transform::datetime($c->timecreated)];
                 }
                 foreach ($DB->get_records('local_chronifycompliance_seqin', ['userid' => $userid], 'timejoined') as $s) {
                     $data['nudges'][] = ['sequence' => $s->seqkey, 'course' => (int) $s->courseid, 'step' => (int) $s->step,
