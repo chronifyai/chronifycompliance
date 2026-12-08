@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.36.0 (2026-12-07): Suggest and act (Stage V, second half)
+
+- V5: What works, a report of course patterns across the site (10 courses on each side, spoken of as associations;
+  dataset `patterns`), with a hint in the course Summary's What to do next. Each person's usual hour (table
+  `activehour`, weekly task Note usual hours); prepared messages can go at each person's usual time, with still to
+  send and Cancel the rest on the timeline.
+- V6: nudge sequences. Not started, Stuck and Due soon, off by default with a site switch and a switch per course,
+  steps at each person's usual time through the notification sender (limits, daily cap, no weekends, Pause all). New
+  table `seqin`, task Run nudge sequences every 15 minutes, the Sequences tab with its editor and Nudges for this course
+  on the Training tab.
+- V7: Reach out for teachers: up to five learners per course to reach out to this week with the reasons and the next
+  step, Mark as contacted (new table `contact`) and Dismiss, capability `viewreachout`, the Monday notification Reach
+  out this week and a link in the teacher block.
+- V8: Content needs a look (teachers) and Content health this week (administrators); Content and nudges on the course
+  timeline; Suggested for learners on the Training tab and the learner report: resets only, through the fixer with a
+  preview, the fix history and undo (new `fixer::reset_activity`).
+- V9: Your week, a Monday notification to learners with their courses in progress, off by default.
+- V10: Help (Nudge sequences, Your week and alerts, Reach out, Suggested resets) with three screenshots, Ask questions
+  (213 in the pool), Marketplace text and measurements.
+
 ## 1.35.0 (2026-12-06): Risk with reasons, forecasts and content (Stage V, first half)
 
 - V1: risk score, version 2. Seven parts with points and thresholds in the settings (last access 30, pace 20, never
