@@ -20,10 +20,17 @@ when they should not: missing conditions, pass grades nobody can reach, required
 and courses that start soon without teachers, learners or due dates. The learner diagnostic explains why one person
 has not completed a course.
 
-**One course, one person, everything about them.** The course report shows a course in ten tabs (learners,
-activities, assessment, engagement, time, training, teachers, health and timeline) with what to do next, a forecast
+**One course, one person, everything about them.** The course report shows a course in eleven tabs (learners,
+activities, content, assessment, engagement, time, training, teachers, health and timeline) with what to do next, a forecast
 to the end date and prepared messages for the learners or teachers who need them. The learner report shows one person
 across every course they learn in or teach, with a PDF for an audit file.
+
+**Who needs help, why, and what to fix.** Every learner gets a risk tag with the reasons in plain words (not back for
+two weeks, behind the usual pace, missed a deadline), a Finish by date at their own pace and the next step to take. A
+teacher can dismiss a label that does not fit; it comes back when a new reason appears. The forecast compares a course
+with the same weeks of its last run, and the Content tab lists what to fix in the content, worst first: dead ends,
+activities where more learners leave than before, quiz questions most get wrong, content most skip and slow
+activities. The renewal wave shows who comes due in the next 90 days and how many Reset when due covers.
 
 **SCORM that reports what Moodle™ expects.** 12 content and SCORM checks read each package (version, SCOs, mastery
 score, authoring tool) and what learners' attempts actually reported, then recommend the matching Moodle™ settings.

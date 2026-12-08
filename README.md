@@ -13,7 +13,7 @@ shows one health score for the site, reports on learning across the whole site, 
   Each mapping is prepared by Kanonik from the official text and reviewed by your organization for your site.
   See [docs/frameworks.md](docs/frameworks.md).
 - **34 reports** on completion, progress, assessment, engagement, time, training and the site, opened from a
-  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in ten tabs. Reports read the plugin's own
+  catalog of tiles (Attendance, AI usage and Accessibility show once what they read is installed), plus a learner report that shows one person across every course and a course report that shows one course in eleven tabs. Reports read the plugin's own
   tables, so they open in under a second on large sites.
 - **Ask:** one search box at the top of every page that answers questions from the plugin's own data, with no AI and
   nothing sent. A question builder (who, what, where, when, group by) for what is not typed, ready made dashboards for
@@ -27,7 +27,7 @@ shows one health score for the site, reports on learning across the whole site, 
   notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
   administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 
-Version 1.34.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
+Version 1.35.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ Version 1.34.0. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.34.0.zip`.
+1. Download `local_chronifycompliance-1.35.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
