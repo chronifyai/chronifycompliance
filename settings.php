@@ -467,8 +467,9 @@ if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
         $defaults = \local_chronifycompliance\report\risk_score::DEFAULTS;
         $groups = [
-            'riskparts' => ['risk_access_points', 'risk_access_days', 'risk_pace_points', 'risk_pace_gap',
-                'risk_notstarted_points', 'risk_quiet_points', 'risk_quiet_days'],
+            'riskparts' => ['risk_missed_points', 'risk_missed_count', 'risk_access_points', 'risk_access_days',
+                'risk_quiz_points', 'risk_quiz_gap', 'risk_pace_points', 'risk_pace_gap', 'risk_notstarted_points',
+                'risk_quiet_points', 'risk_quiet_days', 'risk_weekone_points', 'risk_weekone_days'],
             'riskbands' => ['risk_band_medium', 'risk_band_high'],
             'riskaccess' => ['access_risk_days'],
         ];

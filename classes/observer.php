@@ -95,6 +95,7 @@ class observer {
             $DB->delete_records(\local_chronifycompliance\warn\measures::TABLE_DAY, ['courseid' => $courseid]);
             \local_chronifycompliance\local\timetrack::delete_course($courseid);
             \local_chronifycompliance\recert\history::delete_course($courseid);
+            $DB->delete_records(\local_chronifycompliance\fix\label_dismiss::TABLE, ['courseid' => $courseid]);
         });
     }
 
@@ -116,6 +117,8 @@ class observer {
             $DB->delete_records(\local_chronifycompliance\dash\store::TABLE, ['userid' => $userid]);
             \local_chronifycompliance\local\timetrack::delete_user($userid);
             \local_chronifycompliance\recert\history::delete_user($userid);
+            $DB->delete_records(\local_chronifycompliance\fix\label_dismiss::TABLE, ['userid' => $userid]);
+            $DB->set_field(\local_chronifycompliance\fix\label_dismiss::TABLE, 'byuserid', 0, ['byuserid' => $userid]);
         });
     }
 }

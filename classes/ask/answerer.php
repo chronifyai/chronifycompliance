@@ -77,6 +77,7 @@ class answerer {
         'setup' => ['/local/chronifycompliance/setup.php', [], 'nav:help', 'start'],
         'ask' => ['/local/chronifycompliance/index.php', [], 'ask:title', 'ask'],
         'askwords' => ['/local/chronifycompliance/askwords.php', [], 'ask:words:title'],
+        'riskscore' => ['/admin/settings.php', ['section' => 'local_chronifycompliance_risk'], 'settings:risk'],
     ];
     /** @var array Help sections that answer the How to questions. */
     private const HELP = [
@@ -955,7 +956,7 @@ class answerer {
         }
         if (
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
-                'sendeverymonday', 'makebriefingmeeting'], true)
+                'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

@@ -206,6 +206,49 @@ if ($action === 'recertreset' || $action === 'recertcsv') {
     );
 }
 
+if ($action === 'dismissrisk' || $action === 'undismissrisk') {
+    require_sesskey();
+    $learner = required_param('learner', PARAM_INT);
+    if (!\local_chronifycompliance\local\scope::for_user()->allows_user($learner)) {
+        throw new moodle_exception('nopermissions', 'error', '', get_string('risk:why:dismiss', 'local_chronifycompliance'));
+    }
+    $whyurl = new moodle_url($url, array_filter(['tab' => 'learners', 'why' => $learner,
+        'f' => optional_param('f', '', PARAM_ALPHA)]));
+    if ($action === 'dismissrisk') {
+        $row = \local_chronifycompliance\course\risk_explain::row((int) $course->id, $learner);
+        $reasons = $row ? array_values(array_filter(explode(',', (string) $row->reasons))) : [];
+        if ($reasons) {
+            \local_chronifycompliance\fix\fixer::dismiss_label(
+                \local_chronifycompliance\fix\label_dismiss::KIND_RISK,
+                (int) $course->id,
+                $learner,
+                0,
+                $reasons,
+                optional_param('note', '', PARAM_TEXT),
+                (int) $USER->id
+            );
+        }
+        redirect(
+            $whyurl,
+            get_string('risk:why:dismissed', 'local_chronifycompliance'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
+    $fixlogid = required_param('fixlogid', PARAM_INT);
+    $log = \local_chronifycompliance\fix\fix_log::get($fixlogid);
+    if ($log->checkid !== \local_chronifycompliance\fix\label_dismiss::CHECKID || (int) $log->courseid !== (int) $course->id) {
+        throw new moodle_exception('invalidparameter');
+    }
+    \local_chronifycompliance\fix\fixer::undo($fixlogid, (int) $USER->id);
+    redirect(
+        $whyurl,
+        get_string('risk:why:shownagain', 'local_chronifycompliance'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+
 if ($action === 'checklinks') {
     require_sesskey();
     require_capability('local/chronifycompliance:checklinks', $context);
@@ -319,7 +362,7 @@ if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
         optional_param('timeline', 0, PARAM_BOOL) ? optional_param_array('k', [], PARAM_ALPHA) : null,
         optional_param('message', '', PARAM_ALPHA),
         optional_param('teacher', 0, PARAM_INT)
-    ))->with_export(optional_param('export', 0, PARAM_BOOL)));
+    ))->with_export(optional_param('export', 0, PARAM_BOOL))->with_why(optional_param('why', 0, PARAM_INT)));
 } else {
     echo $renderer->course_report($course, $tab);
 }

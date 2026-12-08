@@ -98,16 +98,22 @@ class fixer {
         if ($log->undone) {
             throw new \moodle_exception('error:fixalreadyundone', 'local_chronifycompliance');
         }
-        $check = $log->checkid === completion_reset::CHECKID ? null : check_registry::get_check($log->checkid);
-        if (!$check && $log->checkid !== completion_reset::CHECKID) {
+        $actions = [completion_reset::CHECKID, label_dismiss::CHECKID];
+        $check = in_array($log->checkid, $actions, true) ? null : check_registry::get_check($log->checkid);
+        if (!$check && !in_array($log->checkid, $actions, true)) {
             throw new \moodle_exception('error:checknotfound', 'local_chronifycompliance', '', $log->checkid);
         }
 
         $transaction = $DB->start_delegated_transaction();
         $before = json_decode((string) $log->valuebefore, true) ?: [];
         $after = json_decode((string) $log->valueafter, true) ?: [];
-        $result = $check ? $check->undo_fix($log->fixtype, $before, $after, $log)
-            : completion_reset::undo($before, $fixlogid);
+        if ($check) {
+            $result = $check->undo_fix($log->fixtype, $before, $after, $log);
+        } else if ($log->checkid === label_dismiss::CHECKID) {
+            $result = label_dismiss::undo($after, time());
+        } else {
+            $result = completion_reset::undo($before, $fixlogid);
+        }
         if ($result->success) {
             fix_log::mark_undone($fixlogid, $userid);
             $finding = $log->findingid ? finding_store::get((int) $log->findingid, IGNORE_MISSING) : null;
@@ -163,6 +169,55 @@ class fixer {
         completion_reset::apply($courseid, $before, $how, $byuserid, $fixlogid, $now);
         $transaction->allow_commit();
         self::log_event(\local_chronifycompliance\event\fix_applied::class, $fixlogid, $courseid, completion_reset::CHECKID, 0);
+        return $fixlogid;
+    }
+
+    /**
+     * Dismiss a label: a learner's risk in a course, or a content finding. One transaction and one fix log entry,
+     * so it shows in the fix history and can be undone. Nothing in Moodle changes; the label shows again when a new
+     * reason appears.
+     *
+     * @param string $kind label_dismiss::KIND_RISK or label_dismiss::KIND_CONTENT.
+     * @param int $courseid
+     * @param int $userid The learner, 0 for a content finding.
+     * @param int $itemid Course module of a content finding, 0 for a risk label.
+     * @param string[] $reasons The reasons shown when it was dismissed.
+     * @param string $note
+     * @param int $byuserid
+     * @param int|null $now
+     * @return int Fix log id.
+     */
+    public static function dismiss_label(
+        string $kind,
+        int $courseid,
+        int $userid,
+        int $itemid,
+        array $reasons,
+        string $note,
+        int $byuserid,
+        ?int $now = null
+    ): int {
+        global $DB;
+        $now = $now ?? time();
+        $transaction = $DB->start_delegated_transaction();
+        $before = ['kind' => $kind, 'userid' => $userid, 'itemid' => $itemid, 'reasons' => $reasons];
+        $fixlogid = fix_log::record_action(
+            $courseid,
+            label_dismiss::CHECKID,
+            label_dismiss::FIXTYPE,
+            $before,
+            [],
+            $byuserid
+        );
+        $dismissid = label_dismiss::apply($kind, $courseid, $userid, $itemid, $reasons, $note, $byuserid, $fixlogid, $now);
+        $DB->set_field(
+            'local_chronifycompliance_fixlog',
+            'valueafter',
+            json_encode(['dismissid' => $dismissid]),
+            ['id' => $fixlogid]
+        );
+        $transaction->allow_commit();
+        self::log_event(\local_chronifycompliance\event\fix_applied::class, $fixlogid, $courseid, label_dismiss::CHECKID, 0);
         return $fixlogid;
     }
 

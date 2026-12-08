@@ -230,11 +230,14 @@ class cleanup extends \core\task\scheduled_task {
         // Ask: pairings of questions gone from the pool, and pairings chosen once a year ago or more.
         $counts['askpairs'] = \local_chronifycompliance\ask\learned::cleanup($now);
 
+        // Dismissed labels that ended a year ago or more.
+        $counts['dismiss'] = \local_chronifycompliance\fix\label_dismiss::cleanup($now);
+
         // Rows of deleted courses (normally removed by the course_deleted observer).
         foreach (
             ['local_chronifycompliance_finding', 'local_chronifycompliance_fixlog', 'local_chronifycompliance_audit',
                 'local_chronifycompliance_link', 'local_chronifycompliance_linkcheck', 'local_chronifycompliance_msglog',
-                'local_chronifycompliance_cweek', 'local_chronifycompliance_recert'] as $table
+                'local_chronifycompliance_cweek', 'local_chronifycompliance_recert', 'local_chronifycompliance_dismiss'] as $table
         ) {
             $counts[$table] = $this->delete(
                 $table,

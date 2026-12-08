@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/course_why
+
+    Course report: why a learner has their risk label, in a panel over the Learners tab. The reasons, every part of
+    the score with what we see and its points, Dismiss with a note, and earlier dismissals.
+
+    Example context (json):
+    {
+        "courseid": 5, "learnerid": 7, "sesskey": "abc", "actionurl": "#", "cancelurl": "#", "status": "",
+        "kicker": "FIRE SAFETY REFRESHER · RISK", "title": "Why James Okafor is At risk", "band": "high",
+        "bandlabel": "AT RISK", "scoreline": "Score 72 of 100. At risk from 70.",
+        "reasons": [{"text": "Not back for 22 days"}], "hasreasons": true, "reasonscsv": "access",
+        "parts": [{"name": "Last access", "seen": "Not back for 22 days", "points": "22 / 30", "given": true}],
+        "how": "Seven parts.", "dismissed": null, "candismiss": true, "earlier": [], "hasearlier": false,
+        "remindurl": "#"
+    }
+}}
+<div class="lcc-cr-msgback" data-region="course-why">
+    <div class="lcc-cr-msg lcc-why" role="dialog" aria-modal="true" aria-labelledby="lcc-why-title">
+    <form class="lcc-cr-msgform" method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="id" value="{{courseid}}">
+        <input type="hidden" name="learner" value="{{learnerid}}">
+        <input type="hidden" name="reasons" value="{{reasonscsv}}">
+        <input type="hidden" name="f" value="{{status}}">
+        {{#dismissed}}<input type="hidden" name="fixlogid" value="{{fixlogid}}">{{/dismissed}}
+        <div class="lcc-cr-msghead">
+            <a class="lcc-cr-msgclose" href="{{cancelurl}}" aria-label="{{#str}}coursereport:msg:close, local_chronifycompliance{{/str}}">&times;</a>
+            <div class="lcc-dmono lcc-cr-msgkicker">{{kicker}}</div>
+            <h2 id="lcc-why-title">{{title}}</h2>
+            <div class="lcc-why-score"><span class="lcc-why-band lcc-why-band-{{band}}">{{bandlabel}}</span><span>{{scoreline}}</span></div>
+        </div>
+        <div class="lcc-cr-msgbody">
+            {{#hasreasons}}
+            <div class="lcc-dmono lcc-why-label">{{#str}}risk:why:reasons, local_chronifycompliance{{/str}}</div>
+            <ol class="lcc-why-reasons">{{#reasons}}<li>{{text}}.</li>{{/reasons}}</ol>
+            {{/hasreasons}}
+            <div class="lcc-dmono lcc-why-label">{{#str}}risk:why:made, local_chronifycompliance{{/str}}</div>
+            <div class="lcc-why-tablewrap" tabindex="0">
+                <table class="lcc-why-parts">
+                    <thead><tr>
+                        <th scope="col">{{#str}}risk:why:col:part, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}risk:why:col:seen, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-why-num">{{#str}}risk:why:col:points, local_chronifycompliance{{/str}}</th>
+                    </tr></thead>
+                    <tbody>
+                    {{#parts}}<tr class="{{^given}}lcc-why-none{{/given}}"><td><b>{{name}}</b></td><td>{{seen}}</td><td class="lcc-why-num lcc-dmono">{{points}}</td></tr>{{/parts}}
+                    </tbody>
+                </table>
+            </div>
+            <p class="lcc-why-how">{{how}}</p>
+            {{#candismiss}}
+            <div class="lcc-dmono lcc-why-label lcc-why-rule">{{#str}}risk:why:dismisslabel, local_chronifycompliance{{/str}}</div>
+            <label class="lcc-cr-msgfield" for="lcc-why-note">{{#str}}risk:why:note, local_chronifycompliance{{/str}}
+                <textarea id="lcc-why-note" name="note" rows="2" maxlength="1000">{{note}}</textarea>
+            </label>
+            <p class="lcc-why-how">{{#str}}risk:why:dismisshelp, local_chronifycompliance, {{name}}{{/str}}</p>
+            {{/candismiss}}
+            {{#dismissed}}
+            <div class="lcc-dmono lcc-why-label lcc-why-rule">{{#str}}risk:why:dismissednow, local_chronifycompliance{{/str}}</div>
+            <p class="lcc-why-how">{{text}}</p>
+            {{/dismissed}}
+            {{#hasearlier}}
+            <div class="lcc-dmono lcc-why-label lcc-why-muted">{{#str}}risk:why:earlierlabel, local_chronifycompliance{{/str}}</div>
+            <div class="lcc-why-earlier">{{#earlier}}<div>{{text}}</div>{{/earlier}}</div>
+            {{/hasearlier}}
+        </div>
+        <div class="lcc-cr-msgfoot">
+            {{#candismiss}}<button type="submit" name="action" value="dismissrisk" class="lcc-dbtn lcc-dbtn-ink">{{#str}}risk:why:dismiss, local_chronifycompliance{{/str}}</button>{{/candismiss}}
+            {{#dismissed}}<button type="submit" name="action" value="undismissrisk" class="lcc-dbtn lcc-dbtn-ink">{{#str}}risk:why:showagain, local_chronifycompliance{{/str}}</button>{{/dismissed}}
+            {{#remindurl}}<a class="lcc-dbtn" href="{{remindurl}}">{{#str}}risk:why:remind, local_chronifycompliance{{/str}}</a>{{/remindurl}}
+            <a class="lcc-cr-msgcancel" href="{{cancelurl}}">{{#str}}risk:why:close, local_chronifycompliance{{/str}}</a>
+        </div>
+    </form>
+    </div>
+</div>

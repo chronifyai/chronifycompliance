@@ -28,7 +28,7 @@
             "tabs": [{"label": "Summary", "url": "#", "active": true, "count": null}], "summarytext": "",
             "exporturl": "#", "courseurl": "#", "summary": null, "learners": null, "activities": null, "assessment": null,
             "engagement": null, "time": null, "training": null, "teachers": null,
-            "launch": null, "timeline": null, "message": null, "export": null,
+            "launch": null, "timeline": null, "message": null, "why": null, "export": null,
             "health": null}
     }
 }}
@@ -77,6 +77,7 @@
             {{#timeline}}{{> local_chronifycompliance/course_view_timeline }}{{/timeline}}
         </section>
         {{#message}}{{> local_chronifycompliance/course_message }}{{/message}}
+        {{#why}}{{> local_chronifycompliance/course_why }}{{/why}}
     {{/course}}
 </div>
 {{#js}}

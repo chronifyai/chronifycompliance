@@ -201,9 +201,12 @@ class course_report implements \core\output\named_templatable, \renderable {
         $rows = [];
         $reset = \local_chronifycompliance\fix\completion_reset::CHECKID;
         $people = [];
+        $dismiss = \local_chronifycompliance\fix\label_dismiss::CHECKID;
         foreach ($records as $record) {
             if ($record->checkid === $reset) {
                 $people[] = (int) (json_decode((string) $record->valuebefore, true)['completion']['userid'] ?? 0);
+            } else if ($record->checkid === $dismiss) {
+                $people[] = (int) (json_decode((string) $record->valuebefore, true)['userid'] ?? 0);
             }
         }
         $people = $people ? $DB->get_records_list(
@@ -225,6 +228,10 @@ class course_report implements \core\output\named_templatable, \renderable {
             if ($record->checkid === $reset) {
                 $person = (int) (json_decode((string) $record->valuebefore, true)['completion']['userid'] ?? 0);
                 $checkname = get_string('recert:history:name', $component) . ': '
+                    . (isset($people[$person]) ? fullname($people[$person]) : get_string('unknownuser'));
+            } else if ($record->checkid === $dismiss) {
+                $person = (int) (json_decode((string) $record->valuebefore, true)['userid'] ?? 0);
+                $checkname = get_string('dismiss:history:name', $component) . ': '
                     . (isset($people[$person]) ? fullname($people[$person]) : get_string('unknownuser'));
             }
             $rows[] = [

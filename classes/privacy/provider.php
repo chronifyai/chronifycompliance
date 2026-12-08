@@ -80,13 +80,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_qatt', 'local_chronifycompliance_modview', 'local_chronifycompliance_dropuser',
         'local_chronifycompliance_ctime', 'local_chronifycompliance_fpost', 'local_chronifycompliance_hatt',
         'local_chronifycompliance_sesday', 'local_chronifycompliance_attlog', 'local_chronifycompliance_attuser',
-        'local_chronifycompliance_recert'];
+        'local_chronifycompliance_recert', 'local_chronifycompliance_dismiss'];
     /** @var array Columns naming a teacher in data layer tables with a course id (set to 0 when the teacher goes). */
     private const STAFF_TABLES = [
         'local_chronifycompliance_asub' => ['graderid'],
         'local_chronifycompliance_aitem' => ['teacherid'],
         'local_chronifycompliance_gteacher' => ['teacherid'],
         'local_chronifycompliance_recert' => ['resetby'],
+        'local_chronifycompliance_dismiss' => ['byuserid'],
     ];
     /** @var string[] Data layer tables about a person's account, keyed by user id only (system context). */
     private const PERSON_TABLES = ['local_chronifycompliance_people', 'local_chronifycompliance_userfield',
@@ -182,6 +183,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'progress' => 'privacy:metadata:progress:progress',
             'lastaccess' => 'privacy:metadata:progress:lastaccess',
             'risk' => 'privacy:metadata:progress:risk',
+            'reasons' => 'privacy:metadata:progress:reasons',
+            'parts' => 'privacy:metadata:progress:parts',
+            'dismissed' => 'privacy:metadata:progress:dismissed',
+            'finishby' => 'privacy:metadata:progress:finishby',
+            'nextcmid' => 'privacy:metadata:progress:nextcmid',
         ], 'privacy:metadata:progress');
         $collection->add_database_table('local_chronifycompliance_fpost', [
             'userid' => 'privacy:metadata:fpost:userid',
@@ -346,6 +352,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'timereset' => 'privacy:metadata:recert:timereset',
             'resetby' => 'privacy:metadata:recert:resetby',
         ], 'privacy:metadata:recert');
+        $collection->add_database_table('local_chronifycompliance_dismiss', [
+            'userid' => 'privacy:metadata:dismiss:userid',
+            'courseid' => 'privacy:metadata:dismiss:courseid',
+            'reasons' => 'privacy:metadata:dismiss:reasons',
+            'note' => 'privacy:metadata:dismiss:note',
+            'byuserid' => 'privacy:metadata:dismiss:byuserid',
+            'timecreated' => 'privacy:metadata:dismiss:timecreated',
+        ], 'privacy:metadata:dismiss');
         $collection->add_database_table('local_chronifycompliance_fwreview', [
             'userid' => 'privacy:metadata:fwreview:userid',
             'name' => 'privacy:metadata:fwreview:name',

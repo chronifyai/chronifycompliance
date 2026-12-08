@@ -2457,6 +2457,39 @@
     "page:terms"
    ],
    "capability": "moodle/site:config"
+  },
+  {
+   "id": "whylearneratrisk",
+   "number": 200,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:courseprogress"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "howriskscoreworks",
+   "number": 201,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:riskscore"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "dismissrisklabel",
+   "number": 202,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

@@ -9580,3 +9580,151 @@ textarea.lcc-nt-box {
         max-width: none;
     }
 }
+
+/* Why this label (step V1): the risk explanation panel over the course report. */
+.lcc-why-score {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.lcc-why-band {
+    font-family: "Chronify Geist Mono", "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border: 1px solid currentcolor;
+    white-space: nowrap;
+}
+
+.lcc-why-band-high {
+    color: #c2300f;
+    background: #fdf1ec;
+}
+
+.lcc-why-band-medium {
+    color: #8a5a00;
+    background: #fbf2dc;
+}
+
+.lcc-why-band-low {
+    color: #2f6b00;
+    background: #e8f3dd;
+}
+
+.lcc-why-label {
+    font-size: 11px;
+    line-height: 21px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--lcc-ink);
+}
+
+.lcc-why-muted {
+    color: var(--lcc-muted);
+}
+
+.lcc-why-rule {
+    border-top: 1px solid #e3e5e9;
+    padding-top: 16px;
+}
+
+.lcc-designed .lcc-why-reasons {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.lcc-why-tablewrap {
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.lcc-designed .lcc-why-parts {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.lcc-designed .lcc-why-parts th {
+    border-bottom: 2px solid var(--lcc-ink);
+    font-family: "Chronify Geist Mono", "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #4a4f57;
+    padding: 9px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.lcc-designed .lcc-why-parts td {
+    line-height: normal;
+    border-bottom: 1px solid #e3e5e9;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.lcc-designed .lcc-why-parts th:first-child,
+.lcc-designed .lcc-why-parts td:first-child {
+    padding-left: 16px;
+}
+
+.lcc-designed .lcc-why-parts b {
+    font-weight: 600;
+}
+
+.lcc-designed .lcc-why-parts .lcc-why-num {
+    text-align: right;
+}
+
+.lcc-designed .lcc-why-parts td.lcc-why-num {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.lcc-designed .lcc-why-none td {
+    color: #9aa0a8;
+}
+
+.lcc-designed .lcc-why-how {
+    margin: 0;
+    font-size: 13px;
+    color: #4a4f57;
+    line-height: 1.5;
+}
+
+.lcc-why-earlier {
+    font-size: 13px;
+    color: #3a3f47;
+    line-height: 1.6;
+}
+
+.lcc-why textarea {
+    border: 1px solid #8a8f97;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.lcc-cr-msg.lcc-why {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100%;
+}
+
+.lcc-why .lcc-cr-msgform {
+    min-height: 0;
+}
+
+.lcc-why .lcc-cr-msgbody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
