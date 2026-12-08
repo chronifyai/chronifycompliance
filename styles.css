@@ -9183,28 +9183,6 @@ textarea.lcc-nt-box {
 .lcc-app .lcc-ask-build {
     margin-left: auto;
 }
-.lcc-ask-topbar {
-    display: flex;
-    align-items: center;
-}
-.lcc-ask-topbtn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 7px 12px;
-    background: #fff;
-    border: 1px solid #d5d8dd;
-    font-size: 13px;
-    color: #3a3f47;
-    text-decoration: none;
-}
-.lcc-ask-topbtn:hover,
-.lcc-ask-topbtn:focus {
-    color: #0d1117;
-    border-color: #0d1117;
-    text-decoration: none;
-}
 
 @media (max-width: 900px) {
     .lcc-app .lcc-ask-areas {

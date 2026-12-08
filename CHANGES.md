@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.4 (2026-12-07): No Ask button in the Moodle™ top bar
+
+- The plugin no longer adds an Ask button to the Moodle™ top bar. Ask stays as the search box at the top of every page
+  of the plugin.
+
 ## 1.37.3 (2026-12-07): Every course name opens its report
 
 - Course names in Time spent, Teacher activity and Attendance open the course report in the plugin, like every
