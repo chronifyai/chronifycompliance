@@ -10060,3 +10060,182 @@ textarea.lcc-nt-box {
     font-weight: 400;
     margin-left: 6px;
 }
+
+/* Course report, Content tab (step V4, CRContent board). */
+.lcc-cr-segactions .lcc-ct-dismissedlink {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.lcc-ct-list {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 6px 20px 4px;
+}
+
+.lcc-ct-kicker {
+    padding-top: 10px;
+    line-height: 20px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.lcc-ct-list ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lcc-ct-row {
+    display: grid;
+    grid-template-columns: 28px 150px minmax(0, 1fr) 120px auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #e3e5e9;
+}
+
+.lcc-ct-index {
+    font-family: "Geist Mono", monospace;
+    font-size: 14px;
+}
+
+.lcc-ct-tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    white-space: nowrap;
+    color: #4a4f57;
+    background: #fff;
+    border: 1px solid #4a4f57;
+}
+
+.lcc-ct-tag[data-tone="crit"] {
+    color: var(--lcc-crit);
+    background: #fdf1ec;
+    border-color: var(--lcc-crit);
+}
+
+.lcc-ct-tag[data-tone="warn"] {
+    color: #8a5a00;
+    background: #fbf2dc;
+    border-color: #8a5a00;
+}
+
+.lcc-ct-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.lcc-ct-detail {
+    font-size: 13px;
+    color: #4a4f57;
+    margin-top: 2px;
+}
+
+.lcc-ct-number {
+    text-align: right;
+}
+
+.lcc-ct-number b {
+    font-size: 20px;
+    letter-spacing: -.02em;
+}
+
+.lcc-ct-number div {
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    color: #5f646c;
+    letter-spacing: .04em;
+}
+
+.lcc-ct-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.lcc-ct-actions form {
+    margin: 0;
+}
+
+.lcc-ct-actions a.lcc-dbtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+}
+
+.lcc-ct-dismiss {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+    color: #4a4f57;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.lcc-ct-note {
+    margin: 0;
+    font-size: 13px;
+    color: #4a4f57;
+    line-height: 1.5;
+}
+
+.lcc-cr-actslow {
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #8a5a00;
+    border: 1px solid #8a5a00;
+    padding: 1px 4px;
+    margin-left: 4px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.lcc-ti-acts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lcc-ti-act {
+    display: grid;
+    grid-template-columns: 24px 220px minmax(0, 1fr) 90px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.lcc-ti-act > span:first-child {
+    font-size: 11px;
+    color: #5f646c;
+}
+
+.lcc-ti-act > span:last-child {
+    font-size: 12px;
+    text-align: right;
+}
+
+.lcc-ti-act .lcc-dtrack {
+    display: block;
+}
+
+.lcc-dcard-note a.lcc-strong {
+    font-weight: 600;
+}
+
+.lcc-ct-actions a.lcc-dbtn-ink,
+.lcc-ct-actions a.lcc-dbtn-ink:hover {
+    color: #fff;
+}

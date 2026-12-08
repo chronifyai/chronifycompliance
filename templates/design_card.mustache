@@ -130,5 +130,5 @@
             {{#numbers}}<div class="lcc-dnum"><div class="lcc-dnum-label">{{label}}</div><b class="lcc-dnum-value">{{value}}</b>{{#suffix}}<span class="lcc-dmono lcc-dtone-{{tone}}">{{suffix}}</span>{{/suffix}}</div>{{/numbers}}
         </div>
     {{/chart.nums}}
-    {{#note}}<div class="lcc-dcard-note">{{note}}</div>{{/note}}
+    {{#note}}<div class="lcc-dcard-note">{{note}}{{#notelink}} <a href="{{url}}" class="lcc-strong">{{text}}</a>{{/notelink}}</div>{{/note}}
 </section>

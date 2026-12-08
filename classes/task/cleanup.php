@@ -119,6 +119,13 @@ class cleanup extends \core\task\scheduled_task {
             []
         );
 
+        // Content findings of courses that no longer exist (the nightly task replaces the others).
+        $counts['content'] = $this->delete(
+            \local_chronifycompliance\content\finder::TABLE,
+            'NOT EXISTS (SELECT 1 FROM {course} c WHERE c.id = courseid)',
+            []
+        );
+
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(
             'local_chronifycompliance_fixplan',
