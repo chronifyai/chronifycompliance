@@ -26,7 +26,7 @@ use local_chronifycompliance\plugins\installed;
  * number gives the date) and Moodle's own update check knows nothing newer. One finding per plugin.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pluginabandoned extends security_check {

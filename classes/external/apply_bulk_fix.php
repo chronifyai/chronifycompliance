@@ -27,7 +27,7 @@ use local_chronifycompliance\fix\bulk_fixer;
  * Apply the one click fixes of many courses that were shown in the combined preview.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class apply_bulk_fix extends external_api {

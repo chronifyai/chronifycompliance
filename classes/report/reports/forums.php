@@ -25,7 +25,7 @@ use local_chronifycompliance\report\filters;
  * Forums: busy forums, posts with no reply, and how long replies take. Built from the RepForums design board.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class forums extends designed_report {

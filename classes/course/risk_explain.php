@@ -26,7 +26,7 @@ use local_chronifycompliance\report\risk_score;
  * see and its points, and whether the label was dismissed. Reads the learner's row of the current progress pass.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class risk_explain {

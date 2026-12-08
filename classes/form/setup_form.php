@@ -27,7 +27,7 @@ require_once($CFG->libdir . '/formslib.php');
  * from the Frameworks view: Save changes and Cancel only).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class setup_form extends \moodleform {

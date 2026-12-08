@@ -27,7 +27,7 @@ use local_chronifycompliance\learner\explainer;
  * Explain why a learner has or has not completed a course.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class explain_user_completion extends external_api {

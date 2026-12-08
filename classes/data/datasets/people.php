@@ -25,7 +25,7 @@ use local_chronifycompliance\data\dataset;
  * table, read by id, for the User access report and the profile field filters.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class people extends dataset {

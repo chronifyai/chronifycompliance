@@ -22,7 +22,7 @@ use local_chronifycompliance\notify\item;
  * Team completions: on the first day of the month, to each manager, how many courses their team completed last month.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class teamcompletion extends manager_base {

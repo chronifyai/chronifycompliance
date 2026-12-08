@@ -22,7 +22,7 @@ namespace local_chronifycompliance\check;
  * so the change goes through the fixer like any other fix: one transaction, one fix log entry, undo.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 interface guided_fix {

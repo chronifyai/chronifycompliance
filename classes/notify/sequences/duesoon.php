@@ -23,7 +23,7 @@ use local_chronifycompliance\data\dataset;
  * date, a note to the teacher 2 days before.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class duesoon extends sequence {

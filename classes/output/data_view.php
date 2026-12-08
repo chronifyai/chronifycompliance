@@ -29,7 +29,7 @@ use renderer_base;
  * now and Pause all; the refresh settings.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class data_view implements \core\output\named_templatable, \renderable {

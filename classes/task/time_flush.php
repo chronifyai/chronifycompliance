@@ -20,7 +20,7 @@ namespace local_chronifycompliance\task;
  * Every minute: add the time tracking beats up into daily totals and sessions, and empty the buffer.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class time_flush extends \core\task\scheduled_task {

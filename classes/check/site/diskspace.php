@@ -24,7 +24,7 @@ use local_chronifycompliance\check\site_check;
  * Little free disk space where moodledata lives: under 10% or under 5 GB (Warning), under 5% (Critical).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class diskspace extends site_check {

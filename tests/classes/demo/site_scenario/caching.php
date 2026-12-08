@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * The template cache off fails; both caches on passes (the file cache store is fine on a small site).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class caching extends site_scenario {

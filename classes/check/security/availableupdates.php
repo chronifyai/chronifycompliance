@@ -25,7 +25,7 @@ use local_chronifycompliance\check\security_check;
  * reports when Moodle does not check for updates. Reads what Moodle already fetched; makes no web request.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class availableupdates extends security_check {

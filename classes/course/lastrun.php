@@ -26,7 +26,7 @@ use local_chronifycompliance\warn\terms;
  * keeps 400 days, so nothing shows until the course has a year (or a term) of history.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lastrun {

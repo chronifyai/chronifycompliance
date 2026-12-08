@@ -24,7 +24,7 @@ use local_chronifycompliance\data\row_dataset;
  * A snapshot read course by course; views come from the module views dataset and completions from Moodle.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dropoff extends row_dataset {

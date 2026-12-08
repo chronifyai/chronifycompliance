@@ -29,7 +29,7 @@ use local_chronifycompliance\local\finding_store;
  * Record that the administrator sent a request to the experts from their own mail app.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class record_expert_request extends external_api {

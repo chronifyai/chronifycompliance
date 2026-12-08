@@ -30,7 +30,7 @@ use local_chronifycompliance\fix\fix_result;
  * missing pass mark as "any grade"). Course grade criterion without a pass value never completes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class nopassgrade extends course_check {

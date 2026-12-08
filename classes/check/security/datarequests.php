@@ -24,7 +24,7 @@ use local_chronifycompliance\check\security_check;
  * Data requests (export or delete) waiting more than a month. GDPR asks for an answer within one month.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class datarequests extends security_check {

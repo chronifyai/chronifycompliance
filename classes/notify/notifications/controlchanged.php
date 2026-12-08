@@ -25,7 +25,7 @@ use local_chronifycompliance\notify\item;
  * between Met, Partly met and Not met. The first run only notes where each stands.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlchanged extends compliance_base {

@@ -23,7 +23,7 @@ namespace local_chronifycompliance\local;
  * The same steps run in amd/src/colors.js for themes whose colour is known only in the browser.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class palette {

@@ -26,7 +26,7 @@ use local_chronifycompliance\local\scan_manager;
  * Checks the links of one course, on request from the course report.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class check_links extends \core\task\adhoc_task {

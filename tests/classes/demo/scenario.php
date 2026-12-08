@@ -23,7 +23,7 @@ namespace local_chronifycompliance\tests\demo;
  * They are used by tests/cli/seed_demo.php and by the PHPUnit tests of the checks.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class scenario {

@@ -24,7 +24,7 @@ use local_chronifycompliance\data\row_dataset;
  * taken and how many finished within the expected days. A snapshot of the course completions, read by id.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completiontime extends row_dataset {

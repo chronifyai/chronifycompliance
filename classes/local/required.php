@@ -22,7 +22,7 @@ namespace local_chronifycompliance\local;
  * members must take it even when they are not enrolled yet. Kept in one plugin setting as course id => rule.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class required {

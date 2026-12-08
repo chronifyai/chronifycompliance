@@ -34,7 +34,7 @@ use local_chronifycompliance\fix\fix_result;
  * Only activities that count (course criteria or completion restrictions) are reported.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class overlapgrade extends course_check {

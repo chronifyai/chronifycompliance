@@ -30,7 +30,7 @@ use local_chronifycompliance\warn\terms;
  * A snapshot of active enrolments, read by user enrolment id, for the Course progress report.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class progress extends dataset {

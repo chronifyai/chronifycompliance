@@ -25,7 +25,7 @@ use renderer_base;
  * Lists only the pages that exist in this version, so the bar grows as workspaces are added.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class workspace_nav implements \core\output\named_templatable, \renderable {

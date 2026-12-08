@@ -26,7 +26,7 @@ use moodle_url;
  * Each section has a dashboard (its first tab), the packs its score counts and the expert team that helps with it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sections {

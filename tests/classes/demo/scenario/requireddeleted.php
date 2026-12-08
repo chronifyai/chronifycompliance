@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the requireddeleted check: Completion requires an activity that no longer exists.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class requireddeleted extends scenario {

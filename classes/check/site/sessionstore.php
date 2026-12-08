@@ -24,7 +24,7 @@ use local_chronifycompliance\check\site_check;
  * Sessions are kept in the database or in files on a site with 1,000 or more people active in 30 days.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sessionstore extends site_check {

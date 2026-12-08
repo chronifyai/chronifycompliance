@@ -24,7 +24,7 @@ use local_chronifycompliance\check\base_check;
  * Register a callback in your plugin's db/hooks.php and call add_check() for each check.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\core\attribute\label('Allows plugins to register additional Chronify.Compliance checks.')]

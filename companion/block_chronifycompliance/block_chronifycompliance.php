@@ -19,7 +19,7 @@
  * figures and the next thing to do come from local_chronifycompliance, read from its own tables.
  *
  * @package    block_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_chronifycompliance extends block_base {

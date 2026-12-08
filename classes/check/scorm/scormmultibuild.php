@@ -29,7 +29,7 @@ use local_chronifycompliance\scorm\package_analyzer;
  * it works, but only while every build is republished from the same source.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormmultibuild extends scorm_check {

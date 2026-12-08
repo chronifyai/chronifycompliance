@@ -24,7 +24,7 @@ use local_chronifycompliance\check\site_check;
  * Ad hoc tasks pile up: one has waited over an hour, or more than 1,000 are due.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class adhocbacklog extends site_check {

@@ -27,7 +27,7 @@ use local_chronifycompliance\plugins\installed;
  * per plugin, Critical when the installed release is older than the fix, Warning when the release cannot be compared.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pluginvulnerable extends security_check {

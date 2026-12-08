@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the prereqbroken check: Completion requires another course that does not track completion.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class prereqbroken extends scenario {

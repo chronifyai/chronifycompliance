@@ -25,7 +25,7 @@ use local_chronifycompliance\fix\fixer;
  * Nightly: opens a course again for people whose renewal is due, in courses where Reset when due is on.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class recertify extends \core\task\scheduled_task {

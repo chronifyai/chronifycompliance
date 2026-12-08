@@ -31,7 +31,7 @@ use local_chronifycompliance\data\datasets\quizzes;
  * dates of assignments not submitted, an assignment's grade, a quiz's allowed attempts and pass mark, a badge's expiry.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class activity_data {

@@ -22,7 +22,7 @@ use local_chronifycompliance\report\summary_store;
  * Daily summaries for the reports catalog, after the nightly refresh: the tiles' numbers and charts.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_summaries extends \core\task\scheduled_task {

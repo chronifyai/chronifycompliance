@@ -20,7 +20,7 @@ namespace local_chronifycompliance\reportbuilder\local\filters;
  * Courses with an open finding of a check.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class check_filter extends open_finding {

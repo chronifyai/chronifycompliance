@@ -25,7 +25,7 @@ use local_chronifycompliance\check\site_check;
  * Large sites that keep the application cache in files are told about faster stores.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class caching extends site_check {

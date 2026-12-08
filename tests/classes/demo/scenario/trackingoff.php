@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the trackingoff check: Completion tracking is off in the course, but an activity has a completion condition.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class trackingoff extends scenario {

@@ -21,7 +21,7 @@ namespace local_chronifycompliance\task;
  * after the data refresh, so dashboards can say what changed week on week.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class note_warnings extends \core\task\scheduled_task {

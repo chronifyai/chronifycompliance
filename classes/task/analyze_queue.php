@@ -27,7 +27,7 @@ use local_chronifycompliance\scorm\package_analyzer;
  * paused. Courses using an analyzed package are queued for a re-audit so their SCORM findings appear.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class analyze_queue extends \core\task\scheduled_task {

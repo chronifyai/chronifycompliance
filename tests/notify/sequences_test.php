@@ -30,7 +30,7 @@ use local_chronifycompliance\output\notifications_sequences;
  *
  * @package    local_chronifycompliance
  * @category   test
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\notify\sequences\sequence
  * @covers     \local_chronifycompliance\notify\sequences\membership

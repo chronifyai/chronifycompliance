@@ -26,7 +26,7 @@ namespace local_chronifycompliance\report;
  * Each part keeps the facts behind it, so a page can say why in plain words; profile fields are never part of it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class risk_score {

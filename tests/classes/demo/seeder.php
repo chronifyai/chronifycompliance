@@ -22,7 +22,7 @@ namespace local_chronifycompliance\tests\demo;
  * Refuses to run on sites with more than MAX_USERS users, so it can never touch a production site.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class seeder {

@@ -23,7 +23,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * 2% free where moodledata lives fails; half the disk free passes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class diskspace extends site_scenario {

@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * A 6 character minimum and no lockout fail; 12 characters and lockout after 10 tries pass.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class passwordstrength extends site_scenario {

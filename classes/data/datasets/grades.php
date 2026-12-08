@@ -23,7 +23,7 @@ use local_chronifycompliance\data\row_dataset;
  * percentage too (half the course total when the course sets none). A snapshot of the course total grades, read by id.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class grades extends row_dataset {

@@ -24,7 +24,7 @@ use local_chronifycompliance\dash\store;
  * person chooses web, email or the app. Worked out as the owner, so it holds only what they may see.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class send_dashboards extends \core\task\scheduled_task {

@@ -25,7 +25,7 @@ use local_chronifycompliance\report\base_report;
  * Report builder entity of one row of a ready report's detail table, built from the report's table description.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_row extends base {

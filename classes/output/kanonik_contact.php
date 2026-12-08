@@ -26,7 +26,7 @@ use moodle_url;
  * sends from their own mail app. The plugin sends nothing; it only remembers the day the email was prepared.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class kanonik_contact implements \core\output\named_templatable, \renderable {

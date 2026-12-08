@@ -22,7 +22,7 @@ use moodle_url;
  * Start and cancel buttons of the site scan, shared by the dashboard and the Completion workspace.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scan_controls {

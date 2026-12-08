@@ -24,7 +24,7 @@ use local_chronifycompliance\check\site_check;
  * Completion tracking is disabled for the site while courses have completion set up, so none of it works.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completiondisabled extends site_check {

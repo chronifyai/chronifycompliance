@@ -26,7 +26,7 @@ use local_chronifycompliance\scorm\inspector;
  * Analyze the package of a SCORM activity: what it reports, recommended settings, speed and display.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class analyze_scorm extends external_api {

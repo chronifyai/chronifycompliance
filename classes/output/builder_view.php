@@ -25,7 +25,7 @@ use moodle_url;
  * answer's first sentence as a preview, and what can be asked about.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class builder_view implements \renderable, \templatable {

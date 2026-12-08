@@ -24,7 +24,7 @@ use local_chronifycompliance\notify\item;
  * 14 days. Skips a manager whose team has nothing due.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class teamsummary extends manager_base {

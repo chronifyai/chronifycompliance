@@ -24,7 +24,7 @@ use local_chronifycompliance\data\row_dataset;
  * row per category. A snapshot of the question bank entries, read by id.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class questionbank extends row_dataset {

@@ -34,7 +34,7 @@ use local_chronifycompliance\scorm\package_analyzer;
  * Activities graded by "learning objects" are skipped: their grade is the number of completed SCOs.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormgradenoscore extends scorm_check {

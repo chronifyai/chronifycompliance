@@ -26,7 +26,7 @@ use local_chronifycompliance\local\audit_store;
  * Whether a requested check of a course is still waiting, so the course report knows when to reload.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_course_status extends external_api {

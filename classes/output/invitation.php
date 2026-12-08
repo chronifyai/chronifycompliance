@@ -26,7 +26,7 @@ use renderer_base;
  * the user dismissed it. One invitation per page; the page decides which.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class invitation implements \core\output\named_templatable, \renderable {

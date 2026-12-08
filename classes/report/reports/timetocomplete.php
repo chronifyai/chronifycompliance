@@ -26,7 +26,7 @@ use local_chronifycompliance\report\filters;
  * course expects (from its start to its end date). Built from the RepTimeToComplete design board.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timetocomplete extends designed_report {

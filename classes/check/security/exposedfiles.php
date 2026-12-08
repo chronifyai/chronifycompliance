@@ -25,7 +25,7 @@ use local_chronifycompliance\check\security_check;
  * the web server would send as plain text. Checked on disk; no web requests are made.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class exposedfiles extends security_check {

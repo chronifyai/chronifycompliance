@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * PHP 8.1 (support ended) fails; PHP 8.4 with PostgreSQL 17 passes. Sets the versions the check judges.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class phpdbsupport extends site_scenario {

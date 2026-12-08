@@ -25,7 +25,7 @@ use local_chronifycompliance\local\scan_manager;
  * Disabled by default; administrators enable it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scan_site extends \core\task\scheduled_task {

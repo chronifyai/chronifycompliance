@@ -20,7 +20,7 @@ namespace local_chronifycompliance\ask;
  * An answer while it is worked out: the question, its details, and what has been found so far.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class answer_context {

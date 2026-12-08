@@ -17,7 +17,7 @@
  * Reports catalog: search the tiles by name, question and tag.
  *
  * @module     local_chronifycompliance/reports_catalog
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

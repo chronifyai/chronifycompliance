@@ -31,7 +31,7 @@ use local_chronifycompliance\report\filters;
  * progress dataset. Built from the RepTimeSpent design board.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timespent extends designed_report {

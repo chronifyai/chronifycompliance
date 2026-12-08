@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * Web services on with nothing using them fail; web services off passes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class webservices extends site_scenario {

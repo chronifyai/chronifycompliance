@@ -21,7 +21,7 @@ namespace local_chronifycompliance\ask;
  * language file (ask:q:<id> and ask:q:<id>:also). No AI: typed questions are matched against this pool.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pool {

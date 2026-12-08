@@ -26,7 +26,7 @@ use local_chronifycompliance\local\finding_store;
  * so checks themselves never send messages.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notify_teachers extends \core\task\adhoc_task {

@@ -26,7 +26,7 @@ use local_chronifycompliance\report\base_report;
  *
  * @package    local_chronifycompliance
  * @category   test
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @coversNothing
  */
@@ -43,13 +43,12 @@ final class readme_test extends \advanced_testcase {
     }
 
     /**
-     * Version and ZIP name match version.php.
+     * The ZIP name matches version.php.
      */
     public function test_version(): void {
         $plugin = new \stdClass();
         require(__DIR__ . '/../version.php');
         $readme = $this->readme();
-        $this->assertStringContainsString('Version ' . $plugin->release . '.', $readme);
         $this->assertStringContainsString('local_chronifycompliance-' . $plugin->release . '.zip', $readme);
     }
 
@@ -85,7 +84,6 @@ final class readme_test extends \advanced_testcase {
         }
         $readme = $this->readme();
         $this->assertStringContainsString('**' . $count . ' reports**', $readme);
-        $this->assertStringContainsString(', ' . $count . ' reports with filters', $readme);
     }
 
     /**

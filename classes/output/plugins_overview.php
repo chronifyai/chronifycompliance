@@ -23,7 +23,7 @@ use local_chronifycompliance\plugins\upgrade;
  * The two Overview panels of Stage T: Upgrade readiness (to the newest known version) and Plugins.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class plugins_overview {

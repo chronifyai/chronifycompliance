@@ -39,7 +39,7 @@ use core_privacy\local\request\writer;
  * Tables listed in NO_USER_DATA hold counts, settings or site-wide results and no user ids.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements core_userlist_provider, metadata_provider, plugin_provider, user_preference_provider {

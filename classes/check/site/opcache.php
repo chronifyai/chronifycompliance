@@ -25,7 +25,7 @@ use local_chronifycompliance\check\site_check;
  * last saw it (the command line, where tasks run, has its own opcache settings).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class opcache extends site_check {

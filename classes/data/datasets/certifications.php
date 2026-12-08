@@ -25,7 +25,7 @@ use local_chronifycompliance\local\renewals;
  * it expires. A snapshot of the course completions, read by id, then the certificates.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class certifications extends row_dataset {
