@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.7 (2026-12-07): Time tracking off by default
+
+- Time tracking is off until a site administrator turns it on (Time tracking settings). Sites that already turned
+  it on or off keep their choice. While it is off, reports show estimates from clicks.
+
 ## 1.37.6 (2026-12-07): ChronifyAI, LLC
 
 - The top menu link reads Chronify.Compliance instead of Compliance.
