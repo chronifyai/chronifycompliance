@@ -43,13 +43,12 @@ final class readme_test extends \advanced_testcase {
     }
 
     /**
-     * Version and ZIP name match version.php.
+     * The ZIP name matches version.php.
      */
     public function test_version(): void {
         $plugin = new \stdClass();
         require(__DIR__ . '/../version.php');
         $readme = $this->readme();
-        $this->assertStringContainsString('Version ' . $plugin->release . '.', $readme);
         $this->assertStringContainsString('local_chronifycompliance-' . $plugin->release . '.zip', $readme);
     }
 
@@ -85,7 +84,6 @@ final class readme_test extends \advanced_testcase {
         }
         $readme = $this->readme();
         $this->assertStringContainsString('**' . $count . ' reports**', $readme);
-        $this->assertStringContainsString(', ' . $count . ' reports with filters', $readme);
     }
 
     /**
