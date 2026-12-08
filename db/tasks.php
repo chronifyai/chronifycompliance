@@ -89,6 +89,15 @@ $tasks = [
         'month' => '*',
     ],
     [
+        'classname' => '\local_chronifycompliance\task\run_sequences',
+        'blocking' => 0,
+        'minute' => '*/15',
+        'hour' => '*',
+        'day' => '*',
+        'dayofweek' => '*',
+        'month' => '*',
+    ],
+    [
         'classname' => '\local_chronifycompliance\task\note_patterns',
         'blocking' => 0,
         'minute' => '0',

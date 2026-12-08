@@ -80,6 +80,20 @@ class course_view implements \core\output\named_templatable, \renderable {
         return $this;
     }
 
+    /** @var string Sequence whose people are listed under Nudges for this course, '' for none. */
+    private string $nudges = '';
+
+    /**
+     * List the people in a sequence (or who would join) under Nudges for this course.
+     *
+     * @param string $key
+     * @return self
+     */
+    public function with_nudges(string $key): self {
+        $this->nudges = $key;
+        return $this;
+    }
+
     /** @var int Learner whose risk label is explained in a panel, 0 for none. */
     private int $why = 0;
 
@@ -1069,6 +1083,7 @@ class course_view implements \core\output\named_templatable, \renderable {
         return [
             'ready' => $months ? $this->export_ready() : null,
             'past' => $this->export_past(),
+            'nudges' => \local_chronifycompliance\notify\sequences\course_block::export($this->course, $this->nudges),
             'numbers' => $numbers,
             'numbercount' => count($numbers),
             'rules' => $rule ? [['who' => $who, 'people' => $t['people'], 'completed' => $t['completed'],

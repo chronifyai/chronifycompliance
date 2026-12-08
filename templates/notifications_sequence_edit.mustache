@@ -1,0 +1,139 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notifications_sequence_edit
+
+    Notifications: the editor of one sequence. On and off, who joins and the courses, the steps (one open at a time with
+    wait, send to, message, preview and Send me a test), Add a step, when the person leaves and when to send.
+
+    Example context (json):
+    {
+        "id": "seqstuck", "key": "stuck", "kicker": "Notifications · Sequences", "title": "Stuck", "on": true,
+        "canswitch": true, "incourses": "In 9 courses", "who": "Learners with no progress for 7 days",
+        "courses": "Fire safety", "choosecourses": false, "coursesurl": "#", "courseoptions": [],
+        "steps": [{"n": 1, "when": "DAY 7", "title": "What to do next", "to": "To the learner", "open": true,
+            "editurl": "#", "closeurl": "#", "wait": 7, "before": false, "waitlabel": "days after they stop", "learner": true,
+            "edittext": false, "subjecttext": "", "bodytext": "", "message": "Stuck: what to do next", "texturl": "#",
+            "placeholders": "first name, course", "previewlabel": "Preview as Priya Shah · Email",
+            "subject": "Your next step", "bodyhtml": "Hi Priya"}],
+        "openstep": 1, "canadd": true, "stops": ["Opens the course"], "usual": true, "weekends": true,
+        "previewuser": 2, "chooseurl": "#", "cancelurl": "#", "actionurl": "#", "sesskey": "abc"
+    }
+}}
+<div class="lcc-nt-back" data-region="sequence-edit">
+    <div class="lcc-nt-drawer" role="dialog" aria-modal="true" aria-labelledby="lcc-sq-title">
+    <form class="lcc-nt-form" method="post" action="{{actionurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="id" value="{{key}}">
+        <input type="hidden" name="step" value="{{openstep}}">
+        <input type="hidden" name="previewuser" value="{{previewuser}}">
+        <div class="lcc-nt-dhead">
+            <a class="lcc-nt-close" href="{{cancelurl}}" aria-label="{{#str}}notify:edit:close, local_chronifycompliance{{/str}}">&times;</a>
+            <div class="lcc-nt-dkicker">{{kicker}}</div>
+            <h2 id="lcc-sq-title">{{title}}</h2>
+        </div>
+        <div class="lcc-nt-dbody">
+            <div class="lcc-nt-onrow">
+                <input type="checkbox" class="lcc-nt-toggle" role="switch" name="enabled" value="1" id="lcc-sq-enabled"{{#on}} checked{{/on}}{{^canswitch}} disabled{{/canswitch}}>
+                <label for="lcc-sq-enabled">{{#str}}notify:edit:on, local_chronifycompliance{{/str}}</label>
+                <span class="lcc-sq-sub">{{incourses}}</span>
+            </div>
+            {{#choosecourses}}
+            <label class="lcc-nt-field">{{#str}}seq:edit:courses, local_chronifycompliance{{/str}}
+                <input type="hidden" name="chosecourses" value="1">
+                <select class="lcc-nt-box" name="courseids[]" multiple size="6">{{#courseoptions}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/courseoptions}}</select>
+                <span class="lcc-nt-hint">{{#str}}seq:edit:coursesnote, local_chronifycompliance{{/str}}</span>
+            </label>
+            {{/choosecourses}}
+            {{^choosecourses}}
+            <div class="lcc-nt-field">{{#str}}seq:edit:who, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{who}}</span>
+                <span class="lcc-nt-hint"><a href="{{coursesurl}}">{{#str}}seq:edit:choosecourses, local_chronifycompliance{{/str}}</a></span>
+            </div>
+            {{/choosecourses}}
+            <div><span class="lcc-sq-label">{{#str}}seq:edit:steps, local_chronifycompliance{{/str}}</span></div>
+            <ol class="lcc-sq-steps">
+                {{#steps}}
+                <li class="lcc-sq-step">
+                    <div class="lcc-sq-stephead">
+                        <b class="lcc-dmono">{{n}}</b>
+                        <span class="lcc-sq-stepwhen">{{when}}</span>
+                        <div><b>{{title}}</b><div class="lcc-sq-who">{{to}}</div></div>
+                        {{#open}}<a href="{{closeurl}}">{{#str}}seq:edit:close, local_chronifycompliance{{/str}}</a>{{/open}}
+                        {{^open}}<a href="{{editurl}}">{{#str}}notify:edit, local_chronifycompliance{{/str}}<span class="sr-only"> {{title}}</span></a>{{/open}}
+                    </div>
+                    {{#open}}
+                    <div class="lcc-sq-stepbody">
+                        <div class="lcc-nt-pair">
+                            <label class="lcc-nt-field">{{#str}}seq:edit:wait, local_chronifycompliance{{/str}}
+                                <span class="lcc-sq-wait"><input class="lcc-nt-box" type="number" name="wait" min="0" max="365" value="{{wait}}"> {{waitlabel}}</span>
+                            </label>
+                            <label class="lcc-nt-field">{{#str}}seq:edit:to, local_chronifycompliance{{/str}}
+                                <select class="lcc-nt-box" name="to">
+                                    <option value="learner"{{#learner}} selected{{/learner}}>{{#str}}seq:sendto:learner, local_chronifycompliance{{/str}}</option>
+                                    <option value="teacher"{{^learner}} selected{{/learner}}>{{#str}}seq:sendto:teacher, local_chronifycompliance{{/str}}</option>
+                                </select>
+                            </label>
+                        </div>
+                        {{#edittext}}
+                        <label class="lcc-nt-field">{{#str}}seq:edit:subject, local_chronifycompliance{{/str}}
+                            <input class="lcc-nt-box" type="text" name="subject" maxlength="255" value="{{subjecttext}}">
+                        </label>
+                        <label class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}
+                            <textarea class="lcc-nt-box" name="message" rows="9" maxlength="5000">{{bodytext}}</textarea>
+                            <span class="lcc-nt-hint">{{placeholders}}</span>
+                        </label>
+                        {{/edittext}}
+                        {{^edittext}}
+                        <div class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{message}}</span>
+                            <span class="lcc-nt-hint"><a href="{{texturl}}">{{#str}}notify:edit:edittext, local_chronifycompliance{{/str}}</a>. {{placeholders}}</span>
+                        </div>
+                        {{/edittext}}
+                        <div class="lcc-nt-preview">
+                            <div class="lcc-nt-previewlabel">{{previewlabel}}</div>
+                            <b>{{#str}}notify:edit:subject, local_chronifycompliance, {{subject}}{{/str}}</b><br><br>{{{bodyhtml}}}
+                        </div>
+                        {{#choosing}}
+                        <div class="lcc-nt-people">
+                            {{#people.0}}<span>{{#str}}seq:edit:peoplenow, local_chronifycompliance{{/str}}</span>
+                            <ul>{{#people}}<li><a href="{{url}}">{{name}}</a></li>{{/people}}</ul>{{/people.0}}
+                            {{^people.0}}<span>{{#str}}seq:edit:nobodynow, local_chronifycompliance{{/str}}</span>{{/people.0}}
+                        </div>
+                        {{/choosing}}
+                        <div class="lcc-nt-buttons">
+                            <a class="lcc-nt-btn" href="{{chooseurl}}">{{#str}}notify:edit:previewother, local_chronifycompliance{{/str}}</a>
+                            <button type="submit" class="lcc-nt-btn" name="action" value="seqtest">{{#str}}notify:edit:sendtest, local_chronifycompliance{{/str}}</button>
+                        </div>
+                    </div>
+                    {{/open}}
+                </li>
+                {{/steps}}
+            </ol>
+            {{#canadd}}<button type="submit" class="lcc-nt-linkbtn lcc-sq-add" name="action" value="seqaddstep">{{#str}}seq:edit:addstep, local_chronifycompliance{{/str}}</button>{{/canadd}}
+            <div><span class="lcc-sq-label">{{#str}}seq:edit:stops, local_chronifycompliance{{/str}}</span></div>
+            {{#stops}}<label class="lcc-nt-check"><input type="checkbox" checked disabled><span>{{.}}</span></label>{{/stops}}
+            <div><span class="lcc-sq-label">{{#str}}seq:edit:when, local_chronifycompliance{{/str}}</span></div>
+            <label class="lcc-nt-check"><input type="checkbox" name="usual" value="1"{{#usual}} checked{{/usual}}><span>{{#str}}seq:edit:usual, local_chronifycompliance{{/str}}</span></label>
+            <label class="lcc-nt-check"><input type="checkbox" name="noweekends" value="1"{{#weekends}} checked{{/weekends}}><span>{{#str}}notify:edit:weekends, local_chronifycompliance{{/str}}</span></label>
+            <p class="lcc-nt-how">{{#str}}seq:edit:how, local_chronifycompliance{{/str}}</p>
+        </div>
+        <div class="lcc-nt-dfoot">
+            <button type="submit" class="lcc-nt-btn lcc-nt-btn-ink" name="action" value="seqsave">{{#str}}notify:edit:save, local_chronifycompliance{{/str}}</button>
+            <a class="lcc-nt-cancel" href="{{cancelurl}}">{{#str}}notify:edit:cancel, local_chronifycompliance{{/str}}</a>
+        </div>
+    </form>
+    </div>
+</div>

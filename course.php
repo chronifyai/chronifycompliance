@@ -345,6 +345,21 @@ if ($action === 'sendmessage') {
     redirect($back, $done, null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
+if ($action === 'seqcourse') {
+    require_sesskey();
+    $s = \local_chronifycompliance\notify\sequences\membership::get(required_param('key', PARAM_ALPHA));
+    if (!$s || !\local_chronifycompliance\notify\sequences\course_block::can_switch($context)) {
+        throw new required_capability_exception($context, 'moodle/course:update', 'nopermissions', '');
+    }
+    $on = !\local_chronifycompliance\notify\sequences\membership::course_on($s, (int) $course->id);
+    \local_chronifycompliance\notify\sequences\membership::set_course($s, (int) $course->id, $on);
+    redirect(new moodle_url($url, ['tab' => 'training']), get_string(
+        $on ? 'seq:course:turnedon' : 'seq:course:turnedoff',
+        'local_chronifycompliance',
+        $s->get_name()
+    ), null, \core\output\notification::NOTIFY_SUCCESS);
+}
+
 if ($action === 'cancelmessage') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
@@ -424,7 +439,7 @@ if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
         optional_param('message', '', PARAM_ALPHA),
         optional_param('teacher', 0, PARAM_INT)
     ))->with_export(optional_param('export', 0, PARAM_BOOL))->with_why(optional_param('why', 0, PARAM_INT))
-        ->with_open(optional_param('open', 0, PARAM_INT)));
+        ->with_open(optional_param('open', 0, PARAM_INT))->with_nudges(optional_param('nudges', '', PARAM_ALPHA)));
 } else {
     echo $renderer->course_report($course, $tab);
 }

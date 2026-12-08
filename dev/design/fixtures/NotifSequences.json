@@ -1,0 +1,170 @@
+{
+ "template": "local_chronifycompliance/notifications_sequences",
+ "active": "notifications",
+ "kicker": "Notifications · Sequences",
+ "heading": "3 sequences, 2 on. 61 people moved after a nudge this month",
+ "tabs": [
+  {
+   "label": "Dashboard",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Notifications",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Sequences",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Sent log",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "Coverage",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "siteon": true,
+ "canswitch": true,
+ "sitetitle": "Sequences are on for this site",
+ "sitedetail": "12 courses use them. A course turns each sequence on or off on its Training tab.",
+ "tiles": [
+  {
+   "label": "In a sequence now",
+   "value": "75",
+   "note": "In 12 courses",
+   "tone": ""
+  },
+  {
+   "label": "Sent this week",
+   "value": "121",
+   "note": "Within the daily cap",
+   "tone": ""
+  },
+  {
+   "label": "Moved after a nudge",
+   "value": "61",
+   "note": "43% in 30 days",
+   "tone": "good"
+  },
+  {
+   "label": "Stopped at the last step",
+   "value": "14",
+   "note": "Teacher told",
+   "tone": "warn"
+  }
+ ],
+ "rows": [
+  {
+   "id": "seqnotstarted",
+   "name": "Not started",
+   "who": "Learners enrolled in a course they have not opened",
+   "on": true,
+   "chips": [
+    {
+     "when": "DAY 3",
+     "title": "Reminder",
+     "first": true
+    },
+    {
+     "when": "DAY 7",
+     "title": "Second reminder",
+     "first": false
+    },
+    {
+     "when": "DAY 14",
+     "title": "Note to the teacher",
+     "first": false
+    }
+   ],
+   "in": "34",
+   "sent": "58",
+   "moved": "27",
+   "movedpercent": "47%",
+   "editurl": "#"
+  },
+  {
+   "id": "seqstuck",
+   "name": "Stuck",
+   "who": "No progress for 7 days at the same activity",
+   "on": true,
+   "chips": [
+    {
+     "when": "DAY 7",
+     "title": "What to do next",
+     "first": true
+    },
+    {
+     "when": "DAY 14",
+     "title": "Offer help",
+     "first": false
+    },
+    {
+     "when": "DAY 21",
+     "title": "Note to the teacher",
+     "first": false
+    }
+   ],
+   "in": "41",
+   "sent": "63",
+   "moved": "24",
+   "movedpercent": "38%",
+   "editurl": "#"
+  },
+  {
+   "id": "seqduesoon",
+   "name": "Due soon",
+   "who": "Required training due within 14 days and under half done",
+   "on": false,
+   "chips": [
+    {
+     "when": "14 DAYS",
+     "title": "Heads up",
+     "first": true
+    },
+    {
+     "when": "7 DAYS",
+     "title": "Reminder with time left",
+     "first": false
+    },
+    {
+     "when": "2 DAYS",
+     "title": "Last reminder",
+     "first": false
+    }
+   ],
+   "in": "",
+   "sent": "",
+   "moved": "",
+   "movedpercent": "",
+   "editurl": "#"
+  }
+ ],
+ "bars": [
+  {
+   "label": "First step",
+   "width": 38,
+   "value": "38% · 54"
+  },
+  {
+   "label": "Second step",
+   "width": 21,
+   "value": "21% · 19"
+  },
+  {
+   "label": "Last step",
+   "width": 9,
+   "value": "9% · 4"
+  }
+ ],
+ "hasbars": true,
+ "actionurl": "#",
+ "sesskey": "abc",
+ "drawer": null
+}

@@ -51,6 +51,14 @@ $messageproviders = [
             'airnotifier' => MESSAGE_PERMITTED,
         ],
     ],
+    // A step of a nudge sequence (Not started, Stuck, Due soon), to a learner or to the teachers.
+    'sequence' => [
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'airnotifier' => MESSAGE_PERMITTED,
+        ],
+    ],
 ];
 
 foreach (\local_chronifycompliance\notify\registry::all() as $notification) {

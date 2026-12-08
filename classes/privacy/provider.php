@@ -97,7 +97,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_odue', 'local_chronifycompliance_aiact', 'local_chronifycompliance_timebeat',
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
         'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash',
-        'local_chronifycompliance_activehour'];
+        'local_chronifycompliance_activehour', 'local_chronifycompliance_seqin'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -280,6 +280,13 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'counts' => 'privacy:metadata:activehour:counts',
             'usualhour' => 'privacy:metadata:activehour:usualhour',
         ], 'privacy:metadata:activehour');
+        $collection->add_database_table('local_chronifycompliance_seqin', [
+            'userid' => 'privacy:metadata:seqin:userid',
+            'courseid' => 'privacy:metadata:seqin:courseid',
+            'step' => 'privacy:metadata:seqin:step',
+            'timejoined' => 'privacy:metadata:seqin:timejoined',
+            'reason' => 'privacy:metadata:seqin:reason',
+        ], 'privacy:metadata:seqin');
         $collection->add_database_table('local_chronifycompliance_timesess', [
             'userid' => 'privacy:metadata:timesess:userid',
             'timestart' => 'privacy:metadata:timesess:timestart',
@@ -719,6 +726,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($days as $t) {
                     $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
                         'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_seqin', ['userid' => $userid], 'timejoined') as $s) {
+                    $data['nudges'][] = ['sequence' => $s->seqkey, 'course' => (int) $s->courseid, 'step' => (int) $s->step,
+                        'joined' => transform::datetime($s->timejoined),
+                        'left' => $s->timestopped ? transform::datetime($s->timestopped) : null, 'reason' => (string) $s->reason];
                 }
                 $hours = $DB->get_record('local_chronifycompliance_activehour', ['userid' => $userid]);
                 if ($hours) {

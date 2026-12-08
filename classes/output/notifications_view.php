@@ -34,7 +34,7 @@ class notifications_view implements \core\output\named_templatable, \renderable 
     /** @var string */
     private const C = 'local_chronifycompliance';
     /** @var string[] Tabs of the page and the step that brings each; only those with a view are shown. */
-    public const TABS = ['dashboard', 'list', 'log', 'coverage'];
+    public const TABS = ['dashboard', 'list', 'sequences', 'log', 'coverage'];
     /** @var string Capability to change notifications. */
     public const CAPABILITY = 'local/chronifycompliance:managenotifications';
     /** @var string Capability to turn on notifications that reach learners. */
@@ -342,7 +342,7 @@ class notifications_view implements \core\output\named_templatable, \renderable 
      * @param int[] $chosen
      * @return array
      */
-    private static function course_options(array $chosen): array {
+    public static function course_options(array $chosen): array {
         global $DB;
         $courses = $DB->get_records_select('course', 'id <> :site', ['site' => SITEID], 'fullname', 'id, fullname', 0, 2000);
         $out = [];

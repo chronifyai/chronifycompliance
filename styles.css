@@ -10432,3 +10432,244 @@ textarea.lcc-nt-box {
 .lcc-ww-courses td:first-child a {
     font-weight: 600;
 }
+
+/* Notifications: sequences. */
+.lcc-sq-site {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+}
+
+.lcc-sq-site b {
+    font-size: 15px;
+}
+
+.lcc-sq-sitedetail,
+.lcc-sq-who,
+.lcc-sq-sub {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+
+.lcc-sq-who {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.lcc-sq-sitenote {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--lcc-warn);
+}
+
+.lcc-sq-tablewrap {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    margin: 0;
+}
+
+.lcc-sq-table {
+    min-width: 980px;
+}
+
+.lcc-sq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.lcc-sq-chip {
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-bg, #f5f6f7);
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+.lcc-designed .lcc-sq-chip b {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.lcc-sq-arrow {
+    color: #9aa0a8;
+}
+
+.lcc-sq-moved {
+    gap: 12px;
+}
+
+.lcc-designed .lcc-sq-h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.lcc-sq-sub {
+    margin-top: 2px;
+}
+
+.lcc-sq-bar {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 90px;
+    gap: 10px;
+    align-items: center;
+}
+
+.lcc-sq-barlabel {
+    font-size: 13px;
+}
+
+.lcc-sq-bartrack {
+    display: block;
+    height: 14px;
+    background: #f0f2f4;
+}
+
+.lcc-sq-bartrack i {
+    display: block;
+    height: 14px;
+    background: #8db600;
+}
+
+.lcc-sq-barvalue {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    text-align: right;
+}
+
+.lcc-sq-foot {
+    margin: 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+    line-height: 1.5;
+}
+
+.lcc-sq-label {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-ink);
+    letter-spacing: .04em;
+    font-weight: 700;
+}
+
+.lcc-sq-steps {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lcc-sq-step {
+    list-style: none;
+    border: 1px solid var(--lcc-line);
+    padding: 12px 14px;
+    background: var(--lcc-surface);
+}
+
+.lcc-sq-stephead {
+    display: grid;
+    grid-template-columns: 28px 90px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.lcc-sq-stephead a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lcc-sq-stepwhen {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.lcc-sq-stepbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.lcc-sq-wait {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.lcc-sq-wait input {
+    width: 80px;
+}
+
+.lcc-sq-add {
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lcc-sq-table th {
+    white-space: nowrap;
+}
+
+.lcc-sq-table td {
+    vertical-align: middle;
+}
+
+[data-region="sequence-edit"] .lcc-nt-drawer {
+    width: 640px;
+    max-width: 100%;
+}
+
+.lcc-sq-stephead a {
+    text-decoration: underline;
+    color: var(--lcc-ink);
+}
+
+.lcc-sq-course {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lcc-sq-coursehead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.lcc-sq-open {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lcc-sq-course .lcc-nt-tablewrap {
+    margin: 0;
+    border: 0;
+}
+
+.lcc-sq-coursetable {
+    min-width: 560px;
+}
+
+.lcc-sq-people ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
+}
