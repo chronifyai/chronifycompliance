@@ -34,7 +34,7 @@ final class registry {
     public const ORDER = ['critsecurity', 'tasksfailing', 'weeklydigest', 'healthdrop', 'contentadmin', 'fwnotmet',
         'mappingupdated', 'refreshfailed', 'monthlysummary', 'gradingbacklog', 'unansweredforum', 'notready', 'stucklearners',
         'reachout', 'contentteacher', 'quizquestion', 'scormstopped', 'brokenlinks', 'duesoon', 'overdue', 'certlapse', 'stuck',
-        'inactive', 'enrolledrequired', 'startsoon', 'welcomeback', 'completionconfirmed', 'teamsummary', 'teamoverdue',
+        'inactive', 'enrolledrequired', 'startsoon', 'welcomeback', 'yourweek', 'completionconfirmed', 'teamsummary', 'teamoverdue',
         'teamlapsing', 'teamcompletion', 'datarequests', 'controlchanged', 'quarterlyreview'];
 
     /** @var notification[]|null Notifications by id. */
