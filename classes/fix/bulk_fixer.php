@@ -28,7 +28,7 @@ use local_chronifycompliance\local\finding_store;
  * transaction and fix log entry, so each can be undone. Security findings are never fixed in bulk.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class bulk_fixer {

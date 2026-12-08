@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the scormstage check: a fixed 960x540 package embedded in a 500 px high frame next to the table of contents.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormstage extends scenario {

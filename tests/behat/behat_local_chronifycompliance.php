@@ -19,7 +19,7 @@
  *
  * @package    local_chronifycompliance
  * @category   test
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -35,7 +35,7 @@ use local_chronifycompliance\check\course_auditor;
  *
  * @package    local_chronifycompliance
  * @category   test
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class behat_local_chronifycompliance extends behat_base {

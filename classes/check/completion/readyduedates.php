@@ -25,7 +25,7 @@ use stdClass;
  * A course starting soon has an assignment or quiz due before the course starts or after it ends.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class readyduedates extends course_check {

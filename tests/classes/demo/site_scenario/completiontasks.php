@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * The regular completion task disabled fails; both completion tasks enabled and run a minute ago pass.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completiontasks extends site_scenario {

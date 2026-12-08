@@ -33,7 +33,7 @@ use renderer_base;
  * the checks behind it. Reads the stored framework results (evaluates once if there are none yet).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class frameworks_view implements \core\output\named_templatable, \renderable {

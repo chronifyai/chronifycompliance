@@ -27,7 +27,7 @@ use local_chronifycompliance\data\refresher;
  * Refresh now: queue a background refresh of one dataset.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class request_refresh extends external_api {

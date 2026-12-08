@@ -25,7 +25,7 @@ use local_chronifycompliance\check\security_check;
  * common way in: their passwords are old and nobody notices a sign in.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class inactiveadmins extends security_check {

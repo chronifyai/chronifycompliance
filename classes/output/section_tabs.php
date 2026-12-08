@@ -23,7 +23,7 @@ use renderer_base;
  * Tabs under the header of a section page: its dashboard and the pages inside it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class section_tabs implements \core\output\named_templatable, \renderable {

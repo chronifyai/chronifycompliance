@@ -24,7 +24,7 @@ use local_chronifycompliance\notify\item;
  * learners or have a question most get wrong in the last 7 days, and the courses with most. Skipped when there are none.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class contentadmin extends admin_base {

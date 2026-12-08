@@ -28,7 +28,7 @@ use local_chronifycompliance\notify\sender;
  * for the same start. Rows stay 90 days after a person leaves, for Who moved after each step.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class membership {

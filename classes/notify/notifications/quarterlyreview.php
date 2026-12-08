@@ -25,7 +25,7 @@ use local_chronifycompliance\notify\item;
  * with how many controls are not met.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class quarterlyreview extends compliance_base {

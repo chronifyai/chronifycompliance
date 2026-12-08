@@ -28,7 +28,7 @@ use local_chronifycompliance\fix\fix_result;
  * is being deleted. With "all activities" aggregation nobody can complete the course.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class requireddeleted extends course_check {

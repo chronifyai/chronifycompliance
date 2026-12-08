@@ -20,7 +20,7 @@ namespace local_chronifycompliance\task;
  * When each person is usually active (weekly, Sunday 3:00): the last 60 days of the log, a batch of people at a time.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class note_patterns extends \core\task\scheduled_task {

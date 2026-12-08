@@ -24,7 +24,7 @@ use local_chronifycompliance\notify\item;
  * about how long it takes and the due date, soonest due first. Off by default; the courses it covers can be chosen.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class yourweek extends learner_base {

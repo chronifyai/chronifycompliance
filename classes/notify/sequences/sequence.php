@@ -27,7 +27,7 @@ use local_chronifycompliance\notify\notification;
  * (table seqin); steps go out at the person's usual time when it is known.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class sequence extends notification {

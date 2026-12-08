@@ -24,7 +24,7 @@ use local_chronifycompliance\check\check_registry;
  * A file that does not validate is skipped, with a developer message: a broken file never shows results.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class loader {

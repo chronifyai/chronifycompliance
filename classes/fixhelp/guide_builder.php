@@ -27,7 +27,7 @@ use moodle_url;
  * authoring tool detected in the package. Checks without their own steps get the setting to open and Check again.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class guide_builder {

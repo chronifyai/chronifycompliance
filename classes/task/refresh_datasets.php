@@ -29,7 +29,7 @@ use local_chronifycompliance\local\scan_manager;
  * spread over as many runs and nights as it needs.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class refresh_datasets extends \core\task\scheduled_task {

@@ -24,7 +24,7 @@ namespace local_chronifycompliance\scorm;
  * Sizes of 100 or less are percentages in mod_scorm and cannot be judged statically.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class stage_detector {

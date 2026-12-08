@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the scormsuspenddata check: five SCORM 1.2 attempts with 5000 characters of saved progress.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormsuspenddata extends scenario {

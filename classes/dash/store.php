@@ -21,7 +21,7 @@ namespace local_chronifycompliance\dash;
  * details, answered from the plugin's tables whenever it is opened.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class store {

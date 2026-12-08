@@ -23,7 +23,7 @@ use local_chronifycompliance\course\message;
  * again when the task runs, so people who caught up in the meantime are left out.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class send_course_message extends \core\task\adhoc_task {

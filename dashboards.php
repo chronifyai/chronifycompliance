@@ -18,7 +18,7 @@
  * Dashboards: the gallery of ready made dashboards and the person's own, one dashboard, and saving from Ask.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

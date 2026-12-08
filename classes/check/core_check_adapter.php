@@ -25,7 +25,7 @@ use core\check\result;
  * The check runs live each time; site checks are cheap and read-only.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_check_adapter extends \core\check\check {

@@ -23,7 +23,7 @@ use local_chronifycompliance\notify\notification;
  * A notification for tests: it tells the people set in $items, through the provider of prepared messages.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class fixture_notification extends notification {

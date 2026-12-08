@@ -20,7 +20,7 @@ namespace local_chronifycompliance\ask;
  * A person's recent questions, kept in their own user preference for the Overview's Your recent.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class recent {

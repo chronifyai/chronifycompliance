@@ -21,7 +21,7 @@ namespace local_chronifycompliance\check;
  * them; nothing security related is changed without a preview and a confirmation.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class security_check extends site_check {

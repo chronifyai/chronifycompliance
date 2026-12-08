@@ -17,7 +17,7 @@
  * Actions of the course report and the SCORM panel: preview, apply and undo fixes, ignore and reopen findings.
  *
  * @module     local_chronifycompliance/course_report
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

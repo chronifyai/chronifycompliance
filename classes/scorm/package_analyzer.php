@@ -23,7 +23,7 @@ use local_chronifycompliance\persistent\package_record;
  * activities is analyzed once. Raise PARSER_VERSION when the analysis changes; old rows are replaced.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class package_analyzer {

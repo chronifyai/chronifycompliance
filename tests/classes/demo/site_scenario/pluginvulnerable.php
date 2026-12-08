@@ -24,7 +24,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * plugin records stand in for the site's own add-ons on test sites only.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pluginvulnerable extends site_scenario {

@@ -20,7 +20,7 @@ namespace local_chronifycompliance\check;
  * Base class of the site checks. Site checks are also shown on Site administration > Reports > System status.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class site_check extends base_check {

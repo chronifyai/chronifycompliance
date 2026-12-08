@@ -19,7 +19,7 @@
  *
  * @package    local_chronifycompliance
  * @category   string
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -2942,7 +2942,7 @@ $string['nav:label'] = 'Chronify.Compliance workspaces';
 $string['nav:look'] = '{$a} need a look';
 $string['nav:nextrefresh'] = 'Next refresh {$a}';
 $string['nav:notifications'] = 'Notifications';
-$string['nav:primary'] = 'Compliance';
+$string['nav:primary'] = 'Chronify.Compliance';
 $string['nav:refreshnow'] = 'Refresh now';
 $string['nav:reports'] = 'Reports';
 $string['nav:reports:dashboards'] = 'Dashboards';
@@ -5722,7 +5722,7 @@ $string['settings:heavythreshold_desc'] = 'SCORM packages whose size estimate ne
 $string['settings:inlineanalysismb'] = 'Analyze packages up to this size during checks (MB)';
 $string['settings:inlineanalysismb_desc'] = 'Bigger SCORM packages are put in a queue and analyzed a few at a time by the scheduled task "Chronify.Compliance: analyze queued SCORM packages".';
 $string['settings:invitations'] = 'Show invitations';
-$string['settings:invitations_desc'] = 'Show a short, dismissible note on the dashboard and workspaces that links to related services from Sebale, Chronify and Kanonik. Nothing is sent from your site. Turn this off to hide all invitations.';
+$string['settings:invitations_desc'] = 'Show a short, dismissible note on the dashboard and workspaces that links to related services from ChronifyAI and Kanonik. Nothing is sent from your site. Turn this off to hide all invitations.';
 $string['settings:linkautodays'] = 'New course period (days)';
 $string['settings:linkautodays_desc'] = 'A course counts as new for this many days after it was created.';
 $string['settings:linkautonew'] = 'Check new courses automatically';

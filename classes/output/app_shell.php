@@ -27,7 +27,7 @@ use renderer_base;
  * Render the opening part before the page content and close it with {@see self::close()}.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class app_shell implements \core\output\named_templatable, \renderable {

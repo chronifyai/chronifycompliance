@@ -25,7 +25,7 @@ use local_chronifycompliance\check\site_check;
  * growing. The daily event counts come from the plugin's own activity data (data layer), not from the log table.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class logretention extends site_check {

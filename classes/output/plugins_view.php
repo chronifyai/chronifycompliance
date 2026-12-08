@@ -27,7 +27,7 @@ use renderer_base;
  * this Moodle version and the next, the newest release Moodle's update check knows, and supported replacements.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class plugins_view implements \core\output\named_templatable, \renderable {

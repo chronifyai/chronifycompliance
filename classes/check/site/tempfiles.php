@@ -25,7 +25,7 @@ use local_chronifycompliance\check\site_check;
  * and 1 GB more than a week before (Info). Sizes come from the nightly task Note server sizes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tempfiles extends site_check {

@@ -17,7 +17,7 @@
  * Moves This course this week to the top of the main region, where the theme draws the course content.
  *
  * @module     local_chronifycompliance/teacher_panel
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

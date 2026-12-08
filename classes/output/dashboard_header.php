@@ -24,7 +24,7 @@ use renderer_base;
  * Site dashboard header: title, scan action, health tiles, top problems, site health and view chips.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dashboard_header implements \core\output\named_templatable, \renderable {

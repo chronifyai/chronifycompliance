@@ -27,7 +27,7 @@ use local_chronifycompliance\data\refresher;
  * The detail table is described as data (get_table()); the system report report_table builds it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base_report {

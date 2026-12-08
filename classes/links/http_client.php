@@ -21,7 +21,7 @@ namespace local_chronifycompliance\links;
  * and ports, proxy and plugin security helpers apply. Tests replace this class.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class http_client {

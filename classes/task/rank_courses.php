@@ -20,7 +20,7 @@ namespace local_chronifycompliance\task;
  * Ranks the courses that need a look this week, every night after the data refresh.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class rank_courses extends \core\task\scheduled_task {

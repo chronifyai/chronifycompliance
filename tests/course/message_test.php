@@ -28,7 +28,7 @@ use local_chronifycompliance\output\course_view;
  *
  * @package    local_chronifycompliance
  * @category   test
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chronifycompliance\course\message
  * @covers     \local_chronifycompliance\task\send_course_message

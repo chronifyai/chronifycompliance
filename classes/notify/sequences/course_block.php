@@ -23,7 +23,7 @@ use local_chronifycompliance\notify\registry;
  * in the last 30 days, and the people in it (or who would join).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class course_block {

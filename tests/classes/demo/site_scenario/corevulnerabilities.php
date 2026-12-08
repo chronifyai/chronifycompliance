@@ -24,7 +24,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * Changes $CFG->release for the running request only.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class corevulnerabilities extends site_scenario {

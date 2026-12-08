@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * No default purposes and the expired data task off fail; purposes set and the task on pass.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dataretention extends site_scenario {

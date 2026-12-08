@@ -18,7 +18,7 @@
  * and filter templates (save in a dialog, delete after a confirmation). Everything also works without JavaScript.
  *
  * @module     local_chronifycompliance/report_filters
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

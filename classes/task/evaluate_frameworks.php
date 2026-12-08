@@ -22,7 +22,7 @@ use local_chronifycompliance\framework\evaluator;
  * Nightly evaluation of the chosen frameworks, after the nightly site check. Reads only stored findings.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class evaluate_frameworks extends \core\task\scheduled_task {

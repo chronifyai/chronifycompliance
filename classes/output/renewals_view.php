@@ -30,7 +30,7 @@ use moodle_url;
  * Built from the RenewalReset and RecertConfirm design boards. Reads the plugin's tables only.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class renewals_view implements \core\output\named_templatable, \renderable {

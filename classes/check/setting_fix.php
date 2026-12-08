@@ -26,7 +26,7 @@ use local_chronifycompliance\fix\fix_result;
  * Used by site checks. A finding made with setting_finding() is fixable; other findings of the check are not.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 trait setting_fix {

@@ -28,7 +28,7 @@ use local_chronifycompliance\scorm\recommender;
  * (no launchable SCO, manifest not at the root of the zip).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormstatusmismatch extends scorm_check {

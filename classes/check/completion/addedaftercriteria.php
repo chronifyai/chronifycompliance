@@ -27,7 +27,7 @@ use local_chronifycompliance\check\finding;
  * recorded by the plugin; courses whose criteria were not saved since the plugin was installed are skipped.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class addedaftercriteria extends course_check {

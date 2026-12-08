@@ -27,7 +27,7 @@ use local_chronifycompliance\fix\bulk_fixer;
  * Preview the one click fixes of many courses (Completion workspace bulk fix). Writes nothing.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class preview_bulk_fix extends external_api {

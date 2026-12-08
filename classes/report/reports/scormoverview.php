@@ -24,7 +24,7 @@ use local_chronifycompliance\report\filters;
  * SCORM overview: per SCORM activity, learners, attempts and outcomes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormoverview extends base_report {

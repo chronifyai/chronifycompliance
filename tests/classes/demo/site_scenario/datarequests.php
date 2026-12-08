@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * An export request waiting 40 days fails; no waiting requests passes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class datarequests extends site_scenario {

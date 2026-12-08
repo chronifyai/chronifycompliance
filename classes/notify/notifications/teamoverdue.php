@@ -23,7 +23,7 @@ use local_chronifycompliance\notify\item;
  * Team overdue: daily, to a manager when more people in their team become overdue on required training.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class teamoverdue extends manager_base {

@@ -25,7 +25,7 @@ use local_chronifycompliance\check\security_check;
  * let guests in without a password.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class guestaccess extends security_check {

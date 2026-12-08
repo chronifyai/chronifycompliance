@@ -26,7 +26,7 @@ use local_chronifycompliance\local\timetrack;
  * stopped. Feeds the time columns and the pace tags. A snapshot read person by person.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class usertime extends row_dataset {

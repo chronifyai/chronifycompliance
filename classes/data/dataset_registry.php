@@ -20,7 +20,7 @@ namespace local_chronifycompliance\data;
  * Registry of the datasets of the data layer, discovered from the data\datasets namespace.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dataset_registry {

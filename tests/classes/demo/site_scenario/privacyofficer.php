@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * Contact link off and no privacy officer role fail; both set pass.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class privacyofficer extends site_scenario {

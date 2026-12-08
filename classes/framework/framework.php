@@ -22,7 +22,7 @@ namespace local_chronifycompliance\framework;
  * The wording of controls is kept in the JSON file, in English, so each file can be reviewed as one document.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class framework {

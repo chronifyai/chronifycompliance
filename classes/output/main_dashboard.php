@@ -30,7 +30,7 @@ use renderer_base;
  * Scanning and Paused states. Reads only the plugin's own tables.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class main_dashboard implements \core\output\named_templatable, \renderable {

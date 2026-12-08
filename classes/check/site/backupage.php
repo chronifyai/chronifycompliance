@@ -24,7 +24,7 @@ use local_chronifycompliance\check\site_check;
  * Automated backups are on, but the newest successful one is over 7 days old (or there is none yet).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class backupage extends site_check {

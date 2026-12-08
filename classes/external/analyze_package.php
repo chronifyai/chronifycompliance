@@ -26,7 +26,7 @@ use local_chronifycompliance\scorm\package_analyzer;
  * Analyze a SCORM package uploaded to the user's draft area, without a course.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class analyze_package extends external_api {

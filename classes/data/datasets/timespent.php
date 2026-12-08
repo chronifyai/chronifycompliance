@@ -25,7 +25,7 @@ use local_chronifycompliance\data\row_dataset;
  * the learners of the course progress dataset. No user ids are stored.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class timespent extends row_dataset {

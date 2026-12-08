@@ -24,7 +24,7 @@ use local_chronifycompliance\output\notifications_view;
  * reached, what needs a look, what is coming up, what is worth turning on and whether it helped.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class dashboard {

@@ -30,7 +30,7 @@ use local_chronifycompliance\task\check_course;
  * Audit a course (optionally refreshing it first) and return its summary and open findings.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class audit_course extends external_api {

@@ -24,7 +24,7 @@ use local_chronifycompliance\notify\sequences\sequence;
  * limits, the daily cap, weekends and Pause all apply.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class run_sequences extends \core\task\scheduled_task {

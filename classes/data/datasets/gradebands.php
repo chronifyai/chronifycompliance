@@ -24,7 +24,7 @@ use local_chronifycompliance\data\row_dataset;
  * without a final grade. A snapshot read course by course. No user ids: one row per grade.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class gradebands extends row_dataset {

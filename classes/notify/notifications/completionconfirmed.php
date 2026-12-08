@@ -23,7 +23,7 @@ use local_chronifycompliance\notify\item;
  * Completion confirmed: to a learner who finished a course in the last 2 days, so they know it is recorded. Once.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completionconfirmed extends learner_base {

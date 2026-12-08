@@ -27,7 +27,7 @@ use local_chronifycompliance\check\scorm_check;
  * lists (dl), bullet lists (ul), related links and the check catalogue. The page and the PDF are both built from it.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class help_content {

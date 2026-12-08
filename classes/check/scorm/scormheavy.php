@@ -25,7 +25,7 @@ use local_chronifycompliance\scorm\package_analyzer;
  * The package needs a fast connection, or has so many files that loading it takes many requests.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scormheavy extends scorm_check {

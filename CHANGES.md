@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.37.6 (2026-12-07): ChronifyAI, LLC
+
+- The top menu link reads Chronify.Compliance instead of Compliance.
+- Copyright is ChronifyAI, LLC (https://compliance.chronifyai.com) in every file. The invitations setting names
+  ChronifyAI and Kanonik.
+- README: no version line or Screens section, and Installation opens Chronify.Compliance in the top menu.
+
 ## 1.37.5 (2026-12-07): Course pages look like every other page
 
 - The course report, Why not complete and SCORM analysis no longer open as pages of the course. Themes that show

@@ -23,7 +23,7 @@ use local_chronifycompliance\notify\item;
  * 3 days for a decision. Told again when more wait.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class datarequests extends compliance_base {

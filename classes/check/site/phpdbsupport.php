@@ -25,7 +25,7 @@ use local_chronifycompliance\check\site_check;
  * days. The end dates are kept in this check and updated with the plugin.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class phpdbsupport extends site_check {

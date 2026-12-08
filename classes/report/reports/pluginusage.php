@@ -24,7 +24,7 @@ use local_chronifycompliance\report\filters;
  * Plugin usage: which activity modules and blocks are used, in how many courses, and which installed ones nobody uses.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pluginusage extends base_report {

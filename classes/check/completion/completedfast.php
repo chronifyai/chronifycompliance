@@ -32,7 +32,7 @@ use stdClass;
  * everyone who completed the course, once at least 10 have. The same rule gives the FAST tag on Course progress.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completedfast extends course_check {

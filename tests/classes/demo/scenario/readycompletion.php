@@ -23,7 +23,7 @@ use local_chronifycompliance\tests\demo\scenario;
  * Demo course for the readycompletion check: a course starting in 10 days that is ready except that it tracks no completion.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class readycompletion extends scenario {

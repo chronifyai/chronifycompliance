@@ -22,7 +22,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * Completion off for the site while a course uses it fails; completion on passes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class completiondisabled extends site_scenario {

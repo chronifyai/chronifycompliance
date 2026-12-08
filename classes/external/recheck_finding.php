@@ -28,7 +28,7 @@ use local_chronifycompliance\local\finding_store;
  * Check again: run the check of one finding now and say whether the problem is gone.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class recheck_finding extends external_api {

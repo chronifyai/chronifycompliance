@@ -20,7 +20,7 @@ namespace local_chronifycompliance\fixhelp;
  * Which steps of a guided fix an administrator ticked, kept in a user preference so they can stop and come back.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class progress {

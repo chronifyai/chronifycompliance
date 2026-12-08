@@ -23,7 +23,7 @@ use local_chronifycompliance\tests\demo\site_scenario;
  * Sessions in the database with 1,000 people active this month fails; Redis passes.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sessionstore extends site_scenario {

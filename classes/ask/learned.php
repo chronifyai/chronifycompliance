@@ -21,7 +21,7 @@ namespace local_chronifycompliance\ask;
  * names), and the site's own phrasings that administrators add (residents means learners).
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class learned {

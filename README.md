@@ -30,8 +30,6 @@ shows one health score for the site, reports on learning across the whole site, 
   (Not started, Stuck, Due soon, off until turned on for the site and each course), suggested resets that go through
   the fix history with undo, What works across courses and Your week for learners.
 
-Version 1.37.5. Built on Completion Doctor 0.2.3. Nothing is sent outside your site.
-
 ## Requirements
 
 - Moodle 4.5 LTS to 5.3 LTS (both the classic and the `/public` directory layout).
@@ -40,50 +38,15 @@ Version 1.37.5. Built on Completion Doctor 0.2.3. Nothing is sent outside your s
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.37.5.zip`.
+1. Download `local_chronifycompliance-1.37.6.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.
-4. Open **Compliance** in the top menu (or *Site administration > Reports > Chronify.Compliance*). Setup asks which packs and frameworks you
+4. Open **Chronify.Compliance** in the top menu (or *Site administration > Reports > Chronify.Compliance*). Setup asks which packs and frameworks you
    want and runs a quick first pass (a sample of 20 courses and the site checks) within a few minutes.
 
 Installing starts no heavy work. Full scans, data refreshes and link checks run in the background,
 at night by default, and can be paused at any time.
-
-## Screens
-
-Site administrators reach the plugin from **Compliance** in Moodle's top menu; it is also listed under
-*Site administration > Reports*. The plugin's pages are its own space: the theme's header, then the plugin's own menu,
-without the Site administration tabs.
-
-| Screen | What it shows |
-| --- | --- |
-| Setup | Your site, frameworks and the quick first pass |
-| Overview | Health score, one panel per section, the problems to fix first by points gained, frameworks and trend |
-| Completion | A dashboard, then every course's completion health with filters, bulk fixes and export, and the SCORM packages |
-| Course report | One course at a glance: how complete, who is overdue or stuck, what to do next, the forecast and how it compares; then its findings by severity, with *Preview fix*, *Ignore* and *Undo fix*, and its links (also in the course's *More* menu as *Course report*) |
-| Learner diagnostic | Why one learner has not completed one course, with their time |
-| Learner report | One person across every course they learn in or teach, in tabs: Summary, Training, Time, Assessment, Engagement, Timeline, with a PDF for an audit file |
-| Course report, tabs | Summary with what to do next, Learners, Activities, Assessment with question analysis, Engagement, Time, Training, Teachers, Health and Timeline; prepared messages to learners and teachers; a PDF or CSV export |
-| SCORM panel | Package details, what learners reported, recommended settings, connection speed and display size |
-| Security and Compliance | A dashboard, security findings by group with guided fixes, and the Frameworks view |
-| Frameworks | Controls of the chosen frameworks, met or not, with the checks behind each, and the evidence export |
-| Reports | A catalog of tiles (recently opened, pinned, needs a look), 35 reports with filters and CSV, Excel or PDF export, and Find a learner |
-| Required training and Renewal periods | Which courses each group of people must take, and how often they renew |
-| Notifications | A dashboard (needs a look, did it help, coming up, worth turning on), every notification by receiver with on and off, the edit panel with a preview as a real person and Send me a test, the sent log and coverage |
-| Data processing | When each dataset was last refreshed, progress, Refresh now, Cancel, Pause |
-| Help | How every screen works, with screenshots, and Download as PDF |
-
-The plugin has its own look, the same on every theme: a side menu with counts of critical problems, a header that states
-the finding, ink on light grey, lime only for what raises the score and red-orange only for what costs points. Its
-typefaces (Geist and Geist Mono, SIL Open Font License) ship in `fonts/`, so no browser loads fonts from elsewhere.
-
-The accent is Chronify lime by default. Under Site administration > Plugins > Local plugins > Chronify.Compliance >
-General, Plugin colors can instead match the theme (its brand color setting, or the color of its main button when the
-theme has no such setting) or use a custom color. Red, amber and green keep their meaning in every choice: a color
-close to red or orange is replaced by ink, and any color is adjusted so its text stays readable (WCAG AA).
-
-Every screen meets WCAG 2.1 AA and works on a 360 px phone: [docs/accessibility.md](docs/accessibility.md).
 
 ## Health score
 
@@ -273,4 +236,4 @@ Setup, Course report, Learner diagnostic and SCORM panel.
 
 GNU GPL v3 or later. See `LICENSE`.
 
-© 2026 Sebale
+© 2026 ChronifyAI, LLC. [Compliance.ChronifyAI.com](https://compliance.chronifyai.com)

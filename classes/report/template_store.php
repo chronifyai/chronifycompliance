@@ -20,7 +20,7 @@ namespace local_chronifycompliance\report;
  * Filter templates: filters of a report saved under a name by one administrator, private to them.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class template_store {

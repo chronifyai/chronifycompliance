@@ -22,7 +22,7 @@ use local_chronifycompliance\local\readiness;
  * A course starting soon is hidden from learners.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class readyvisible extends readiness_check {

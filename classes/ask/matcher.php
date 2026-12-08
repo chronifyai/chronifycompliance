@@ -22,7 +22,7 @@ namespace local_chronifycompliance\ask;
  * counts, and questions that use most of what was typed come first. Choices people made for a phrase rank higher.
  *
  * @package    local_chronifycompliance
- * @copyright  2026 Sebale {@link https://sebale.net}
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class matcher {
