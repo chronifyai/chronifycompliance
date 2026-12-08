@@ -5359,7 +5359,6 @@ a.lcd-tile:focus {
     align-items: start;
 }
 
-[data-region="learner-learning"] .lcc-lr-status,
 [data-region="learner-teaching"] .lcc-lr-status {
     display: inline-block;
     line-height: 12px;
@@ -9527,6 +9526,21 @@ textarea.lcc-nt-box {
 .lcc-tb-tile b {
     font-size: 22px;
 }
+.lcc-tb-risk {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    border: 1px solid #d5d8dd;
+    padding: 10px 12px;
+    background: #fbf2dc;
+}
+.lcc-tb-risk > b {
+    font-size: 22px;
+}
+.lcc-tb-risk div {
+    font-size: 13px;
+    line-height: 1.4;
+}
 .lcc-tb-next {
     font-size: 14px;
     line-height: 1.5;
@@ -9727,4 +9741,74 @@ textarea.lcc-nt-box {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+}
+
+/* Learners tab risk and finish by (step V2). */
+.lcc-designed .lcc-cr-table .lcc-why-band {
+    display: inline;
+    line-height: normal;
+    text-decoration: none;
+}
+
+.lcc-designed .lcc-cr-reasons {
+    display: block;
+    color: #3a3f47;
+    text-decoration: none;
+}
+
+.lcc-designed .lcc-cr-reasons span {
+    display: block;
+    font-size: 12px;
+    line-height: normal;
+    margin-top: 3px;
+}
+
+.lcc-designed .lcc-cr-reasons:hover span {
+    text-decoration: underline;
+}
+
+.lcc-designed .lcc-cr-finish.is-late {
+    color: #c2300f;
+    font-weight: 600;
+}
+
+.lcc-designed .lcc-cr-nextrow td {
+    padding-top: 0;
+    padding-bottom: 10px;
+}
+
+.lcc-designed .lcc-cr-next {
+    font-size: 13px;
+    line-height: normal;
+    color: #3a3f47;
+    padding: 2px 0 4px;
+}
+
+.lcc-designed .lcc-cr-next a {
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.lcc-designed .lcc-cr-next .lcc-cr-dismiss {
+    font-weight: 400;
+    color: #4a4f57;
+}
+
+.lcc-designed .lcc-cr-table td.lcc-cr-riskcell {
+    line-height: normal;
+}
+
+.lcc-designed .lcc-lr-table .lcc-why-band {
+    display: inline;
+    line-height: normal;
+    text-decoration: none;
+}
+
+.lcc-designed .lcc-lr-table td.lcc-cr-riskcell {
+    line-height: normal;
+}
+
+.lcc-designed .lcc-lr-nextstep {
+    font-size: 14px;
+    color: var(--lcc-ink);
 }

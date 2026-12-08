@@ -210,6 +210,10 @@ class useraccess extends base_report {
                 ['name' => 'time', 'title' => $title('time'), 'type' => self::INT, 'field' => self::site_time_sql('seconds'),
                     'extra' => ['timeest' => self::site_time_sql('estseconds')],
                     'format' => fn($v, $row) => self::active_time((int) $v, (int) ($row->timeest ?? 0))],
+                ['name' => 'reasons', 'title' => $title('reasons'), 'type' => self::TEXT, 'field' => '{alias}.userid',
+                    'sortable' => false, 'format' => fn($v) => self::top_risk((int) $v)->reasons],
+                ['name' => 'finishby', 'title' => $title('finishby'), 'type' => self::INT, 'field' => '{alias}.userid',
+                    'sortable' => false, 'format' => fn($v) => self::top_risk((int) $v)->finishby],
                 ['name' => 'created', 'title' => $title('created'), 'type' => self::DATE, 'field' => '{alias}.timecreated'],
                 ['name' => 'lastaccess', 'title' => $title('lastaccess'), 'type' => self::ACCESS,
                     'field' => '{alias}.lastaccess'],
@@ -228,6 +232,49 @@ class useraccess extends base_report {
             'sort' => ['person', SORT_ASC],
             'rowclass' => "CASE WHEN {alias}.lastaccess < {$cut} THEN 'lcc-row-risk' ELSE '' END",
         ];
+    }
+
+    /**
+     * A person's highest risk unfinished course, within what the viewer may see: its reasons and the
+     * latest Finish by of their unfinished courses. One small read per row shown, by pass and userid.
+     *
+     * @param int $userid
+     * @return \stdClass reasons, finishby (both text)
+     */
+    public static function top_risk(int $userid): \stdClass {
+        global $DB;
+        static $cache = [];
+        if (isset($cache[$userid])) {
+            return $cache[$userid];
+        }
+        if (count($cache) > 1000) {
+            $cache = [];
+        }
+        [$scope, $params] = \local_chronifycompliance\local\scope::for_user()->course_sql('p.courseid');
+        $params += ['pass' => (int) dataset::get_complete_pass('progress'), 'userid' => $userid];
+        $rows = $DB->get_records_sql(
+            "SELECT p.id, p.courseid, p.risk, p.reasons, p.parts, p.dismissed, p.finishby
+               FROM {" . \local_chronifycompliance\data\datasets\progress::TABLE . "} p
+              WHERE p.pass = :pass AND p.userid = :userid AND p.timecompleted = 0 AND {$scope}",
+            $params
+        );
+        $top = null;
+        $finish = 0;
+        foreach ($rows as $row) {
+            if (!(int) $row->dismissed && $row->risk !== null && (!$top || (int) $row->risk > (int) $top->risk)) {
+                $top = $row;
+            }
+            $f = (int) $row->finishby;
+            $finish = ($f === -1 || $finish === -1) ? -1 : max($finish, $f);
+        }
+        $out = (object) [
+            'reasons' => $top ? courseprogress::reasons_text(
+                $top->reasons,
+                (object) ['riskparts' => $top->parts, 'riskvalue' => $top->risk]
+            ) : '',
+            'finishby' => courseprogress::finish_text($finish, 0),
+        ];
+        return $cache[$userid] = $out;
     }
 
     /**

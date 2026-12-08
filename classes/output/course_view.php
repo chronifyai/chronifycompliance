@@ -63,6 +63,20 @@ class course_view implements \core\output\named_templatable, \renderable {
     /** @var bool Show the export choices instead of the tab. */
     private bool $export = false;
 
+    /** @var int Learner whose row shows its next step, 0 for none. */
+    private int $open = 0;
+
+    /**
+     * Show a learner's next step under their row on the Learners tab.
+     *
+     * @param int $userid
+     * @return self
+     */
+    public function with_open(int $userid): self {
+        $this->open = $userid;
+        return $this;
+    }
+
     /** @var int Learner whose risk label is explained in a panel, 0 for none. */
     private int $why = 0;
 
@@ -134,7 +148,11 @@ class course_view implements \core\output\named_templatable, \renderable {
         $this->kinds = $kinds === null ? \local_chronifycompliance\course\timeline::KINDS
             : array_values(array_intersect(\local_chronifycompliance\course\timeline::KINDS, $kinds));
         $all = $tab === self::TAB_TRAINING && in_array($status, [self::ALL_READY, self::ALL_PAST], true);
-        if (!$all && !in_array($status, \local_chronifycompliance\course\learners::STATUSES, true)) {
+        $learnerfilters = array_merge(
+            \local_chronifycompliance\course\learners::STATUSES,
+            [\local_chronifycompliance\course\learners::WATCH]
+        );
+        if (!$all && !in_array($status, $learnerfilters, true)) {
             $this->status = '';
         }
         if (!in_array($tab, self::visible_tabs(), true)) {
@@ -456,6 +474,12 @@ class course_view implements \core\output\named_templatable, \renderable {
             $segments[] = ['label' => get_string('coursereport:lr:' . $status, self::C), 'count' => $counts[$status],
                 'url' => self::url($id, self::TAB_LEARNERS, ['f' => $status])->out(false),
                 'active' => $this->status === $status];
+            if ($status === \local_chronifycompliance\course\learners::AT_RISK) {
+                $watch = \local_chronifycompliance\course\learners::WATCH;
+                $segments[] = ['label' => get_string('coursereport:lr:watch', self::C), 'count' => $data->watch_count(),
+                    'url' => self::url($id, self::TAB_LEARNERS, ['f' => $watch])->out(false),
+                    'active' => $this->status === $watch];
+            }
         }
         $all = $data->with_status($this->status);
         $total = count($all);
@@ -468,11 +492,13 @@ class course_view implements \core\output\named_templatable, \renderable {
             'id, department, ' . implode(', ', \core_user\fields::get_name_fields())
         ) : [];
         $rows = [];
+        $filter = $this->status === '' ? [] : ['f' => $this->status];
         foreach ($page as $userid => $l) {
             $user = $users[$userid] ?? null;
             if (!$user) {
                 continue;
             }
+            $risk = $this->risk_cells($l, $filter);
             $shade = match ($l->status) {
                 'overdue', 'stuck' => 'crit',
                 'atrisk' => 'warn',
@@ -487,6 +513,9 @@ class course_view implements \core\output\named_templatable, \renderable {
                 'shade' => $shade,
                 'progress' => $l->progress . '%',
                 'stopped' => $l->stopped,
+                'risk' => $risk['risk'],
+                'finish' => $risk['finish'],
+                'next' => $userid === $this->open ? $risk['next'] : null,
                 'time' => \local_chronifycompliance\report\base_report::active_time($l->seconds, $l->estseconds),
                 'pace' => $l->pace !== '' ? get_string('time:pace:' . $l->pace, self::C) : '',
                 'lastaccess' => $l->lastaccess ? learner_person::when($l->lastaccess) : get_string('never'),
@@ -508,6 +537,60 @@ class course_view implements \core\output\named_templatable, \renderable {
             'note' => get_string('coursereport:lr:note', self::C, (object) ['learners' => summary::STUCK_LEARNERS,
                 'days' => summary::STUCK_DAYS]),
         ];
+    }
+
+    /**
+     * The risk tag with its reasons, the finish date and the next step of one learner on the Learners tab.
+     *
+     * @param \stdClass $l A row of course\learners::all().
+     * @param array $filter The status filter in use, kept in links.
+     * @return array ['risk' => array|null, 'finish' => array|null, 'next' => array|null]
+     */
+    private function risk_cells(\stdClass $l, array $filter): array {
+        $id = (int) $this->course->id;
+        $out = ['risk' => null, 'finish' => null, 'next' => null];
+        if ($l->band === '') {
+            return $out;
+        }
+        $parts = \local_chronifycompliance\report\risk_score::decode($l->parts);
+        $reasons = [];
+        foreach (array_slice($l->reasons, 0, 2) as $reason) {
+            $reasons[] = ['text' => \local_chronifycompliance\course\risk_explain::reason(
+                $reason,
+                $parts[$reason]['facts'] ?? []
+            )];
+        }
+        $low = $l->band === \local_chronifycompliance\report\risk_score::LOW;
+        $out['risk'] = $low && !$l->dismissed ? null : [
+            'band' => $l->band,
+            'label' => \core_text::strtoupper(\local_chronifycompliance\course\risk_explain::band_label($l->band)),
+            'url' => self::url($id, self::TAB_LEARNERS, $filter + ['why' => $l->userid])->out(false),
+            'reasons' => $reasons,
+            'openurl' => self::url($id, self::TAB_LEARNERS, $filter + ['open' => $l->userid])->out(false),
+        ];
+        $due = $l->due ?: (int) $this->course->enddate;
+        if ($l->finishby === -1) {
+            $out['finish'] = ['date' => get_string('coursereport:lr:nopace', self::C), 'late' => true, 'sub' => ''];
+        } else if ($l->finishby > 0) {
+            $late = $due > 0 && $l->finishby > $due;
+            $out['finish'] = ['date' => designed_report::short_date($l->finishby), 'late' => $late,
+                'sub' => $late ? get_string('coursereport:lr:afterdue', self::C) : ''];
+        } else if ($l->status === \local_chronifycompliance\course\learners::NOT_STARTED) {
+            $out['finish'] = ['date' => get_string('coursereport:lr:notstartedyet', self::C), 'late' => true, 'sub' => ''];
+        }
+        $cm = $l->nextcmid ? (get_fast_modinfo($this->course)->cms[$l->nextcmid] ?? null) : null;
+        $out['next'] = [
+            'text' => $cm ? get_string(
+                $l->nextmins ? 'coursereport:lr:next' : 'coursereport:lr:nextnotime',
+                self::C,
+                (object) ['name' => $cm->get_formatted_name(), 'minutes' => $l->nextmins]
+            )
+                : get_string('coursereport:lr:nonext', self::C),
+            'whyurl' => self::url($id, self::TAB_LEARNERS, $filter + ['why' => $l->userid])->out(false),
+            'remindurl' => $this->can_message() ? self::url($id, self::TAB_LEARNERS, ['f' => 'atrisk',
+                'message' => \local_chronifycompliance\course\message::AT_RISK])->out(false) : null,
+        ];
+        return $out;
     }
 
     /**
@@ -1725,12 +1808,50 @@ class course_view implements \core\output\named_templatable, \renderable {
                     self::C
                 )];
         }
+        $atrisk = $this->at_risk();
+        if ($atrisk['count']) {
+            $steps[] = ['warning', get_string(
+                $atrisk['count'] === 1 ? 'coursereport:next:atrisk1' : 'coursereport:next:atrisk',
+                self::C,
+                $atrisk['count']
+            ), $atrisk['why'], self::url($id, self::TAB_LEARNERS, ['f' => 'atrisk'])->out(false),
+                get_string('coursereport:next:seewho', self::C)];
+        }
         $out = [];
         foreach ($steps as $i => [$severity, $text, $why, $url, $action]) {
             $out[] = ['n' => $i + 1, 'severity' => $severity, 'severitylabel' => get_string('severity:' . $severity, self::C),
                 'text' => $text, 'why' => $why, 'url' => $url, 'action' => $action, 'primary' => $i === 0];
         }
         return $out;
+    }
+
+    /**
+     * Learners at risk in the course, with their most common reasons.
+     *
+     * @return array ['count' => int, 'why' => string]
+     */
+    public function at_risk(): array {
+        $high = array_filter(
+            (new \local_chronifycompliance\course\learners($this->course))->all(),
+            fn($l) => $l->band === \local_chronifycompliance\report\risk_score::HIGH
+        );
+        $tally = [];
+        foreach ($high as $l) {
+            foreach ($l->reasons as $reason) {
+                $tally[$reason] = ($tally[$reason] ?? 0) + 1;
+            }
+        }
+        arsort($tally);
+        $parts = [];
+        foreach (array_slice($tally, 0, 3, true) as $reason => $n) {
+            $parts[] = get_string('coursereport:next:atriskreason', self::C, (object) [
+                'reason' => get_string('risk:short:' . $reason, self::C), 'count' => $n]);
+        }
+        return ['count' => count($high), 'why' => $parts ? get_string(
+            'coursereport:next:atriskwhy',
+            self::C,
+            implode(', ', $parts)
+        ) : ''];
     }
 
     /**

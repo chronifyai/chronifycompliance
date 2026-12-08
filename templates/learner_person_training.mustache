@@ -42,6 +42,7 @@
                 <th scope="col">{{#str}}learnerreport:tr:col:why, local_chronifycompliance{{/str}}</th>
                 <th scope="col">{{#str}}learnerreport:tr:col:status, local_chronifycompliance{{/str}}</th>
                 <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:due, local_chronifycompliance{{/str}}</th>
+                {{#showfinish}}<th scope="col" class="is-right">{{#str}}coursereport:lr:col:finishby, local_chronifycompliance{{/str}}</th>{{/showfinish}}
                 <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:completed, local_chronifycompliance{{/str}}</th>
                 <th scope="col" class="is-right">{{#str}}learnerreport:tr:col:renews, local_chronifycompliance{{/str}}</th>
                 <th scope="col">{{#str}}learnerreport:tr:col:cert, local_chronifycompliance{{/str}}</th>
@@ -49,7 +50,7 @@
             <tbody>{{#required}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
                 <td><a href="{{url}}" class="lcc-lr-course">{{course}}</a></td><td>{{why}}</td>
                 <td>{{#status}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/status}}</td>
-                <td class="is-right">{{due}}</td><td class="is-right">{{completed}}</td><td class="is-right">{{renews}}</td>
+                <td class="is-right">{{due}}</td>{{#showfinish}}<td class="is-right">{{#finish}}<span class="lcc-cr-finish{{#late}} is-late{{/late}}">{{date}}</span>{{#sub}}<div class="lcc-lr-sub">{{sub}}</div>{{/sub}}{{/finish}}</td>{{/showfinish}}<td class="is-right">{{completed}}</td><td class="is-right">{{renews}}</td>
                 <td>{{#cert}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/cert}}</td>
             </tr>{{/required}}</tbody>
         </table></div>

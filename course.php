@@ -362,7 +362,8 @@ if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
         optional_param('timeline', 0, PARAM_BOOL) ? optional_param_array('k', [], PARAM_ALPHA) : null,
         optional_param('message', '', PARAM_ALPHA),
         optional_param('teacher', 0, PARAM_INT)
-    ))->with_export(optional_param('export', 0, PARAM_BOOL))->with_why(optional_param('why', 0, PARAM_INT)));
+    ))->with_export(optional_param('export', 0, PARAM_BOOL))->with_why(optional_param('why', 0, PARAM_INT))
+        ->with_open(optional_param('open', 0, PARAM_INT)));
 } else {
     echo $renderer->course_report($course, $tab);
 }

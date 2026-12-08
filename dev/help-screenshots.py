@@ -86,7 +86,7 @@ SHOTS = {
                                                                'canvas', '[data-region="report-table"]']),
     'useraccess': ('reports.php?report=useraccess', [], '.lcc-main', ['.lcc-head', '[data-region="people-filters"]', '[data-region="templates"]',
                                                                       '[data-region="report-headlines"]', '[data-region="report-table"]']),
-    'learnerreport': ('dev/learner-preview.php?board=LRSummary', [], '.lcc-main', ['.lcc-lr-chips', '[data-region="learner-export"]',
+    'learnerreport': ('dev/learner-preview.php?board=LRSummaryV', [], '.lcc-main', ['.lcc-lr-chips', '[data-region="learner-export"]',
                                                                               '.lcc-lr-tabs', '[data-region="learner-verdict"]',
                                                                               '[data-region="learner-learning"]',
                                                                               '[data-region="learner-teaching"]']),

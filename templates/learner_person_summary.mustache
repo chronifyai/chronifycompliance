@@ -22,10 +22,13 @@
     Example context (json):
     {
         "standing": "Fire safety is 12 days overdue and is required.", "help": "A reminder may help.",
+        "nextstep": "Module 3 lesson, about 25 min.",
         "explainurl": "#", "explainlabel": "Explain Fire safety", "numbercount": 1,
         "numbers": [{"label": "Enrolled", "value": 6, "sub": "4 LEARNER", "tone": "info"}], "tracking": true,
         "learning": [{"course": "Fire safety", "url": "#", "sub": "Required, Care", "status": {"label": "Overdue", "status": "overdue"},
-            "progress": "35%", "risk": 64, "time": "4.9 h", "due": "21 Nov 2026", "completed": "", "shade": "crit"}],
+            "progress": "35%", "risk": {"band": "medium", "label": "WATCH", "url": "#", "reasons": [{"text": "Missed a deadline"}]},
+            "time": "4.9 h", "due": "21 Nov 2026", "finish": {"date": "14 Jan", "late": true, "sub": "After the due date"},
+            "next": "Module 3 lesson, about 25 min.", "shade": "crit"}],
         "haslearning": true, "learningcount": "4 courses", "learningpages": [], "togglecompleted": "#",
         "togglelabel": "Hide completed", "teaching": [], "hasteaching": false, "teachingcount": "0 courses",
         "problems": [], "hasproblems": false, "problemcount": "0 from checks in their courses", "completionurl": "#"
@@ -34,6 +37,7 @@
 <div class="lcc-lr-verdict" data-region="learner-verdict">
     <div><div class="lcc-dmono lcc-lr-kicker">{{#str}}learnerreport:standskicker, local_chronifycompliance{{/str}}</div><div class="lcc-lr-stand">{{standing}}</div></div>
     <div><div class="lcc-dmono lcc-lr-kicker">{{#str}}learnerreport:helpkicker, local_chronifycompliance{{/str}}</div><p>{{help}}</p>
+        {{#nextstep}}<div class="lcc-lr-nextstep"><b>{{#str}}coursereport:lr:nextlabel, local_chronifycompliance{{/str}}</b> {{nextstep}}</div>{{/nextstep}}
         {{#explainurl}}<div><a class="lcc-dbtn lcc-dbtn-strong" href="{{explainurl}}">{{explainlabel}}</a></div>{{/explainurl}}</div>
 </div>
 <div class="lcc-dnums" style="grid-template-columns: repeat({{numbercount}}, minmax(0, 1fr));" data-region="learner-numbers">
@@ -48,19 +52,21 @@
                 <th scope="col">{{#str}}learnerreport:col:role, local_chronifycompliance{{/str}}</th>
                 <th scope="col">{{#str}}learnerreport:col:status, local_chronifycompliance{{/str}}</th>
                 <th scope="col" class="is-right">{{#str}}learnerreport:col:progress, local_chronifycompliance{{/str}}</th>
-                <th scope="col" class="is-right">{{#str}}learnerreport:col:risk, local_chronifycompliance{{/str}}</th>
+                <th scope="col">{{#str}}learnerreport:col:risk, local_chronifycompliance{{/str}}</th>
                 {{#tracking}}<th scope="col" class="is-right">{{#str}}learnerreport:col:time, local_chronifycompliance{{/str}}</th>{{/tracking}}
                 <th scope="col" class="is-right">{{#str}}learnerreport:col:due, local_chronifycompliance{{/str}}</th>
-                <th scope="col" class="is-right">{{#str}}learnerreport:col:completed, local_chronifycompliance{{/str}}</th>
+                <th scope="col" class="is-right">{{#str}}coursereport:lr:col:finishby, local_chronifycompliance{{/str}}</th>
             </tr></thead>
             <tbody>{{#learning}}<tr{{#shade}} class="lcc-lr-shade-{{shade}}"{{/shade}}>
                 <td><a href="{{url}}" class="lcc-lr-course">{{course}}</a>{{#sub}}<div class="lcc-lr-sub">{{sub}}</div>{{/sub}}</td>
                 <td><span class="lcc-lr-role" data-role="learner">{{#str}}learnerreport:role:learner, local_chronifycompliance{{/str}}</span></td>
                 <td>{{#status}}<span class="lcc-lr-status" data-status="{{status}}">{{label}}</span>{{/status}}</td>
-                <td class="is-right">{{progress}}</td><td class="is-right">{{risk}}</td>
+                <td class="is-right">{{progress}}</td>
+                <td class="lcc-cr-riskcell">{{#risk}}<a class="lcc-why-band lcc-why-band-{{band}}" href="{{url}}">{{label}}</a>{{#reasons.0}}<span class="lcc-cr-reasons">{{#reasons}}<span>{{text}}</span>{{/reasons}}</span>{{/reasons.0}}{{/risk}}</td>
                 {{#tracking}}<td class="is-right">{{{time}}}</td>{{/tracking}}
-                <td class="is-right">{{due}}</td><td class="is-right">{{completed}}</td>
-            </tr>{{/learning}}</tbody>
+                <td class="is-right">{{due}}</td>
+                <td class="is-right">{{#finish}}<span class="lcc-cr-finish{{#late}} is-late{{/late}}">{{date}}</span>{{#sub}}<div class="lcc-lr-sub">{{sub}}</div>{{/sub}}{{/finish}}</td>
+            </tr>{{#next}}<tr class="lcc-cr-nextrow{{#shade}} lcc-lr-shade-{{shade}}{{/shade}}"><td colspan="{{#tracking}}8{{/tracking}}{{^tracking}}7{{/tracking}}"><div class="lcc-cr-next"><b>{{#str}}coursereport:lr:nextlabel, local_chronifycompliance{{/str}}</b> {{.}}</div></td></tr>{{/next}}{{/learning}}</tbody>
         </table>
         {{#learningpages.1}}<div class="lcc-dtable-foot"><span></span><nav class="lcc-dpager" aria-label="{{#str}}page, core{{/str}}">{{#learningpages}}{{#active}}<span aria-current="page">{{label}}</span>{{/active}}{{^active}}<a href="{{url}}">{{label}}</a>{{/active}}{{/learningpages}}</nav></div>{{/learningpages.1}}
         </div>

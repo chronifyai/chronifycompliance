@@ -41,6 +41,8 @@ final class learners {
     public const IN_PROGRESS = 'inprogress';
     /** @var string Status: completed the course. */
     public const COMPLETED = 'completed';
+    /** @var string Filter, not a status: learners whose risk band is Watch (step V2). */
+    public const WATCH = 'watch';
     /** @var string[] Statuses, most urgent first. */
     public const STATUSES = [self::OVERDUE, self::STUCK, self::AT_RISK, self::NOT_STARTED, self::IN_PROGRESS,
         self::COMPLETED];
@@ -66,8 +68,9 @@ final class learners {
     /**
      * Every learner with their status, most urgent first, then by last access.
      *
-     * @return \stdClass[] userid, status, progress, timecompleted, lastaccess, risk, due, stopped (activity name),
-     *     stoppedcmid, seconds (null without time), estseconds, pace.
+     * @return \stdClass[] userid, status, progress, timecompleted, lastaccess, risk, band (risk_score::LOW, MEDIUM or
+     *     HIGH, LOW when dismissed, '' when completed), reasons (part names), parts (JSON), dismissed, finishby,
+     *     nextcmid, nextmins, due, stopped (activity name), seconds (null without time), estseconds, pace.
      */
     public function all(): array {
         global $DB;
@@ -78,7 +81,8 @@ final class learners {
         $stuck = summary::stuck($id, $this->now);
         $stucksteps = $stuck['steps'];
         $rows = $DB->get_records_sql(
-            "SELECT p.userid, p.progress, p.done, p.timecompleted, p.lastaccess, p.risk, d.furthest, d.steps,
+            "SELECT p.userid, p.progress, p.done, p.timecompleted, p.lastaccess, p.risk, p.reasons, p.parts, p.dismissed,
+                    p.finishby, p.nextcmid, p.nextmins, d.furthest, d.steps,
                     d.lastseen, o.due, t.seconds, t.estseconds
                FROM {local_chronifycompliance_progress} p
           LEFT JOIN {local_chronifycompliance_dropuser} d ON d.pass = :dpass AND d.courseid = p.courseid
@@ -107,7 +111,7 @@ final class learners {
             'position',
             'position, name'
         );
-        $high = (new risk_score())->get('risk_band_high');
+        $risk = new risk_score();
         $out = [];
         foreach ($rows as $row) {
             $completed = (int) $row->timecompleted > 0;
@@ -122,7 +126,7 @@ final class learners {
                 $status = self::COMPLETED;
             } else if ($isstuck) {
                 $status = self::STUCK;
-            } else if ((int) $row->risk >= $high) {
+            } else if ((int) $row->risk >= $risk->get('risk_band_high') && !(int) $row->dismissed) {
                 $status = self::AT_RISK;
             } else if (!(int) $row->done && !(int) $row->lastaccess) {
                 $status = self::NOT_STARTED;
@@ -137,6 +141,14 @@ final class learners {
                 'timecompleted' => (int) $row->timecompleted,
                 'lastaccess' => (int) $row->lastaccess,
                 'risk' => (int) $row->risk,
+                'band' => $completed || $row->risk === null ? '' : ((int) $row->dismissed ? risk_score::LOW
+                    : $risk->band((int) $row->risk)),
+                'reasons' => (int) $row->dismissed ? [] : array_values(array_filter(explode(',', (string) $row->reasons))),
+                'parts' => (string) $row->parts,
+                'dismissed' => (int) $row->dismissed === 1,
+                'finishby' => (int) $row->finishby,
+                'nextcmid' => (int) $row->nextcmid,
+                'nextmins' => (int) $row->nextmins,
                 'due' => (int) $row->due,
                 'stopped' => !$completed && $next ? (string) ($names[$next] ?? '') : '',
                 'seconds' => $seconds,
@@ -175,6 +187,18 @@ final class learners {
      * @return \stdClass[]
      */
     public function with_status(string $status): array {
+        if ($status === self::WATCH) {
+            return array_filter($this->all(), fn($r) => $r->band === risk_score::MEDIUM);
+        }
         return $status === '' ? $this->all() : array_filter($this->all(), fn($r) => $r->status === $status);
+    }
+
+    /**
+     * Learners whose risk band is Watch.
+     *
+     * @return int
+     */
+    public function watch_count(): int {
+        return count($this->with_status(self::WATCH));
     }
 }
