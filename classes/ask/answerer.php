@@ -522,6 +522,16 @@ class answerer {
             case 'notifications':
                 self::notifications($a);
                 break;
+            case 'reachout':
+                global $USER;
+                $count = \local_chronifycompliance\reach\reachout::count_for((int) $USER->id);
+                $a->sentence = get_string($count ? 'ask:answer:reachoutweek' : 'ask:answer:reachoutweek:none', self::C, $count);
+                break;
+            case 'sequences':
+                $stats = \local_chronifycompliance\notify\sequences\membership::stats(time());
+                $a->sentence = get_string('ask:answer:nudgesequences', self::C, (object) [
+                    'in' => array_sum(array_column($stats, 'in')), 'moved' => array_sum(array_column($stats, 'moved'))]);
+                break;
             case 'data':
                 self::data($a);
                 break;
@@ -963,20 +973,6 @@ class answerer {
             self::page_link($a, $a->q['reads']);
             return;
         }
-        if ($a->q['id'] === 'reachoutweek') {
-            global $USER;
-            $count = \local_chronifycompliance\reach\reachout::count_for((int) $USER->id);
-            $a->sentence = get_string($count ? 'ask:answer:reachoutweek' : 'ask:answer:reachoutweek:none', self::C, $count);
-            self::page_link($a, $a->q['reads']);
-            return;
-        }
-        if ($a->q['id'] === 'nudgesequences') {
-            $stats = \local_chronifycompliance\notify\sequences\membership::stats(time());
-            $a->sentence = get_string('ask:answer:nudgesequences', self::C, (object) [
-                'in' => array_sum(array_column($stats, 'in')), 'moved' => array_sum(array_column($stats, 'moved'))]);
-            self::page_link($a, $a->q['reads']);
-            return;
-        }
         if ($a->q['id'] === 'renewalwave') {
             $wave = \local_chronifycompliance\recert\wave::export(
                 \local_chronifycompliance\recert\wave::for_user(time())
@@ -990,7 +986,7 @@ class answerer {
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
                 'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
                 'comparelastrun', 'fixcoursecontent', 'contentskippedslow', 'usuallyactive', 'sendatusualtime',
-                'turnonsequences'], true)
+                'turnonsequences', 'suggestedresets'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

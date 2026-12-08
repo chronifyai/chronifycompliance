@@ -345,6 +345,39 @@ if ($action === 'sendmessage') {
     redirect($back, $done, null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
+if ($action === 'suggestreset') {
+    require_sesskey();
+    require_capability('local/chronifycompliance:applyfix', $context);
+    $learner = required_param('learner', PARAM_INT);
+    $kind = required_param('kind', PARAM_ALPHA);
+    $back = new moodle_url($url, ['tab' => 'training']);
+    $s = \local_chronifycompliance\course\suggest::find((int) $course->id, $learner, $kind);
+    if (!$s) {
+        redirect($back, get_string('suggest:gone', 'local_chronifycompliance'), null, \core\output\notification::NOTIFY_WARNING);
+    }
+    $user = $DB->get_record('user', ['id' => $learner], '*', MUST_EXIST);
+    if (!optional_param('confirm', 0, PARAM_BOOL)) {
+        $words = \local_chronifycompliance\course\suggest::words($s, $user);
+        $PAGE->set_title(get_string('suggest:preview', 'local_chronifycompliance'));
+        echo $OUTPUT->header();
+        echo $OUTPUT->confirm(
+            $words['what'] . '. ' . $words['preview'],
+            new moodle_url($url, ['action' => 'suggestreset', 'learner' => $learner, 'kind' => $kind, 'confirm' => 1,
+                'sesskey' => sesskey()]),
+            $back
+        );
+        echo $OUTPUT->footer();
+        die();
+    }
+    $fixlogid = \local_chronifycompliance\course\suggest::apply($s, (int) $USER->id);
+    redirect(
+        $back,
+        get_string($fixlogid ? 'suggest:done' : 'suggest:gone', 'local_chronifycompliance', fullname($user)),
+        null,
+        $fixlogid ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_WARNING
+    );
+}
+
 if ($action === 'seqcourse') {
     require_sesskey();
     $s = \local_chronifycompliance\notify\sequences\membership::get(required_param('key', PARAM_ALPHA));

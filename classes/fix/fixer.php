@@ -98,7 +98,7 @@ class fixer {
         if ($log->undone) {
             throw new \moodle_exception('error:fixalreadyundone', 'local_chronifycompliance');
         }
-        $actions = [completion_reset::CHECKID, label_dismiss::CHECKID];
+        $actions = [completion_reset::CHECKID, label_dismiss::CHECKID, activity_reset::CHECKID];
         $check = in_array($log->checkid, $actions, true) ? null : check_registry::get_check($log->checkid);
         if (!$check && !in_array($log->checkid, $actions, true)) {
             throw new \moodle_exception('error:checknotfound', 'local_chronifycompliance', '', $log->checkid);
@@ -111,6 +111,8 @@ class fixer {
             $result = $check->undo_fix($log->fixtype, $before, $after, $log);
         } else if ($log->checkid === label_dismiss::CHECKID) {
             $result = label_dismiss::undo($after, time());
+        } else if ($log->checkid === activity_reset::CHECKID) {
+            $result = activity_reset::undo($before, (int) $log->courseid, (int) ($after['reset'] ?? 0));
         } else {
             $result = completion_reset::undo($before, $fixlogid);
         }
@@ -169,6 +171,40 @@ class fixer {
         completion_reset::apply($courseid, $before, $how, $byuserid, $fixlogid, $now);
         $transaction->allow_commit();
         self::log_event(\local_chronifycompliance\event\fix_applied::class, $fixlogid, $courseid, completion_reset::CHECKID, 0);
+        return $fixlogid;
+    }
+
+    /**
+     * Clear one person's completion of one activity so they can take it again: one transaction, one fix log entry, undo.
+     * Grades and attempts stay.
+     *
+     * @param int $courseid
+     * @param int $cmid
+     * @param int $userid
+     * @param int $byuserid
+     * @param int|null $now
+     * @return int|null Fix log id, null when there was nothing to clear.
+     */
+    public static function reset_activity(int $courseid, int $cmid, int $userid, int $byuserid, ?int $now = null): ?int {
+        global $DB;
+        $now = $now ?? time();
+        $transaction = $DB->start_delegated_transaction();
+        $before = activity_reset::state($cmid, $userid);
+        if ($before === null) {
+            $transaction->allow_commit();
+            return null;
+        }
+        $fixlogid = fix_log::record_action(
+            $courseid,
+            activity_reset::CHECKID,
+            activity_reset::FIXTYPE,
+            $before,
+            ['reset' => $now, 'cmid' => $cmid],
+            $byuserid
+        );
+        activity_reset::apply($courseid, $before);
+        $transaction->allow_commit();
+        self::log_event(\local_chronifycompliance\event\fix_applied::class, $fixlogid, $courseid, activity_reset::CHECKID, 0);
         return $fixlogid;
     }
 

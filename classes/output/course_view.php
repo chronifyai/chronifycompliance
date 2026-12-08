@@ -1084,6 +1084,7 @@ class course_view implements \core\output\named_templatable, \renderable {
             'ready' => $months ? $this->export_ready() : null,
             'past' => $this->export_past(),
             'nudges' => \local_chronifycompliance\notify\sequences\course_block::export($this->course, $this->nudges),
+            'suggested' => $this->export_suggested(),
             'numbers' => $numbers,
             'numbercount' => count($numbers),
             'rules' => $rule ? [['who' => $who, 'people' => $t['people'], 'completed' => $t['completed'],
@@ -1483,6 +1484,41 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Suggested for learners on the Training tab: resets only, each previewed and confirmed before anything changes.
+     *
+     * @return array|null Null when there is nothing to suggest.
+     */
+    private function export_suggested(): ?array {
+        global $DB;
+        $id = (int) $this->course->id;
+        $list = \local_chronifycompliance\course\suggest::for_course($id);
+        if (!$list) {
+            return null;
+        }
+        $users = $DB->get_records_list('user', 'id', array_unique(array_map(fn($s) => $s->userid, $list)));
+        $can = has_capability('local/chronifycompliance:applyfix', \context_course::instance($id));
+        $rows = [];
+        foreach ($list as $s) {
+            if (!isset($users[$s->userid])) {
+                continue;
+            }
+            $words = \local_chronifycompliance\course\suggest::words($s, $users[$s->userid]);
+            $rows[] = [
+                'name' => fullname($users[$s->userid]),
+                'url' => (new moodle_url('/local/chronifycompliance/person.php', ['id' => $s->userid, 'tab' => 'training']))
+                    ->out(false),
+                'group' => format_string((string) $users[$s->userid]->department),
+                'why' => array_map(fn($w) => ['text' => $w], $words['why']),
+                'done' => $s->done . '%',
+                'what' => $words['what'],
+                'previewurl' => $can ? self::url($id, self::TAB_TRAINING, ['action' => 'suggestreset',
+                    'learner' => $s->userid, 'kind' => $s->kind, 'sesskey' => sesskey()])->out(false) : '',
+            ];
+        }
+        return ['rows' => $rows, 'hasrows' => (bool) $rows];
+    }
+
+    /**
      * The Timeline tab: what happened in the course, newest first, with the period and kinds chosen.
      *
      * @return array
@@ -1540,6 +1576,7 @@ class course_view implements \core\output\named_templatable, \renderable {
                 case 'message':
                     $x = $e['extra'];
                     $what = get_string('coursereport:tl:what:' . $x['kind'], self::C);
+                    $kind = $x['pending'] ? get_string('coursereport:tl:kind:sending', self::C, $what) : $what;
                     if ($x['pending']) {
                         $text = get_string('coursereport:tl:messagepending', self::C, (object) ['what' => $what,
                             'count' => $x['count'] + $x['pending'], 'pending' => $x['pending'],
@@ -1555,6 +1592,19 @@ class course_view implements \core\output\named_templatable, \renderable {
                         $sub = trim($sub . ' ' . get_string('coursereport:tl:messagecancelled', self::C, $x['cancelled']));
                     }
                     break;
+                case 'content':
+                    $row = \local_chronifycompliance\content\view::row($this->course, $e['finding'], 0, true, false);
+                    $text = $row['title'];
+                    $sub = $row['detail'];
+                    $link = ['text' => get_string('coursereport:tl:seecontent', self::C),
+                        'url' => self::url($id, self::TAB_CONTENT)->out(false)];
+                    break;
+                case 'nudge':
+                    $seq = \local_chronifycompliance\notify\sequences\membership::get($e['extra']['key']);
+                    $text = get_string('coursereport:tl:nudge', self::C, (object) ['name' => $seq ? $seq->get_name() : '',
+                        'count' => $e['extra']['count']]);
+                    $sub = get_string('coursereport:tl:nudgemoved', self::C, $e['extra']['moved']);
+                    break;
                 case 'health':
                     $text = get_string($e['extra']['to'] < $e['extra']['from'] ? 'coursereport:tl:healthdown'
                         : 'coursereport:tl:healthup', self::C, (object) $e['extra']);
@@ -1569,13 +1619,16 @@ class course_view implements \core\output\named_templatable, \renderable {
                     'learnerreport:tl:dateformat',
                     self::C
                 ))),
-                'kind' => get_string('coursereport:tl:kind:' . $e['type'], self::C),
+                'kind' => \core_text::strtoupper($kind ?? get_string('coursereport:tl:kind:' . $e['type'], self::C)),
                 'tone' => $e['tone'],
                 'text' => $text,
                 'sub' => $sub,
                 'cancel' => $cancel ?? null,
+                'link' => $link ?? null,
             ];
             $cancel = null;
+            $link = null;
+            $kind = null;
         }
         $periods = [];
         foreach (\local_chronifycompliance\course\timeline::PERIODS as $days) {
