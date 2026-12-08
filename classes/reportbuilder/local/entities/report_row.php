@@ -175,7 +175,7 @@ class report_row extends base {
             if (optional_param('download', '', PARAM_ALPHA) !== '') {
                 return $name;
             }
-            return \html_writer::link(new \moodle_url('/course/view.php', ['id' => $courseid]), $name);
+            return \html_writer::link(new \moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid]), $name);
         }
         if ($value === null || $value === '') {
             return '';

@@ -66,7 +66,7 @@ class dashboard extends system_report {
         $this->add_entity($category);
 
         $this->add_columns_from_entities([
-            'course:coursefullnamewithlink',
+            'course:fullname',
             'course_category:name',
             'audit:critical',
             'audit:warning',
@@ -88,8 +88,19 @@ class dashboard extends system_report {
                 get_string('bulk:select', 'local_chronifycompliance', $row->courseid),
             ]);
         }
-        $this->get_column('course:coursefullnamewithlink')
-            ->set_title(new lang_string('dashboard:course', 'local_chronifycompliance'));
+        // The course name opens the course report inside the plugin, not the course itself.
+        $this->get_column('course:fullname')
+            ->set_title(new lang_string('dashboard:course', 'local_chronifycompliance'))
+            ->add_field("{$coursealias}.id", 'reportcourseid')
+            ->add_callback(static function ($value, \stdClass $row): string {
+                if ((string) $value === '' || empty($row->reportcourseid) || optional_param('download', '', PARAM_ALPHA) !== '') {
+                    return (string) $value;
+                }
+                return \html_writer::link(
+                    new moodle_url('/local/chronifycompliance/course.php', ['id' => $row->reportcourseid]),
+                    $value
+                );
+            });
         $this->get_column('course_category:name')
             ->set_title(new lang_string('dashboard:category', 'local_chronifycompliance'));
 

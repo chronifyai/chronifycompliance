@@ -455,12 +455,8 @@ if (audit_store::get_requested((int) $course->id)) {
 
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
-// Opened from the course (More menu or banner): no side menu, the page stays about this course.
-echo \local_chronifycompliance\local\page::open(
-    'completion',
-    !\local_chronifycompliance\local\page::from_course(),
-    'coursereport'
-);
+// Always inside the plugin's frame, with its side menu, even when opened from the course.
+echo \local_chronifycompliance\local\page::open('completion', true, 'coursereport', 'courses');
 if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
     echo $renderer->render((new \local_chronifycompliance\output\course_view(
         $course,
