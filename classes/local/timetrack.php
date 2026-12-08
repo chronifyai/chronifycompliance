@@ -70,13 +70,12 @@ class timetrack {
         self::KIND_PROFILE, self::KIND_ADMIN, self::KIND_OTHER];
 
     /**
-     * Whether time tracking is on.
+     * Whether time tracking is on. Off until a site administrator turns it on.
      *
      * @return bool
      */
     public static function enabled(): bool {
-        $value = get_config('local_chronifycompliance', 'timetracking');
-        return $value === false || (bool) $value;
+        return (bool) get_config('local_chronifycompliance', 'timetracking');
     }
 
     /**

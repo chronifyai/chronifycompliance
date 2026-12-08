@@ -447,6 +447,7 @@ final class course_checks_test extends \advanced_testcase {
      * not; old completions and courses with fewer than 10 completers do not count; time tracking off skips it.
      */
     public function test_completedfast(): void {
+        set_config('timetracking', 1, 'local_chronifycompliance');
         global $DB;
         $course = $this->scenario('completedfast');
         $findings = $this->run_check((int) $course->id, 'completedfast');

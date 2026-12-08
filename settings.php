@@ -505,7 +505,7 @@ if ($hassiteconfig) {
             "{$component}/timetracking",
             new lang_string('settings:timetracking', $component),
             new lang_string('settings:timetracking_desc', $component),
-            1
+            0
         ));
         $timepage->add(new admin_setting_configcheckbox(
             "{$component}/timetrackingadmins",
