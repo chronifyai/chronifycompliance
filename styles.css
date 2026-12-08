@@ -4787,30 +4787,96 @@ a.lcd-tile:focus {
     color: var(--lcc-ink);
     text-decoration: underline;
 }
-/* Overview: one panel per section, two by two. */
+/* Overview: act first, then three rows of three panels (OverviewGrid board), full width like every page. */
+.lcc-ov-body {
+    padding: 28px 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.lcc-ov-body .lcc-kicker {
+    font-size: 11px;
+    letter-spacing: .04em;
+    margin-bottom: 0;
+}
+.lcc-ov-act {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+}
+.lcc-ov-act > section {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 18px 22px;
+    margin: 0;
+}
+.lcc-ov .lcc-week-note {
+    display: none;
+}
+.lcc-app .lcc-ov .lcc-section-head h2,
+.lcc-app .lcc-ov .lcc-week-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.lcc-ov .lcc-week-head {
+    justify-content: space-between;
+    border-bottom: 2px solid var(--lcc-ink);
+    padding-bottom: 10px;
+}
+.lcc-ov .lcc-week-head span {
+    white-space: nowrap;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-faint);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-ov .lcc-week ol {
+    margin: 0;
+}
+.lcc-ovgroup-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-bottom: 12px;
+}
+.lcc-app .lcc-ovgroup-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+.lcc-ovgroup-head span {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
 .lcc-ovpanels {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    padding: 28px 36px 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
 }
 .lcc-ovpanel {
     background: var(--lcc-surface);
     border: 1px solid var(--lcc-line);
-    padding: 20px 22px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 .lcc-app .lcc-ovpanel-title {
     margin: 6px 0 4px;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -.02em;
+    line-height: 1.25;
 }
 .lcc-ovpanel-note {
-    margin: 0 0 12px;
-    font-size: 14px;
+    margin: 0 0 10px;
+    font-size: 13px;
     color: var(--lcc-ink-2);
     line-height: 1.45;
 }
@@ -4822,12 +4888,13 @@ a.lcd-tile:focus {
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding: 9px 0;
+    padding: 8px 0;
     border-top: 1px solid var(--lcc-line-2);
 }
 .lcc-app .lcc-ovpanel-row dt {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
+    line-height: 1.35;
     color: var(--lcc-ink-2);
     min-width: 0;
 }
@@ -4842,7 +4909,7 @@ a.lcd-tile:focus {
 }
 .lcc-app .lcc-ovpanel-value {
     margin: 0;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -.02em;
     color: var(--lcc-ink);
@@ -4853,17 +4920,66 @@ a.lcd-tile:focus {
 }
 .lcc-app .lcc-ovpanel-link {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 12px;
     font-family: var(--lcc-mono);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
     color: var(--lcc-ink);
     text-decoration: underline;
 }
+.lcc-ovpanel-scan {
+    margin: 2px 0 10px;
+}
+.lcc-ovpanel-scanhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--lcc-ink-2);
+    margin-bottom: 6px;
+}
+.lcc-app .lcc-ovpanel-scanhead .btn {
+    min-height: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--lcc-ink);
+}
+.lcc-ovpanel-scan .progress {
+    height: 4px !important;
+    border-radius: 0;
+    background: var(--lcc-line-2);
+}
+.lcc-ovpanel-scan .progress-bar {
+    background: var(--lcc-ink);
+    font-size: 0;
+}
+.lcc-ovpanel .lcc-spark {
+    display: block;
+    width: 100%;
+    height: 70px;
+    margin: 4px 0 8px;
+    color: var(--lcc-ink);
+}
+.lcc-ovpanel .lcc-spark-axis {
+    padding-top: 8px;
+    border-top: 1px solid var(--lcc-line-2);
+}
 
-@media (max-width: 899.98px) {
+@media (max-width: 1099.98px) {
+    .lcc-ovpanels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lcc-ov-act {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 699.98px) {
+    .lcc-ov-body {
+        padding: 20px 16px 32px;
+    }
     .lcc-ovpanels {
         grid-template-columns: minmax(0, 1fr);
     }

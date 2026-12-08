@@ -50,7 +50,7 @@
         "hasactions": true
     }
 }}
-<div class="local-chronifycompliance-home" data-region="main-dashboard">
+<div class="local-chronifycompliance-home{{#overview}} lcc-designed lcc-ov{{/overview}}" data-region="main-dashboard">
     {{#paused}}
         <div class="alert alert-warning m-0" role="status">
             {{#str}}dashboard:pausedstate, local_chronifycompliance{{/str}}
@@ -107,7 +107,6 @@
                     <h1 class="lcc-h1">{{headline}}</h1>
                     <p class="lcc-head-note">{{note}}</p>
                 </div>
-                {{#askhero}}{{> local_chronifycompliance/ask_hero }}{{/askhero}}
             </header>
         {{/overview}}
         {{#score}}
@@ -144,26 +143,21 @@
         {{/score}}
 
         {{#overview}}
-            <div class="lcc-ovpanels" data-region="overview-panels">
-                {{#panels}}
-                    <section class="lcc-ovpanel" data-panel="{{key}}" aria-labelledby="lcc-ovpanel-{{key}}">
-                        <div class="lcc-kicker mb-0">{{kicker}}</div>
-                        <h2 class="lcc-ovpanel-title" id="lcc-ovpanel-{{key}}">{{title}}</h2>
-                        <p class="lcc-ovpanel-note">{{note}}</p>
-                        <dl class="lcc-ovpanel-rows">
-                            {{#rows}}
-                                <div class="lcc-ovpanel-row">
-                                    <dt>{{#detail}}<span class="lcc-ovpanel-name">{{label}}</span><span class="lcc-ovpanel-detail">{{detail}}</span>{{/detail}}{{^detail}}{{label}}{{/detail}}</dt>
-                                    <dd class="lcc-ovpanel-value{{#critical}} lcc-sev-critical{{/critical}}">{{value}}</dd>
-                                </div>
-                            {{/rows}}
-                        </dl>
-                        <a class="lcc-ovpanel-link" href="{{url}}">{{link}} <span aria-hidden="true">&rarr;</span></a>
+            <div class="lcc-ov-body">
+                <div class="lcc-ov-act">
+                    <section class="lcc-queue lcc-ov-card" data-region="top-actions">
+                        {{> local_chronifycompliance/dashboard_actions }}
                     </section>
-                {{/panels}}
-                {{#notifications}}{{> local_chronifycompliance/notifications_overview }}{{/notifications}}
-                {{#stagetpanels}}{{> local_chronifycompliance/plugins_overview }}{{/stagetpanels}}
-                {{#wave}}{{> local_chronifycompliance/renewal_wave }}{{/wave}}
+                    {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
+                </div>
+                {{#groups}}
+                    <div class="lcc-ovgroup" data-group="{{key}}">
+                        <div class="lcc-ovgroup-head"><h2>{{title}}</h2><span>{{note}}</span></div>
+                        <div class="lcc-ovpanels" data-region="overview-panels">
+                            {{#panels}}{{> local_chronifycompliance/overview_panel }}{{/panels}}
+                        </div>
+                    </div>
+                {{/groups}}
             </div>
         {{/overview}}
         {{^overview}}
@@ -193,42 +187,12 @@
         </div>
         {{/overview}}
 
+        {{^overview}}
         {{#week}}{{> local_chronifycompliance/courses_week }}{{/week}}
         <div class="lcc-split">
             <section class="lcc-queue" data-region="top-actions">
                 {{#scanning}}{{> local_chronifycompliance/dashboard_scanning }}{{/scanning}}
-                <div class="lcc-section-head">
-                    <h2>{{#str}}dashboard:actions, local_chronifycompliance{{/str}}</h2>
-                    <span class="lcc-kicker mb-0">{{#overview}}{{#str}}dashboard:actions:site, local_chronifycompliance{{/str}}{{/overview}}{{^overview}}{{#str}}dashboard:actions:sorted, local_chronifycompliance{{/str}}{{/overview}}</span>
-                </div>
-                {{#hasactions}}
-                    <ol class="lcc-ledger">
-                        {{#actions}}
-                            <li class="lcc-ledger-row lcc-action" data-checkid="{{checkid}}">
-                                <span class="lcc-ledger-gain lcc-mono lcc-sev-{{severity}}" title="{{points}}">{{gain}}</span>
-                                <div class="lcc-ledger-text">
-                                    <div class="lcc-ledger-title">{{text}}</div>
-                                    <div class="lcc-sev lcc-sev-{{severity}}">{{severitylabel}}{{#tag}} <span class="lcc-tag">{{tag}}</span>{{/tag}} <span class="lcd-visually-hidden">{{#str}}dashboard:action:gain, local_chronifycompliance, {{points}}{{/str}}</span></div>
-                                    <details class="lcc-why">
-                                        <summary>{{#str}}report:whythismatters, local_chronifycompliance{{/str}}</summary>
-                                        <p>{{description}}</p>
-                                    </details>
-                                </div>
-                                <div class="lcc-ledger-action">
-                                    {{#fixid}}
-                                        <button type="button" class="btn btn-primary" data-action="cd-preview-fix" data-findingid="{{fixid}}">
-                                            {{#str}}report:previewfix, local_chronifycompliance{{/str}}
-                                        </button>
-                                    {{/fixid}}
-                                    {{^fixid}}{{#url}}<a class="btn btn-secondary" href="{{url}}">{{linktext}}</a>{{/url}}{{/fixid}}
-                                    {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
-                                </div>
-                            </li>
-                        {{/actions}}
-                    </ol>
-                {{/hasactions}}
-                {{^hasactions}}<p class="text-muted mb-0">{{#str}}dashboard:actions:none, local_chronifycompliance{{/str}}</p>{{/hasactions}}
-                {{#seeall}}<a class="lcc-seeall" href="{{url}}">{{text}} <span aria-hidden="true">&rarr;</span></a>{{/seeall}}
+                {{> local_chronifycompliance/dashboard_actions }}
             </section>
             <aside class="lcc-aside lcc-aside-cards">
                 {{#stall}}
@@ -281,5 +245,6 @@
                 {{{invitation}}}
             </aside>
         </div>
+        {{/overview}}
     {{/notsetup}}
 </div>

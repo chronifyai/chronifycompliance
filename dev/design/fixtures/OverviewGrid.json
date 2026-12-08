@@ -1,0 +1,453 @@
+{
+ "dataage": "<p class=\"local-chronifycompliance-dataage small text-muted mb-3\">Data as of 4:59 PM today.</p>",
+ "notsetup": false,
+ "scanning": true,
+ "paused": false,
+ "settingsurl": "#",
+ "canscan": true,
+ "cancancel": true,
+ "scanurl": "#",
+ "issection": false,
+ "frameworksurl": "#",
+ "kanonikcontacturl": "#",
+ "sesskey": "abc",
+ "invitation": null,
+ "setupdone": false,
+ "setupurl": "#",
+ "score": {
+  "label": "Overall health",
+  "value": 49,
+  "hasvalue": true,
+  "status": "atrisk",
+  "statuslabel": "At risk",
+  "change": "Down 2 since last week",
+  "headline": "16 critical problems hold the score back. Clear them and the site reads 87.",
+  "ruler": {
+   "now": 49,
+   "healthy": 80,
+   "projected": 87,
+   "gainwidth": 38,
+   "nowalign": "middle",
+   "gainalign": "middle",
+   "hidemax": false,
+   "label": "Score scale"
+  }
+ },
+ "packs": [],
+ "trend": null,
+ "actions": [
+  {
+   "checkid": "c25",
+   "severity": "critical",
+   "severitylabel": "Critical",
+   "points": "25 points",
+   "gain": "+25",
+   "description": "Why it matters.",
+   "tag": "Completion",
+   "fixid": null,
+   "url": "#",
+   "linktext": "Review courses",
+   "text": "No completion conditions in 317 courses",
+   "hasmain": true,
+   "fixforme": null
+  },
+  {
+   "checkid": "c5",
+   "severity": "critical",
+   "severitylabel": "Critical",
+   "points": "5 points",
+   "gain": "+5",
+   "description": "Why it matters.",
+   "tag": "Security and Compliance",
+   "fixid": null,
+   "url": "#",
+   "linktext": "Review settings",
+   "text": "Debug messages are shown on the page to everyone",
+   "hasmain": true,
+   "fixforme": null
+  },
+  {
+   "checkid": "c4",
+   "severity": "critical",
+   "severitylabel": "Critical",
+   "points": "4 points",
+   "gain": "+4",
+   "description": "Why it matters.",
+   "tag": "Security and Compliance",
+   "fixid": null,
+   "url": "#",
+   "linktext": "Review settings",
+   "text": "Multi-factor authentication is off for site administrators",
+   "hasmain": true,
+   "fixforme": null
+  }
+ ],
+ "hasactions": true,
+ "frameworks": [],
+ "hasframeworks": false,
+ "fixallcriticals": [],
+ "hasfixallcriticals": false,
+ "overview": {
+  "kicker": "Overview",
+  "headline": "Your Learning Environment at a glance",
+  "note": "What to fix first, the courses that need a look, then every section.",
+  "groups": [
+   {
+    "key": "learning",
+    "title": "Learning",
+    "note": "Completion, reports and renewals",
+    "panels": [
+     {
+      "key": "completion",
+      "kicker": "Completion",
+      "title": "11 courses stop learners from completing",
+      "note": "Completion score 31, with course content.",
+      "rows": [
+       {
+        "label": "Courses with critical problems",
+        "value": "11",
+        "critical": true,
+        "detail": null
+       },
+       {
+        "label": "Learners at high risk",
+        "value": "1,284",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Completions, last 30 days",
+        "value": "342",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Completion",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     },
+     {
+      "key": "reports",
+      "kicker": "Reports",
+      "title": "3 reports need a look",
+      "note": "Changed by 10% or more since last week, the worrying way.",
+      "rows": [
+       {
+        "label": "Course activity",
+        "value": "7",
+        "critical": false,
+        "detail": "No activity up 600%"
+       },
+       {
+        "label": "Site load",
+        "value": "1,152",
+        "critical": false,
+        "detail": "Task failures up 28%"
+       },
+       {
+        "label": "SCORM overview",
+        "value": "50,120",
+        "critical": false,
+        "detail": "Learners who failed up 25%"
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Reports",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     },
+     {
+      "key": "wave",
+      "kicker": "Renewal wave",
+      "title": "412 learners come due in 90 days",
+      "note": "January is the busy month: 186 learners come due, 120 of them in Fire safety.",
+      "rows": [
+       {
+        "label": "Opened again by Reset when due",
+        "value": "240",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Need someone to act",
+        "value": "172",
+        "critical": true,
+        "detail": null
+       },
+       {
+        "label": "Courses with renewals due",
+        "value": "9",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Certifications and renewals",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     }
+    ]
+   },
+   {
+    "key": "site",
+    "title": "Site",
+    "note": "Security, upgrades and plugins",
+    "panels": [
+     {
+      "key": "security",
+      "kicker": "Security and Compliance",
+      "title": "5 critical security problems",
+      "note": "Security checks, site settings and frameworks.",
+      "rows": [
+       {
+        "label": "Security and site score",
+        "value": "53",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Critical problems",
+        "value": "5",
+        "critical": true,
+        "detail": null
+       },
+       {
+        "label": "Framework controls met",
+        "value": "13 of 21",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Security and Compliance",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     },
+     {
+      "key": "upgrade",
+      "kicker": "Upgrade readiness",
+      "title": "2 steps before Moodle™ 5.1",
+      "note": "Checked with the update check of Moodle™, today.",
+      "rows": [
+       {
+        "label": "Steps first",
+        "value": "2",
+        "critical": true,
+        "detail": null
+       },
+       {
+        "label": "Plugins ready",
+        "value": "38 of 44",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "No 5.1 release",
+        "value": "2",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Upgrade readiness",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     },
+     {
+      "key": "plugins",
+      "kicker": "Plugins",
+      "title": "2 plugins have a known security problem",
+      "note": "44 add-on plugins.",
+      "rows": [
+       {
+        "label": "Security problem",
+        "value": "2",
+        "critical": true,
+        "detail": null
+       },
+       {
+        "label": "Need a look",
+        "value": "5",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Updates available",
+        "value": "7",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Plugins",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     }
+    ]
+   },
+   {
+    "key": "plugin",
+    "title": "This plugin",
+    "note": "Notifications, data and the score over time",
+    "panels": [
+     {
+      "key": "notifications",
+      "kicker": "Notifications",
+      "title": "4 of 31 notifications on",
+      "note": "Each person chooses web, email or the app.",
+      "rows": [
+       {
+        "label": "Sent this week",
+        "value": "128",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Needs a look",
+        "value": "0",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Overdue who finished",
+        "value": "64%",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Notifications",
+      "url": "#",
+      "scan": null,
+      "chart": null
+     },
+     {
+      "key": "data",
+      "kicker": "Data processing",
+      "title": "All data is fresh",
+      "note": "25 datasets refresh every night between 1:00 AM and 5:00 AM.",
+      "rows": [
+       {
+        "label": "Data as of",
+        "value": "4:59 PM",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Refreshes that failed",
+        "value": "0",
+        "critical": false,
+        "detail": null
+       },
+       {
+        "label": "Next refresh",
+        "value": "1:00 AM",
+        "critical": false,
+        "detail": null
+       }
+      ],
+      "hasrows": true,
+      "link": "Open Data processing",
+      "url": "#",
+      "scan": {
+       "cancancel": true,
+       "scanurl": "#",
+       "sesskey": "abc"
+      },
+      "chart": null
+     },
+     {
+      "key": "health",
+      "kicker": "Health score",
+      "title": "Down 13 points in 12 weeks",
+      "note": "Health score, last 12 weeks",
+      "rows": [],
+      "hasrows": false,
+      "link": "",
+      "url": "",
+      "scan": null,
+      "chart": {
+       "haschart": true,
+       "points": "0.0,25.3 21.8,25.8 43.6,24.7 65.5,26.4 87.3,27.5 109.1,26.4 130.9,27.0 152.7,28.1 174.5,29.2 196.4,30.9 218.2,32.0 240.0,32.6",
+       "lastx": 236.0,
+       "lasty": 28.6,
+       "first": "10 September · 62",
+       "last": "3 December · 49",
+       "label": "Score from 62 to 49"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "week": {
+  "rows": [
+   {
+    "position": 1,
+    "name": "Onboarding 2027",
+    "url": "#",
+    "reason": "notready",
+    "tag": "Not ready",
+    "detail": "Starts in 6 days, 3 items not ready",
+    "actionurl": "#",
+    "action": "Get it ready"
+   },
+   {
+    "position": 2,
+    "name": "Fire safety",
+    "url": "#",
+    "reason": "stuck",
+    "tag": "Stuck",
+    "detail": "14 learners stuck at Final quiz, 3 overdue",
+    "actionurl": "#",
+    "action": "Open"
+   },
+   {
+    "position": 3,
+    "name": "Data protection",
+    "url": "#",
+    "reason": "atrisk",
+    "tag": "At risk",
+    "detail": "Only 38% done, due in 5 days",
+    "actionurl": "#",
+    "action": "Open"
+   },
+   {
+    "position": 4,
+    "name": "Leadership basics",
+    "url": "#",
+    "reason": "behind",
+    "tag": "Behind",
+    "detail": "9 submissions waiting, oldest 11 days",
+    "actionurl": "#",
+    "action": "Prepare a note"
+   },
+   {
+    "position": 5,
+    "name": "First aid",
+    "url": "#",
+    "reason": "worse",
+    "tag": "Getting worse",
+    "detail": "Health down 12 points in 4 weeks",
+    "actionurl": "#",
+    "action": "Open"
+   }
+  ],
+  "count": "5 of 14",
+  "seeall": {
+   "text": "See all 14",
+   "url": "#"
+  },
+  "note": "Ranked by urgency every night: not ready and starting within 14 days, stuck learners, required training due soon and less than half done, a grading backlog, health getting worse. Each row opens the course report at the right tab."
+ },
+ "template": "local_chronifycompliance/main_dashboard",
+ "active": "dashboard",
+ "ask": true
+}

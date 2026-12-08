@@ -39,8 +39,11 @@ PLUGIN = '/local/chronifycompliance/'
 
 # Image name: page, steps after loading, region to keep, elements to report.
 SHOTS = {
-    'overview': ('index.php', [], '.lcc-main', ['[data-region="score"]', '.lcc-ruler', '[data-panel="completion"]',
-                                                '[data-panel="security"]', '[data-panel="reports"]', '[data-panel="data"]']),
+    'overview': ('index.php', [], '.lcc-main', ['[data-region="score"]', '.lcc-ruler', '[data-region="top-actions"]',
+                                                '[data-region="courses-week"]', '[data-group="learning"]', '[data-group="site"]',
+                                                '[data-group="plugin"]']),
+    'overviewpanels': ('index.php', [], '[data-group="learning"]', ['[data-panel="completion"]', '[data-panel="reports"]',
+                                                                   '[data-panel="wave"]']),
     'completiondash': ('completion.php', [], '.lcc-main', ['[data-region="section-tabs"]', '[data-region="score"]',
                                                            '.lcc-criticals-actions', '.lcc-packs', '[data-region="top-actions"]',
                                                            '[data-region="stall"]', '[data-region="scorm-card"]']),

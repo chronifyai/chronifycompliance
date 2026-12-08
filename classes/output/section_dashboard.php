@@ -57,48 +57,112 @@ class section_dashboard {
     }
 
     /**
-     * The Overview: one panel per section of the side menu, each with its main figures and a link to it.
+     * The Overview: three rows of panels (learning, site, this plugin), each with its main figures and a link.
      *
      * @param \stdClass $score Site score, see health_score::site().
      * @param renderer_base $output
+     * @param array $more Panels from elsewhere: notifications, upgrade, plugins, health, and scan for the data panel.
      * @return array
      */
-    public static function export_overview(\stdClass $score, renderer_base $output): array {
+    public static function export_overview(\stdClass $score, renderer_base $output, array $more = []): array {
         $component = 'local_chronifycompliance';
+        $data = self::panel_data();
+        $data['scan'] = $more['scan'] ?? null;
+        $groups = [
+            'learning' => [self::panel_completion(), self::panel_reports(), self::panel_wave()],
+            'site' => [self::panel_security(), $more['upgrade'] ?? null, $more['plugins'] ?? null],
+            'plugin' => [$more['notifications'] ?? null, $data, $more['health'] ?? null],
+        ];
+        $export = [];
+        foreach ($groups as $key => $panels) {
+            $panels = array_values(array_filter($panels));
+            if ($panels) {
+                $export[] = ['key' => $key, 'title' => get_string('overview:group:' . $key, $component),
+                    'note' => get_string('overview:group:' . $key . ':note', $component), 'panels' => $panels];
+            }
+        }
         return [
             'kicker' => get_string('nav:dashboard', $component),
             'headline' => get_string('overview:headline', $component),
             'note' => get_string('overview:note', $component),
-            'panels' => [
-                self::panel_completion(),
-                self::panel_security(),
-                self::panel_reports(),
-                self::panel_data(),
-            ],
+            'groups' => $export,
         ];
     }
 
     /**
      * One panel of the Overview.
      *
-     * @param string $key Menu key of the section.
+     * @param string $key Menu key of the section, or the panel's own key with its kicker, link and page.
      * @param string $title
      * @param string $note
      * @param array $rows Each with label, value, and optional detail and critical.
+     * @param string|null $kicker Name above the heading, the section's name when null.
+     * @param string|null $url Page the link opens, the section's page when null and no link when empty.
+     * @param string|null $link Text of the link, Open and the section's name when null.
      * @return array
      */
-    private static function panel(string $key, string $title, string $note, array $rows): array {
+    public static function panel(
+        string $key,
+        string $title,
+        string $note,
+        array $rows,
+        ?string $kicker = null,
+        ?string $url = null,
+        ?string $link = null
+    ): array {
         $component = 'local_chronifycompliance';
-        $name = get_string('nav:' . $key, $component);
+        $name = $kicker ?? get_string('nav:' . $key, $component);
+        $rows = array_map(fn($row) => $row + ['detail' => null, 'critical' => false], $rows);
         return [
             'key' => $key,
             'kicker' => $name,
             'title' => $title,
             'note' => $note,
-            'rows' => array_map(fn($row) => $row + ['detail' => null, 'critical' => false], $rows),
-            'link' => get_string('overview:open', $component, $name),
-            'url' => workspace_nav::get_pages()[$key]->out(false),
+            'rows' => $rows,
+            'hasrows' => (bool) $rows,
+            'link' => $link ?? get_string('overview:open', $component, $name),
+            'url' => $url ?? workspace_nav::get_pages()[$key]->out(false),
+            'scan' => null,
+            'chart' => null,
         ];
+    }
+
+    /**
+     * Renewal wave panel: who comes due in the next 90 days and how many Reset when due opens again on its own.
+     *
+     * @return array
+     */
+    public static function panel_wave(): array {
+        $component = 'local_chronifycompliance';
+        $w = \local_chronifycompliance\recert\wave::for_user(time());
+        $kicker = get_string('wave:title', $component);
+        $wave = \local_chronifycompliance\recert\wave::export($w);
+        if (!$wave) {
+            return self::panel(
+                'wave',
+                get_string('overview:wave:title:none', $component),
+                get_string('overview:wave:note:none', $component),
+                [],
+                $kicker,
+                (new \moodle_url('/local/chronifycompliance/renewals.php'))->out(false),
+                get_string('overview:wave:setup', $component)
+            );
+        }
+        $off = $w['total'] - $w['on'];
+        $rows = [
+            ['label' => get_string('overview:wave:on', $component), 'value' => base_report::number($w['on'])],
+            ['label' => get_string('overview:wave:off', $component), 'value' => base_report::number($off), 'critical' => $off > 0],
+            ['label' => get_string('overview:wave:courses', $component), 'value' => base_report::number(count($w['courses']))],
+        ];
+        return self::panel(
+            'wave',
+            get_string($w['total'] === 1 ? 'overview:wave:title:one' : 'overview:wave:title', $component, $wave['total']),
+            $wave['busy'],
+            $rows,
+            $kicker,
+            $wave['reporturl'],
+            get_string('wave:open', $component)
+        );
     }
 
     /**

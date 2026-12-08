@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/overview_panel
+
+    One panel of the Overview: a heading, one line of context, up to three numbers and the page to open. The Data
+    processing panel shows the scan while it runs, the Health score panel its chart.
+
+    Example context (json):
+    {
+        "key": "completion", "kicker": "Completion", "title": "11 courses stop learners from completing",
+        "note": "Completion score 31, with course content.",
+        "rows": [{"label": "Courses with critical problems", "value": "11", "detail": null, "critical": true}],
+        "link": "Open Completion", "url": "#", "scan": null, "chart": null
+    }
+}}
+<section class="lcc-ovpanel" data-panel="{{key}}" aria-labelledby="lcc-ovpanel-{{key}}">
+    <div class="lcc-kicker mb-0">{{kicker}}</div>
+    <h2 class="lcc-ovpanel-title" id="lcc-ovpanel-{{key}}">{{title}}</h2>
+    <p class="lcc-ovpanel-note">{{note}}</p>
+    {{#scan}}
+        <div class="lcc-ovpanel-scan" data-region="scanning">
+            <div class="lcc-ovpanel-scanhead">
+                <span>{{#str}}dashboard:scanningstate, local_chronifycompliance{{/str}}</span>
+                {{#cancancel}}
+                    <form method="post" action="{{scanurl}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="action" value="cancel">
+                        <button type="submit" class="btn btn-link p-0">{{#str}}dashboard:cancelscan, local_chronifycompliance{{/str}}</button>
+                    </form>
+                {{/cancancel}}
+            </div>
+            <div data-region="scan-progress" aria-live="polite"></div>
+        </div>
+    {{/scan}}
+    {{#chart}}
+        {{#haschart}}
+            <svg class="lcc-spark" viewBox="0 0 240 64" role="img" aria-label="{{label}}"><polyline points="{{points}}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="{{lastx}}" y="{{lasty}}" width="8" height="8" class="lcc-spark-dot"/></svg>
+            <div class="lcc-spark-axis lcc-mono"><span>{{first}}</span><span>{{last}}</span></div>
+        {{/haschart}}
+    {{/chart}}
+    {{#hasrows}}
+        <dl class="lcc-ovpanel-rows">
+            {{#rows}}
+                <div class="lcc-ovpanel-row">
+                    <dt>{{#detail}}<span class="lcc-ovpanel-name">{{label}}</span><span class="lcc-ovpanel-detail">{{detail}}</span>{{/detail}}{{^detail}}{{label}}{{/detail}}</dt>
+                    <dd class="lcc-ovpanel-value{{#critical}} lcc-sev-critical{{/critical}}">{{value}}</dd>
+                </div>
+            {{/rows}}
+        </dl>
+    {{/hasrows}}
+    {{#url}}<a class="lcc-ovpanel-link" href="{{url}}">{{link}} <span aria-hidden="true">&rarr;</span></a>{{/url}}
+</section>

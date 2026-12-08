@@ -21,31 +21,27 @@
  ],
  "blocks": [
   {
-   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is, one panel per section shows where it stands, and the list under them says what to do first across the site."
+   "p": "The Overview is the first screen of Chronify.Compliance. One number from 0 to 100 says how healthy your Moodle™ site is. Under it, Do these first and Courses that need a look this week say what to act on, and three rows of panels show where each part of the site stands."
   },
   {
    "figure": "overview",
-   "caption": "The Overview of a Moodle™ site with 16 critical problems.",
+   "caption": "The top of the Overview: the score, what to do first and the courses that need a look this week.",
    "marks": [
     [
      16,
-     180
+     215
     ],
     [
      16,
-     300
+     352
     ],
     [
-     16,
-     400
+     44,
+     458
     ],
     [
-     520,
-     400
-    ],
-    [
-     16,
-     725
+     548,
+     458
     ]
    ],
    "legend": [
@@ -58,16 +54,47 @@
      "The striped part shows the score once the critical problems are cleared."
     ],
     [
+     "Do these first.",
+     "The three problems that cost the most points across the site, each with the way to fix it."
+    ],
+    [
+     "Courses that need a look this week.",
+     "The nightly ranking: courses not ready to start, learners stuck, required training due soon, a grading backlog or health getting worse. Each row opens the course report at the right tab."
+    ]
+   ]
+  },
+  {
+   "p": "The panels come in three rows of three, each with a heading, one line of context, up to three numbers and the page to open. Learning has Completion, Reports and the Renewal wave. Site has Security and Compliance, Upgrade readiness and Plugins. This plugin has Notifications, Data processing (with the scan while it runs) and the Health score over the last 12 weeks. A part with nothing to report keeps its place and says so."
+  },
+  {
+   "figure": "overviewpanels",
+   "caption": "The Learning row of panels. Site and This plugin follow, the same way.",
+   "marks": [
+    [
+     8,
+     40
+    ],
+    [
+     342,
+     40
+    ],
+    [
+     677,
+     40
+    ]
+   ],
+   "legend": [
+    [
      "Completion.",
-     "Courses that stop learners, learners at high risk and completions in the last 30 days. Open Completion for its dashboard."
+     "Courses that stop learners, learners at high risk and completions in the last 30 days."
     ],
     [
-     "Security and Compliance.",
-     "Its score, critical problems and the framework controls your Moodle™ site meets."
+     "Reports.",
+     "The reports that changed the worrying way since last week."
     ],
     [
-     "Reports and Data processing.",
-     "The reports that changed the worrying way since last week, and how fresh the data is."
+     "Renewal wave.",
+     "Who comes due in the next 90 days, and how many Reset when due opens again on its own."
     ]
    ]
   },
