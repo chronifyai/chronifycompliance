@@ -30,15 +30,15 @@ $cmid = required_param('cmid', PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
 
 [$course, $cm] = get_course_and_cm_from_cmid($cmid, 'scorm');
-require_login($course);
+require_login(null, false);
 $context = context_course::instance($course->id);
 require_capability('local/chronifycompliance:viewcoursereport', $context);
 
 $url = \local_chronifycompliance\local\page::keep_origin(
     new moodle_url('/local/chronifycompliance/scorm.php', ['cmid' => $cm->id])
 );
-$PAGE->set_context(context_module::instance($cm->id));
-$PAGE->set_cm($cm, $course);
+// The page belongs to the plugin, not the course: it keeps the plugin's frame in every theme.
+$PAGE->set_context(context_system::instance());
 \local_chronifycompliance\local\page::setup_course(
     $url,
     get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name()

@@ -71,7 +71,7 @@ if ($courseid === (int) SITEID) {
     redirect(new moodle_url('/local/chronifycompliance/index.php'));
 }
 $course = get_course($courseid);
-require_login($course);
+require_login(null, false);
 $context = context_course::instance($course->id);
 // Teachers by the course, program managers by its category.
 if (!has_capability('local/chronifycompliance:viewcategoryreport', $context)) {
@@ -81,7 +81,8 @@ if (!has_capability('local/chronifycompliance:viewcategoryreport', $context)) {
 $url = \local_chronifycompliance\local\page::keep_origin(
     new moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id])
 );
-$PAGE->set_context($context);
+// The page belongs to the plugin, not the course: it keeps the plugin's frame in every theme.
+$PAGE->set_context(context_system::instance());
 \local_chronifycompliance\local\page::setup_course(
     $url,
     get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
