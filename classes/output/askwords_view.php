@@ -28,11 +28,21 @@ use moodle_url;
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class askwords_view implements \renderable, \templatable {
+class askwords_view implements \core\output\named_templatable, \renderable {
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
     /** @var int Pairings listed. */
     public const PAIRS = 50;
+
+    /**
+     * Template name.
+     *
+     * @param \renderer_base $renderer
+     * @return string
+     */
+    public function get_template_name(\renderer_base $renderer): string {
+        return 'local_chronifycompliance/askwords';
+    }
 
     /**
      * Address of the page.

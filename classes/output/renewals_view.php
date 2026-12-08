@@ -33,7 +33,17 @@ use moodle_url;
  * @copyright  2026 Sebale {@link https://sebale.net}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class renewals_view implements \renderable, \templatable {
+class renewals_view implements \core\output\named_templatable, \renderable {
+    /**
+     * Template name.
+     *
+     * @param \renderer_base $renderer
+     * @return string
+     */
+    public function get_template_name(\renderer_base $renderer): string {
+        return 'local_chronifycompliance/renewals';
+    }
+
     /** @var string */
     private const C = 'local_chronifycompliance';
     /** @var int Most courses listed. */
