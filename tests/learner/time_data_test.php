@@ -57,6 +57,7 @@ final class time_data_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->preventResetByRollback();
         $this->setAdminUser();
+        set_config('timetracking', 1, 'local_chronifycompliance');
         $gen = $this->getDataGenerator();
         $course = $gen->create_course(['enablecompletion' => 1, 'fullname' => 'Safeguarding']);
         $other = $gen->create_course(['enablecompletion' => 1, 'fullname' => 'Fire safety']);

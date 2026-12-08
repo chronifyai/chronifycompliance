@@ -53,6 +53,7 @@ final class seeder_test extends \advanced_testcase {
         $this->preventResetByRollback();
         set_config('enabled_stores', 'logstore_standard', 'tool_log');
         set_config('buffersize', 0, 'logstore_standard');
+        set_config('timetracking', 1, 'local_chronifycompliance');
         get_log_manager(true);
         $created = seeder::seed();
         $this->assertArrayHasKey('healthy', $created);

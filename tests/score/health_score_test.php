@@ -43,6 +43,7 @@ final class health_score_test extends \advanced_testcase {
         parent::setUp();
         $this->resetAfterTest();
         set_config('enabled_coreperformance', 0, 'local_chronifycompliance');
+        set_config('timetracking', 1, 'local_chronifycompliance');
         $security = \local_chronifycompliance\check\check_registry::get_checks(null, false, [base_check::PACK_SECURITY]);
         foreach (array_keys($security) as $id) {
             set_config('enabled_' . $id, 0, 'local_chronifycompliance');

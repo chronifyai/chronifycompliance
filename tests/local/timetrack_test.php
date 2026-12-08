@@ -29,6 +29,25 @@ namespace local_chronifycompliance\local;
  */
 final class timetrack_test extends \advanced_testcase {
     /**
+     * Time tracking is off by default: these tests measure, so they turn it on.
+     */
+    protected function setUp(): void {
+        parent::setUp();
+        $this->resetAfterTest();
+        set_config('timetracking', 1, 'local_chronifycompliance');
+    }
+
+    /**
+     * Off unless an administrator turns it on.
+     */
+    public function test_off_by_default(): void {
+        unset_config('timetracking', 'local_chronifycompliance');
+        $this->assertFalse(timetrack::enabled());
+        set_config('timetracking', 1, 'local_chronifycompliance');
+        $this->assertTrue(timetrack::enabled());
+    }
+
+    /**
      * A token names the person and page, and is refused when changed, too old or of an unknown kind.
      */
     public function test_tokens(): void {
