@@ -16,6 +16,7 @@
 
 namespace local_chronifycompliance\output;
 
+use local_chronifycompliance\course\lastrun;
 use local_chronifycompliance\course\summary;
 use local_chronifycompliance\report\design;
 use local_chronifycompliance\report\designed_report;
@@ -1875,11 +1876,31 @@ class course_view implements \core\output\named_templatable, \renderable {
             $note = get_string('coursereport:forecast:nodue', self::C, (object) ['target' => $f['target'],
                 'needed' => $f['needed']]);
         }
+        $run = $f['lastrun'];
+        $compare = null;
+        if ($run) {
+            $diff = (int) round($run['then'] - end($f['values']));
+            $a = (object) ['run' => self::run_name($run, true), 'end' => $run['end'],
+                'diff' => $diff === 0 ? get_string('coursereport:forecast:level', self::C) : get_string(
+                    abs($diff) === 1 ? ($diff > 0 ? 'coursereport:forecast:ahead1' : 'coursereport:forecast:behind1')
+                        : ($diff > 0 ? 'coursereport:forecast:ahead' : 'coursereport:forecast:behind'),
+                    self::C,
+                    abs($diff)
+                )];
+            $note .= ' ' . get_string(
+                $run['end'] === null ? 'coursereport:forecast:then' : 'coursereport:forecast:thenended',
+                self::C,
+                $a
+            );
+            $compare = [$run['values'], get_string('coursereport:forecast:thisrun', self::C),
+                $run['kind'] === lastrun::TERM ? get_string('coursereport:forecast:sameweeks', self::C, $run['name'])
+                    : get_string('coursereport:forecast:sameweeksyear', self::C)];
+        }
         return [
             'title' => get_string('coursereport:forecast', self::C),
             'sub' => $f['due'] ? get_string('coursereport:forecast:sub', self::C, userdate($f['due'], $date))
                 : get_string('coursereport:forecast:subnodue', self::C),
-            'chart' => design::line($f['values'], $labels, 150),
+            'chart' => design::line($f['values'], $labels, 150, $compare),
             'note' => $note,
         ];
     }
@@ -1891,28 +1912,59 @@ class course_view implements \core\output\named_templatable, \renderable {
      */
     private function compare_card(): array {
         $c = $this->facts()['compare'];
+        $run = $this->facts()['forecast']['lastrun'];
         $behind = ($c['category'] ?? $c['site'] ?? 0) > $c['percent'];
         $rows = [[get_string('coursereport:compare:completion', self::C), $c['percent'], $c['percent'] . '%',
             $behind ? 'warn' : 'accent']];
         if ($c['category'] !== null) {
             $rows[] = [get_string('coursereport:compare:category', self::C), $c['category'], $c['category'] . '%', 'pale'];
         }
-        if ($c['site'] !== null) {
+        if ($run && $run['end'] !== null) {
+            // The last run takes the site's place: the course against itself says more.
+            $rows[] = [get_string('coursereport:compare:lastrun', self::C, self::run_name($run, false)), $run['end'],
+                $run['end'] . '%', 'pale'];
+        } else if ($c['site'] !== null) {
             $rows[] = [get_string('coursereport:compare:site', self::C), $c['site'], $c['site'] . '%', 'pale'];
         }
         $category = \core_course_category::get((int) $this->course->category, IGNORE_MISSING, true);
         $peer = $c['category'] ?? $c['site'];
+        if ($run) {
+            $then = (int) round($run['then']);
+            $percent = (int) $c['percent'];
+            $note = get_string(
+                $percent < $then ? 'coursereport:compare:slower' : ($percent > $then
+                ? 'coursereport:compare:faster' : 'coursereport:compare:same'),
+                self::C,
+                (object) ['percent' => $percent, 'then' => $then]
+            );
+        } else {
+            $note = $peer === null ? get_string('coursereport:compare:none', self::C) : get_string(
+                $behind ? 'coursereport:compare:behind' : 'coursereport:compare:ahead',
+                self::C,
+                (object) ['percent' => $c['percent'], 'peer' => $peer]
+            );
+        }
         return [
             'title' => get_string('coursereport:compare', self::C),
             'sub' => get_string('coursereport:compare:sub', self::C, (object) ['category' => $category
                 ? $category->get_formatted_name() : '', 'count' => $c['peers']]),
             'chart' => design::hbars($rows, 130),
-            'note' => $peer === null ? get_string('coursereport:compare:none', self::C) : get_string(
-                $behind ? 'coursereport:compare:behind' : 'coursereport:compare:ahead',
-                self::C,
-                (object) ['percent' => $c['percent'], 'peer' => $peer]
-            ),
+            'note' => $note,
         ];
+    }
+
+    /**
+     * The name of the last run: Last year's run, or the term's name.
+     *
+     * @param array $run From lastrun::for_course().
+     * @param bool $sentence Whether it starts a sentence (Last year's run) or labels a row (the year).
+     * @return string
+     */
+    private static function run_name(array $run, bool $sentence): string {
+        if ($run['kind'] === lastrun::TERM) {
+            return $run['name'];
+        }
+        return $sentence ? get_string('coursereport:forecast:lastyear', self::C) : $run['name'];
     }
 
     /**

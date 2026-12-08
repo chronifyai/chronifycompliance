@@ -2490,6 +2490,28 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "renewalwave",
+   "number": 203,
+   "area": "recert",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "report:certifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "comparelastrun",
+   "number": 204,
+   "area": "progress",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:coursereport"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

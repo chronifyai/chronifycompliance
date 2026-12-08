@@ -159,6 +159,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             $data['overview']['notifications'] = has_capability(notifications_view::CAPABILITY, $context)
                 ? notifications_dashboard::overview() : null;
             $data['overview']['stagetpanels'] = plugins_overview::export($output);
+            $wave = \local_chronifycompliance\recert\wave::export(\local_chronifycompliance\recert\wave::for_user(time()));
+            $data['overview']['wave'] = $wave ? $wave + ['panel' => true] : null;
             $data['overview']['askhero'] = self::ask_hero();
             $data['week'] = section_dashboard::export_week();
         } else {

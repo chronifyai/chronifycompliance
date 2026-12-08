@@ -4353,6 +4353,41 @@ a.lcd-tile:focus {
     box-sizing: border-box;
 }
 
+.lcc-dline-compare {
+    fill: none;
+    stroke: #5f646c;
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+}
+
+.lcc-dline-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #3a3f47;
+}
+
+.lcc-dline-legend span {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.lcc-dline-legend i {
+    display: inline-block;
+    width: 14px;
+}
+
+.lcc-dline-legend i.is-this {
+    height: 2px;
+    background: var(--lcc-ink);
+}
+
+.lcc-dline-legend i.is-other {
+    height: 0;
+    border-top: 2px dashed #5f646c;
+}
+
 .lcc-dline-labels {
     display: flex;
     justify-content: space-between;
@@ -9811,4 +9846,217 @@ textarea.lcc-nt-box {
 .lcc-designed .lcc-lr-nextstep {
     font-size: 14px;
     color: var(--lcc-ink);
+}
+
+/* Renewal wave (step V3): the Overview panel and the card on Certifications and renewals. */
+.lcc-wave-busy {
+    font-size: 14px;
+    color: #3a3f47;
+}
+
+.lcc-wave-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #3a3f47;
+}
+
+.lcc-wave-legend span {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.lcc-wave-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+}
+
+.lcc-wave i.is-on {
+    background: var(--lcc-ink);
+}
+
+.lcc-wave i.is-off {
+    background: #b9bec5;
+}
+
+.lcc-wave-bars {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+    padding: 4px 8px;
+}
+
+.lcc-wave-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+
+.lcc-wave-bar > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lcc-wave-bar > span.lcc-wave-month {
+    font-size: 11px;
+    font-weight: 400;
+    color: #4a4f57;
+}
+
+.lcc-wave-bar > div {
+    height: 150px;
+    width: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.lcc-wave-bar > div i {
+    display: block;
+}
+
+.lcc-wave-tablewrap {
+    overflow-x: auto;
+}
+
+.lcc-wave-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.lcc-wave-table thead tr {
+    border-bottom: 2px solid var(--lcc-ink);
+}
+
+.lcc-wave-table th {
+    padding: 9px 12px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #4a4f57;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.lcc-wave-table td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.lcc-wave-table tbody tr {
+    border-bottom: 1px solid #e3e5e9;
+}
+
+.lcc-wave-table th:first-child,
+.lcc-wave-table td:first-child {
+    padding-left: 16px;
+}
+
+.lcc-wave-table .is-right {
+    text-align: right;
+}
+
+.lcc-wave-table td a:first-child {
+    font-weight: 600;
+}
+
+.lcc-wave-tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a4f57;
+    background: #fff;
+    border: 1px solid #4a4f57;
+    padding: 3px 7px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.lcc-wave-tag.is-on {
+    color: #2f6b00;
+    background: #e8f3dd;
+    border-color: #2f6b00;
+}
+
+.lcc-wave-table a.lcc-wave-rowsetup {
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.lcc-wave-note {
+    font-size: 12px;
+    color: #4a4f57;
+}
+
+.lcc-wave-cardhead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.lcc-wave-setup {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lcc-wave-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 24px;
+    align-items: end;
+}
+
+.lcc-wave-grid > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lcc-nt-body > .lcc-wave,
+.lcc-tp-ovpair > .lcc-wave {
+    max-width: 640px;
+}
+
+.lcc-tp-mini {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    height: 42px;
+}
+
+.lcc-tp-mini > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.lcc-tp-mini i {
+    display: block;
+    width: 16px;
+    background: var(--lcc-ink);
+}
+
+.lcc-tp-mini span {
+    font-family: "Geist Mono", monospace;
+    font-size: 9px;
+    color: #5f646c;
+}
+
+.lcc-tp-mini > b {
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 6px;
 }

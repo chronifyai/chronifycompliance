@@ -954,9 +954,19 @@ class answerer {
                 return;
             }
         }
+        if ($a->q['id'] === 'renewalwave') {
+            $wave = \local_chronifycompliance\recert\wave::export(
+                \local_chronifycompliance\recert\wave::for_user(time())
+            );
+            $a->sentence = $wave ? $wave['busy'] . ' ' . $wave['covered']
+                : get_string('ask:answer:renewalwave:none', self::C);
+            self::page_link($a, $a->q['reads']);
+            return;
+        }
         if (
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
-                'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel'], true)
+                'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
+                'comparelastrun'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

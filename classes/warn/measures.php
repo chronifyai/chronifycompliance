@@ -40,16 +40,18 @@ class measures {
     public const BEHIND = 'behind';
     /** @var string Required training past its due date, or a lapsed renewal. */
     public const OVERDUE = 'overdue';
+    /** @var string Completed the course (kept per day for the forecast's last run). */
+    public const COMPLETED = 'completed';
     /** @var string Unenrolled in the first week of the enrolment. */
     public const WITHDREW = 'withdrew';
     /** @var string[] Measures kept per day. */
-    public const DAILY = [self::LEARNERS, self::NOTSTARTED, self::BEHIND, self::OVERDUE];
+    public const DAILY = [self::LEARNERS, self::NOTSTARTED, self::BEHIND, self::OVERDUE, self::COMPLETED];
     /** @var string[] Measures with a list of people. */
     public const PEOPLE = [self::NOTSTARTED, self::BEHIND, self::OVERDUE];
     /** @var string Per course and day. */
     public const TABLE_DAY = 'local_chronifycompliance_warnday';
-    /** @var int Days kept per day. */
-    public const KEEP_DAYS = 120;
+    /** @var int Days kept per day: over a year, so the forecast can show last year's run. */
+    public const KEEP_DAYS = 400;
     /** @var int Days counted for withdrawals when there is no term. */
     public const DEFAULT_DAYS = 30;
 
@@ -101,6 +103,7 @@ class measures {
     private static function condition(string $measure): string {
         return match ($measure) {
             self::NOTSTARTED => 'p.timecompleted = 0 AND p.lastaccess = 0 AND p.done = 0',
+            self::COMPLETED => 'p.timecompleted > 0',
             self::BEHIND => 'p.timecompleted = 0 AND p.risk >= ' . (int) (new risk_score())->get('risk_band_high'),
             self::OVERDUE => overdue::overdue_sql('o', time()),
             default => '1 = 1',

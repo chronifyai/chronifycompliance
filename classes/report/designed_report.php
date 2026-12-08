@@ -94,6 +94,16 @@ abstract class designed_report extends base_report {
     }
 
     /**
+     * A panel of its own above the cards, when the report has one.
+     *
+     * @param filters $filters
+     * @return array|null [template, context]
+     */
+    public function get_lead_panel(filters $filters): ?array {
+        return null;
+    }
+
+    /**
      * The first chart of the cards as the tile chart in the catalog: a line, bars or a stack.
      *
      * @param filters $filters

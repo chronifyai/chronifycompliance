@@ -1,5 +1,5 @@
 {
- "board": "RepCertifications",
+ "board": "RepCertificationsV",
  "tag": "LEARNERS",
  "name": "Certifications and renewals",
  "headline": "86 certifications expire in the next 30 days, and 41 have lapsed",
@@ -169,5 +169,59 @@
    ]
   ],
   "sortcol": 4
+ },
+ "wave": {
+  "total": "214",
+  "busy": "January is the busy month: 112 learners come due, 86 of them in Fire safety refresher.",
+  "busyshort": "214 come due. January is the busy month: 112, 86 of them in Fire safety refresher",
+  "bars": [
+   {
+    "label": "DEC",
+    "display": "38",
+    "on": 27,
+    "off": 20
+   },
+   {
+    "label": "JAN",
+    "display": "112",
+    "on": 108,
+    "off": 32
+   },
+   {
+    "label": "FEB",
+    "display": "64",
+    "on": 5,
+    "off": 75
+   }
+  ],
+  "rows": [
+   {
+    "name": "Fire safety refresher",
+    "total": "86",
+    "month": "January",
+    "on": true,
+    "url": "#",
+    "setupurl": "#"
+   },
+   {
+    "name": "Food hygiene level 2",
+    "total": "58",
+    "month": "February",
+    "on": false,
+    "url": "#",
+    "setupurl": "#"
+   },
+   {
+    "name": "First aid at work",
+    "total": "22",
+    "month": "December",
+    "on": true,
+    "url": "#",
+    "setupurl": "#"
+   }
+  ],
+  "covered": "108 will be opened again on their own by Reset when due. The other 106 need someone to act.",
+  "setupurl": "#",
+  "reporturl": "#"
  }
 }

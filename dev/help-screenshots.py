@@ -101,7 +101,7 @@ SHOTS = {
                                                                               '[data-region="report-table"]']),
     'designedreport': ('reports.php?report=assignments&x%5Bscope%5D=k5', [], '.lcc-main',
                        ['.lcc-dhead', '.lcc-dbar', '.lcc-dnums', '.lcc-dcard', '.lcc-dtable']),
-    'renewals': ('dev/learner-preview.php?board=RenewalReset', [], '.lcc-main',
+    'renewals': ('dev/learner-preview.php?board=RenewalResetV', [], '.lcc-main',
                  ['.lcc-rn-search', '.lcc-rn-tools .lcc-rn-select', '.lcc-rn-months', '.lcc-rn-switch', '.lcc-rn-when',
                   '.lcc-rn-buttons .lcc-tp-btn-lime']),
     'recertconfirm': ('dev/learner-preview.php?board=RecertConfirm', [], '.lcc-main',

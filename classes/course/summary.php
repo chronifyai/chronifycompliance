@@ -212,7 +212,7 @@ final class summary {
      * @param int $learners Everyone enrolled, completed or not.
      * @param int|null $now
      * @return array values (percent per week, up to 9), labels, due, projected (percent, null without a due date),
-     *     target and needed (more learners to reach the target).
+     *     target, needed (more learners to reach the target) and lastrun (lastrun::for_course(), or null).
      */
     public static function forecast(\stdClass $course, int $learners, ?int $now = null): array {
         global $DB;
@@ -228,8 +228,10 @@ final class summary {
         );
         $values = [];
         $labels = [];
+        $points = [];
         for ($i = $weeks; $i >= 0; $i--) {
             $at = $now - $i * WEEKSECS;
+            $points[] = $at;
             $done = count(array_filter($times, fn($t) => (int) $t <= $at));
             $values[] = $learners ? round(min(100, $done / $learners * 100), 1) : 0;
             $labels[] = $i === 0 ? '' : userdate($at, '%d %b');
@@ -243,7 +245,7 @@ final class summary {
         }
         $needed = $learners ? max(0, (int) ceil($learners * $target / 100) - (int) round(end($values) / 100 * $learners)) : 0;
         return ['values' => $values, 'labels' => $labels, 'due' => $due, 'projected' => $projected, 'target' => $target,
-            'needed' => $needed];
+            'needed' => $needed, 'lastrun' => lastrun::for_course($course, $points, $now)];
     }
 
     /**

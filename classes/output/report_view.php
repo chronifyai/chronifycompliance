@@ -174,7 +174,7 @@ class report_view implements \core\output\named_templatable, \renderable {
                 'url' => (new moodle_url($download, ['download' => $format]))->out(false)];
         }
         if ($report instanceof designed_report) {
-            return array_merge($data, ['exports' => $exports], $this->export_designed($report));
+            return array_merge($data, ['exports' => $exports], $this->export_designed($report, $output));
         }
         $trend = $report->get_trend($this->filters);
         $chart = $trend ? null : $report->get_chart($this->filters);
@@ -195,9 +195,10 @@ class report_view implements \core\output\named_templatable, \renderable {
      * and the table.
      *
      * @param designed_report $report
+     * @param renderer_base $output
      * @return array
      */
-    private function export_designed(designed_report $report): array {
+    private function export_designed(designed_report $report, renderer_base $output): array {
         $f = $this->filters;
         $url = new moodle_url('/local/chronifycompliance/reports.php', ['report' => $report->get_id()] + $f->to_params());
         $selects = [];
@@ -212,6 +213,7 @@ class report_view implements \core\output\named_templatable, \renderable {
                 $hidden[] = ['name' => $name, 'value' => $value];
             }
         }
+        $lead = $report->get_lead_panel($f);
         $rows = [];
         foreach ($report->get_cards($f) as $row) {
             $rows[] = ['ratio' => $row['ratio'] ?? null, 'two' => count($row['cards']) > 1, 'cards' => $row['cards']];
@@ -225,6 +227,7 @@ class report_view implements \core\output\named_templatable, \renderable {
             'numbers' => $numbers = $report->get_numbers($f),
             'numbercount' => count($numbers),
             'cardrows' => $rows,
+            'leadpanel' => $lead ? $output->render_from_template($lead[0], $lead[1]) : null,
             'designedtable' => designed_table::export(
                 $report,
                 $f,

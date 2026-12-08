@@ -121,6 +121,10 @@ $context = [
         'tone' => $n['tone']], $fx['numbers']),
     'numbercount' => count($fx['numbers']),
     'cardrows' => $rows,
+    'leadpanel' => isset($fx['wave']) ? $OUTPUT->render_from_template(
+        'local_chronifycompliance/renewal_wave',
+        $fx['wave'] + ['panel' => false]
+    ) : null,
     'designedtable' => ['head' => $head, 'rows' => $tablerows, 'hasrows' => true,
         'showing' => 'Showing 1 to ' . count($tablerows) . ' of 186',
         'pages' => [['label' => 1, 'active' => true, 'url' => '#'], ['label' => 2, 'active' => false, 'url' => '#'],

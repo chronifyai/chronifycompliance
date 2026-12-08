@@ -8,7 +8,7 @@
  "sesskey": "x",
  "max": 120,
  "reporturl": "#",
- "tablenote": "Courses with completion tracking. Empty months: the course is not followed.",
+ "tablenote": "Courses with completion tracking. Empty months: the course is not followed. Next 90 days: who comes due each month, so you see the load before turning Reset when due on.",
  "fields": [
   {
    "key": "department",
@@ -44,7 +44,24 @@
      "label": "On the day it lapses",
      "selected": false
     }
-   ]
+   ],
+   "wave": {
+    "bars": [
+     {
+      "label": "D",
+      "height": 7
+     },
+     {
+      "label": "J",
+      "height": 27
+     },
+     {
+      "label": "F",
+      "height": 2
+     }
+    ],
+    "total": "112"
+   }
   },
   {
    "id": 2,
@@ -68,7 +85,24 @@
      "label": "On the day it lapses",
      "selected": true
     }
-   ]
+   ],
+   "wave": {
+    "bars": [
+     {
+      "label": "D",
+      "height": 2
+     },
+     {
+      "label": "J",
+      "height": 3
+     },
+     {
+      "label": "F",
+      "height": 4
+     }
+    ],
+    "total": "25"
+   }
   },
   {
    "id": 3,
@@ -92,7 +126,24 @@
      "label": "On the day it lapses",
      "selected": false
     }
-   ]
+   ],
+   "wave": {
+    "bars": [
+     {
+      "label": "D",
+      "height": 3
+     },
+     {
+      "label": "J",
+      "height": 4
+     },
+     {
+      "label": "F",
+      "height": 10
+     }
+    ],
+    "total": "56"
+   }
   },
   {
    "id": 4,
@@ -116,7 +167,24 @@
      "label": "On the day it lapses",
      "selected": false
     }
-   ]
+   ],
+   "wave": {
+    "bars": [
+     {
+      "label": "D",
+      "height": 2
+     },
+     {
+      "label": "J",
+      "height": 2
+     },
+     {
+      "label": "F",
+      "height": 2
+     }
+    ],
+    "total": "9"
+   }
   }
  ]
 }

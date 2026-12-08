@@ -888,5 +888,15 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123125, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123126) {
+        // Step V3: completions per course and day, for the forecast's last run.
+        $table = new xmldb_table('local_chronifycompliance_warnday');
+        $field = new xmldb_field('completed', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'overdue');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026123126, 'local', 'chronifycompliance');
+    }
+
     return true;
 }
