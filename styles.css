@@ -3552,6 +3552,36 @@ a.lcd-tile:focus {
     color: var(--lcc-muted);
 }
 
+.lcc-app .lcc-catalog-sort .lcc-catalog-search {
+    width: 260px;
+    flex: 0 1 260px;
+}
+.lcc-catalog-findrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 28px;
+}
+.lcc-catalog-findrow .lcc-lr-findcat {
+    flex: 1 1 340px;
+    max-width: 560px;
+}
+.lcc-findfield {
+    display: flex;
+}
+.lcc-findfield .lcc-findmode {
+    flex: 0 0 auto;
+}
+.lcc-findfield .lcc-findmode button {
+    min-height: 44px;
+}
+.lcc-app .lcc-findfield input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-left: 0;
+    border-radius: 0;
+    min-height: 46px;
+}
 .lcc-catalog-recent {
     display: flex;
     flex-wrap: wrap;
@@ -9245,10 +9275,6 @@ textarea.lcc-nt-box {
     font-size: 14px;
     color: #3a3f47;
 }
-.lcc-app .lcc-catalog-dash {
-    margin-right: 10px;
-}
-
 /* Dashboards (DashGallery board) and one dashboard. */
 .lcc-app .lcc-dg .lcc-tp-seg {
     flex-wrap: wrap;

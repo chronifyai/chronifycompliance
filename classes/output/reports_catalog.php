@@ -137,7 +137,6 @@ class reports_catalog implements renderable, templatable {
             'learnersuggest' => (new \moodle_url('/local/chronifycompliance/person.php', ['suggest' => 1,
                 'sesskey' => sesskey()]))->out(false),
             'courseurl' => (new \moodle_url('/local/chronifycompliance/course.php'))->out(false),
-            'dashboardsurl' => (new \moodle_url(dash_gallery::URL))->out(false),
             'coursesuggest' => (new \moodle_url('/local/chronifycompliance/course.php', ['suggest' => 1,
                 'sesskey' => sesskey()]))->out(false),
             'recent' => $recent,

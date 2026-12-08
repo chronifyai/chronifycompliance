@@ -226,7 +226,7 @@ if (($action === 'csv' || $action === 'advisors') && $view instanceof dash_view 
 }
 
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open('reports', true, 'reports');
+echo \local_chronifycompliance\local\page::open('reports', true, 'reports', 'dashboards');
 echo $OUTPUT->render($view);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

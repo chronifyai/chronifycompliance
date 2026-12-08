@@ -101,6 +101,9 @@ class app_shell implements \core\output\named_templatable, \renderable {
             $active = $key === $this->active;
             $subs = $active && sections::is_section($key)
                 ? section_tabs::get_items($key, $this->tab ?? 'dashboard') : [];
+            if ($active && $key === 'reports') {
+                $subs = self::report_items($this->tab ?? 'overview');
+            }
             $items[] = [
                 'key' => $key,
                 'label' => get_string('nav:' . $key, $component),
@@ -122,5 +125,24 @@ class app_shell implements \core\output\named_templatable, \renderable {
             'nextrefresh' => userdate(data_view::get_next_refresh(), get_string('strftimetime', 'langconfig')),
             'refreshurl' => $canrefresh ? (new \moodle_url('/local/chronifycompliance/data.php'))->out(false) : null,
         ];
+    }
+
+    /**
+     * Under Reports in the side menu: the reports Overview and Dashboards.
+     *
+     * @param string $tab The open one: overview or dashboards.
+     * @return array
+     */
+    public static function report_items(string $tab): array {
+        $pages = [
+            'overview' => new \moodle_url('/local/chronifycompliance/reports.php'),
+            'dashboards' => new \moodle_url('/local/chronifycompliance/dashboards.php'),
+        ];
+        $items = [];
+        foreach ($pages as $key => $url) {
+            $items[] = ['key' => $key, 'label' => get_string('nav:reports:' . $key, 'local_chronifycompliance'),
+                'url' => $url->out(false), 'active' => $key === $tab];
+        }
+        return $items;
     }
 }

@@ -102,7 +102,12 @@ final class page_test extends \advanced_testcase {
         $html = page::open('reports') . page::head('Reports', 'Active users', 'Note', '<button>Go</button>')
             . page::body_start() . page::body_end() . page::close();
         $this->assertStringContainsString('class="lcc-side"', $html);
-        $this->assertMatchesRegularExpression('~is-active"[^>]*data-key="reports"[^>]*aria-current="page"~', $html);
+        // Reports opens with its Overview and Dashboards under it in the side menu.
+        $this->assertMatchesRegularExpression('~is-open"[^>]*data-key="reports"~', $html);
+        $this->assertMatchesRegularExpression('~is-active"[^>]*data-tab="overview"[^>]*aria-current="page"~', $html);
+        $this->assertStringContainsString('data-tab="dashboards"', $html);
+        $dashboards = page::open('reports', true, 'reports', 'dashboards') . page::close();
+        $this->assertMatchesRegularExpression('~is-active"[^>]*data-tab="dashboards"[^>]*aria-current="page"~', $dashboards);
         $this->assertStringContainsString('<h1 class="lcc-h1">Active users</h1>', $html);
         $this->assertSame(substr_count($html, '<div'), substr_count($html, '</div>'));
         $this->assertSame(['completion' => 0, 'security' => 0], \local_chronifycompliance\output\app_shell::get_counts());
