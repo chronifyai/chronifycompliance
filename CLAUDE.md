@@ -73,7 +73,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 ## Folder map
 
 - `classes/ai/` Ask Chronify (Stage X): `toolbox` and the 27 read-only tools in `classes/ai/tools/` (each a thin wrapper
-  over the classes the pages use, filtered by `local\scope`, capped at 200 rows with paging, stamped with the data's age)
+  over the classes the pages use, filtered by `local\scope`, capped at 200 rows with paging, stamped with the data's age);
+  `connection` with the adapters in `classes/ai/providers/` (Claude, OpenAI, Moodle™'s AI providers), `settings`,
+  `usage` (the `ailog` table and the limits); the pages Connect AI and What was sent (`ai.php`, `output\ai_view`)
 - `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo

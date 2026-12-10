@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.37.8 (2026-12-10): Connect AI
+
+- Connect AI and What was sent, under Data processing for administrators with the new capability Connect AI and see
+  what was sent. Choose Claude or OpenAI with your own key, or one of Moodle™'s AI providers, test the connection,
+  choose whether people's names are sent (on by default; otherwise Person 1, Person 2), and set questions per person
+  per day, tokens per month for the site and how long question text is kept. AI is off until you turn it on, and
+  nothing is sent before that. Chronify's answers come in 1.38.0.
+- The 27 read-only tools Chronify will answer from, each filtered to what the person asking may see.
+- New capabilities Ask Chronify (on the site or in a course) and Allow AI queries, without archetypes.
+- Privacy: the request log (`ailog`) is exported and deleted with the person; the AI provider is declared as an
+  external location used only when AI is connected.
+
 ## 1.37.7 (2026-12-07): Time tracking off by default
 
 - Time tracking is off until a site administrator turns it on (Time tracking settings). Sites that already turned

@@ -1,0 +1,141 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_chronifycompliance\ai\providers;
+
+use local_chronifycompliance\ai\connection;
+use local_chronifycompliance\ai\reply;
+
+/**
+ * OpenAI, through the Chat Completions API with the administrator's own key and its function calling.
+ *
+ * @package    local_chronifycompliance
+ * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class openai extends connection {
+    /** @var string Address of the API. */
+    public const URL = 'https://api.openai.com/v1/';
+
+    /**
+     * Id.
+     *
+     * @return string
+     */
+    public function id(): string {
+        return self::OPENAI;
+    }
+
+    /**
+     * Headers of every request.
+     *
+     * @return string[]
+     */
+    private function headers(): array {
+        return ['Authorization: Bearer ' . $this->apikey];
+    }
+
+    /**
+     * The request body for a conversation.
+     *
+     * @param string $system
+     * @param array $messages
+     * @param array $tools
+     * @param int $maxtokens
+     * @return array
+     */
+    public function body(string $system, array $messages, array $tools, int $maxtokens): array {
+        $out = [['role' => 'system', 'content' => $system]];
+        foreach ($messages as $m) {
+            if ($m['role'] === 'user') {
+                $out[] = ['role' => 'user', 'content' => (string) $m['text']];
+            } else if ($m['role'] === 'assistant') {
+                $message = ['role' => 'assistant', 'content' => (string) ($m['text'] ?? '')];
+                foreach ($m['calls'] ?? [] as $call) {
+                    $message['tool_calls'][] = ['id' => $call['id'], 'type' => 'function',
+                        'function' => ['name' => $call['name'], 'arguments' => json_encode((object) $call['args'])]];
+                }
+                $out[] = $message;
+            } else if ($m['role'] === 'tool') {
+                foreach ($m['results'] as $result) {
+                    $out[] = ['role' => 'tool', 'tool_call_id' => $result['id'], 'content' => (string) $result['content']];
+                }
+            }
+        }
+        $body = ['model' => $this->model(), 'max_completion_tokens' => $maxtokens, 'messages' => $out];
+        foreach ($tools as $tool) {
+            $body['tools'][] = ['type' => 'function', 'function' => ['name' => $tool['name'],
+                'description' => $tool['description'], 'parameters' => $tool['input_schema']]];
+        }
+        return $body;
+    }
+
+    /**
+     * Read an answer of the API.
+     *
+     * @param array $data
+     * @return reply
+     */
+    public static function read(array $data): reply {
+        $r = new reply();
+        $choice = $data['choices'][0] ?? [];
+        $r->text = (string) ($choice['message']['content'] ?? '');
+        foreach ((array) ($choice['message']['tool_calls'] ?? []) as $call) {
+            $args = json_decode((string) ($call['function']['arguments'] ?? '{}'), true);
+            $r->calls[] = ['id' => (string) $call['id'], 'name' => (string) ($call['function']['name'] ?? ''),
+                'args' => is_array($args) ? $args : []];
+        }
+        $r->stop = match ($choice['finish_reason'] ?? '') {
+            'tool_calls' => reply::TOOLS,
+            'length' => reply::MAX,
+            default => $r->calls ? reply::TOOLS : reply::END,
+        };
+        $r->tokensin = (int) ($data['usage']['prompt_tokens'] ?? 0);
+        $r->tokensout = (int) ($data['usage']['completion_tokens'] ?? 0);
+        return $r;
+    }
+
+    /**
+     * Send.
+     *
+     * @param string $system
+     * @param array $messages
+     * @param array $tools
+     * @param int $maxtokens
+     * @return reply
+     */
+    public function send(string $system, array $messages, array $tools, int $maxtokens = 2000): reply {
+        [$data, , $error] = $this->post(self::URL . 'chat/completions', $this->headers(), $this->body(
+            $system,
+            $messages,
+            $tools,
+            $maxtokens
+        ));
+        return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read($data);
+    }
+
+    /**
+     * Models the key can use, newest first.
+     *
+     * @return string[]
+     */
+    public function models(): array {
+        [$data] = $this->get(self::URL . 'models', $this->headers());
+        $models = (array) ($data['data'] ?? []);
+        usort($models, fn($a, $b) => (int) ($b['created'] ?? 0) <=> (int) ($a['created'] ?? 0));
+        return array_values(array_filter(array_map(fn($m) => (string) ($m['id'] ?? ''), $models)));
+    }
+}

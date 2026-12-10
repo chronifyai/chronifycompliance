@@ -2611,6 +2611,28 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "connectai",
+   "number": 214,
+   "area": "data",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:connectai"
+   ],
+   "capability": "local/chronifycompliance:manageai"
+  },
+  {
+   "id": "aisent",
+   "number": 215,
+   "area": "data",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:ailog"
+   ],
+   "capability": "local/chronifycompliance:manageai"
   }
  ]
 }

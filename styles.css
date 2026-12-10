@@ -11088,3 +11088,262 @@ textarea.lcc-nt-box {
 .lcc-cr-two + .lcc-sq-course {
     margin-top: -8px;
 }
+
+/* Stage X: Connect AI and What was sent, built from the AISettings and AILog boards. */
+.lcc-ai .lcc-tp-head {
+    padding-top: 33px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 32px;
+}
+.lcc-app .lcc-ai-tabs {
+    display: inline-flex;
+    align-self: flex-end;
+    border: 1px solid var(--lcc-ink);
+    background: var(--lcc-surface);
+    font-size: 14px;
+}
+.lcc-app .lcc-ai-tabs a {
+    padding: 10px 16px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+}
+.lcc-app .lcc-ai-tabs a + a {
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .lcc-ai-tabs a.is-active {
+    background: var(--lcc-ink);
+    color: var(--lcc-surface);
+    font-weight: 600;
+}
+.lcc-ai-step {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.lcc-ai-steptitle {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+}
+.lcc-ai-steptitle > span {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+.lcc-app .lcc-ai-steptitle h2 {
+    margin: 0;
+    line-height: normal;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--lcc-ink);
+}
+.lcc-ai-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+.lcc-ai-choice,
+.lcc-ai-check {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+.lcc-ai-choice {
+    border: 1px solid var(--lcc-line);
+    padding: 14px 16px;
+    background: var(--lcc-surface);
+}
+.lcc-ai-choice:has(input:checked) {
+    border: 2px solid var(--lcc-ink);
+}
+.lcc-ai-choice.is-disabled {
+    opacity: .55;
+    cursor: default;
+}
+.lcc-ai-choice input,
+.lcc-ai-check input {
+    position: absolute;
+    opacity: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+.lcc-ai-choice b,
+.lcc-ai-check b {
+    font-size: 15px;
+}
+.lcc-ai-dot,
+.lcc-ai-box {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border: 2px solid var(--lcc-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+.lcc-ai-dot {
+    border-radius: 50%;
+}
+.lcc-ai-choice input:checked + .lcc-ai-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lcc-ink);
+}
+.lcc-ai-check input:checked + .lcc-ai-box {
+    background: var(--lcc-ink);
+}
+.lcc-ai-check input:checked + .lcc-ai-box::after {
+    content: "\2713";
+    color: var(--lcc-surface);
+    font-size: 12px;
+}
+.lcc-ai-choice input:focus-visible + .lcc-ai-dot,
+.lcc-ai-check input:focus-visible + .lcc-ai-box {
+    outline: 2px solid var(--lcc-ink);
+    outline-offset: 2px;
+}
+.lcc-ai-sub {
+    display: block;
+    font-size: 13px;
+    color: var(--lcc-muted);
+    margin-top: 2px;
+    max-width: 640px;
+}
+.lcc-ai-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.lcc-ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    line-height: normal;
+    color: var(--lcc-ink-2);
+    margin: 0;
+}
+.lcc-app .lcc-ai-field input {
+    height: 44px;
+    border: 1px solid var(--lcc-rule);
+    padding: 0 12px;
+    font-size: 14px;
+    max-width: 420px;
+    color: var(--lcc-ink);
+    background: var(--lcc-surface);
+    border-radius: 0;
+}
+.lcc-ai-help {
+    font-size: 12px;
+    line-height: normal;
+    color: var(--lcc-faint);
+}
+.lcc-ai-testrow,
+.lcc-ai-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.lcc-ai-actions {
+    gap: 12px;
+}
+.lcc-ai-actions > span {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcc-ai-primary {
+    background: var(--lcc-ink);
+    color: var(--lcc-surface);
+}
+.lcc-ai-test {
+    font-size: 13px;
+    color: var(--lcc-crit);
+}
+.lcc-ai-test[data-ok="1"] {
+    color: var(--lcc-green);
+}
+.lcc-ai-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.lcc-ai-never {
+    margin: 0;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-ai-meter {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.lcc-ai-meterhead {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.lcc-ai-meterbar {
+    height: 8px;
+    background: var(--lcc-line-2);
+}
+.lcc-ai-meterbar span {
+    display: block;
+    height: 8px;
+    background: var(--lcc-ink);
+}
+.lcc-tp-table.lcc-ai-table {
+    min-width: 960px;
+}
+.lcc-app .lcc-ai-who {
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-ai-faint {
+    color: var(--lcc-faint);
+}
+.lcc-ai-error {
+    font-size: 12px;
+    color: var(--lcc-crit);
+}
+.lcc-ai-tag {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lcc-ink);
+    border: 1px solid var(--lcc-ink);
+    padding: 3px 7px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+.lcc-ai-tag.is-faint {
+    color: var(--lcc-faint);
+    border-color: var(--lcc-faint);
+    background: var(--lcc-ground);
+}
+
+@media (max-width: 800px) {
+    .lcc-ai-choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

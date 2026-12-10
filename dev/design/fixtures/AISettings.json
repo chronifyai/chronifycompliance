@@ -1,0 +1,95 @@
+{
+ "template": "local_chronifycompliance/ai_connect",
+ "active": "data",
+ "ask": true,
+ "help": "connectai",
+ "kicker": "Data processing · AI",
+ "heading": "Connect AI",
+ "note": "Chronify answers from the plugin's data through your own AI account. It is off until you turn it on.",
+ "tabs": [
+  {
+   "label": "Connect AI",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "What was sent",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "formurl": "#",
+ "sesskey": "x",
+ "connections": [
+  {
+   "value": "anthropic",
+   "label": "Claude, your key",
+   "sub": "Anthropic API. Best answers, real tool use.",
+   "checked": true,
+   "disabled": false
+  },
+  {
+   "value": "openai",
+   "label": "OpenAI, your key",
+   "sub": "OpenAI API with function calling.",
+   "checked": false,
+   "disabled": false
+  },
+  {
+   "value": "moodle",
+   "label": "Moodle™ AI provider",
+   "sub": "Found: \"Main\" (OpenAI). Uses Moodle™'s rate limits.",
+   "checked": false,
+   "disabled": false
+  }
+ ],
+ "keyset": true,
+ "model": "Claude Sonnet",
+ "modelplaceholder": "claude-sonnet-5-5",
+ "test": {
+  "ok": true,
+  "text": "Connected, 0.8 seconds"
+ },
+ "sendnames": true,
+ "numbers": [
+  {
+   "name": "aiperday",
+   "label": "Questions per person per day",
+   "value": 40,
+   "help": ""
+  },
+  {
+   "name": "aimonthtokens",
+   "label": "Tokens per month for the site",
+   "value": "5,000,000",
+   "help": "About 1,666 answers. Ask answers without AI after that."
+  },
+  {
+   "name": "aikeepdays",
+   "label": "Keep question and answer text, days",
+   "value": 30,
+   "help": ""
+  }
+ ],
+ "flags": [
+  {
+   "name": "aipreparedreads",
+   "label": "Prepared live reads",
+   "help": "Chronify may ask to read Moodle™'s own records from a fixed list. Each read is approved once.",
+   "checked": true
+  },
+  {
+   "name": "aiqueries",
+   "label": "Queries Chronify writes",
+   "help": "Checked by the plugin, then approved once. Needs Allow AI queries (site administrators have it).",
+   "checked": true
+  },
+  {
+   "name": "aibriefing",
+   "label": "Weekly AI briefing",
+   "help": "Monday 7:00, a written summary of what changed, sent as a notification.",
+   "checked": false
+  }
+ ],
+ "enabled": false
+}

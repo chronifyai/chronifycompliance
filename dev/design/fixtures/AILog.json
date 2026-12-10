@@ -1,0 +1,119 @@
+{
+ "template": "local_chronifycompliance/ai_log",
+ "active": "data",
+ "ask": true,
+ "help": "connectai",
+ "kicker": "Data processing · AI",
+ "heading": "What was sent",
+ "note": "Every AI request: who asked, which tools ran, live reads approved, tokens. Text kept 30 days, counts 12 months.",
+ "tabs": [
+  {
+   "label": "Connect AI",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "What was sent",
+   "url": "#",
+   "active": true
+  }
+ ],
+ "tiles": [
+  {
+   "label": "Requests this month",
+   "value": "412",
+   "sub": "",
+   "kind": ""
+  },
+  {
+   "label": "People asking",
+   "value": "23",
+   "sub": "",
+   "kind": ""
+  },
+  {
+   "label": "Live reads approved",
+   "value": "9",
+   "sub": "2 not now",
+   "kind": ""
+  },
+  {
+   "label": "Figures left out",
+   "value": "3",
+   "sub": "Not in the data",
+   "kind": "amber"
+  }
+ ],
+ "tokens": "1,240,800 of 5,000,000",
+ "tokenspercent": 25,
+ "rows": [
+  {
+   "when": "10 Dec, 2:41 PM",
+   "who": "You",
+   "whourl": "#",
+   "question": "how many learners are in my courses?",
+   "faint": false,
+   "tools": 4,
+   "live": "",
+   "livenotnow": false,
+   "tokens": "6,210",
+   "names": "Sent",
+   "error": ""
+  },
+  {
+   "when": "10 Dec, 2:43 PM",
+   "who": "You",
+   "whourl": "#",
+   "question": "Yes, each course in detail",
+   "faint": false,
+   "tools": 7,
+   "live": "",
+   "livenotnow": false,
+   "tokens": "11,480",
+   "names": "Sent",
+   "error": ""
+  },
+  {
+   "when": "10 Dec, 1:12 PM",
+   "who": "Maria Lopez",
+   "whourl": "#",
+   "question": "which quiz attempts in Fire safety were under 50%?",
+   "faint": false,
+   "tools": 3,
+   "live": "1 query, allowed",
+   "livenotnow": false,
+   "tokens": "8,905",
+   "names": "Sent",
+   "error": ""
+  },
+  {
+   "when": "10 Dec, 11:05 AM",
+   "who": "Sam Patel",
+   "whourl": "#",
+   "question": "explain: no completion conditions",
+   "faint": false,
+   "tools": 5,
+   "live": "",
+   "livenotnow": false,
+   "tokens": "7,330",
+   "names": "Sent",
+   "error": ""
+  },
+  {
+   "when": "9 Dec, 4:30 PM",
+   "who": "Maria Lopez",
+   "whourl": "#",
+   "question": "who needs grading this week",
+   "faint": false,
+   "tools": 2,
+   "live": "1 prepared, not now",
+   "livenotnow": true,
+   "tokens": "3,120",
+   "names": "Sent",
+   "error": ""
+  }
+ ],
+ "hasrows": true,
+ "prev": null,
+ "next": null
+}
