@@ -445,6 +445,16 @@
      "Settings"
     ]
    ]
+  },
+  {
+   "h3": "Explain and fix",
+   "id": "explainfix"
+  },
+  {
+   "p": "Every open problem has Explain and fix in its menu, and so does each line of Do these first. On the Completion and the Security and Compliance dashboards, Explain all criticals sits next to Fix all criticals. Each starts a chat with Chronify that reads the problem, the courses that have it and the people it affects, and opens a fix plan beside the chat: what is wrong, why it matters on your site, the figures behind it and the order to work in."
+  },
+  {
+   "p": "The plan offers only the fixes the plugin already has. Fix it for me shows the same preview as on the dashboards, applies nothing until you confirm, and keeps an undo for every course it changes. Guided fix and Ask an expert work as on the problem itself. Figures and sentences that are not in your site's data are left out of the plan."
   }
  ]
 }

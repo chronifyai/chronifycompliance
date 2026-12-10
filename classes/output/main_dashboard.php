@@ -155,6 +155,8 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             }
         }
         $data['hasfixallcriticals'] = (bool) $data['fixallcriticals'];
+        // Explain all criticals: one plan for the section's critical problems, from Ask Chronify.
+        $data['explaincriticalsurl'] = $data['fixallcriticals'] ? chat_view::explain_url(0, $this->section) : null;
         $data['score'] += $this->export_ruler($score, $points, $criticals);
         if ($overview) {
             $plugins = plugins_overview::export($output);
@@ -379,6 +381,7 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                 $action['linktext'] = get_string('dashboard:action:review', $component);
             }
             $action['hasmain'] = $action['fixid'] || $action['url'];
+            $action['explainurl'] = chat_view::explain_url((int) $stat->firstid);
             $action['fixforme'] = $action['hasmain'] ? null
                 : finding_exporter::fix_for_me(get_string('dashboard:fixforme', $component), (int) $stat->firstid);
             $actions[] = $action;

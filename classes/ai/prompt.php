@@ -25,7 +25,7 @@ namespace local_chronifycompliance\ai;
  */
 class prompt {
     /** @var int Version of the instructions, kept with each answer. */
-    public const VERSION = 3;
+    public const VERSION = 4;
 
     /**
      * The instructions.
@@ -62,7 +62,17 @@ When you have the answer, reply with one JSON object and nothing else:
    "actions": [{"label": "Button words",
    "url": "a url from the sources of a tool result"}]} or null,
  "ask": "One short question offering to go further, for example: Would you like to see each course in detail?" or null,
- "followups": ["Up to four short answers to that question or follow-up questions, as the person would type them"]}
+ "followups": ["Up to four short answers to that question or follow-up questions, as the person would type them"],
+ "plan": {"title": "The problem and how far it reaches, for example: No completion conditions in 317 courses",
+   "wrong": "What is wrong, in plain words", "why": "Why it matters on this site: who it affects and how many",
+   "figures": [{"label": "Short label", "value": "A number from the tools, +N for points", "note": "A few words",
+     "tone": "bad, warn or good"}],
+   "steps": ["Up to five steps in the order to work in, each starting with **who or what, in bold.** and then what to do"],
+   "first": "One or two sentences: the step to do first and why",
+   "fix": ["finding ids Fix it for me should fix first, from rows where fix_it_for_me is true"]} or null}
+Use plan only when the person asks to explain a problem or how to fix problems; then leave report null and next null.
+Steps use only the fixes that finding_detail gives: Fix it for me (always previewed, confirmed and undoable), the guided
+fix steps, Check again and Ask an expert.
 Use report when a table helps: the plugin draws it from that tool's rows, so never type table rows yourself.
 TEXT;
     }

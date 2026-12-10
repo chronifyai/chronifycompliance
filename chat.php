@@ -36,6 +36,24 @@ $url = chat_view::url($convid, $reportid);
 \local_chronifycompliance\local\scope::require_any();
 $component = 'local_chronifycompliance';
 
+$explain = optional_param('explain', 0, PARAM_INT);
+$section = optional_param('section', '', PARAM_ALPHA);
+if (($explain || $section !== '') && settings::can_ask()) {
+    // Explain and fix: from a problem, Do these first, or Explain all criticals on a section's dashboard.
+    require_sesskey();
+    core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
+    $out = chat::explain($explain, $section, \local_chronifycompliance\ai\context::current());
+    $plan = 0;
+    foreach (array_reverse(chat::messages($out['conv'])) as $m) {
+        if (!empty($m->blocks['plan'])) {
+            $plan = (int) $m->id;
+            break;
+        }
+    }
+    // The plan opens beside the chat.
+    redirect(chat_view::url($out['conv'], $plan));
+}
+
 $question = optional_param('q', '', PARAM_TEXT);
 if ($question !== '' && settings::can_ask()) {
     // From the reply box (a post) or from Ask Chronify in the Ask box (a link carrying the session key).
@@ -61,6 +79,8 @@ if (!settings::can_ask()) {
     echo \local_chronifycompliance\local\page::open('chat', !$view->split(), 'askchronify');
     echo $OUTPUT->render($view);
     $PAGE->requires->js_call_amd('local_chronifycompliance/chat', 'init', ['[data-region="ai-chat"]']);
+    // A fix plan's single problem previews its fix as on its own card.
+    $PAGE->requires->js_call_amd('local_chronifycompliance/course_report', 'init', ['[data-region="ai-chat"]']);
 }
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();
