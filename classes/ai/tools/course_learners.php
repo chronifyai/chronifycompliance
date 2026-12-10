@@ -100,6 +100,11 @@ class course_learners extends tool {
                 'next_step_minutes' => $row->nextmins ?: null];
         }
         $r = (new result())->page($rows, $args);
+        $words = ['atrisk' => 'at_risk', 'notstarted' => 'not_started', 'inprogress' => 'in_progress'];
+        foreach ($counts as $status => $n) {
+            unset($counts[$status]);
+            $counts[$words[$status] ?? $status] = $n;
+        }
         $r->figures = ['course' => context::course_name($course), 'learners' => array_sum($counts)] + $counts
             + ['watch' => $data->watch_count()];
         $r->data_of('progress', 'dropoff', 'overdue');

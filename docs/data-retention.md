@@ -103,6 +103,8 @@ once. Tables marked *no user data* hold no user ids (see `NO_USER_DATA` in `clas
 | `activehour` | Each person's events by hour of the week over the last 60 days | Replaced every week; removed with the person |
 | `contact` | Learners a teacher marked as contacted on Reach out, with their reasons then | 90 days; removed with the person |
 | `ailog` | Each request to the connected AI (Ask Chronify): who asked, the question, tools, live reads, tokens, whether names were sent | Question text for the days set on Connect AI (30 by default), the rest 12 months; removed with the person |
+| `aiconv` | Chats with Chronify: who, the title (the first question) and when | The days set on Connect AI after the last message (30 by default); removed with the person |
+| `aimsg` | Messages of those chats: the question, and the answer drawn from the tools' results | With their chat |
 | `seqin` | Who is in which nudge sequence in which course, the step reached and why they left | 90 days after they leave; removed with the person or the course |
 | `warnday` | Early warnings and completions per course and day (counts only), for week on week changes and the forecast's last run | 400 days |
 | `taskday` | Task runs per task and day (no user data) | Daily data retention |

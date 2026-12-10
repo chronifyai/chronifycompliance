@@ -30,6 +30,8 @@ use local_chronifycompliance\ai\reply;
 class fake_connection extends connection {
     /** @var reply[] Replies still to give, in order. */
     public array $replies = [];
+    /** @var int Calls made by recorded replies, for unique ids. */
+    private static int $count = 0;
     /** @var array[] What was sent: system, messages, tools. */
     public array $sent = [];
 
@@ -82,6 +84,13 @@ class fake_connection extends connection {
     }
 
     /**
+     * Start the call ids again at c1 (each test).
+     */
+    public static function reset(): void {
+        self::$count = 0;
+    }
+
+    /**
      * A reply calling tools.
      *
      * @param array $calls name => args
@@ -89,9 +98,8 @@ class fake_connection extends connection {
      */
     public static function calls(array $calls): reply {
         $r = new reply();
-        $i = 0;
         foreach ($calls as $name => $args) {
-            $r->calls[] = ['id' => 'c' . ++$i, 'name' => $name, 'args' => $args];
+            $r->calls[] = ['id' => 'c' . ++self::$count, 'name' => $name, 'args' => $args];
         }
         $r->stop = reply::TOOLS;
         $r->tokensin = 200;
