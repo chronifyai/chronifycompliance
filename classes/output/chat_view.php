@@ -83,6 +83,30 @@ class chat_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Address of Explain and fix for a problem, or for a section's critical problems, when the person may ask Chronify;
+     * null otherwise.
+     *
+     * @param int $findingid
+     * @param string $section
+     * @return string|null
+     */
+    public static function explain_url(int $findingid, string $section = ''): ?string {
+        global $USER;
+        // Asked once per page: a list of problems asks for every card.
+        $cache = \cache::make_from_params(\cache_store::MODE_REQUEST, 'local_chronifycompliance', 'explain');
+        $can = $cache->get((int) $USER->id);
+        if ($can === false) {
+            $can = \local_chronifycompliance\ai\settings::can_ask() ? 1 : 0;
+            $cache->set((int) $USER->id, $can);
+        }
+        if (!$can || (!$findingid && $section === '')) {
+            return null;
+        }
+        $params = $findingid ? ['explain' => $findingid] : ['section' => $section];
+        return (new \moodle_url('/local/chronifycompliance/chat.php', $params + ['sesskey' => sesskey()]))->out(false);
+    }
+
+    /**
      * Template name.
      *
      * @param renderer_base $renderer
@@ -115,7 +139,7 @@ class chat_view implements \core\output\named_templatable, \renderable {
     private function reports(): array {
         return array_values(array_filter(
             $this->messages,
-            fn($m) => $m->role === 'assistant' && !empty($m->blocks['report'])
+            fn($m) => $m->role === 'assistant' && (!empty($m->blocks['report']) || !empty($m->blocks['plan']))
         ));
     }
 
@@ -131,7 +155,8 @@ class chat_view implements \core\output\named_templatable, \renderable {
         $last = end($reports);
         foreach ($this->messages as $m) {
             if ($m->role === 'user') {
-                $messages[] = ['user' => true, 'text' => (string) $m->text];
+                $messages[] = ['user' => true, 'text' => (string) $m->text,
+                    'origin' => (string) ($m->blocks['origin'] ?? '')];
                 continue;
             }
             $messages[] = $this->assistant($m, $last && (int) $last->id !== (int) $m->id);
@@ -190,6 +215,26 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 'more' => count($r['chart']) > self::SNAPSHOT_BARS
                     ? get_string('ai:chat:more', self::C, max(0, (int) $r['total'] - self::SNAPSHOT_BARS)) : '',
                 'foot' => self::foot($r),
+            ];
+        }
+        if (!empty($b['plan'])) {
+            $p = $b['plan'];
+            $open = (int) $m->id === $this->reportid;
+            $fix = $this->fix($p);
+            $out['plan'] = [
+                'title' => get_string(
+                    count($p['steps']) === 1 ? 'ai:plan:cardtitle:one' : 'ai:plan:cardtitle',
+                    self::C,
+                    ['title' => $names((string) ($p['name'] ?? $p['title'])), 'steps' => count($p['steps'])]
+                ),
+                'url' => self::url((int) $m->convid, (int) $m->id)->out(false),
+                'open' => $open,
+                'small' => $earlier && !$open,
+                'figures' => array_map(fn($f) => $f + ['cardtone' => $f['tone'] === 'good' ? 'green' : 'red'], $p['figures']),
+                'hasfigures' => (bool) $p['figures'],
+                'tiles' => max(1, count($p['figures'])),
+                'first' => $p['first'] !== '' ? self::emphasis($names($p['first'])) : '',
+                'fix' => $fix,
             ];
         }
         if (!empty($b['next'])) {
@@ -296,8 +341,18 @@ class chat_view implements \core\output\named_templatable, \renderable {
         $ids = array_map(fn($m) => (int) $m->id, $reports);
         $i = array_search($this->reportid, $ids, true);
         $m = $reports[$i];
-        $r = $m->blocks['report'];
         $names = $this->names($m->blocks);
+        $convid = (int) $this->conv->id;
+        $pager = [
+            'position' => get_string('ai:chat:position', self::C, ['n' => $i + 1, 'of' => count($ids)]),
+            'prevurl' => $i > 0 ? self::url($convid, $ids[$i - 1])->out(false) : null,
+            'nexturl' => $i < count($ids) - 1 ? self::url($convid, $ids[$i + 1])->out(false) : null,
+            'closeurl' => self::url($convid)->out(false),
+        ];
+        if (!empty($m->blocks['plan'])) {
+            return $pager + $this->plan_panel($m->blocks['plan'], $m->blocks['sources'] ?? [], $names);
+        }
+        $r = $m->blocks['report'];
         $rows = [];
         foreach ($r['rows'] as $row) {
             $rows[] = ['cells' => array_map(
@@ -305,12 +360,9 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 $row['cells']
             )];
         }
-        $convid = (int) $this->conv->id;
-        return [
-            'position' => get_string('ai:chat:position', self::C, ['n' => $i + 1, 'of' => count($ids)]),
-            'prevurl' => $i > 0 ? self::url($convid, $ids[$i - 1])->out(false) : null,
-            'nexturl' => $i < count($ids) - 1 ? self::url($convid, $ids[$i + 1])->out(false) : null,
-            'closeurl' => self::url($convid)->out(false),
+        return $pager + [
+            'isreport' => true,
+            'kicker' => get_string('ai:chat:panelkicker', self::C),
             'title' => $names((string) $r['title']),
             'sub' => self::foot($r, false),
             'figures' => $r['figures'],
@@ -333,6 +385,129 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 $r['sources'] ?? []
             ),
         ];
+    }
+
+    /**
+     * A fix plan beside the chat.
+     *
+     * @param array $p The plan.
+     * @param array[] $sources
+     * @param callable $names
+     * @return array
+     */
+    private function plan_panel(array $p, array $sources, callable $names): array {
+        $check = $p['check'] ? \local_chronifycompliance\check\check_registry::get_check($p['check']) : null;
+        $from = $check ? [['label' => \core_text::strtoupper(get_string('ai:plan:check', self::C, $check->get_name())),
+            'url' => (new \moodle_url('/local/chronifycompliance/help.php', [], 'check-' . $p['check']))->out(false)]] : [];
+        foreach ($sources as $source) {
+            if (!$check || $source['label'] !== $check->get_name()) {
+                $from[] = ['label' => \core_text::strtoupper($source['label']), 'url' => $source['url']];
+            }
+        }
+        return [
+            'isplan' => true,
+            'kicker' => get_string('ai:plan:kicker', self::C),
+            'title' => $names((string) $p['title']),
+            'sub' => get_string('ai:plan:sub', self::C),
+            'wrong' => self::emphasis($names($p['wrong'])),
+            'why' => self::emphasis($names($p['why'])),
+            'figures' => array_map(fn($f) => ['label' => $f['label'], 'value' => $f['value'],
+                'note' => \core_text::strtoupper($f['note']), 'tone' => $f['tone']], $p['figures']),
+            'hasfigures' => (bool) $p['figures'],
+            'tiles' => max(1, count($p['figures'])),
+            'steps' => array_map(fn($t) => ['html' => self::emphasis($names($t))], $p['steps']),
+            'fix' => $this->fix($p),
+            'guidedurl' => $this->guided($p),
+            'expert' => $this->expert($p),
+            'sources' => $from,
+        ];
+    }
+
+    /**
+     * Fix it for me of a plan: the problems it names that are still open and fixable now. Problems in courses go through
+     * the bulk preview; one problem elsewhere through its own preview. Both preview, confirm and keep an undo.
+     *
+     * @param array $p The plan.
+     * @return array|null label, bulk, courses, findings, findingid
+     */
+    private function fix(array $p): ?array {
+        global $DB;
+        if (empty($p['fix']) || !has_capability('local/chronifycompliance:applyfix', \context_system::instance())) {
+            return null;
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_map('intval', $p['fix']), SQL_PARAMS_NAMED);
+        $records = $DB->get_records_select(
+            \local_chronifycompliance\local\finding_store::TABLE,
+            "id {$insql} AND status = :open AND fixable = 1",
+            $params + ['open' => \local_chronifycompliance\check\finding::STATUS_OPEN],
+            'id',
+            'id, courseid, checkid'
+        );
+        $scope = scope::for_user();
+        $bulk = true;
+        $courses = [];
+        foreach ($records as $id => $r) {
+            $r->courseid = (int) $r->courseid;
+            $check = \local_chronifycompliance\check\check_registry::get_check($r->checkid);
+            $mine = $r->courseid === (int) SITEID ? $scope->site : $scope->allows_course($r->courseid);
+            if (!$check || !$mine) {
+                unset($records[$id]);
+                continue;
+            }
+            $packs = \local_chronifycompliance\fix\bulk_fixer::PACKS;
+            if ($r->courseid === (int) SITEID || !in_array($check->get_pack(), $packs, true)) {
+                $bulk = false;
+            }
+            $courses[$r->courseid] = true;
+        }
+        if (!$records || (!$bulk && count($records) > 1)) {
+            return null;
+        }
+        $n = count($courses);
+        return [
+            'label' => $bulk ? get_string($n === 1 ? 'ai:plan:fix:one' : 'ai:plan:fix', self::C, $n)
+                : get_string('dashboard:fixforme', self::C),
+            'bulk' => $bulk,
+            'courses' => implode(',', array_keys($courses)),
+            'findings' => implode(',', array_keys($records)),
+            'findingid' => (int) array_key_first($records),
+        ];
+    }
+
+    /**
+     * Guided fix of the plan's problem, when it has one and it is still open.
+     *
+     * @param array $p
+     * @return string|null
+     */
+    private function guided(array $p): ?string {
+        if (empty($p['finding']) || !has_capability('local/chronifycompliance:applyfix', \context_system::instance())) {
+            return null;
+        }
+        $f = \local_chronifycompliance\local\finding_store::get((int) $p['finding'], IGNORE_MISSING);
+        $check = $f ? \local_chronifycompliance\check\check_registry::get_check($f->checkid) : null;
+        if (!$f || !$f->fixable || !$f->is_open() || !$check instanceof \local_chronifycompliance\check\guided_fix) {
+            return null;
+        }
+        return (new \moodle_url('/local/chronifycompliance/guided.php', ['id' => $f->id]))->out(false);
+    }
+
+    /**
+     * Ask an expert about the plan's problem: the Fix it for me panel on its expert view.
+     *
+     * @param array $p
+     * @return array|null Context of the fix_for_me template.
+     */
+    private function expert(array $p): ?array {
+        if (empty($p['finding'])) {
+            return null;
+        }
+        $f = \local_chronifycompliance\local\finding_store::get((int) $p['finding'], IGNORE_MISSING);
+        if (!$f || !$f->is_open()) {
+            return null;
+        }
+        return finding_exporter::fix_for_me(get_string('ai:plan:expert', self::C), (int) $f->id, 'lcc-tp-btn lcc-chat-planbtn')
+            + ['view' => 'expert'];
     }
 
     /**

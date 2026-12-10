@@ -91,6 +91,7 @@ class finding_detail extends tool {
             return result::unavailable();
         }
         $points = health_score::site_breakdown()[$f->checkid] ?? 0;
+        $now = $context->scope->site ? health_score::site()->overall : null;
         $guide = guide_builder::build($f);
         $rows = [];
         foreach ($guide->get_steps() as $i => $step) {
@@ -98,10 +99,18 @@ class finding_detail extends tool {
         }
         $r = (new result())->page($rows, ['limit' => result::MAX_ROWS]);
         $course = $f->courseid === SITEID ? 'Site' : context::course_name($DB->get_record('course', ['id' => $f->courseid]));
-        $r->figures = ['finding_id' => $f->id, 'check' => $f->checkid, 'problem' => $f->get_message(), 'check_looks_for' =>
+        $r->figures = ['finding_id' => $f->id, 'course_id' => $f->courseid === SITEID ? null : $f->courseid,
+            'check' => $f->checkid, 'problem' => $f->get_message(), 'check_looks_for' =>
             html_to_text($check->get_description(), 0, false), 'severity' => self::severity($f->severity),
             'part' => $check->get_pack(), 'course' => $course, 'found' => self::day($f->timecreated),
             'points_back_when_fixed_site_wide' => round($points, 1),
+            'site_score_now' => $now, 'site_score_after_fixing_every_one' => $now === null ? null
+                : (int) min(100, round($now + $points)),
+            'open_problems_of_this_check_site_wide' => !$context->scope->site ? null : (int) $DB->count_records_select(
+                finding_store::TABLE,
+                'checkid = :checkid AND status = :status',
+                ['checkid' => $f->checkid, 'status' => \local_chronifycompliance\check\finding::STATUS_OPEN]
+            ),
             'fix_it_for_me' => $f->fixable && $check->can_fix($f), 'guided_fix_minutes' => $guide->minutes,
             'counts_toward' => counts_toward::line($f->checkid)];
         $page = $check->get_pack() === base_check::PACK_SECURITY || $check->get_pack() === base_check::PACK_SITE

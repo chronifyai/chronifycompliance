@@ -113,6 +113,18 @@ export const init = (selector) => {
             }).catch(() => null);
         });
     });
+    // Fix it for me of a fix plan: the same preview, confirm and undo as on the dashboards.
+    root.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-action="cc-plan-bulk"]');
+        if (!button) {
+            return;
+        }
+        e.preventDefault();
+        const ids = (value) => String(value || '').split(',').map(Number).filter((id) => id > 0);
+        import('local_chronifycompliance/bulk_fix')
+            .then((bulk) => bulk.previewFindings(ids(button.dataset.courses), ids(button.dataset.findings)))
+            .catch(() => null);
+    });
     const search = root.querySelector('[data-region="chat-search"]');
     if (search) {
         search.addEventListener('input', () => {

@@ -107,6 +107,7 @@ class finding_exporter {
         if ($item['canfix'] && $check instanceof \local_chronifycompliance\check\guided_fix) {
             $item['guidedurl'] = (new moodle_url('/local/chronifycompliance/guided.php', ['id' => $finding->id]))->out(false);
         }
+        $item['explainurl'] = $finding->is_open() ? chat_view::explain_url((int) $finding->id) : null;
         if ($finding->status === finding::STATUS_OPEN) {
             $item['asked'] = \local_chronifycompliance\fixhelp\expert::get_asked_label((int) $finding->id, $finding->courseid);
         }

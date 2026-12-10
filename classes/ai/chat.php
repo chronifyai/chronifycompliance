@@ -57,9 +57,10 @@ class chat {
      * @param int|null $convid Null for a new chat.
      * @param string $question
      * @param context $context The asker.
+     * @param array|null $start A chat started from a problem (see explain()): title, origin, focus.
      * @return array conv (id), message (id of the answer), status.
      */
-    public static function ask(?int $convid, string $question, context $context): array {
+    public static function ask(?int $convid, string $question, context $context, ?array $start = null): array {
         global $DB;
         $question = \core_text::substr(trim($question), 0, self::MAX_QUESTION);
         if ($question === '') {
@@ -69,12 +70,20 @@ class chat {
         if ($convid) {
             $conv = self::conversation($convid, $context->userid);
         } else {
-            $conv = (object) ['userid' => $context->userid, 'title' => \core_text::substr($question, 0, 80),
+            $conv = (object) ['userid' => $context->userid,
+                'title' => \core_text::substr($start['title'] ?? $question, 0, 80),
                 'timecreated' => $now, 'timemodified' => $now];
             $conv->id = $DB->insert_record(self::CONV, $conv);
         }
         $history = self::history((int) $conv->id);
-        self::store((int) $conv->id, $context->userid, 'user', $question, null, null, self::OK, $now);
+        $focus = $start['focus'] ?? '';
+        if ($convid && !$start) {
+            // A follow-up in a chat started from a problem keeps that problem in view.
+            $first = self::messages((int) $conv->id)[0] ?? null;
+            $focus = (string) ($first->blocks['focus'] ?? '');
+        }
+        $userblocks = $start ? ['origin' => $start['origin'], 'focus' => $focus, 'explain' => $start['explain']] : null;
+        self::store((int) $conv->id, $context->userid, 'user', $question, $userblocks, null, self::OK, $now);
         $DB->set_field(self::CONV, 'timemodified', $now, ['id' => $conv->id]);
 
         $status = self::OK;
@@ -91,7 +100,7 @@ class chat {
             return ['conv' => (int) $conv->id, 'message' => $id, 'status' => $status];
         }
 
-        [$raw, $results, $tokensin, $tokensout, $error] = self::run($connection, $history, $question, $context);
+        [$raw, $results, $tokensin, $tokensout, $error] = self::run($connection, $history, $question, $context, $focus);
         $names = array_values(array_unique(array_column($results, 'name')));
         if ($error !== '') {
             usage::record(['userid' => $context->userid, 'provider' => $connection->id(), 'model' => $connection->model(),
@@ -120,16 +129,85 @@ class chat {
     }
 
     /**
+     * Start a chat from a problem or from a section's critical problems: Explain and fix.
+     *
+     * @param int $findingid A problem, or 0.
+     * @param string $section A section (completion, security) for its critical problems, or ''.
+     * @param context $context The asker.
+     * @return array See ask().
+     * @throws \moodle_exception When the problem is not there or not theirs to see.
+     */
+    public static function explain(int $findingid, string $section, context $context): array {
+        return self::ask(null, get_string(
+            $findingid ? 'ai:explain:question' : 'ai:explain:question:section',
+            self::C
+        ), $context, self::start($findingid, $section, $context));
+    }
+
+    /**
+     * Title, origin and instructions of a chat started from a problem.
+     *
+     * @param int $findingid
+     * @param string $section
+     * @param context $context
+     * @return array title, origin, focus, explain (finding, check, section)
+     */
+    public static function start(int $findingid, string $section, context $context): array {
+        global $DB;
+        if ($findingid) {
+            $f = \local_chronifycompliance\local\finding_store::get($findingid, IGNORE_MISSING);
+            $check = $f ? \local_chronifycompliance\check\check_registry::get_check($f->checkid) : null;
+            $visible = $f && ($f->courseid === SITEID ? $context->scope->site : $context->scope->allows_course($f->courseid));
+            if (!$check || !$visible) {
+                throw new \moodle_exception('ai:unavailable', self::C);
+            }
+            $sectionkey = \local_chronifycompliance\local\sections::section_of_pack($check->get_pack()) ?? 'completion';
+            $course = $f->courseid === SITEID ? 'the site'
+                : 'course ' . $f->courseid . ' (' . $DB->get_field('course', 'fullname', ['id' => $f->courseid]) . ')';
+            return [
+                'title' => $check->get_name(),
+                'origin' => get_string('ai:explain:origin', self::C, ['section' => get_string('nav:' . $sectionkey, self::C),
+                    'name' => $check->get_name()]),
+                'focus' => "The person opened Explain and fix on the problem with finding id {$f->id} (check {$f->checkid}, in " .
+                    "{$course}). Call finding_detail with finding {$f->id}, and list_findings with check {$f->checkid} to " .
+                    "see every course with this problem. Then reply with a plan, in the order to work in.",
+                'explain' => ['finding' => (int) $f->id, 'check' => $f->checkid, 'section' => $sectionkey],
+            ];
+        }
+        $packs = \local_chronifycompliance\local\sections::PACKS[$section] ?? null;
+        if (!$packs || !$context->scope->site) {
+            throw new \moodle_exception('ai:unavailable', self::C);
+        }
+        $name = get_string('nav:' . $section, self::C);
+        return [
+            'title' => get_string('ai:explain:title:section', self::C, $name),
+            'origin' => get_string('ai:explain:origin:section', self::C, $name),
+            'focus' => 'The person asked to explain every critical problem in the ' . $name . ' section (parts ' .
+                implode(', ', $packs) . ') and the order to fix them. Call list_findings with severity critical for each ' .
+                'part, then finding_detail for the problems that give most points back. Then reply with one plan for the ' .
+                'whole section.',
+            'explain' => ['finding' => 0, 'check' => '', 'section' => $section],
+        ];
+    }
+
+    /**
      * Send the question and run the tools the model calls, until it answers.
      *
      * @param connection $connection
      * @param array $history Earlier messages.
      * @param string $question
      * @param context $context
+     * @param string $focus What the chat was started from, added to the instructions.
      * @return array [final text, results (call id => name, args, result), tokens in, tokens out, error]
      */
-    public static function run(connection $connection, array $history, string $question, context $context): array {
-        $system = prompt::system($context);
+    public static function run(
+        connection $connection,
+        array $history,
+        string $question,
+        context $context,
+        string $focus = ''
+    ): array {
+        $system = prompt::system($context) . ($focus !== '' ? "\n\nThis chat: " . $focus : '');
         $tools = toolbox::definitions($context);
         $messages = array_merge($history, [['role' => 'user', 'text' => $question]]);
         $results = [];
@@ -225,6 +303,10 @@ class chat {
                 $text = (string) $m->text;
                 if (!empty($m->blocks['report']['title'])) {
                     $text .= ' (Showed the report: ' . $m->blocks['report']['title'] . '.)';
+                }
+                if (!empty($m->blocks['plan']['title'])) {
+                    $text .= ' (Showed the fix plan: ' . $m->blocks['plan']['title'] . ': ' .
+                        implode(' ', $m->blocks['plan']['steps']) . ')';
                 }
                 $out[] = ['role' => 'assistant', 'text' => $text, 'calls' => []];
             }

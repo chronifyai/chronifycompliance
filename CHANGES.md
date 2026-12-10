@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.38.1 (2026-12-10): Explain and fix
+
+- Explain and fix on every open problem (in its menu) and on each line of Do these first; Explain all criticals next to
+  Fix all criticals on the Completion and Security and Compliance dashboards. Each starts a chat with Chronify that
+  shows where it started and opens a fix plan beside the chat: what is wrong, why it matters on your site, up to three
+  figures, and the steps in the order to work in.
+- The plan offers only the plugin's own fixes: Fix it for me (the dashboards' preview, confirm and undo, for the
+  problems Chronify read as fixable and that are still open), Guided fix and Ask an expert. Sentences and figures not
+  backed by the data are left out, as in every answer.
+- Chronify's problem list can be narrowed to one check and gives each problem's course, whether it is required training,
+  its learners and start date, with totals; one problem's details give the site score now and after fixing.
+
 ## 1.38.0 (2026-12-10): Ask Chronify
 
 - Ask Chronify in the side menu, and as the first suggestion of the Ask box, for people with Ask Chronify once AI is

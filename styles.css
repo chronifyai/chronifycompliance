@@ -11857,7 +11857,8 @@ textarea.lcc-nt-box {
     opacity: .5;
 }
 .lcc-chat-panel {
-    flex: 0 0 62%;
+    /* 62% of the space beside the folded menu, as on the boards. */
+    flex: 0 0 calc((100% - 57px) * .62);
     min-width: 0;
     min-height: 0;
     background: var(--lcc-surface);
@@ -12047,4 +12048,124 @@ textarea.lcc-nt-box {
 }
 .lcc-chat [data-tone="amber"] {
     color: var(--lcc-warn);
+}
+/* Explain and fix (step X4): the chat started from a problem and its fix plan, from the AIChatFix board. */
+.lcc-chat-origin {
+    display: flex;
+    justify-content: center;
+}
+.lcc-chat-origin > span {
+    font-size: 12.5px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    padding: 5px 10px;
+    color: #3a3f47;
+}
+.lcc-chat-plancard {
+    border: 2px solid var(--lcc-ink);
+}
+.lcc-chat-plancard .lcc-chat-snapopen {
+    color: var(--lcc-green);
+}
+.lcc-chat-plancols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.lcc-app .lcc-chat-plancols p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.lcc-chat-planlabel {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-faint);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.lcc-chat-plantiles {
+    display: grid;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+}
+.lcc-chat-plantiles > div {
+    padding: 16px 20px;
+}
+.lcc-chat-plantiles > div + div {
+    border-left: 1px solid var(--lcc-line-2);
+}
+.lcc-chat-plantilelabel {
+    font-size: 13px;
+    color: #4a4f57;
+}
+.lcc-chat-plantiles b {
+    display: block;
+    font-size: 30px;
+    letter-spacing: -.03em;
+    margin: 2px 0;
+    line-height: normal;
+}
+.lcc-chat-plantiles span {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    letter-spacing: .04em;
+}
+.lcc-chat-plantiles [data-tone="bad"] {
+    color: var(--lcc-crit);
+}
+.lcc-chat-plantiles [data-tone="warn"] {
+    color: var(--lcc-warn);
+}
+.lcc-chat-plantiles [data-tone="good"] {
+    color: var(--lcc-green);
+}
+.lcc-app .lcc-chat-plansteps {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.lcc-chat-planbtns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lcc-app .lcc-chat-planbtn,
+.lcc-app .lcc-chat-planbtns .lcc-fixforme {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--lcc-ink);
+    border-radius: 2px;
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+}
+.lcc-app .lcc-chat-planbtn.lcc-ai-primary {
+    background: var(--lcc-ink);
+    color: #fff;
+}
+.lcc-chat-planfrom {
+    font-size: 11px;
+    color: #4a4f57;
+    border-top: 1px solid var(--lcc-line-2);
+    padding-top: 12px;
+}
+.lcc-ledger-action .lcc-explain,
+.lcc-explain-criticals {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .lcc-chat-plancols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.lcc-chat-plancard .lcc-chat-snapfoot {
+    text-transform: uppercase;
 }

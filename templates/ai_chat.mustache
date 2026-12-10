@@ -78,7 +78,7 @@
                 </div>
                 {{/hasmessages}}
                 {{#messages}}
-                {{#user}}<div class="lcc-chat-you"><div class="lcc-chat-bubble">{{text}}</div></div>{{/user}}
+                {{#user}}{{#origin}}<div class="lcc-chat-origin"><span>{{#str}}ai:explain:from, local_chronifycompliance{{/str}} <b>{{origin}}</b></span></div>{{/origin}}<div class="lcc-chat-you"><div class="lcc-chat-bubble">{{text}}</div></div>{{/user}}
                 {{#assistant}}
                 <div class="lcc-chat-ai{{#failed}} is-failed{{/failed}}">
                     <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>
@@ -100,6 +100,22 @@
                             {{#foot}}<div class="lcc-chat-snapfoot">{{foot}}</div>{{/foot}}
                         </div>
                         {{/snapshot}}
+                        {{#plan}}
+                        <div class="lcc-chat-snap lcc-chat-plancard{{#open}} is-open{{/open}}{{#small}} is-small{{/small}}">
+                            <div class="lcc-chat-snaphead">
+                                <span class="lcc-chat-snapicon" aria-hidden="true"><span></span><span></span><span></span></span>
+                                <div class="lcc-chat-snaptitle"><span>{{#str}}ai:plan:card, local_chronifycompliance{{/str}}</span><b>{{title}}</b></div>
+                                {{#open}}<span class="lcc-chat-snapopen">{{#str}}ai:chat:openright, local_chronifycompliance{{/str}} &#8594;</span>{{/open}}
+                                {{^open}}<a class="lcc-tp-btn lcc-chat-sbtn" href="{{url}}">{{#str}}ai:plan:open, local_chronifycompliance{{/str}}</a>{{/open}}
+                            </div>
+                            {{^small}}
+                            {{#hasfigures}}<div class="lcc-chat-ministats">{{#figures}}<div><span>{{label}}</span><b data-tone="{{cardtone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+                            <div class="lcc-chat-snapfoot">{{#str}}ai:plan:undo, local_chronifycompliance{{/str}}</div>
+                            {{/small}}
+                        </div>
+                        {{#first}}<p>{{{first}}}</p>{{/first}}
+                        {{#fix}}<div class="lcc-chat-actions"><button type="button" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button></div>{{/fix}}
+                        {{/plan}}
                         {{#next}}
                         {{#paragraphs}}<p>{{{html}}}</p>{{/paragraphs}}
                         {{#actions.0}}<div class="lcc-chat-actions">{{#actions}}<a class="lcc-tp-btn lcc-chat-sbtn{{#primary}} lcc-ai-primary{{/primary}}" href="{{url}}">{{label}}</a>{{/actions}}</div>{{/actions.0}}
@@ -153,7 +169,7 @@
     {{#panel}}
     <section class="lcc-chat-panel" aria-label="{{#str}}ai:chat:report, local_chronifycompliance{{/str}}">
         <div class="lcc-chat-panelhead">
-            <span class="lcc-chat-panelkicker">{{#str}}ai:chat:panelkicker, local_chronifycompliance{{/str}}</span>
+            <span class="lcc-chat-panelkicker">{{kicker}}</span>
             <span class="lcc-chat-pager">
                 {{#prevurl}}<a href="{{prevurl}}" title="{{#str}}ai:chat:prev, local_chronifycompliance{{/str}}">&#8249;</a>{{/prevurl}}{{^prevurl}}<span aria-hidden="true">&#8249;</span>{{/prevurl}}
                 <span>{{position}}</span>
@@ -164,6 +180,22 @@
         </div>
         <div class="lcc-chat-panelbody">
             <div><h2 class="lcc-chat-paneltitle">{{title}}</h2>{{#sub}}<p class="lcc-chat-panelsub">{{sub}}</p>{{/sub}}</div>
+            {{#isplan}}
+            <div class="lcc-chat-plancols">
+                {{#wrong}}<div><span class="lcc-chat-planlabel">{{#str}}ai:plan:wrong, local_chronifycompliance{{/str}}</span><p>{{{wrong}}}</p></div>{{/wrong}}
+                {{#why}}<div><span class="lcc-chat-planlabel">{{#str}}ai:plan:why, local_chronifycompliance{{/str}}</span><p>{{{why}}}</p></div>{{/why}}
+            </div>
+            {{#hasfigures}}<div class="lcc-chat-plantiles" style="grid-template-columns: repeat({{tiles}}, minmax(0, 1fr))">{{#figures}}<div><div class="lcc-chat-plantilelabel">{{label}}</div><b>{{value}}</b>{{#note}}<span data-tone="{{tone}}">{{note}}</span>{{/note}}</div>{{/figures}}</div>{{/hasfigures}}
+            <span class="lcc-chat-planlabel">{{#str}}ai:plan:order, local_chronifycompliance{{/str}}</span>
+            <ol class="lcc-chat-plansteps">{{#steps}}<li>{{{html}}}</li>{{/steps}}</ol>
+            <div class="lcc-chat-planbtns">
+                {{#fix}}<button type="button" class="lcc-tp-btn lcc-chat-planbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button>{{/fix}}
+                {{#guidedurl}}<a class="lcc-tp-btn lcc-chat-planbtn" href="{{guidedurl}}">{{#str}}ai:plan:guided, local_chronifycompliance{{/str}}</a>{{/guidedurl}}
+                {{#expert}}{{> local_chronifycompliance/fix_for_me }}{{/expert}}
+            </div>
+            {{#sources.0}}<div class="lcc-chat-sources lcc-chat-panelsources lcc-chat-planfrom">{{#str}}ai:chat:from, local_chronifycompliance{{/str}} {{#sources}}<a href="{{url}}">{{label}}</a> {{/sources}}</div>{{/sources.0}}
+            {{/isplan}}
+            {{#isreport}}
             {{#hasfigures}}<div class="lcc-tp-tiles" style="grid-template-columns: repeat({{tiles}}, minmax(0, 1fr))">{{#figures}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue" data-tone="{{tone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
             {{#chart.0}}
             <div class="lcc-chat-chart"><b>{{chartlabel}}</b>{{#chart}}<div class="lcc-chat-bar"><span class="lcc-chat-barlabel">{{label}}</span><span class="lcc-chat-bartrack">{{#split}}{{#segments}}<span data-tone="{{tone}}" style="width: {{percent}}%"></span>{{/segments}}{{/split}}{{^split}}<span style="width: {{percent}}%"></span>{{/split}}</span><span class="lcc-chat-barvalue">{{value}}</span></div>{{/chart}}</div>
@@ -181,6 +213,7 @@
             <div class="lcc-chat-recommend"><div>{{#str}}ai:chat:recommended, local_chronifycompliance{{/str}}</div><p>{{{html}}}</p>{{#actions.0}}<div class="lcc-chat-actions">{{#actions}}<a class="lcc-tp-btn" href="{{url}}">{{label}}</a>{{/actions}}</div>{{/actions.0}}</div>
             {{/next}}
             {{#sources.0}}<div class="lcc-chat-sources lcc-chat-panelsources">{{#str}}ai:chat:from, local_chronifycompliance{{/str}} {{#sources}}<a href="{{url}}">{{label}}</a> {{/sources}}</div>{{/sources.0}}
+            {{/isreport}}
         </div>
     </section>
     {{/panel}}

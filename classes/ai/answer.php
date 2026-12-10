@@ -32,6 +32,12 @@ class answer {
     public const MAX_BARS = 8;
     /** @var int Most follow-up questions. */
     public const MAX_FOLLOWUPS = 4;
+    /** @var int Most steps of a fix plan. */
+    public const MAX_STEPS = 5;
+    /** @var int Most figures of a fix plan. */
+    public const MAX_PLAN_FIGURES = 3;
+    /** @var string[] Tones of a fix plan's figures. */
+    public const TONES = ['bad', 'warn', 'good'];
     /** @var string Numbers in text: digits with thousands commas and decimals. */
     private const NUMBER = '/(?<![\w.])-?\d[\d,]*(?:\.\d+)?/u';
 
@@ -41,8 +47,8 @@ class answer {
      * @param string $raw The model's final reply.
      * @param array $results Call id => ['name' => tool name, 'result' => result].
      * @param string $question What was asked: its numbers may be repeated.
-     * @return array text, report (or null), next (or null), ask (a question offering more), followups, dropped, sources,
-     *     dataof.
+     * @return array text, report (or null), plan (or null), next (or null), ask (a question offering more), followups,
+     *     dropped, sources, dataof.
      */
     public static function build(string $raw, array $results, string $question): array {
         $data = self::parse($raw);
@@ -76,16 +82,112 @@ class answer {
         }
         [$ask, $n] = self::check(\core_text::substr(trim(strip_tags((string) ($data['ask'] ?? ''))), 0, 200), $allowed);
         $dropped += $n;
+        $plan = null;
+        if (is_array($data['plan'] ?? null)) {
+            [$plan, $n] = self::plan($data['plan'], $results, $allowed);
+            $dropped += $n;
+        }
         return [
             'text' => $text,
             'ask' => $ask,
-            'report' => is_array($data['report'] ?? null) ? self::report($data['report'], $results) : null,
-            'next' => $next,
+            'report' => !$plan && is_array($data['report'] ?? null) ? self::report($data['report'], $results) : null,
+            'plan' => $plan,
+            'next' => $plan ? null : $next,
             'followups' => $followups,
             'dropped' => $dropped,
             'sources' => array_values($sources),
             'dataof' => $dataof,
         ];
+    }
+
+    /**
+     * A fix plan: its text checked like any answer, its figures backed by the data, and Fix it for me limited to problems
+     * the tools said it can fix.
+     *
+     * @param array $spec title, wrong, why, figures, steps, first, fix
+     * @param array $results
+     * @param float[] $allowed
+     * @return array [plan or null, sentences or figures dropped]
+     */
+    public static function plan(array $spec, array $results, array $allowed): array {
+        $dropped = 0;
+        $text = function ($value, int $max) use ($allowed, &$dropped): string {
+            [$kept, $n] = self::check(\core_text::substr(trim(strip_tags((string) $value)), 0, $max), $allowed);
+            $dropped += $n;
+            return $kept;
+        };
+        $figures = [];
+        foreach (array_slice((array) ($spec['figures'] ?? []), 0, self::MAX_PLAN_FIGURES) as $f) {
+            $label = \core_text::substr(trim(strip_tags((string) ($f['label'] ?? ''))), 0, 40);
+            $value = \core_text::substr(trim(strip_tags((string) ($f['value'] ?? ''))), 0, 16);
+            $note = \core_text::substr(trim(strip_tags((string) ($f['note'] ?? ''))), 0, 40);
+            if ($label === '' || $value === '') {
+                continue;
+            }
+            // A figure whose numbers are not in the data is left out, like a sentence.
+            if (self::check($value . ' ' . $note, $allowed)[1]) {
+                $dropped++;
+                continue;
+            }
+            $tone = in_array($f['tone'] ?? '', self::TONES, true) ? $f['tone'] : (str_starts_with($value, '+') ? 'good' : 'bad');
+            $figures[] = ['label' => $label, 'value' => $value, 'note' => $note, 'tone' => $tone];
+        }
+        $steps = [];
+        foreach (array_slice((array) ($spec['steps'] ?? []), 0, self::MAX_STEPS) as $step) {
+            $step = $text($step, 400);
+            if ($step !== '') {
+                $steps[] = $step;
+            }
+        }
+        // Problems Fix it for me may fix: those the tools read and said it can fix.
+        $fixable = [];
+        $finding = 0;
+        $check = '';
+        foreach ($results as $r) {
+            $res = $r['result'];
+            if ($res->status !== result::OK) {
+                continue;
+            }
+            if ($r['name'] === 'finding_detail' && !empty($res->figures['finding_id'])) {
+                $finding = $finding ?: (int) $res->figures['finding_id'];
+                $check = $check ?: (string) $res->figures['check'];
+                if (!empty($res->figures['fix_it_for_me'])) {
+                    $fixable[(int) $res->figures['finding_id']] = true;
+                }
+            }
+            if ($r['name'] === 'list_findings') {
+                foreach ($res->rows as $row) {
+                    if (!empty($row['fix_it_for_me']) && !empty($row['finding_id'])) {
+                        $fixable[(int) $row['finding_id']] = true;
+                    }
+                }
+            }
+        }
+        $fix = array_values(array_unique(array_filter(
+            array_map('intval', (array) ($spec['fix'] ?? [])),
+            fn($id) => isset($fixable[$id])
+        )));
+        if (!$fix) {
+            $fix = array_keys($fixable);
+        }
+        $plan = [
+            'title' => $text($spec['title'] ?? '', 120),
+            'wrong' => $text($spec['wrong'] ?? '', 600),
+            'why' => $text($spec['why'] ?? '', 600),
+            'figures' => $figures,
+            'steps' => $steps,
+            'first' => $text($spec['first'] ?? '', 400),
+            'fix' => array_slice($fix, 0, \local_chronifycompliance\fix\bulk_fixer::MAX),
+            'finding' => $finding,
+            'check' => $check,
+            'name' => ($c = $check ? \local_chronifycompliance\check\check_registry::get_check($check) : null)
+                ? $c->get_name() : '',
+        ];
+        $plan['name'] = $plan['name'] ?: $plan['title'];
+        if ($plan['title'] === '' || !$steps) {
+            return [null, $dropped];
+        }
+        return [$plan, $dropped];
     }
 
     /**
@@ -99,7 +201,7 @@ class answer {
         $end = strrpos($raw, '}');
         if ($start !== false && $end > $start) {
             $data = json_decode(substr($raw, $start, $end - $start + 1), true);
-            if (is_array($data) && (isset($data['text']) || isset($data['report']))) {
+            if (is_array($data) && (isset($data['text']) || isset($data['report']) || isset($data['plan']))) {
                 return $data;
             }
         }
