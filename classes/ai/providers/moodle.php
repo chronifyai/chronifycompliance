@@ -49,8 +49,22 @@ class moodle extends connection {
      * @return bool
      */
     public function ready(): bool {
-        return class_exists(self::ACTION) && \core_ai\manager::is_action_available(self::ACTION)
+        return class_exists(self::ACTION) && self::manager('is_action_available', self::ACTION)
             && (bool) self::provider_names();
+    }
+
+    /**
+     * Calls the AI manager: statically in Moodle™ 4.5, on its instance from Moodle™ 5.0.
+     *
+     * @param string $method
+     * @param mixed ...$args
+     * @return mixed
+     */
+    private static function manager(string $method, ...$args) {
+        if ((new \ReflectionMethod(\core_ai\manager::class, $method))->isStatic()) {
+            return \core_ai\manager::$method(...$args);
+        }
+        return \core\di::get(\core_ai\manager::class)->$method(...$args);
     }
 
     /**
@@ -62,7 +76,7 @@ class moodle extends connection {
         if (!class_exists(self::ACTION)) {
             return [];
         }
-        $providers = \core_ai\manager::get_providers_for_actions([self::ACTION], true)[self::ACTION] ?? [];
+        $providers = self::manager('get_providers_for_actions', [self::ACTION], true)[self::ACTION] ?? [];
         // Moodle™ 4.5 names a provider with get_name(); later versions keep a name on each provider instance.
         return array_values(array_map(
             fn($p) => (string) (!empty($p->name) ? $p->name : (method_exists($p, 'get_name') ? $p->get_name() : get_class($p))),
@@ -160,7 +174,7 @@ class moodle extends connection {
     public function send(string $system, array $messages, array $tools, int $maxtokens = 2000): reply {
         global $USER;
         $contextid = \context_system::instance()->id;
-        if (!\core_ai\manager::user_policy_accepted((int) $USER->id, $contextid)) {
+        if (!self::manager('user_policy_accepted', (int) $USER->id, $contextid)) {
             return reply::failed('The AI policy of this site has not been accepted yet.');
         }
         $action = new \core_ai\aiactions\generate_text($contextid, (int) $USER->id, self::prompt($system, $messages, $tools));
