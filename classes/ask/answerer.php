@@ -82,6 +82,7 @@ class answerer {
         'riskscore' => ['/admin/settings.php', ['section' => 'local_chronifycompliance_risk'], 'settings:risk'],
         'connectai' => ['/local/chronifycompliance/ai.php', ['tab' => 'connect'], 'ai:tab:connect'],
         'ailog' => ['/local/chronifycompliance/ai.php', ['tab' => 'log'], 'ai:tab:log'],
+        'chat' => ['/local/chronifycompliance/chat.php', [], 'nav:chat'],
     ];
     /** @var array Help sections that answer the How to questions. */
     private const HELP = [
@@ -1005,7 +1006,7 @@ class answerer {
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
                 'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
                 'comparelastrun', 'fixcoursecontent', 'contentskippedslow', 'usuallyactive', 'sendatusualtime',
-                'turnonsequences', 'suggestedresets', 'connectai'], true)
+                'turnonsequences', 'suggestedresets', 'connectai', 'askchronify'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

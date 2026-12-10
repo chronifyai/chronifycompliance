@@ -197,8 +197,22 @@ class ask_view implements \renderable, \templatable {
                 'used' => min($match['used'], $match['typed']), 'typed' => max(1, $match['typed'])]),
                 'url' => suggest::url($this->typed, $match['id'], true)->out(false)];
         }
+        // With AI on, Chronify can answer what the pool cannot; with it off, administrators may connect it.
+        $chronify = null;
+        if (\local_chronifycompliance\ai\settings::can_ask()) {
+            $chronify = ['on' => true, 'url' => (new moodle_url(
+                '/local/chronifycompliance/chat.php',
+                ['q' => $this->typed, 'sesskey' => sesskey()]
+            ))->out(false), 'text' => $this->typed];
+        } else if (
+            !\local_chronifycompliance\ai\settings::enabled()
+                && has_capability('local/chronifycompliance:manageai', \context_system::instance())
+        ) {
+            $chronify = ['on' => false, 'url' => (new moodle_url('/local/chronifycompliance/ai.php'))->out(false)];
+        }
         return [
             'isnothing' => true,
+            'chronify' => $chronify,
             'kicker' => get_string('ask:kicker', self::C),
             'heading' => $this->typed,
             'note' => get_string('ask:nothing:note', self::C),

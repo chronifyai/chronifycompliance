@@ -114,6 +114,7 @@ class app_shell implements \core\output\named_templatable, \renderable {
                 'active' => $active && !$subs,
                 'open' => (bool) $subs,
                 'subs' => $subs,
+                'mark' => $key === 'chat',
                 'count' => $count ?: null,
                 'countlabel' => $count ? get_string($key === 'notifications' ? 'nav:look' : 'nav:critical', $component, $count)
                     : null,

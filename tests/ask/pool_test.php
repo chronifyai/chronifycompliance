@@ -33,7 +33,7 @@ final class pool_test extends \advanced_testcase {
     public function test_complete(): void {
         $this->assertSame([], pool::problems());
         $questions = pool::questions();
-        $this->assertCount(215, $questions);
+        $this->assertCount(216, $questions);
         $this->assertSame(pool::AREAS, array_values(array_unique(array_column($questions, 'area'))));
         $this->assertSame('What is our health score?', pool::text('healthscore'));
         $this->assertSame('Why can\'t learners complete {course}?', pool::text('cantlearnerscompletecourse'));

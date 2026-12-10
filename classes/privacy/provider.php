@@ -99,7 +99,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
         'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash',
         'local_chronifycompliance_activehour', 'local_chronifycompliance_seqin',
-        'local_chronifycompliance_contact', 'local_chronifycompliance_ailog'];
+        'local_chronifycompliance_contact', 'local_chronifycompliance_ailog', 'local_chronifycompliance_aiconv',
+        'local_chronifycompliance_aimsg'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -290,6 +291,17 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'names' => 'privacy:metadata:ailog:names',
             'timecreated' => 'privacy:metadata:ailog:timecreated',
         ], 'privacy:metadata:ailog');
+        $collection->add_database_table('local_chronifycompliance_aiconv', [
+            'userid' => 'privacy:metadata:aiconv:userid',
+            'title' => 'privacy:metadata:aiconv:title',
+            'timemodified' => 'privacy:metadata:aiconv:timemodified',
+        ], 'privacy:metadata:aiconv');
+        $collection->add_database_table('local_chronifycompliance_aimsg', [
+            'userid' => 'privacy:metadata:aimsg:userid',
+            'text' => 'privacy:metadata:aimsg:text',
+            'blocks' => 'privacy:metadata:aimsg:blocks',
+            'timecreated' => 'privacy:metadata:aimsg:timecreated',
+        ], 'privacy:metadata:aimsg');
         // Only when an administrator connects AI: questions and the plugin's data within the asker's scope.
         $collection->add_external_location_link('aiprovider', [
             'question' => 'privacy:metadata:aiprovider:question',
@@ -748,6 +760,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($days as $t) {
                     $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
                         'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_aiconv', ['userid' => $userid], 'timecreated') as $c) {
+                    $chat = ['title' => $c->title, 'started' => transform::datetime($c->timecreated), 'messages' => []];
+                    foreach ($DB->get_records('local_chronifycompliance_aimsg', ['convid' => $c->id], 'id') as $m) {
+                        $chat['messages'][] = ['from' => $m->role === 'user' ? 'you' : 'Chronify', 'text' => $m->text,
+                            'time' => transform::datetime($m->timecreated)];
+                    }
+                    $data['chronifychats'][] = $chat;
                 }
                 foreach ($DB->get_records('local_chronifycompliance_ailog', ['userid' => $userid], 'timecreated') as $a) {
                     $data['askchronify'][] = ['question' => $a->question, 'tools' => (string) $a->toolnames,

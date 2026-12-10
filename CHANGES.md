@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.38.0 (2026-12-10): Ask Chronify
+
+- Ask Chronify in the side menu, and as the first suggestion of the Ask box, for people with Ask Chronify once AI is
+  connected: a chat that answers from your site's data only, within what the person asking may see. Each answer
+  says what it read, shows a report snapshot with its figures and bars, and gives one recommended next step with
+  buttons and the reports it came from.
+- Every figure is checked: a sentence whose numbers are not in the data read is left out, and the answer says so.
+- Open full report shows the whole report beside the chat, with the chat moved to the side.
+- Chats are kept 30 days by default (setting), each person sees only their own, and they are exported and deleted
+  with the person (tables `aiconv` and `aimsg`).
+- When Ask finds nothing, it offers to ask Chronify instead, or tells administrators how to connect AI.
+
 ## 1.37.8 (2026-12-10): Connect AI
 
 - Connect AI and What was sent, under Data processing for administrators with the new capability Connect AI and see

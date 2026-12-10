@@ -18,6 +18,10 @@ shows one health score for the site, reports on learning across the whole site, 
 - **Ask:** one search box at the top of every page that answers questions from the plugin's own data, with no AI and
   nothing sent. A question builder (who, what, where, when, group by) for what is not typed, ready made dashboards for
   leaders, program managers, advisors, teachers and administrators, and dashboards of your own saved from any answer.
+- **Ask Chronify:** a chat that answers any question about the site's learning, training, compliance and problems
+  with AI, from the plugin's own data and within what each person may see. Answers carry report snapshots that open
+  beside the chat, and every figure is checked against the data. Off until an administrator connects AI (their own
+  Claude or OpenAI key, or one of Moodle™'s AI providers); nothing leaves the site before that.
 - **For teachers inside Moodle™:** This course this week on the course page (stuck learners, work to grade, not started,
   unanswered posts, the next thing to do and Ask about this course) and My courses this week on the Dashboard, through
   the companion block `block_chronifycompliance` (in `companion/`, its own ZIP from `dev/build-block-zip.sh`), or without the block
@@ -38,7 +42,7 @@ shows one health score for the site, reports on learning across the whole site, 
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.37.8.zip`.
+1. Download `local_chronifycompliance-1.38.0.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

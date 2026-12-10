@@ -81,6 +81,12 @@
                 {{#hasunderstood}}{{#str}}ask:nothing:understood, local_chronifycompliance{{/str}} {{#understood}}<b class="lcc-ask-word">{{text}}</b> {{/understood}}{{/hasunderstood}}
                 {{#hasunknown}}{{#str}}ask:nothing:unknown, local_chronifycompliance{{/str}} {{#unknown}}<span class="lcc-ask-unknown">{{text}}</span> {{/unknown}}{{/hasunknown}}
             </p>
+            {{#chronify}}
+            <div class="lcc-ask-chronify">
+                {{#on}}<a class="lcc-tp-btn lcc-ai-primary" href="{{url}}"><span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span>{{#str}}ask:chronify:ask, local_chronifycompliance{{/str}}</a>{{/on}}
+                {{^on}}<span class="lcc-ai-tag is-faint">{{#str}}ask:chronify:off, local_chronifycompliance{{/str}}</span><span>{{#str}}ask:chronify:offnote, local_chronifycompliance{{/str}}</span><a class="lcc-tp-strong" href="{{url}}">{{#str}}ai:tab:connect, local_chronifycompliance{{/str}} &#8594;</a>{{/on}}
+            </div>
+            {{/chronify}}
         </section>
         {{#hasclosest}}
         <section class="lcc-tp-stack">
