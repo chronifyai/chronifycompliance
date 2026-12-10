@@ -96,6 +96,31 @@
    ]
   },
   {
+   "h3": "Connect AI",
+   "id": "connectai"
+  },
+  {
+   "p": "Connect AI, under Data processing for administrators who manage AI, lets Chronify answer questions with AI from the plugin's data. It is off until you turn it on, and nothing leaves your site before that."
+  },
+  {
+   "ul": [
+    "Connection: Claude or OpenAI with your organization's own key, or one of the AI providers set up in Moodle™. Test connection sends one short request and shows how long it took.",
+    "What is sent: the question and the conversation, results of the plugin's tools within what the person may see, and rows of live reads they approved. People's names are sent unless you uncheck Send people's names; then Chronify sees Person 1, Person 2 and the screen puts the names back. Emails, phone numbers, addresses, ID numbers, passwords and the site's settings are never sent.",
+    "Who and how much: questions per person per day, tokens per month for the whole site, and how many days question text is kept. When a limit is reached, Ask answers without AI.",
+    "Live reads: Chronify may ask to read Moodle™'s own records from a fixed list, or a query it wrote that the plugin checked. Each is allowed once by the person asking."
+   ]
+  },
+  {
+   "p": "Only people with the capability Ask Chronify can use it, each within what they may see; site administrators have it. Allow AI queries is separate."
+  },
+  {
+   "h3": "What was sent",
+   "id": "ailog"
+  },
+  {
+   "p": "What was sent lists every request: when, who asked, the question, how many tools ran, live reads, tokens and whether names were sent, with this month's totals against the monthly limit. Question text is removed after the days set on Connect AI; the counts stay 12 months. The Privacy API exports and deletes a person's rows."
+  },
+  {
    "related": [
     [
      "reports",

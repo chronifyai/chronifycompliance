@@ -1,0 +1,119 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/ai_connect
+
+    Connect AI, under Data processing: the connection, what is sent, limits and live reads. Built from the AISettings board.
+
+    Example context (json):
+    {
+        "kicker": "Data processing · AI", "heading": "Connect AI", "note": "Off until you turn it on.",
+        "tabs": [{"label": "Connect AI", "url": "#", "active": true}, {"label": "What was sent", "url": "#", "active": false}],
+        "formurl": "#", "sesskey": "x",
+        "connections": [{"value": "anthropic", "label": "Claude, your key", "sub": "Anthropic API.", "checked": true, "disabled": false}],
+        "keyset": true, "model": "", "modelplaceholder": "claude-sonnet-5-5",
+        "test": {"ok": true, "text": "Connected, 0.8 seconds"},
+        "sendnames": true,
+        "numbers": [{"name": "aiperday", "label": "Questions per person per day", "value": 40, "help": ""}],
+        "flags": [{"name": "aibriefing", "label": "Weekly AI briefing", "help": "Monday 7:00.", "checked": false}],
+        "enabled": false
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ai" data-region="ai-connect">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+        {{> local_chronifycompliance/ai_tabs }}
+    </header>
+    <form class="lcc-tp-body" method="post" action="{{formurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <section class="lcc-ai-step" aria-labelledby="lcc-ai-step1">
+            <div class="lcc-ai-steptitle"><span>1</span><h2 id="lcc-ai-step1">{{#str}}ai:step1, local_chronifycompliance{{/str}}</h2></div>
+            <fieldset class="lcc-ai-choices">
+                <legend class="sr-only visually-hidden">{{#str}}ai:step1, local_chronifycompliance{{/str}}</legend>
+                {{#connections}}
+                <label class="lcc-ai-choice{{#disabled}} is-disabled{{/disabled}}">
+                    <input type="radio" name="aiprovider" value="{{value}}"{{#checked}} checked{{/checked}}{{#disabled}} disabled{{/disabled}}>
+                    <span class="lcc-ai-dot" aria-hidden="true"></span>
+                    <span><b>{{label}}</b><span class="lcc-ai-sub">{{sub}}</span></span>
+                </label>
+                {{/connections}}
+            </fieldset>
+            <div class="lcc-ai-fields">
+                <label class="lcc-ai-field">{{#str}}ai:apikey, local_chronifycompliance{{/str}}
+                    <input type="password" name="aiapikey" autocomplete="off" value="" placeholder="{{#keyset}}••••••••••••••••{{/keyset}}">
+                    <span class="lcc-ai-help">{{#keyset}}{{#str}}ai:apikey:set, local_chronifycompliance{{/str}}{{/keyset}}{{^keyset}}{{#str}}ai:apikey:help, local_chronifycompliance{{/str}}{{/keyset}}</span>
+                </label>
+                <label class="lcc-ai-field">{{#str}}ai:model, local_chronifycompliance{{/str}}
+                    <input type="text" name="aimodel" value="{{model}}" placeholder="{{modelplaceholder}}">
+                    <span class="lcc-ai-help">{{#str}}ai:model:help, local_chronifycompliance{{/str}}</span>
+                </label>
+            </div>
+            <div class="lcc-ai-testrow">
+                <button type="submit" name="action" value="test" class="lcc-tp-btn">{{#str}}ai:test, local_chronifycompliance{{/str}}</button>
+                {{#test}}<span class="lcc-ai-test" data-ok="{{#ok}}1{{/ok}}{{^ok}}0{{/ok}}" role="status">{{#ok}}&#10003; {{/ok}}{{text}}</span>{{/test}}
+            </div>
+        </section>
+        <section class="lcc-ai-step" aria-labelledby="lcc-ai-step2">
+            <div class="lcc-ai-steptitle"><span>2</span><h2 id="lcc-ai-step2">{{#str}}ai:step2, local_chronifycompliance{{/str}}</h2></div>
+            <ul class="lcc-ai-list">
+                <li>{{#str}}ai:sent:question, local_chronifycompliance{{/str}}</li>
+                <li>{{#str}}ai:sent:tools, local_chronifycompliance{{/str}}</li>
+                <li>{{#str}}ai:sent:live, local_chronifycompliance{{/str}}</li>
+            </ul>
+            <label class="lcc-ai-check">
+                <input type="checkbox" name="aisendnames" value="1"{{#sendnames}} checked{{/sendnames}}>
+                <span class="lcc-ai-box" aria-hidden="true"></span>
+                <span><b>{{#str}}ai:names, local_chronifycompliance{{/str}}</b><span class="lcc-ai-sub">{{#str}}ai:names:help, local_chronifycompliance{{/str}}</span></span>
+            </label>
+            <p class="lcc-ai-never">{{#str}}ai:never, local_chronifycompliance{{/str}}</p>
+        </section>
+        <section class="lcc-ai-step" aria-labelledby="lcc-ai-step3">
+            <div class="lcc-ai-steptitle"><span>3</span><h2 id="lcc-ai-step3">{{#str}}ai:step3, local_chronifycompliance{{/str}}</h2></div>
+            <div class="lcc-ai-fields">
+                {{#numbers}}
+                <label class="lcc-ai-field">{{label}}
+                    <input type="text" inputmode="numeric" name="{{name}}" value="{{value}}">
+                    {{#help}}<span class="lcc-ai-help">{{help}}</span>{{/help}}
+                </label>
+                {{/numbers}}
+            </div>
+            {{#flags}}
+            <label class="lcc-ai-check">
+                <input type="checkbox" name="{{name}}" value="1"{{#checked}} checked{{/checked}}>
+                <span class="lcc-ai-box" aria-hidden="true"></span>
+                <span><b>{{label}}</b><span class="lcc-ai-sub">{{help}}</span></span>
+            </label>
+            {{/flags}}
+        </section>
+        <div class="lcc-ai-actions">
+            {{^enabled}}
+            <button type="submit" name="action" value="on" class="lcc-tp-btn lcc-ai-primary">{{#str}}ai:saveon, local_chronifycompliance{{/str}}</button>
+            <button type="submit" name="action" value="save" class="lcc-tp-btn">{{#str}}ai:saveoff, local_chronifycompliance{{/str}}</button>
+            <span>{{#str}}ai:offnote, local_chronifycompliance{{/str}}</span>
+            {{/enabled}}
+            {{#enabled}}
+            <button type="submit" name="action" value="save" class="lcc-tp-btn lcc-ai-primary">{{#str}}ai:save, local_chronifycompliance{{/str}}</button>
+            <button type="submit" name="action" value="off" class="lcc-tp-btn">{{#str}}ai:turnoff, local_chronifycompliance{{/str}}</button>
+            <span>{{#str}}ai:onnote, local_chronifycompliance{{/str}}</span>
+            {{/enabled}}
+        </div>
+    </form>
+</div>

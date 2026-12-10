@@ -72,6 +72,10 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 
 ## Folder map
 
+- `classes/ai/` Ask Chronify (Stage X): `toolbox` and the 27 read-only tools in `classes/ai/tools/` (each a thin wrapper
+  over the classes the pages use, filtered by `local\scope`, capped at 200 rows with paging, stamped with the data's age);
+  `connection` with the adapters in `classes/ai/providers/` (Claude, OpenAI, Moodle™'s AI providers), `settings`,
+  `usage` (the `ailog` table and the limits); the pages Connect AI and What was sent (`ai.php`, `output\ai_view`)
 - `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo
@@ -209,6 +213,11 @@ in 39 s; the What works page 0.02 s. Sequences with all three on in 117 courses:
 1.5 s, later runs 0.8 s, due steps found in 1 s. Reach out for the 10 courses with most at risk 0.26 s. Suggestions for the
 busiest course 0.01 s; Content needs a look 400 findings in 0.29 s; the timeline 0.05 s warm. Your week works out 43,908
 learners in 3.1 to 4.4 s.
+
+Chronify's tools (step X1, 2026-12-10, large site, warm): `php local/chronifycompliance/dev/ai-tool.php --user=2 --tool=<name>
+--args='{...}'` prints what the model receives. Every one of the 27 tools answers in 0.15 s or less for an administrator
+(course tools on the course with most learners, 2,901), and a result is 40 to 3,500 tokens (course_learners with 50 rows
+the largest). The first call after the database starts takes several seconds while PostgreSQL reads the tables.
 
 Demo data for the screenshots: `dev/seed-assessment.php`, then `dev/seed-learner-reports.php` and `dev/seed-engagement.php`
 (from the Moodle directory, on a small test site).

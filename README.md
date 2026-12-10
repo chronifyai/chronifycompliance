@@ -38,7 +38,7 @@ shows one health score for the site, reports on learning across the whole site, 
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.37.7.zip`.
+1. Download `local_chronifycompliance-1.37.8.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

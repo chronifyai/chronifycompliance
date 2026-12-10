@@ -96,4 +96,25 @@ $capabilities = [
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [],
     ],
+    // Stage X: ask Chronify (answers from the plugin's data through the connected AI), within the person's scope.
+    'local/chronifycompliance:useai' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_COURSE,
+        'archetypes' => [],
+    ],
+    // Allow once a query Chronify wrote, after the plugin checked it.
+    'local/chronifycompliance:useaiquery' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [],
+    ],
+    // Connect AI: the connection, what is sent, limits, and the log of what was sent.
+    'local/chronifycompliance:manageai' => [
+        'riskbitmask' => RISK_CONFIG | RISK_PERSONAL,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [],
+    ],
 ];
