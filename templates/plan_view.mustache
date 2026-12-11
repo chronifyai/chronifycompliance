@@ -26,7 +26,7 @@
         "tabs": [{"label": "Open 4", "url": "#", "active": true}, {"label": "Done 1", "url": "#", "active": false}],
         "rows": [{"id": 1, "title": "Send a reminder", "url": "#", "where": "Fire safety", "from": "Chronify answer, 10 Dec",
             "owner": "You", "due": "12 Dec", "late": false, "status": "todo", "statuslabel": "To do", "closednote": "",
-            "statuses": [{"value": "doing", "label": "Doing"}], "canedit": true, "back": "/", "sesskey": "x",
+            "statuses": [{"value": "todo", "label": "To do", "selected": true}, {"value": "doing", "label": "Doing", "selected": false}], "canedit": true, "back": "/", "sesskey": "x",
             "action": "#"}],
         "hasrows": true, "empty": "Nothing here yet.",
         "add": {"action": "#", "sesskey": "x", "courses": [{"id": 2, "name": "Fire safety"}], "owners": [{"id": 3, "name": "Maria Lopez"}], "due": "2026-12-17"}
@@ -89,20 +89,17 @@
                         <td{{#late}} class="is-late"{{/late}}>{{due}}</td>
                         <td>
                             {{#canedit}}
-                            <div class="dropdown lcc-pl-statusmenu">
-                                <button type="button" class="lcc-pl-status" data-status="{{status}}" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{statuslabel}}</button>
-                                <div class="dropdown-menu">
-                                    {{#statuses}}
-                                    <form method="post" action="{{action}}">
-                                        <input type="hidden" name="sesskey" value="{{sesskey}}">
-                                        <input type="hidden" name="action" value="status">
-                                        <input type="hidden" name="task" value="{{id}}">
-                                        <input type="hidden" name="back" value="{{back}}">
-                                        <button type="submit" class="dropdown-item" name="status" value="{{value}}">{{label}}</button>
-                                    </form>
-                                    {{/statuses}}
-                                </div>
-                            </div>
+                            <form method="post" action="{{action}}" class="lcc-pl-statusform">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="action" value="status">
+                                <input type="hidden" name="task" value="{{id}}">
+                                <input type="hidden" name="back" value="{{back}}">
+                                <label class="sr-only visually-hidden" for="lcc-pl-status-{{id}}">{{#str}}plan:col:status, local_chronifycompliance{{/str}}</label>
+                                <select id="lcc-pl-status-{{id}}" name="status" class="lcc-pl-status" data-status="{{status}}" data-action="plan-status">
+                                    {{#statuses}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/statuses}}
+                                </select>
+                                <noscript><button type="submit" class="lcc-pl-statussave">{{#str}}plan:save, local_chronifycompliance{{/str}}</button></noscript>
+                            </form>
                             {{/canedit}}
                             {{^canedit}}<span class="lcc-pl-status" data-status="{{status}}">{{statuslabel}}</span>{{/canedit}}
                             {{#closednote}}<div class="lcc-pl-closed">{{closednote}}</div>{{/closednote}}
@@ -116,3 +113,11 @@
         {{^hasrows}}<p class="lcc-pl-empty">{{empty}}</p>{{/hasrows}}
     </section>
 </div>
+{{#js}}
+// Choosing a status saves it.
+document.querySelectorAll('[data-action="plan-status"]').forEach(function(select) {
+    select.addEventListener('change', function() {
+        select.form.submit();
+    });
+});
+{{/js}}

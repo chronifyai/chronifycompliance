@@ -25,6 +25,7 @@
 use local_chronifycompliance\output\learner_person;
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 require_login(null, false);
 $userid = optional_param('id', 0, PARAM_INT);

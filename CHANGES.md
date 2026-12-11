@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.42.1 (2026-12-11): Fixes from site testing
+
+- PDF exports of the course report, the learner report and Upgrade readiness load Moodle™'s file library themselves
+  (Call to undefined function send_file() on some sites). A test checks every page that sends a file.
+- Certificates come from whichever certificate plugin a site has: Moodle™'s Certificate manager (tool_certificate, now
+  with or without an expiry date, archived issues left out) and Custom certificate (mod_customcert). Certificates that
+  never expire show No expiry on the learner report and never lapse; Certifications and renewals and overdue renewals stay
+  about certificates that expire. Without either plugin the Certificates section is left out unless renewals fill it.
+- Recent completions on Active users show the date and time for anything before today (Feb 10, 2026 9:16 PM).
+- Filled buttons written as links (Prepare a reminder, Ask Chronify and others) keep their own text colour, so they stay
+  readable with Match my theme.
+- Change who gets it on a prepared message opens a step in the panel: the group (Overdue, Stuck, At risk), a search and
+  everyone in the group with a box to untick, Select all and Select none. The message keeps its text; only the people
+  ticked get it, also when it goes to the background task (CRMessageWho board).
+- My plan's status is a list the browser draws, saved when changed, so the table no longer cuts it off.
+
 ## 1.42.0 (2026-12-11): Answers in a request of their own
 
 - Asking keeps the question and opens the chat at once; the chat page then asks for the answer in a request of its own

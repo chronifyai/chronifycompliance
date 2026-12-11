@@ -150,9 +150,8 @@ class plan_view implements \core\output\named_templatable, \renderable {
         $statuses = [];
         if (tasks::can_edit($t, $this->userid, $this->scope)) {
             foreach (tasks::STATUSES as $status) {
-                if ($status !== $t->status) {
-                    $statuses[] = ['value' => $status, 'label' => get_string('plan:status:' . $status, self::C)];
-                }
+                $statuses[] = ['value' => $status, 'label' => get_string('plan:status:' . $status, self::C),
+                    'selected' => $status === $t->status];
             }
         }
         return [

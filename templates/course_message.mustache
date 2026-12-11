@@ -27,11 +27,13 @@
         "to": "9 people: Maria Lopez, James Okafor and 7 more", "changeurl": "#", "text": "Hi {firstname},",
         "managers": "Also send a copy to their managers (profile field Manager)", "hasrecipients": true,
         "send": "Send to 9 people", "cancelurl": "#", "toteachers": false,
-        "how": "Sent through Moodle messaging from your account."
+        "how": "Sent through Moodle messaging from your account.", "skip": "", "left": "", "managerson": false,
+        "choose": null
     }
 }}
 <div class="lcc-cr-msgback" data-region="course-message">
     <div class="lcc-cr-msg" role="dialog" aria-modal="true" aria-labelledby="lcc-cr-msgtitle">
+    {{^choose}}
     <form class="lcc-cr-msgform" method="post" action="{{actionurl}}">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="action" value="sendmessage">
@@ -39,7 +41,9 @@
         <input type="hidden" name="kind" value="{{kind}}">
         <input type="hidden" name="teacher" value="{{teacherid}}">
         <input type="hidden" name="return" value="{{tab}}">
+        <input type="hidden" name="tab" value="{{tab}}">
         <input type="hidden" name="f" value="{{status}}">
+        <input type="hidden" name="skip" value="{{skip}}">
         <div class="lcc-cr-msghead">
             <a class="lcc-cr-msgclose" href="{{cancelurl}}" aria-label="{{#str}}coursereport:msg:close, local_chronifycompliance{{/str}}">&times;</a>
             <div class="lcc-dmono lcc-cr-msgkicker">{{#str}}coursereport:msg:kicker, local_chronifycompliance{{/str}}</div>
@@ -47,7 +51,7 @@
         </div>
         <div class="lcc-cr-msgbody">
             <p>{{intro}}</p>
-            <div class="lcc-cr-msgfield">{{#str}}coursereport:msg:to, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{to}}</span><span class="lcc-cr-msghint"><a href="{{changeurl}}">{{#str}}coursereport:msg:change, local_chronifycompliance{{/str}}</a></span></div>
+            <div class="lcc-cr-msgfield">{{#str}}coursereport:msg:to, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{to}}</span><span class="lcc-cr-msghint">{{#changeurl}}<a href="{{changeurl}}">{{#str}}coursereport:msg:change, local_chronifycompliance{{/str}}</a>{{/changeurl}}{{^changeurl}}<button type="submit" class="lcc-cr-msglink" name="action" value="choosewho" formnovalidate>{{#str}}coursereport:msg:change, local_chronifycompliance{{/str}}</button>{{/changeurl}}{{#left}} <span>{{left}}</span>{{/left}}</span></div>
             <label class="lcc-cr-msgfield" for="lcc-cr-msgtext">{{#str}}coursereport:msg:message, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{#str}}coursereport:msg:edit, local_chronifycompliance{{/str}}</span></label>
             <div class="lcc-cr-msgtextwrap">
                 <div class="lcc-dmono lcc-cr-msgboxlabel">{{#toteachers}}{{#str}}coursereport:msg:boxlabelteacher, local_chronifycompliance{{/str}}{{/toteachers}}{{^toteachers}}{{#str}}coursereport:msg:boxlabel, local_chronifycompliance{{/str}}{{/toteachers}}</div>
@@ -62,7 +66,7 @@
             </fieldset>
             {{/when}}
             {{#placeholders}}<div class="lcc-cr-msghint">{{placeholders}}</div>{{/placeholders}}
-            {{#managers}}<label class="lcc-cr-msgcheck"><input type="checkbox" name="managers" value="1"><span>{{managers}}</span></label>{{/managers}}
+            {{#managers}}<label class="lcc-cr-msgcheck"><input type="checkbox" name="managers" value="1"{{#managerson}} checked{{/managerson}}><span>{{managers}}</span></label>{{/managers}}
             <div class="lcc-cr-msghow"><span class="lcc-dmono">{{#str}}coursereport:msg:how, local_chronifycompliance{{/str}}</span><br>{{how}}</div>
         </div>
         <div class="lcc-cr-msgfoot">
@@ -73,5 +77,112 @@
             <a class="lcc-cr-msgcancel" href="{{cancelurl}}">{{#str}}coursereport:msg:cancel, local_chronifycompliance{{/str}}</a>
         </div>
     </form>
+    {{/choose}}
+    {{#choose}}
+    <form class="lcc-cr-msgform" method="post" action="{{actionurl}}" data-region="course-message-choose">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="chosen">
+        <input type="hidden" name="id" value="{{courseid}}">
+        <input type="hidden" name="kind" value="{{kind}}">
+        <input type="hidden" name="tab" value="{{tab}}">
+        <input type="hidden" name="f" value="{{status}}">
+        <input type="hidden" name="skip" value="{{skip}}">
+        <input type="hidden" name="text" value="{{text}}">
+        <input type="hidden" name="managers" value="{{#managerson}}1{{/managerson}}{{^managerson}}0{{/managerson}}">
+        <input type="hidden" name="when" value="{{#when.usual}}usual{{/when.usual}}{{^when.usual}}now{{/when.usual}}">
+        <div class="lcc-cr-msghead">
+            <a class="lcc-cr-msgclose" href="{{cancelurl}}" aria-label="{{#str}}coursereport:msg:close, local_chronifycompliance{{/str}}">&times;</a>
+            <div class="lcc-dmono lcc-cr-msgkicker">{{#str}}coursereport:msg:kicker, local_chronifycompliance{{/str}}</div>
+            <h2 id="lcc-cr-msgtitle">{{#str}}coursereport:msg:choosetitle, local_chronifycompliance{{/str}}</h2>
+        </div>
+        <div class="lcc-cr-msgbody">
+            <p>{{#str}}coursereport:msg:chooseintro, local_chronifycompliance{{/str}}</p>
+            <fieldset class="lcc-cr-msggroups">
+                <legend>{{#str}}coursereport:msg:group, local_chronifycompliance{{/str}}</legend>
+                <div>{{#groups}}<button type="submit" name="group" value="{{kind}}" class="lcc-cr-msggroup{{#current}} is-current{{/current}}"{{#current}} aria-pressed="true"{{/current}}{{^current}} aria-pressed="false"{{^count}} disabled{{/count}}{{/current}} formnovalidate>{{label}} <span class="lcc-dmono">{{count}}</span></button>{{/groups}}</div>
+            </fieldset>
+            <label class="lcc-cr-msgfield" for="lcc-cr-msgfind">{{#str}}coursereport:msg:find, local_chronifycompliance{{/str}}
+                <input type="search" id="lcc-cr-msgfind" class="lcc-cr-msgfind" data-region="choose-find" placeholder="{{#str}}coursereport:msg:findhint, local_chronifycompliance{{/str}}"></label>
+            <div class="lcc-cr-msgpeople">
+                <div class="lcc-cr-msgpeoplehead">
+                    <span class="lcc-dmono" data-region="choose-count" aria-live="polite">{{chosen}}</span>
+                    <button type="button" class="lcc-cr-msglink" data-action="choose-all">{{#str}}coursereport:msg:selectall, local_chronifycompliance{{/str}}</button>
+                    <button type="button" class="lcc-cr-msglink" data-action="choose-none">{{#str}}coursereport:msg:selectnone, local_chronifycompliance{{/str}}</button>
+                </div>
+                <div class="lcc-cr-msgpeoplelist">
+                    {{#people}}<label class="lcc-cr-msgperson" data-search="{{search}}"><input type="checkbox" name="keep[]" value="{{id}}"{{#checked}} checked{{/checked}}><span><b>{{name}}</b><span>{{line}}</span></span></label>{{/people}}
+                </div>
+            </div>
+        </div>
+        <div class="lcc-cr-msgfoot">
+            <button type="submit" class="lcc-dbtn lcc-dbtn-ink" data-region="choose-use">{{use}}</button>
+            <button type="submit" class="lcc-cr-msgcancel" name="back" value="1" formnovalidate>{{#str}}coursereport:msg:backtomessage, local_chronifycompliance{{/str}}</button>
+        </div>
+    </form>
+    {{/choose}}
     </div>
 </div>
+{{#choose}}
+{{#js}}
+(function() {
+    var form = document.querySelector('[data-region="course-message-choose"]');
+    if (!form) {
+        return;
+    }
+    var boxes = form.querySelectorAll('input[name="keep[]"]');
+    var count = form.querySelector('[data-region="choose-count"]');
+    var use = form.querySelector('[data-region="choose-use"]');
+    var total = boxes.length;
+    var update = function() {
+        var chosen = form.querySelectorAll('input[name="keep[]"]:checked').length;
+        require(['core/str'], function(str) {
+            str.get_strings([
+                {key: 'coursereport:msg:chosen', component: 'local_chronifycompliance', param: {chosen: chosen, total: total}},
+                {key: 'coursereport:msg:use', component: 'local_chronifycompliance', param: chosen}
+            ]).then(function(s) {
+                count.textContent = s[0];
+                use.textContent = s[1];
+                use.disabled = chosen === 0;
+                return s;
+            }).catch(function() {
+                return null;
+            });
+        });
+    };
+    var visible = function(box) {
+        return !box.closest('.lcc-cr-msgperson').hidden;
+    };
+    boxes.forEach(function(box) {
+        box.addEventListener('change', update);
+    });
+    form.querySelector('[data-action="choose-all"]').addEventListener('click', function() {
+        boxes.forEach(function(box) {
+            if (visible(box)) {
+                box.checked = true;
+            }
+        });
+        update();
+    });
+    form.querySelector('[data-action="choose-none"]').addEventListener('click', function() {
+        boxes.forEach(function(box) {
+            if (visible(box)) {
+                box.checked = false;
+            }
+        });
+        update();
+    });
+    form.querySelector('[data-region="choose-find"]').addEventListener('input', function(e) {
+        var words = e.target.value.toLowerCase().trim();
+        form.querySelectorAll('.lcc-cr-msgperson').forEach(function(row) {
+            row.hidden = words !== '' && row.dataset.search.indexOf(words) === -1;
+        });
+    });
+    // Enter in the search box finds, it does not send the form.
+    form.querySelector('[data-region="choose-find"]').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+        }
+    });
+})();
+{{/js}}
+{{/choose}}

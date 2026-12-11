@@ -2322,6 +2322,9 @@ a.lcd-tile:focus {
     color: var(--lcc-muted);
     padding-top: 2px;
 }
+.lcc-feed-dated li {
+    grid-template-columns: 148px minmax(0, 1fr);
+}
 .lcc-dist {
     display: flex;
     flex-direction: column;
@@ -6865,6 +6868,145 @@ a.lcc-dbtn-ink.lcc-cr-rowbtn:hover {
     padding: 10px 16px;
     color: var(--lcc-ink);
     text-decoration: underline;
+}
+
+button.lcc-cr-msgcancel {
+    background: transparent;
+    border: 1px solid transparent;
+    min-height: 44px;
+}
+
+/* Change who gets it: the groups, a search and everyone in the group with a box to untick (CRMessageWho board). */
+.lcc-app .lcc-cr-msglink {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--lcc-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.lcc-cr-msggroups {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.lcc-cr-msggroups legend {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.lcc-cr-msggroups > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lcc-app .lcc-cr-msggroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--lcc-ink);
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lcc-cr-msggroup .lcc-dmono {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--lcc-muted);
+}
+
+.lcc-app .lcc-cr-msggroup.is-current {
+    background: var(--lcc-ink);
+    color: #fff;
+}
+
+.lcc-cr-msggroup.is-current .lcc-dmono {
+    color: #c9cdd3;
+}
+
+.lcc-app .lcc-cr-msgfind {
+    border: 1px solid #8a8f97;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    min-height: 44px;
+    width: 100%;
+}
+
+.lcc-cr-msgpeople {
+    border: 1px solid var(--lcc-line);
+}
+
+.lcc-cr-msgpeoplehead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--lcc-ground);
+    font-size: 13px;
+}
+
+.lcc-cr-msgpeoplehead .lcc-dmono {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-right: auto;
+}
+
+.lcc-cr-msgpeoplelist {
+    max-height: 430px;
+    overflow: auto;
+}
+
+.lcc-cr-msgperson {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-sizing: content-box;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-top: 1px solid var(--lcc-line-2);
+    font-size: 14px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.lcc-cr-msgperson[hidden] {
+    display: none;
+}
+
+.lcc-cr-msgperson input {
+    width: 18px;
+    height: 18px;
+    margin: 3px 3px 3px 4px;
+    accent-color: var(--lcc-ink);
+    flex: none;
+}
+
+.lcc-cr-msgperson > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.lcc-cr-msgperson > span > span {
+    font-size: 12px;
+    color: var(--lcc-muted);
 }
 
 /* Courses that need a look this week. */
@@ -12392,20 +12534,40 @@ textarea.lcc-nt-box {
 }
 .lcc-app .lcc-pl-status[data-status="doing"] {
     color: var(--lcc-warn);
-    background: #fbf2dc;
+    background-color: #fbf2dc;
     border-color: var(--lcc-warn);
 }
 .lcc-app .lcc-pl-status[data-status="done"] {
     color: var(--lcc-green);
-    background: #eef7d2;
+    background-color: #eef7d2;
     border-color: var(--lcc-green);
 }
 .lcc-app .lcc-pl-status[data-status="dropped"] {
     color: var(--lcc-faint);
     border-color: var(--lcc-line);
 }
-.lcc-pl-statusmenu .dropdown-menu form {
+.lcc-pl-statusform {
     margin: 0;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+/* The status is a list the browser draws, so no table edge can cut it; it reads as the status chip. */
+.lcc-app select.lcc-pl-status {
+    cursor: pointer;
+    min-height: 32px;
+    padding: 3px 26px 3px 8px;
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 12px center, right 7px center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+.lcc-app select.lcc-pl-status:focus-visible {
+    outline: 3px solid var(--lcc-ink);
+    outline-offset: 2px;
 }
 .lcc-pl-closed {
     font-size: 12px;
@@ -12517,4 +12679,40 @@ textarea.lcc-nt-box {
     font-weight: 700;
     color: var(--lcc-crit);
     text-transform: uppercase;
+}
+
+/* Filled buttons written as links keep their own text colour: the plugin's link colour (.lcc-app a) would otherwise
+   win, and with Match my theme a dark button would carry dark text. */
+.lcc-app a.lcc-dbtn-lime,
+.lcc-app a.lcc-dbtn-lime:hover,
+.lcc-app a.lcc-dbtn-lime:focus,
+.lcc-app a.lcc-tp-btn-lime,
+.lcc-app a.lcc-tp-btn-lime:hover,
+.lcc-app a.lcc-tp-btn-lime:focus,
+.lcc-app a.btn-lime,
+.lcc-app a.btn-lime:hover,
+.lcc-app a.btn-lime:focus,
+.lcc-app a.btn.lcc-btn-lime,
+.lcc-app a.btn.lcc-btn-lime:hover,
+.lcc-app a.btn.lcc-btn-lime:focus {
+    color: var(--lcc-lime-on);
+    text-decoration: none;
+}
+.lcc-app a.lcc-dbtn-ink,
+.lcc-app a.lcc-dbtn-ink:hover,
+.lcc-app a.lcc-dbtn-ink:focus,
+.lcc-app a.lcc-overview-ask,
+.lcc-app a.lcc-overview-ask:hover,
+.lcc-app a.lcc-overview-ask:focus,
+.lcc-app a.btn-primary,
+.lcc-app a.btn-primary:hover,
+.lcc-app a.btn-primary:focus {
+    color: #fff;
+    text-decoration: none;
+}
+.lcc-app a.lcc-ai-primary,
+.lcc-app a.lcc-ai-primary:hover,
+.lcc-app a.lcc-ai-primary:focus {
+    color: var(--lcc-surface);
+    text-decoration: none;
 }
