@@ -236,4 +236,17 @@ final class connection_test extends \advanced_testcase {
         $this->assertSame('OK', $reply->text);
         $this->assertArrayNotHasKey('reasoning_effort', $openai->body('System', [], [], 20));
     }
+
+    public function test_openai_turns_reasoning_off_when_tools_need_it(): void {
+        $this->resetAfterTest();
+        $openai = new providers\openai('gpt-6.2-sol', 'sk-test');
+        // Mocked answers are given last first.
+        \curl::mock_response(json_encode(['choices' => [['message' => ['content' => 'OK'], 'finish_reason' => 'stop']]]));
+        \curl::mock_response(json_encode(['error' => ['message' => 'Function tools with reasoning_effort are not supported ' .
+            'for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set ' .
+            "reasoning_effort to 'none'."]]));
+        $reply = $openai->send('System', [['role' => 'user', 'text' => 'Hi']], [], 20);
+        $this->assertSame('OK', $reply->text);
+        $this->assertSame('none', $openai->body('System', [], [], 20)['reasoning_effort']);
+    }
 }

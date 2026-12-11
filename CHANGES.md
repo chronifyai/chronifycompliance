@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.4 (2026-12-11): OpenAI models that take tools only without reasoning
+
+- When OpenAI says a model takes function tools only with reasoning effort none (gpt-6.2-sol and others), Chronify asks
+  again with none instead of showing the error.
+
 ## 1.41.3 (2026-12-11): Answers with OpenAI
 
 - OpenAI reasoning models get room to think (8,000 completion tokens, low reasoning effort), so an answer is no longer cut off

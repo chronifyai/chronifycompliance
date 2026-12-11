@@ -31,8 +31,8 @@ class openai extends connection {
     public const URL = 'https://api.openai.com/v1/';
     /** @var int Completion tokens a reply may use, thinking included. */
     public const REASONING_TOKENS = 8000;
-    /** @var bool Whether to ask for little reasoning; off for models that do not take it. */
-    private bool $reasoning = true;
+    /** @var string Reasoning effort asked for: low first, none where tools need it, '' for models without the setting. */
+    private string $effort = 'low';
 
     /**
      * Id.
@@ -83,8 +83,8 @@ class openai extends connection {
         // come back quickly and are never cut off before they start.
         $body = ['model' => $this->model(), 'max_completion_tokens' => max($maxtokens, self::REASONING_TOKENS),
             'messages' => $out];
-        if ($this->reasoning) {
-            $body['reasoning_effort'] = 'low';
+        if ($this->effort !== '') {
+            $body['reasoning_effort'] = $this->effort;
         }
         foreach ($tools as $tool) {
             $body['tools'][] = ['type' => 'function', 'function' => ['name' => $tool['name'],
@@ -134,9 +134,9 @@ class openai extends connection {
             $tools,
             $maxtokens
         ));
-        if ($error !== '' && $this->reasoning && stripos($error, 'reasoning_effort') !== false) {
-            // A model without reasoning settings: ask again without them.
-            $this->reasoning = false;
+        if ($error !== '' && $this->effort !== '' && stripos($error, 'reasoning_effort') !== false) {
+            // Some models take tools only with no reasoning, others take no reasoning setting at all: ask again.
+            $this->effort = ($this->effort === 'low' && stripos($error, "'none'") !== false) ? 'none' : '';
             return $this->send($system, $messages, $tools, $maxtokens);
         }
         return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read($data);
