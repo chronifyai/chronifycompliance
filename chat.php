@@ -44,6 +44,9 @@ if (($explain || $section !== '') && settings::can_ask()) {
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
     // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
     ignore_user_abort(true);
+    // Other pages, and the progress line of this one, keep working while Chronify answers.
+    chat::$progress = optional_param('progress', '', PARAM_ALPHANUM);
+    \core\session\manager::write_close();
     $out = chat::explain($explain, $section, \local_chronifycompliance\ai\context::current());
     $plan = 0;
     foreach (array_reverse(chat::messages($out['conv'])) as $m) {
@@ -63,6 +66,9 @@ if (($read === 'allow' || $read === 'notnow') && settings::can_ask()) {
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
     // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
     ignore_user_abort(true);
+    // Other pages, and the progress line of this one, keep working while Chronify answers.
+    chat::$progress = optional_param('progress', '', PARAM_ALPHANUM);
+    \core\session\manager::write_close();
     $out = chat::resume(required_param('msg', PARAM_INT), $read === 'allow', \local_chronifycompliance\ai\context::current());
     redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }
@@ -74,6 +80,9 @@ if ($question !== '' && settings::can_ask()) {
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
     // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
     ignore_user_abort(true);
+    // Other pages, and the progress line of this one, keep working while Chronify answers.
+    chat::$progress = optional_param('progress', '', PARAM_ALPHANUM);
+    \core\session\manager::write_close();
     $out = chat::ask($convid ?: null, $question, \local_chronifycompliance\ai\context::current());
     redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }

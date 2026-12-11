@@ -277,4 +277,26 @@ final class connection_test extends \advanced_testcase {
             'content' => [['type' => 'output_text', 'text' => 'You have 5 courses.']]]]]));
         $this->assertSame('You have 5 courses.', $openai->send('System', [['role' => 'user', 'text' => 'Hi']], $tools, 20)->text);
     }
+
+    public function test_openai_remembers_the_responses_api_for_a_model(): void {
+        $this->resetAfterTest();
+        set_config('aioairesponses', 'gpt-6.2-sol-k', 'local_chronifycompliance');
+        $openai = new providers\openai('gpt-6.2-sol-k', 'sk-test');
+        // Straight to the Responses API: the only mocked answer is in its shape.
+        \curl::mock_response(json_encode(['status' => 'completed', 'output' => [['type' => 'message',
+            'content' => [['type' => 'output_text', 'text' => 'Hello']]]]]));
+        $this->assertSame('Hello', $openai->send('System', [['role' => 'user', 'text' => 'Hi']], [], 20)->text);
+    }
+
+    public function test_chat_progress_is_kept_for_the_waiting_page(): void {
+        $this->resetAfterTest();
+        chat::$progress = '';
+        chat::note(5, 'Not kept');
+        $this->assertNull(chat::progress(5, 'abc123'));
+        chat::$progress = 'abc123';
+        chat::note(5, 'Reading do these first');
+        $this->assertSame('Reading do these first', chat::progress(5, 'abc123')['text']);
+        $this->assertNull(chat::progress(6, 'abc123'));
+        chat::$progress = '';
+    }
 }

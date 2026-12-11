@@ -131,7 +131,7 @@ class openai extends connection {
      * @return reply
      */
     public function send(string $system, array $messages, array $tools, int $maxtokens = 2000): reply {
-        if (!empty(self::$responses[$this->model()])) {
+        if (!empty(self::$responses[$this->model()]) || in_array($this->model(), self::remembered(), true)) {
             return $this->send_responses($system, $messages, $tools, $maxtokens);
         }
         [$data, , $error] = $this->post(self::URL . 'chat/completions', $this->headers(), $this->body(
@@ -143,6 +143,8 @@ class openai extends connection {
         if ($error !== '' && stripos($error, '/v1/responses') !== false) {
             // The model takes tools only through the Responses API, where it may still think: use it from now on.
             self::$responses[$this->model()] = true;
+            $models = array_unique(array_merge(self::remembered(), [$this->model()]));
+            set_config('aioairesponses', implode(',', $models), 'local_chronifycompliance');
             return $this->send_responses($system, $messages, $tools, $maxtokens);
         }
         if ($error !== '' && $this->effort !== '' && stripos($error, 'reasoning_effort') !== false) {
@@ -151,6 +153,15 @@ class openai extends connection {
             return $this->send($system, $messages, $tools, $maxtokens);
         }
         return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read($data);
+    }
+
+    /**
+     * Models this site has learned answer with tools only through the Responses API.
+     *
+     * @return string[]
+     */
+    private static function remembered(): array {
+        return array_values(array_filter(explode(',', (string) get_config('local_chronifycompliance', 'aioairesponses'))));
     }
 
     /**

@@ -11618,13 +11618,14 @@ textarea.lcc-nt-box {
     color: var(--lcc-faint);
     letter-spacing: .04em;
 }
-.lcc-chat-read > span {
+.lcc-chat-read > span:first-child {
+    flex: none;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--lcc-green-bar);
 }
-.lcc-chat-read.is-thinking > span {
+.lcc-chat-read.is-thinking > span:first-child {
     animation: lcc-chat-pulse 1s ease-in-out infinite alternate;
 }
 
@@ -11635,6 +11636,9 @@ textarea.lcc-nt-box {
     to {
         opacity: 1;
     }
+}
+.lcc-chat-elapsed {
+    font-variant-numeric: tabular-nums;
 }
 .lcc-chat-snap {
     background: var(--lcc-surface);

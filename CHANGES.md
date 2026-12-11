@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.41.6 (2026-12-11): See what Chronify is doing
+
+- While Chronify answers, the chat says what it is doing (working out what to read, reading each part of the data, thinking
+  about it, step by step) and how many seconds it has taken.
+- The rest of the plugin keeps working in other tabs while an answer is on its way (the session is released while waiting).
+- Chronify is told to call every tool it needs at once and answer as soon as it can (prompt version 5), so most answers
+  take one or two steps.
+- A site remembers which OpenAI models answer through the Responses API, so later questions go there straight away.
+
 ## 1.41.5 (2026-12-11): OpenAI Responses API
 
 - Models that take function tools only through OpenAI's Responses API (gpt-6.2-sol and others) now answer through it, still

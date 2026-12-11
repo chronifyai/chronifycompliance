@@ -22,6 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Config from 'core/config';
 import {getString} from 'core/str';
 
 /** @var {number} Least height of the chat, in pixels. */
@@ -54,6 +55,39 @@ const fit = (root) => {
  *
  * @param {string} selector
  */
+/**
+ * Show what Chronify is doing and how long it has taken, until the answer replaces the page.
+ *
+ * @param {HTMLElement} root
+ * @param {string} token
+ */
+const watch = (root, token) => {
+    const start = Date.now();
+    const url = Config.wwwroot + '/local/chronifycompliance/chat_progress.php?sesskey=' + Config.sesskey
+        + '&progress=' + token;
+    const tick = () => {
+        const elapsed = root.querySelector('[data-region="chat-elapsed"]');
+        if (elapsed) {
+            const seconds = Math.round((Date.now() - start) / 1000);
+            elapsed.textContent = seconds >= 5 ? '\u00b7 ' + seconds + ' s' : '';
+        }
+    };
+    const ask = () => {
+        fetch(url, {credentials: 'same-origin'})
+            .then((response) => response.json())
+            .then((progress) => {
+                const line = root.querySelector('[data-region="chat-progress"]');
+                if (progress && progress.text && line) {
+                    line.textContent = progress.text;
+                }
+                return progress;
+            })
+            .catch(() => null);
+    };
+    setInterval(tick, 1000);
+    setInterval(ask, 2500);
+};
+
 export const init = (selector) => {
     const root = document.querySelector(selector);
     if (!root) {
@@ -94,6 +128,14 @@ export const init = (selector) => {
                 return;
             }
             f.dataset.sent = 1;
+            // A token for this question, so the page can show what Chronify is doing while it answers.
+            const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            const hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'progress';
+            hidden.value = token;
+            f.appendChild(hidden);
+            watch(root, token);
             root.querySelectorAll('button').forEach((b) => {
                 b.disabled = b !== e.submitter ? true : b.disabled;
             });
@@ -105,7 +147,9 @@ export const init = (selector) => {
                     }
                     list.insertAdjacentHTML('beforeend', '<div class="lcc-chat-you"><div class="lcc-chat-bubble">'
                         + esc(question) + '</div></div><div class="lcc-chat-ai"><div class="lcc-chat-body">'
-                        + '<div class="lcc-chat-read is-thinking"><span aria-hidden="true"></span>' + esc(thinking)
+                        + '<div class="lcc-chat-read is-thinking"><span aria-hidden="true"></span>'
+                        + '<span data-region="chat-progress">' + esc(thinking) + '</span>'
+                        + ' <span class="lcc-chat-elapsed" data-region="chat-elapsed"></span>'
                         + '</div></div></div>');
                     scroll.scrollTop = scroll.scrollHeight;
                 }

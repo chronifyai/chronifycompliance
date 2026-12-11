@@ -50,6 +50,8 @@ class chat {
     public const ERROR = 'error';
     /** @var string[] Tools whose call waits for the person's permission. */
     public const ASKS = ['prepared_read', 'propose_query'];
+    /** @var string Token of the page waiting for this answer, to tell it what Chronify is doing. */
+    public static string $progress = '';
     /** @var string Waits for the person to allow a prepared read. */
     public const PERMISSION = 'permission';
     /** @var string The person allowed the read. */
@@ -387,6 +389,8 @@ class chat {
         };
         for ($round = (int) $state['round']; $round <= self::MAX_ROUNDS; $round++) {
             // The last round has no tools, so the model must answer with what it has.
+            self::note($context->userid, $round === (int) $state['round'] ? get_string('ai:progress:asking', self::C)
+                : get_string('ai:progress:thinking', self::C, $round));
             $reply = $connection->send($system, $messages, $round < self::MAX_ROUNDS ? $tools : [], self::MAX_TOKENS);
             $tokensin += $reply->tokensin;
             $tokensout += $reply->tokensout;
@@ -419,6 +423,7 @@ class chat {
                     }
                     $result = result::error($card);
                 } else {
+                    self::note($context->userid, get_string('ai:progress:reading', self::C, str_replace('_', ' ', $call['name'])));
                     $result = toolbox::call($call['name'], $call['args'], $context);
                 }
                 $results[$call['id']] = ['name' => $call['name'], 'args' => $call['args'], 'stored' => $result->store()];
@@ -430,6 +435,31 @@ class chat {
             $messages[] = ['role' => 'tool', 'results' => $out];
         }
         return $done('', 'No answer.');
+    }
+
+    /**
+     * Tell the waiting page what Chronify is doing now.
+     *
+     * @param int $userid
+     * @param string $text
+     */
+    public static function note(int $userid, string $text): void {
+        if (self::$progress === '') {
+            return;
+        }
+        \cache::make(self::C, 'aiprogress')->set($userid . '_' . self::$progress, ['text' => $text, 'time' => time()]);
+    }
+
+    /**
+     * What a chat is doing now, for the page waiting for it.
+     *
+     * @param int $userid
+     * @param string $token
+     * @return array|null text and time, or null before it starts
+     */
+    public static function progress(int $userid, string $token): ?array {
+        $value = \cache::make(self::C, 'aiprogress')->get($userid . '_' . clean_param($token, PARAM_ALPHANUM));
+        return is_array($value) ? $value : null;
     }
 
     /**
