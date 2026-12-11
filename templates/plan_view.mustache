@@ -1,0 +1,123 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/plan_view
+
+    My plan, from the AIPlan board: the person's tasks in tabs, each with where it applies, where it came from, its
+    owner, due date and status, and Add a task.
+
+    Example context (json):
+    {
+        "heading": "4 things to do this week",
+        "tabs": [{"label": "Open 4", "url": "#", "active": true}, {"label": "Done 1", "url": "#", "active": false}],
+        "rows": [{"id": 1, "title": "Send a reminder", "url": "#", "where": "Fire safety", "from": "Chronify answer, 10 Dec",
+            "owner": "You", "due": "12 Dec", "late": false, "status": "todo", "statuslabel": "To do", "closednote": "",
+            "statuses": [{"value": "todo", "label": "To do", "selected": true}, {"value": "doing", "label": "Doing", "selected": false}], "canedit": true, "back": "/", "sesskey": "x",
+            "action": "#"}],
+        "hasrows": true, "empty": "Nothing here yet.",
+        "add": {"action": "#", "sesskey": "x", "courses": [{"id": 2, "name": "Fire safety"}], "owners": [{"id": 3, "name": "Maria Lopez"}], "due": "2026-12-17"}
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-pl">
+    <header class="lcc-pl-head">
+        <div class="lcc-pl-headtext">
+            <span class="lcc-pl-kicker">{{#str}}plan:kicker, local_chronifycompliance{{/str}}</span>
+            <h1>{{heading}}</h1>
+            <p>{{#str}}plan:intro, local_chronifycompliance{{/str}}</p>
+        </div>
+        {{#add}}
+        <details class="lcc-pl-add">
+            <summary class="lcc-pl-btn">{{#str}}plan:add, local_chronifycompliance{{/str}}</summary>
+            <form class="lcc-pl-addform" method="post" action="{{action}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="add">
+                <label>{{#str}}plan:add:title, local_chronifycompliance{{/str}}<input type="text" name="title" maxlength="255" required></label>
+                {{#courses.0}}
+                <label>{{#str}}plan:add:course, local_chronifycompliance{{/str}}
+                    <select name="courseid"><option value="0">{{#str}}plan:add:nocourse, local_chronifycompliance{{/str}}</option>{{#courses}}<option value="{{id}}">{{name}}</option>{{/courses}}</select>
+                </label>
+                {{/courses.0}}
+                {{#owners.0}}
+                <label>{{#str}}plan:add:owner, local_chronifycompliance{{/str}}
+                    <select name="owner"><option value="0">{{#str}}plan:you, local_chronifycompliance{{/str}}</option>{{#owners}}<option value="{{id}}">{{name}}</option>{{/owners}}</select>
+                </label>
+                {{/owners.0}}
+                <label>{{#str}}plan:add:due, local_chronifycompliance{{/str}}<input type="date" name="due" value="{{due}}"></label>
+                <button type="submit" class="lcc-pl-btn is-primary">{{#str}}plan:add:save, local_chronifycompliance{{/str}}</button>
+            </form>
+        </details>
+        {{/add}}
+    </header>
+    <section class="lcc-pl-body">
+        <nav class="lcc-pl-tabs" aria-label="{{#str}}nav:plan, local_chronifycompliance{{/str}}">
+            {{#tabs}}<a href="{{url}}"{{#active}} class="is-active" aria-current="page"{{/active}}>{{label}}</a>{{/tabs}}
+        </nav>
+        {{#hasrows}}
+        <div class="lcc-pl-tablewrap" tabindex="0">
+            <table class="lcc-pl-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}plan:col:task, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}plan:col:where, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}plan:col:from, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}plan:col:owner, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}plan:col:due, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}plan:col:status, local_chronifycompliance{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr>
+                        <td>{{#url}}<a class="lcc-pl-title" href="{{url}}">{{title}}</a>{{/url}}{{^url}}<span class="lcc-pl-title">{{title}}</span>{{/url}}</td>
+                        <td>{{where}}</td>
+                        <td>{{from}}</td>
+                        <td>{{owner}}</td>
+                        <td{{#late}} class="is-late"{{/late}}>{{due}}</td>
+                        <td>
+                            {{#canedit}}
+                            <form method="post" action="{{action}}" class="lcc-pl-statusform">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="action" value="status">
+                                <input type="hidden" name="task" value="{{id}}">
+                                <input type="hidden" name="back" value="{{back}}">
+                                <label class="sr-only visually-hidden" for="lcc-pl-status-{{id}}">{{#str}}plan:col:status, local_chronifycompliance{{/str}}</label>
+                                <select id="lcc-pl-status-{{id}}" name="status" class="lcc-pl-status" data-status="{{status}}" data-action="plan-status">
+                                    {{#statuses}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/statuses}}
+                                </select>
+                                <noscript><button type="submit" class="lcc-pl-statussave">{{#str}}plan:save, local_chronifycompliance{{/str}}</button></noscript>
+                            </form>
+                            {{/canedit}}
+                            {{^canedit}}<span class="lcc-pl-status" data-status="{{status}}">{{statuslabel}}</span>{{/canedit}}
+                            {{#closednote}}<div class="lcc-pl-closed">{{closednote}}</div>{{/closednote}}
+                        </td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </div>
+        {{/hasrows}}
+        {{^hasrows}}<p class="lcc-pl-empty">{{empty}}</p>{{/hasrows}}
+    </section>
+</div>
+{{#js}}
+// Choosing a status saves it.
+document.querySelectorAll('[data-action="plan-status"]').forEach(function(select) {
+    select.addEventListener('change', function() {
+        select.form.submit();
+    });
+});
+{{/js}}

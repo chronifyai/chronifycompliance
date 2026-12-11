@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/plan_add
+
+    Add to my plan: a small form that adds a task from an answer of Chronify, a fix plan or a problem, then comes back.
+
+    Example context (json):
+    {"action": "#", "sesskey": "x", "from": "message", "id": 4, "label": "Add to my plan", "classes": "lcc-tp-btn", "back": "/"}
+}}
+<form class="lcc-plan-addform" method="post" action="{{action}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="action" value="add">
+    <input type="hidden" name="from" value="{{from}}">
+    <input type="hidden" name="id" value="{{id}}">
+    <input type="hidden" name="back" value="{{back}}">
+    <button type="submit" class="{{classes}}">{{label}}</button>
+</form>

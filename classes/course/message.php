@@ -38,6 +38,8 @@ final class message {
     public const KINDS = [self::OVERDUE, self::STUCK, self::AT_RISK, self::TEACHER];
     /** @var string Table of sent messages: counts and dates only. */
     public const TABLE = 'local_chronifycompliance_msglog';
+    /** @var string[] Kinds that go to learners, the groups of Change who gets it. */
+    public const LEARNER_KINDS = [self::OVERDUE, self::STUCK, self::AT_RISK];
     /** @var int Recipients sent at once; more go to a background task. */
     public const SEND_NOW = 50;
     /** @var int Longest message, in characters. */
@@ -215,6 +217,7 @@ final class message {
      * @param int $teacherid For teachers: one teacher, 0 for all with work waiting.
      * @param bool $usual Send at each person's usual time.
      * @param int|null $now
+     * @param int[] $skip People the sender left out (Change who gets it).
      * @return array queued (bool), count (recipients), now (sent or queued now), later (scheduled), by (last send time).
      */
     public static function send(
@@ -225,14 +228,29 @@ final class message {
         bool $managers,
         int $teacherid = 0,
         bool $usual = false,
-        ?int $now = null
+        ?int $now = null,
+        array $skip = []
     ): array {
         global $DB;
         $now ??= time();
-        $recipients = self::recipients($course, $kind, $teacherid);
+        $recipients = array_diff_key(self::recipients($course, $kind, $teacherid), array_flip($skip));
+        if (!$recipients) {
+            return ['queued' => false, 'count' => 0, 'now' => 0, 'later' => 0, 'by' => 0];
+        }
         if (!$usual || $kind === self::TEACHER) {
             if (count($recipients) > self::SEND_NOW) {
-                self::queue($course, $sender, $kind, $text, $managers, $teacherid, null, 0, $now);
+                // Everyone it is for when it runs, unless the sender left people out: then exactly these.
+                self::queue(
+                    $course,
+                    $sender,
+                    $kind,
+                    $text,
+                    $managers,
+                    $teacherid,
+                    $skip ? array_keys($recipients) : null,
+                    0,
+                    $now
+                );
                 return ['queued' => true, 'count' => count($recipients), 'now' => count($recipients), 'later' => 0, 'by' => 0];
             }
             $sent = self::deliver($course, $sender, $kind, $text, $managers, $recipients);

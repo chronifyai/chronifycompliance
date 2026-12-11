@@ -80,6 +80,8 @@
                     <a class="dropdown-item" href="#" role="button" data-action="cd-ignore" data-findingid="{{id}}">{{#str}}report:ignore, local_chronifycompliance{{/str}}</a>
                 {{/canignore}}
                 {{#menuedit}}<a class="dropdown-item" href="{{editurl}}">{{#str}}report:editsettings, local_chronifycompliance{{/str}}</a>{{/menuedit}}
+                {{#planadd}}{{> local_chronifycompliance/plan_add }}{{/planadd}}
+                {{#explainurl}}<a class="dropdown-item" href="{{explainurl}}">{{#str}}ai:explain:link, local_chronifycompliance{{/str}}</a>{{/explainurl}}
                 {{#menuscorm}}<a class="dropdown-item" href="{{scormurl}}">{{#str}}report:scormpanel, local_chronifycompliance{{/str}}</a>{{/menuscorm}}
                 {{#menufixforme}}<a class="dropdown-item" href="#" role="button" data-action="cc-fixforme" data-findingid="{{findingid}}" data-contextid="{{contextid}}" aria-haspopup="dialog">{{#str}}dashboard:fixforme, local_chronifycompliance{{/str}}</a>{{/menufixforme}}
             </div>

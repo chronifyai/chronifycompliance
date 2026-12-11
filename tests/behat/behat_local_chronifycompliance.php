@@ -192,6 +192,7 @@ class behat_local_chronifycompliance extends behat_base {
             'data processing' => '/local/chronifycompliance/data.php',
             'data and refresh' => '/local/chronifycompliance/data.php',
             'setup' => '/local/chronifycompliance/setup.php',
+            'connect ai' => '/local/chronifycompliance/ai.php',
         ];
         if (isset($pages[strtolower($page)])) {
             return new moodle_url($pages[strtolower($page)]);

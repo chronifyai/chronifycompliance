@@ -1,0 +1,87 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/ai_log
+
+    What was sent, under Data processing: every request to the connected AI. Built from the AILog board.
+
+    Example context (json):
+    {
+        "kicker": "Data processing · AI", "heading": "What was sent", "note": "Every AI request.",
+        "tabs": [{"label": "Connect AI", "url": "#", "active": false}, {"label": "What was sent", "url": "#", "active": true}],
+        "tiles": [{"label": "Requests this month", "value": "412", "sub": "", "kind": ""}],
+        "tokens": "1,240,800 of 5,000,000", "tokenspercent": 25,
+        "rows": [{"when": "10 Dec, 2:41 PM", "who": "Maria Lopez", "whourl": "#", "question": "how many learners?",
+            "faint": false, "tools": 4, "live": "1 query, allowed", "livenotnow": false, "tokens": "6,210",
+            "names": "Sent", "error": ""}],
+        "hasrows": true, "prev": null, "next": "#"
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ai" data-region="ai-log">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+        {{> local_chronifycompliance/ai_tabs }}
+    </header>
+    <div class="lcc-tp-body">
+        <div class="lcc-tp-tiles">
+            {{#tiles}}
+            <div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue">{{value}}</b>{{#sub}}<span class="lcc-tp-tilesub" data-kind="{{kind}}">{{sub}}</span>{{/sub}}</div>
+            {{/tiles}}
+        </div>
+        <div class="lcc-ai-meter">
+            <div class="lcc-ai-meterhead"><b>{{#str}}ai:log:tokens, local_chronifycompliance{{/str}}</b><span>{{tokens}}</span></div>
+            <div class="lcc-ai-meterbar" role="img" aria-label="{{tokens}}"><span style="width: {{tokenspercent}}%"></span></div>
+        </div>
+        <div class="lcc-tp-tablewrap" tabindex="0">
+            <table class="lcc-tp-table lcc-ai-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}ai:log:col:when, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ai:log:col:who, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ai:log:col:question, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ai:log:col:tools, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ai:log:col:live, local_chronifycompliance{{/str}}</th>
+                        <th scope="col" class="lcc-tp-right">{{#str}}ai:log:col:tokens, local_chronifycompliance{{/str}}</th>
+                        <th scope="col">{{#str}}ai:log:col:names, local_chronifycompliance{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr>
+                        <td>{{when}}</td>
+                        <td>{{#who}}<a class="lcc-ai-who" href="{{whourl}}">{{who}}</a>{{/who}}</td>
+                        <td{{#faint}} class="lcc-ai-faint"{{/faint}}>{{question}}{{#error}}<div class="lcc-ai-error">{{error}}</div>{{/error}}</td>
+                        <td>{{tools}}</td>
+                        <td>{{#live}}<span class="lcc-ai-tag{{#livenotnow}} is-faint{{/livenotnow}}">{{live}}</span>{{/live}}</td>
+                        <td class="lcc-tp-right">{{tokens}}</td>
+                        <td>{{names}}</td>
+                    </tr>
+                    {{/rows}}
+                    {{^hasrows}}
+                    <tr><td colspan="7" class="lcc-ai-faint">{{#str}}ai:log:none, local_chronifycompliance{{/str}}</td></tr>
+                    {{/hasrows}}
+                </tbody>
+            </table>
+        </div>
+        {{#prev}}<div class="lcc-ai-pager"><a class="lcc-tp-btn" href="{{prev}}">{{#str}}previous{{/str}}</a></div>{{/prev}}
+        {{#next}}<div class="lcc-ai-pager"><a class="lcc-tp-btn" href="{{next}}">{{#str}}next{{/str}}</a></div>{{/next}}
+    </div>
+</div>

@@ -121,6 +121,50 @@ final class message_test extends \advanced_testcase {
     }
 
     /**
+     * Change who gets it: people left out get nothing, also when the rest go to a background task.
+     */
+    public function test_left_out(): void {
+        [$course] = $this->setup_course(message::SEND_NOW + 3);
+        $this->setAdminUser();
+        $sink = $this->redirectMessages();
+        $all = array_keys(message::recipients($course, message::OVERDUE));
+        $skip = array_slice($all, 0, 2);
+        $result = message::send($course, get_admin(), message::OVERDUE, 'Hi {firstname}', false, 0, false, null, $skip);
+        $this->assertSame(message::SEND_NOW + 1, $result['count']);
+        $this->assertTrue($result['queued']);
+        $this->expectOutputRegex("/prepared message sent to 51 people/");
+        $this->runAdhocTasks(\local_chronifycompliance\task\send_course_message::class);
+        $to = array_map(fn($m) => (int) $m->useridto, $sink->get_messages());
+        $this->assertCount(message::SEND_NOW + 1, $to);
+        $this->assertSame([], array_intersect($skip, $to));
+        // Everyone left out: nothing is sent.
+        $this->assertSame(0, message::send($course, get_admin(), message::OVERDUE, 'Hi', false, 0, false, null, $all)['count']);
+    }
+
+    /**
+     * The panel's Change who gets it step lists the group, ticked unless left out, and the message keeps its text.
+     */
+    public function test_choose_who(): void {
+        global $PAGE;
+        [$course] = $this->setup_course(3);
+        $this->setAdminUser();
+        $all = array_keys(message::recipients($course, message::OVERDUE));
+        $view = (new \local_chronifycompliance\output\course_view($course, 'learners', 'overdue', 0, 7, null, message::OVERDUE))
+            ->with_draft(['text' => 'Edited', 'skip' => [$all[0]], 'choose' => true]);
+        $data = $view->export_message();
+        $this->assertSame('Edited', $data['text']);
+        $this->assertSame((string) $all[0], $data['skip']);
+        $this->assertSame(3, $data['choose']['total']);
+        $this->assertSame('2 of 3 chosen', $data['choose']['chosen']);
+        $checked = array_column($data['choose']['people'], 'checked', 'id');
+        $this->assertFalse($checked[$all[0]]);
+        $this->assertSame(['overdue', 'stuck', 'atrisk'], array_column($data['choose']['groups'], 'kind'));
+        $this->assertStringContainsString('Send to 2', $data['send']);
+        $html = $PAGE->get_renderer('core')->render_from_template('local_chronifycompliance/course_message', $data);
+        $this->assertStringContainsString('name="keep[]"', $html);
+    }
+
+    /**
      * The panel shows only with the capability, and the Learners tab offers the reminder.
      */
     public function test_panel(): void {

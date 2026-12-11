@@ -247,10 +247,12 @@ class activeusers extends base_report {
      * The latest course completions.
      *
      * @param int $limit
+     * @param int|null $now
      * @return array
      */
-    public static function recent_completions(int $limit): array {
+    public static function recent_completions(int $limit, ?int $now = null): array {
         global $DB;
+        $today = usergetmidnight($now ?? time());
         $rows = $DB->get_records_select(
             activity::TABLE_COMPL,
             'timecompleted > 0',
@@ -276,7 +278,10 @@ class activeusers extends base_report {
                 continue;
             }
             $items[] = [
-                'time' => userdate((int) $row->timecompleted, get_string('strftimetime', 'langconfig')),
+                // Today's show the time; older ones the date too, for example Feb 10, 2026 9:16 PM.
+                'time' => userdate((int) $row->timecompleted, (int) $row->timecompleted >= $today
+                    ? get_string('strftimetime', 'langconfig')
+                    : get_string('report:activeusers:recent:when', 'local_chronifycompliance')),
                 'date' => userdate((int) $row->timecompleted, get_string('strftimedatetimeshort', 'langconfig')),
                 'name' => fullname($user),
                 'course' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),

@@ -2611,6 +2611,61 @@
     "page:coursereport"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "connectai",
+   "number": 214,
+   "area": "data",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:connectai"
+   ],
+   "capability": "local/chronifycompliance:manageai"
+  },
+  {
+   "id": "aisent",
+   "number": 215,
+   "area": "data",
+   "kind": "setting",
+   "blanks": [],
+   "reads": [
+    "page:ailog"
+   ],
+   "capability": "local/chronifycompliance:manageai"
+  },
+  {
+   "id": "askchronify",
+   "number": 216,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:chat"
+   ],
+   "capability": "local/chronifycompliance:useai"
+  },
+  {
+   "id": "myplan",
+   "number": 217,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:plan"
+   ],
+   "capability": "local/chronifycompliance:viewcoursereport"
+  },
+  {
+   "id": "aibriefing",
+   "number": 218,
+   "area": "notifications",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }

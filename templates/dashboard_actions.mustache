@@ -52,6 +52,7 @@
                     {{/fixid}}
                     {{^fixid}}{{#url}}<a class="btn btn-secondary" href="{{url}}">{{linktext}}</a>{{/url}}{{/fixid}}
                     {{#fixforme}}{{> local_chronifycompliance/fix_for_me }}{{/fixforme}}
+                    {{#explainurl}}<a class="lcc-explain" href="{{explainurl}}">{{#str}}ai:explain:link, local_chronifycompliance{{/str}}</a>{{/explainurl}}
                 </div>
             </li>
         {{/actions}}

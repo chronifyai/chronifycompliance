@@ -29,7 +29,7 @@
   {
    "tip": [
     "Your data stays on your site",
-    "The plugin sends nothing to Chronify, ChronifyAI or anyone else. Every check and report runs inside your Moodle™ site."
+    "The plugin sends nothing to Chronify, ChronifyAI or anyone else. Every check and report runs inside your Moodle™ site. If you connect AI on Connect AI, questions to Chronify go to the AI provider you chose, and only then."
    ]
   },
   {

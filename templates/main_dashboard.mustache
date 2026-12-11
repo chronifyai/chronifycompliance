@@ -107,6 +107,7 @@
                     <h1 class="lcc-h1">{{headline}}</h1>
                     <p class="lcc-head-note">{{note}}</p>
                 </div>
+                {{#askurl}}<a class="lcc-overview-ask" href="{{askurl}}"><span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span>{{#str}}nav:chat, local_chronifycompliance{{/str}}</a>{{/askurl}}
             </header>
         {{/overview}}
         {{#score}}
@@ -125,7 +126,7 @@
                         {{^hasvalue}}<p class="lcc-headline">{{#str}}dashboard:score:none, local_chronifycompliance{{/str}}</p>{{/hasvalue}}
                         {{{dataage}}}
                     </div>
-                    {{#hasfixallcriticals}}<div class="lcc-head-actions lcc-criticals-actions">{{#fixallcriticals}}{{> local_chronifycompliance/fix_for_me }}{{/fixallcriticals}}</div>{{/hasfixallcriticals}}
+                    {{#hasfixallcriticals}}<div class="lcc-head-actions lcc-criticals-actions">{{#fixallcriticals}}{{> local_chronifycompliance/fix_for_me }}{{/fixallcriticals}}{{#explaincriticalsurl}}<a class="btn btn-secondary lcc-explain-criticals" href="{{explaincriticalsurl}}">{{#str}}ai:explain:criticals, local_chronifycompliance{{/str}}</a>{{/explaincriticalsurl}}</div>{{/hasfixallcriticals}}
                 </div>
                 {{#ruler}}
                     <div class="lcc-ruler" role="img" aria-label="{{label}}" style="--now: {{now}}%; --healthy: {{healthy}}%; --gain: {{gainwidth}}%;">

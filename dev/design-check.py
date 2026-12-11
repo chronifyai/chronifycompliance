@@ -44,7 +44,8 @@ FONTS = """<style>
 # Stage T boards drawn through dev/learner-preview.php with their fixtures.
 STAGE_T = ('Plugins', 'UpgradeReady', 'RenewalResetV', 'RenewalWave', 'RecertConfirm', 'OverviewGrid', 'CRTrainingReset', 'LRTrainingHistory',
            'AskAnswer', 'AskNothing', 'AskWords', 'QuestionBuilder', 'DashGallery', 'DashView', 'Briefing', 'TeacherBlock', 'TeacherBlockV', 'ReachOut',
-           'ExplainDismiss', 'CRLearnersV')
+           'ExplainDismiss', 'CRLearnersV', 'AISettings', 'AILog', 'AIChat', 'AIChatFix', 'AIPlan', 'AIChatPermission',
+           'AIChatSummary')
 
 
 def board_html(path):
@@ -110,10 +111,13 @@ def main():
                 os.remove(tmp)
                 continue
             # Ask boards draw the Ask strip at the top of main: take it with the screen.
+            # A chat beside a report has the side menu folded to a rail, which the board draws outside main.
             box = page.evaluate("(() => { const d = document.querySelector('.lcc-designed').getBoundingClientRect();"
                                 " const t = document.querySelector('.lcc-ask-strip');"
+                                " const r = document.querySelector('.lcc-chat-rail');"
+                                " const left = r ? r.getBoundingClientRect().right : d.left;"
                                 " const top = t ? t.getBoundingClientRect().top + window.scrollY : d.top + window.scrollY;"
-                                " return [d.left, top, d.width, d.bottom + window.scrollY - top]; })()")
+                                " return [left, top, d.right - left, d.bottom + window.scrollY - top]; })()")
             page.set_viewport_size({'width': 1280, 'height': int(box[1] + box[3]) + 10})
             page.screenshot(path=b, clip={'x': box[0], 'y': box[1], 'width': box[2], 'height': box[3]})
             page.set_viewport_size({'width': 1280, 'height': 1000})

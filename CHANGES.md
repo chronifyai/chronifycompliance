@@ -1,5 +1,206 @@
 # Changelog
 
+## 1.42.2 (2026-12-11): Summary cards and charts in Ask Chronify
+
+- An answer that reads a course, person or site summary always comes with a summary card: four tiles and, for a course,
+  completion against the target (the fill, a mark at the target and how many more completions reach it). It opens beside
+  the chat like any report, with Save as dashboard, PDF and Add to my plan (AIChatSummary board).
+- A question that asks for a graph, chart or plot gets one: the model's choice when it can be drawn, else the read with
+  most rows, else a result's own totals as bars. Days, weeks and months stay in their order; a number some rows leave out
+  is drawn from the rows that have it. When nothing can be drawn, the answer says so.
+- Chronify no longer writes about a chart or anything below in its text (prompt version 7).
+- Figures ending in percent read as percentages (Completed 68%).
+
+## 1.42.1 (2026-12-11): Fixes from site testing
+
+- PDF exports of the course report, the learner report and Upgrade readiness load Moodle™'s file library themselves
+  (Call to undefined function send_file() on some sites). A test checks every page that sends a file.
+- Certificates come from whichever certificate plugin a site has: Moodle™'s Certificate manager (tool_certificate, now
+  with or without an expiry date, archived issues left out) and Custom certificate (mod_customcert). Certificates that
+  never expire show No expiry on the learner report and never lapse; Certifications and renewals and overdue renewals stay
+  about certificates that expire. Without either plugin the Certificates section is left out unless renewals fill it.
+- Recent completions on Active users show the date and time for anything before today (Feb 10, 2026 9:16 PM).
+- Filled buttons written as links (Prepare a reminder, Ask Chronify and others) keep their own text colour, so they stay
+  readable with Match my theme.
+- Change who gets it on a prepared message opens a step in the panel: the group (Overdue, Stuck, At risk), a search and
+  everyone in the group with a box to untick, Select all and Select none. The message keeps its text; only the people
+  ticked get it, also when it goes to the background task (CRMessageWho board).
+- My plan's status is a list the browser draws, saved when changed, so the table no longer cuts it off.
+
+## 1.42.0 (2026-12-11): Answers in a request of their own
+
+- Asking keeps the question and opens the chat at once; the chat page then asks for the answer in a request of its own
+  (`chat_run.php`) and reads what Chronify is doing (`chat_progress.php`). Both use a signed run token instead of the
+  login session, so a slow answer never holds the person's session and one question can no longer wait behind another.
+- One answer at a time per chat (a lock); a second request for the same answer only waits for it.
+- A failure on the way is written into the chat. When the page hears nothing for 20 seconds it says the server has not
+  begun; after 200 seconds it stops waiting and offers Ask for the answer again. A question left without an answer for
+  more than 10 minutes is not asked again on its own when the chat opens: it shows the same button.
+- Explain and fix and Ask Chronify in the Ask box work the same way.
+
+## 1.41.11 (2026-12-11): Claude's Model list starts with the default
+
+- With a Claude key, the Model list put the newest model first and chose it (Claude Fable 5.2, the most expensive). It now
+  puts the plugin's default first, Claude Sonnet 5.5, marked recommended. A model you chose stays chosen.
+
+## 1.41.10 (2026-12-11): One deadline per answer
+
+- An answer has two and a half minutes in all. Every request to the AI gets only the time left, and when it runs out the
+  chat says the AI took too long and suggests asking again or a faster model, instead of waiting on.
+
+## 1.41.9 (2026-12-11): Add to my plan, read cards and longer answers
+
+- Add the plan to my plan, Add to my plan, Save as dashboard and Allow once or Not now on a read card work again from the chat:
+  the chat's own script stopped every form that was not a question.
+- Each reply may use up to 8,000 tokens (was 1,500), and a reply that ran out of room before writing anything is asked once
+  more with twice the room. Claude and OpenAI models that think first no longer show The answer was cut off before it
+  started.
+- With OpenAI's Responses API, earlier answers in a chat go back as the model's own output messages.
+
+## 1.41.8 (2026-12-11): Answers within about a minute and a half
+
+- After 75 seconds of reading, Chronify is asked to answer with what it has read, so a question that leads to many steps
+  (What should I fix first?) no longer runs on for minutes.
+- On the last step the tools stay defined but none may be called (tool_choice none). OpenAI and Claude both refuse a
+  conversation whose earlier tool calls have no tools defined, which could stop the last step.
+- Chronify is told that Do these first is enough for what to fix first, with problem details for the top one or two only
+  (prompt version 6).
+
+## 1.41.7 (2026-12-11): Choose a model from a list
+
+- Connect AI lists the models your key can use (OpenAI: chat models, the recommended one first; Claude: the models Anthropic
+  lists), asked again each time you save or test. Without a list the Model box stays as before.
+
+## 1.41.6 (2026-12-11): See what Chronify is doing
+
+- While Chronify answers, the chat says what it is doing (working out what to read, reading each part of the data, thinking
+  about it, step by step) and how many seconds it has taken.
+- The rest of the plugin keeps working in other tabs while an answer is on its way (the session is released while waiting).
+- Chronify is told to call every tool it needs at once and answer as soon as it can (prompt version 5), so most answers
+  take one or two steps.
+- A site remembers which OpenAI models answer through the Responses API, so later questions go there straight away.
+
+## 1.41.5 (2026-12-11): OpenAI Responses API
+
+- Models that take function tools only through OpenAI's Responses API (gpt-6.2-sol and others) now answer through it, still
+  thinking a little before each step. Nothing is stored at OpenAI (`store` false). Other models keep Chat Completions.
+
+## 1.41.4 (2026-12-11): OpenAI models that take tools only without reasoning
+
+- When OpenAI says a model takes function tools only with reasoning effort none (gpt-6.2-sol and others), Chronify asks
+  again with none instead of showing the error.
+
+## 1.41.3 (2026-12-11): Answers with OpenAI
+
+- OpenAI reasoning models get room to think (8,000 completion tokens, low reasoning effort), so an answer is no longer cut off
+  before it starts. Models that refuse reasoning settings are asked again without them.
+- An answer that comes back empty, or an API error inside a reply, now shows the reason in the chat instead of nothing.
+- The chat keeps working when the browser or web server stops waiting; a question without an answer yet says so when the chat
+  opens again.
+
+## 1.41.2 (2026-12-11): OpenAI without a model
+
+- Connect AI with OpenAI and an empty Model box now takes the newest general GPT model your key can use, and shows it.
+  Before, it said to add a key even though one was there. When OpenAI lists no model for the key, the message says to
+  type one.
+- Ask Chronify in the side menu sits level with the other items, and the Overview's title has an Ask Chronify button
+  once AI is connected.
+
+## 1.41.1 (2026-12-10): Ask Chronify release
+
+- Ask Chronify (steps X0 to X7) as one release: the chat, Explain and fix, My plan, Your week with Chronify, saved
+  answers, prepared reads and queries Chronify writes. README, Help and the Marketplace text describe it: optional,
+  off until an administrator connects AI, and What was sent lists every request.
+- Faster on large sites: a course's learners for Chronify work out only the rows of the page (1.8 s to 0.09 s for a
+  course of 2,901 learners), and the course log read uses the log's own index (22 s to 0.28 s).
+- Golden questions for Ask Chronify (`dev/ai/golden-questions.json`) and `dev/ai-golden.php`, which times the tools
+  they need without AI or asks the connected AI and checks each answer.
+
+## 1.41.0 (2026-12-10): Queries Chronify writes
+
+- For people with the capability Allow AI queries (site administrators; no other role has it by default), Chronify can
+  write one query of Moodle™'s own tables when neither the plugin's data nor a prepared read can answer.
+- The plugin checks every query before you see it: one SELECT, learning record tables only (never passwords, sessions,
+  keys or configuration), columns by name, no emails or other contact details, no comments, second statements, writes,
+  waits or file reads, and about one course you may see. A query that fails the check is refused; the answer says so.
+- A checked query waits on a card with the question, the query and what was checked. After Allow once it runs read only,
+  at most 1,000 rows and 10 seconds, and people outside what you may see are left out. Every choice is logged in What
+  was sent.
+
+## 1.40.0 (2026-12-10): Prepared reads
+
+- When the plugin's own data cannot answer, Chronify can ask to read Moodle™'s own records with one of five prepared
+  reads: quiz attempts, the grade book, assignment submissions, a course's log in a date range, and a course's
+  enrolment methods. The chat pauses on a card that says what would be read and about how many rows; nothing is read
+  until you choose Allow once, and Not now lets Chronify go on without it.
+- Each read is a fixed query: read only, within the course and people you may see, at most 1,000 rows. What you chose
+  and how many rows were read are logged in What was sent.
+
+## 1.39.2 (2026-12-10): Save an answer
+
+- Beside a report of Chronify: Save as dashboard keeps it on your dashboards, where it is read again from the plugin's
+  data each time it opens (no AI is asked again), and appears in the dashboard's briefing and Email me every Monday; PDF
+  makes the one page briefing of it from today's data; Prepare a message opens the course's prepared reminder (overdue,
+  stuck or at risk learners) when the report is about one course you may message.
+- Add a task can give the task to someone else: site administrators and managers for whoever sees the whole site, the
+  teachers of your courses otherwise.
+
+## 1.39.1 (2026-12-10): Your week with Chronify
+
+- While AI is connected, Chronify writes each site administrator a weekly briefing early on Monday (task Write the weekly
+  AI briefings, 5:30): what changed last week and the one thing to do first, from what that administrator may see, with
+  every figure checked. It is kept as a chat of its own, so the administrator can reply.
+- The notification Your week with Chronify sends it at 7:00 and is on from the start. The site's AI limits apply.
+
+## 1.39.0 (2026-12-10): My plan
+
+- My plan in the menu, with the count of your open tasks: what to do, the course or person, where it came from, the
+  owner, the due date and the status (To do, Doing, Done, Dropped), in the tabs Open, Done and My team. Add a task adds
+  one by hand.
+- Add to my plan on an answer of Chronify (beside its report), on a fix plan (Add the plan to my plan) and in the menu of
+  every open problem. A task is due in a week and is not added twice while open.
+- A task tied to problems closes by itself when none of them is open any more: after the nightly scan, Check again or
+  Fix it for me. It stays on the Open tab for a week with what closed it, and shows on the course timeline.
+- My team: everyone's tasks for site administrators, otherwise the tasks you added and those about your courses.
+- Privacy: tasks (`aitask`) are exported with their owner, who added them and the person they are about, and deleted
+  with their owner or that person; closed tasks are kept for 12 months.
+
+## 1.38.1 (2026-12-10): Explain and fix
+
+- Explain and fix on every open problem (in its menu) and on each line of Do these first; Explain all criticals next to
+  Fix all criticals on the Completion and Security and Compliance dashboards. Each starts a chat with Chronify that
+  shows where it started and opens a fix plan beside the chat: what is wrong, why it matters on your site, up to three
+  figures, and the steps in the order to work in.
+- The plan offers only the plugin's own fixes: Fix it for me (the dashboards' preview, confirm and undo, for the
+  problems Chronify read as fixable and that are still open), Guided fix and Ask an expert. Sentences and figures not
+  backed by the data are left out, as in every answer.
+- Chronify's problem list can be narrowed to one check and gives each problem's course, whether it is required training,
+  its learners and start date, with totals; one problem's details give the site score now and after fixing.
+
+## 1.38.0 (2026-12-10): Ask Chronify
+
+- Ask Chronify in the side menu, and as the first suggestion of the Ask box, for people with Ask Chronify once AI is
+  connected: a chat that answers from your site's data only, within what the person asking may see. Each answer
+  says what it read, shows a report snapshot with its figures and bars, and gives one recommended next step with
+  buttons and the reports it came from.
+- Every figure is checked: a sentence whose numbers are not in the data read is left out, and the answer says so.
+- Open full report shows the whole report beside the chat, with the chat moved to the side.
+- Chats are kept 30 days by default (setting), each person sees only their own, and they are exported and deleted
+  with the person (tables `aiconv` and `aimsg`).
+- When Ask finds nothing, it offers to ask Chronify instead, or tells administrators how to connect AI.
+
+## 1.37.8 (2026-12-10): Connect AI
+
+- Connect AI and What was sent, under Data processing for administrators with the new capability Connect AI and see
+  what was sent. Choose Claude or OpenAI with your own key, or one of Moodle™'s AI providers, test the connection,
+  choose whether people's names are sent (on by default; otherwise Person 1, Person 2), and set questions per person
+  per day, tokens per month for the site and how long question text is kept. AI is off until you turn it on, and
+  nothing is sent before that. Chronify's answers come in 1.38.0.
+- The 27 read-only tools Chronify will answer from, each filtered to what the person asking may see.
+- New capabilities Ask Chronify (on the site or in a course) and Allow AI queries, without archetypes.
+- Privacy: the request log (`ailog`) is exported and deleted with the person; the AI provider is declared as an
+  external location used only when AI is connected.
+
 ## 1.37.7 (2026-12-07): Time tracking off by default
 
 - Time tracking is off until a site administrator turns it on (Time tracking settings). Sites that already turned

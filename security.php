@@ -24,6 +24,7 @@
  */
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 require_login(null, false);
 \local_chronifycompliance\local\page::setup_site(

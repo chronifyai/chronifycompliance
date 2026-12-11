@@ -54,7 +54,9 @@ class recheck_finding extends external_api {
         $finding = finding_store::get($findingid);
         self::validate_context(access::get_finding_context($finding));
         access::require_finding_capability($finding, 'viewcoursereport');
-        return \local_chronifycompliance\fixhelp\recheck::run($finding);
+        $result = \local_chronifycompliance\fixhelp\recheck::run($finding);
+        \local_chronifycompliance\plan\tasks::close_gone(\local_chronifycompliance\plan\tasks::BY_CHECK);
+        return $result;
     }
 
     /**

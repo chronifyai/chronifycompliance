@@ -99,7 +99,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         'local_chronifycompliance_timeday', 'local_chronifycompliance_timesess', 'local_chronifycompliance_timeuc',
         'local_chronifycompliance_timeuser', 'local_chronifycompliance_fwreview', 'local_chronifycompliance_dash',
         'local_chronifycompliance_activehour', 'local_chronifycompliance_seqin',
-        'local_chronifycompliance_contact'];
+        'local_chronifycompliance_contact', 'local_chronifycompliance_ailog', 'local_chronifycompliance_aiconv',
+        'local_chronifycompliance_aimsg', 'local_chronifycompliance_aitask'];
     /** @var array User id columns of site-wide tables (system context). */
     private const SITE_TABLES = [
         'local_chronifycompliance_scan' => ['startedby', 'usermodified'],
@@ -282,6 +283,40 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'counts' => 'privacy:metadata:activehour:counts',
             'usualhour' => 'privacy:metadata:activehour:usualhour',
         ], 'privacy:metadata:activehour');
+        $collection->add_database_table('local_chronifycompliance_ailog', [
+            'userid' => 'privacy:metadata:ailog:userid',
+            'question' => 'privacy:metadata:ailog:question',
+            'toolnames' => 'privacy:metadata:ailog:toolnames',
+            'tokensin' => 'privacy:metadata:ailog:tokens',
+            'names' => 'privacy:metadata:ailog:names',
+            'timecreated' => 'privacy:metadata:ailog:timecreated',
+        ], 'privacy:metadata:ailog');
+        $collection->add_database_table('local_chronifycompliance_aiconv', [
+            'userid' => 'privacy:metadata:aiconv:userid',
+            'title' => 'privacy:metadata:aiconv:title',
+            'timemodified' => 'privacy:metadata:aiconv:timemodified',
+        ], 'privacy:metadata:aiconv');
+        $collection->add_database_table('local_chronifycompliance_aimsg', [
+            'userid' => 'privacy:metadata:aimsg:userid',
+            'text' => 'privacy:metadata:aimsg:text',
+            'blocks' => 'privacy:metadata:aimsg:blocks',
+            'timecreated' => 'privacy:metadata:aimsg:timecreated',
+        ], 'privacy:metadata:aimsg');
+        $collection->add_database_table('local_chronifycompliance_aitask', [
+            'userid' => 'privacy:metadata:aitask:userid',
+            'createdby' => 'privacy:metadata:aitask:createdby',
+            'personid' => 'privacy:metadata:aitask:personid',
+            'title' => 'privacy:metadata:aitask:title',
+            'duedate' => 'privacy:metadata:aitask:duedate',
+            'status' => 'privacy:metadata:aitask:status',
+            'timecreated' => 'privacy:metadata:aitask:timecreated',
+        ], 'privacy:metadata:aitask');
+        // Only when an administrator connects AI: questions and the plugin's data within the asker's scope.
+        $collection->add_external_location_link('aiprovider', [
+            'question' => 'privacy:metadata:aiprovider:question',
+            'data' => 'privacy:metadata:aiprovider:data',
+            'names' => 'privacy:metadata:aiprovider:names',
+        ], 'privacy:metadata:aiprovider');
         $collection->add_database_table('local_chronifycompliance_contact', [
             'userid' => 'privacy:metadata:contact:userid',
             'courseid' => 'privacy:metadata:contact:courseid',
@@ -553,6 +588,11 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         foreach (self::PERSON_TABLES as $table) {
             $system = $system || $DB->record_exists($table, ['userid' => $userid]);
         }
+        $system = $system || $DB->record_exists_select(
+            'local_chronifycompliance_aitask',
+            'createdby = :c OR personid = :p',
+            ['c' => $userid, 'p' => $userid]
+        );
         $system = $system || ($userid > 0 && $DB->record_exists(self::NOTIFY_TABLE, ['userid' => $userid]));
         if ($system) {
             $contextlist->add_system_context();
@@ -605,6 +645,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             foreach (self::PERSON_TABLES as $table) {
                 $userlist->add_from_sql('userid', "SELECT userid FROM {{$table}}", []);
             }
+            $userlist->add_from_sql('createdby', 'SELECT createdby FROM {local_chronifycompliance_aitask} WHERE createdby > 0', []);
+            $userlist->add_from_sql('personid', 'SELECT personid FROM {local_chronifycompliance_aitask} WHERE personid > 0', []);
             $userlist->add_from_sql('userid', 'SELECT userid FROM {' . self::NOTIFY_TABLE . '} WHERE userid > 0', []);
         }
     }
@@ -734,6 +776,31 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 foreach ($days as $t) {
                     $data['activetime'][] = ['day' => (int) $t->day, 'course' => (int) $t->courseid, 'activity' => (int) $t->cmid,
                         'kind' => $t->kind, 'seconds' => (int) $t->seconds];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_aiconv', ['userid' => $userid], 'timecreated') as $c) {
+                    $chat = ['title' => $c->title, 'started' => transform::datetime($c->timecreated), 'messages' => []];
+                    foreach ($DB->get_records('local_chronifycompliance_aimsg', ['convid' => $c->id], 'id') as $m) {
+                        $chat['messages'][] = ['from' => $m->role === 'user' ? 'you' : 'Chronify', 'text' => $m->text,
+                            'time' => transform::datetime($m->timecreated)];
+                    }
+                    $data['chronifychats'][] = $chat;
+                }
+                $tasks = $DB->get_records_select(
+                    'local_chronifycompliance_aitask',
+                    'userid = :u OR createdby = :c OR personid = :p',
+                    ['u' => $userid, 'c' => $userid, 'p' => $userid],
+                    'timecreated'
+                );
+                foreach ($tasks as $t) {
+                    $data['myplan'][] = ['task' => $t->title, 'status' => $t->status,
+                        'yours' => transform::yesno((int) $t->userid === $userid),
+                        'due' => $t->duedate ? transform::datetime($t->duedate) : '',
+                        'added' => transform::datetime($t->timecreated)];
+                }
+                foreach ($DB->get_records('local_chronifycompliance_ailog', ['userid' => $userid], 'timecreated') as $a) {
+                    $data['askchronify'][] = ['question' => $a->question, 'tools' => (string) $a->toolnames,
+                        'tokens' => (int) $a->tokensin + (int) $a->tokensout, 'namessent' => transform::yesno($a->names),
+                        'time' => transform::datetime($a->timecreated)];
                 }
                 foreach ($DB->get_records('local_chronifycompliance_contact', ['userid' => $userid], 'timecreated') as $c) {
                     $data['contacted'][] = ['course' => (int) $c->courseid, 'when' => transform::datetime($c->timecreated)];
@@ -1040,6 +1107,12 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                     [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
                     $DB->delete_records_select($table, "userid {$insql}", $inparams);
                 }
+            }
+            if ($userids !== null) {
+                // Tasks about the person go; tasks they added for others stay, without their name.
+                [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+                $DB->delete_records_select('local_chronifycompliance_aitask', "personid {$insql}", $inparams);
+                $DB->set_field_select('local_chronifycompliance_aitask', 'createdby', 0, "createdby {$insql}", $inparams);
             }
             // Keep what change notifications saw (user id 0), so they do not tell everything again.
             if ($userids === null) {

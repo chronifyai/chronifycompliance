@@ -85,6 +85,9 @@ class section_dashboard {
             'kicker' => get_string('nav:dashboard', $component),
             'headline' => get_string('overview:headline', $component),
             'note' => get_string('overview:note', $component),
+            // Ask Chronify, once AI is connected and the person may ask.
+            'askurl' => \local_chronifycompliance\ai\settings::can_ask()
+                ? (new \moodle_url('/local/chronifycompliance/chat.php'))->out(false) : null,
             'groups' => $export,
         ];
     }

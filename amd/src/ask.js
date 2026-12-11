@@ -44,7 +44,7 @@ const esc = (value) => {
  * One Ask field.
  *
  * @param {HTMLFormElement} form
- * @param {string[]} words Best match, hints, move, answer, close.
+ * @param {string[]} words Best match, hints, move, answer, close, Ask Chronify, Enter.
  */
 const attach = (form, words) => {
     const input = form.querySelector('[data-region="ask-input"]');
@@ -78,6 +78,12 @@ const attach = (form, words) => {
     };
     const render = (data) => {
         let html = '';
+        if (data.ai) {
+            html += '<a class="lcc-ask-ai" role="option" id="lcc-ask-opt-ai" href="' + esc(data.ai.url) + '">'
+                + '<span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span>'
+                + '<span><b>' + esc(words[5]) + '</b> ' + esc(data.ai.text) + '</span>'
+                + '<span class="lcc-ask-aikey">' + esc(words[6]) + '</span></a>';
+        }
         if (data.best) {
             html += '<a class="lcc-ask-best" role="option" id="lcc-ask-opt-0" href="' + esc(data.best.url) + '">'
                 + '<span class="lcc-ask-bestkicker">' + esc(words[0]) + '</span>'
@@ -146,7 +152,7 @@ const attach = (form, words) => {
             close();
         } else if (e.key === 'Enter' && !list.hidden) {
             const choice = all[active >= 0 ? active : 0];
-            if (choice && (active >= 0 || choice.classList.contains('lcc-ask-best'))) {
+            if (choice && (active >= 0 || choice.classList.contains('lcc-ask-best') || choice.classList.contains('lcc-ask-ai'))) {
                 e.preventDefault();
                 window.location.href = choice.href;
             }
@@ -173,6 +179,8 @@ export const init = (selector) => {
         {key: 'ask:hint:move', component: 'local_chronifycompliance'},
         {key: 'ask:hint:answer', component: 'local_chronifycompliance'},
         {key: 'ask:hint:close', component: 'local_chronifycompliance'},
+        {key: 'ask:ai', component: 'local_chronifycompliance'},
+        {key: 'ask:ai:enter', component: 'local_chronifycompliance'},
     ]).then((words) => {
         document.querySelectorAll(selector + ' form, ' + selector + '[role="search"]').forEach((form) => {
             if (!form.dataset.lccAsk) {

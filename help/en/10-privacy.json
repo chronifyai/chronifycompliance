@@ -3,7 +3,7 @@
  "title": "Privacy and your data",
  "blocks": [
   {
-   "p": "Everything runs inside your Moodle™ site. The plugin makes no calls to Chronify, ChronifyAI or anyone else. Ask an expert opens an email in your own mail app; you decide whether to send it."
+   "p": "Everything runs inside your Moodle™ site. The plugin makes no calls to Chronify, ChronifyAI or anyone else. Ask an expert opens an email in your own mail app; you decide whether to send it. The one exception is AI, off on every new site: when a site administrator connects AI on Connect AI, questions to Chronify go to the provider chosen there, with only what Connect AI lists."
   },
   {
    "ul": [
