@@ -365,6 +365,14 @@ class chat_view implements \core\output\named_templatable, \renderable {
             return $pager + $this->plan_panel($m->blocks['plan'], $m->blocks['sources'] ?? [], $names);
         }
         $r = $m->blocks['report'];
+        if (!empty($r['call']['name'])) {
+            // Save as dashboard and PDF read its tool again; a course's report can lead to a prepared message.
+            $pager['saveform'] = ['action' => (new \moodle_url('/local/chronifycompliance/dashboards.php'))->out(false),
+                'msg' => (int) $m->id, 'sesskey' => sesskey()];
+            $pager['pdfurl'] = (new \moodle_url('/local/chronifycompliance/dashboards.php', ['action' => 'aipdf',
+                'msg' => $m->id, 'sesskey' => sesskey()]))->out(false);
+            $pager['messageurl'] = self::message_url($r);
+        }
         $rows = [];
         foreach ($r['rows'] as $row) {
             $rows[] = ['cells' => array_map(
@@ -397,6 +405,30 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 $r['sources'] ?? []
             ),
         ];
+    }
+
+    /**
+     * A prepared message for the course a report is about, when the person may send them there: overdue, stuck or at
+     * risk learners, as the report's figures speak of.
+     *
+     * @param array $r The report.
+     * @return string|null
+     */
+    private static function message_url(array $r): ?string {
+        global $DB;
+        $courseid = (int) ($r['call']['args']['course'] ?? 0);
+        if (!$courseid || !$DB->record_exists('course', ['id' => $courseid])) {
+            return null;
+        }
+        if (!has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($courseid))) {
+            return null;
+        }
+        $words = implode(' ', array_merge((array) ($r['spec']['figures'] ?? []), (array) ($r['spec']['columns'] ?? [])));
+        $kind = str_contains($words, 'overdue') ? \local_chronifycompliance\course\message::OVERDUE
+            : (str_contains($words, 'stuck') ? \local_chronifycompliance\course\message::STUCK
+            : \local_chronifycompliance\course\message::AT_RISK);
+        return (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $courseid, 'tab' => 'learners',
+            'f' => $kind, 'message' => $kind]))->out(false);
     }
 
     /**

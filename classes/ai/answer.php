@@ -387,6 +387,10 @@ class answer {
             'total' => $result->total,
             'sources' => $result->sources,
             'dataof' => $result->dataof,
+            // What to read again to draw it with new data (a saved dashboard), without asking the model.
+            'call' => ['name' => (string) $call['name'], 'args' => (array) ($call['args'] ?? [])],
+            'spec' => ['title' => (string) ($spec['title'] ?? ''), 'figures' => array_column($figures, 'name'),
+                'columns' => $columns, 'chart' => $chart ? $chartcol : '', 'parts' => array_values((array) ($spec['parts'] ?? []))],
         ];
     }
 

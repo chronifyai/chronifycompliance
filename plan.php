@@ -55,6 +55,11 @@ if ($action !== '' && confirm_sesskey()) {
             if ($courseid && $scope->allows_course($courseid)) {
                 $data['courseid'] = $courseid;
             }
+            // Another owner: one of the people the form offers.
+            $owner = optional_param('owner', 0, PARAM_INT);
+            if ($owner && isset(plan_view::owners((int) $USER->id, $scope)[$owner])) {
+                $data['userid'] = $owner;
+            }
             $due = optional_param('due', '', PARAM_RAW);
             if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $due)) {
                 [$y, $m, $d] = array_map('intval', explode('-', $due));

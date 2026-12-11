@@ -447,6 +447,13 @@
    ]
   },
   {
+   "h3": "Save an answer",
+   "id": "saveanswer"
+  },
+  {
+   "p": "Beside a report of Chronify, Save as dashboard keeps it on your dashboards. The dashboard reads the same data again each time it opens, so it stays current without asking AI again, and it can be emailed every Monday like any dashboard. PDF makes a one page briefing of the report from today's data. When the report is about one course you may message, Prepare a message opens that course's prepared reminder to overdue, stuck or at risk learners, ready to edit and send."
+  },
+  {
    "h3": "Explain and fix",
    "id": "explainfix"
   },

@@ -85,7 +85,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
   answers, fix plans and problems (Add to my plan, template `plan_add`) or by hand; `tasks::close_gone()` closes tasks whose
   problems are no longer open, called when a scan finishes, after Check again and after Fix it for me; the weekly AI briefing
   (step X5b, `ai\briefing`): the task `write_ai_briefings` (Monday 5:30) writes, as each site administrator, a chat of kind
-  `briefing:<week>` whenever AI is connected (not optional), and the notification `aibriefing` (on by default) sends it at 7:00
+  `briefing:<week>` whenever AI is connected (not optional), and the notification `aibriefing` (on by default) sends it at 7:00; saved answers
+  (step X5c, `ai\saved`): a report keeps its tool call and drawing (`call`, `spec`), and dashboard items `{t, a, s}` read that
+  tool again as the viewer each time (`dashboards.php?action=saveai` and `aipdf`)
 - `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo

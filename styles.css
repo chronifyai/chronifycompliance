@@ -11872,6 +11872,7 @@ textarea.lcc-nt-box {
 }
 .lcc-chat-panelhead {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     padding: 10px 110px 10px 20px;

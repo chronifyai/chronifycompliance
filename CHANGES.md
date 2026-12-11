@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.39.2 (2026-12-10): Save an answer
+
+- Beside a report of Chronify: Save as dashboard keeps it on your dashboards, where it is read again from the plugin's
+  data each time it opens (no AI is asked again), and appears in the dashboard's briefing and Email me every Monday; PDF
+  makes the one page briefing of it from today's data; Prepare a message opens the course's prepared reminder (overdue,
+  stuck or at risk learners) when the report is about one course you may message.
+- Add a task can give the task to someone else: site administrators and managers for whoever sees the whole site, the
+  teachers of your courses otherwise.
+
 ## 1.39.1 (2026-12-10): Your week with Chronify
 
 - While AI is connected, Chronify writes each site administrator a weekly briefing early on Monday (task Write the weekly
