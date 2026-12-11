@@ -248,4 +248,15 @@ final class chat_test extends \advanced_testcase {
         $allowed = answer::allowed(['c1' => ['name' => 'x', 'result' => $r]], '');
         $this->assertSame(['1,284 learners, 47% completed.', 0], answer::check('1,284 learners, 47% completed.', $allowed));
     }
+
+    public function test_a_reply_cut_off_before_it_started_is_asked_again_with_more_room(): void {
+        $this->site();
+        $cut = new reply();
+        $cut->stop = reply::MAX;
+        $fake = new fake_connection([$cut, fake_connection::text('{"text": "Here it is."}')]);
+        connection::set_double($fake);
+        $out = chat::ask(null, 'How many learners?', context::current());
+        $this->assertSame(chat::OK, $out['status']);
+        $this->assertCount(2, $fake->sent);
+    }
 }

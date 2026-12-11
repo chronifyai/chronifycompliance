@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.41.9 (2026-12-11): Add to my plan, read cards and longer answers
+
+- Add the plan to my plan, Add to my plan, Save as dashboard and Allow once or Not now on a read card work again from the chat:
+  the chat's own script stopped every form that was not a question.
+- Each reply may use up to 8,000 tokens (was 1,500), and a reply that ran out of room before writing anything is asked once
+  more with twice the room. Claude and OpenAI models that think first no longer show The answer was cut off before it
+  started.
+- With OpenAI's Responses API, earlier answers in a chat go back as the model's own output messages.
+
 ## 1.41.8 (2026-12-11): Answers within about a minute and a half
 
 - After 75 seconds of reading, Chronify is asked to answer with what it has read, so a question that leads to many steps

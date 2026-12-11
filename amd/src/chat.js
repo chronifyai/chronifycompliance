@@ -121,8 +121,13 @@ export const init = (selector) => {
     // Every form of the chat (the reply box and the suggested questions) shows the question at once.
     root.querySelectorAll('form').forEach((f) => {
         f.addEventListener('submit', (e) => {
+            const asks = (e.submitter && e.submitter.name === 'q') || f.querySelector('[name="q"]');
+            if (!asks) {
+                // Other forms of the chat (Add to my plan, Save as dashboard) go as they are.
+                return;
+            }
             const question = e.submitter && e.submitter.name === 'q' ? e.submitter.value
-                : (f.querySelector('[name="q"]') || {value: ''}).value;
+                : f.querySelector('[name="q"]').value;
             if (f.dataset.sent || question.trim() === '') {
                 e.preventDefault();
                 return;

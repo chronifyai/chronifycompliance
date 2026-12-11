@@ -323,4 +323,15 @@ final class connection_test extends \advanced_testcase {
         connection::remember_models();
         $this->assertSame([], connection::remembered_models(connection::OPENAI));
     }
+
+    public function test_openai_sends_earlier_answers_as_output_messages(): void {
+        $openai = new providers\openai('gpt-6.2-sol', 'sk-test');
+        $body = $openai->responses_body('S', [['role' => 'user', 'text' => 'What should I fix first?'],
+            ['role' => 'assistant', 'text' => 'Start with completion conditions.', 'calls' => []],
+            ['role' => 'user', 'text' => 'How many learners?']], [], 20);
+        $this->assertSame('message', $body['input'][1]['type']);
+        $this->assertSame('output_text', $body['input'][1]['content'][0]['type']);
+        $this->assertSame('Start with completion conditions.', $body['input'][1]['content'][0]['text']);
+        $this->assertSame('How many learners?', $body['input'][2]['content']);
+    }
 }

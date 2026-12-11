@@ -204,7 +204,9 @@ class openai extends connection {
                 $input[] = ['role' => 'user', 'content' => (string) $m['text']];
             } else if ($m['role'] === 'assistant') {
                 if ((string) ($m['text'] ?? '') !== '') {
-                    $input[] = ['role' => 'assistant', 'content' => (string) $m['text']];
+                    // An earlier answer goes back as the model's own output message, the shape the API documents.
+                    $input[] = ['type' => 'message', 'role' => 'assistant', 'status' => 'completed',
+                        'content' => [['type' => 'output_text', 'text' => (string) $m['text'], 'annotations' => []]]];
                 }
                 foreach ($m['calls'] ?? [] as $call) {
                     $input[] = ['type' => 'function_call', 'call_id' => (string) $call['id'], 'name' => (string) $call['name'],

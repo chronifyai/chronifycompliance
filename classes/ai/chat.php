@@ -35,7 +35,7 @@ class chat {
     /** @var int Seconds of reading before Chronify is asked to answer with what it has. */
     public const BUDGET = 75;
     /** @var int Most tokens of one reply. */
-    public const MAX_TOKENS = 1500;
+    public const MAX_TOKENS = 8000;
     /** @var int Earlier messages of the chat sent with a question. */
     public const HISTORY = 6;
     /** @var int Most characters of one tool result sent to the model. */
@@ -398,6 +398,12 @@ class chat {
                 : get_string('ai:progress:thinking', self::C, $round)));
             $connection->answernow = $last;
             $reply = $connection->send($system, $messages, $tools, self::MAX_TOKENS);
+            if ($reply->stop === reply::MAX && !$reply->calls && trim($reply->text) === '') {
+                // The model used its room thinking before it wrote anything: once more with twice the room.
+                $tokensin += $reply->tokensin;
+                $tokensout += $reply->tokensout;
+                $reply = $connection->send($system, $messages, $tools, self::MAX_TOKENS * 2);
+            }
             $tokensin += $reply->tokensin;
             $tokensout += $reply->tokensout;
             if ($reply->stop === reply::ERROR) {
