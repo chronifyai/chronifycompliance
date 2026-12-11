@@ -114,7 +114,7 @@
                             {{/small}}
                         </div>
                         {{#first}}<p>{{{first}}}</p>{{/first}}
-                        {{#fix}}<div class="lcc-chat-actions"><button type="button" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button></div>{{/fix}}
+                        <div class="lcc-chat-actions">{{#fix}}<button type="button" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button>{{/fix}}{{#addplan}}{{> local_chronifycompliance/plan_add }}{{/addplan}}</div>
                         {{/plan}}
                         {{#next}}
                         {{#paragraphs}}<p>{{{html}}}</p>{{/paragraphs}}
@@ -176,6 +176,7 @@
                 {{#nexturl}}<a href="{{nexturl}}" title="{{#str}}ai:chat:nextreport, local_chronifycompliance{{/str}}">&#8250;</a>{{/nexturl}}{{^nexturl}}<span aria-hidden="true">&#8250;</span>{{/nexturl}}
             </span>
             <span class="lcc-chat-panelspace"></span>
+            {{#add}}{{> local_chronifycompliance/plan_add }}{{/add}}
             <a class="lcc-chat-close" href="{{closeurl}}" title="{{#str}}ai:chat:close, local_chronifycompliance{{/str}}"><span aria-hidden="true">&#215;</span><span class="sr-only visually-hidden">{{#str}}ai:chat:close, local_chronifycompliance{{/str}}</span></a>
         </div>
         <div class="lcc-chat-panelbody">

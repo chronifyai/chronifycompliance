@@ -81,6 +81,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
   are not in the data read, and builds report snapshots from the tool's own rows; Explain and fix (step X4) starts a chat
   from a problem or a section's criticals (`chat::explain()`, `chat.php?explain=` or `?section=`) and `answer::plan()`
   checks the fix plan and limits Fix it for me to problems the tools read as fixable (AIChatFix board)
+- `classes/plan/` My plan (step X5, `plan.php`, `output\plan_view`, AIPlan board): `tasks` in the table `aitask`, added from
+  answers, fix plans and problems (Add to my plan, template `plan_add`) or by hand; `tasks::close_gone()` closes tasks whose
+  problems are no longer open, called when a scan finishes, after Check again and after Fix it for me
 - `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo

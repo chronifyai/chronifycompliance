@@ -480,6 +480,9 @@ a.lcd-tile:focus {
     font-weight: 600;
     color: var(--lcc-crit);
 }
+.lcc-side-count.is-plain {
+    color: var(--lcc-ink);
+}
 .lcc-side-foot {
     margin-top: auto;
     padding: 18px 22px 0;
@@ -12168,4 +12171,216 @@ textarea.lcc-nt-box {
 }
 .lcc-chat-plancard .lcc-chat-snapfoot {
     text-transform: uppercase;
+}
+/* My plan (step X5), from the AIPlan board. */
+.lcc-pl-head {
+    position: relative;
+    background-color: var(--lcc-surface);
+    background-image: radial-gradient(rgba(13, 17, 23, .09) 1px, transparent 1px);
+    background-size: 14px 14px;
+    border-bottom: 1px solid var(--lcc-line);
+    padding: 30px 36px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 32px;
+}
+.lcc-pl-headtext {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+.lcc-pl-kicker {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    color: var(--lcc-faint);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-app .lcc-pl-head h1 {
+    margin: 6px 0 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+}
+.lcc-app .lcc-pl-head p {
+    margin: 10px 0 0;
+    color: #3a3f47;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 720px;
+}
+.lcc-pl-add {
+    align-self: flex-end;
+    position: relative;
+}
+.lcc-pl-add > summary {
+    list-style: none;
+}
+.lcc-pl-add > summary::-webkit-details-marker {
+    display: none;
+}
+.lcc-app .lcc-pl-btn {
+    display: inline-flex;
+    align-items: center;
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    border: 1px solid var(--lcc-ink);
+    font-weight: 600;
+    padding: 0 16px;
+    min-height: 44px;
+    font-size: 14px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.lcc-app .lcc-pl-btn.is-primary {
+    background: var(--lcc-ink);
+    color: #fff;
+}
+.lcc-pl-addform {
+    position: absolute;
+    right: 0;
+    top: 52px;
+    z-index: 5;
+    width: 340px;
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-ink);
+    box-shadow: 0 8px 24px rgba(13, 17, 23, .12);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-pl-addform label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+.lcc-pl-addform input,
+.lcc-pl-addform select {
+    min-height: 38px;
+    border: 1px solid var(--lcc-line);
+    padding: 0 8px;
+    font-weight: 400;
+}
+.lcc-pl-body {
+    padding: 22px 36px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.lcc-pl-tabs {
+    display: inline-flex;
+    border: 1px solid var(--lcc-ink);
+    font-size: 14px;
+    align-self: flex-start;
+}
+.lcc-app .lcc-pl-tabs a {
+    padding: 10px 16px;
+    color: var(--lcc-ink);
+    text-decoration: none;
+}
+.lcc-app .lcc-pl-tabs a + a {
+    border-left: 1px solid var(--lcc-ink);
+}
+.lcc-app .lcc-pl-tabs a.is-active {
+    background: var(--lcc-ink);
+    color: #fff;
+    font-weight: 600;
+}
+.lcc-pl-tablewrap {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    overflow-x: auto;
+}
+.lcc-app .lcc-pl-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.lcc-app .lcc-pl-table th {
+    border-bottom: 2px solid var(--lcc-ink);
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: #4a4f57;
+    padding: 9px 12px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+.lcc-app .lcc-pl-table td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-app .lcc-pl-table th:first-child,
+.lcc-app .lcc-pl-table td:first-child {
+    padding-left: 16px;
+}
+.lcc-app .lcc-pl-title {
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-app a.lcc-pl-title {
+    text-decoration: underline;
+}
+.lcc-app .lcc-pl-table td.is-late {
+    color: var(--lcc-crit);
+    font-weight: 600;
+}
+.lcc-app .lcc-pl-status {
+    display: inline-block;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lcc-ink);
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-ink);
+    padding: 3px 7px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    line-height: normal;
+    border-radius: 0;
+}
+.lcc-app .lcc-pl-status[data-status="doing"] {
+    color: var(--lcc-warn);
+    background: #fbf2dc;
+    border-color: var(--lcc-warn);
+}
+.lcc-app .lcc-pl-status[data-status="done"] {
+    color: var(--lcc-green);
+    background: #eef7d2;
+    border-color: var(--lcc-green);
+}
+.lcc-app .lcc-pl-status[data-status="dropped"] {
+    color: var(--lcc-faint);
+    border-color: var(--lcc-line);
+}
+.lcc-pl-statusmenu .dropdown-menu form {
+    margin: 0;
+}
+.lcc-pl-closed {
+    font-size: 12px;
+    color: var(--lcc-faint);
+    margin-top: 4px;
+}
+.lcc-pl-empty {
+    color: var(--lcc-faint);
+}
+.lcc-plan-addform {
+    display: inline-flex;
+    margin: 0;
+}
+.dropdown-menu .lcc-plan-addform {
+    display: block;
+}
+.dropdown-menu .lcc-plan-addform .dropdown-item {
+    width: 100%;
+    text-align: left;
 }

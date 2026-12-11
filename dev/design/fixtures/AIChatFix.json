@@ -114,6 +114,15 @@
      "courses": "1",
      "findings": "1",
      "findingid": 1
+    },
+    "addplan": {
+     "action": "#",
+     "sesskey": "x",
+     "from": "message",
+     "id": 1,
+     "label": "Add the plan to my plan",
+     "classes": "lcc-tp-btn lcc-chat-sbtn",
+     "back": "/"
     }
    },
    "checked": false,
@@ -204,7 +213,16 @@
     "label": "REQUIRED TRAINING",
     "url": "#"
    }
-  ]
+  ],
+  "add": {
+   "action": "#",
+   "sesskey": "x",
+   "from": "message",
+   "id": 1,
+   "label": "Add to my plan",
+   "classes": "lcc-tp-btn lcc-chat-sbtn",
+   "back": "/"
+  }
  },
  "sidemenu": false
 }

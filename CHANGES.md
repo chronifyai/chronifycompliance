@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.39.0 (2026-12-10): My plan
+
+- My plan in the menu, with the count of your open tasks: what to do, the course or person, where it came from, the
+  owner, the due date and the status (To do, Doing, Done, Dropped), in the tabs Open, Done and My team. Add a task adds
+  one by hand.
+- Add to my plan on an answer of Chronify (beside its report), on a fix plan (Add the plan to my plan) and in the menu of
+  every open problem. A task is due in a week and is not added twice while open.
+- A task tied to problems closes by itself when none of them is open any more: after the nightly scan, Check again or
+  Fix it for me. It stays on the Open tab for a week with what closed it, and shows on the course timeline.
+- My team: everyone's tasks for site administrators, otherwise the tasks you added and those about your courses.
+- Privacy: tasks (`aitask`) are exported with their owner, who added them and the person they are about, and deleted
+  with their owner or that person; closed tasks are kept for 12 months.
+
 ## 1.38.1 (2026-12-10): Explain and fix
 
 - Explain and fix on every open problem (in its menu) and on each line of Do these first; Explain all criticals next to

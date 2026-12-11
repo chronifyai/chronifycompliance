@@ -1599,6 +1599,12 @@ class course_view implements \core\output\named_templatable, \renderable {
                     $link = ['text' => get_string('coursereport:tl:seecontent', self::C),
                         'url' => self::url($id, self::TAB_CONTENT)->out(false)];
                     break;
+                case 'task':
+                    $text = get_string('coursereport:tl:task', self::C, format_string($e['extra']['title']));
+                    $sub = get_string('plan:closedhow:' . $e['extra']['closedhow'], self::C);
+                    $link = ['text' => get_string('nav:plan', self::C),
+                        'url' => (new \moodle_url('/local/chronifycompliance/plan.php'))->out(false)];
+                    break;
                 case 'nudge':
                     $seq = \local_chronifycompliance\notify\sequences\membership::get($e['extra']['key']);
                     $text = get_string('coursereport:tl:nudge', self::C, (object) ['name' => $seq ? $seq->get_name() : '',
