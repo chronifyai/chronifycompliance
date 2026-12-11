@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.7 (2026-12-11): Choose a model from a list
+
+- Connect AI lists the models your key can use (OpenAI: chat models, the recommended one first; Claude: the models Anthropic
+  lists), asked again each time you save or test. Without a list the Model box stays as before.
+
 ## 1.41.6 (2026-12-11): See what Chronify is doing
 
 - While Chronify answers, the chat says what it is doing (working out what to read, reading each part of the data, thinking

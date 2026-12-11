@@ -255,6 +255,22 @@ class openai extends connection {
     }
 
     /**
+     * Chat models the key can use: the recommended one first, then the other general GPT and o models, newest first.
+     *
+     * @return string[]
+     */
+    public function chat_models(): array {
+        $ids = $this->models();
+        $chat = array_values(array_filter($ids, fn($id) => preg_match('/^(gpt-\d|o\d|chatgpt-)/', $id)
+            && !preg_match('/audio|realtime|image|tts|transcribe|search|embed|instruct|moderation|cyber|codex/', $id)));
+        $first = self::pick($ids);
+        if ($first !== null) {
+            $chat = array_merge([$first], array_values(array_diff($chat, [$first])));
+        }
+        return array_slice($chat, 0, 40);
+    }
+
+    /**
      * The model to use when none was chosen: the newest general GPT model the key can use, leaving out small, audio,
      * image, search and other special models when there is a general one.
      *

@@ -11242,7 +11242,8 @@ textarea.lcc-nt-box {
     color: var(--lcc-ink-2);
     margin: 0;
 }
-.lcc-app .lcc-ai-field input {
+.lcc-app .lcc-ai-field input,
+.lcc-app .lcc-ai-field select {
     height: 44px;
     border: 1px solid var(--lcc-rule);
     padding: 0 12px;
@@ -11251,6 +11252,9 @@ textarea.lcc-nt-box {
     color: var(--lcc-ink);
     background: var(--lcc-surface);
     border-radius: 0;
+}
+.lcc-app .lcc-ai-field [hidden] {
+    display: none;
 }
 .lcc-ai-help {
     font-size: 12px;

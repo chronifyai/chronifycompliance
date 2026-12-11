@@ -133,6 +133,8 @@ class ai_view implements \core\output\named_templatable, \renderable {
             'connections' => $connections,
             'keyset' => (string) settings::get('aiapikey') !== '',
             'model' => (string) settings::get('aimodel'),
+            'models' => $this->model_options($provider),
+            'modelprovider' => $provider,
             'modelplaceholder' => $provider === connection::ANTHROPIC
                 ? \local_chronifycompliance\ai\providers\anthropic::DEFAULT_MODEL : '',
             'test' => $this->test,
@@ -153,6 +155,29 @@ class ai_view implements \core\output\named_templatable, \renderable {
             'flags' => $flags,
             'enabled' => $enabled,
         ];
+    }
+
+    /**
+     * The models the key can use, for the Model list: the recommended one first and marked, the chosen one selected.
+     *
+     * @param string $provider
+     * @return array Empty when no list was kept for this connection.
+     */
+    private function model_options(string $provider): array {
+        $ids = connection::remembered_models($provider);
+        if (!$ids) {
+            return [];
+        }
+        $chosen = (string) settings::get('aimodel');
+        if ($chosen !== '' && !in_array($chosen, $ids, true)) {
+            $ids[] = $chosen;
+        }
+        $options = [];
+        foreach ($ids as $i => $id) {
+            $options[] = ['value' => $id, 'selected' => $id === $chosen || ($chosen === '' && $i === 0),
+                'label' => $i === 0 ? get_string('ai:model:recommended', self::C, $id) : $id];
+        }
+        return $options;
     }
 
     /**

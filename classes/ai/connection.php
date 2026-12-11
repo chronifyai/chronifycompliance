@@ -199,6 +199,55 @@ abstract class connection {
     }
 
     /**
+     * Models that can answer in the chat, the recommended one first, for the Model list on Connect AI.
+     *
+     * @return string[]
+     */
+    public function chat_models(): array {
+        return array_slice($this->models(), 0, 40);
+    }
+
+    /**
+     * Ask the provider again which models the key can use and keep the list for Connect AI. Nothing kept when the key
+     * cannot list them.
+     *
+     * @param int|null $now
+     */
+    public static function remember_models(?int $now = null): void {
+        $provider = (string) settings::get('aiprovider');
+        $key = (string) settings::get('aiapikey');
+        // The list needs only the key: a model is not chosen yet when OpenAI is first connected.
+        $connection = self::$double ?: ($key !== '' && $provider !== self::MOODLE
+            ? self::make($provider, (string) settings::get('aimodel') ?: 'any', $key) : null);
+        if (!$connection || $connection->id() === self::MOODLE) {
+            unset_config('aimodellist', 'local_chronifycompliance');
+            return;
+        }
+        try {
+            $models = $connection->chat_models();
+        } catch (\Throwable $e) {
+            $models = [];
+        }
+        if (!$models) {
+            unset_config('aimodellist', 'local_chronifycompliance');
+            return;
+        }
+        set_config('aimodellist', json_encode(['provider' => $connection->id(), 'models' => $models,
+            'time' => $now ?? time()]), 'local_chronifycompliance');
+    }
+
+    /**
+     * The kept model list for a connection.
+     *
+     * @param string $provider
+     * @return string[] Empty when none was kept for it.
+     */
+    public static function remembered_models(string $provider): array {
+        $list = json_decode((string) get_config('local_chronifycompliance', 'aimodellist'), true);
+        return is_array($list) && ($list['provider'] ?? '') === $provider ? array_values((array) $list['models']) : [];
+    }
+
+    /**
      * A short request to see that the connection works.
      *
      * @return reply

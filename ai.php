@@ -66,6 +66,8 @@ if ($action !== '' && $tab === ai_view::CONNECT) {
         $values['aimodel'] = $key !== '' ? (string) \local_chronifycompliance\ai\providers\openai::default_model($key) : '';
     }
     settings::set($values);
+    // The Model list shows what this key can use.
+    connection::remember_models();
     if ($action === 'test') {
         $connection = connection::for_site();
         if (!$connection) {

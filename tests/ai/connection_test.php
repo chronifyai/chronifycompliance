@@ -299,4 +299,28 @@ final class connection_test extends \advanced_testcase {
         $this->assertNull(chat::progress(6, 'abc123'));
         chat::$progress = '';
     }
+
+    public function test_openai_lists_chat_models_with_the_recommended_one_first(): void {
+        $this->resetAfterTest();
+        $openai = new providers\openai('', 'sk-test');
+        \curl::mock_response(json_encode(['data' => [
+            ['id' => 'gpt-6.2-mini', 'created' => 30], ['id' => 'gpt-6.2-sol', 'created' => 20],
+            ['id' => 'gpt-realtime-2', 'created' => 40], ['id' => 'text-embedding-4', 'created' => 50],
+            ['id' => 'o5', 'created' => 10], ['id' => 'dall-e-4', 'created' => 60],
+        ]]));
+        $this->assertSame(['gpt-6.2-sol', 'gpt-6.2-mini', 'o5'], $openai->chat_models());
+    }
+
+    public function test_the_model_list_is_kept_for_its_connection(): void {
+        $this->resetAfterTest();
+        settings::set(['aiprovider' => connection::OPENAI, 'aiapikey' => 'sk-test', 'aimodel' => '']);
+        \curl::mock_response(json_encode(['data' => [['id' => 'gpt-6.2-sol', 'created' => 2], ['id' => 'o5', 'created' => 1]]]));
+        connection::remember_models();
+        $this->assertSame(['gpt-6.2-sol', 'o5'], connection::remembered_models(connection::OPENAI));
+        $this->assertSame([], connection::remembered_models(connection::ANTHROPIC));
+        // A key that cannot list models keeps nothing.
+        \curl::mock_response(json_encode(['error' => ['message' => 'Bad key']]));
+        connection::remember_models();
+        $this->assertSame([], connection::remembered_models(connection::OPENAI));
+    }
 }

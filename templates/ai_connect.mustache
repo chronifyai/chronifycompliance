@@ -61,9 +61,18 @@
                     <input type="password" name="aiapikey" autocomplete="off" value="" placeholder="{{#keyset}}••••••••••••••••{{/keyset}}">
                     <span class="lcc-ai-help">{{#keyset}}{{#str}}ai:apikey:set, local_chronifycompliance{{/str}}{{/keyset}}{{^keyset}}{{#str}}ai:apikey:help, local_chronifycompliance{{/str}}{{/keyset}}</span>
                 </label>
-                <label class="lcc-ai-field">{{#str}}ai:model, local_chronifycompliance{{/str}}
+                <label class="lcc-ai-field" data-region="ai-model">{{#str}}ai:model, local_chronifycompliance{{/str}}
+                    {{#models.0}}
+                    <select name="aimodel" data-provider="{{modelprovider}}">
+                        {{#models}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/models}}
+                    </select>
+                    <input type="text" name="aimodel" value="{{model}}" placeholder="{{modelplaceholder}}" hidden disabled>
+                    <span class="lcc-ai-help">{{#str}}ai:model:list, local_chronifycompliance{{/str}}</span>
+                    {{/models.0}}
+                    {{^models.0}}
                     <input type="text" name="aimodel" value="{{model}}" placeholder="{{modelplaceholder}}">
                     <span class="lcc-ai-help">{{#str}}ai:model:help, local_chronifycompliance{{/str}}</span>
+                    {{/models.0}}
                 </label>
             </div>
             <div class="lcc-ai-testrow">
@@ -117,3 +126,24 @@
         </div>
     </form>
 </div>
+{{#js}}
+(function() {
+    // The list belongs to the saved connection: choosing another one shows the box until it is saved.
+    var field = document.querySelector('[data-region="ai-model"]');
+    var select = field ? field.querySelector('select') : null;
+    if (!select) {
+        return;
+    }
+    var input = field.querySelector('input');
+    document.querySelectorAll('input[name="aiprovider"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            var same = radio.value === select.dataset.provider;
+            select.hidden = select.disabled = !same;
+            input.hidden = input.disabled = same;
+            if (!same) {
+                input.value = '';
+            }
+        });
+    });
+})();
+{{/js}}
