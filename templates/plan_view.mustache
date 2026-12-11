@@ -29,7 +29,7 @@
             "statuses": [{"value": "doing", "label": "Doing"}], "canedit": true, "back": "/", "sesskey": "x",
             "action": "#"}],
         "hasrows": true, "empty": "Nothing here yet.",
-        "add": {"action": "#", "sesskey": "x", "courses": [{"id": 2, "name": "Fire safety"}], "due": "2026-12-17"}
+        "add": {"action": "#", "sesskey": "x", "courses": [{"id": 2, "name": "Fire safety"}], "owners": [{"id": 3, "name": "Maria Lopez"}], "due": "2026-12-17"}
     }
 }}
 <div class="local-chronifycompliance-reports lcc-designed lcc-pl">
@@ -51,6 +51,11 @@
                     <select name="courseid"><option value="0">{{#str}}plan:add:nocourse, local_chronifycompliance{{/str}}</option>{{#courses}}<option value="{{id}}">{{name}}</option>{{/courses}}</select>
                 </label>
                 {{/courses.0}}
+                {{#owners.0}}
+                <label>{{#str}}plan:add:owner, local_chronifycompliance{{/str}}
+                    <select name="owner"><option value="0">{{#str}}plan:you, local_chronifycompliance{{/str}}</option>{{#owners}}<option value="{{id}}">{{name}}</option>{{/owners}}</select>
+                </label>
+                {{/owners.0}}
                 <label>{{#str}}plan:add:due, local_chronifycompliance{{/str}}<input type="date" name="due" value="{{due}}"></label>
                 <button type="submit" class="lcc-pl-btn is-primary">{{#str}}plan:add:save, local_chronifycompliance{{/str}}</button>
             </form>

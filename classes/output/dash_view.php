@@ -177,10 +177,16 @@ class dash_view implements \renderable, \templatable {
         $base = new moodle_url(dash_gallery::URL, $this->id ? ['id' => $this->id] : ['ready' => $this->ready]);
         $panels = [];
         foreach ($this->items as $index => $item) {
-            if (!pool::allowed($item['q'])) {
+            if (isset($item['t'])) {
+                $answer = \local_chronifycompliance\ai\saved::answer($item);
+                if (!$answer) {
+                    continue;
+                }
+            } else if (!pool::allowed($item['q'])) {
                 continue;
+            } else {
+                $answer = answerer::answer($item['q'], $item['d']);
             }
-            $answer = answerer::answer($item['q'], $item['d']);
             $rows = [];
             foreach (array_slice($answer['items'], 0, self::ROWS) as $row) {
                 $rows[] = ['text' => $row['text'], 'url' => $row['url'], 'meta' => $row['meta']];
@@ -195,7 +201,7 @@ class dash_view implements \renderable, \templatable {
                 'more' => count($answer['items']) > self::ROWS ? get_string('dash:more', self::C, (object) ['shown' => self::ROWS,
                     'total' => count($answer['items'])]) : '',
                 'link' => $link,
-                'askurl' => (new moodle_url('/local/chronifycompliance/ask.php', ['id' => $item['q']]
+                'askurl' => $answer['askurl'] ?? (new moodle_url('/local/chronifycompliance/ask.php', ['id' => $item['q']]
                     + ask_view::detail_params($item['d'])))->out(false),
                 'removeurl' => $this->editing ? (new moodle_url($base, ['action' => 'remove', 'item' => $index,
                     'sesskey' => sesskey(), 'edit' => 1]))->out(false) : null,

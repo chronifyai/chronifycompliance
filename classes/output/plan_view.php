@@ -33,6 +33,8 @@ class plan_view implements \core\output\named_templatable, \renderable {
     public const TABS = ['open', 'done', 'team'];
     /** @var int Most courses offered when adding a task by hand. */
     public const MAX_COURSES = 300;
+    /** @var int Most people offered as owner. */
+    public const MAX_OWNERS = 200;
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
 
@@ -117,7 +119,8 @@ class plan_view implements \core\output\named_templatable, \renderable {
             'hasrows' => (bool) $rows,
             'empty' => get_string('plan:empty:' . $this->tab, self::C),
             'add' => ['action' => self::url($this->tab)->out(false), 'sesskey' => sesskey(),
-                'courses' => $this->courses(), 'due' => date('Y-m-d', $this->now + tasks::DUE_DAYS * DAYSECS)],
+                'courses' => $this->courses(), 'owners' => array_values(self::owners($this->userid, $this->scope)),
+                'due' => date('Y-m-d', $this->now + tasks::DUE_DAYS * DAYSECS)],
         ];
     }
 
@@ -222,6 +225,54 @@ class plan_view implements \core\output\named_templatable, \renderable {
             return (new \moodle_url('/local/chronifycompliance/course.php', $params))->out(false);
         }
         return null;
+    }
+
+    /**
+     * People a task can be given to besides oneself: for someone who sees the whole site, site administrators and
+     * managers; otherwise the teachers of their courses. At most MAX_OWNERS, by name.
+     *
+     * @param int $userid
+     * @param scope $scope
+     * @return array User id => id, name
+     */
+    public static function owners(int $userid, scope $scope): array {
+        global $DB;
+        if ($scope->site) {
+            $ids = array_map('intval', array_keys(get_admins()));
+            $sql = "SELECT DISTINCT ra.userid FROM {role_assignments} ra JOIN {role} r ON r.id = ra.roleid
+                     WHERE r.archetype = :manager";
+            $ids = array_merge($ids, array_map('intval', $DB->get_fieldset_sql($sql, ['manager' => 'manager'])));
+        } else {
+            $courses = array_slice(array_values($scope->course_ids() ?? []), 0, self::MAX_COURSES);
+            $ids = [];
+            if ($courses) {
+                [$insql, $params] = $DB->get_in_or_equal($courses, SQL_PARAMS_NAMED);
+                $sql = "SELECT DISTINCT ra.userid FROM {role_assignments} ra
+                          JOIN {role} r ON r.id = ra.roleid
+                          JOIN {context} ctx ON ctx.id = ra.contextid AND ctx.contextlevel = :level
+                         WHERE r.archetype IN ('editingteacher', 'teacher') AND ctx.instanceid {$insql}";
+                $ids = array_map('intval', $DB->get_fieldset_sql($sql, $params + ['level' => CONTEXT_COURSE]));
+            }
+        }
+        $ids = array_values(array_diff(array_unique($ids), [$userid]));
+        if (!$ids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $users = $DB->get_records_select(
+            'user',
+            "id {$insql} AND deleted = 0 AND suspended = 0",
+            $params,
+            'lastname, firstname',
+            '*',
+            0,
+            self::MAX_OWNERS
+        );
+        $out = [];
+        foreach ($users as $u) {
+            $out[(int) $u->id] = ['id' => (int) $u->id, 'name' => fullname($u)];
+        }
+        return $out;
     }
 
     /**

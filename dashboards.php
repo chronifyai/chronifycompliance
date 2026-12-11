@@ -76,6 +76,32 @@ if ($action === 'save') {
         \core\output\notification::NOTIFY_SUCCESS
     );
 }
+// Save an answer of Chronify: its report, read again with new data each time the dashboard opens.
+if ($action === 'saveai') {
+    require_sesskey();
+    $item = \local_chronifycompliance\ai\saved::item_from_message(required_param('msg', PARAM_INT), $userid);
+    if (!$item) {
+        throw new moodle_exception('plan:notfound', $component);
+    }
+    $newid = store::create($userid, $item['s']['title'], [$item]);
+    redirect(
+        new moodle_url(dash_gallery::URL, ['id' => $newid]),
+        get_string('dash:savedmessage', $component),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+// An answer of Chronify as a one page PDF, from today's data.
+if ($action === 'aipdf') {
+    require_sesskey();
+    $item = \local_chronifycompliance\ai\saved::item_from_message(required_param('msg', PARAM_INT), $userid);
+    if (!$item) {
+        throw new moodle_exception('plan:notfound', $component);
+    }
+    $briefing = new \local_chronifycompliance\dash\briefing($item['s']['title'], [$item], []);
+    \core\session\manager::write_close();
+    send_file($briefing->pdf(), clean_filename($item['s']['title'] . '.pdf'), 0, 0, true, true, 'application/pdf');
+}
 // Copy a ready made dashboard to make it the person's own.
 if ($action === 'copy') {
     require_sesskey();
