@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.11 (2026-12-11): Claude's Model list starts with the default
+
+- With a Claude key, the Model list put the newest model first and chose it (Claude Fable 5.2, the most expensive). It now
+  puts the plugin's default first, Claude Sonnet 5.5, marked recommended. A model you chose stays chosen.
+
 ## 1.41.10 (2026-12-11): One deadline per answer
 
 - An answer has two and a half minutes in all. Every request to the AI gets only the time left, and when it runs out the

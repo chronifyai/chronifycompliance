@@ -334,4 +334,14 @@ final class connection_test extends \advanced_testcase {
         $this->assertSame('Start with completion conditions.', $body['input'][1]['content'][0]['text']);
         $this->assertSame('How many learners?', $body['input'][2]['content']);
     }
+
+    public function test_claude_lists_the_default_model_first_not_the_newest(): void {
+        $claude = new providers\anthropic('', 'sk-test');
+        \curl::mock_response(json_encode(['data' => [['id' => 'claude-fable-5-2'], ['id' => 'claude-opus-5-5'],
+            ['id' => 'claude-sonnet-5-5'], ['id' => 'claude-haiku-5-5']]]));
+        $this->assertSame(
+            ['claude-sonnet-5-5', 'claude-fable-5-2', 'claude-opus-5-5', 'claude-haiku-5-5'],
+            $claude->chat_models()
+        );
+    }
 }

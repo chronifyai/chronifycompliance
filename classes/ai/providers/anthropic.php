@@ -150,6 +150,20 @@ class anthropic extends connection {
     }
 
     /**
+     * Models for the Model list: the plugin's default first (it is the one recommended), then the others as listed.
+     * The newest model is often the most expensive one, so it is never put first.
+     *
+     * @return string[]
+     */
+    public function chat_models(): array {
+        $ids = array_values(array_filter($this->models(), fn($id) => str_starts_with($id, 'claude-')));
+        if (in_array(self::DEFAULT_MODEL, $ids, true)) {
+            $ids = array_merge([self::DEFAULT_MODEL], array_values(array_diff($ids, [self::DEFAULT_MODEL])));
+        }
+        return array_slice($ids, 0, 40);
+    }
+
+    /**
      * Models the key can use.
      *
      * @return string[]
