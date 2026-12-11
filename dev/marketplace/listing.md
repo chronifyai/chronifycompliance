@@ -69,6 +69,13 @@ upgrade or is cron running, from the plugin's own data, with no AI and nothing s
 easier to pick than to type, and any answer can be kept on a dashboard of your own, sent to you every Monday or turned
 into a one page briefing for a meeting.
 
+**Ask Chronify, when you want AI.** Connect your own Claude or OpenAI key, or one of Moodle™'s AI providers, and
+Chronify answers in a chat from the plugin's own data, within what each person may see: short answers with a report
+that opens beside the chat, every figure checked against the data. Explain and fix turns a problem into a plan for your
+site, My plan keeps the tasks and closes them when the problem is gone, and every Monday Chronify briefs each
+administrator on what changed and what to do first. When the plugin's data is not enough, Chronify asks before it reads
+Moodle™'s own records, once per question. AI is off until you connect it, and What was sent lists every request.
+
 **Early warnings that explain themselves.** Ready made dashboards for leaders, program managers, advisors and teachers
 show who has not started, who is falling behind and which courses lose learners in the first week, from the start of
 each term. Each says what changed since last week, why (the course that stands out against the others) and what to do
@@ -78,9 +85,10 @@ next, with a list for advisors.
 people they advise, in every report, answer and dashboard. Teachers also get This course this week on their course
 page and Dashboard, through a small companion block or a panel you turn on.
 
-**Notifications to the right person.** 35 notifications to administrators, teachers, learners, managers and a
+**Notifications to the right person.** 36 notifications to administrators, teachers, learners, managers and a
 compliance contact, through Moodle™ notifications so each person chooses web, email or the app. Everything is off
-until you turn it on, except the two critical alerts to administrators. Each person is told once per problem, within
+until you turn it on, except the two critical alerts to administrators and, once AI is connected, Your week with
+Chronify. Each person is told once per problem, within
 a limit, never on weekends except critical alerts. A preview as a real person, Send me a test, a sent log, coverage
 and Did it help? show what happens.
 
@@ -90,7 +98,8 @@ night window you choose, in small batches that can be paused at any time.
 **Fixes you can trust.** Every fix is previewed, logged and can be undone. Nothing security related is applied
 automatically.
 
-Nothing is sent outside your site. Every screen meets WCAG 2.1 AA and works on a phone.
+Nothing is sent outside your site unless you connect AI, and then only what Connect AI lists, to the provider you
+chose. Every screen meets WCAG 2.1 AA and works on a phone.
 
 You are welcome to try it on a staging copy first: setup runs a quick first pass on 20 sample courses and the
 site checks, so you see your score within a few minutes.
@@ -102,7 +111,7 @@ Moodle™ 4.5, 5.0, 5.1, 5.2 and 5.3. PHP 8.1 or later. PostgreSQL, MySQL and Ma
 ## Category and tags
 
 - Category: Local plugins (local)
-- Tags: compliance, completion, SCORM, security, GDPR, FERPA, NIST, reports, notifications, health check, site administration
+- Tags: compliance, completion, SCORM, security, GDPR, FERPA, NIST, reports, notifications, health check, site administration, AI
 
 ## Links
 

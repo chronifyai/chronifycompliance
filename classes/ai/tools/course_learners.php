@@ -84,22 +84,20 @@ class course_learners extends tool {
         $course = $context->course($args['course']);
         $data = new learners($course, $context->now);
         $counts = $data->counts();
-        $rows = [];
-        foreach ($data->with_status($args['status'] ?? '') as $row) {
+        $r = (new result())->page($data->with_status($args['status'] ?? ''), $args, function ($row) use ($context) {
             $parts = (array) json_decode($row->parts, true);
             $reasons = [];
             foreach ($row->reasons as $part) {
                 $reasons[] = risk_explain::reason($part, (array) ($parts[$part]['facts'] ?? []), $context->now);
             }
-            $rows[] = ['person_id' => $row->userid, 'person' => $context->name((object) ['id' => $row->userid]),
+            return ['person_id' => $row->userid, 'person' => $context->name((object) ['id' => $row->userid]),
                 'status' => $row->status,
                 'progress_percent' => $row->progress, 'last_access' => self::day($row->lastaccess),
                     'risk_band' => $row->band ?: null,
                 'reasons' => $reasons, 'finish_by' => $row->finishby > 0 ? self::day($row->finishby) : null,
                 'due' => self::day($row->due), 'stopped_at' => $row->stopped ?: null,
                 'next_step_minutes' => $row->nextmins ?: null];
-        }
-        $r = (new result())->page($rows, $args);
+        });
         $words = ['atrisk' => 'at_risk', 'notstarted' => 'not_started', 'inprogress' => 'in_progress'];
         foreach ($counts as $status => $n) {
             unset($counts[$status]);

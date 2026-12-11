@@ -86,14 +86,19 @@ class result {
      *
      * @param array[] $rows Every row, in order.
      * @param array $args The call's arguments, with page and limit.
+     * @param callable|null $map Turns one row of the page into what the model reads; null keeps the rows as they are.
      * @return self
      */
-    public function page(array $rows, array $args): self {
+    public function page(array $rows, array $args, ?callable $map = null): self {
         $limit = max(1, min(self::MAX_ROWS, (int) ($args['limit'] ?? self::PER_PAGE)));
         $this->total = count($rows);
         $this->pages = max(1, (int) ceil($this->total / $limit));
         $this->page = max(1, min($this->pages, (int) ($args['page'] ?? 1)));
         $this->rows = array_values(array_slice(array_values($rows), ($this->page - 1) * $limit, $limit));
+        if ($map) {
+            // Only the rows of the page are worked out in full.
+            $this->rows = array_values(array_map($map, $this->rows));
+        }
         return $this;
     }
 

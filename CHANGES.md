@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.41.1 (2026-12-10): Ask Chronify release
+
+- Ask Chronify (steps X0 to X7) as one release: the chat, Explain and fix, My plan, Your week with Chronify, saved
+  answers, prepared reads and queries Chronify writes. README, Help and the Marketplace text describe it: optional,
+  off until an administrator connects AI, and What was sent lists every request.
+- Faster on large sites: a course's learners for Chronify work out only the rows of the page (1.8 s to 0.09 s for a
+  course of 2,901 learners), and the course log read uses the log's own index (22 s to 0.28 s).
+- Golden questions for Ask Chronify (`dev/ai/golden-questions.json`) and `dev/ai-golden.php`, which times the tools
+  they need without AI or asks the connected AI and checks each answer.
+
 ## 1.41.0 (2026-12-10): Queries Chronify writes
 
 - For people with the capability Allow AI queries (site administrators; no other role has it by default), Chronify can

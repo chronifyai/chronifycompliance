@@ -20,16 +20,20 @@ shows one health score for the site, reports on learning across the whole site, 
   leaders, program managers, advisors, teachers and administrators, and dashboards of your own saved from any answer.
 - **Ask Chronify:** a chat that answers any question about the site's learning, training, compliance and problems
   with AI, from the plugin's own data and within what each person may see. Answers carry report snapshots that open
-  beside the chat, and every figure is checked against the data. Off until an administrator connects AI (their own
-  Claude or OpenAI key, or one of Moodle™'s AI providers); nothing leaves the site before that.
+  beside the chat (save one as a dashboard, a PDF, a prepared message or a task), and every figure is checked against
+  the data. Explain and fix turns a problem into a plan with Fix it for me; My plan keeps the tasks and closes them when
+  the problem is gone; Your week with Chronify briefs each administrator every Monday. When the plugin's data is not
+  enough, Chronify asks before it reads Moodle™'s own records (five prepared reads, or for administrators a query the
+  plugin checks first), once per question. Off until an administrator connects AI (their own Claude or OpenAI key, or
+  one of Moodle™'s AI providers); nothing leaves the site before that, and What was sent lists every request.
 - **For teachers inside Moodle™:** This course this week on the course page (stuck learners, work to grade, not started,
   unanswered posts, the next thing to do and Ask about this course) and My courses this week on the Dashboard, through
   the companion block `block_chronifycompliance` (in `companion/`, its own ZIP from `dev/build-block-zip.sh`), or without the block
   as a panel the administrator turns on separately for course pages and for the Dashboard (both off by default).
 - **Measured time:** active time on every page, paused after 60 seconds without activity, in 16 reports.
-- **35 notifications** to administrators, teachers, learners, managers and a compliance contact, through Moodle's own
+- **36 notifications** to administrators, teachers, learners, managers and a compliance contact, through Moodle's own
   notifications (each person chooses web, email or the app). Off until turned on, except the two critical alerts to
-  administrators; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
+  administrators and, once AI is connected, Your week with Chronify; once per problem, a limit per person, never on weekends except critical alerts, and a sent log.
 - **Suggest and act:** Reach out for teachers (up to five learners per course to contact this week), nudge sequences
   (Not started, Stuck, Due soon, off until turned on for the site and each course), suggested resets that go through
   the fix history with undo, What works across courses and Your week for learners.
@@ -42,7 +46,7 @@ shows one health score for the site, reports on learning across the whole site, 
 
 ## Installation
 
-1. Download `local_chronifycompliance-1.41.0.zip`.
+1. Download `local_chronifycompliance-1.41.1.zip`.
 2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP,
    or unzip it into `local/chronifycompliance` (`public/local/chronifycompliance` on Moodle 5.1 and later).
 3. Visit *Site administration > Notifications* to finish the installation.

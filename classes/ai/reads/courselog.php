@@ -75,7 +75,9 @@ class courselog extends read {
      * @return array
      */
     protected function sql(array $args, context $context): array {
-        $where = 'l.courseid = :courseid AND l.timecreated >= :from AND l.timecreated <= :to AND l.userid > 0';
+        // Anonymous events are left out; with them out, the log's course, anonymous and time index answers the range.
+        $where = 'l.courseid = :courseid AND l.anonymous = 0 AND l.timecreated >= :from AND l.timecreated <= :to
+                  AND l.userid > 0';
         $params = ['courseid' => (int) $args['course'], 'from' => $args['from'], 'to' => $args['to']];
         if (!empty($args['person'])) {
             $where .= ' AND l.userid = :userid';
