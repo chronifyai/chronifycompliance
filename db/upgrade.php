@@ -1097,5 +1097,19 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123145, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2026123146) {
+        // Step X5b: the weekly AI briefing is kept as a chat of its own.
+        $table = new xmldb_table('local_chronifycompliance_aiconv');
+        $field = new xmldb_field('kind', XMLDB_TYPE_CHAR, '30', null, null, null, null, 'title');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $index = new xmldb_index('userkind', XMLDB_INDEX_NOTUNIQUE, ['userid', 'kind']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026123146, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

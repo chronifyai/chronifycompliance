@@ -1007,7 +1007,7 @@ class answerer {
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
                 'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
                 'comparelastrun', 'fixcoursecontent', 'contentskippedslow', 'usuallyactive', 'sendatusualtime',
-                'turnonsequences', 'suggestedresets', 'connectai', 'askchronify', 'myplan'], true)
+                'turnonsequences', 'suggestedresets', 'connectai', 'askchronify', 'myplan', 'aibriefing'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

@@ -1988,6 +1988,7 @@
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="briefing:YYYYWww for the weekly AI briefing of that week, empty for a chat (step X5b)"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
@@ -1997,6 +1998,7 @@
       <INDEXES>
         <INDEX NAME="usermodified" UNIQUE="false" FIELDS="userid, timemodified"/>
         <INDEX NAME="timemodified" UNIQUE="false" FIELDS="timemodified"/>
+        <INDEX NAME="userkind" UNIQUE="false" FIELDS="userid, kind"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_chronifycompliance_aimsg" COMMENT="Messages of a chat with Chronify: the question, and the answer as blocks drawn from the tools' results.">

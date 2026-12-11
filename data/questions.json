@@ -2655,6 +2655,17 @@
     "page:plan"
    ],
    "capability": "local/chronifycompliance:viewcoursereport"
+  },
+  {
+   "id": "aibriefing",
+   "number": 218,
+   "area": "notifications",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:notifications"
+   ],
+   "capability": "local/chronifycompliance:viewsitereport"
   }
  ]
 }
