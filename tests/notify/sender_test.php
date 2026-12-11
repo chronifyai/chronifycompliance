@@ -45,6 +45,8 @@ final class sender_test extends \advanced_testcase {
         $this->preventResetByRollback();
         $this->n = new fixture_notification();
         registry::set_extra([$this->n]);
+        // Your week with Chronify is on from the start: these tests look at their own notification only.
+        registry::save(registry::get('aibriefing'), ['enabled' => false]);
         $this->weekday = make_timestamp(2026, 12, 2, 12);
     }
 

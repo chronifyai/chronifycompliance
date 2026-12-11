@@ -36,7 +36,11 @@ $string['ai:apikey'] = 'API key';
 $string['ai:apikey:help'] = 'Stored in your site\'s settings. Never shown again.';
 $string['ai:apikey:set'] = 'A key is stored. Leave this empty to keep it.';
 $string['ai:briefing'] = 'Weekly AI briefing';
+$string['ai:briefing:dateformat'] = '%e %b';
 $string['ai:briefing:help'] = 'Monday 7:00, a written summary of what changed, sent as a notification.';
+$string['ai:briefing:origin'] = 'Weekly briefing';
+$string['ai:briefing:question'] = 'What changed last week, and what should I do first this week?';
+$string['ai:briefing:title'] = 'Your week, {$a}';
 $string['ai:chat:ask'] = 'Ask about completion, training, compliance, people or courses';
 $string['ai:chat:checked'] = 'Every figure checked';
 $string['ai:chat:close'] = 'Close the report';
@@ -186,6 +190,7 @@ $string['ai:unavailable'] = 'Not available to you, or not there.';
 $string['and'] = '{$a->one} and {$a->two}';
 $string['ask:ai'] = 'Ask Chronify:';
 $string['ask:ai:enter'] = 'ENTER';
+$string['ask:answer:aibriefing'] = 'Every Monday at 7:00, Chronify sends each site administrator Your week with Chronify: what changed last week and the one thing to do first, written from the site\'s data while AI is connected. Reply to it in Ask Chronify; choose web, email or the app in your notification preferences.';
 $string['ask:answer:ailog'] = 'This month {$a->requests} questions went to AI from {$a->people} people, {$a->tokens} tokens in all.';
 $string['ask:answer:ailog:off'] = 'AI is off, so nothing is sent. This month {$a->requests} questions went to AI from {$a->people} people.';
 $string['ask:answer:askchronify'] = 'Open Ask Chronify in the menu, or type a question in Ask and choose Ask Chronify. Chronify answers from your site\'s data, within what you may see, with a report you can open beside the chat. It works once an administrator connects AI.';
@@ -456,6 +461,8 @@ $string['ask:q:adhoctaskspiling'] = 'Are ad hoc tasks piling up?';
 $string['ask:q:adhoctaskspiling:also'] = 'task queue';
 $string['ask:q:administratoraccountsinactive'] = 'Which administrator accounts are inactive?';
 $string['ask:q:administratoraccountsinactive:also'] = 'old admin accounts';
+$string['ask:q:aibriefing'] = 'What is the weekly AI briefing?';
+$string['ask:q:aibriefing:also'] = 'ai briefing|weekly briefing|your week with chronify|monday summary from ai|weekly ai summary';
 $string['ask:q:aisent'] = 'What was sent to AI this month?';
 $string['ask:q:aisent:also'] = 'ai log|ai usage|tokens used|who asked chronify|what was sent to claude';
 $string['ask:q:aiusedsite'] = 'How is AI used on the site?';
@@ -3128,6 +3135,26 @@ $string['nav:reports'] = 'Reports';
 $string['nav:reports:dashboards'] = 'Dashboards';
 $string['nav:reports:overview'] = 'Overview';
 $string['nav:security'] = 'Security and Compliance';
+$string['notify:aibriefing:examplefirst'] = 'Start with Fire safety: 31 learners are overdue and 14 are stuck at the final quiz. A reminder and a look at question 7 would close most of the gap.';
+$string['notify:aibriefing:exampleweek'] = 'Your health score is 74, up 3 points since last week. 412 learners completed a course, and 2 problems were fixed. Fire safety and Data protection need a look: both have learners overdue on required training.';
+$string['notify:aibriefing:firstlabel'] = 'DO THIS FIRST';
+$string['notify:aibriefing:kicker'] = 'YOUR WEEK WITH CHRONIFY';
+$string['notify:aibriefing:limit'] = 'Weekly';
+$string['notify:aibriefing:name'] = 'Your week with Chronify';
+$string['notify:aibriefing:nofirst'] = 'Nothing needs you first this week.';
+$string['notify:aibriefing:open'] = 'Reply to Chronify';
+$string['notify:aibriefing:subject'] = 'Your week with Chronify';
+$string['notify:aibriefing:text'] = 'Hi {$a->firstname},
+
+{$a->week}
+
+Do this first: {$a->first}
+
+Reply to Chronify: {$a->link}
+
+{$a->site}';
+$string['notify:aibriefing:who'] = 'Site administrators';
+$string['notify:aibriefing:whodetail'] = 'Site administrators who may ask Chronify. Chronify writes each one\'s briefing early on Monday, from what they may see, within the site\'s AI limits.';
 $string['notify:audience:admin'] = 'Administrators';
 $string['notify:audience:compliance'] = 'Compliance';
 $string['notify:audience:learner'] = 'Learners';
@@ -6167,6 +6194,7 @@ $string['task:senddashboards'] = 'Send the dashboards set to every Monday';
 $string['task:sendnotification'] = 'Chronify.Compliance: send a scheduled notification';
 $string['task:sendnotifications'] = 'Chronify.Compliance: send notifications';
 $string['task:timeflush'] = 'Add up measured time';
+$string['task:writeaibriefings'] = 'Write the weekly AI briefings';
 $string['teacherblock:ask'] = 'Ask about this course';
 $string['teacherblock:ask:my'] = 'Ask about your courses';
 $string['teacherblock:atrisk'] = 'At risk';

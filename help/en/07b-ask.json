@@ -465,6 +465,13 @@
   },
   {
    "p": "A task that comes from problems closes by itself when none of them is open any more: after the nightly scan, Check again or Fix it for me. It stays on the Open tab for a week with what closed it. My team shows the tasks of others: everyone's for site administrators, otherwise those you added and those about your courses. Closed tasks are kept for 12 months."
+  },
+  {
+   "h3": "Your week with Chronify",
+   "id": "aibriefing"
+  },
+  {
+   "p": "While AI is connected, Chronify writes each site administrator a briefing early every Monday: what changed last week (the health score, completions, problems found or fixed, courses that need a look) and the one thing to do first. It reads only what that administrator may see, checks every figure like any answer, and counts toward the site's AI limits. The notification Your week with Chronify sends it at 7:00; choose web, email or the app in your notification preferences. Reply to Chronify opens the briefing as a chat, so you can ask more."
   }
  ]
 }

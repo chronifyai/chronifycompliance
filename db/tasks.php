@@ -161,6 +161,15 @@ $tasks = [
         'month' => '*',
     ],
     [
+        'classname' => '\local_chronifycompliance\task\write_ai_briefings',
+        'blocking' => 0,
+        'minute' => '30',
+        'hour' => '5',
+        'day' => '*',
+        'dayofweek' => '1',
+        'month' => '*',
+    ],
+    [
         'classname' => '\local_chronifycompliance\task\send_dashboards',
         'blocking' => 0,
         'minute' => '0',

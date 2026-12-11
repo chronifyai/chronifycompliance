@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.39.1 (2026-12-10): Your week with Chronify
+
+- While AI is connected, Chronify writes each site administrator a weekly briefing early on Monday (task Write the weekly
+  AI briefings, 5:30): what changed last week and the one thing to do first, from what that administrator may see, with
+  every figure checked. It is kept as a chat of its own, so the administrator can reply.
+- The notification Your week with Chronify sends it at 7:00 and is on from the start. The site's AI limits apply.
+
 ## 1.39.0 (2026-12-10): My plan
 
 - My plan in the menu, with the count of your open tasks: what to do, the course or person, where it came from, the

@@ -70,15 +70,15 @@ final class notifications_view_test extends \advanced_testcase {
         $this->assertSame('Once per problem', $rows['fixture']['limit']);
         $this->assertNull($data['drawer']);
 
-        // Only the two critical alerts to administrators are on.
+        // Only the two critical alerts and Your week with Chronify, to administrators, are on.
         $on = $this->export('on')['groups'];
         $this->assertCount(1, $on);
         $this->assertSame('Administrators', $on[0]['name']);
-        $this->assertCount(2, $on[0]['rows']);
+        $this->assertCount(3, $on[0]['rows']);
         registry::save($this->n, ['enabled' => true]);
         $this->assertCount(2, $this->export('on')['groups']);
         $total = count(registry::all());
-        $this->assertSame("{$total} notifications, 3 on", $this->export()['heading']);
+        $this->assertSame("{$total} notifications, 4 on", $this->export()['heading']);
     }
 
     public function test_drawer_previews_a_real_person(): void {

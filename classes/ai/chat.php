@@ -57,7 +57,8 @@ class chat {
      * @param int|null $convid Null for a new chat.
      * @param string $question
      * @param context $context The asker.
-     * @param array|null $start A chat started from a problem (see explain()): title, origin, focus.
+     * @param array|null $start A chat started from a problem (see explain()) or the weekly briefing: title, origin, focus,
+     *     explain, kind.
      * @return array conv (id), message (id of the answer), status.
      */
     public static function ask(?int $convid, string $question, context $context, ?array $start = null): array {
@@ -71,7 +72,7 @@ class chat {
             $conv = self::conversation($convid, $context->userid);
         } else {
             $conv = (object) ['userid' => $context->userid,
-                'title' => \core_text::substr($start['title'] ?? $question, 0, 80),
+                'title' => \core_text::substr($start['title'] ?? $question, 0, 80), 'kind' => $start['kind'] ?? null,
                 'timecreated' => $now, 'timemodified' => $now];
             $conv->id = $DB->insert_record(self::CONV, $conv);
         }
@@ -82,7 +83,7 @@ class chat {
             $first = self::messages((int) $conv->id)[0] ?? null;
             $focus = (string) ($first->blocks['focus'] ?? '');
         }
-        $userblocks = $start ? ['origin' => $start['origin'], 'focus' => $focus, 'explain' => $start['explain']] : null;
+        $userblocks = $start ? ['origin' => $start['origin'], 'focus' => $focus, 'explain' => $start['explain'] ?? null] : null;
         self::store((int) $conv->id, $context->userid, 'user', $question, $userblocks, null, self::OK, $now);
         $DB->set_field(self::CONV, 'timemodified', $now, ['id' => $conv->id]);
 
