@@ -228,6 +228,7 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 'more' => count($r['chart']) > self::SNAPSHOT_BARS
                     ? get_string('ai:chat:more', self::C, max(0, (int) $r['total'] - self::SNAPSHOT_BARS)) : '',
                 'foot' => self::foot($r),
+                'target' => $r['target'] ?? null,
             ];
         }
         if (!empty($b['plan'])) {
@@ -453,6 +454,7 @@ class chat_view implements \core\output\named_templatable, \renderable {
             'tiles' => count($r['figures']) <= 4 ? max(1, count($r['figures'])) : 3,
             'chart' => $r['chart'],
             'chartlabel' => $r['chartlabel'] ?? '',
+            'target' => $r['target'] ?? null,
             'columns' => $r['columns'],
             'rows' => $rows,
             'hasrows' => (bool) $rows,

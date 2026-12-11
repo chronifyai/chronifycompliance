@@ -38,6 +38,20 @@ class answer {
     public const MAX_PLAN_FIGURES = 3;
     /** @var string[] Tones of a fix plan's figures. */
     public const TONES = ['bad', 'warn', 'good'];
+    /** @var array Summary tools whose answer always comes with a summary card: its tiles, title and target. */
+    public const SUMMARIES = [
+        'course_summary' => ['figures' => ['learners', 'completed_percent', 'overdue', 'health_score'], 'name' => 'course',
+            'target' => ['value' => 'completed_percent', 'goal' => 'target_percent', 'more' => 'more_needed_for_target']],
+        'person_summary' => ['figures' => ['courses_learning', 'completed', 'overdue', 'courses_teaching'], 'name' => 'person'],
+        'site_overview' => ['figures' => ['health_score', 'courses_with_critical_problems', 'courses_with_warnings', 'courses'],
+            'name' => ''],
+    ];
+    /** @var string A chart drawn from the figures, for a result that has no rows. */
+    public const FIGURE_BARS = '@figures';
+    /** @var string Words that ask for a chart. */
+    private const ASKS_CHART = '/\b(graph|graphs|chart|charts|plot|visuali[sz]e|bar chart|diagram)\b/i';
+    /** @var string Column names of a time series, drawn in the order the tool gave. */
+    private const TIME_COLUMN = '/(date|day|week|month|year|period|term|time)/';
     /** @var string Numbers in text: digits with thousands commas and decimals. */
     private const NUMBER = '/(?<![\w.])-?\d[\d,]*(?:\.\d+)?/u';
 
@@ -87,10 +101,21 @@ class answer {
             [$plan, $n] = self::plan($data['plan'], $results, $allowed);
             $dropped += $n;
         }
+        $report = !$plan && is_array($data['report'] ?? null) ? self::report($data['report'], $results) : null;
+        if (!$plan) {
+            $report = self::summary($report, $results) ?? $report;
+            if (preg_match(self::ASKS_CHART, $question) && !($report['chart'] ?? [])) {
+                // Asked for a chart the model's choice could not draw: draw one from what was read, or say so.
+                $report = self::chart_from($report, (array) ($data['report'] ?? []), $results) ?? $report;
+                if (!($report['chart'] ?? [])) {
+                    $text = trim($text . ' ' . get_string('ai:chart:none', 'local_chronifycompliance'));
+                }
+            }
+        }
         return [
             'text' => $text,
             'ask' => $ask,
-            'report' => !$plan && is_array($data['report'] ?? null) ? self::report($data['report'], $results) : null,
+            'report' => $report,
             'plan' => $plan,
             'next' => $plan ? null : $next,
             'followups' => $followups,
@@ -302,6 +327,80 @@ class answer {
     }
 
     /**
+     * The summary card of a course, a person or the site, when the answer read one: its tiles, a title from the data and,
+     * for a course, completion against the target. Null when no summary was read or the model chose another report.
+     *
+     * @param array|null $report The model's report, if any.
+     * @param array $results
+     * @return array|null
+     */
+    public static function summary(?array $report, array $results): ?array {
+        foreach ($results as $id => $r) {
+            $kind = self::SUMMARIES[$r['name']] ?? null;
+            if (!$kind || $r['result']->status !== result::OK) {
+                continue;
+            }
+            if ($report && ($report['call']['name'] ?? '') !== $r['name']) {
+                // The model chose another report: keep it.
+                return null;
+            }
+            $name = $kind['name'] !== '' ? (string) ($r['result']->figures[$kind['name']] ?? '') : '';
+            $title = $name !== '' ? get_string('ai:summary:title', 'local_chronifycompliance', $name)
+                : get_string('ai:summary:site', 'local_chronifycompliance');
+            return self::report(['title' => $report['title'] ?? $title, 'call' => (string) $id, 'figures' => $kind['figures'],
+                'columns' => [], 'chart' => $report['spec']['chart'] ?? '', 'parts' => $report['spec']['parts'] ?? [],
+                'target' => $kind['target'] ?? null], $results);
+        }
+        return null;
+    }
+
+    /**
+     * A chart for a question that asked for one: the model's report with a number column drawn, the read with most rows,
+     * or a result's own totals as bars. Null when nothing read has numbers to draw.
+     *
+     * @param array|null $report
+     * @param array $spec The model's report spec.
+     * @param array $results
+     * @return array|null
+     */
+    private static function chart_from(?array $report, array $spec, array $results): ?array {
+        $ok = array_filter($results, fn($r) => $r['result']->status === result::OK);
+        if (!$ok) {
+            return null;
+        }
+        $id = isset($ok[(string) ($spec['call'] ?? '')]) ? (string) $spec['call'] : null;
+        if ($id === null) {
+            // The read with most rows, else the one with most numbers.
+            uasort($ok, fn($a, $b) => [count($b['result']->rows), count($b['result']->figures)]
+                <=> [count($a['result']->rows), count($a['result']->figures)]);
+            $id = (string) array_key_first($ok);
+        }
+        $result = $ok[$id]['result'];
+        $chart = self::FIGURE_BARS;
+        if ($result->rows) {
+            // Number columns of any row: some rows leave a column out.
+            $numbers = [];
+            foreach ($result->rows as $row) {
+                foreach ((array) $row as $k => $v) {
+                    if ((is_int($v) || is_float($v)) && !str_ends_with((string) $k, '_id') && $k !== 'id') {
+                        $numbers[(string) $k] = true;
+                    }
+                }
+            }
+            $numbers = array_keys($numbers);
+            $chart = in_array((string) ($spec['chart'] ?? ''), $numbers, true) ? (string) $spec['chart'] : ($numbers[0] ?? '');
+        }
+        if ($chart === '') {
+            return null;
+        }
+        $columns = (array) ($report['spec']['columns'] ?? ($spec['columns'] ?? []));
+        $out = self::report(['title' => $report['title'] ?? ($spec['title'] ?? ''), 'call' => $id,
+            'figures' => $report['spec']['figures'] ?? ($spec['figures'] ?? []), 'columns' => $columns, 'chart' => $chart,
+            'parts' => [], 'target' => $report['spec']['target'] ?? null], $ok);
+        return $out && $out['chart'] ? $out : null;
+    }
+
+    /**
      * A report snapshot from one tool call's own figures and rows.
      *
      * @param array $spec title, call, figures, columns, chart, parts
@@ -325,12 +424,21 @@ class answer {
         foreach ($names ?: $default as $name) {
             $value = $result->figures[$name] ?? null;
             if (is_scalar($value) && $value !== '' && count($figures) < 6) {
-                $figures[] = ['name' => (string) $name, 'label' => self::label((string) $name), 'value' => self::value($value),
-                    'tone' => self::tone((string) $name)];
+                $percent = str_ends_with((string) $name, '_percent') && is_numeric($value);
+                $figures[] = ['name' => (string) $name,
+                    'label' => self::label($percent ? substr((string) $name, 0, -8) : (string) $name),
+                    'value' => self::value($value) . ($percent ? '%' : ''), 'tone' => self::tone((string) $name)];
             }
         }
         $rows = array_slice($result->rows, 0, self::MAX_ROWS);
-        $all = $rows ? array_keys((array) reset($rows)) : [];
+        // Columns of every row, in the order they first appear: some rows leave a column out.
+        $all = [];
+        foreach ($rows as $row) {
+            foreach (array_keys((array) $row) as $k) {
+                $all[$k] = true;
+            }
+        }
+        $all = array_keys($all);
         $columns = array_values(array_intersect((array) ($spec['columns'] ?? []), $all)) ?: array_values(array_filter(
             $all,
             fn($c) => !str_ends_with((string) $c, '_id')
@@ -347,11 +455,23 @@ class answer {
         }
         $chart = [];
         $chartcol = (string) ($spec['chart'] ?? '');
-        if ($chartcol !== '' && in_array($chartcol, $all, true) && $columns) {
+        if ($chartcol === self::FIGURE_BARS) {
+            // A result with no rows: its own totals as bars, in the order the tool gave them.
+            $totals = array_filter($result->figures, fn($v, $k) => (is_int($v) || is_float($v)) && $v >= 0
+                && !str_ends_with((string) $k, '_id') && !str_ends_with((string) $k, '_percent'), ARRAY_FILTER_USE_BOTH);
+            $totals = array_slice($totals, 0, self::MAX_BARS, true);
+            $max = $totals ? max(1.0, (float) max($totals)) : 1.0;
+            foreach ($totals as $name => $v) {
+                $chart[] = ['label' => self::label((string) $name), 'value' => self::value($v),
+                    'percent' => max(1, (int) round((float) $v / $max * 100)), 'segments' => [], 'split' => false];
+            }
+        } else if ($chartcol !== '' && in_array($chartcol, $all, true) && $columns) {
             $labelcol = $columns[0] === $chartcol ? ($columns[1] ?? $chartcol) : $columns[0];
-            // The largest values first, whatever order the tool gave.
-            $bars = array_filter($rows, fn($r) => is_numeric($r[$chartcol] ?? null));
-            usort($bars, fn($a, $b) => (float) $b[$chartcol] <=> (float) $a[$chartcol]);
+            $bars = array_values(array_filter($rows, fn($r) => is_numeric($r[$chartcol] ?? null)));
+            if (!preg_match(self::TIME_COLUMN, (string) $labelcol)) {
+                // The largest values first, whatever order the tool gave; days, weeks and months stay in their order.
+                usort($bars, fn($a, $b) => (float) $b[$chartcol] <=> (float) $a[$chartcol]);
+            }
             $bars = array_slice($bars, 0, self::MAX_BARS);
             $max = 1.0;
             foreach ($bars as $r) {
@@ -376,6 +496,24 @@ class answer {
         if (!$figures && !$table) {
             return null;
         }
+        $target = null;
+        $t = $spec['target'] ?? null;
+        $value = is_array($t) ? ($result->figures[$t['value'] ?? ''] ?? null) : null;
+        $goal = is_array($t) ? ($result->figures[$t['goal'] ?? ''] ?? null) : null;
+        if (is_numeric($value) && is_numeric($goal) && $goal > 0) {
+            // Completion against the target: the fill, the mark at the target and what it takes to reach it.
+            $more = $result->figures[$t['more'] ?? ''] ?? null;
+            $c = 'local_chronifycompliance';
+            $target = [
+                'label' => get_string('ai:summary:target', $c),
+                'value' => get_string('ai:summary:targetvalue', $c, (object) ['value' => self::value($value),
+                    'goal' => self::value($goal)]),
+                'percent' => max(0, min(100, (int) round((float) $value))),
+                'goal' => max(0, min(100, (int) round((float) $goal))),
+                'note' => (float) $value >= (float) $goal ? get_string('ai:summary:met', $c)
+                    : (is_numeric($more) && $more > 0 ? get_string('ai:summary:more', $c, self::value($more)) : ''),
+            ];
+        }
         return [
             'title' => \core_text::substr(trim(strip_tags((string) ($spec['title'] ?? ''))), 0, 120) ?: self::label($call['name']),
             'figures' => $figures,
@@ -383,14 +521,16 @@ class answer {
                 $rows && (is_int($rows[0][$c] ?? null) || is_float($rows[0][$c] ?? null))], $columns),
             'rows' => $table,
             'chart' => $chart,
-            'chartlabel' => $chart ? self::label($chartcol) : '',
+            'chartlabel' => $chart && $chartcol !== self::FIGURE_BARS ? self::label($chartcol) : '',
+            'target' => $target,
             'total' => $result->total,
             'sources' => $result->sources,
             'dataof' => $result->dataof,
             // What to read again to draw it with new data (a saved dashboard), without asking the model.
             'call' => ['name' => (string) $call['name'], 'args' => (array) ($call['args'] ?? [])],
             'spec' => ['title' => (string) ($spec['title'] ?? ''), 'figures' => array_column($figures, 'name'),
-                'columns' => $columns, 'chart' => $chart ? $chartcol : '', 'parts' => array_values((array) ($spec['parts'] ?? []))],
+                'columns' => $columns, 'chart' => $chart ? $chartcol : '', 'parts' => array_values((array) ($spec['parts'] ?? [])),
+                'target' => $target ? $t : null],
         ];
     }
 

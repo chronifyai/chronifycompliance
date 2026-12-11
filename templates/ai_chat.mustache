@@ -127,6 +127,7 @@
                             </div>
                             {{^small}}
                             {{#hasfigures}}<div class="lcc-chat-ministats">{{#figures}}<div><span>{{label}}</span><b data-tone="{{tone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+                            {{#target}}<div class="lcc-chat-target"><div class="lcc-chat-targethead"><b>{{label}}</b><span class="lcc-dmono">{{value}}</span></div><div class="lcc-chat-targettrack" role="img" aria-label="{{label}}: {{value}}"><span style="width: {{percent}}%"></span><i style="left: {{goal}}%"></i></div>{{#note}}<div class="lcc-chat-targetnote">{{note}}</div>{{/note}}</div>{{/target}}
                             {{#bars.0}}<div class="lcc-chat-minibars">{{#bars}}<div class="lcc-chat-bar"><span class="lcc-chat-barlabel">{{label}}</span><span class="lcc-chat-bartrack">{{#split}}{{#segments}}<span data-tone="{{tone}}" style="width: {{percent}}%"></span>{{/segments}}{{/split}}{{^split}}<span style="width: {{percent}}%"></span>{{/split}}</span><span class="lcc-chat-barvalue">{{value}}</span></div>{{/bars}}{{#more}}<div class="lcc-chat-more">{{more}}</div>{{/more}}</div>{{/bars.0}}
                             {{/small}}
                             {{#foot}}<div class="lcc-chat-snapfoot">{{foot}}</div>{{/foot}}
@@ -233,6 +234,7 @@
             {{/isplan}}
             {{#isreport}}
             {{#hasfigures}}<div class="lcc-tp-tiles" style="grid-template-columns: repeat({{tiles}}, minmax(0, 1fr))">{{#figures}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue" data-tone="{{tone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+            {{#target}}<div class="lcc-chat-target is-panel"><div class="lcc-chat-targethead"><b>{{label}}</b><span class="lcc-dmono">{{value}}</span></div><div class="lcc-chat-targettrack" role="img" aria-label="{{label}}: {{value}}"><span style="width: {{percent}}%"></span><i style="left: {{goal}}%"></i></div>{{#note}}<div class="lcc-chat-targetnote">{{note}}</div>{{/note}}</div>{{/target}}
             {{#chart.0}}
             <div class="lcc-chat-chart"><b>{{chartlabel}}</b>{{#chart}}<div class="lcc-chat-bar"><span class="lcc-chat-barlabel">{{label}}</span><span class="lcc-chat-bartrack">{{#split}}{{#segments}}<span data-tone="{{tone}}" style="width: {{percent}}%"></span>{{/segments}}{{/split}}{{^split}}<span style="width: {{percent}}%"></span>{{/split}}</span><span class="lcc-chat-barvalue">{{value}}</span></div>{{/chart}}</div>
             {{/chart.0}}

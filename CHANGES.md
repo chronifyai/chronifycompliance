@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.42.2 (2026-12-11): Summary cards and charts in Ask Chronify
+
+- An answer that reads a course, person or site summary always comes with a summary card: four tiles and, for a course,
+  completion against the target (the fill, a mark at the target and how many more completions reach it). It opens beside
+  the chat like any report, with Save as dashboard, PDF and Add to my plan (AIChatSummary board).
+- A question that asks for a graph, chart or plot gets one: the model's choice when it can be drawn, else the read with
+  most rows, else a result's own totals as bars. Days, weeks and months stay in their order; a number some rows leave out
+  is drawn from the rows that have it. When nothing can be drawn, the answer says so.
+- Chronify no longer writes about a chart or anything below in its text (prompt version 7).
+- Figures ending in percent read as percentages (Completed 68%).
+
 ## 1.42.1 (2026-12-11): Fixes from site testing
 
 - PDF exports of the course report, the learner report and Upgrade readiness load Moodle™'s file library themselves

@@ -11880,6 +11880,51 @@ textarea.lcc-nt-box {
     font-size: 20px;
     letter-spacing: -.02em;
 }
+/* Completion against the target on a summary card: the fill, and a mark where the target is (AIChatSummary board). */
+.lcc-chat-target {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.lcc-chat-target.is-panel {
+    padding: 0;
+}
+.lcc-chat-targethead {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.lcc-chat-targethead .lcc-dmono {
+    margin-left: auto;
+    font-size: 12px;
+}
+.lcc-chat-targettrack {
+    position: relative;
+    height: 12px;
+    background: var(--lcc-line-2);
+}
+.lcc-chat-targettrack span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--lcc-ink);
+}
+.lcc-chat-targettrack i {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--lcc-crit);
+}
+.lcc-chat-targetnote {
+    font-size: 12px;
+    color: var(--lcc-muted);
+    line-height: 1.6;
+}
 .lcc-chat-minibars {
     padding: 12px 14px;
     display: flex;

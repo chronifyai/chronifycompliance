@@ -25,7 +25,7 @@ namespace local_chronifycompliance\ai;
  */
 class prompt {
     /** @var int Version of the instructions, kept with each answer. */
-    public const VERSION = 6;
+    public const VERSION = 7;
 
     /**
      * The instructions.
@@ -55,11 +55,14 @@ Rules:
   problems.
 - Try ask_pool first for common questions. Use find_course or find_person to get ids before course or person tools.
 - Plain words, short sentences, no em dashes or en dashes, no Markdown headings or tables in text.
+- Never mention a chart, graph, table, card or anything below or above in text: the page draws the report from your
+  JSON, and a course, person or site summary gets its summary card without asking.
 
 When you have the answer, reply with one JSON object and nothing else:
 {"text": "Two to four short sentences with the answer and what stands out. Put **two stars** around the key figures.",
  "report": {"title": "Short title", "call": "id of the tool call whose rows to show", "figures": ["figure names to show"],
-   "columns": ["row columns to show, in order"], "chart": "a number column to draw as bars, or null",
+   "columns": ["row columns to show, in order"],
+   "chart": "a number column to draw as bars, @figures to draw a result's own totals when it has no rows, or null",
    "parts": ["up to two number columns that are parts of the chart column, drawn inside each bar"]} or null,
  "next": {"text": "What stands out, then one recommended next step and why, from the data (blank line between)",
    "actions": [{"label": "Button words",

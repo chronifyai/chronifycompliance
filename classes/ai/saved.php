@@ -70,8 +70,14 @@ class saved {
             'title' => \core_text::substr(trim(strip_tags((string) ($s['title'] ?? ''))), 0, 120),
             'figures' => $words($s['figures'] ?? []),
             'columns' => $words($s['columns'] ?? []),
-            'chart' => preg_match('/^[a-z0-9_]+$/', (string) ($s['chart'] ?? '')) ? (string) $s['chart'] : '',
+            'chart' => preg_match('/^[a-z0-9_]+$/', (string) ($s['chart'] ?? '')) || ($s['chart'] ?? '') === answer::FIGURE_BARS
+                ? (string) $s['chart'] : '',
             'parts' => $words($s['parts'] ?? []),
+            // A summary card's completion against the target: the figures it reads.
+            'target' => is_array($s['target'] ?? null) ? array_map(
+                fn($w) => preg_match('/^[a-z0-9_]+$/', (string) $w) ? (string) $w : '',
+                array_intersect_key($s['target'], array_flip(['value', 'goal', 'more']))
+            ) : null,
         ]];
     }
 
@@ -97,6 +103,9 @@ class saved {
             return null;
         }
         $sentence = implode(' · ', array_map(fn($f) => $f['label'] . ' ' . $f['value'], $report['figures']));
+        if ($report['target']) {
+            $sentence .= ($sentence !== '' ? ' · ' : '') . $report['target']['label'] . ' ' . $report['target']['value'];
+        }
         $items = [];
         foreach (array_slice($report['rows'], 0, self::ROWS) as $row) {
             $cells = array_column($row['cells'], 'value');
