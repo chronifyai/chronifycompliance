@@ -259,4 +259,15 @@ final class chat_test extends \advanced_testcase {
         $this->assertSame(chat::OK, $out['status']);
         $this->assertCount(2, $fake->sent);
     }
+
+    public function test_an_answer_past_its_deadline_says_so(): void {
+        $this->site();
+        $fake = new fake_connection([reply::failed(connection::TOOSLOW)]);
+        connection::set_double($fake);
+        $out = chat::ask(null, 'Where do learners get stuck?', context::current());
+        $this->assertSame(chat::ERROR, $out['status']);
+        $last = array_values(array_filter(chat::messages($out['conv']), fn($m) => $m->role === 'assistant'))[0];
+        $this->assertStringContainsString('2:30 minutes', $last->text);
+        $this->assertEqualsWithDelta(time() + chat::DEADLINE, $fake->deadline, 2);
+    }
 }

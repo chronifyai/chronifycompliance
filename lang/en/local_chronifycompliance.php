@@ -92,6 +92,7 @@ $string['ai:chat:send'] = 'Send';
 $string['ai:chat:showmenu'] = 'Show the menu';
 $string['ai:chat:shown'] = 'Showing {$a->shown} of {$a->total} rows.';
 $string['ai:chat:thinking'] = 'Chronify is reading your data';
+$string['ai:chat:tooslow'] = 'the AI took longer than {$a} minutes. Ask again, or choose a faster model on Connect AI.';
 $string['ai:chat:useask'] = 'Use Ask';
 $string['ai:chat:yours'] = 'Your chats';
 $string['ai:conn:anthropic'] = 'Claude, your key';

@@ -126,6 +126,10 @@ abstract class connection {
         return $this->apikey !== '' && $this->model() !== '';
     }
 
+    /** @var int|null Time by which every request must be done (an answer has one deadline); null for TIMEOUT each. */
+    public ?int $deadline = null;
+    /** @var string Error text of a request that ran past its time. */
+    public const TOOSLOW = 'too slow';
     /** @var bool Answer now: the tools stay defined (earlier calls need them) but none may be called. */
     public bool $answernow = false;
 
@@ -153,10 +157,13 @@ abstract class connection {
         require_once($CFG->libdir . '/filelib.php');
         $curl = new \curl();
         $curl->setHeader(array_merge(['Content-Type: application/json'], $headers));
-        $raw = $curl->post($url, json_encode($body), ['CURLOPT_TIMEOUT' => self::TIMEOUT,
-            'CURLOPT_CONNECTTIMEOUT' => 15]);
+        $timeout = $this->deadline === null ? self::TIMEOUT : max(5, min(self::TIMEOUT, $this->deadline - time()));
+        $raw = $curl->post($url, json_encode($body), ['CURLOPT_TIMEOUT' => $timeout, 'CURLOPT_CONNECTTIMEOUT' => 15]);
         $info = $curl->get_info();
         $code = (int) ($info['http_code'] ?? 0);
+        if ($curl->get_errno() === 28) {
+            return [null, $code, self::TOOSLOW];
+        }
         if ($curl->get_errno()) {
             return [null, $code, $curl->error ?: 'The connection failed.'];
         }

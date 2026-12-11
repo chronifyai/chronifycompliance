@@ -34,6 +34,8 @@ class chat {
     public const MAX_ROUNDS = 6;
     /** @var int Seconds of reading before Chronify is asked to answer with what it has. */
     public const BUDGET = 75;
+    /** @var int Seconds an answer may take in all, reading and writing. */
+    public const DEADLINE = 150;
     /** @var int Most tokens of one reply. */
     public const MAX_TOKENS = 8000;
     /** @var int Earlier messages of the chat sent with a question. */
@@ -390,6 +392,7 @@ class chat {
                 'live' => $state['live'], 'refused' => $refused];
         };
         $start = time();
+        $connection->deadline = $start + self::DEADLINE;
         for ($round = (int) $state['round']; $round <= self::MAX_ROUNDS; $round++) {
             // The last round, or a round after the time to read is used up, has no tools: the model answers with what it has.
             $last = $round === self::MAX_ROUNDS || time() - $start >= self::BUDGET;
@@ -407,7 +410,9 @@ class chat {
             $tokensin += $reply->tokensin;
             $tokensout += $reply->tokensout;
             if ($reply->stop === reply::ERROR) {
-                return $done('', $reply->error);
+                $minutes = intdiv(self::DEADLINE, 60) . ':' . sprintf('%02d', self::DEADLINE % 60);
+                return $done('', $reply->error === connection::TOOSLOW
+                    ? get_string('ai:chat:tooslow', self::C, $minutes) : $reply->error);
             }
             if (!$reply->calls || $last) {
                 if (trim($reply->text) === '') {

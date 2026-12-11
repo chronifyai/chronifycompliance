@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.10 (2026-12-11): One deadline per answer
+
+- An answer has two and a half minutes in all. Every request to the AI gets only the time left, and when it runs out the
+  chat says the AI took too long and suggests asking again or a faster model, instead of waiting on.
+
 ## 1.41.9 (2026-12-11): Add to my plan, read cards and longer answers
 
 - Add the plan to my plan, Add to my plan, Save as dashboard and Allow once or Not now on a read card work again from the chat:
