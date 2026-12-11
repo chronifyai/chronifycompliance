@@ -40,7 +40,7 @@
         {{#items}}
             <li>
                 <a class="lcc-side-link{{#active}} is-active{{/active}}{{#open}} is-open{{/open}}" href="{{url}}" data-key="{{key}}"{{#active}} aria-current="page"{{/active}}>
-                    <span>{{#mark}}<span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span>{{/mark}}{{label}}</span>
+                    <span{{#mark}} class="lcc-side-withmark"{{/mark}}>{{#mark}}<span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span>{{/mark}}{{label}}</span>
                     {{#count}}<span class="lcc-mono lcc-side-count{{#plain}} is-plain{{/plain}}"><span aria-hidden="true">{{count}}</span><span class="lcd-visually-hidden">{{countlabel}}</span></span>{{/count}}
                 </a>
                 {{#open}}

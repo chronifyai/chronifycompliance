@@ -208,4 +208,16 @@ final class connection_test extends \advanced_testcase {
         ));
         $this->assertTrue($DB->record_exists_select(usage::TABLE, $DB->sql_compare_text('question') . ' = :q', ['q' => 'q1']));
     }
+
+    public function test_openai_picks_a_model_when_none_is_chosen(): void {
+        $this->resetAfterTest();
+        $ids = ['gpt-6.2-sol-audio', 'gpt-6.2-sol-mini', 'text-embedding-4', 'gpt-6.2-sol', 'gpt-6.1-terra'];
+        $this->assertSame('gpt-6.2-sol', providers\openai::pick($ids));
+        $this->assertSame('gpt-6.2-sol-mini', providers\openai::pick(['gpt-6.2-sol-mini', 'dall-e-4']));
+        $this->assertNull(providers\openai::pick(['text-embedding-4']));
+        // Asked from OpenAI, newest first.
+        \curl::mock_response(json_encode(['data' => [['id' => 'gpt-6.1-terra', 'created' => 100],
+            ['id' => 'gpt-6.2-sol', 'created' => 200], ['id' => 'gpt-6.2-realtime', 'created' => 300]]]));
+        $this->assertSame('gpt-6.2-sol', providers\openai::default_model('sk-test'));
+    }
 }

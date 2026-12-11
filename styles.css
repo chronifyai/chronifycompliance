@@ -11367,6 +11367,39 @@ textarea.lcc-nt-box {
 .lcc-ai-mark span {
     color: var(--lcc-lime);
 }
+/* In the side menu the mark sits on the text's middle and keeps the row as tall as the others. */
+.lcc-side-withmark {
+    display: inline-flex;
+    align-items: center;
+}
+.lcc-side-withmark .lcc-ai-mark {
+    vertical-align: 0;
+    margin-top: -2px;
+    margin-bottom: -2px;
+}
+/* Ask Chronify in the Overview's title, once AI is connected. */
+.lcc-app .lcc-overview-ask {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--lcc-ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 2px;
+}
+.lcc-app .lcc-overview-ask:hover,
+.lcc-app .lcc-overview-ask:focus {
+    color: #fff;
+    background: #2a2f37;
+}
+.lcc-overview-ask .lcc-ai-mark {
+    vertical-align: 0;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .6);
+}
 
 /* Stage X: Ask Chronify, the chat, built from the AIChat, AIChatReport and AIChatDetail boards. */
 .lcc-chat {

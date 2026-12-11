@@ -60,11 +60,18 @@ if ($action !== '' && $tab === ai_view::CONNECT) {
     if (!in_array($values['aiprovider'], connection::ALL, true)) {
         $values['aiprovider'] = connection::ANTHROPIC;
     }
+    if ($values['aiprovider'] === connection::OPENAI && $values['aimodel'] === '') {
+        // OpenAI has no model to fall back on: take the newest general one the key can use.
+        $key = $values['aiapikey'] !== '' ? $values['aiapikey'] : (string) settings::get('aiapikey');
+        $values['aimodel'] = $key !== '' ? (string) \local_chronifycompliance\ai\providers\openai::default_model($key) : '';
+    }
     settings::set($values);
     if ($action === 'test') {
         $connection = connection::for_site();
         if (!$connection) {
-            $test = ['ok' => false, 'text' => get_string('ai:test:fail', $component, get_string('ai:needkey', $component))];
+            $openai = settings::get('aiprovider') === connection::OPENAI && (string) settings::get('aiapikey') !== '';
+            $why = get_string($openai ? 'ai:needmodel' : 'ai:needkey', $component);
+            $test = ['ok' => false, 'text' => get_string('ai:test:fail', $component, $why)];
         } else {
             $start = microtime(true);
             $reply = $connection->test();

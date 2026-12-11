@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.41.2 (2026-12-11): OpenAI without a model
+
+- Connect AI with OpenAI and an empty Model box now takes the newest general GPT model your key can use, and shows it.
+  Before, it said to add a key even though one was there. When OpenAI lists no model for the key, the message says to
+  type one.
+- Ask Chronify in the side menu sits level with the other items, and the Overview's title has an Ask Chronify button
+  once AI is connected.
+
 ## 1.41.1 (2026-12-10): Ask Chronify release
 
 - Ask Chronify (steps X0 to X7) as one release: the chat, Explain and fix, My plan, Your week with Chronify, saved

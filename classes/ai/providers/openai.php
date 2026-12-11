@@ -128,6 +128,34 @@ class openai extends connection {
     }
 
     /**
+     * The model to use when none was chosen: the newest general GPT model the key can use, leaving out small, audio,
+     * image, search and other special models when there is a general one.
+     *
+     * @param string[] $ids Models the key can use, newest first.
+     * @return string|null
+     */
+    public static function pick(array $ids): ?string {
+        $gpt = array_values(array_filter($ids, fn($id) => preg_match('/^gpt-\d/', $id)
+            && !preg_match('/audio|realtime|image|tts|transcribe|search|embed|instruct|moderation|cyber|codex/', $id)));
+        $general = array_values(array_filter($gpt, fn($id) => !preg_match('/mini|nano/', $id)));
+        return $general[0] ?? $gpt[0] ?? null;
+    }
+
+    /**
+     * The model to use with a key when none was chosen, asked from OpenAI.
+     *
+     * @param string $apikey
+     * @return string|null Null when the key cannot list models.
+     */
+    public static function default_model(string $apikey): ?string {
+        try {
+            return self::pick((new self('', $apikey))->models());
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
      * Models the key can use, newest first.
      *
      * @return string[]

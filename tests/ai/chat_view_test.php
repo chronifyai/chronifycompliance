@@ -108,7 +108,14 @@ final class chat_view_test extends \advanced_testcase {
         $this->setAdminUser();
         $this->assertNull(\local_chronifycompliance\ask\suggest::for('why are learners stuck')['ai']);
         $this->assertArrayNotHasKey('chat', \local_chronifycompliance\output\workspace_nav::get_pages());
+        $overview = fn() => \local_chronifycompliance\output\section_dashboard::export_overview(
+            \local_chronifycompliance\score\health_score::site(),
+            new \renderer_base(new \moodle_page(), null)
+        );
+        $this->assertNull($overview()['askurl']);
         settings::set(['aiapikey' => 'sk-test', 'aienabled' => 1]);
+        // The Overview's title gets Ask Chronify once AI is connected.
+        $this->assertStringEndsWith('/local/chronifycompliance/chat.php', $overview()['askurl']);
         $ai = \local_chronifycompliance\ask\suggest::for('why are learners stuck')['ai'];
         $this->assertStringContainsString('chat.php', $ai['url']);
         $this->assertStringContainsString('sesskey=', $ai['url']);
