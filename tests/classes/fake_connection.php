@@ -64,7 +64,7 @@ class fake_connection extends connection {
      * @return reply
      */
     public function send(string $system, array $messages, array $tools, int $maxtokens = 2000): reply {
-        $this->sent[] = ['system' => $system, 'messages' => $messages, 'tools' => $tools];
+        $this->sent[] = ['system' => $system, 'messages' => $messages, 'tools' => $tools, 'answernow' => $this->answernow];
         return array_shift($this->replies) ?? reply::failed('No more recorded replies.');
     }
 

@@ -174,6 +174,7 @@ $string['ai:prepared:help'] = 'Chronify may ask to read Moodle™\'s own records
 $string['ai:progress:asking'] = 'Chronify is working out what to read';
 $string['ai:progress:reading'] = 'Reading {$a}';
 $string['ai:progress:thinking'] = 'Thinking about what it read (step {$a})';
+$string['ai:progress:writing'] = 'Writing the answer from what it read';
 $string['ai:queries'] = 'Queries Chronify writes';
 $string['ai:queries:help'] = 'Checked by the plugin, then approved once. Needs Allow AI queries (site administrators have it).';
 $string['ai:query:check:limit'] = 'Up to {$a->rows} rows and {$a->seconds} seconds';

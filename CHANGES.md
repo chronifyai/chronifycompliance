@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.41.8 (2026-12-11): Answers within about a minute and a half
+
+- After 75 seconds of reading, Chronify is asked to answer with what it has read, so a question that leads to many steps
+  (What should I fix first?) no longer runs on for minutes.
+- On the last step the tools stay defined but none may be called (tool_choice none). OpenAI and Claude both refuse a
+  conversation whose earlier tool calls have no tools defined, which could stop the last step.
+- Chronify is told that Do these first is enough for what to fix first, with problem details for the top one or two only
+  (prompt version 6).
+
 ## 1.41.7 (2026-12-11): Choose a model from a list
 
 - Connect AI lists the models your key can use (OpenAI: chat models, the recommended one first; Claude: the models Anthropic

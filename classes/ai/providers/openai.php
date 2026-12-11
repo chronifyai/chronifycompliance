@@ -93,6 +93,9 @@ class openai extends connection {
             $body['tools'][] = ['type' => 'function', 'function' => ['name' => $tool['name'],
                 'description' => $tool['description'], 'parameters' => $tool['input_schema']]];
         }
+        if ($tools && $this->answernow) {
+            $body['tool_choice'] = 'none';
+        }
         return $body;
     }
 
@@ -222,6 +225,9 @@ class openai extends connection {
         foreach ($tools as $tool) {
             $body['tools'][] = ['type' => 'function', 'name' => $tool['name'], 'description' => $tool['description'],
                 'parameters' => $tool['input_schema']];
+        }
+        if ($tools && $this->answernow) {
+            $body['tool_choice'] = 'none';
         }
         return $body;
     }

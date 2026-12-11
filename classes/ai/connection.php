@@ -126,6 +126,9 @@ abstract class connection {
         return $this->apikey !== '' && $this->model() !== '';
     }
 
+    /** @var bool Answer now: the tools stay defined (earlier calls need them) but none may be called. */
+    public bool $answernow = false;
+
     /**
      * Send the conversation and get the next reply. Never throws: a failure is a reply with stop ERROR.
      *

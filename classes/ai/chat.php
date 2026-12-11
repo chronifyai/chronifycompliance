@@ -32,6 +32,8 @@ class chat {
     public const MSG = 'local_chronifycompliance_aimsg';
     /** @var int Rounds of tool calls before Chronify must answer. */
     public const MAX_ROUNDS = 6;
+    /** @var int Seconds of reading before Chronify is asked to answer with what it has. */
+    public const BUDGET = 75;
     /** @var int Most tokens of one reply. */
     public const MAX_TOKENS = 1500;
     /** @var int Earlier messages of the chat sent with a question. */
@@ -387,17 +389,21 @@ class chat {
                 'error' => $error, 'pending' => $pending, 'messages' => $messages, 'partial' => $partial, 'round' => $round,
                 'live' => $state['live'], 'refused' => $refused];
         };
+        $start = time();
         for ($round = (int) $state['round']; $round <= self::MAX_ROUNDS; $round++) {
-            // The last round has no tools, so the model must answer with what it has.
-            self::note($context->userid, $round === (int) $state['round'] ? get_string('ai:progress:asking', self::C)
-                : get_string('ai:progress:thinking', self::C, $round));
-            $reply = $connection->send($system, $messages, $round < self::MAX_ROUNDS ? $tools : [], self::MAX_TOKENS);
+            // The last round, or a round after the time to read is used up, has no tools: the model answers with what it has.
+            $last = $round === self::MAX_ROUNDS || time() - $start >= self::BUDGET;
+            self::note($context->userid, $last && $round > (int) $state['round'] ? get_string('ai:progress:writing', self::C)
+                : ($round === (int) $state['round'] ? get_string('ai:progress:asking', self::C)
+                : get_string('ai:progress:thinking', self::C, $round)));
+            $connection->answernow = $last;
+            $reply = $connection->send($system, $messages, $tools, self::MAX_TOKENS);
             $tokensin += $reply->tokensin;
             $tokensout += $reply->tokensout;
             if ($reply->stop === reply::ERROR) {
                 return $done('', $reply->error);
             }
-            if (!$reply->calls || $round === self::MAX_ROUNDS) {
+            if (!$reply->calls || $last) {
                 if (trim($reply->text) === '') {
                     // Nothing came back to show: say so rather than leave an empty answer.
                     return $done('', $reply->stop === reply::MAX ? 'The answer was cut off before it started.'

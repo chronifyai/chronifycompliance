@@ -171,8 +171,23 @@ final class chat_test extends \advanced_testcase {
         $out = chat::ask(null, 'Find Fire', context::current());
         $this->assertSame(chat::OK, $out['status']);
         $this->assertCount(chat::MAX_ROUNDS + 1, $fake->sent);
-        // The last request offers no tools, so the model has to answer.
-        $this->assertSame([], end($fake->sent)['tools']);
+        // The last request keeps the tools defined (earlier calls refer to them) but allows none, so the model answers.
+        $this->assertNotEmpty(end($fake->sent)['tools']);
+        $this->assertTrue(end($fake->sent)['answernow']);
+        $this->assertFalse($fake->sent[0]['answernow']);
+    }
+
+    public function test_openai_and_claude_allow_no_tool_when_answering_now(): void {
+        $tools = [['name' => 'find_course', 'description' => 'Find', 'input_schema' => ['type' => 'object']]];
+        $openai = new \local_chronifycompliance\ai\providers\openai('gpt-6.2', 'sk');
+        $openai->answernow = true;
+        $this->assertSame('none', $openai->body('S', [], $tools, 10)['tool_choice']);
+        $this->assertSame('none', $openai->responses_body('S', [], $tools, 10)['tool_choice']);
+        $claude = new \local_chronifycompliance\ai\providers\anthropic('', 'sk');
+        $claude->answernow = true;
+        $this->assertSame(['type' => 'none'], $claude->body('S', [], $tools, 10)['tool_choice']);
+        $claude->answernow = false;
+        $this->assertArrayNotHasKey('tool_choice', $claude->body('S', [], $tools, 10));
     }
 
     public function test_teacher_cannot_reach_another_course(): void {

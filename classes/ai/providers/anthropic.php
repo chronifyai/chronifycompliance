@@ -97,6 +97,9 @@ class anthropic extends connection {
         $body = ['model' => $this->model(), 'max_tokens' => $maxtokens, 'system' => $system, 'messages' => $out];
         if ($tools) {
             $body['tools'] = $tools;
+            if ($this->answernow) {
+                $body['tool_choice'] = ['type' => 'none'];
+            }
         }
         return $body;
     }
