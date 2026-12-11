@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.42.0 (2026-12-11): Answers in a request of their own
+
+- Asking keeps the question and opens the chat at once; the chat page then asks for the answer in a request of its own
+  (`chat_run.php`) and reads what Chronify is doing (`chat_progress.php`). Both use a signed run token instead of the
+  login session, so a slow answer never holds the person's session and one question can no longer wait behind another.
+- One answer at a time per chat (a lock); a second request for the same answer only waits for it.
+- A failure on the way is written into the chat. When the page hears nothing for 20 seconds it says the server has not
+  begun; after 200 seconds it stops waiting and offers Ask for the answer again. A question left without an answer for
+  more than 10 minutes is not asked again on its own when the chat opens: it shows the same button.
+- Explain and fix and Ask Chronify in the Ask box work the same way.
+
 ## 1.41.11 (2026-12-11): Claude's Model list starts with the default
 
 - With a Claude key, the Model list put the newest model first and chose it (Claude Fable 5.2, the most expensive). It now

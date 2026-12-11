@@ -64,11 +64,17 @@ class chat {
     public const DECLINED = 'declined';
     /** @var string The person asked something else instead. */
     public const SKIPPED = 'skipped';
+    /** @var string Status of submit(): the question waits for its answer. */
+    public const PENDING = 'pending';
+    /** @var string Status of answer(): another request is answering the question. */
+    public const RUNNING = 'running';
+    /** @var string Status of answer(): nothing waits. */
+    public const DONE = 'done';
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
 
     /**
-     * Ask a question in a chat, or in a new one.
+     * Ask a question in a chat, or in a new one, and answer it now.
      *
      * @param int|null $convid Null for a new chat.
      * @param string $question
@@ -78,6 +84,23 @@ class chat {
      * @return array conv (id), message (id of the answer), status.
      */
     public static function ask(?int $convid, string $question, context $context, ?array $start = null): array {
+        $out = self::submit($convid, $question, $context, $start);
+        return $out['status'] === self::PENDING ? self::answer($out['conv'], $context) : $out;
+    }
+
+    /**
+     * Keep a question in a chat, or in a new one, without answering it yet: the chat page asks for the answer in a
+     * request of its own (chat_run.php), so a slow answer never holds up the page. A question that cannot be answered
+     * (AI off, a limit reached) gets its reply at once.
+     *
+     * @param int|null $convid Null for a new chat.
+     * @param string $question
+     * @param context $context The asker.
+     * @param array|null $start See ask().
+     * @return array conv (id), message (id of the question, or of the reply when it cannot be answered), status (PENDING,
+     *     OFF or LIMIT).
+     */
+    public static function submit(?int $convid, string $question, context $context, ?array $start = null): array {
         global $DB;
         $question = \core_text::substr(trim($question), 0, self::MAX_QUESTION);
         if ($question === '') {
@@ -92,36 +115,167 @@ class chat {
                 'timecreated' => $now, 'timemodified' => $now];
             $conv->id = $DB->insert_record(self::CONV, $conv);
         }
-        $history = self::history((int) $conv->id);
         $focus = $start['focus'] ?? '';
         if ($convid && !$start) {
             // A follow-up in a chat started from a problem keeps that problem in view.
             $first = self::messages((int) $conv->id)[0] ?? null;
             $focus = (string) ($first->blocks['focus'] ?? '');
         }
-        $userblocks = $start ? ['origin' => $start['origin'], 'focus' => $focus, 'explain' => $start['explain'] ?? null] : null;
-        self::store((int) $conv->id, $context->userid, 'user', $question, $userblocks, null, self::OK, $now);
+        $userblocks = ['origin' => $start['origin'] ?? null, 'focus' => $focus, 'explain' => $start['explain'] ?? null];
+        $userblocks = $start || $focus !== '' ? $userblocks : null;
+        $id = self::store((int) $conv->id, $context->userid, 'user', $question, $userblocks, null, self::OK, $now);
         $DB->set_field(self::CONV, 'timemodified', $now, ['id' => $conv->id]);
+        // A question in a chat that waits for a read goes on without it.
+        $DB->set_field(self::MSG, 'status', self::SKIPPED, ['convid' => $conv->id, 'status' => self::PERMISSION]);
+        $refused = self::refusal((int) $conv->id, $context, $now);
+        return $refused ?: ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::PENDING];
+    }
 
+    /**
+     * The reply when a question cannot be answered: AI off or a limit reached. Null when it can be.
+     *
+     * @param int $convid
+     * @param context $context
+     * @param int $now
+     * @return array|null See ask().
+     */
+    private static function refusal(int $convid, context $context, int $now): ?array {
         $status = self::OK;
         if (!settings::can_ask($context->userid)) {
             $status = self::OFF;
         } else if (usage::limit_reached($context->userid, $now)) {
             $status = self::LIMIT;
+        } else if (!connection::for_site()) {
+            $status = self::OFF;
         }
-        $connection = $status === self::OK ? connection::for_site() : null;
-        if ($status !== self::OK || !$connection) {
-            $status = $status === self::OK ? self::OFF : $status;
-            $key = $status === self::LIMIT ? 'ai:chat:limit:' . usage::limit_reached($context->userid, $now) : 'ai:chat:off';
-            $id = self::store((int) $conv->id, $context->userid, 'assistant', get_string($key, self::C), null, null, $status, $now);
-            return ['conv' => (int) $conv->id, 'message' => $id, 'status' => $status];
+        if ($status === self::OK) {
+            return null;
         }
+        $key = $status === self::LIMIT ? 'ai:chat:limit:' . usage::limit_reached($context->userid, $now) : 'ai:chat:off';
+        $id = self::store($convid, $context->userid, 'assistant', get_string($key, self::C), null, null, $status, $now);
+        return ['conv' => $convid, 'message' => $id, 'status' => $status];
+    }
 
-        // A question in a chat that waits for a read goes on without it.
-        $DB->set_field(self::MSG, 'status', self::SKIPPED, ['convid' => $conv->id, 'status' => self::PERMISSION]);
-        $state = ['messages' => array_merge($history, [['role' => 'user', 'text' => $question]]), 'results' => [],
-            'round' => 0, 'tokensin' => 0, 'tokensout' => 0, 'live' => []];
-        return self::proceed($conv, $context, $connection, $question, $focus, $state, $now);
+    /**
+     * Answer the question waiting at the end of a chat. One answer at a time per chat: while one is being worked out,
+     * another request for it returns RUNNING at once.
+     *
+     * @param int $convid
+     * @param context $context The asker.
+     * @return array conv, message (id of the answer), status; status DONE when nothing waits, RUNNING when another request
+     *     is answering it.
+     */
+    public static function answer(int $convid, context $context): array {
+        $conv = self::conversation($convid, $context->userid);
+        $lock = \core\lock\lock_config::get_lock_factory('local_chronifycompliance_chat')->get_lock('conv' . $conv->id, 0);
+        if (!$lock) {
+            return ['conv' => (int) $conv->id, 'message' => 0, 'status' => self::RUNNING];
+        }
+        try {
+            $messages = self::messages((int) $conv->id);
+            $last = end($messages);
+            if (!$last || $last->role !== 'user') {
+                return ['conv' => (int) $conv->id, 'message' => $last ? (int) $last->id : 0, 'status' => self::DONE];
+            }
+            $now = $context->now;
+            $refused = self::refusal((int) $conv->id, $context, $now);
+            if ($refused) {
+                return $refused;
+            }
+            $focus = (string) ($last->blocks['focus'] ?? ($messages[0]->blocks['focus'] ?? ''));
+            $state = ['messages' => self::history((int) $conv->id), 'results' => [], 'round' => 0, 'tokensin' => 0,
+                'tokensout' => 0, 'live' => []];
+            return self::proceed($conv, $context, connection::for_site(), (string) $last->text, $focus, $state, $now);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /**
+     * Write a failure into a chat whose question could not be answered, so it does not wait for ever.
+     *
+     * @param int $convid
+     * @param context $context
+     * @param string $error
+     * @return array See ask().
+     */
+    public static function failed(int $convid, context $context, string $error): array {
+        $conv = self::conversation($convid, $context->userid);
+        if (!self::waiting((int) $conv->id)) {
+            return ['conv' => (int) $conv->id, 'message' => 0, 'status' => self::DONE];
+        }
+        $text = get_string('ai:chat:errorwhy', self::C, \core_text::substr($error, 0, 300));
+        $id = self::store(
+            (int) $conv->id,
+            $context->userid,
+            'assistant',
+            $text,
+            ['error' => $error],
+            null,
+            self::ERROR,
+            $context->now
+        );
+        return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::ERROR];
+    }
+
+    /**
+     * A signed token that lets the chat page ask for an answer, and for what Chronify is doing, without the login session:
+     * a slow answer then never holds the person's session, and nothing waits for it. Good for an hour.
+     *
+     * @param int $userid
+     * @param int $convid
+     * @param int|null $time
+     * @return string
+     */
+    public static function run_token(int $userid, int $convid, ?int $time = null): string {
+        $payload = $userid . '.' . $convid . '.' . ($time ?? time());
+        return $payload . '.' . hash_hmac('sha256', $payload, self::secret());
+    }
+
+    /**
+     * The person and chat of a run token, or null when it is not valid or older than an hour.
+     *
+     * @param string $token
+     * @param int|null $now
+     * @return array|null [userid, convid]
+     */
+    public static function read_run_token(string $token, ?int $now = null): ?array {
+        if (!preg_match('/^(\d+)\.(\d+)\.(\d+)\.([0-9a-f]{64})$/', $token, $m)) {
+            return null;
+        }
+        $payload = $m[1] . '.' . $m[2] . '.' . $m[3];
+        if (!hash_equals(hash_hmac('sha256', $payload, self::secret()), $m[4])) {
+            return null;
+        }
+        $age = ($now ?? time()) - (int) $m[3];
+        return $age >= 0 && $age <= HOURSECS ? [(int) $m[1], (int) $m[2]] : null;
+    }
+
+    /**
+     * The site's secret for run tokens, made the first time.
+     *
+     * @return string
+     */
+    private static function secret(): string {
+        $secret = (string) get_config(self::C, 'aichatsecret');
+        if (strlen($secret) < 32) {
+            $secret = random_string(48);
+            set_config('aichatsecret', $secret, self::C);
+        }
+        return $secret;
+    }
+
+    /**
+     * Whether a question waits at the end of a chat, and since when.
+     *
+     * @param int $convid
+     * @return int Time of the waiting question, or 0.
+     */
+    public static function waiting(int $convid): int {
+        global $DB;
+        $last = $DB->get_records(self::MSG, ['convid' => $convid], 'id DESC', 'id, role, timecreated', 0, 1);
+        $last = reset($last);
+        return $last && $last->role === 'user' ? (int) $last->timecreated : 0;
     }
 
     /**
@@ -275,14 +429,14 @@ class chat {
      * @param int $findingid A problem, or 0.
      * @param string $section A section (completion, security) for its critical problems, or ''.
      * @param context $context The asker.
-     * @return array See ask().
+     * @param bool $now Answer now; false keeps the question for the chat page to answer (see submit()).
+     * @return array See ask() and submit().
      * @throws \moodle_exception When the problem is not there or not theirs to see.
      */
-    public static function explain(int $findingid, string $section, context $context): array {
-        return self::ask(null, get_string(
-            $findingid ? 'ai:explain:question' : 'ai:explain:question:section',
-            self::C
-        ), $context, self::start($findingid, $section, $context));
+    public static function explain(int $findingid, string $section, context $context, bool $now = true): array {
+        $question = get_string($findingid ? 'ai:explain:question' : 'ai:explain:question:section', self::C);
+        $start = self::start($findingid, $section, $context);
+        return $now ? self::ask(null, $question, $context, $start) : self::submit(null, $question, $context, $start);
     }
 
     /**

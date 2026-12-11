@@ -270,4 +270,51 @@ final class chat_test extends \advanced_testcase {
         $this->assertStringContainsString('2:30 minutes', $last->text);
         $this->assertEqualsWithDelta(time() + chat::DEADLINE, $fake->deadline, 2);
     }
+
+    public function test_a_question_is_kept_first_and_answered_in_a_request_of_its_own(): void {
+        $this->site();
+        $fake = new fake_connection([fake_connection::text('{"text": "Here it is."}')]);
+        connection::set_double($fake);
+        $out = chat::submit(null, 'How many learners?', context::current());
+        $this->assertSame(chat::PENDING, $out['status']);
+        $this->assertCount(0, $fake->sent);
+        $this->assertGreaterThan(0, chat::waiting($out['conv']));
+        $answer = chat::answer($out['conv'], context::current());
+        $this->assertSame(chat::OK, $answer['status']);
+        $this->assertSame(0, chat::waiting($out['conv']));
+        // Asked again, nothing waits.
+        $this->assertSame(chat::DONE, chat::answer($out['conv'], context::current())['status']);
+        $this->assertCount(1, $fake->sent);
+    }
+
+    public function test_a_failed_run_is_written_into_the_chat(): void {
+        $this->site();
+        connection::set_double(new fake_connection([]));
+        $out = chat::submit(null, 'How many learners?', context::current());
+        $failed = chat::failed($out['conv'], context::current(), 'Out of memory');
+        $this->assertSame(chat::ERROR, $failed['status']);
+        $this->assertSame(0, chat::waiting($out['conv']));
+        $this->assertSame(chat::DONE, chat::failed($out['conv'], context::current(), 'Again')['status']);
+    }
+
+    public function test_the_chat_page_asks_for_a_waiting_answer(): void {
+        $this->site();
+        connection::set_double(new fake_connection([]));
+        $out = chat::submit(null, 'How many learners?', context::current());
+        global $PAGE;
+        $view = new \local_chronifycompliance\output\chat_view((int) $GLOBALS['USER']->id, $out['conv']);
+        $data = $view->export_for_template($PAGE->get_renderer('core'));
+        $pending = end($data['messages'])['pending'];
+        $this->assertSame((int) $out['conv'], $pending['conv']);
+        $this->assertTrue($pending['auto']);
+    }
+
+    public function test_run_tokens_name_the_person_and_chat_for_an_hour(): void {
+        $this->resetAfterTest();
+        $token = chat::run_token(5, 9, 1000);
+        $this->assertSame([5, 9], chat::read_run_token($token, 1000 + 60));
+        $this->assertNull(chat::read_run_token($token, 1000 + HOURSECS + 1));
+        $this->assertNull(chat::read_run_token(str_replace('5.9.', '6.9.', $token), 1001));
+        $this->assertNull(chat::read_run_token('nonsense', 1001));
+    }
 }

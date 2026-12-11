@@ -29,6 +29,8 @@ use renderer_base;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class chat_view implements \core\output\named_templatable, \renderable {
+    /** @var int Seconds after which a waiting question is no longer answered on its own when the chat opens. */
+    public const RUN_AGAIN_AFTER = 600;
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
     /** @var int Bars of a snapshot in the chat. */
@@ -163,9 +165,11 @@ class chat_view implements \core\output\named_templatable, \renderable {
         }
         $final = end($this->messages);
         if ($final && $final->role === 'user') {
-            // A question with no answer yet: the answer is still coming, or the server stopped waiting for it.
-            $messages[] = ['assistant' => true, 'failed' => true, 'permissions' => [], 'read' => '',
-                'paragraphs' => [['text' => '', 'html' => s(get_string('ai:chat:noanswer', self::C))]]];
+            // A question waiting for its answer: the page asks for it at once when the question is new, and offers to
+            // ask again when it is older (a request that stopped on the way).
+            $messages[] = ['pending' => ['conv' => (int) $this->conv->id,
+                'token' => chat::run_token($this->userid, (int) $this->conv->id, $this->now),
+                'auto' => $this->now - (int) $final->timecreated < self::RUN_AGAIN_AFTER]];
         }
         $data = [
             'split' => $this->split(),

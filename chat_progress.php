@@ -15,20 +15,31 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * What Chronify is doing while it answers, read by the chat page every few seconds.
+ * What Chronify is doing while it answers, and whether the answer is there, read by the chat page every few seconds.
+ * Uses no login session: the signed run token names the person and the chat.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// phpcs:disable moodle.Files.RequireLogin.Missing -- The signed run token identifies the person; no session is used.
 define('AJAX_SCRIPT', true);
-define('READ_ONLY_SESSION', true);
+define('NO_MOODLE_COOKIES', true);
 
 require(__DIR__ . '/../../config.php');
 
-require_login(null, false);
-require_sesskey();
-$token = required_param('progress', PARAM_ALPHANUM);
-$progress = \local_chronifycompliance\ai\chat::progress((int) $USER->id, $token);
-echo json_encode($progress ? ['text' => $progress['text'], 'age' => max(0, time() - (int) $progress['time'])] : null);
+use local_chronifycompliance\ai\chat;
+
+$token = chat::read_run_token(required_param('token', PARAM_RAW_TRIMMED));
+if (!$token) {
+    http_response_code(403);
+    echo json_encode(null);
+    die;
+}
+[$userid, $convid] = $token;
+$progress = chat::progress($userid, optional_param('progress', '', PARAM_ALPHANUM));
+// Done: the chat's question has its answer (the page then opens it).
+$done = $DB->record_exists(chat::CONV, ['id' => $convid, 'userid' => $userid]) && !chat::waiting($convid);
+echo json_encode(['text' => $progress['text'] ?? null, 'age' => $progress ? max(0, time() - (int) $progress['time']) : null,
+    'done' => $done]);

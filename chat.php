@@ -39,24 +39,11 @@ $component = 'local_chronifycompliance';
 $explain = optional_param('explain', 0, PARAM_INT);
 $section = optional_param('section', '', PARAM_ALPHA);
 if (($explain || $section !== '') && settings::can_ask()) {
-    // Explain and fix: from a problem, Do these first, or Explain all criticals on a section's dashboard.
+    // Explain and fix: from a problem, Do these first, or Explain all criticals on a section's dashboard. The chat page
+    // then asks for the answer in a request of its own.
     require_sesskey();
-    core_php_time_limit::raise(chat::DEADLINE + 60);
-    // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
-    ignore_user_abort(true);
-    // Other pages, and the progress line of this one, keep working while Chronify answers.
-    chat::$progress = optional_param('progress', '', PARAM_ALPHANUM);
-    \core\session\manager::write_close();
-    $out = chat::explain($explain, $section, \local_chronifycompliance\ai\context::current());
-    $plan = 0;
-    foreach (array_reverse(chat::messages($out['conv'])) as $m) {
-        if (!empty($m->blocks['plan'])) {
-            $plan = (int) $m->id;
-            break;
-        }
-    }
-    // The plan opens beside the chat.
-    redirect(chat_view::url($out['conv'], $plan));
+    $out = chat::explain($explain, $section, \local_chronifycompliance\ai\context::current(), false);
+    redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }
 
 $read = optional_param('read', '', PARAM_ALPHA);
@@ -75,15 +62,10 @@ if (($read === 'allow' || $read === 'notnow') && settings::can_ask()) {
 
 $question = optional_param('q', '', PARAM_TEXT);
 if ($question !== '' && settings::can_ask()) {
-    // From the reply box (a post) or from Ask Chronify in the Ask box (a link carrying the session key).
+    // From the reply box (a post) or from Ask Chronify in the Ask box (a link carrying the session key). The question is
+    // kept and the page opens at once; the page asks for the answer in a request of its own (chat_run.php).
     require_sesskey();
-    core_php_time_limit::raise(chat::DEADLINE + 60);
-    // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
-    ignore_user_abort(true);
-    // Other pages, and the progress line of this one, keep working while Chronify answers.
-    chat::$progress = optional_param('progress', '', PARAM_ALPHANUM);
-    \core\session\manager::write_close();
-    $out = chat::ask($convid ?: null, $question, \local_chronifycompliance\ai\context::current());
+    $out = chat::submit($convid ?: null, $question, \local_chronifycompliance\ai\context::current());
     redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }
 

@@ -79,6 +79,18 @@
                 {{/hasmessages}}
                 {{#messages}}
                 {{#user}}{{#origin}}<div class="lcc-chat-origin"><span>{{#str}}ai:explain:from, local_chronifycompliance{{/str}} <b>{{origin}}</b></span></div>{{/origin}}<div class="lcc-chat-you"><div class="lcc-chat-bubble">{{text}}</div></div>{{/user}}
+                {{#pending}}
+                <div class="lcc-chat-ai" data-region="chat-pending" data-conv="{{conv}}" data-token="{{token}}" data-auto="{{#auto}}1{{/auto}}{{^auto}}0{{/auto}}">
+                    <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>
+                    <div class="lcc-chat-body">
+                        <div class="lcc-chat-read is-thinking" data-region="chat-pending-line"{{^auto}} hidden{{/auto}}><span aria-hidden="true"></span><span data-region="chat-progress">{{#str}}ai:chat:thinking, local_chronifycompliance{{/str}}</span> <span class="lcc-chat-elapsed" data-region="chat-elapsed"></span></div>
+                        <div data-region="chat-pending-again"{{#auto}} hidden{{/auto}}>
+                            <p data-region="chat-pending-why">{{#str}}ai:chat:noanswer, local_chronifycompliance{{/str}}</p>
+                            <button type="button" class="lcc-tp-btn lcc-chat-sbtn" data-action="chat-run">{{#str}}ai:chat:runagain, local_chronifycompliance{{/str}}</button>
+                        </div>
+                    </div>
+                </div>
+                {{/pending}}
                 {{#assistant}}
                 <div class="lcc-chat-ai{{#failed}} is-failed{{/failed}}">
                     <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>

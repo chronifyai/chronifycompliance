@@ -55,37 +55,111 @@ const fit = (root) => {
  *
  * @param {string} selector
  */
+/** @var {number} Seconds without a word from the server before the page says it has not begun. */
+const NOT_STARTED = 20;
+/** @var {number} Seconds after which the page stops waiting (an answer has two and a half minutes on the server). */
+const GIVE_UP = 200;
+
 /**
- * Show what Chronify is doing and how long it has taken, until the answer replaces the page.
- *
- * @param {HTMLElement} root
- * @param {string} token
+ * Open the chat again at its end, where the answer now is.
  */
-const watch = (root, token) => {
+const reopen = () => {
+    window.location.hash = 'lcc-chat-end';
+    window.location.reload();
+};
+
+/**
+ * Ask for the answer of the question waiting at the end of the chat, in a request of its own, and show what Chronify is
+ * doing and how long it has taken until the answer is there.
+ *
+ * @param {HTMLElement} pending
+ */
+const run = (pending) => {
+    const token = pending.dataset.token;
+    const line = pending.querySelector('[data-region="chat-pending-line"]');
+    const again = pending.querySelector('[data-region="chat-pending-again"]');
+    const why = pending.querySelector('[data-region="chat-pending-why"]');
+    line.hidden = false;
+    again.hidden = true;
+    const progress = Math.random().toString(36).slice(2) + Date.now().toString(36);
     const start = Date.now();
-    const url = Config.wwwroot + '/local/chronifycompliance/chat_progress.php?sesskey=' + Config.sesskey
-        + '&progress=' + token;
-    const tick = () => {
-        const elapsed = root.querySelector('[data-region="chat-elapsed"]');
-        if (elapsed) {
-            const seconds = Math.round((Date.now() - start) / 1000);
-            elapsed.textContent = seconds >= 5 ? '\u00b7 ' + seconds + ' s' : '';
-        }
+    const base = Config.wwwroot + '/local/chronifycompliance/';
+    let finished = false;
+    let started = false;
+    const timers = [];
+    const controller = new AbortController();
+    const stop = () => {
+        finished = true;
+        timers.forEach((t) => clearInterval(t));
     };
-    const ask = () => {
-        fetch(url, {credentials: 'same-origin'})
-            .then((response) => response.json())
-            .then((progress) => {
-                const line = root.querySelector('[data-region="chat-progress"]');
-                if (progress && progress.text && line) {
-                    line.textContent = progress.text;
+    timers.push(setInterval(() => {
+        const elapsed = pending.querySelector('[data-region="chat-elapsed"]');
+        const seconds = Math.round((Date.now() - start) / 1000);
+        elapsed.textContent = seconds >= 5 ? '\u00b7 ' + seconds + ' s' : '';
+        if (seconds === NOT_STARTED && !started) {
+            // The server has not begun: say so, and keep waiting.
+            getString('ai:chat:notstarted', 'local_chronifycompliance').then((text) => {
+                if (!started && !finished) {
+                    pending.querySelector('[data-region="chat-progress"]').textContent = text;
                 }
-                return progress;
+                return text;
+            }).catch(() => null);
+        }
+        if (seconds >= GIVE_UP) {
+            controller.abort();
+        }
+    }, 1000));
+    timers.push(setInterval(() => {
+        fetch(base + 'chat_progress.php?token=' + encodeURIComponent(token) + '&progress=' + progress,
+            {credentials: 'omit'})
+            .then((response) => response.json())
+            .then((now) => {
+                if (finished || !now) {
+                    return now;
+                }
+                if (now.done) {
+                    stop();
+                    reopen();
+                } else if (now.text) {
+                    started = true;
+                    pending.querySelector('[data-region="chat-progress"]').textContent = now.text;
+                }
+                return now;
             })
             .catch(() => null);
-    };
-    setInterval(tick, 1000);
-    setInterval(ask, 2500);
+    }, 2500));
+    const body = new URLSearchParams({token: token, progress: progress});
+    fetch(base + 'chat_run.php', {method: 'POST', credentials: 'omit', body: body, signal: controller.signal})
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(response.status + ' ' + response.statusText);
+            }
+            return response.json();
+        })
+        .then((out) => {
+            if (out && out.status === 'running') {
+                // Another request is answering it: the progress check opens the chat when the answer is there.
+                return out;
+            }
+            stop();
+            reopen();
+            return out;
+        })
+        .catch((error) => {
+            if (finished) {
+                return;
+            }
+            stop();
+            const reason = controller.signal.aborted ? GIVE_UP + ' s' : String(error && error.message || error);
+            getString('ai:chat:stopped', 'local_chronifycompliance', reason)
+                .then((text) => {
+                    why.textContent = text;
+                    line.hidden = true;
+                    again.hidden = false;
+                    return text;
+                })
+                .catch(() => null);
+        });
 };
 
 export const init = (selector) => {
@@ -98,6 +172,14 @@ export const init = (selector) => {
     const scroll = root.querySelector('[data-region="chat-scroll"]');
     if (scroll) {
         scroll.scrollTop = scroll.scrollHeight;
+    }
+    const pending = root.querySelector('[data-region="chat-pending"]');
+    if (pending) {
+        if (pending.dataset.auto === '1') {
+            run(pending);
+        }
+        const again = pending.querySelector('[data-action="chat-run"]');
+        again.addEventListener('click', () => run(pending));
     }
     const form = root.querySelector('[data-region="chat-form"]');
     const input = root.querySelector('[data-region="chat-input"]');
@@ -133,14 +215,6 @@ export const init = (selector) => {
                 return;
             }
             f.dataset.sent = 1;
-            // A token for this question, so the page can show what Chronify is doing while it answers.
-            const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
-            const hidden = document.createElement('input');
-            hidden.type = 'hidden';
-            hidden.name = 'progress';
-            hidden.value = token;
-            f.appendChild(hidden);
-            watch(root, token);
             root.querySelectorAll('button').forEach((b) => {
                 b.disabled = b !== e.submitter ? true : b.disabled;
             });

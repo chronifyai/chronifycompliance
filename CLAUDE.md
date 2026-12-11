@@ -75,6 +75,9 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 
 - `classes/ai/` Ask Chronify (Stage X): `toolbox` and the 29 read-only tools in `classes/ai/tools/` (each a thin wrapper
   over the classes the pages use, filtered by `local\scope`, capped at 200 rows with paging, stamped with the data's age);
+  `chat::submit()` keeps a question and the chat page asks for its answer in a request of its own (`chat_run.php`,
+  `chat::answer()` under a lock per chat) and reads progress (`chat_progress.php`), both with a signed run token
+  (`chat::run_token()`) and no login session;
   `connection` with the adapters in `classes/ai/providers/` (Claude, OpenAI, Moodle™'s AI providers), `settings`,
   `usage` (the `ailog` table and the limits); the pages Connect AI and What was sent (`ai.php`, `output\ai_view`);
   the chat (`chat.php`, `output\chat_view`): `chat` runs the tool loop (6 rounds) and keeps chats in `aiconv` and
