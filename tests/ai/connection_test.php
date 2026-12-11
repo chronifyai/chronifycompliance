@@ -220,4 +220,20 @@ final class connection_test extends \advanced_testcase {
             ['id' => 'gpt-6.2-sol', 'created' => 200], ['id' => 'gpt-6.2-realtime', 'created' => 300]]]));
         $this->assertSame('gpt-6.2-sol', providers\openai::default_model('sk-test'));
     }
+
+    public function test_openai_leaves_room_to_think_and_drops_what_a_model_refuses(): void {
+        $this->resetAfterTest();
+        $openai = new providers\openai('gpt-6.2-sol', 'sk-test');
+        $body = $openai->body('System', [['role' => 'user', 'text' => 'Hi']], [], 1500);
+        $this->assertSame('low', $body['reasoning_effort']);
+        $this->assertSame(providers\openai::REASONING_TOKENS, $body['max_completion_tokens']);
+        // A model that does not take reasoning settings: asked again without them.
+        // Mocked answers are given last first.
+        \curl::mock_response(json_encode(['choices' => [['message' => ['content' => 'OK'], 'finish_reason' => 'stop']]]));
+        \curl::mock_response(json_encode(['error' => ['message' => "Unsupported parameter: 'reasoning_effort' is not " .
+            'supported with this model.']]));
+        $reply = $openai->send('System', [['role' => 'user', 'text' => 'Hi']], [], 20);
+        $this->assertSame('OK', $reply->text);
+        $this->assertArrayNotHasKey('reasoning_effort', $openai->body('System', [], [], 20));
+    }
 }

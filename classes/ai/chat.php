@@ -152,8 +152,8 @@ class chat {
                 (int) $conv->id,
                 $context->userid,
                 'assistant',
-                get_string('ai:chat:error', self::C),
-                null,
+                get_string('ai:chat:errorwhy', self::C, \core_text::substr($out['error'], 0, 300)),
+                ['error' => $out['error']],
                 $names,
                 self::ERROR,
                 $now
@@ -394,6 +394,11 @@ class chat {
                 return $done('', $reply->error);
             }
             if (!$reply->calls || $round === self::MAX_ROUNDS) {
+                if (trim($reply->text) === '') {
+                    // Nothing came back to show: say so rather than leave an empty answer.
+                    return $done('', $reply->stop === reply::MAX ? 'The answer was cut off before it started.'
+                        : 'No answer came back.');
+                }
                 return $done($reply->text);
             }
             $messages[] = $reply->message();

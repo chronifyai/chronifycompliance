@@ -161,6 +161,12 @@ class chat_view implements \core\output\named_templatable, \renderable {
             }
             $messages[] = $this->assistant($m, $last && (int) $last->id !== (int) $m->id);
         }
+        $final = end($this->messages);
+        if ($final && $final->role === 'user') {
+            // A question with no answer yet: the answer is still coming, or the server stopped waiting for it.
+            $messages[] = ['assistant' => true, 'failed' => true, 'permissions' => [], 'read' => '',
+                'paragraphs' => [['text' => '', 'html' => s(get_string('ai:chat:noanswer', self::C))]]];
+        }
         $data = [
             'split' => $this->split(),
             'conversations' => $this->conversations(),

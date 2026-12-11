@@ -42,6 +42,8 @@ if (($explain || $section !== '') && settings::can_ask()) {
     // Explain and fix: from a problem, Do these first, or Explain all criticals on a section's dashboard.
     require_sesskey();
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
+    // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
+    ignore_user_abort(true);
     $out = chat::explain($explain, $section, \local_chronifycompliance\ai\context::current());
     $plan = 0;
     foreach (array_reverse(chat::messages($out['conv'])) as $m) {
@@ -59,6 +61,8 @@ if (($read === 'allow' || $read === 'notnow') && settings::can_ask()) {
     // The person's choice on a prepared read card.
     require_sesskey();
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
+    // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
+    ignore_user_abort(true);
     $out = chat::resume(required_param('msg', PARAM_INT), $read === 'allow', \local_chronifycompliance\ai\context::current());
     redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }
@@ -68,6 +72,8 @@ if ($question !== '' && settings::can_ask()) {
     // From the reply box (a post) or from Ask Chronify in the Ask box (a link carrying the session key).
     require_sesskey();
     core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
+    // The answer is kept even if the browser or the web server stops waiting; it shows when the chat opens again.
+    ignore_user_abort(true);
     $out = chat::ask($convid ?: null, $question, \local_chronifycompliance\ai\context::current());
     redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
 }

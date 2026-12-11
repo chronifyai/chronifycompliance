@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.41.3 (2026-12-11): Answers with OpenAI
+
+- OpenAI reasoning models get room to think (8,000 completion tokens, low reasoning effort), so an answer is no longer cut off
+  before it starts. Models that refuse reasoning settings are asked again without them.
+- An answer that comes back empty, or an API error inside a reply, now shows the reason in the chat instead of nothing.
+- The chat keeps working when the browser or web server stops waiting; a question without an answer yet says so when the chat
+  opens again.
+
 ## 1.41.2 (2026-12-11): OpenAI without a model
 
 - Connect AI with OpenAI and an empty Model box now takes the newest general GPT model your key can use, and shows it.

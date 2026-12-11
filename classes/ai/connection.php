@@ -161,7 +161,7 @@ abstract class connection {
         if (!is_array($data)) {
             return [null, $code, 'The answer could not be read.'];
         }
-        if ($code >= 400) {
+        if ($code >= 400 || !empty($data['error'])) {
             $message = $data['error']['message'] ?? (is_string($data['error'] ?? null) ? $data['error'] : 'Error ' . $code);
             return [$data, $code, (string) $message];
         }

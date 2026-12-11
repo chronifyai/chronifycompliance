@@ -29,6 +29,10 @@ use local_chronifycompliance\ai\reply;
 class openai extends connection {
     /** @var string Address of the API. */
     public const URL = 'https://api.openai.com/v1/';
+    /** @var int Completion tokens a reply may use, thinking included. */
+    public const REASONING_TOKENS = 8000;
+    /** @var bool Whether to ask for little reasoning; off for models that do not take it. */
+    private bool $reasoning = true;
 
     /**
      * Id.
@@ -75,7 +79,13 @@ class openai extends connection {
                 }
             }
         }
-        $body = ['model' => $this->model(), 'max_completion_tokens' => $maxtokens, 'messages' => $out];
+        // Reasoning models count their thinking in the completion tokens: room for it, and little of it, so answers
+        // come back quickly and are never cut off before they start.
+        $body = ['model' => $this->model(), 'max_completion_tokens' => max($maxtokens, self::REASONING_TOKENS),
+            'messages' => $out];
+        if ($this->reasoning) {
+            $body['reasoning_effort'] = 'low';
+        }
         foreach ($tools as $tool) {
             $body['tools'][] = ['type' => 'function', 'function' => ['name' => $tool['name'],
                 'description' => $tool['description'], 'parameters' => $tool['input_schema']]];
@@ -124,6 +134,11 @@ class openai extends connection {
             $tools,
             $maxtokens
         ));
+        if ($error !== '' && $this->reasoning && stripos($error, 'reasoning_effort') !== false) {
+            // A model without reasoning settings: ask again without them.
+            $this->reasoning = false;
+            return $this->send($system, $messages, $tools, $maxtokens);
+        }
         return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read($data);
     }
 
