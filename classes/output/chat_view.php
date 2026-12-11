@@ -267,6 +267,9 @@ class chat_view implements \core\output\named_templatable, \renderable {
             );
         }
         $out['checked'] = !empty($b['sources']) && empty($b['dropped']);
+        if (!empty($b['refused'])) {
+            $out['refused'] = ['text' => get_string('ai:query:refused', self::C, $b['refused'][0])];
+        }
         $out['followups'] = array_map(fn($f) => ['text' => str_replace('**', '', $names($f))], $b['followups'] ?? []);
         $out['hasfollowups'] = (bool) $out['followups'];
         $out['ask'] = str_replace('**', '', $names((string) ($b['ask'] ?? '')));
@@ -283,6 +286,29 @@ class chat_view implements \core\output\named_templatable, \renderable {
         $p = (array) ($m->blocks['permission'] ?? []);
         $waiting = $m->status === chat::PERMISSION;
         $rows = \local_chronifycompliance\report\base_report::number((int) ($p['rows'] ?? 0));
+        if (($p['kind'] ?? 'read') === 'query') {
+            return [
+                'kicker' => get_string('ai:query:kicker', self::C),
+                'title' => (string) ($p['title'] ?? ''),
+                'text' => (string) ($p['why'] ?? ''),
+                'query' => (string) ($p['query'] ?? ''),
+                'checkedlabel' => get_string('ai:query:checked', self::C),
+                'checks' => [
+                    ['text' => get_string('ai:query:check:one', self::C)],
+                    ['text' => get_string('ai:query:check:tables', self::C, implode(', ', (array) ($p['tables'] ?? [])))],
+                    ['text' => get_string('ai:query:check:scope', self::C)],
+                    ['text' => get_string('ai:query:check:limit', self::C, (object) [
+                        'rows' => \local_chronifycompliance\report\base_report::number(
+                            \local_chronifycompliance\ai\query::MAX_ROWS
+                        ),
+                        'seconds' => \local_chronifycompliance\ai\query::TIMEOUT,
+                    ])],
+                ],
+                'waiting' => $waiting,
+                'msg' => (int) $m->id,
+                'done' => $waiting ? '' : get_string('ai:read:done:' . $m->status, self::C, $rows),
+            ];
+        }
         return [
             'kicker' => get_string('ai:read:kicker', self::C),
             'title' => (string) ($p['title'] ?? ''),

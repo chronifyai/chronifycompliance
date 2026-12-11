@@ -91,7 +91,7 @@ final class toolbox_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $all = toolbox::all();
-        $this->assertCount(28, $all);
+        $this->assertCount(29, $all);
         foreach ($all as $name => $tool) {
             $def = $tool->definition();
             $this->assertSame($name, $def['name']);
@@ -103,7 +103,7 @@ final class toolbox_test extends \advanced_testcase {
             // The schema must survive JSON: providers receive it encoded.
             $this->assertNotFalse(json_encode($def));
         }
-        $this->assertCount(28, toolbox::definitions(context::current()));
+        $this->assertCount(29, toolbox::definitions(context::current()));
     }
 
     public function test_clean_arguments(): void {
@@ -137,7 +137,7 @@ final class toolbox_test extends \advanced_testcase {
             'ask_pool' => ['question' => 'who is overdue on required training'],
         ];
         foreach (toolbox::all() as $name => $tool) {
-            if ($name === 'prepared_read') {
+            if (in_array($name, chat::ASKS, true)) {
                 // Reads only after the person allows it, in the chat (reads_test).
                 continue;
             }
@@ -215,7 +215,7 @@ final class toolbox_test extends \advanced_testcase {
             glob(dirname(__DIR__, 2) . '/classes/ai/tools/*.php'),
             glob(dirname(__DIR__, 2) . '/classes/ai/reads/*.php')
         );
-        $this->assertCount(28 + 7, $files);
+        $this->assertCount(29 + 7, $files);
         foreach ($files as $file) {
             $this->assertDoesNotMatchRegularExpression($writes, file_get_contents($file), basename($file));
         }
