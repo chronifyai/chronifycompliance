@@ -143,6 +143,7 @@ class cleanup extends \core\task\scheduled_task {
         // Ask Chronify: question text after the days set on Connect AI, every row after a year.
         $counts['ailog'] = \local_chronifycompliance\ai\usage::cleanup($now);
         $counts['aichats'] = \local_chronifycompliance\ai\chat::cleanup($now);
+        $counts['aitasks'] = \local_chronifycompliance\plan\tasks::cleanup($now);
 
         // Fix plans of courses that no longer exist (normally removed when the course is deleted).
         $counts['fixplans'] = $this->delete(

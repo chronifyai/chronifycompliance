@@ -2644,6 +2644,17 @@
     "page:chat"
    ],
    "capability": "local/chronifycompliance:useai"
+  },
+  {
+   "id": "myplan",
+   "number": 217,
+   "area": "help",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:plan"
+   ],
+   "capability": "local/chronifycompliance:viewcoursereport"
   }
  ]
 }

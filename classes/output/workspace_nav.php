@@ -32,6 +32,7 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
     /** @var string[] Page key => script, in display order. */
     public const PAGES = [
         'dashboard' => 'index.php',
+        'plan' => 'plan.php',
         'chat' => 'chat.php',
         'completion' => 'completion.php',
         'security' => 'security.php',
@@ -41,7 +42,7 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
         'help' => 'help.php',
     ];
     /** @var string[] Pages a limited view (program manager, teacher, advisor) opens. */
-    public const LIMITED_PAGES = ['chat', 'reports', 'help'];
+    public const LIMITED_PAGES = ['plan', 'chat', 'reports', 'help'];
 
     /**
      * Constructor.

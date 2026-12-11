@@ -96,6 +96,8 @@ class app_shell implements \core\output\named_templatable, \renderable {
         if (!$limited) {
             $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
         }
+        // My plan counts the person's own open tasks, in every view.
+        $counts['plan'] = \local_chronifycompliance\plan\tasks::open_count((int) $GLOBALS['USER']->id);
         foreach (workspace_nav::get_pages() as $key => $url) {
             $count = $counts[$key] ?? 0;
             $active = $key === $this->active;
@@ -116,8 +118,12 @@ class app_shell implements \core\output\named_templatable, \renderable {
                 'subs' => $subs,
                 'mark' => $key === 'chat',
                 'count' => $count ?: null,
-                'countlabel' => $count ? get_string($key === 'notifications' ? 'nav:look' : 'nav:critical', $component, $count)
-                    : null,
+                'countlabel' => $count ? get_string(
+                    $key === 'notifications' ? 'nav:look' : ($key === 'plan' ? 'nav:open' : 'nav:critical'),
+                    $component,
+                    $count
+                ) : null,
+                'plain' => $key === 'plan',
             ];
         }
         $lastdata = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . refresher::TABLE . '}');

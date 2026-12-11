@@ -455,6 +455,16 @@
   },
   {
    "p": "The plan offers only the fixes the plugin already has. Fix it for me shows the same preview as on the dashboards, applies nothing until you confirm, and keeps an undo for every course it changes. Guided fix and Ask an expert work as on the problem itself. Figures and sentences that are not in your site's data are left out of the plan."
+  },
+  {
+   "h3": "My plan",
+   "id": "myplan"
+  },
+  {
+   "p": "My plan in the menu keeps your tasks: what to do, the course or person, where it came from, the owner, the due date and the status (To do, Doing, Done, Dropped). Add to my plan on an answer of Chronify, a fix plan or a problem adds one, due in a week; Add a task adds one by hand. Change the status from the status itself."
+  },
+  {
+   "p": "A task that comes from problems closes by itself when none of them is open any more: after the nightly scan, Check again or Fix it for me. It stays on the Open tab for a week with what closed it. My team shows the tasks of others: everyone's for site administrators, otherwise those you added and those about your courses. Closed tasks are kept for 12 months."
   }
  ]
 }

@@ -235,6 +235,12 @@ class chat_view implements \core\output\named_templatable, \renderable {
                 'tiles' => max(1, count($p['figures'])),
                 'first' => $p['first'] !== '' ? self::emphasis($names($p['first'])) : '',
                 'fix' => $fix,
+                'addplan' => plan_view::add_button(
+                    'message',
+                    (int) $m->id,
+                    get_string('plan:addplan', self::C),
+                    'lcc-tp-btn lcc-chat-sbtn'
+                ),
             ];
         }
         if (!empty($b['next'])) {
@@ -349,6 +355,12 @@ class chat_view implements \core\output\named_templatable, \renderable {
             'nexturl' => $i < count($ids) - 1 ? self::url($convid, $ids[$i + 1])->out(false) : null,
             'closeurl' => self::url($convid)->out(false),
         ];
+        $pager['add'] = plan_view::add_button(
+            'message',
+            (int) $m->id,
+            get_string('plan:addto', self::C),
+            'lcc-tp-btn lcc-chat-sbtn'
+        );
         if (!empty($m->blocks['plan'])) {
             return $pager + $this->plan_panel($m->blocks['plan'], $m->blocks['sources'] ?? [], $names);
         }
