@@ -85,6 +85,26 @@
                     <div class="lcc-chat-body">
                         {{#read}}<div class="lcc-chat-read"><span aria-hidden="true"></span>{{read}}</div>{{/read}}
                         {{#paragraphs}}<p>{{{html}}}</p>{{/paragraphs}}
+                        {{#permissions}}
+                        <div class="lcc-chat-permission{{^waiting}} is-done{{/waiting}}">
+                            <div class="lcc-chat-permkicker">{{kicker}}</div>
+                            <b>{{title}}</b>
+                            <p>{{text}}</p>
+                            {{#query}}<details open><summary>{{#str}}ai:read:showquery, local_chronifycompliance{{/str}}</summary><pre>{{query}}</pre></details>{{/query}}
+                            {{#checkedlabel}}<div class="lcc-chat-permchecked">{{checkedlabel}}</div>{{/checkedlabel}}
+                            <ul>{{#checks}}<li><span aria-hidden="true">&#10003;</span>{{text}}</li>{{/checks}}</ul>
+                            {{#waiting}}
+                            <form class="lcc-chat-actions" method="post" action="{{formurl}}">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="msg" value="{{msg}}">
+                                <button type="submit" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" name="read" value="allow">{{#str}}ai:read:allow, local_chronifycompliance{{/str}}</button>
+                                <button type="submit" class="lcc-tp-btn lcc-chat-sbtn" name="read" value="notnow">{{#str}}ai:read:notnow, local_chronifycompliance{{/str}}</button>
+                            </form>
+                            {{/waiting}}
+                            {{#done}}<div class="lcc-chat-permdone">{{done}}</div>{{/done}}
+                        </div>
+                        {{/permissions}}
+                        {{#refused}}<div class="lcc-chat-refused"><span>{{#str}}ai:read:refused, local_chronifycompliance{{/str}}</span>{{text}}</div>{{/refused}}
                         {{#snapshot}}
                         <div class="lcc-chat-snap{{#open}} is-open{{/open}}{{#small}} is-small{{/small}}">
                             <div class="lcc-chat-snaphead">
@@ -157,7 +177,7 @@
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
                 <input type="hidden" name="conv" value="{{conv}}">
                 <label class="sr-only visually-hidden" for="lcc-chat-q">{{#str}}ai:chat:ask, local_chronifycompliance{{/str}}</label>
-                <textarea id="lcc-chat-q" name="q" rows="1" maxlength="1000" required placeholder="{{#hasmessages}}{{#str}}ai:chat:reply, local_chronifycompliance{{/str}}{{/hasmessages}}{{^hasmessages}}{{#str}}ai:chat:ask, local_chronifycompliance{{/str}}{{/hasmessages}}" data-region="chat-input"></textarea>
+                <textarea id="lcc-chat-q" name="q" rows="1" maxlength="1000" required placeholder="{{#waiting}}{{#str}}ai:read:orask, local_chronifycompliance{{/str}}{{/waiting}}{{^waiting}}{{#hasmessages}}{{#str}}ai:chat:reply, local_chronifycompliance{{/str}}{{/hasmessages}}{{^hasmessages}}{{#str}}ai:chat:ask, local_chronifycompliance{{/str}}{{/hasmessages}}{{/waiting}}" data-region="chat-input"></textarea>
                 <div class="lcc-chat-composerfoot">
                     <span class="lcc-chat-sees">{{#str}}ai:chat:seeslabel, local_chronifycompliance, {{sees}}{{/str}}</span>
                     <span class="lcc-chat-only">{{#str}}ai:chat:only, local_chronifycompliance{{/str}}</span>

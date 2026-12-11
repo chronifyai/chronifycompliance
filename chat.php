@@ -54,6 +54,15 @@ if (($explain || $section !== '') && settings::can_ask()) {
     redirect(chat_view::url($out['conv'], $plan));
 }
 
+$read = optional_param('read', '', PARAM_ALPHA);
+if (($read === 'allow' || $read === 'notnow') && settings::can_ask()) {
+    // The person's choice on a prepared read card.
+    require_sesskey();
+    core_php_time_limit::raise(chat::MAX_ROUNDS * \local_chronifycompliance\ai\connection::TIMEOUT);
+    $out = chat::resume(required_param('msg', PARAM_INT), $read === 'allow', \local_chronifycompliance\ai\context::current());
+    redirect(new moodle_url(chat_view::url($out['conv']), null, 'lcc-chat-end'));
+}
+
 $question = optional_param('q', '', PARAM_TEXT);
 if ($question !== '' && settings::can_ask()) {
     // From the reply box (a post) or from Ask Chronify in the Ask box (a link carrying the session key).

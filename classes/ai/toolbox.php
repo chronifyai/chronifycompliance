@@ -53,6 +53,7 @@ class toolbox {
         tools\messages_sent::class,
         tools\search_help::class,
         tools\ask_pool::class,
+        tools\prepared_read::class,
     ];
 
     /**

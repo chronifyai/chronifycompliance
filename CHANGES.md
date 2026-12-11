@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.40.0 (2026-12-10): Prepared reads
+
+- When the plugin's own data cannot answer, Chronify can ask to read Moodle™'s own records with one of five prepared
+  reads: quiz attempts, the grade book, assignment submissions, a course's log in a date range, and a course's
+  enrolment methods. The chat pauses on a card that says what would be read and about how many rows; nothing is read
+  until you choose Allow once, and Not now lets Chronify go on without it.
+- Each read is a fixed query: read only, within the course and people you may see, at most 1,000 rows. What you chose
+  and how many rows were read are logged in What was sent.
+
 ## 1.39.2 (2026-12-10): Save an answer
 
 - Beside a report of Chronify: Save as dashboard keeps it on your dashboards, where it is read again from the plugin's

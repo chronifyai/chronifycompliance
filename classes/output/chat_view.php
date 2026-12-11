@@ -175,6 +175,7 @@ class chat_view implements \core\output\named_templatable, \renderable {
             'sees' => self::sees(),
             'keep' => get_string('ai:chat:keep', self::C, (int) \local_chronifycompliance\ai\settings::get('aikeepdays')),
             'showmenuurl' => $this->conv ? self::url((int) $this->conv->id)->out(false) : self::url()->out(false),
+            'waiting' => (bool) array_filter($this->messages, fn($m) => $m->status === chat::PERMISSION),
         ];
         if ($this->split()) {
             $data['panel'] = $this->panel($reports);
@@ -193,7 +194,9 @@ class chat_view implements \core\output\named_templatable, \renderable {
         $b = $m->blocks ?? [];
         $names = $this->names($b);
         $text = $names((string) $m->text);
-        $out = ['assistant' => true, 'failed' => $m->status !== chat::OK,
+        $card = in_array($m->status, [chat::PERMISSION, chat::ALLOWED, chat::DECLINED, chat::SKIPPED], true)
+            ? $this->permission($m) : null;
+        $out = ['assistant' => true, 'failed' => !$card && $m->status !== chat::OK, 'permissions' => $card ? [$card] : [],
             'paragraphs' => self::paragraphs($text)];
         if ($m->toolnames) {
             $out['read'] = get_string('ai:chat:read', self::C, \core_text::strtoupper(implode(', ', array_map(
@@ -268,6 +271,30 @@ class chat_view implements \core\output\named_templatable, \renderable {
         $out['hasfollowups'] = (bool) $out['followups'];
         $out['ask'] = str_replace('**', '', $names((string) ($b['ask'] ?? '')));
         return $out;
+    }
+
+    /**
+     * A prepared read card: waiting for the person, or what they chose.
+     *
+     * @param \stdClass $m
+     * @return array
+     */
+    private function permission(\stdClass $m): array {
+        $p = (array) ($m->blocks['permission'] ?? []);
+        $waiting = $m->status === chat::PERMISSION;
+        $rows = \local_chronifycompliance\report\base_report::number((int) ($p['rows'] ?? 0));
+        return [
+            'kicker' => get_string('ai:read:kicker', self::C),
+            'title' => (string) ($p['title'] ?? ''),
+            'text' => trim((string) ($p['why'] ?? '') . ' ' . get_string('ai:read:about', self::C, $rows)),
+            'checks' => array_map(
+                fn($k) => ['text' => get_string('ai:read:check:' . $k, self::C)],
+                ['scope', 'nochange', 'logged']
+            ),
+            'waiting' => $waiting,
+            'msg' => (int) $m->id,
+            'done' => $waiting ? '' : get_string('ai:read:done:' . $m->status, self::C, $rows),
+        ];
     }
 
     /**

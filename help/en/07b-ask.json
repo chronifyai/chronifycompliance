@@ -447,6 +447,16 @@
    ]
   },
   {
+   "h3": "When Chronify asks to read more",
+   "id": "preparedreads"
+  },
+  {
+   "p": "Chronify answers from the plugin's own tables first. When they do not have what a question needs, such as each quiz attempt or each grade item, Chronify may ask to read Moodle™'s own records with a prepared read: quiz attempts, the grade book, assignment submissions, a course's log in a date range, or a course's enrolment methods. The chat pauses on a card that names the read and about how many rows it would bring."
+  },
+  {
+   "p": "Nothing is read until you choose Allow once, and only for that question. Each read is a fixed, read only query, limited to the course and people you may see and to 1,000 rows. Not now lets Chronify answer without it, or you can ask something else instead. Every choice and the number of rows read are listed in What was sent."
+  },
+  {
    "h3": "Save an answer",
    "id": "saveanswer"
   },

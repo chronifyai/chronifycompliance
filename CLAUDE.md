@@ -72,7 +72,7 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
 
 ## Folder map
 
-- `classes/ai/` Ask Chronify (Stage X): `toolbox` and the 27 read-only tools in `classes/ai/tools/` (each a thin wrapper
+- `classes/ai/` Ask Chronify (Stage X): `toolbox` and the 28 read-only tools in `classes/ai/tools/` (each a thin wrapper
   over the classes the pages use, filtered by `local\scope`, capped at 200 rows with paging, stamped with the data's age);
   `connection` with the adapters in `classes/ai/providers/` (Claude, OpenAI, Moodle™'s AI providers), `settings`,
   `usage` (the `ailog` table and the limits); the pages Connect AI and What was sent (`ai.php`, `output\ai_view`);
@@ -87,7 +87,10 @@ controls, shows one health score, and fixes what it finds. Built on Completion D
   (step X5b, `ai\briefing`): the task `write_ai_briefings` (Monday 5:30) writes, as each site administrator, a chat of kind
   `briefing:<week>` whenever AI is connected (not optional), and the notification `aibriefing` (on by default) sends it at 7:00; saved answers
   (step X5c, `ai\saved`): a report keeps its tool call and drawing (`call`, `spec`), and dashboard items `{t, a, s}` read that
-  tool again as the viewer each time (`dashboards.php?action=saveai` and `aipdf`)
+  tool again as the viewer each time (`dashboards.php?action=saveai` and `aipdf`); prepared reads (step X6,
+  `classes/ai/reads/`): five fixed read only queries of Moodle's own tables (1,000 rows, scope checked), asked for with the
+  tool `prepared_read`; the chat pauses on a card (message status `permission`, state kept in its blocks) and
+  `chat::resume()` reads and goes on after Allow once, or goes on without it after Not now; choices logged in `ailog`
 - `classes/ask/` Ask: the question pool (`data/questions.json`), matching and answers
 - `classes/check/` engine (`base_check`, registry, auditors, `finding`) and the checks by pack
 - `classes/fix/` fixer, previews, fix log, undo
