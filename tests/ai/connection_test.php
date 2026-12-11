@@ -243,10 +243,38 @@ final class connection_test extends \advanced_testcase {
         // Mocked answers are given last first.
         \curl::mock_response(json_encode(['choices' => [['message' => ['content' => 'OK'], 'finish_reason' => 'stop']]]));
         \curl::mock_response(json_encode(['error' => ['message' => 'Function tools with reasoning_effort are not supported ' .
-            'for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set ' .
-            "reasoning_effort to 'none'."]]));
+            "for gpt-6.2-sol. Set reasoning_effort to 'none'."]]));
         $reply = $openai->send('System', [['role' => 'user', 'text' => 'Hi']], [], 20);
         $this->assertSame('OK', $reply->text);
         $this->assertSame('none', $openai->body('System', [], [], 20)['reasoning_effort']);
+    }
+
+    public function test_openai_moves_to_the_responses_api_when_a_model_asks_for_it(): void {
+        $this->resetAfterTest();
+        $openai = new providers\openai('gpt-6.2-sol-r', 'sk-test');
+        $tools = [['name' => 'list_courses', 'description' => 'Courses', 'input_schema' => ['type' => 'object']]];
+        // Mocked answers are given last first.
+        \curl::mock_response(json_encode(['status' => 'completed', 'usage' => ['input_tokens' => 9, 'output_tokens' => 4],
+            'output' => [['type' => 'reasoning', 'summary' => []],
+            ['type' => 'function_call', 'call_id' => 'c1', 'name' => 'list_courses', 'arguments' => '{"limit":5}']]]));
+        \curl::mock_response(json_encode(['error' => ['message' => 'Function tools with reasoning_effort are not supported ' .
+            'for gpt-6.2-sol-r in /v1/chat/completions. To use function tools, use /v1/responses or set ' .
+            "reasoning_effort to 'none'."]]));
+        $reply = $openai->send('System', [['role' => 'user', 'text' => 'Hi']], $tools, 20);
+        $this->assertSame(reply::TOOLS, $reply->stop);
+        $this->assertSame([['id' => 'c1', 'name' => 'list_courses', 'args' => ['limit' => 5]]], $reply->calls);
+        $this->assertSame(9, $reply->tokensin);
+
+        // The next round goes straight to the Responses API with the call and its result.
+        $body = $openai->responses_body('System', [['role' => 'user', 'text' => 'Hi'],
+            ['role' => 'assistant', 'text' => '', 'calls' => $reply->calls],
+            ['role' => 'tool', 'results' => [['id' => 'c1', 'content' => '{"rows":[]}']]]], $tools, 20);
+        $this->assertFalse($body['store']);
+        $this->assertSame('function_call', $body['input'][1]['type']);
+        $this->assertSame('function_call_output', $body['input'][2]['type']);
+        $this->assertSame('list_courses', $body['tools'][0]['name']);
+        \curl::mock_response(json_encode(['status' => 'completed', 'output' => [['type' => 'message',
+            'content' => [['type' => 'output_text', 'text' => 'You have 5 courses.']]]]]));
+        $this->assertSame('You have 5 courses.', $openai->send('System', [['role' => 'user', 'text' => 'Hi']], $tools, 20)->text);
     }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.5 (2026-12-11): OpenAI Responses API
+
+- Models that take function tools only through OpenAI's Responses API (gpt-6.2-sol and others) now answer through it, still
+  thinking a little before each step. Nothing is stored at OpenAI (`store` false). Other models keep Chat Completions.
+
 ## 1.41.4 (2026-12-11): OpenAI models that take tools only without reasoning
 
 - When OpenAI says a model takes function tools only with reasoning effort none (gpt-6.2-sol and others), Chronify asks

@@ -20,7 +20,8 @@ use local_chronifycompliance\ai\connection;
 use local_chronifycompliance\ai\reply;
 
 /**
- * OpenAI, through the Chat Completions API with the administrator's own key and its function calling.
+ * OpenAI with the administrator's own key and its function calling: the Chat Completions API, or the Responses API for
+ * models that take tools there only.
  *
  * @package    local_chronifycompliance
  * @copyright  2026 ChronifyAI, LLC {@link https://compliance.chronifyai.com}
@@ -33,6 +34,8 @@ class openai extends connection {
     public const REASONING_TOKENS = 8000;
     /** @var string Reasoning effort asked for: low first, none where tools need it, '' for models without the setting. */
     private string $effort = 'low';
+    /** @var bool[] Models that answer with tools only through the Responses API, learned from their errors. */
+    private static array $responses = [];
 
     /**
      * Id.
@@ -128,18 +131,116 @@ class openai extends connection {
      * @return reply
      */
     public function send(string $system, array $messages, array $tools, int $maxtokens = 2000): reply {
+        if (!empty(self::$responses[$this->model()])) {
+            return $this->send_responses($system, $messages, $tools, $maxtokens);
+        }
         [$data, , $error] = $this->post(self::URL . 'chat/completions', $this->headers(), $this->body(
             $system,
             $messages,
             $tools,
             $maxtokens
         ));
+        if ($error !== '' && stripos($error, '/v1/responses') !== false) {
+            // The model takes tools only through the Responses API, where it may still think: use it from now on.
+            self::$responses[$this->model()] = true;
+            return $this->send_responses($system, $messages, $tools, $maxtokens);
+        }
         if ($error !== '' && $this->effort !== '' && stripos($error, 'reasoning_effort') !== false) {
             // Some models take tools only with no reasoning, others take no reasoning setting at all: ask again.
             $this->effort = ($this->effort === 'low' && stripos($error, "'none'") !== false) ? 'none' : '';
             return $this->send($system, $messages, $tools, $maxtokens);
         }
         return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read($data);
+    }
+
+    /**
+     * Send through the Responses API.
+     *
+     * @param string $system
+     * @param array $messages
+     * @param array $tools
+     * @param int $maxtokens
+     * @return reply
+     */
+    private function send_responses(string $system, array $messages, array $tools, int $maxtokens): reply {
+        $body = $this->responses_body($system, $messages, $tools, $maxtokens);
+        [$data, , $error] = $this->post(self::URL . 'responses', $this->headers(), $body);
+        if ($error !== '' && isset($body['reasoning']) && stripos($error, 'reasoning') !== false) {
+            // A model without reasoning settings: ask again without them.
+            $this->effort = '';
+            $body = $this->responses_body($system, $messages, $tools, $maxtokens);
+            [$data, , $error] = $this->post(self::URL . 'responses', $this->headers(), $body);
+        }
+        return $error !== '' || !$data ? reply::failed($error ?: 'No answer.') : self::read_responses($data);
+    }
+
+    /**
+     * The request body for the Responses API. Nothing is stored at OpenAI.
+     *
+     * @param string $system
+     * @param array $messages
+     * @param array $tools
+     * @param int $maxtokens
+     * @return array
+     */
+    public function responses_body(string $system, array $messages, array $tools, int $maxtokens): array {
+        $input = [];
+        foreach ($messages as $m) {
+            if ($m['role'] === 'user') {
+                $input[] = ['role' => 'user', 'content' => (string) $m['text']];
+            } else if ($m['role'] === 'assistant') {
+                if ((string) ($m['text'] ?? '') !== '') {
+                    $input[] = ['role' => 'assistant', 'content' => (string) $m['text']];
+                }
+                foreach ($m['calls'] ?? [] as $call) {
+                    $input[] = ['type' => 'function_call', 'call_id' => (string) $call['id'], 'name' => (string) $call['name'],
+                        'arguments' => json_encode((object) $call['args'])];
+                }
+            } else if ($m['role'] === 'tool') {
+                foreach ($m['results'] as $result) {
+                    $input[] = ['type' => 'function_call_output', 'call_id' => (string) $result['id'],
+                        'output' => (string) $result['content']];
+                }
+            }
+        }
+        $body = ['model' => $this->model(), 'instructions' => $system, 'input' => $input, 'store' => false,
+            'max_output_tokens' => max($maxtokens, self::REASONING_TOKENS)];
+        if ($this->effort !== '') {
+            $body['reasoning'] = ['effort' => 'low'];
+        }
+        foreach ($tools as $tool) {
+            $body['tools'][] = ['type' => 'function', 'name' => $tool['name'], 'description' => $tool['description'],
+                'parameters' => $tool['input_schema']];
+        }
+        return $body;
+    }
+
+    /**
+     * Read an answer of the Responses API.
+     *
+     * @param array $data
+     * @return reply
+     */
+    public static function read_responses(array $data): reply {
+        $r = new reply();
+        foreach ((array) ($data['output'] ?? []) as $item) {
+            if (($item['type'] ?? '') === 'message') {
+                foreach ((array) ($item['content'] ?? []) as $part) {
+                    if (($part['type'] ?? '') === 'output_text') {
+                        $r->text .= (string) ($part['text'] ?? '');
+                    }
+                }
+            } else if (($item['type'] ?? '') === 'function_call') {
+                $args = json_decode((string) ($item['arguments'] ?? '{}'), true);
+                $r->calls[] = ['id' => (string) ($item['call_id'] ?? ''), 'name' => (string) ($item['name'] ?? ''),
+                    'args' => is_array($args) ? $args : []];
+            }
+        }
+        $cut = ($data['status'] ?? '') === 'incomplete' && ($data['incomplete_details']['reason'] ?? '') === 'max_output_tokens';
+        $r->stop = $r->calls ? reply::TOOLS : ($cut ? reply::MAX : reply::END);
+        $r->tokensin = (int) ($data['usage']['input_tokens'] ?? 0);
+        $r->tokensout = (int) ($data['usage']['output_tokens'] ?? 0);
+        return $r;
     }
 
     /**
