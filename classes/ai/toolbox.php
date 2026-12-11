@@ -54,6 +54,7 @@ class toolbox {
         tools\search_help::class,
         tools\ask_pool::class,
         tools\prepared_read::class,
+        tools\propose_query::class,
     ];
 
     /**

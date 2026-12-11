@@ -48,6 +48,8 @@ class chat {
     public const LIMIT = 'limit';
     /** @var string Not answered: the connection failed. */
     public const ERROR = 'error';
+    /** @var string[] Tools whose call waits for the person's permission. */
+    public const ASKS = ['prepared_read', 'propose_query'];
     /** @var string Waits for the person to allow a prepared read. */
     public const PERMISSION = 'permission';
     /** @var string The person allowed the read. */
@@ -164,7 +166,7 @@ class chat {
             $blocks = ['permission' => $out['pending']['card'], 'pending' => $out['pending']['call'],
                 'state' => ['messages' => $out['messages'], 'results' => $out['results'], 'round' => $out['round'],
                     'tokensin' => $out['tokensin'], 'tokensout' => $out['tokensout'], 'live' => $out['live'],
-                    'partial' => $out['partial'], 'aliases' => $context->aliases()],
+                    'partial' => $out['partial'], 'aliases' => $context->aliases(), 'refused' => $out['refused']],
                 'question' => $question, 'focus' => $focus];
             $id = self::store((int) $conv->id, $context->userid, 'assistant', $text !== '' ? $text
                 : get_string('ai:read:intro', self::C), $blocks, $names, self::PERMISSION, $now);
@@ -173,6 +175,7 @@ class chat {
         $answer = answer::build($out['text'], $results, $question);
         $answer['aliases'] = array_flip($context->aliases());
         $answer['prompt'] = prompt::VERSION;
+        $answer['refused'] = array_values(array_unique($out['refused']));
         usage::record($log + ['dropped' => $answer['dropped']], $now);
         $id = self::store((int) $conv->id, $context->userid, 'assistant', $answer['text'], $answer, $names, self::OK, $now);
         return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::OK];
@@ -199,11 +202,15 @@ class chat {
         $state = $b['state'];
         $context->remember((array) ($state['aliases'] ?? []));
         $call = $b['pending'];
-        $read = reads\reads::get((string) $call['args']['read']);
         $title = (string) $b['permission']['title'];
-        if ($allow && $read) {
-            $args = $read->check($call['args'], $context);
-            $result = $read->run($args, $context);
+        $isquery = ($b['permission']['kind'] ?? 'read') === 'query';
+        $read = $isquery ? null : reads\reads::get((string) ($call['args']['read'] ?? ''));
+        if ($allow && $isquery && !has_capability(query::CAPABILITY, \context_system::instance(), $context->userid)) {
+            throw new \required_capability_exception(\context_system::instance(), query::CAPABILITY, 'nopermissions', '');
+        }
+        if ($allow && ($read || $isquery)) {
+            $result = $isquery ? query::run((string) $b['permission']['query'], $call['args'], $context)
+                : $read->run($read->check($call['args'], $context), $context);
             $choice = get_string('ai:read:log:allowed', self::C, (object) ['title' => $title, 'rows' => count($result->rows)]);
             $b['permission']['rows'] = count($result->rows);
         } else {
@@ -219,7 +226,7 @@ class chat {
             'blocks' => json_encode($keep, JSON_UNESCAPED_UNICODE)]);
         $DB->set_field(self::CONV, 'timemodified', $now, ['id' => $conv->id]);
 
-        $state['results'][$call['id']] = ['name' => 'prepared_read', 'args' => $call['args'], 'stored' => $result->store()];
+        $state['results'][$call['id']] = ['name' => $call['name'], 'args' => $call['args'], 'stored' => $result->store()];
         $partial = (array) ($state['partial'] ?? []);
         $partial[] = ['id' => $call['id'], 'name' => $call['name'], 'content' => self::content($result)];
         $state['messages'][] = ['role' => 'tool', 'results' => $partial];
@@ -359,6 +366,7 @@ class chat {
         $results = $state['results'];
         $tokensin = (int) $state['tokensin'];
         $tokensout = (int) $state['tokensout'];
+        $refused = (array) ($state['refused'] ?? []);
         $done = function (
             $text,
             $error = '',
@@ -370,11 +378,12 @@ class chat {
             &$messages,
             &$tokensin,
             &$tokensout,
+            &$refused,
             $state
         ): array {
             return ['text' => $text, 'results' => $results, 'tokensin' => $tokensin, 'tokensout' => $tokensout,
                 'error' => $error, 'pending' => $pending, 'messages' => $messages, 'partial' => $partial, 'round' => $round,
-                'live' => $state['live']];
+                'live' => $state['live'], 'refused' => $refused];
         };
         for ($round = (int) $state['round']; $round <= self::MAX_ROUNDS; $round++) {
             // The last round has no tools, so the model must answer with what it has.
@@ -391,8 +400,13 @@ class chat {
             $out = [];
             $pending = null;
             foreach ($reply->calls as $call) {
-                if ($call['name'] === 'prepared_read') {
-                    $card = $pending ? 'Ask for one read at a time.' : self::card($call['args'], $context);
+                if (in_array($call['name'], self::ASKS, true)) {
+                    $card = $pending ? 'Ask for one read at a time.' : self::card($call['name'], $call['args'], $context);
+                    if (is_array($card) && isset($card['refused'])) {
+                        // The person never sees a query the plugin refused; the answer says one was.
+                        $refused[] = $card['refused'];
+                        $card = 'Refused by the plugin: ' . $card['refused'] . '. Go on without it.';
+                    }
                     if (is_array($card)) {
                         $pending = ['card' => $card, 'call' => ['id' => $call['id'], 'name' => $call['name'],
                             'args' => $card['args']]];
@@ -414,13 +428,18 @@ class chat {
     }
 
     /**
-     * The card of a prepared read the model asks for: what it reads and about how many rows; or what is wrong with it.
+     * The card of a prepared read or a query the model asks for: what it reads and about how many rows; or what is wrong
+     * with it.
      *
+     * @param string $name prepared_read or propose_query
      * @param array $args As the model sent them.
      * @param context $context
      * @return array|string Card (title, why, rows, read, args), or the reason it cannot be asked for.
      */
-    private static function card(array $args, context $context): array|string {
+    private static function card(string $name, array $args, context $context): array|string {
+        if ($name === 'propose_query') {
+            return self::query_card($args, $context);
+        }
         $tool = toolbox::all()['prepared_read'];
         if (!$tool->allowed($context)) {
             return 'Not available to this person.';
@@ -435,7 +454,7 @@ class chat {
         }
         try {
             $checked = $read->check($clean, $context);
-            return ['title' => $read->title($checked, $context), 'why' => $read->why(),
+            return ['kind' => 'read', 'title' => $read->title($checked, $context), 'why' => $read->why(),
                 'rows' => min(reads\read::MAX_ROWS, $read->estimate($checked, $context)), 'read' => $read->id(),
                 'args' => $clean];
         } catch (unavailable $e) {
@@ -443,6 +462,50 @@ class chat {
         } catch (\invalid_parameter_exception $e) {
             return $e->getMessage();
         }
+    }
+
+    /**
+     * The card of a query Chronify wrote, after the plugin checked it; or why it cannot be asked for.
+     *
+     * @param array $args question, explain, sql, course, person, from, to, as the model sent them
+     * @param context $context
+     * @return array|string Card (kind, title, why, query, tables, args), refused (the reason), or what is wrong.
+     */
+    private static function query_card(array $args, context $context): array|string {
+        if (!toolbox::all()['propose_query']->allowed($context)) {
+            return 'Not available to this person.';
+        }
+        $words = fn($v, $max) => \core_text::substr(trim(strip_tags((string) $v)), 0, $max);
+        $sql = trim((string) ($args['sql'] ?? ''));
+        $question = $words($args['question'] ?? '', 200);
+        $course = (int) ($args['course'] ?? 0);
+        if ($sql === '' || $question === '' || !$course) {
+            return 'Missing question, sql or course.';
+        }
+        [$ok, $why, $tables] = query::check($sql);
+        if (!$ok) {
+            return ['refused' => $why];
+        }
+        try {
+            $context->course($course);
+            $clean = ['courseid' => $course, 'person' => 0, 'from' => 0, 'to' => $context->now];
+            if (!empty($args['person'])) {
+                $clean['person'] = (int) $context->person((int) $args['person'])->id;
+            }
+            foreach (['from', 'to'] as $key) {
+                if (!empty($args[$key])) {
+                    $time = strtotime((string) $args[$key] . ($key === 'to' ? ' 23:59:59' : ' 00:00:00'));
+                    if ($time === false) {
+                        return $key . ' must be a date like 2026-11-01.';
+                    }
+                    $clean[$key] = $time;
+                }
+            }
+        } catch (unavailable $e) {
+            return 'Not available to this person: the course or person is outside what they may see.';
+        }
+        return ['kind' => 'query', 'title' => $question, 'why' => $words($args['explain'] ?? '', 400), 'query' => $sql,
+            'tables' => $tables, 'rows' => query::MAX_ROWS, 'args' => $clean];
     }
 
     /**

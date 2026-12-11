@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.41.0 (2026-12-10): Queries Chronify writes
+
+- For people with the capability Allow AI queries (site administrators; no other role has it by default), Chronify can
+  write one query of Moodle™'s own tables when neither the plugin's data nor a prepared read can answer.
+- The plugin checks every query before you see it: one SELECT, learning record tables only (never passwords, sessions,
+  keys or configuration), columns by name, no emails or other contact details, no comments, second statements, writes,
+  waits or file reads, and about one course you may see. A query that fails the check is refused; the answer says so.
+- A checked query waits on a card with the question, the query and what was checked. After Allow once it runs read only,
+  at most 1,000 rows and 10 seconds, and people outside what you may see are left out. Every choice is logged in What
+  was sent.
+
 ## 1.40.0 (2026-12-10): Prepared reads
 
 - When the plugin's own data cannot answer, Chronify can ask to read Moodle™'s own records with one of five prepared

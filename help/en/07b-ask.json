@@ -457,6 +457,9 @@
    "p": "Nothing is read until you choose Allow once, and only for that question. Each read is a fixed, read only query, limited to the course and people you may see and to 1,000 rows. Not now lets Chronify answer without it, or you can ask something else instead. Every choice and the number of rows read are listed in What was sent."
   },
   {
+   "p": "People with the capability Allow AI queries (site administrators, unless you give it to another role) may also see a query Chronify wrote, when no prepared read fits. The plugin checks it before you see it: one read only statement, learning record tables only (never passwords, sessions, keys or configuration), columns named one by one with no emails or contact details, and about one course you may see. The card shows the question, the query and what was checked. After Allow once it runs within your scope, at most 1,000 rows and 10 seconds. A query that fails the check is refused before you see it, and the answer says so."
+  },
+  {
    "h3": "Save an answer",
    "id": "saveanswer"
   },
