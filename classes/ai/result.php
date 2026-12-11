@@ -169,4 +169,29 @@ class result {
         }
         return $out;
     }
+
+    /**
+     * Everything in the result, to keep it while a chat waits for the person's permission.
+     *
+     * @return array
+     */
+    public function store(): array {
+        return get_object_vars($this);
+    }
+
+    /**
+     * A result kept with store().
+     *
+     * @param array $values
+     * @return self
+     */
+    public static function restore(array $values): self {
+        $r = new self();
+        foreach ($values as $key => $value) {
+            if (property_exists($r, $key)) {
+                $r->{$key} = $value;
+            }
+        }
+        return $r;
+    }
 }

@@ -140,6 +140,17 @@ class context {
     }
 
     /**
+     * Take up the aliases of an earlier part of the same chat, so Person 1 stays the same person.
+     *
+     * @param array $aliases User id => alias.
+     */
+    public function remember(array $aliases): void {
+        foreach ($aliases as $id => $alias) {
+            $this->aliases[(int) $id] = (string) $alias;
+        }
+    }
+
+    /**
      * Name of a course.
      *
      * @param \stdClass $course

@@ -12385,3 +12385,95 @@ textarea.lcc-nt-box {
     width: 100%;
     text-align: left;
 }
+/* Prepared reads (step X6): the card that asks the person to allow a read once, from the AIChatPermission board. */
+.lcc-chat-permission {
+    background: var(--lcc-surface);
+    border: 2px solid var(--lcc-ink);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lcc-chat-permission.is-done {
+    border-width: 1px;
+    border-color: var(--lcc-line);
+}
+.lcc-chat-permkicker {
+    font-family: var(--lcc-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.lcc-chat-permission > b {
+    font-size: 16px;
+    line-height: 1.35;
+}
+.lcc-app .lcc-chat-permission p {
+    margin: 0;
+}
+.lcc-app .lcc-chat-permission ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.lcc-chat-permission li {
+    display: flex;
+    gap: 8px;
+    font-size: 13.5px;
+}
+.lcc-chat-permission li > span {
+    color: var(--lcc-green);
+    font-weight: 700;
+}
+.lcc-chat-permission form {
+    margin: 0;
+}
+.lcc-chat-permdone {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-faint);
+    letter-spacing: .04em;
+}
+.lcc-chat-permission summary {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.lcc-app .lcc-chat-permission pre {
+    margin: 8px 0 0;
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    background: #f5f6f7;
+    border: 1px solid var(--lcc-line);
+    padding: 12px 14px;
+    white-space: pre-wrap;
+}
+.lcc-chat-permchecked {
+    font-family: var(--lcc-mono);
+    font-size: 10.5px;
+    color: var(--lcc-green);
+    letter-spacing: .06em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.lcc-chat-refused {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: #3a3f47;
+    border-left: 3px solid var(--lcc-crit);
+    padding: 4px 0 4px 12px;
+}
+.lcc-chat-refused > span {
+    font-family: var(--lcc-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--lcc-crit);
+    text-transform: uppercase;
+}

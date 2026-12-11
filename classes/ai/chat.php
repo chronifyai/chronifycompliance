@@ -48,6 +48,14 @@ class chat {
     public const LIMIT = 'limit';
     /** @var string Not answered: the connection failed. */
     public const ERROR = 'error';
+    /** @var string Waits for the person to allow a prepared read. */
+    public const PERMISSION = 'permission';
+    /** @var string The person allowed the read. */
+    public const ALLOWED = 'allowed';
+    /** @var string The person chose Not now. */
+    public const DECLINED = 'declined';
+    /** @var string The person asked something else instead. */
+    public const SKIPPED = 'skipped';
     /** @var string Component. */
     private const C = 'local_chronifycompliance';
 
@@ -101,12 +109,43 @@ class chat {
             return ['conv' => (int) $conv->id, 'message' => $id, 'status' => $status];
         }
 
-        [$raw, $results, $tokensin, $tokensout, $error] = self::run($connection, $history, $question, $context, $focus);
+        // A question in a chat that waits for a read goes on without it.
+        $DB->set_field(self::MSG, 'status', self::SKIPPED, ['convid' => $conv->id, 'status' => self::PERMISSION]);
+        $state = ['messages' => array_merge($history, [['role' => 'user', 'text' => $question]]), 'results' => [],
+            'round' => 0, 'tokensin' => 0, 'tokensout' => 0, 'live' => []];
+        return self::proceed($conv, $context, $connection, $question, $focus, $state, $now);
+    }
+
+    /**
+     * Run the model from a state and keep what comes of it: an answer, an error, or a card asking for a read.
+     *
+     * @param \stdClass $conv
+     * @param context $context
+     * @param connection $connection
+     * @param string $question
+     * @param string $focus
+     * @param array $state messages, results (kept), round, tokensin, tokensout, live (what the person chose for reads)
+     * @param int $now
+     * @return array conv, message, status
+     */
+    private static function proceed(
+        \stdClass $conv,
+        context $context,
+        connection $connection,
+        string $question,
+        string $focus,
+        array $state,
+        int $now
+    ): array {
+        $out = self::run_state($connection, $state, $context, $focus);
+        $results = array_map(fn($r) => $r + ['result' => result::restore($r['stored'])], $out['results']);
         $names = array_values(array_unique(array_column($results, 'name')));
-        if ($error !== '') {
-            usage::record(['userid' => $context->userid, 'provider' => $connection->id(), 'model' => $connection->model(),
-                'question' => $question, 'tools' => array_column($results, 'name'), 'tokensin' => $tokensin,
-                'tokensout' => $tokensout, 'names' => $context->sendnames, 'status' => self::ERROR, 'error' => $error], $now);
+        $log = ['userid' => $context->userid, 'provider' => $connection->id(), 'model' => $connection->model(),
+            'question' => $question, 'tools' => array_column($results, 'name'), 'tokensin' => $out['tokensin'],
+            'tokensout' => $out['tokensout'], 'names' => $context->sendnames, 'livereads' => count($out['live']),
+            'livestate' => $out['live'] ? implode('; ', $out['live']) : null];
+        if ($out['error'] !== '') {
+            usage::record($log + ['status' => self::ERROR, 'error' => $out['error']], $now);
             $id = self::store(
                 (int) $conv->id,
                 $context->userid,
@@ -119,14 +158,102 @@ class chat {
             );
             return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::ERROR];
         }
-        $answer = answer::build($raw, $results, $question);
+        if ($out['pending']) {
+            // The answer waits on a card; the model's words before it are checked like any answer.
+            [$text] = answer::check(trim(strip_tags($out['text'])), answer::allowed($results, $question));
+            $blocks = ['permission' => $out['pending']['card'], 'pending' => $out['pending']['call'],
+                'state' => ['messages' => $out['messages'], 'results' => $out['results'], 'round' => $out['round'],
+                    'tokensin' => $out['tokensin'], 'tokensout' => $out['tokensout'], 'live' => $out['live'],
+                    'partial' => $out['partial'], 'aliases' => $context->aliases()],
+                'question' => $question, 'focus' => $focus];
+            $id = self::store((int) $conv->id, $context->userid, 'assistant', $text !== '' ? $text
+                : get_string('ai:read:intro', self::C), $blocks, $names, self::PERMISSION, $now);
+            return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::PERMISSION];
+        }
+        $answer = answer::build($out['text'], $results, $question);
         $answer['aliases'] = array_flip($context->aliases());
         $answer['prompt'] = prompt::VERSION;
-        usage::record(['userid' => $context->userid, 'provider' => $connection->id(), 'model' => $connection->model(),
-            'question' => $question, 'tools' => array_column($results, 'name'), 'tokensin' => $tokensin,
-            'tokensout' => $tokensout, 'dropped' => $answer['dropped'], 'names' => $context->sendnames], $now);
+        usage::record($log + ['dropped' => $answer['dropped']], $now);
         $id = self::store((int) $conv->id, $context->userid, 'assistant', $answer['text'], $answer, $names, self::OK, $now);
         return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::OK];
+    }
+
+    /**
+     * The person's choice on a read card: Allow once reads and goes on; Not now goes on without it.
+     *
+     * @param int $messageid The card.
+     * @param bool $allow
+     * @param context $context
+     * @return array See ask().
+     * @throws \moodle_exception When the card is not theirs or already answered.
+     */
+    public static function resume(int $messageid, bool $allow, context $context): array {
+        global $DB;
+        $m = $DB->get_record(self::MSG, ['id' => $messageid, 'userid' => $context->userid, 'status' => self::PERMISSION]);
+        if (!$m) {
+            throw new \moodle_exception('ai:read:gone', self::C);
+        }
+        $conv = self::conversation((int) $m->convid, $context->userid);
+        $b = (array) json_decode((string) $m->blocks, true);
+        $now = $context->now;
+        $state = $b['state'];
+        $context->remember((array) ($state['aliases'] ?? []));
+        $call = $b['pending'];
+        $read = reads\reads::get((string) $call['args']['read']);
+        $title = (string) $b['permission']['title'];
+        if ($allow && $read) {
+            $args = $read->check($call['args'], $context);
+            $result = $read->run($args, $context);
+            $choice = get_string('ai:read:log:allowed', self::C, (object) ['title' => $title, 'rows' => count($result->rows)]);
+            $b['permission']['rows'] = count($result->rows);
+        } else {
+            $result = result::error('The person chose Not now. Answer as well as you can without this read, and say what ' .
+                'you could not check.');
+            $choice = get_string('ai:read:log:notnow', self::C, $title);
+        }
+        $b['permission']['choice'] = $allow ? 'allowed' : 'notnow';
+        // The card keeps what the person chose; the paused chat goes on in the answer.
+        $keep = $b;
+        unset($keep['state']);
+        $DB->update_record(self::MSG, (object) ['id' => $m->id, 'status' => $allow ? self::ALLOWED : self::DECLINED,
+            'blocks' => json_encode($keep, JSON_UNESCAPED_UNICODE)]);
+        $DB->set_field(self::CONV, 'timemodified', $now, ['id' => $conv->id]);
+
+        $state['results'][$call['id']] = ['name' => 'prepared_read', 'args' => $call['args'], 'stored' => $result->store()];
+        $partial = (array) ($state['partial'] ?? []);
+        $partial[] = ['id' => $call['id'], 'name' => $call['name'], 'content' => self::content($result)];
+        $state['messages'][] = ['role' => 'tool', 'results' => $partial];
+        $state['round']++;
+        $state['live'][] = $choice;
+        $connection = connection::for_site();
+        if (!$connection || !settings::can_ask($context->userid)) {
+            $id = self::store(
+                (int) $conv->id,
+                $context->userid,
+                'assistant',
+                get_string('ai:chat:off', self::C),
+                null,
+                null,
+                self::OFF,
+                $now
+            );
+            return ['conv' => (int) $conv->id, 'message' => $id, 'status' => self::OFF];
+        }
+        return self::proceed($conv, $context, $connection, (string) $b['question'], (string) ($b['focus'] ?? ''), $state, $now);
+    }
+
+    /**
+     * A tool result as the model reads it.
+     *
+     * @param result $result
+     * @return string
+     */
+    private static function content(result $result): string {
+        $json = json_encode($result->to_array(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (strlen($json) > self::RESULT_CHARS) {
+            $json = substr($json, 0, self::RESULT_CHARS) . '... (cut: ask for fewer rows with limit and page)';
+        }
+        return $json;
     }
 
     /**
@@ -208,37 +335,114 @@ class chat {
         context $context,
         string $focus = ''
     ): array {
+        $out = self::run_state($connection, ['messages' => array_merge($history, [['role' => 'user', 'text' => $question]]),
+            'results' => [], 'round' => 0, 'tokensin' => 0, 'tokensout' => 0, 'live' => []], $context, $focus);
+        $results = array_map(fn($r) => $r + ['result' => result::restore($r['stored'])], $out['results']);
+        return [$out['text'], $results, $out['tokensin'], $out['tokensout'], $out['error']];
+    }
+
+    /**
+     * Run the tools the model calls from a state, until it answers, errs, or asks for a prepared read, which pauses the
+     * chat until the person allows it.
+     *
+     * @param connection $connection
+     * @param array $state messages, results (call id => name, args, stored), round, tokensin, tokensout, live
+     * @param context $context
+     * @param string $focus
+     * @return array text, results, tokensin, tokensout, error, pending (card and call, or null), messages, partial (tool
+     *     results of the round so far), round, live
+     */
+    private static function run_state(connection $connection, array $state, context $context, string $focus): array {
         $system = prompt::system($context) . ($focus !== '' ? "\n\nThis chat: " . $focus : '');
         $tools = toolbox::definitions($context);
-        $messages = array_merge($history, [['role' => 'user', 'text' => $question]]);
-        $results = [];
-        $tokensin = 0;
-        $tokensout = 0;
-        for ($round = 0; $round <= self::MAX_ROUNDS; $round++) {
+        $messages = $state['messages'];
+        $results = $state['results'];
+        $tokensin = (int) $state['tokensin'];
+        $tokensout = (int) $state['tokensout'];
+        $done = function (
+            $text,
+            $error = '',
+            $pending = null,
+            $partial = [],
+            $round = 0
+        ) use (
+            &$results,
+            &$messages,
+            &$tokensin,
+            &$tokensout,
+            $state
+        ): array {
+            return ['text' => $text, 'results' => $results, 'tokensin' => $tokensin, 'tokensout' => $tokensout,
+                'error' => $error, 'pending' => $pending, 'messages' => $messages, 'partial' => $partial, 'round' => $round,
+                'live' => $state['live']];
+        };
+        for ($round = (int) $state['round']; $round <= self::MAX_ROUNDS; $round++) {
             // The last round has no tools, so the model must answer with what it has.
             $reply = $connection->send($system, $messages, $round < self::MAX_ROUNDS ? $tools : [], self::MAX_TOKENS);
             $tokensin += $reply->tokensin;
             $tokensout += $reply->tokensout;
             if ($reply->stop === reply::ERROR) {
-                return ['', $results, $tokensin, $tokensout, $reply->error];
+                return $done('', $reply->error);
             }
             if (!$reply->calls || $round === self::MAX_ROUNDS) {
-                return [$reply->text, $results, $tokensin, $tokensout, ''];
+                return $done($reply->text);
             }
             $messages[] = $reply->message();
             $out = [];
+            $pending = null;
             foreach ($reply->calls as $call) {
-                $result = toolbox::call($call['name'], $call['args'], $context);
-                $results[$call['id']] = ['name' => $call['name'], 'args' => $call['args'], 'result' => $result];
-                $json = json_encode($result->to_array(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-                if (strlen($json) > self::RESULT_CHARS) {
-                    $json = substr($json, 0, self::RESULT_CHARS) . '... (cut: ask for fewer rows with limit and page)';
+                if ($call['name'] === 'prepared_read') {
+                    $card = $pending ? 'Ask for one read at a time.' : self::card($call['args'], $context);
+                    if (is_array($card)) {
+                        $pending = ['card' => $card, 'call' => ['id' => $call['id'], 'name' => $call['name'],
+                            'args' => $card['args']]];
+                        continue;
+                    }
+                    $result = result::error($card);
+                } else {
+                    $result = toolbox::call($call['name'], $call['args'], $context);
                 }
-                $out[] = ['id' => $call['id'], 'name' => $call['name'], 'content' => $json];
+                $results[$call['id']] = ['name' => $call['name'], 'args' => $call['args'], 'stored' => $result->store()];
+                $out[] = ['id' => $call['id'], 'name' => $call['name'], 'content' => self::content($result)];
+            }
+            if ($pending) {
+                return $done($reply->text, '', $pending, $out, $round);
             }
             $messages[] = ['role' => 'tool', 'results' => $out];
         }
-        return ['', $results, $tokensin, $tokensout, 'No answer.'];
+        return $done('', 'No answer.');
+    }
+
+    /**
+     * The card of a prepared read the model asks for: what it reads and about how many rows; or what is wrong with it.
+     *
+     * @param array $args As the model sent them.
+     * @param context $context
+     * @return array|string Card (title, why, rows, read, args), or the reason it cannot be asked for.
+     */
+    private static function card(array $args, context $context): array|string {
+        $tool = toolbox::all()['prepared_read'];
+        if (!$tool->allowed($context)) {
+            return 'Not available to this person.';
+        }
+        $clean = toolbox::clean($tool, $args);
+        if (is_string($clean)) {
+            return $clean;
+        }
+        $read = reads\reads::get((string) $clean['read']);
+        if (!$read) {
+            return 'No such read.';
+        }
+        try {
+            $checked = $read->check($clean, $context);
+            return ['title' => $read->title($checked, $context), 'why' => $read->why(),
+                'rows' => min(reads\read::MAX_ROWS, $read->estimate($checked, $context)), 'read' => $read->id(),
+                'args' => $clean];
+        } catch (unavailable $e) {
+            return 'Not available to this person: the course or person is outside what they may see.';
+        } catch (\invalid_parameter_exception $e) {
+            return $e->getMessage();
+        }
     }
 
     /**
