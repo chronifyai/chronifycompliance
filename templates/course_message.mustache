@@ -55,7 +55,11 @@
             <label class="lcc-cr-msgfield" for="lcc-cr-msgtext">{{#str}}coursereport:msg:message, local_chronifycompliance{{/str}}<span class="lcc-cr-msgbox">{{#str}}coursereport:msg:edit, local_chronifycompliance{{/str}}</span></label>
             <div class="lcc-cr-msgtextwrap">
                 <div class="lcc-dmono lcc-cr-msgboxlabel">{{#toteachers}}{{#str}}coursereport:msg:boxlabelteacher, local_chronifycompliance{{/str}}{{/toteachers}}{{^toteachers}}{{#str}}coursereport:msg:boxlabel, local_chronifycompliance{{/str}}{{/toteachers}}</div>
-                <textarea id="lcc-cr-msgtext" name="text" rows="11" maxlength="5000">{{text}}</textarea>
+                <textarea id="lcc-cr-msgtext" name="text" rows="11">{{text}}</textarea>
+            </div>
+            <div class="lcc-nt-tokens" data-region="nt-tokens" data-target="lcc-cr-msgtext">
+                <span class="lcc-cr-msghint">{{#str}}notify:edit:insert, local_chronifycompliance{{/str}}</span>
+                {{#tokens}}<button type="button" class="lcc-nt-token" data-token="{{token}}" title="{{label}}">{{token}}</button>{{/tokens}}
             </div>
             {{#when}}
             <fieldset class="lcc-cr-msgwhen">
@@ -65,7 +69,7 @@
                 <span class="lcc-cr-msghint">{{known}}</span>
             </fieldset>
             {{/when}}
-            {{#placeholders}}<div class="lcc-cr-msghint">{{placeholders}}</div>{{/placeholders}}
+            {{#placeholders}}<div class="lcc-cr-msghint">{{placeholders}} {{#str}}notify:edit:linkhint, local_chronifycompliance{{/str}}</div>{{/placeholders}}
             {{#managers}}<label class="lcc-cr-msgcheck"><input type="checkbox" name="managers" value="1"{{#managerson}} checked{{/managerson}}><span>{{managers}}</span></label>{{/managers}}
             <div class="lcc-cr-msghow"><span class="lcc-dmono">{{#str}}coursereport:msg:how, local_chronifycompliance{{/str}}</span><br>{{how}}</div>
         </div>
@@ -184,5 +188,12 @@
         }
     });
 })();
+{{/js}}
+{{/choose}}
+{{^choose}}
+{{#js}}
+require(['local_chronifycompliance/token_chips'], function(chips) {
+    chips.init();
+});
 {{/js}}
 {{/choose}}

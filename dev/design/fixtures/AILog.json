@@ -57,8 +57,25 @@
    "live": "",
    "livenotnow": false,
    "tokens": "6,210",
-   "names": "Sent",
-   "error": ""
+   "names": "12 names",
+   "error": "",
+   "detail": {
+    "items": [
+     {
+      "label": "Read",
+      "value": "Course progress (6 courses), Overdue training, Course summary (Fire safety), Learners (Fire safety)"
+     },
+     {
+      "label": "Names",
+      "value": "12 people's names, in the learners list"
+     },
+     {
+      "label": "Sent to",
+      "value": "Claude (claude-sonnet-5-5), 5,940 tokens in, 270 out"
+     }
+    ],
+    "open": true
+   }
   },
   {
    "when": "10 Dec, 2:43 PM",
@@ -70,7 +87,7 @@
    "live": "",
    "livenotnow": false,
    "tokens": "11,480",
-   "names": "Sent",
+   "names": "12 names",
    "error": ""
   },
   {
@@ -83,7 +100,7 @@
    "live": "1 query, allowed",
    "livenotnow": false,
    "tokens": "8,905",
-   "names": "Sent",
+   "names": "4 names",
    "error": ""
   },
   {
@@ -96,7 +113,7 @@
    "live": "",
    "livenotnow": false,
    "tokens": "7,330",
-   "names": "Sent",
+   "names": "None",
    "error": ""
   },
   {
@@ -109,7 +126,7 @@
    "live": "1 prepared, not now",
    "livenotnow": true,
    "tokens": "3,120",
-   "names": "Sent",
+   "names": "None",
    "error": ""
   }
  ],

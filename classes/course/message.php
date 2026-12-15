@@ -43,7 +43,11 @@ final class message {
     /** @var int Recipients sent at once; more go to a background task. */
     public const SEND_NOW = 50;
     /** @var int Longest message, in characters. */
-    public const MAX_LENGTH = 5000;
+    public const MAX_LENGTH = 20000;
+
+    /** @var string[] Placeholders a prepared message can use. */
+    public const TOKENS = ['firstname', 'fullname', 'progress', 'due', 'waiting', 'stoppedat', 'timeleft', 'reasons',
+        'coursename', 'courselink', 'gradinglink'];
     /** @var string Setting: shortname of the profile field that holds each person's manager (email or username). */
     public const MANAGER_SETTING = 'managerfield';
 
@@ -113,21 +117,65 @@ final class message {
      * @return string
      */
     public static function fill(string $text, \stdClass $course, \stdClass $recipient): string {
+        $pairs = [];
+        foreach (self::values($course, $recipient) as $key => $value) {
+            $pairs['{' . $key . '}'] = $value;
+        }
+        return strtr($text, $pairs);
+    }
+
+    /**
+     * The message for one person as HTML: the editor's text cleaned, its placeholders filled as words (links only from
+     * the link placeholders, and only to safe addresses), then cleaned again.
+     *
+     * @param string $html From prepare().
+     * @param \stdClass $course
+     * @param \stdClass $recipient From recipients().
+     * @return string
+     */
+    public static function fill_html(string $html, \stdClass $course, \stdClass $recipient): string {
+        return \local_chronifycompliance\local\richtext::fill($html, self::values($course, $recipient), ['courselink',
+            'gradinglink']);
+    }
+
+    /**
+     * What each placeholder stands for, for one person.
+     *
+     * @param \stdClass $course
+     * @param \stdClass $recipient From recipients().
+     * @return string[] Placeholder (without braces) => value.
+     */
+    private static function values(\stdClass $course, \stdClass $recipient): array {
         $date = get_string('strftimedate', 'langconfig');
-        return strtr($text, [
-            '{firstname}' => $recipient->user->firstname,
-            '{fullname}' => fullname($recipient->user),
-            '{progress}' => $recipient->progress . '%',
-            '{due}' => $recipient->due ? userdate($recipient->due, $date) : '',
-            '{waiting}' => (string) $recipient->waiting,
-            '{stoppedat}' => (string) ($recipient->stopped ?? ''),
-            '{timeleft}' => !empty($recipient->left) ? format_time((int) $recipient->left) : '',
-            '{reasons}' => self::reasons_text($recipient),
-            '{coursename}' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
-            '{courselink}' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
-            '{gradinglink}' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id,
+        return [
+            'firstname' => (string) $recipient->user->firstname,
+            'fullname' => fullname($recipient->user),
+            'progress' => ($recipient->progress ?? 0) . '%',
+            'due' => !empty($recipient->due) ? userdate($recipient->due, $date) : '',
+            'waiting' => (string) ($recipient->waiting ?? ''),
+            'stoppedat' => (string) ($recipient->stopped ?? ''),
+            'timeleft' => !empty($recipient->left) ? format_time((int) $recipient->left) : '',
+            'reasons' => self::reasons_text($recipient),
+            'coursename' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
+            'courselink' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+            'gradinglink' => (new \moodle_url('/local/chronifycompliance/course.php', ['id' => $course->id,
                 'tab' => 'assessment']))->out(false),
-        ]);
+        ];
+    }
+
+    /**
+     * A message as the editor sent it, made safe: plain text (older drafts, sites without an editor) becomes paragraphs,
+     * then everything is cleaned to the few tags a message may have.
+     *
+     * @param string $text
+     * @return string HTML.
+     */
+    public static function prepare(string $text): string {
+        $text = \core_text::substr(trim($text), 0, self::MAX_LENGTH);
+        if (!preg_match('~<(p|br|div|strong|b|em|i|u|s|a|ul|ol|li|h[1-6]|blockquote|span|hr)\b~i', $text)) {
+            $text = \local_chronifycompliance\local\richtext::from_plain($text, ['courselink', 'gradinglink']);
+        }
+        return \local_chronifycompliance\local\richtext::clean($text);
     }
 
     /**
@@ -377,10 +425,11 @@ final class message {
     ): int {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/message/lib.php');
-        $text = \core_text::substr(trim($text), 0, self::MAX_LENGTH);
+        // Cleaned here again: a queued task's text is read back from the task's data.
+        $text = self::prepare($text);
         $sent = 0;
         foreach ($recipients as $recipient) {
-            if (self::post($course, $sender, $recipient->user, self::fill($text, $course, $recipient))) {
+            if (self::post($course, $sender, $recipient->user, self::fill_html($text, $course, $recipient))) {
                 $sent++;
             }
         }
@@ -388,8 +437,9 @@ final class message {
         if ($managers && $kind !== self::TEACHER) {
             foreach (self::managers(array_keys($recipients)) as $m) {
                 $names = array_map(fn($id) => fullname($recipients[$id]->user), $m['userids']);
-                $copy = get_string('coursereport:msg:copy', 'local_chronifycompliance', (object) ['names' => implode(', ', $names),
-                    'sender' => fullname($sender)]) . "\n\n" . self::fill($text, $course, reset($recipients));
+                $copy = \html_writer::tag('p', s(get_string('coursereport:msg:copy', 'local_chronifycompliance', (object) [
+                    'names' => implode(', ', $names), 'sender' => fullname($sender)]))) .
+                    self::fill_html($text, $course, reset($recipients));
                 if (self::post($course, $sender, $m['manager'], $copy)) {
                     $copies++;
                 }
@@ -417,15 +467,16 @@ final class message {
      * @param \stdClass $course
      * @param \stdClass $sender
      * @param \stdClass $to
-     * @param string $text
+     * @param string $html Cleaned and filled.
      * @return bool Whether it was sent.
      */
-    private static function post(\stdClass $course, \stdClass $sender, \stdClass $to, string $text): bool {
+    private static function post(\stdClass $course, \stdClass $sender, \stdClass $to, string $html): bool {
         if ((int) $to->id === (int) $sender->id) {
             return false;
         }
+        $text = \local_chronifycompliance\local\richtext::to_text($html);
         if (\core_message\api::can_send_message((int) $to->id, (int) $sender->id)) {
-            return (bool) message_post_message($sender, $to, $text, FORMAT_PLAIN);
+            return (bool) message_post_message($sender, $to, $html, FORMAT_HTML);
         }
         $message = new \core\message\message();
         $message->component = 'local_chronifycompliance';
@@ -440,7 +491,7 @@ final class message {
         );
         $message->fullmessage = $text;
         $message->fullmessageformat = FORMAT_PLAIN;
-        $message->fullmessagehtml = text_to_html(s($text), false, false, true);
+        $message->fullmessagehtml = $html;
         $message->smallmessage = $text;
         $message->notification = 1;
         $message->contexturl = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false);

@@ -323,7 +323,9 @@ if ($action === 'choosewho' || $action === 'chosen') {
     $draftkind = required_param('kind', PARAM_ALPHA);
     $group = optional_param('group', '', PARAM_ALPHA);
     $skip = array_filter(array_map('intval', explode(',', optional_param('skip', '', PARAM_SEQUENCE))));
-    $draft = ['text' => optional_param('text', null, PARAM_TEXT), 'managers' => optional_param('managers', 0, PARAM_BOOL),
+    $drafttext = optional_param('text', null, PARAM_RAW);
+    $draft = ['text' => $drafttext === null ? null : \local_chronifycompliance\course\message::prepare($drafttext),
+        'managers' => optional_param('managers', 0, PARAM_BOOL),
         'when' => optional_param('when', '', PARAM_ALPHA), 'choose' => $action === 'choosewho', 'skip' => $skip];
     if ($group !== '' && $group !== $draftkind && in_array($group, \local_chronifycompliance\course\message::LEARNER_KINDS, true)) {
         // Another group: its own message and everyone in it.
@@ -348,7 +350,7 @@ if ($action === 'sendmessage') {
         $course,
         $USER,
         $kind,
-        required_param('text', PARAM_TEXT),
+        \local_chronifycompliance\course\message::prepare(required_param('text', PARAM_RAW)),
         optional_param('managers', 0, PARAM_BOOL),
         optional_param('teacher', 0, PARAM_INT),
         optional_param('when', 'now', PARAM_ALPHA) === 'usual',

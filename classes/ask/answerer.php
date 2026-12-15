@@ -228,15 +228,16 @@ class answerer {
             }
         } else if ($total) {
             foreach (array_slice($rows, 0, self::ITEMS) as $row) {
-                $a->item(finding::from_record($row)->get_message(), $row->courseid == SITEID
-                    ? new moodle_url('/local/chronifycompliance/guided.php', ['id' => $row->id]) : null);
+                // Each problem opens its guided setup when its check has one, otherwise its own card.
+                $f = finding::from_record($row);
+                $a->item($f->get_message(), \local_chronifycompliance\local\finding_link::url($f));
             }
         }
         if ($total && count($rows) && has_capability('local/chronifycompliance:applyfix', \context_system::instance())) {
-            $a->link(get_string('ask:link:fixit', self::C), new moodle_url(
-                '/local/chronifycompliance/guided.php',
-                ['id' => reset($rows)->id]
-            ));
+            $a->link(
+                get_string('ask:link:fixit', self::C),
+                \local_chronifycompliance\local\finding_link::url(finding::from_record(reset($rows)))
+            );
         }
         if ($scope->limited()) {
             return;

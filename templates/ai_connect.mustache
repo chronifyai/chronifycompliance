@@ -57,10 +57,19 @@
                 {{/connections}}
             </fieldset>
             <div class="lcc-ai-fields">
-                <label class="lcc-ai-field">{{#str}}ai:apikey, local_chronifycompliance{{/str}}
-                    <input type="password" name="aiapikey" autocomplete="off" value="" placeholder="{{#keyset}}••••••••••••••••{{/keyset}}">
-                    <span class="lcc-ai-help">{{#keyset}}{{#str}}ai:apikey:set, local_chronifycompliance{{/str}}{{/keyset}}{{^keyset}}{{#str}}ai:apikey:help, local_chronifycompliance{{/str}}{{/keyset}}</span>
+                {{#keystored}}
+                <div class="lcc-ai-field" id="lcc-ai-key">{{#str}}ai:apikey, local_chronifycompliance{{/str}}
+                    <div class="lcc-ai-keystored"><span class="lcc-dmono">{{keystored}}</span><a class="lcc-ai-keychange" href="{{changekeyurl}}">{{#str}}ai:apikey:change, local_chronifycompliance{{/str}}</a></div>
+                    <span class="lcc-ai-help">{{#str}}ai:test:note, local_chronifycompliance{{/str}}</span>
+                </div>
+                {{/keystored}}
+                {{^keystored}}
+                <label class="lcc-ai-field" id="lcc-ai-key">{{#str}}ai:apikey, local_chronifycompliance{{/str}}
+                    {{! Password managers are asked to leave this box alone: a saved site password here would replace the key. }}
+                    <input type="password" name="aiapikey" autocomplete="new-password" value="" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                    <span class="lcc-ai-help">{{#keyset}}{{#str}}ai:apikey:set, local_chronifycompliance{{/str}} <a href="{{keepkeyurl}}">{{#str}}ai:apikey:keep, local_chronifycompliance{{/str}}</a>{{/keyset}}{{^keyset}}{{#str}}ai:apikey:help, local_chronifycompliance{{/str}}{{/keyset}}</span>
                 </label>
+                {{/keystored}}
                 <label class="lcc-ai-field" data-region="ai-model">{{#str}}ai:model, local_chronifycompliance{{/str}}
                     {{#models.0}}
                     <select name="aimodel" data-provider="{{modelprovider}}">

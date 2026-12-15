@@ -62,6 +62,12 @@ class usage {
             'tokensout' => (int) ($values['tokensout'] ?? 0),
             'dropped' => (int) ($values['dropped'] ?? 0),
             'names' => (int) (bool) ($values['names'] ?? true),
+            'namecount' => (int) ($values['namecount'] ?? 0),
+            'calls' => !empty($values['calls']) ? \core_text::substr(
+                json_encode(array_slice((array) $values['calls'], 0, 20)),
+                0,
+                4000
+            ) : null,
             'status' => (string) ($values['status'] ?? 'ok'),
             'error' => isset($values['error']) && $values['error'] !== ''
                 ? \core_text::substr((string) $values['error'], 0, 255) : null,
@@ -136,13 +142,10 @@ class usage {
      */
     public static function cleanup(int $now): int {
         global $DB;
-        $DB->set_field_select(
-            self::TABLE,
-            'question',
-            null,
-            'question IS NOT NULL AND timecreated < :before',
-            ['before' => $now - (int) settings::get('aikeepdays') * DAYSECS]
-        );
+        $old = ['before' => $now - (int) settings::get('aikeepdays') * DAYSECS];
+        $DB->set_field_select(self::TABLE, 'question', null, 'question IS NOT NULL AND timecreated < :before', $old);
+        // What was read goes with the question.
+        $DB->set_field_select(self::TABLE, 'calls', null, 'calls IS NOT NULL AND timecreated < :before', $old);
         $where = 'timecreated < :before';
         $params = ['before' => $now - self::KEEP_DAYS * DAYSECS];
         $count = $DB->count_records_select(self::TABLE, $where, $params);

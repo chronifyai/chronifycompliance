@@ -289,6 +289,8 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'toolnames' => 'privacy:metadata:ailog:toolnames',
             'tokensin' => 'privacy:metadata:ailog:tokens',
             'names' => 'privacy:metadata:ailog:names',
+            'namecount' => 'privacy:metadata:ailog:namecount',
+            'calls' => 'privacy:metadata:ailog:calls',
             'timecreated' => 'privacy:metadata:ailog:timecreated',
         ], 'privacy:metadata:ailog');
         $collection->add_database_table('local_chronifycompliance_aiconv', [

@@ -48,6 +48,7 @@ class ai_view implements \core\output\named_templatable, \renderable {
      * @param array|null $test Result of Test connection: ok, text.
      * @param int $page Log page, from 0.
      * @param int|null $now
+     * @param bool $changekey Change key was chosen.
      */
     public function __construct(
         /** @var string Tab. */
@@ -57,7 +58,9 @@ class ai_view implements \core\output\named_templatable, \renderable {
         /** @var int Log page. */
         private int $page = 0,
         /** @var int|null Now. */
-        private ?int $now = null
+        private ?int $now = null,
+        /** @var bool Change key was chosen: show the key box. */
+        private bool $changekey = false
     ) {
         $this->tab = $tab === self::LOG ? self::LOG : self::CONNECT;
         $this->now ??= time();
@@ -125,13 +128,19 @@ class ai_view implements \core\output\named_templatable, \renderable {
                 'help' => get_string('ai:' . $key . ':help', self::C), 'checked' => (bool) settings::get($setting)];
         }
         $tokens = (int) settings::get('aimonthtokens');
+        $key = (string) settings::get('aiapikey');
         return [
             'heading' => get_string('ai:connect:heading', self::C),
             'note' => get_string($enabled ? 'ai:connect:note:on' : 'ai:connect:note', self::C),
             'formurl' => self::url()->out(false),
             'sesskey' => sesskey(),
             'connections' => $connections,
-            'keyset' => (string) settings::get('aiapikey') !== '',
+            'keyset' => $key !== '',
+            // A stored key is not in a box: nothing a browser fills in can replace it until Change key.
+            'keystored' => $key !== '' && !$this->changekey
+                ? get_string('ai:apikey:stored', self::C, \core_text::substr($key, -4)) : '',
+            'changekeyurl' => (new \moodle_url(self::url(), ['changekey' => 1], 'lcc-ai-key'))->out(false),
+            'keepkeyurl' => self::url()->out(false),
             'model' => (string) settings::get('aimodel'),
             'models' => $this->model_options($provider),
             'modelprovider' => $provider,
@@ -178,6 +187,71 @@ class ai_view implements \core\output\named_templatable, \renderable {
                 'label' => $i === 0 ? get_string('ai:model:recommended', self::C, $id) : $id];
         }
         return $options;
+    }
+
+    /**
+     * The Names column: how many people's real names went to the provider with this request.
+     *
+     * @param \stdClass $r A log row.
+     * @return string
+     */
+    public static function names_sent(\stdClass $r): string {
+        if ((int) $r->tokensin === 0) {
+            // The request never reached the provider (a wrong key, a limit): nothing went out.
+            return get_string('ai:log:names:notsent', self::C);
+        }
+        if ((int) $r->namecount < 0) {
+            // Rows from before names were counted know only the setting.
+            return get_string((int) $r->names ? 'ai:log:names:on' : 'ai:log:names:off', self::C);
+        }
+        return (int) $r->namecount ? get_string('ai:log:names:count', self::C, (int) $r->namecount)
+            : get_string('ai:log:names:none', self::C);
+    }
+
+    /**
+     * What one request sent: what was read, the names in it, where it went and what came back.
+     *
+     * @param \stdClass $r A log row.
+     * @return array
+     */
+    private function detail(\stdClass $r): array {
+        global $DB;
+        $reads = [];
+        foreach ((array) json_decode((string) $r->calls, true) as $call) {
+            $label = ucfirst(str_replace('_', ' ', (string) ($call['t'] ?? '')));
+            $args = (array) ($call['a'] ?? []);
+            $about = [];
+            $courseid = (int) ($args['course'] ?? ($args['course_id'] ?? 0));
+            if ($courseid && ($course = $DB->get_record('course', ['id' => $courseid], 'id, fullname'))) {
+                $about[] = format_string($course->fullname);
+            }
+            $personid = (int) ($args['person'] ?? ($args['person_id'] ?? 0));
+            if ($personid && ($person = \core_user::get_user($personid))) {
+                $about[] = fullname($person);
+            }
+            $reads[] = $label . ($about ? ' (' . implode(', ', $about) . ')' : '');
+        }
+        $names = (int) $r->tokensin === 0 ? get_string('ai:log:detail:namesnone', self::C)
+            : ((int) $r->namecount > 0 ? get_string('ai:log:detail:names', self::C, (int) $r->namecount)
+            : ((int) $r->namecount < 0 ? get_string('ai:log:detail:namesold', self::C)
+            : get_string((int) $r->names ? 'ai:log:detail:namesnone' : 'ai:log:detail:namesoff', self::C)));
+        $service = $r->provider !== '' ? get_string('ai:conn:short:' . $r->provider, self::C) : '';
+        $items = [];
+        $items[] = ['label' => get_string('ai:log:detail:read', self::C),
+            'value' => $reads ? implode(', ', $reads) : ((int) $r->tools ? str_replace(',', ', ', (string) $r->toolnames)
+            : get_string('ai:log:detail:nothing', self::C))];
+        $items[] = ['label' => get_string('ai:log:detail:namesl', self::C), 'value' => $names];
+        $items[] = ['label' => get_string('ai:log:detail:sentto', self::C), 'value' => (int) $r->tokensin === 0
+            ? get_string('ai:log:detail:notreached', self::C, $service)
+            : get_string('ai:log:detail:tokens', self::C, (object) ['service' => $service, 'model' => (string) $r->model,
+                'in' => number_format((int) $r->tokensin), 'out' => number_format((int) $r->tokensout)])];
+        if ((string) $r->livestate !== '') {
+            $items[] = ['label' => get_string('ai:log:col:live', self::C), 'value' => (string) $r->livestate];
+        }
+        if ($r->status !== 'ok' && (string) $r->error !== '') {
+            $items[] = ['label' => get_string('ai:log:detail:error', self::C), 'value' => (string) $r->error];
+        }
+        return ['items' => $items];
     }
 
     /**
@@ -228,8 +302,9 @@ class ai_view implements \core\output\named_templatable, \renderable {
                 'live' => (string) $r->livestate,
                 'livenotnow' => stripos((string) $r->livestate, 'not now') !== false,
                 'tokens' => $number((int) $r->tokensin + (int) $r->tokensout),
-                'names' => get_string((int) $r->names ? 'ai:log:sent' : 'ai:log:notsent', self::C),
+                'names' => self::names_sent($r),
                 'error' => $r->status !== 'ok' ? (string) $r->error : '',
+                'detail' => $r->kind === usage::TEST ? null : $this->detail($r),
             ];
         }
         $pages = max(1, (int) ceil($total / self::PER_PAGE));

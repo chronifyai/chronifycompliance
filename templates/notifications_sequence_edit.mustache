@@ -93,9 +93,14 @@
                             <input class="lcc-nt-box" type="text" name="subject" maxlength="255" value="{{subjecttext}}">
                         </label>
                         <label class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}
-                            <textarea class="lcc-nt-box" name="message" rows="9" maxlength="5000">{{bodytext}}</textarea>
-                            <span class="lcc-nt-hint">{{placeholders}}</span>
+                            <textarea class="lcc-nt-box" id="{{editorid}}" name="message" rows="12">{{bodytext}}</textarea>
                         </label>
+                        <div class="lcc-nt-tokens" data-region="nt-tokens" data-target="{{editorid}}">
+                            <span class="lcc-nt-hint">{{#str}}notify:edit:insert, local_chronifycompliance{{/str}}</span>
+                            {{#tokens}}<button type="button" class="lcc-nt-token" data-token="{{token}}" title="{{label}}">{{token}}</button>{{/tokens}}
+                        </div>
+                        <span class="lcc-nt-hint">{{#str}}notify:edit:linkhint, local_chronifycompliance{{/str}}</span>
+                        {{#unknown}}<div class="lcc-nt-unknown" role="status">{{unknown}}</div>{{/unknown}}
                         {{/edittext}}
                         {{^edittext}}
                         <div class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{message}}</span>
@@ -137,3 +142,8 @@
     </form>
     </div>
 </div>
+{{#js}}
+require(['local_chronifycompliance/token_chips'], function(chips) {
+    chips.init();
+});
+{{/js}}

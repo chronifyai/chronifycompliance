@@ -1111,5 +1111,21 @@ function xmldb_local_chronifycompliance_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026123146, 'local', 'chronifycompliance');
     }
 
+    if ($oldversion < 2027010103) {
+        // What was sent shows how many people's names really went out and what was read for each request.
+        $table = new xmldb_table('local_chronifycompliance_ailog');
+        $field = new xmldb_field('namecount', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'names');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+            // Earlier rows recorded only the setting.
+            $DB->set_field('local_chronifycompliance_ailog', 'namecount', -1);
+        }
+        $field = new xmldb_field('calls', XMLDB_TYPE_TEXT, null, null, null, null, null, 'namecount');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2027010103, 'local', 'chronifycompliance');
+    }
+
     return true;
 }

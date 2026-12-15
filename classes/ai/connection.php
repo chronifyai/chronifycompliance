@@ -74,6 +74,34 @@ abstract class connection {
         );
     }
 
+    /** @var string[] How each service's keys start. */
+    public const KEY_PREFIXES = [self::ANTHROPIC => 'sk-ant-', self::OPENAI => 'sk-'];
+
+    /**
+     * Whether a text can be an API key of a service: its start, and no spaces. A saved site password a browser filled in
+     * is refused here, so it never replaces the key.
+     *
+     * @param string $provider
+     * @param string $key
+     * @return bool
+     */
+    public static function looks_like_key(string $provider, string $key): bool {
+        $prefix = self::KEY_PREFIXES[$provider] ?? null;
+        return $prefix !== null && str_starts_with($key, $prefix) && preg_match('/^\S{20,}$/', $key) === 1;
+    }
+
+    /**
+     * A connection for Test connection, from what is on the page: the test double in tests, else make().
+     *
+     * @param string $provider
+     * @param string $model
+     * @param string $apikey
+     * @return self|null
+     */
+    public static function test_connection(string $provider, string $model, string $apikey): ?self {
+        return self::$double ?: self::make($provider, $model, $apikey);
+    }
+
     /**
      * A connection from its settings, or null when it cannot work.
      *
@@ -222,10 +250,11 @@ abstract class connection {
      * cannot list them.
      *
      * @param int|null $now
+     * @param array|null $use provider and key to ask with (Test connection, before anything is saved); null for the site's.
      */
-    public static function remember_models(?int $now = null): void {
-        $provider = (string) settings::get('aiprovider');
-        $key = (string) settings::get('aiapikey');
+    public static function remember_models(?int $now = null, ?array $use = null): void {
+        $provider = (string) ($use['provider'] ?? settings::get('aiprovider'));
+        $key = (string) ($use['key'] ?? settings::get('aiapikey'));
         // The list needs only the key: a model is not chosen yet when OpenAI is first connected.
         $connection = self::$double ?: ($key !== '' && $provider !== self::MOODLE
             ? self::make($provider, (string) settings::get('aimodel') ?: 'any', $key) : null);

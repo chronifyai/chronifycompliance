@@ -43,10 +43,18 @@ $component = 'local_chronifycompliance';
 $context = context_system::instance();
 require_capability('local/chronifycompliance:applyfix', $context);
 
-$finding = finding_store::get($id);
-$check = check_registry::get_check($finding->checkid);
-if (!$check instanceof guided_fix || !$finding->is_open() || (int) $finding->courseid !== (int) SITEID) {
-    throw new moodle_exception('guided:error:notguided', $component);
+$finding = finding_store::get($id, IGNORE_MISSING);
+$check = $finding ? check_registry::get_check($finding->checkid) : null;
+if (!$finding || !$check instanceof guided_fix || !$finding->is_open() || (int) $finding->courseid !== (int) SITEID) {
+    // No guided setup for this problem (or it is fixed or gone): its own card has what can be done.
+    $back = $finding ? \local_chronifycompliance\local\finding_link::card($finding)
+        : new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
+    redirect(
+        $back,
+        get_string(!$finding || !$finding->is_open() ? 'guided:closed' : 'guided:none', $component),
+        null,
+        \core\output\notification::NOTIFY_INFO
+    );
 }
 $security = new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
 $url = new moodle_url('/local/chronifycompliance/guided.php', ['id' => $id]);

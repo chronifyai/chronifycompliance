@@ -1806,6 +1806,13 @@ class course_view implements \core\output\named_templatable, \renderable {
             : \local_chronifycompliance\course\message::manager_field();
         $waiting = array_sum(array_map(fn($r) => $r->waiting, $recipients));
         $learnerkind = $kind !== \local_chronifycompliance\course\message::TEACHER;
+        if (!($learnerkind && !empty($this->draft['choose']))) {
+            // The site's rich text editor on the message, without files.
+            editors_get_preferred_editor(FORMAT_HTML)->use_editor('lcc-cr-msgtext', ['context' => \context_course::instance(
+                $this->course->id
+            ), 'maxfiles' => 0, 'noclean' => false, 'trusttext' => false, 'enable_filemanagement' => false,
+                'autosave' => false]);
+        }
         $when = null;
         $how = get_string('coursereport:msg:howtext', self::C, get_string('coursereport:tl:message', self::C, (object) [
             'what' => get_string('coursereport:tl:what:' . $kind, self::C), 'count' => $count]));
@@ -1828,6 +1835,10 @@ class course_view implements \core\output\named_templatable, \renderable {
         return [
             'when' => $when ? array_merge($when, ['usual' => $when['usual'] && ($this->draft['when'] ?? '') !== 'now']) : null,
             'placeholders' => $learnerkind ? get_string('coursereport:msg:placeholders', self::C) : '',
+            'tokens' => array_map(fn($t) => ['token' => '{' . $t . '}',
+                'label' => \local_chronifycompliance\notify\notification::token_label($t)], $learnerkind
+                ? ['firstname', 'progress', 'due', 'stoppedat', 'timeleft', 'reasons', 'coursename', 'courselink']
+                : ['firstname', 'waiting', 'coursename', 'gradinglink']),
             'sendusual' => get_string('coursereport:msg:sendusual', self::C, $count),
             'kind' => $kind,
             'toteachers' => $kind === \local_chronifycompliance\course\message::TEACHER,
@@ -1849,7 +1860,9 @@ class course_view implements \core\output\named_templatable, \renderable {
             'skip' => implode(',', $skip),
             'left' => $skip ? get_string('coursereport:msg:left', self::C, count($skip)) : '',
             'choose' => $learnerkind && !empty($this->draft['choose']) ? $this->export_choose($all, $skip) : null,
-            'text' => $this->draft['text'] ?? \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER),
+            'text' => $this->draft['text'] ?? \local_chronifycompliance\course\message::prepare(
+                \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER)
+            ),
             'managerson' => !empty($this->draft['managers']),
             'managers' => $field ? get_string('coursereport:msg:managers', self::C, format_string($field->name)) : '',
             'hasrecipients' => $count > 0,

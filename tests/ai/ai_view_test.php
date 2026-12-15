@@ -80,4 +80,88 @@ final class ai_view_test extends \advanced_testcase {
         $this->setUser($this->getDataGenerator()->create_user());
         $this->assertSame([], app_shell::data_items('datasets'));
     }
+
+    /**
+     * A stored key is shown as text with Change key, never in a box a browser could fill; Change key opens an empty box.
+     */
+    public function test_stored_key_is_not_in_a_box(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url('/local/chronifycompliance/ai.php');
+        settings::set(['aiprovider' => connection::ANTHROPIC, 'aiapikey' => 'sk-ant-api03-abcdefghijklmnop4f2a']);
+        $output = $PAGE->get_renderer('core');
+        $data = (new ai_view(ai_view::CONNECT))->export_for_template($output);
+        $this->assertSame('Key stored, ends in 4f2a', $data['keystored']);
+        $html = $output->render_from_template('local_chronifycompliance/ai_connect', $data);
+        $this->assertStringNotContainsString('name="aiapikey"', $html);
+        $this->assertStringContainsString('changekey=1', $html);
+        $data = (new ai_view(ai_view::CONNECT, null, 0, null, true))->export_for_template($output);
+        $this->assertSame('', $data['keystored']);
+        $html = $output->render_from_template('local_chronifycompliance/ai_connect', $data);
+        $this->assertStringContainsString('autocomplete="new-password"', $html);
+        $this->assertStringContainsString('data-1p-ignore', $html);
+    }
+
+    /**
+     * A typed key must look like the chosen service's: a site password is refused.
+     */
+    public function test_keys_look_like_keys(): void {
+        $this->assertTrue(connection::looks_like_key(connection::ANTHROPIC, 'sk-ant-api03-abcdefghijklmnopqrstuv'));
+        $this->assertTrue(connection::looks_like_key(connection::OPENAI, 'sk-proj-abcdefghijklmnopqrstuv'));
+        $this->assertFalse(connection::looks_like_key(connection::ANTHROPIC, 'MySitePassword!2024'));
+        $this->assertFalse(connection::looks_like_key(connection::ANTHROPIC, 'sk-proj-abcdefghijklmnopqrstuv'));
+        $this->assertFalse(connection::looks_like_key(connection::OPENAI, 'sk-short'));
+        $this->assertFalse(connection::looks_like_key(connection::OPENAI, 'sk-abc defghijklmnopqrstuvwxyz'));
+        $this->assertFalse(connection::looks_like_key(connection::MOODLE, 'sk-ant-api03-abcdefghijklmnopqrstuv'));
+    }
+
+    /**
+     * The Names column says what really went out, and a request opens to what was read, the names, where it went.
+     */
+    public function test_names_sent_and_detail(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Fire safety']);
+        $row = fn(array $v) => (object) ($v + ['tokensin' => 100, 'namecount' => 0, 'names' => 1]);
+        $this->assertSame('Not sent', ai_view::names_sent($row(['tokensin' => 0, 'namecount' => 3])));
+        $this->assertSame('12 names', ai_view::names_sent($row(['namecount' => 12])));
+        $this->assertSame('None', ai_view::names_sent($row([])));
+        $this->assertSame('Setting on', ai_view::names_sent($row(['namecount' => -1])));
+
+        \local_chronifycompliance\ai\usage::record(['userid' => 2, 'provider' => connection::ANTHROPIC,
+            'model' => 'claude-haiku-5-5', 'question' => 'Show the course summary', 'tools' => ['course_summary'],
+            'calls' => [['t' => 'course_summary', 'a' => ['course' => (int) $course->id]]], 'tokensin' => 900,
+            'tokensout' => 80, 'names' => 1, 'namecount' => 0]);
+        \local_chronifycompliance\ai\usage::record(['userid' => 2, 'provider' => connection::ANTHROPIC, 'model' => 'x',
+            'question' => 'Explain this problem', 'tokensin' => 0, 'status' => 'error', 'error' => 'invalid x-api-key']);
+        $data = (new ai_view(ai_view::LOG))->export_for_template($PAGE->get_renderer('core'));
+        [$failed, $ok] = $data['rows'];
+        $this->assertSame('Not sent', $failed['names']);
+        $sent = array_column($failed['detail']['items'], 'value', 'label')['Sent to'];
+        $this->assertStringContainsString('Nothing reached Claude', $sent);
+        $items = array_column($ok['detail']['items'], 'value', 'label');
+        $this->assertSame('Course summary (Fire safety)', $items['Read']);
+        $this->assertSame('None: nothing read named a person', $items['Names']);
+        $this->assertSame('Claude (claude-haiku-5-5), 900 tokens in, 80 out', $items['Sent to']);
+    }
+
+    /**
+     * Real names are counted as the model is given them; aliases are not.
+     */
+    public function test_names_counted(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $a = $this->getDataGenerator()->create_user();
+        $b = $this->getDataGenerator()->create_user();
+        $on = \local_chronifycompliance\ai\context::current(null, true);
+        $on->name($a);
+        $on->name($a);
+        $on->name($b);
+        $this->assertSame(2, $on->named());
+        $off = \local_chronifycompliance\ai\context::current(null, false);
+        $off->name($a);
+        $this->assertSame(0, $off->named());
+    }
 }

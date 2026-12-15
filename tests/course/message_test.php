@@ -103,6 +103,46 @@ final class message_test extends \advanced_testcase {
     }
 
     /**
+     * A message written in the editor goes out as HTML: its placeholders filled as words, links only to the course,
+     * and nothing a person typed or a learner's name can carry runs or links elsewhere.
+     */
+    public function test_html_message_is_safe(): void {
+        global $DB;
+        [$course, $users] = $this->setup_course(1);
+        $DB->set_field('user', 'firstname', '<img src=x onerror=alert(1)>Ann', ['id' => $users[0]->id]);
+        $this->setAdminUser();
+        $text = '<p onclick="x()">Hi <strong>{firstname}</strong></p><script>alert(1)</script>'
+            . '<p><a href="{courselink}">Open the course</a> <a href="javascript:alert(1)">bad</a>'
+            . ' <a href="{firstname}">name</a></p><iframe src="https://evil.example"></iframe>';
+        $html = message::prepare($text);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('onclick', $html);
+        $this->assertStringNotContainsString('iframe', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+
+        $sink = $this->redirectMessages();
+        message::send($course, get_admin(), message::OVERDUE, $text, false);
+        $messages = $sink->get_messages();
+        $this->assertCount(1, $messages);
+        $body = $messages[0]->fullmessagehtml;
+        $this->assertStringContainsString('<strong>&lt;img src=x onerror=alert(1)&gt;Ann</strong>', $body);
+        $this->assertStringNotContainsString('<img', $body);
+        $this->assertStringContainsString('href="' . (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(), $body);
+        $this->assertStringNotContainsString('href="&lt;img', $body);
+        $this->assertStringNotContainsString('<script', $body);
+        $this->assertStringContainsString('Open the course', $messages[0]->fullmessage);
+    }
+
+    /**
+     * Plain text from before the editor still reads the same, as paragraphs.
+     */
+    public function test_plain_text_becomes_paragraphs(): void {
+        $html = message::prepare("Hi {firstname},\n\nPlease finish <soon> & go to {courselink}.");
+        $this->assertStringStartsWith('<p>Hi {firstname},</p>', $html);
+        $this->assertStringContainsString('<a href="{courselink}">{courselink}</a>', $html);
+    }
+
+    /**
      * More than 50 people go to a background task, which works out who gets it again.
      */
     public function test_queued(): void {

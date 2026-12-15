@@ -37,6 +37,8 @@ class context {
     public readonly scope $scope;
     /** @var array User id => alias, when names are not sent. */
     private array $aliases = [];
+    /** @var bool[] People whose real names were given to the model, by user id. */
+    private array $named = [];
     /** @var array Course id => course, read once. */
     private array $courses = [];
 
@@ -127,7 +129,17 @@ class context {
         if (!isset($user->firstname)) {
             $user = \core_user::get_user($id) ?: (object) ['id' => $id, 'firstname' => '', 'lastname' => ''];
         }
+        $this->named[$id] = true;
         return fullname($user);
+    }
+
+    /**
+     * How many people's real names were given to the model in this answer.
+     *
+     * @return int
+     */
+    public function named(): int {
+        return count($this->named);
     }
 
     /**

@@ -68,7 +68,7 @@
                     <tr>
                         <td>{{when}}</td>
                         <td>{{#who}}<a class="lcc-ai-who" href="{{whourl}}">{{who}}</a>{{/who}}</td>
-                        <td{{#faint}} class="lcc-ai-faint"{{/faint}}>{{question}}{{#error}}<div class="lcc-ai-error">{{error}}</div>{{/error}}</td>
+                        <td{{#faint}} class="lcc-ai-faint"{{/faint}}>{{#detail}}<details class="lcc-ai-detail"{{#open}} open{{/open}}><summary>{{question}}</summary><dl>{{#items}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/items}}</dl></details>{{/detail}}{{^detail}}{{question}}{{/detail}}{{#error}}<div class="lcc-ai-error">{{error}}</div>{{/error}}</td>
                         <td>{{tools}}</td>
                         <td>{{#live}}<span class="lcc-ai-tag{{#livenotnow}} is-faint{{/livenotnow}}">{{live}}</span>{{/live}}</td>
                         <td class="lcc-tp-right">{{tokens}}</td>

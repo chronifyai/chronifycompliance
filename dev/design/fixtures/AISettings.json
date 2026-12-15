@@ -91,5 +91,8 @@
    "checked": false
   }
  ],
- "enabled": false
+ "enabled": false,
+ "keystored": "Key stored, ends in 4f2a",
+ "changekeyurl": "#",
+ "keepkeyurl": "#"
 }

@@ -277,7 +277,41 @@
     "usual": true
    },
    "placeholders": "Placeholders: {firstname}, {progress}, {stoppedat}, {timeleft}, {reasons}, {courselink}. {reasons} writes their risk reasons in plain words.",
-   "sendusual": "Send to 9 learners at their usual time"
+   "sendusual": "Send to 9 learners at their usual time",
+   "tokens": [
+    {
+     "token": "{firstname}",
+     "label": "firstname"
+    },
+    {
+     "token": "{progress}",
+     "label": "progress"
+    },
+    {
+     "token": "{due}",
+     "label": "due"
+    },
+    {
+     "token": "{stoppedat}",
+     "label": "stoppedat"
+    },
+    {
+     "token": "{timeleft}",
+     "label": "timeleft"
+    },
+    {
+     "token": "{reasons}",
+     "label": "reasons"
+    },
+    {
+     "token": "{coursename}",
+     "label": "coursename"
+    },
+    {
+     "token": "{courselink}",
+     "label": "courselink"
+    }
+   ]
   }
  }
 }

@@ -41,6 +41,7 @@ require_capability('local/chronifycompliance:manageai', $context);
 $component = 'local_chronifycompliance';
 
 $test = null;
+$testkey = '';
 $action = optional_param('action', '', PARAM_ALPHA);
 if ($action !== '' && $tab === ai_view::CONNECT) {
     require_sesskey();
@@ -60,32 +61,51 @@ if ($action !== '' && $tab === ai_view::CONNECT) {
     if (!in_array($values['aiprovider'], connection::ALL, true)) {
         $values['aiprovider'] = connection::ANTHROPIC;
     }
+    // A typed key must look like one of the chosen service's keys: a saved site password a browser filled in is refused,
+    // and the stored key stays.
+    $testkey = $values['aiapikey'];
+    $keyerror = '';
+    if (
+        $testkey !== '' && $values['aiprovider'] !== connection::MOODLE
+            && !connection::looks_like_key($values['aiprovider'], $testkey)
+    ) {
+        $keyerror = get_string('ai:apikey:notkey:' . $values['aiprovider'], $component);
+        $values['aiapikey'] = '';
+    }
+    $key = $values['aiapikey'] !== '' ? $values['aiapikey'] : (string) settings::get('aiapikey');
     if ($values['aiprovider'] === connection::OPENAI && $values['aimodel'] === '') {
         // OpenAI has no model to fall back on: take the newest general one the key can use.
-        $key = $values['aiapikey'] !== '' ? $values['aiapikey'] : (string) settings::get('aiapikey');
-        $values['aimodel'] = $key !== '' ? (string) \local_chronifycompliance\ai\providers\openai::default_model($key) : '';
+        $values['aimodel'] = $key !== '' && $keyerror === ''
+            ? (string) \local_chronifycompliance\ai\providers\openai::default_model($key) : '';
     }
-    settings::set($values);
-    // The Model list shows what this key can use.
-    connection::remember_models();
     if ($action === 'test') {
-        $connection = connection::for_site();
-        if (!$connection) {
-            $openai = settings::get('aiprovider') === connection::OPENAI && (string) settings::get('aiapikey') !== '';
+        // Test connection tries what is on the page and saves nothing: only Save keeps it.
+        $connection = $keyerror === '' ? connection::test_connection($values['aiprovider'], $values['aimodel'], $key) : null;
+        if ($keyerror !== '') {
+            $test = ['ok' => false, 'text' => get_string('ai:test:fail', $component, $keyerror)];
+        } else if (!$connection) {
+            $openai = $values['aiprovider'] === connection::OPENAI && $key !== '';
             $why = get_string($openai ? 'ai:needmodel' : 'ai:needkey', $component);
             $test = ['ok' => false, 'text' => get_string('ai:test:fail', $component, $why)];
         } else {
             $start = microtime(true);
             $reply = $connection->test();
             $seconds = round(microtime(true) - $start, 1);
+            $failed = $reply->stop === \local_chronifycompliance\ai\reply::ERROR;
             usage::record(['userid' => $USER->id, 'kind' => usage::TEST, 'provider' => $connection->id(),
                 'model' => $connection->model(), 'tokensin' => $reply->tokensin, 'tokensout' => $reply->tokensout,
-                'status' => $reply->stop === \local_chronifycompliance\ai\reply::ERROR ? 'error' : 'ok', 'error' => $reply->error]);
-            $test = $reply->stop === \local_chronifycompliance\ai\reply::ERROR
+                'status' => $failed ? 'error' : 'ok', 'error' => $reply->error, 'names' => 0]);
+            $test = $failed
                 ? ['ok' => false, 'text' => get_string('ai:test:fail', $component, $reply->error)]
-                : ['ok' => true, 'text' => get_string('ai:test:ok', $component, format_float($seconds, 1))];
+                : ['ok' => true, 'text' => get_string('ai:test:okunsaved', $component, format_float($seconds, 1))];
+            if (!$failed) {
+                // The Model list shows what this key can use.
+                connection::remember_models(null, ['provider' => $values['aiprovider'], 'key' => $key]);
+            }
         }
     } else {
+        settings::set($values);
+        connection::remember_models();
         $message = get_string('ai:saved', $component);
         $type = \core\output\notification::NOTIFY_SUCCESS;
         if ($action === 'on') {
@@ -100,6 +120,10 @@ if ($action !== '' && $tab === ai_view::CONNECT) {
             set_config('aienabled', 0, $component);
             $message = get_string('ai:turnedoff', $component);
         }
+        if ($keyerror !== '') {
+            $message = $keyerror;
+            $type = \core\output\notification::NOTIFY_WARNING;
+        }
         redirect($url, $message, null, $type);
     }
 }
@@ -108,6 +132,12 @@ $PAGE->set_url($url);
 $PAGE->set_title(get_string('ai:tab:' . ($tab === ai_view::LOG ? 'log' : 'connect'), $component));
 echo $OUTPUT->header();
 echo \local_chronifycompliance\local\page::open('data', true, 'connectai', $tab === ai_view::LOG ? 'ailog' : 'connectai');
-echo $OUTPUT->render(new ai_view($tab, $test, optional_param('page', 0, PARAM_INT)));
+echo $OUTPUT->render(new ai_view(
+    $tab,
+    $test,
+    optional_param('page', 0, PARAM_INT),
+    null,
+    optional_param('changekey', 0, PARAM_BOOL) || ($test && !$test['ok'] && $testkey !== '')
+));
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

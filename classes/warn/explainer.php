@@ -223,7 +223,7 @@ class explainer {
                 $next = get_string('warn:next:fix', self::C, (object) ['check' => $check ? $check->get_name() : '',
                     'course' => $course, 'count' => number_format($cause['count'])]);
                 $actions[] = ['text' => get_string('warn:action:fix', self::C), 'primary' => true,
-                    'url' => ($canfix ? new moodle_url('/local/chronifycompliance/guided.php', ['id' => $finding->id])
+                    'url' => ($canfix ? \local_chronifycompliance\local\finding_link::url($finding)
                         : new moodle_url('/local/chronifycompliance/course.php', ['id' => $cause['courseid'],
                             'tab' => 'problems']))->out(false)];
             } else {

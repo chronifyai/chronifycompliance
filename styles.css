@@ -7512,6 +7512,33 @@ textarea.lcc-nt-box {
     resize: vertical;
 }
 
+/* Placeholder chips and the warning under a message written in the editor. */
+.lcc-nt-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.lcc-app .lcc-nt-token {
+    font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    cursor: pointer;
+}
+.lcc-app .lcc-nt-token:hover {
+    border-color: var(--lcc-ink);
+}
+.lcc-nt-unknown {
+    border-left: 3px solid var(--lcc-warn);
+    background: #fbf2dc;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--lcc-ink);
+}
 .lcc-nt-hint {
     font-size: 12px;
     font-weight: 400;
@@ -9030,6 +9057,16 @@ textarea.lcc-nt-box {
     font-size: 15px;
     color: var(--lcc-ink, #0d1117);
     box-shadow: none;
+}
+/* The whole box shows focus (above); the field inside never draws its own, whatever the theme sets for inputs. */
+.lcc-app .lcc-ask-field input[type="search"]:focus,
+.lcc-app .lcc-ask-field input[type="search"]:focus-visible,
+.lcc-app .lcc-ask-field input[type="text"]:focus,
+.lcc-app .lcc-ask-field input[type="text"]:focus-visible {
+    outline: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    background: transparent !important;
 }
 .lcc-app .lcc-ask-key {
     font-family: "Chronify Geist Mono", "Geist Mono", ui-monospace, monospace;
@@ -11383,6 +11420,7 @@ textarea.lcc-nt-box {
     line-height: normal;
     color: var(--lcc-ink-2);
     margin: 0;
+    max-width: 420px;
 }
 .lcc-app .lcc-ai-field input,
 .lcc-app .lcc-ai-field select {
@@ -11397,6 +11435,54 @@ textarea.lcc-nt-box {
 }
 .lcc-app .lcc-ai-field [hidden] {
     display: none;
+}
+.lcc-ai-keystored {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    height: 44px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-ground);
+    padding: 0 6px 0 12px;
+    width: 320px;
+    max-width: 100%;
+    font-size: 13px;
+    color: var(--lcc-ink);
+}
+.lcc-ai-keystored .lcc-dmono {
+    flex: 1;
+    font-size: 13px;
+    color: var(--lcc-ink);
+}
+.lcc-app a.lcc-ai-keychange {
+    display: inline-flex;
+    align-items: center;
+    background: var(--lcc-surface);
+    color: var(--lcc-ink);
+    border: 1px solid var(--lcc-ink);
+    font-weight: 600;
+    padding: 0 12px;
+    min-height: 32px;
+    font-size: 13px;
+    text-decoration: none;
+}
+.lcc-ai-detail summary {
+    cursor: pointer;
+}
+.lcc-ai-detail dl {
+    margin: 10px 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.lcc-ai-detail dt {
+    color: var(--lcc-muted);
+    font-weight: 400;
+}
+.lcc-ai-detail dd {
+    margin: 0;
 }
 .lcc-ai-help {
     font-size: 12px;

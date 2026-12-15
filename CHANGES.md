@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.42.3 (2026-12-15): Fixes from the team review, and a rich text editor for messages
+
+- Connect AI: Test connection tries the provider, model and key on the page without saving them; only Save keeps them,
+  so a key the browser filled in never replaces the stored one. The stored key shows as its last four characters with
+  Change key, and the key box tells password managers to leave it alone. A key that does not look like one for the
+  chosen service (sk-ant- for Claude, sk- for OpenAI) is refused and the stored key stays (AISettings board).
+- What was sent: Names shows how many people were named in what was sent (None, 12 names, or Not sent when nothing
+  reached the service), counted when it happens; rows from before say whether the setting was on. Each question opens
+  to what was read, the names, where it was sent with its tokens, live reads and any error (AILog board).
+- The search box at the top of every page draws one focus ring around the whole box, whatever the theme does to inputs.
+- Notifications, nudge sequence steps and prepared messages are written in the site's rich text editor: bold, italic,
+  lists, headings, quotes and links. Placeholders are chips that go in at the cursor, and a placeholder the message does
+  not fill is pointed out before saving. Texts saved before open as paragraphs and still go out as written.
+- What a message may hold is cleaned when it is saved and again when it is sent or previewed: only a few formatting tags
+  stay, links only to https, http and mailto addresses, no scripts, styles, frames, images, forms or event attributes.
+  Placeholders are filled in as words, never as markup, and a link can point at a placeholder only when that placeholder
+  is an address the plugin made (such as {link} or {courselink}). Subjects stay one line of plain text. Hostile cases
+  are in the tests.
+- Ask answers and the Site health dashboard link each problem to its guided fix only when it has one; every other
+  problem opens its card on Security and Compliance or the course report. Site health problems are now listed among the
+  checks there. An old guided fix link opens the problem's card with a note instead of an error.
+
 ## 1.42.2 (2026-12-11): Summary cards and charts in Ask Chronify
 
 - An answer that reads a course, person or site summary always comes with a summary card: four tiles and, for a course,

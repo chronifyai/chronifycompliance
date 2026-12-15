@@ -305,7 +305,10 @@ class chat {
         $log = ['userid' => $context->userid, 'provider' => $connection->id(), 'model' => $connection->model(),
             'question' => $question, 'tools' => array_column($results, 'name'), 'tokensin' => $out['tokensin'],
             'tokensout' => $out['tokensout'], 'names' => $context->sendnames, 'livereads' => count($out['live']),
-            'livestate' => $out['live'] ? implode('; ', $out['live']) : null];
+            'livestate' => $out['live'] ? implode('; ', $out['live']) : null,
+            // Names counted only when the tool results that held them went to the provider in a later round.
+            'namecount' => $out['tokensin'] > 0 ? $context->named() : 0,
+            'calls' => array_map(fn($r) => ['t' => $r['name'], 'a' => $r['args'] ?? []], $results)];
         if ($out['error'] !== '') {
             usage::record($log + ['status' => self::ERROR, 'error' => $out['error']], $now);
             $id = self::store(

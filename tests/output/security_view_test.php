@@ -54,7 +54,10 @@ final class security_view_test extends \advanced_testcase {
         $this->setAdminUser();
         $scenarios = site_scenario::get_all();
         set_config('enabled_coresecurity', 0, 'local_chronifycompliance');
-        foreach (check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY]) as $id => $check) {
+        // Moodle's own performance checks depend on the test server, not on a scenario.
+        set_config('enabled_coreperformance', 0, 'local_chronifycompliance');
+        $packs = [base_check::PACK_SECURITY, base_check::PACK_SITE];
+        foreach (check_registry::get_checks([base_check::SCOPE_SITE], true, $packs) as $id => $check) {
             if (isset($scenarios[$id])) {
                 $scenarios[$id]->pass($this->getDataGenerator());
             }
@@ -74,7 +77,7 @@ final class security_view_test extends \advanced_testcase {
         $groups = array_column($data['groups'], null, 'group');
         $this->assertSame(['access', 'config'], array_keys($groups));
         $this->assertTrue($groups['access']['open'], 'A group with a critical problem is open');
-        $this->assertFalse($groups['config']['open'], 'Info only: closed');
+        $this->assertFalse($groups['config']['open'], 'Info only: closed ');
         global $PAGE;
         $opened = (new security_view('', 'config'))->export_for_template($PAGE->get_renderer('core'));
         $this->assertTrue(array_column($opened['groups'], 'open', 'group')['config'], 'Opened by the link');
@@ -93,7 +96,8 @@ final class security_view_test extends \advanced_testcase {
         $this->assertContains('riskyroles', $passed);
         $this->assertSame(count($passed), $tiles['healthy']);
         $this->assertSame(
-            count(check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY])) - 2,
+            count(check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY, base_check::PACK_SITE]))
+                - 2,
             count($passed)
         );
 
