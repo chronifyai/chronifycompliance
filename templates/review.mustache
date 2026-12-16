@@ -1,0 +1,104 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/review
+
+    Your free compliance review: make the review file, then send it with the request form. Built from the OfferPage board.
+
+    Example context (json):
+    {
+        "kicker": "Help · Free review", "heading": "Your free compliance review", "note": "Thirty minutes with us.",
+        "formurl": "#", "sesskey": "x", "coursenames": false, "requesturl": "https://www.chronifyai.com/freereview",
+        "parts": [{"key": "site", "name": "Site and server", "desc": "Versions.", "count": "18 readings", "checked": true}],
+        "made": {"name": "chronify-review-site-2026-12-16.json", "note": "286 KB, made 9:42 AM.", "downloadurl": "#",
+            "viewurl": "#"}
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-rv" data-region="review">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+    </header>
+    <div class="lcc-tp-body lcc-rv-body">
+        <form class="lcc-rv-step lcc-rv-make" method="post" action="{{formurl}}" aria-labelledby="lcc-rv-make">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <div class="lcc-rv-steptitle"><span class="lcc-rv-num">1</span><h2 id="lcc-rv-make">{{#str}}review:make:title, local_chronifycompliance{{/str}}</h2>
+                <span class="lcc-rv-sub">{{#str}}review:make:sub, local_chronifycompliance{{/str}}</span></div>
+            <div class="lcc-rv-parts">
+                {{#parts}}
+                <label class="lcc-rv-part">
+                    <input type="checkbox" name="parts[]" value="{{key}}"{{#checked}} checked{{/checked}}>
+                    <span><b>{{name}}</b><span class="lcc-rv-desc">{{desc}}</span></span>
+                    <span class="lcc-rv-count">{{count}}</span>
+                </label>
+                {{/parts}}
+            </div>
+            <div class="lcc-rv-twin">
+                <div class="lcc-rv-never">
+                    <span class="lcc-rv-mono">{{#str}}review:never:title, local_chronifycompliance{{/str}}</span>
+                    <span>{{#str}}review:never, local_chronifycompliance{{/str}}</span>
+                </div>
+                <label class="lcc-rv-names">
+                    <input type="checkbox" class="lcc-nt-toggle" role="switch" name="coursenames" value="1"{{#coursenames}} checked{{/coursenames}}>
+                    <span><b>{{#str}}review:coursenames, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:coursenames:desc, local_chronifycompliance{{/str}}</span></span>
+                </label>
+            </div>
+            <div class="lcc-ai-actions">
+                <button type="submit" name="action" value="make" class="lcc-tp-btn lcc-ai-primary">{{#str}}review:make, local_chronifycompliance{{/str}}</button>
+                <span>{{#str}}review:make:note, local_chronifycompliance{{/str}}</span>
+            </div>
+            {{#made}}
+            <div class="lcc-rv-ready" role="status">
+                <div><span class="lcc-rv-mono lcc-rv-ok">{{#str}}review:ready, local_chronifycompliance{{/str}}</span>
+                    <b class="lcc-rv-file">{{name}}</b><span>{{note}}</span></div>
+                <div class="lcc-ai-actions">
+                    <a class="lcc-tp-btn lcc-ai-primary" href="{{downloadurl}}">{{#str}}download{{/str}}</a>
+                    <a class="lcc-tp-btn" href="{{viewurl}}" target="_blank" rel="noopener">{{#str}}review:inside, local_chronifycompliance{{/str}}</a>
+                </div>
+            </div>
+            {{/made}}
+        </form>
+        <section class="lcc-rv-step" aria-labelledby="lcc-rv-send">
+            <div class="lcc-rv-steptitle"><span class="lcc-rv-num">2</span><h2 id="lcc-rv-send">{{#str}}review:send:title, local_chronifycompliance{{/str}}</h2></div>
+            <p>{{#str}}review:send, local_chronifycompliance{{/str}}</p>
+            <div class="lcc-ai-actions">
+                <a class="lcc-tp-btn lcc-ai-primary" href="{{requesturl}}" target="_blank" rel="noopener">{{#str}}review:request, local_chronifycompliance{{/str}}</a>
+                <span>{{#str}}review:request:note, local_chronifycompliance{{/str}}</span>
+            </div>
+        </section>
+        <div class="lcc-rv-pair">
+            <section class="lcc-rv-box" aria-labelledby="lcc-rv-what">
+                <h2 id="lcc-rv-what">{{#str}}review:what:title, local_chronifycompliance{{/str}}</h2>
+                <div class="lcc-rv-list">
+                <div class="lcc-rv-item"><span class="lcc-rv-num">1</span><div><b>{{#str}}review:what:1, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:what:1:desc, local_chronifycompliance{{/str}}</span></div></div>
+                <div class="lcc-rv-item"><span class="lcc-rv-num">2</span><div><b>{{#str}}review:what:2, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:what:2:desc, local_chronifycompliance{{/str}}</span></div></div>
+                <div class="lcc-rv-item"><span class="lcc-rv-num">3</span><div><b>{{#str}}review:what:3, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:what:3:desc, local_chronifycompliance{{/str}}</span></div></div>
+                <div class="lcc-rv-item"><span class="lcc-rv-num">4</span><div><b>{{#str}}review:what:4, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:what:4:desc, local_chronifycompliance{{/str}}</span></div></div>
+                </div>
+            </section>
+            <section class="lcc-rv-box" aria-labelledby="lcc-rv-who">
+                <h2 id="lcc-rv-who">{{#str}}review:who:title, local_chronifycompliance{{/str}}</h2>
+                <div class="lcc-rv-team"><b>{{#str}}review:who:chronify, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:who:chronify:desc, local_chronifycompliance{{/str}}</span></div>
+                <div class="lcc-rv-team"><b>{{#str}}review:who:kanonik, local_chronifycompliance{{/str}}</b><span class="lcc-rv-desc">{{#str}}review:who:kanonik:desc, local_chronifycompliance{{/str}}</span></div>
+                <span class="lcc-rv-foot">{{#str}}review:foot, local_chronifycompliance{{/str}}</span>
+            </section>
+        </div>
+    </div>
+</div>

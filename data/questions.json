@@ -2677,6 +2677,17 @@
     "page:features"
    ],
    "capability": "moodle/site:config"
+  },
+  {
+   "id": "freereview",
+   "number": 220,
+   "area": "data",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:review"
+   ],
+   "capability": "moodle/site:config"
   }
  ]
 }

@@ -43,11 +43,11 @@ class pool {
         'readiness', 'scorm', 'links', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals', 'recert', 'required',
         'notifications', 'courseprogress', 'withdrawals', 'terms', 'person', 'settings', 'export', 'data', 'report', 'reports',
         'dashboards', 'briefing', 'help', 'setup', 'ask', 'askwords', 'builder', 'riskscore', 'sequences', 'reachout',
-        'connectai', 'ailog', 'chat', 'plan', 'features'];
+        'connectai', 'ailog', 'chat', 'plan', 'features', 'review'];
     /** @var string[] Pages every pool must lead to at least once. */
     public const REQUIRED_PAGES = ['overview', 'completion', 'security', 'frameworks', 'upgrade', 'plugins', 'renewals',
         'required', 'notifications', 'data', 'reports', 'coursereport', 'person', 'scorm', 'links', 'help', 'setup', 'connectai',
-        'ailog', 'chat', 'plan', 'features'];
+        'ailog', 'chat', 'plan', 'features', 'review'];
 
     /** @var string[] Pages a program manager or teacher may be led to. */
     public const COURSE_PAGES = ['reports', 'report', 'coursereport', 'person', 'courseprogress', 'help', 'ask', 'export',

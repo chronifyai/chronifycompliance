@@ -60,3 +60,4 @@
 {{/hasactions}}
 {{^hasactions}}<p class="text-muted mb-0">{{#str}}dashboard:actions:none, local_chronifycompliance{{/str}}</p>{{/hasactions}}
 {{#seeall}}<a class="lcc-seeall" href="{{url}}">{{text}} <span aria-hidden="true">&rarr;</span></a>{{/seeall}}
+{{#hasactions}}{{#offerline}}{{> local_chronifycompliance/offer_line }}{{/offerline}}{{/hasactions}}

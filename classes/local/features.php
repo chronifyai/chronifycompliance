@@ -52,7 +52,7 @@ class features {
         self::SECURITY => ['securitychecks', 'sitehealth', 'upgrades', 'frameworks'],
         self::REPORTS => ['learningreports', 'assessmentreports', 'engagementreports', 'coursereports', 'dashboards'],
         self::NOTIFICATIONS => ['notify', 'sequences', 'messages'],
-        self::EVERYWHERE => ['ask', 'teacherpanels'],
+        self::EVERYWHERE => ['ask', 'teacherpanels', 'offer'],
     ];
 
     /** @var array Feature => the features it needs. */
@@ -255,6 +255,7 @@ class features {
             'reachout' => 'reachout',
             'riskscore' => 'risk',
             'ask', 'askwords', 'builder' => 'ask',
+            'review' => 'offer',
             'overview' => null,
             default => null,
         };

@@ -13096,3 +13096,447 @@ textarea.lcc-nt-box {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Free review: the Overview card and the short lines (OfferOverview, OfferMoments boards). */
+.lcc-app .lcc-offer {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-ink);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 20px 32px;
+    align-items: center;
+    margin-bottom: 22px;
+}
+.lcc-offer-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.lcc-offer-kicker {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.lcc-app .lcc-offer h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+}
+.lcc-app .lcc-offer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--lcc-ink-2);
+    max-width: 62ch;
+}
+.lcc-offer-act {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+.lcc-app .lcc-offer-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+.lcc-offer-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcc-offer-never {
+    font-size: 12px;
+    color: var(--lcc-muted);
+}
+.lcc-app .lcc-offer-line {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--lcc-line-2);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-offer-line a {
+    font-weight: 600;
+    color: var(--lcc-ink);
+}
+
+.lcc-app .lcc-offer-top .lcc-offer-line {
+    margin: 0 0 14px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* Your free compliance review (OfferPage board). */
+.lcc-app .lcc-rv .lcc-kicker {
+    line-height: 21px;
+}
+.lcc-rv-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.lcc-rv-step,
+.lcc-rv-box {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.lcc-rv-make {
+    border: 2px solid var(--lcc-ink);
+}
+.lcc-rv-steptitle {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+.lcc-rv-num {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+.lcc-app .lcc-rv-step h2,
+.lcc-app .lcc-rv-box h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: normal;
+}
+.lcc-rv-sub {
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-rv-parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+}
+.lcc-app .lcc-rv-part {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+    margin: 0;
+    cursor: pointer;
+}
+.lcc-rv-part input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+}
+.lcc-rv-part b,
+.lcc-rv-names b,
+.lcc-rv-team b,
+.lcc-rv-item b {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+.lcc-rv-desc {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--lcc-ink-2);
+}
+.lcc-rv-count,
+.lcc-rv-mono {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.lcc-rv-count {
+    padding-top: 2px;
+}
+.lcc-rv-never .lcc-rv-mono {
+    line-height: normal;
+}
+.lcc-rv-twin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.lcc-rv-never {
+    background: var(--lcc-ground);
+    border: 1px solid var(--lcc-line-2);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-rv-names {
+    border: 1px solid var(--lcc-line-2);
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin: 0;
+}
+.lcc-rv-ready {
+    border: 1px solid var(--lcc-ink);
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 20px;
+    align-items: center;
+}
+.lcc-rv-ready > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--lcc-ink-2);
+    min-width: 0;
+}
+.lcc-rv-ok {
+    color: #2f6b00;
+    font-weight: 700;
+}
+.lcc-rv-file {
+    font-family: var(--lcc-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lcc-ink);
+    word-break: break-all;
+}
+.lcc-app .lcc-rv-step p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--lcc-ink-2);
+    max-width: 72ch;
+}
+.lcc-rv-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 22px;
+}
+.lcc-rv-box {
+    gap: 12px;
+}
+.lcc-rv-box:first-child {
+    gap: 4px;
+}
+.lcc-rv-box:first-child h2 {
+    margin-bottom: 6px;
+}
+.lcc-rv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.lcc-rv-item:last-child {
+    border-bottom: 0;
+}
+.lcc-rv-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-rv-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.lcc-rv-item b,
+.lcc-app .lcc-rv-team b {
+    margin: 0;
+    line-height: normal;
+}
+
+.lcc-rv-item .lcc-rv-num {
+    padding-top: 2px;
+}
+.lcc-rv-team {
+    border: 1px solid var(--lcc-line-2);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--lcc-ink-2);
+}
+.lcc-rv-foot {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--lcc-faint);
+}
+
+/* See what is inside: the review file as pages (ReviewFile boards). */
+.lcc-rp {
+    max-width: 816px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #0d1117;
+}
+.lcc-rp-bar {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 13px;
+    color: #4a4f57;
+}
+.lcc-rp-page {
+    background: #fff;
+    border: 1px solid #d5d8dd;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12px;
+}
+.lcc-rp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #0d1117;
+    padding-bottom: 12px;
+    font-size: 15px;
+}
+.lcc-rp h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+.lcc-rp h2 {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+}
+.lcc-rp-line,
+.lcc-rp-note {
+    margin: 0;
+    font-size: 12px;
+    color: #3a3f47;
+}
+.lcc-rp-mono {
+    font-family: var(--lcc-mono, monospace);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+.lcc-rp-red {
+    color: #c2300f;
+    font-weight: 700;
+}
+.lcc-rp-amber {
+    color: #8a5a00;
+    font-weight: 700;
+}
+.lcc-rp-score {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    border: 1px solid #d5d8dd;
+    padding: 16px 18px;
+}
+.lcc-rp-score > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.lcc-rp-big {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: .9;
+}
+.lcc-rp-row,
+.lcc-rp-flag {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e3e5e9;
+}
+.lcc-rp-flag {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+}
+.lcc-rp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+}
+.lcc-rp-tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+.lcc-rp-tiles > div {
+    border: 1px solid #d5d8dd;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+}
+.lcc-rp-tiles b {
+    font-size: 20px;
+}
+.lcc-rp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    line-height: 1.35;
+}
+.lcc-rp-table th {
+    font-family: var(--lcc-mono, monospace);
+    font-size: 9px;
+    font-weight: 400;
+    color: #4a4f57;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1.5px solid #0d1117;
+    padding: 6px 8px 6px 0;
+}
+.lcc-rp-table .lcc-rp-nowrap,
+.lcc-rp-table .lcc-rp-mono {
+    white-space: nowrap;
+}
+.lcc-rp-table td {
+    border-bottom: 1px solid #e3e5e9;
+    padding: 5px 8px 5px 0;
+    vertical-align: top;
+}
+
+@media print {
+    .lcc-rp-bar {
+        display: none;
+    }
+    .lcc-rp-page {
+        border: 0;
+        padding: 0;
+        page-break-after: always;
+    }
+}
+
+@media (max-width: 900px) {
+    .lcc-app .lcc-offer,
+    .lcc-rv-parts,
+    .lcc-rv-twin,
+    .lcc-rv-pair,
+    .lcc-rv-ready {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

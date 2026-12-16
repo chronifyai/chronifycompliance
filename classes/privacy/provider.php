@@ -489,6 +489,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             \local_chronifycompliance\ask\recent::PREFERENCE,
             'privacy:metadata:preference:askrecent'
         );
+        $collection->add_user_preference(
+            \local_chronifycompliance\review\offer::PREFERENCE,
+            'privacy:metadata:preference:offer'
+        );
+        $collection->add_user_preference(
+            \local_chronifycompliance\review\offer::FILEPREFERENCE,
+            'privacy:metadata:preference:reviewfile'
+        );
         return $collection;
     }
 
@@ -527,6 +535,22 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
                 $recent,
                 get_string('privacy:metadata:preference:askrecent', 'local_chronifycompliance')
             );
+        }
+        foreach (
+            [
+                \local_chronifycompliance\review\offer::PREFERENCE => 'offer',
+                \local_chronifycompliance\review\offer::FILEPREFERENCE => 'reviewfile',
+            ] as $name => $key
+        ) {
+            $value = get_user_preferences($name, null, $userid);
+            if ($value) {
+                writer::export_user_preference(
+                    'local_chronifycompliance',
+                    $name,
+                    $value,
+                    get_string('privacy:metadata:preference:' . $key, 'local_chronifycompliance')
+                );
+            }
         }
         $reports = get_user_preferences(\local_chronifycompliance\report\catalog_prefs::PREFERENCE, null, $userid);
         if ($reports) {

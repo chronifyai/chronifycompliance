@@ -127,6 +127,8 @@ class upgrade_view implements \core\output\named_templatable, \renderable {
         }
         $count = fn(string $verdict) => count($plan->byverdict[$verdict]);
         $server = array_values(array_filter($plan->server, fn($i) => !$i['ok']));
+        // When something blocks the upgrade, one line offers to walk through it.
+        $data['offerline'] = $plan->blocking ? \local_chronifycompliance\review\offer::line('upgrade') : null;
         return $data + [
             'heading' => $heading,
             'note' => get_string('upgrade:note', $component),

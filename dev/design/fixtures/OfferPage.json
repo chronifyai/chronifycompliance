@@ -1,0 +1,91 @@
+{
+    "template": "local_chronifycompliance/review",
+    "active": "help",
+    "ask": true,
+    "help": "freereview",
+    "kicker": "Help · Free review",
+    "heading": "Your free compliance review",
+    "note": "Thirty minutes with the people who built this plugin, about your own site. Make your review file here, then send it with the form on chronifyai.com. Nothing to pay and nothing to sign.",
+    "formurl": "#",
+    "sesskey": "x",
+    "coursenames": false,
+    "requesturl": "https://www.chronifyai.com/freereview",
+    "parts": [
+        {
+            "key": "site",
+            "name": "Site and server",
+            "desc": "Moodle™ and PHP versions, database, cron and the task queue, disk space, backups, caching.",
+            "count": "18 readings",
+            "checked": true
+        },
+        {
+            "key": "score",
+            "name": "Health score",
+            "desc": "The score, each section, and twelve weeks of history.",
+            "count": "13 weeks",
+            "checked": true
+        },
+        {
+            "key": "redflags",
+            "name": "Red flags",
+            "desc": "Critical problems, security advisories, plugins with known problems, overdue backups.",
+            "count": "9 red flags",
+            "checked": true
+        },
+        {
+            "key": "problems",
+            "name": "Every open problem",
+            "desc": "Each check that found something, how serious, how many courses or items, and when it was first found.",
+            "count": "142 problems",
+            "checked": true
+        },
+        {
+            "key": "upgrade",
+            "name": "Upgrade readiness",
+            "desc": "Your target Moodle™ version, what blocks it, the server changes it needs, and every plugin to update with the version it needs.",
+            "count": "Moodle 5.1",
+            "checked": true
+        },
+        {
+            "key": "plugins",
+            "name": "Plugins",
+            "desc": "Every add-on plugin with its version, its last release and the verdict for the upgrade.",
+            "count": "64 plugins",
+            "checked": true
+        },
+        {
+            "key": "frameworks",
+            "name": "Frameworks",
+            "desc": "Controls met and not met for each framework you track, and your reviews.",
+            "count": "3 frameworks",
+            "checked": true
+        },
+        {
+            "key": "courses",
+            "name": "Courses and training",
+            "desc": "Each course that needs a look, numbered, with every issue it has: stuck learners, overdue training, grading waiting, open problems.",
+            "count": "106 courses",
+            "checked": true
+        },
+        {
+            "key": "settings",
+            "name": "Your settings",
+            "desc": "Features turned on, notifications on, how often data refreshes, the review dates.",
+            "count": "41 settings",
+            "checked": true
+        },
+        {
+            "key": "plan",
+            "name": "My plan",
+            "desc": "The tasks you have open and the ones you finished.",
+            "count": "7 tasks",
+            "checked": false
+        }
+    ],
+    "made": {
+        "name": "chronify-review-northfield-2026-12-16.json",
+        "note": "286 KB, made 9:42 AM today. One JSON file for our tools; See what is inside shows the same content as pages you can read or print.",
+        "downloadurl": "#",
+        "viewurl": "#"
+    }
+}

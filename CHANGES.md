@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.44.0 (2026-12-16): Your free compliance review
+
+- Your free compliance review, under Help for site administrators: thirty minutes with ChronifyAI Experts and Kanonik
+  Experts about your own site, at no cost. Step 1 makes a review file, step 2 opens www.chronifyai.com/freereview in a
+  new tab, where the administrator sends the request and uploads the file. The plugin sends nothing.
+- The review file is one JSON file made on the site in a few seconds: site and server, health score with its history,
+  red flags, every open problem, upgrade readiness with every plugin to update, plugins, frameworks, courses that need
+  a look with every issue each has, settings and, when ticked, My plan. Courses are numbered unless Include course
+  names is on; people are counted, never named; no passwords, keys, emails, IP addresses, file contents or server
+  paths. See what is inside shows the same content as pages to read or print.
+- The offer: a card on the Overview (Not now hides it for 30 days, Do not show this again for good, 90 days after a
+  download), and one line under Do these first when the card is away, on Upgrade readiness when something blocks the
+  upgrade and on Frameworks when controls are not met. Site administrators only; Free review offer on the Features
+  page turns it off for everyone.
+- Ask: How do I get a free review of my site? Help: Your free compliance review. Privacy: the two preferences it keeps.
+
 ## 1.43.1 (2026-12-16): Help and documentation brought up to date
 
 - Help: Connect AI's Test connection tries without saving, the stored key and the key check; What was sent counts the

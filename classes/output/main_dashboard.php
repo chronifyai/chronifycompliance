@@ -170,6 +170,9 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
                     'sesskey' => $data['sesskey']] : null,
             ]);
             $data['week'] = section_dashboard::export_week();
+            $data['offer'] = self::offer_card($score, $criticals);
+            // The card already makes the offer; the line under Do these first is for when it is put away.
+            $data['offerline'] = $data['offer'] ? null : \local_chronifycompliance\review\offer::line('criticals');
         } else {
             [$invitekey, $inviteurl] = self::INVITATIONS[$this->section];
             $invite = invitation::for_page($invitekey, new moodle_url($inviteurl));
@@ -177,6 +180,29 @@ class main_dashboard implements \core\output\named_templatable, \renderable {
             $data += section_dashboard::export($this->section, $output);
         }
         return $data;
+    }
+
+    /**
+     * The free review card on the Overview, or null when it does not show.
+     *
+     * @param \stdClass $score See health_score::site().
+     * @param int $criticals Critical problems open.
+     * @return array|null
+     */
+    private static function offer_card(\stdClass $score, int $criticals): ?array {
+        $offer = '\local_chronifycompliance\review\offer';
+        if (!$offer::card($score->overall)) {
+            return null;
+        }
+        $c = 'local_chronifycompliance';
+        return [
+            'kicker' => get_string('offer:kicker', $c),
+            'title' => get_string('offer:title', $c, $score->overall),
+            'text' => $criticals ? get_string('offer:text', $c, $criticals) : get_string('offer:text:nocriticals', $c),
+            'geturl' => $offer::page()->out(false),
+            'notnowurl' => $offer::page(['action' => 'notnow', 'sesskey' => sesskey()])->out(false),
+            'neverurl' => $offer::page(['action' => 'never', 'sesskey' => sesskey()])->out(false),
+        ];
     }
 
     /**

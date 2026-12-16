@@ -136,8 +136,8 @@ class page {
             . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
             . \html_writer::start_div('lcc-main')
             . (self::$ask && features::on('ask')
-                ? self::ask_strip($active === 'help' ? null : ($help ?? help_content::anchor_for($active)))
-                : ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active))))
+                ? self::ask_strip($active === 'help' && $help === null ? null : ($help ?? help_content::anchor_for($active)))
+                : ($active === 'help' && $help === null ? '' : self::help_link($help ?? help_content::anchor_for($active))))
             . self::time_notice();
     }
 
