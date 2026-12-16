@@ -89,8 +89,13 @@ page and Dashboard, through a small companion block or a panel you turn on.
 compliance contact, through Moodle™ notifications so each person chooses web, email or the app. Everything is off
 until you turn it on, except the two critical alerts to administrators and, once AI is connected, Your week with
 Chronify. Each person is told once per problem, within
-a limit, never on weekends except critical alerts. A preview as a real person, Send me a test, a sent log, coverage
-and Did it help? show what happens.
+a limit, never on weekends except critical alerts. Messages are written in the site's rich text editor with
+placeholders, and cleaned before they are saved and sent. A preview as a real person, Send me a test, a sent log,
+coverage and Did it help? show what happens.
+
+**Only what you need.** Turn off whole sections (Completion, Security and Compliance, Reports or Notifications) or
+features inside them, and the menu, tasks and messages follow. Use only Reports, or only Completion. Nothing is deleted,
+and turning it back on picks up where it stopped.
 
 **Built for large sites.** Installing starts no heavy work. Scans and data refreshes run in the background, in a
 night window you choose, in small batches that can be paused at any time.

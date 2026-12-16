@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.43.1 (2026-12-16): Help and documentation brought up to date
+
+- Help: Connect AI's Test connection tries without saving, the stored key and the key check; What was sent counts the
+  people named and opens each question's detail; notifications, nudge steps and prepared messages are written in the
+  rich text editor with placeholder buttons and are cleaned when saved and sent. New screenshot of a prepared message.
+- Data retention: What was sent keeps the tools called for as long as the question text.
+- Marketplace text: the rich text editor and Features.
+
 ## 1.43.0 (2026-12-16): Features, turn sections of the plugin on or off
 
 - Features, under Data processing for site administrators, chooses what this site uses. Everything starts on.

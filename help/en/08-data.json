@@ -104,7 +104,7 @@
   },
   {
    "ul": [
-    "Connection: Claude or OpenAI with your organization's own key, or one of the AI providers set up in Moodle™. Test connection sends one short request and shows how long it took.",
+    "Connection: Claude or OpenAI with your organization's own key, or one of the AI providers set up in Moodle™. Test connection tries the provider, model and key on the page with one short request and shows how long it took, without saving them: only Save keeps them. A stored key shows as its last four characters with Change key, and a key that does not look like one for the chosen service (sk-ant- for Claude, sk- for OpenAI) is refused while the stored one stays.",
     "What is sent: the question and the conversation, results of the plugin's tools within what the person may see, and rows of live reads they approved. People's names are sent unless you uncheck Send people's names; then Chronify sees Person 1, Person 2 and the screen puts the names back. Emails, phone numbers, addresses, ID numbers, passwords and the site's settings are never sent.",
     "Who and how much: questions per person per day, tokens per month for the whole site, and how many days question text is kept. When a limit is reached, Ask answers without AI.",
     "Live reads: Chronify may ask to read Moodle™'s own records from a fixed list, or a query it wrote that the plugin checked. Each is allowed once by the person asking."
@@ -118,7 +118,7 @@
    "id": "ailog"
   },
   {
-   "p": "What was sent lists every request: when, who asked, the question, how many tools ran, live reads, tokens and whether names were sent, with this month's totals against the monthly limit. Question text is removed after the days set on Connect AI; the counts stay 12 months. The Privacy API exports and deletes a person's rows."
+   "p": "What was sent lists every request: when, who asked, the question, how many tools ran, live reads, tokens and how many people were named in what was sent (None, or Not sent when nothing reached the service), with this month's totals against the monthly limit. Open a question to see what was read, the names, where it was sent with its tokens, live reads and any error. Question text is removed after the days set on Connect AI; the counts stay 12 months. The Privacy API exports and deletes a person's rows."
   },
   {
    "h3": "Features",
