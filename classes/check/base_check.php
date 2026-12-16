@@ -193,7 +193,9 @@ abstract class base_check {
      * @return bool
      */
     public function is_enabled(): bool {
-        return get_config('local_chronifycompliance', 'enabled_' . $this->get_id()) !== '0';
+        // A check runs and counts while its own setting and its pack's feature are on.
+        return get_config('local_chronifycompliance', 'enabled_' . $this->get_id()) !== '0'
+            && \local_chronifycompliance\local\features::pack_on($this->get_pack());
     }
 
     /**

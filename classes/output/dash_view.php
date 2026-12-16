@@ -119,7 +119,8 @@ class dash_view implements \renderable, \templatable {
     private function explain(moodle_url $base): array {
         $explainer = $this->explainer();
         $system = \context_system::instance();
-        $cansend = has_capability('local/chronifycompliance:sendcoursemessage', $system);
+        $cansend = \local_chronifycompliance\local\features::on('messages')
+            && has_capability('local/chronifycompliance:sendcoursemessage', $system);
         $explanation = $explainer->explanation(
             has_capability('local/chronifycompliance:applyfix', $system),
             $cansend,

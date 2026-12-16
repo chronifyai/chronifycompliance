@@ -68,6 +68,13 @@ class workspace_nav implements \core\output\named_templatable, \renderable {
             if ($limited && !in_array($key, self::LIMITED_PAGES, true)) {
                 continue;
             }
+            // A section turned off leaves the menu, and the Overview shows only with two sections or more.
+            if (
+                \local_chronifycompliance\local\features::is_section($key) && !\local_chronifycompliance\local\features::on($key)
+                    || $key === 'dashboard' && !\local_chronifycompliance\local\features::overview_on()
+            ) {
+                continue;
+            }
             // Ask Chronify shows only to people who may ask it, while AI is on.
             if ($key === 'chat' && !\local_chronifycompliance\ai\settings::can_ask()) {
                 continue;

@@ -45,6 +45,7 @@ $url = new moodle_url(dash_gallery::URL, array_filter(['id' => $id, 'ready' => $
     get_string('dash:gallery:heading', $component),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('dashboards');
 $userid = (int) $USER->id;
 
 // Save an answer of Ask as a new dashboard.
@@ -226,6 +227,7 @@ if (($action === 'csv' || $action === 'advisors') && $view instanceof dash_view 
         die();
     }
     require_capability('local/chronifycompliance:sendcoursemessage', context_system::instance());
+    \local_chronifycompliance\local\features::require('messages');
     $grouped = \local_chronifycompliance\warn\advisors::by_advisor($rows);
     $title = get_string('warn:advisors:title', $component, (object) ['dashboard' => $view->get_name(),
         'measure' => $view->get_measure_name()]);

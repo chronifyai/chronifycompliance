@@ -29,6 +29,7 @@ require_login(null, false);
     new moodle_url('/local/chronifycompliance/frameworks.php'),
     get_string('security:view:frameworks', 'local_chronifycompliance')
 );
+\local_chronifycompliance\local\features::require('frameworks');
 require_capability('local/chronifycompliance:viewsitereport', context_system::instance());
 
 $fw = optional_param('fw', '', PARAM_ALPHANUM);

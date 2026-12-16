@@ -1,0 +1,20 @@
+{
+    "template": "local_chronifycompliance/feature_off",
+    "active": "reports",
+    "ask": true,
+    "help": "features",
+    "kicker": "Completion",
+    "heading": "Completion",
+    "note": "Completion and SCORM checks, courses that need a look, risk labels, reach out, recertification and content findings.",
+    "state": "Section off",
+    "title": "Completion is turned off on this site",
+    "text": "Ann Lee turned it off on 12 December 2026. What was collected before is kept, and it picks up where it stopped when turned on again.",
+    "canturnon": true,
+    "formurl": "#",
+    "sesskey": "x",
+    "key": "completion",
+    "turnon": "Turn on Completion",
+    "gourl": "#",
+    "go": "Go to Security and Compliance",
+    "footnote": "Only site administrators see Turn on. Others see that it is off and a way to a section that is on."
+}

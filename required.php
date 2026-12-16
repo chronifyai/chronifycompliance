@@ -28,6 +28,7 @@ require_once($CFG->libdir . '/adminlib.php');
 use local_chronifycompliance\local\required;
 
 admin_externalpage_setup('local_chronifycompliance_required');
+\local_chronifycompliance\local\features::require('completion');
 $component = 'local_chronifycompliance';
 $search = trim(optional_param('search', '', PARAM_TEXT));
 $url = new moodle_url('/local/chronifycompliance/required.php', $search !== '' ? ['search' => $search] : []);

@@ -196,14 +196,21 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * Tabs shown: Time only while time tracking is on.
+     * Tabs shown: Time only while time tracking is on, and the tabs of Completion while it is on.
      *
      * @return string[]
      */
     public static function visible_tabs(): array {
         return array_values(array_filter(
             self::TABS,
-            fn($t) => $t !== self::TAB_TIME || \local_chronifycompliance\local\timetrack::enabled()
+            fn($t) => match ($t) {
+                self::TAB_TIME => \local_chronifycompliance\local\timetrack::enabled(),
+                // Training and Health belong to Completion, Content to the content findings.
+                self::TAB_TRAINING => \local_chronifycompliance\local\features::on('completion'),
+                self::TAB_HEALTH => \local_chronifycompliance\local\features::on('completionchecks'),
+                self::TAB_CONTENT => \local_chronifycompliance\local\features::on('content'),
+                default => true,
+            }
         ));
     }
 
@@ -1693,7 +1700,8 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @return bool
      */
     public function can_message(): bool {
-        return has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($this->course->id));
+        return \local_chronifycompliance\local\features::on('messages')
+            && has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($this->course->id));
     }
 
     /**

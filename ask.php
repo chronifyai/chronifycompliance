@@ -66,6 +66,7 @@ $url = new moodle_url('/local/chronifycompliance/ask.php', array_filter(['q' => 
     get_string('ask:title', 'local_chronifycompliance'),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('ask');
 if ($typed === '') {
     redirect(new moodle_url('/local/chronifycompliance/index.php'));
 }

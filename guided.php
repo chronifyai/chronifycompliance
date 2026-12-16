@@ -39,6 +39,7 @@ require_login(null, false);
     get_string('nav:security', 'local_chronifycompliance'),
     'local/chronifycompliance:applyfix'
 );
+\local_chronifycompliance\local\features::require('securitychecks');
 $component = 'local_chronifycompliance';
 $context = context_system::instance();
 require_capability('local/chronifycompliance:applyfix', $context);

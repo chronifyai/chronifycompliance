@@ -53,6 +53,10 @@ $context = \local_chronifycompliance\local\page::setup_site(
     get_string('notify:title', $component),
     notifications_view::CAPABILITY
 );
+\local_chronifycompliance\local\features::require('notifications');
+if ($tab === 'sequences') {
+    \local_chronifycompliance\local\features::require('sequences');
+}
 $back = notifications_view::url(['f' => $filter]);
 
 $action = optional_param('action', '', PARAM_ALPHA);

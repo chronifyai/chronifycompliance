@@ -41,6 +41,10 @@ class send_course_message extends \core\task\adhoc_task {
      */
     public function execute(): void {
         global $DB;
+        if (!\local_chronifycompliance\local\features::on('messages')) {
+            mtrace('Chronify.Compliance: Prepared messages is turned off.');
+            return;
+        }
         $data = (array) $this->get_custom_data();
         $course = $DB->get_record('course', ['id' => (int) ($data['courseid'] ?? 0)]);
         $sender = \core_user::get_user((int) ($data['senderid'] ?? 0));

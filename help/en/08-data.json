@@ -121,6 +121,27 @@
    "p": "What was sent lists every request: when, who asked, the question, how many tools ran, live reads, tokens and whether names were sent, with this month's totals against the monthly limit. Question text is removed after the days set on Connect AI; the counts stay 12 months. The Privacy API exports and deletes a person's rows."
   },
   {
+   "h3": "Features",
+   "id": "features"
+  },
+  {
+   "p": "Features, under Data processing for site administrators, chooses what this site uses. Everything starts on."
+  },
+  {
+   "ul": [
+    "Sections: Completion, Security and Compliance, Reports and Notifications are the links in the menu. A section turned off leaves the menu for everyone, its pages say it is off, its tasks and messages stop and its checks no longer count. The plugin asks before it turns a section off.",
+    "Inside each section: the features you can turn off on their own, such as SCORM checks, Risk labels, Dashboards or Nudge sequences. They show while their section is on.",
+    "On every page: Ask, which answers only from the sections that are on, and the Teacher panels.",
+    "With fewer than two sections on, the Overview is hidden and the plugin opens on the section that is on. The health score is made only from the sections that are on."
+   ]
+  },
+  {
+   "tip": [
+    "Nothing is deleted",
+    "Turning something off keeps what it collected. Turned back on, it picks up where it stopped; Refresh now brings its data up to date at once."
+   ]
+  },
+  {
    "related": [
     [
      "reports",

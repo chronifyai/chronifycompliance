@@ -37,6 +37,7 @@ require_login(null, false);
     get_string('nav:reports', 'local_chronifycompliance'),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('reports');
 
 $reportid = optional_param('report', '', PARAM_ALPHANUM);
 // A report outside the person's view (a report about the whole site, for a teacher) is not shown.

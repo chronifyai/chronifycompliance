@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/feature_off
+
+    A page whose section or feature is turned off. Built from the FeatureOff board.
+
+    Example context (json):
+    {
+        "kicker": "Completion", "heading": "Completion", "note": "Completion checks.", "state": "Section off",
+        "title": "Completion is turned off on this site", "text": "What was collected before is kept.",
+        "canturnon": true, "formurl": "#", "sesskey": "x", "key": "completion", "turnon": "Turn on Completion",
+        "gourl": "#", "go": "Go to Reports", "footnote": "Only site administrators see Turn on."
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ft" data-region="feature-off">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+    </header>
+    <section class="lcc-tp-body">
+        <form class="lcc-ft-off" method="post" action="{{formurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="key" value="{{key}}">
+            <span class="lcc-ft-mono">{{state}}</span>
+            <h2>{{title}}</h2>
+            <p>{{text}}</p>
+            <div class="lcc-ai-actions">
+                {{#canturnon}}<button type="submit" name="action" value="turnon" class="lcc-tp-btn lcc-ai-primary">{{turnon}}</button>{{/canturnon}}
+                {{#gourl}}<a class="lcc-tp-btn" href="{{gourl}}">{{go}}</a>{{/gourl}}
+            </div>
+            <span class="lcc-ft-foot">{{footnote}}</span>
+        </form>
+    </section>
+</div>

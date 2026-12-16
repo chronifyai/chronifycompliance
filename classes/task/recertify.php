@@ -42,6 +42,10 @@ class recertify extends \core\task\scheduled_task {
      * Reset everyone due, one transaction per person.
      */
     public function execute(): void {
+        if (!\local_chronifycompliance\local\features::on('recert')) {
+            mtrace('Chronify.Compliance: Recertification is turned off.');
+            return;
+        }
         $counts = self::run(time());
         mtrace('Chronify.Compliance: opened ' . array_sum($counts) . ' completions again in ' . count(array_filter($counts))
             . ' courses for renewal.');

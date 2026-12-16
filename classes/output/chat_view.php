@@ -485,7 +485,11 @@ class chat_view implements \core\output\named_templatable, \renderable {
         if (!$courseid || !$DB->record_exists('course', ['id' => $courseid])) {
             return null;
         }
-        if (!has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($courseid))) {
+        $context = \context_course::instance($courseid);
+        if (
+            !\local_chronifycompliance\local\features::on('messages')
+            || !has_capability('local/chronifycompliance:sendcoursemessage', $context)
+        ) {
             return null;
         }
         $words = implode(' ', array_merge((array) ($r['spec']['figures'] ?? []), (array) ($r['spec']['columns'] ?? [])));

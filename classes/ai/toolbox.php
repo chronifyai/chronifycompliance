@@ -78,7 +78,11 @@ class toolbox {
      * @return tool[] Name => tool.
      */
     public static function for_context(context $context): array {
-        return array_filter(self::all(), fn(tool $t) => $t->allowed($context));
+        // Only tools that read sections and features in use.
+        return array_filter(
+            self::all(),
+            fn(tool $t) => \local_chronifycompliance\local\features::tool_on($t->name()) && $t->allowed($context)
+        );
     }
 
     /**
@@ -104,7 +108,7 @@ class toolbox {
         if (!$tool) {
             return result::error('No tool is called ' . $name . '.');
         }
-        if (!$tool->allowed($context)) {
+        if (!\local_chronifycompliance\local\features::tool_on($name) || !$tool->allowed($context)) {
             return result::unavailable();
         }
         $clean = self::clean($tool, $args);

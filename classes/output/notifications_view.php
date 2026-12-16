@@ -80,6 +80,9 @@ class notifications_view implements \core\output\named_templatable, \renderable 
     public static function tabs(string $active): array {
         $tabs = [];
         foreach (self::TABS as $key) {
+            if ($key === 'sequences' && !\local_chronifycompliance\local\features::on('sequences')) {
+                continue;
+            }
             if ($key === 'list' || class_exists('\\local_chronifycompliance\\output\\notifications_' . $key)) {
                 $tabs[] = ['label' => get_string('notify:tab:' . $key, self::C), 'active' => $key === $active,
                     'url' => self::url(['tab' => $key])->out(false)];

@@ -43,6 +43,10 @@ class send_notifications extends \core\task\scheduled_task {
      * Send and queue.
      */
     public function execute(): void {
+        if (!\local_chronifycompliance\local\features::on('notify')) {
+            mtrace('Chronify.Compliance: Notifications is turned off.');
+            return;
+        }
         $now = time();
         \local_chronifycompliance\notify\dashboard::needs_look();
         foreach (registry::all() as $n) {

@@ -48,6 +48,7 @@ $PAGE->set_context(context_system::instance());
     $url,
     get_string('learner:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
 );
+\local_chronifycompliance\local\features::require('completionchecks');
 $PAGE->set_heading(format_string($course->fullname));
 
 // Only users enrolled in the course (active or not) can be diagnosed, in separate groups only those

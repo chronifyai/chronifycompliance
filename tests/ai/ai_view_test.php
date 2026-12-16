@@ -76,7 +76,7 @@ final class ai_view_test extends \advanced_testcase {
     public function test_menu_items(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        $this->assertSame(['datasets', 'connectai', 'ailog'], array_column(app_shell::data_items('connectai'), 'key'));
+        $this->assertSame(['datasets', 'connectai', 'ailog', 'features'], array_column(app_shell::data_items('connectai'), 'key'));
         $this->setUser($this->getDataGenerator()->create_user());
         $this->assertSame([], app_shell::data_items('datasets'));
     }

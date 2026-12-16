@@ -40,6 +40,7 @@ if (!$courseid) {
         get_string('coursereport:title', 'local_chronifycompliance'),
         \local_chronifycompliance\local\page::SCOPED
     );
+    \local_chronifycompliance\local\features::require('coursereports');
     if (optional_param('suggest', 0, PARAM_BOOL)) {
         require_sesskey();
         header('Content-Type: application/json; charset=utf-8');
@@ -88,6 +89,7 @@ $PAGE->set_context(context_system::instance());
     $url,
     get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
 );
+\local_chronifycompliance\local\features::require('coursereports');
 $PAGE->set_heading(format_string($course->fullname));
 
 // Every action only queues work: the check runs in a background task and the page waits for it.
@@ -320,6 +322,7 @@ $draftkind = '';
 if ($action === 'choosewho' || $action === 'chosen') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
     $draftkind = required_param('kind', PARAM_ALPHA);
     $group = optional_param('group', '', PARAM_ALPHA);
     $skip = array_filter(array_map('intval', explode(',', optional_param('skip', '', PARAM_SEQUENCE))));
@@ -342,6 +345,7 @@ if ($action === 'choosewho' || $action === 'chosen') {
 if ($action === 'sendmessage') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
     $kind = required_param('kind', PARAM_ALPHA);
     if (!in_array($kind, \local_chronifycompliance\course\message::KINDS, true)) {
         throw new moodle_exception('invalidparameter');
@@ -426,6 +430,7 @@ if ($action === 'seqcourse') {
 if ($action === 'cancelmessage') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
     $cancelled = \local_chronifycompliance\course\message::cancel(required_param('log', PARAM_INT), (int) $course->id);
     redirect(
         new moodle_url($url, ['tab' => 'timeline']),
@@ -486,7 +491,9 @@ if (audit_store::get_requested((int) $course->id)) {
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
 // Always inside the plugin's frame, with its side menu, even when opened from the course.
-echo \local_chronifycompliance\local\page::open('completion', true, 'coursereport', 'courses');
+echo \local_chronifycompliance\local\features::on('completion')
+    ? \local_chronifycompliance\local\page::open('completion', true, 'coursereport', 'courses')
+    : \local_chronifycompliance\local\page::open('reports', true, 'coursereport');
 if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
     echo $renderer->render((new \local_chronifycompliance\output\course_view(
         $course,

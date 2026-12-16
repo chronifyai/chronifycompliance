@@ -2666,6 +2666,17 @@
     "page:notifications"
    ],
    "capability": "local/chronifycompliance:viewsitereport"
+  },
+  {
+   "id": "turnofffeatures",
+   "number": 219,
+   "area": "data",
+   "kind": "howto",
+   "blanks": [],
+   "reads": [
+    "page:features"
+   ],
+   "capability": "moodle/site:config"
   }
  ]
 }

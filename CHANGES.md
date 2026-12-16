@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.43.0 (2026-12-16): Features, turn sections of the plugin on or off
+
+- Features, under Data processing for site administrators, chooses what this site uses. Everything starts on.
+- Sections: Completion, Security and Compliance, Reports and Notifications. A section turned off leaves the menu for
+  everyone, its pages say it is off (with Turn on for site administrators and a way to a section that is on), its tasks
+  and messages stop, its checks no longer run or count, Ask leaves out questions about it and Ask Chronify its tools.
+  Turning a section off asks first and lists what stops. Nothing is deleted.
+- Inside each section, features that can be turned off on their own: Completion and SCORM checks, Courses that need a
+  look, Risk labels, Reach out (needs Risk labels), Recertification, Content findings and What works; Security and Site
+  health checks, Upgrade readiness and Plugins, Frameworks (needs Security checks); Learning, Assessment and Engagement
+  reports, Course and learner reports, Dashboards; Notifications, Nudge sequences, Prepared messages. On every page: Ask
+  and the Teacher panels.
+- With fewer than two sections on, the Overview is hidden and the plugin opens on the section that is on. The health
+  score is made only from the sections that are on, and hidden when neither Completion nor Security and Compliance is.
+- Each change is logged as an event (Feature turned on or off). Built from the Features, FeaturesConfirm and FeatureOff
+  boards.
+
 ## 1.42.3 (2026-12-15): Fixes from the team review, and a rich text editor for messages
 
 - Connect AI: Test connection tries the provider, model and key on the page without saving them; only Save keeps them,

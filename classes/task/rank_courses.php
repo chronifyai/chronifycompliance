@@ -37,6 +37,10 @@ class rank_courses extends \core\task\scheduled_task {
      * Rank the courses.
      */
     public function execute(): void {
+        if (!\local_chronifycompliance\local\features::on('ranking')) {
+            mtrace('Chronify.Compliance: Courses that need a look is turned off.');
+            return;
+        }
         $count = \local_chronifycompliance\course\week::rank();
         mtrace("Chronify.Compliance: {$count} courses need a look this week.");
     }

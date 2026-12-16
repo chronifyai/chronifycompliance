@@ -38,6 +38,7 @@ $url = new moodle_url('/local/chronifycompliance/person.php', array_filter(['id'
     get_string('learnerreport:title', 'local_chronifycompliance'),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('coursereports');
 // A program manager or teacher sees the people of their courses, an advisor their own people.
 if ($userid && !\local_chronifycompliance\local\scope::for_user()->allows_user($userid)) {
     throw new required_capability_exception(

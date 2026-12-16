@@ -144,14 +144,19 @@ class app_shell implements \core\output\named_templatable, \renderable {
      * @return array Empty for people who do not manage AI: Data processing then has no sub-items.
      */
     public static function data_items(string $tab): array {
-        if (!has_capability('local/chronifycompliance:manageai', \context_system::instance())) {
-            return [];
+        $context = \context_system::instance();
+        $pages = [];
+        if (has_capability('local/chronifycompliance:manageai', $context)) {
+            $pages = [
+                'datasets' => new \moodle_url('/local/chronifycompliance/data.php'),
+                'connectai' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'connect']),
+                'ailog' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'log']),
+            ];
         }
-        $pages = [
-            'datasets' => new \moodle_url('/local/chronifycompliance/data.php'),
-            'connectai' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'connect']),
-            'ailog' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'log']),
-        ];
+        if (has_capability(\local_chronifycompliance\local\features::CAPABILITY, $context)) {
+            $pages = ($pages ?: ['datasets' => new \moodle_url('/local/chronifycompliance/data.php')])
+                + ['features' => new \moodle_url('/local/chronifycompliance/features.php')];
+        }
         $items = [];
         foreach ($pages as $key => $url) {
             $items[] = ['key' => $key, 'label' => get_string('nav:data:' . $key, 'local_chronifycompliance'),
@@ -171,6 +176,9 @@ class app_shell implements \core\output\named_templatable, \renderable {
             'overview' => new \moodle_url('/local/chronifycompliance/reports.php'),
             'dashboards' => new \moodle_url('/local/chronifycompliance/dashboards.php'),
         ];
+        if (!\local_chronifycompliance\local\features::on('dashboards')) {
+            unset($pages['dashboards']);
+        }
         $items = [];
         foreach ($pages as $key => $url) {
             $items[] = ['key' => $key, 'label' => get_string('nav:reports:' . $key, 'local_chronifycompliance'),

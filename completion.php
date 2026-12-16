@@ -36,6 +36,7 @@ require_login(null, false);
     new moodle_url('/local/chronifycompliance/completion.php'),
     get_string('nav:completion', 'local_chronifycompliance')
 );
+\local_chronifycompliance\local\features::require('completion');
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/completion.php');
@@ -44,6 +45,9 @@ $view = optional_param('view', '', PARAM_ALPHA);
 $checkid = optional_param('checkid', '', PARAM_ALPHANUMEXT);
 if (!in_array($view, ['', 'critical', 'warning', 'info', 'completionoff', 'waiting', 'healthy', 'scorm'], true)) {
     $view = '';
+}
+if ($view === 'scorm') {
+    \local_chronifycompliance\local\features::require('scormchecks');
 }
 // The section opens on its dashboard; a filter or a problem opens the course list.
 $courses = optional_param('tab', '', PARAM_ALPHA) === 'courses' || $view !== '' || $checkid !== '';

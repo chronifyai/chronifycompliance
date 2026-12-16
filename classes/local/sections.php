@@ -65,21 +65,26 @@ class sections {
      */
     public static function get_tabs(string $section): array {
         $base = '/local/chronifycompliance/';
+        $on = fn(string $feature) => features::on($feature);
         if ($section === self::COMPLETION) {
-            return [
+            // Tabs of features that are off are left out.
+            return array_filter([
                 'dashboard' => new moodle_url($base . 'completion.php'),
-                'courses' => new moodle_url($base . 'completion.php', ['tab' => 'courses']),
-                'scorm' => new moodle_url($base . 'completion.php', ['tab' => 'courses', 'view' => 'scorm']),
-            ];
+                'courses' => $on('completionchecks') || $on('scormchecks')
+                    ? new moodle_url($base . 'completion.php', ['tab' => 'courses']) : null,
+                'scorm' => $on('scormchecks')
+                    ? new moodle_url($base . 'completion.php', ['tab' => 'courses', 'view' => 'scorm']) : null,
+            ]);
         }
         if ($section === self::SECURITY) {
-            return [
+            return array_filter([
                 'dashboard' => new moodle_url($base . 'security.php'),
-                'checks' => new moodle_url($base . 'security.php', ['tab' => 'checks']),
-                'upgrade' => new moodle_url($base . 'security.php', ['tab' => 'upgrade']),
-                'plugins' => new moodle_url($base . 'security.php', ['tab' => 'plugins']),
-                'frameworks' => new moodle_url($base . 'frameworks.php'),
-            ];
+                'checks' => $on('securitychecks') || $on('sitehealth')
+                    ? new moodle_url($base . 'security.php', ['tab' => 'checks']) : null,
+                'upgrade' => $on('upgrades') ? new moodle_url($base . 'security.php', ['tab' => 'upgrade']) : null,
+                'plugins' => $on('upgrades') ? new moodle_url($base . 'security.php', ['tab' => 'plugins']) : null,
+                'frameworks' => $on('frameworks') ? new moodle_url($base . 'frameworks.php') : null,
+            ]);
         }
         return [];
     }

@@ -115,7 +115,7 @@ class hook_callbacks {
             && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING);
         $dashboard = $PAGE->pagetype === 'my-index'
             && get_config('local_chronifycompliance', \local_chronifycompliance\teacher\block::SETTING_MY);
-        if (!$course && !$dashboard) {
+        if (!$course && !$dashboard || !\local_chronifycompliance\local\features::on('teacherpanels')) {
             return;
         }
         if ($PAGE->blocks->is_block_present('chronifycompliance')) {

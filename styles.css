@@ -12847,3 +12847,252 @@ textarea.lcc-nt-box {
     color: var(--lcc-surface);
     text-decoration: none;
 }
+
+/* Features, under Data processing (Features, FeaturesConfirm and FeatureOff boards). */
+.lcc-ai-steptitle > .lcc-ft-sub {
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--lcc-muted);
+}
+.lcc-ft-count,
+.lcc-ai-steptitle > .lcc-ft-count {
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-left: auto;
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    color: var(--lcc-muted);
+}
+.lcc-ft-mono {
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+.lcc-ft-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.lcc-app .lcc-ft-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--lcc-line);
+    background: var(--lcc-ground);
+    padding: 18px 20px;
+    min-height: 150px;
+    box-sizing: border-box;
+    margin: 0;
+    cursor: pointer;
+}
+.lcc-app .lcc-ft-card.is-on {
+    border: 2px solid var(--lcc-ink);
+    background: var(--lcc-surface);
+}
+.lcc-ft-cardtop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.lcc-ft-cardtop b {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--lcc-muted);
+}
+.lcc-ft-card.is-on .lcc-ft-cardtop b {
+    color: var(--lcc-ink);
+}
+.lcc-ft-desc {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--lcc-ink-2);
+}
+.lcc-ft-cardfoot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--lcc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lcc-muted);
+    text-transform: uppercase;
+}
+.lcc-ft-card.is-on .lcc-ft-cardfoot {
+    color: var(--lcc-ink);
+}
+.lcc-ft-cardfoot span + span {
+    font-weight: 500;
+    color: var(--lcc-muted);
+}
+.lcc-ft-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.lcc-ft-summary > div {
+    border: 1px solid var(--lcc-line);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.lcc-ft-group {
+    background: var(--lcc-surface);
+    border: 1px solid var(--lcc-line);
+    display: flex;
+    flex-direction: column;
+}
+.lcc-ft-grouphead {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 18px 24px 14px;
+    border-bottom: 2px solid var(--lcc-ink);
+}
+.lcc-ft-group.is-off .lcc-ft-grouphead {
+    border-bottom: 1px solid var(--lcc-line-2);
+}
+.lcc-ft-number {
+    font-family: var(--lcc-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+.lcc-app .lcc-ft-grouphead h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: normal;
+}
+.lcc-ft-group .lcc-ft-ifoff,
+.lcc-ft-group.is-off .lcc-ft-ifon {
+    display: none;
+}
+.lcc-ft-group.is-off .lcc-ft-ifoff {
+    display: block;
+}
+.lcc-ft-group.is-off .lcc-ft-count.lcc-ft-ifoff {
+    display: inline;
+}
+.lcc-app .lcc-ft-offnote {
+    margin: 0;
+    padding: 12px 24px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--lcc-muted);
+    background: var(--lcc-ground);
+}
+.lcc-app .lcc-ft-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--lcc-line-2);
+    margin: 0;
+    cursor: pointer;
+}
+.lcc-ft-item .lcc-nt-toggle {
+    margin-top: 2px;
+}
+.lcc-ft-item b {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.lcc-ft-dim {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 22px 36px 34px;
+    background: rgba(13, 17, 23, .45);
+    min-height: 700px;
+}
+.lcc-ft-dialog,
+.lcc-ft-off {
+    background: var(--lcc-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+.lcc-ft-dialog {
+    margin-top: 30px;
+    width: 660px;
+    max-width: 100%;
+    border: 1px solid var(--lcc-ink);
+    padding: 26px 28px;
+}
+.lcc-ft-off {
+    border: 1px solid var(--lcc-line);
+    padding: 28px 30px;
+    gap: 14px;
+    max-width: 760px;
+}
+.lcc-ft-dialog .lcc-ft-mono,
+.lcc-ft-off .lcc-ft-mono {
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+.lcc-app .lcc-ft-dialog h2,
+.lcc-app .lcc-ft-off h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: normal;
+}
+.lcc-app .lcc-ft-dialog p,
+.lcc-app .lcc-ft-off p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--lcc-ink-2);
+}
+.lcc-app .lcc-ft-blockname {
+    margin: 4px 0 -8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+.lcc-app .lcc-ft-rows {
+    margin: 0;
+    border: 1px solid var(--lcc-line);
+}
+.lcc-ft-rows > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--lcc-line-2);
+    font-size: 13px;
+    line-height: 1.45;
+}
+.lcc-ft-rows > div:last-child {
+    border-bottom: 0;
+}
+.lcc-app .lcc-ft-rows dt {
+    font-size: 14px;
+    font-weight: 600;
+}
+.lcc-app .lcc-ft-rows dd {
+    margin: 0;
+    color: var(--lcc-ink-2);
+}
+.lcc-ft-foot {
+    font-size: 12px;
+    color: var(--lcc-faint);
+}
+
+@media (max-width: 900px) {
+    .lcc-ft-cards,
+    .lcc-ft-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
