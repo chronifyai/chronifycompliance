@@ -324,6 +324,8 @@ class learner_tabs {
             'showfinish' => (bool) array_filter(array_column($rows, 'finish')),
             'certificates' => $certs,
             'hascertificates' => (bool) $certs,
+            // Shown where a certificate plugin is installed or the person holds a certificate from a renewal.
+            'showcertificates' => $certs || \local_chronifycompliance\data\datasets\certifications::sources(),
             'certcount' => get_string('learnerreport:tr:issued', self::C, count($certs)),
             'coming' => $coming,
             'hascoming' => (bool) $coming,

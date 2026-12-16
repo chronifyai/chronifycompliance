@@ -94,6 +94,20 @@ class course_view implements \core\output\named_templatable, \renderable {
         return $this;
     }
 
+    /** @var array The prepared message as the person left it: text, managers, when, skip (people left out), choose. */
+    private array $draft = [];
+
+    /**
+     * Draw the prepared message as the person left it, or its Change who gets it step (choose).
+     *
+     * @param array $draft text (null for the prepared one), managers, when, skip (user ids left out), choose.
+     * @return self
+     */
+    public function with_draft(array $draft): self {
+        $this->draft = $draft;
+        return $this;
+    }
+
     /** @var int Learner whose risk label is explained in a panel, 0 for none. */
     private int $why = 0;
 
@@ -182,14 +196,21 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
-     * Tabs shown: Time only while time tracking is on.
+     * Tabs shown: Time only while time tracking is on, and the tabs of Completion while it is on.
      *
      * @return string[]
      */
     public static function visible_tabs(): array {
         return array_values(array_filter(
             self::TABS,
-            fn($t) => $t !== self::TAB_TIME || \local_chronifycompliance\local\timetrack::enabled()
+            fn($t) => match ($t) {
+                self::TAB_TIME => \local_chronifycompliance\local\timetrack::enabled(),
+                // Training and Health belong to Completion, Content to the content findings.
+                self::TAB_TRAINING => \local_chronifycompliance\local\features::on('completion'),
+                self::TAB_HEALTH => \local_chronifycompliance\local\features::on('completionchecks'),
+                self::TAB_CONTENT => \local_chronifycompliance\local\features::on('content'),
+                default => true,
+            }
         ));
     }
 
@@ -1599,6 +1620,12 @@ class course_view implements \core\output\named_templatable, \renderable {
                     $link = ['text' => get_string('coursereport:tl:seecontent', self::C),
                         'url' => self::url($id, self::TAB_CONTENT)->out(false)];
                     break;
+                case 'task':
+                    $text = get_string('coursereport:tl:task', self::C, format_string($e['extra']['title']));
+                    $sub = get_string('plan:closedhow:' . $e['extra']['closedhow'], self::C);
+                    $link = ['text' => get_string('nav:plan', self::C),
+                        'url' => (new \moodle_url('/local/chronifycompliance/plan.php'))->out(false)];
+                    break;
                 case 'nudge':
                     $seq = \local_chronifycompliance\notify\sequences\membership::get($e['extra']['key']);
                     $text = get_string('coursereport:tl:nudge', self::C, (object) ['name' => $seq ? $seq->get_name() : '',
@@ -1673,7 +1700,8 @@ class course_view implements \core\output\named_templatable, \renderable {
      * @return bool
      */
     public function can_message(): bool {
-        return has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($this->course->id));
+        return \local_chronifycompliance\local\features::on('messages')
+            && has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($this->course->id));
     }
 
     /**
@@ -1725,6 +1753,49 @@ class course_view implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Change who gets it: the groups learners can get a prepared message in, and everyone in this one, ticked unless
+     * left out.
+     *
+     * @param \stdClass[] $all Everyone in the group, from message::recipients().
+     * @param int[] $skip Left out.
+     * @return array
+     */
+    private function export_choose(array $all, array $skip): array {
+        $groups = [];
+        foreach (\local_chronifycompliance\course\message::LEARNER_KINDS as $kind) {
+            $count = $kind === $this->message ? count($all)
+                : count(\local_chronifycompliance\course\message::recipients($this->course, $kind));
+            $groups[] = ['kind' => $kind, 'label' => get_string('coursereport:msg:group:' . $kind, self::C),
+                'count' => $count, 'current' => $kind === $this->message];
+        }
+        $date = get_string('strftimedateshort', 'langconfig');
+        $people = [];
+        foreach ($all as $userid => $r) {
+            $a = (object) ['progress' => (int) $r->progress, 'due' => $r->due ? userdate((int) $r->due, $date) : '',
+                'stopped' => (string) ($r->stopped ?? '')];
+            if ($this->message === \local_chronifycompliance\course\message::OVERDUE && $a->due !== '') {
+                $line = get_string('coursereport:msg:who:due', self::C, $a);
+            } else if ($this->message === \local_chronifycompliance\course\message::STUCK && $a->stopped !== '') {
+                $line = get_string('coursereport:msg:who:stopped', self::C, $a);
+            } else {
+                $line = get_string('coursereport:msg:who:done', self::C, $a);
+            }
+            $people[] = ['id' => (int) $userid, 'name' => fullname($r->user), 'line' => $line,
+                'search' => \core_text::strtolower(fullname($r->user) . ' ' . $r->user->email),
+                'checked' => !in_array((int) $userid, $skip, true)];
+        }
+        \core_collator::asort_array_of_arrays_by_key($people, 'name');
+        $chosen = count($all) - count($skip);
+        return [
+            'groups' => $groups,
+            'people' => array_values($people),
+            'total' => count($all),
+            'chosen' => get_string('coursereport:msg:chosen', self::C, (object) ['chosen' => $chosen, 'total' => count($all)]),
+            'use' => get_string('coursereport:msg:use', self::C, $chosen),
+        ];
+    }
+
+    /**
      * The prepared message panel: who gets it, the text to edit, the copy to managers and how it is sent.
      *
      * @return array
@@ -1732,7 +1803,9 @@ class course_view implements \core\output\named_templatable, \renderable {
     public function export_message(): array {
         global $USER;
         $kind = $this->message;
-        $recipients = \local_chronifycompliance\course\message::recipients($this->course, $kind, $this->teacherid);
+        $all = \local_chronifycompliance\course\message::recipients($this->course, $kind, $this->teacherid);
+        $skip = array_values(array_intersect(array_map('intval', $this->draft['skip'] ?? []), array_keys($all)));
+        $recipients = array_diff_key($all, array_flip($skip));
         $count = count($recipients);
         $names = array_map(fn($r) => fullname($r->user), array_slice($recipients, 0, 2, true));
         $back = self::url((int) $this->course->id, $this->tab, array_filter(['f' => $this->status,
@@ -1741,6 +1814,13 @@ class course_view implements \core\output\named_templatable, \renderable {
             : \local_chronifycompliance\course\message::manager_field();
         $waiting = array_sum(array_map(fn($r) => $r->waiting, $recipients));
         $learnerkind = $kind !== \local_chronifycompliance\course\message::TEACHER;
+        if (!($learnerkind && !empty($this->draft['choose']))) {
+            // The site's rich text editor on the message, without files.
+            editors_get_preferred_editor(FORMAT_HTML)->use_editor('lcc-cr-msgtext', ['context' => \context_course::instance(
+                $this->course->id
+            ), 'maxfiles' => 0, 'noclean' => false, 'trusttext' => false, 'enable_filemanagement' => false,
+                'autosave' => false]);
+        }
         $when = null;
         $how = get_string('coursereport:msg:howtext', self::C, get_string('coursereport:tl:message', self::C, (object) [
             'what' => get_string('coursereport:tl:what:' . $kind, self::C), 'count' => $count]));
@@ -1761,8 +1841,12 @@ class course_view implements \core\output\named_templatable, \renderable {
             }
         }
         return [
-            'when' => $when,
+            'when' => $when ? array_merge($when, ['usual' => $when['usual'] && ($this->draft['when'] ?? '') !== 'now']) : null,
             'placeholders' => $learnerkind ? get_string('coursereport:msg:placeholders', self::C) : '',
+            'tokens' => array_map(fn($t) => ['token' => '{' . $t . '}',
+                'label' => \local_chronifycompliance\notify\notification::token_label($t)], $learnerkind
+                ? ['firstname', 'progress', 'due', 'stoppedat', 'timeleft', 'reasons', 'coursename', 'courselink']
+                : ['firstname', 'waiting', 'coursename', 'gradinglink']),
             'sendusual' => get_string('coursereport:msg:sendusual', self::C, $count),
             'kind' => $kind,
             'toteachers' => $kind === \local_chronifycompliance\course\message::TEACHER,
@@ -1780,9 +1864,14 @@ class course_view implements \core\output\named_templatable, \renderable {
                     self::C,
                     (object) ['count' => $count, 'names' => implode(', ', $names)]
                 ),
-            'changeurl' => $kind === 'teacher' ? self::url((int) $this->course->id, self::TAB_TEACHERS)->out(false)
-                : self::url((int) $this->course->id, self::TAB_LEARNERS, ['f' => $kind])->out(false),
-            'text' => \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER),
+            'changeurl' => $kind === 'teacher' ? self::url((int) $this->course->id, self::TAB_TEACHERS)->out(false) : null,
+            'skip' => implode(',', $skip),
+            'left' => $skip ? get_string('coursereport:msg:left', self::C, count($skip)) : '',
+            'choose' => $learnerkind && !empty($this->draft['choose']) ? $this->export_choose($all, $skip) : null,
+            'text' => $this->draft['text'] ?? \local_chronifycompliance\course\message::prepare(
+                \local_chronifycompliance\course\message::default_text($this->course, $kind, $USER)
+            ),
+            'managerson' => !empty($this->draft['managers']),
             'managers' => $field ? get_string('coursereport:msg:managers', self::C, format_string($field->name)) : '',
             'hasrecipients' => $count > 0,
             'how' => $how,

@@ -27,6 +27,7 @@ use local_chronifycompliance\local\audit_store;
 use local_chronifycompliance\task\check_course;
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 $courseid = optional_param('id', 0, PARAM_INT);
 if (!$courseid) {
@@ -39,6 +40,7 @@ if (!$courseid) {
         get_string('coursereport:title', 'local_chronifycompliance'),
         \local_chronifycompliance\local\page::SCOPED
     );
+    \local_chronifycompliance\local\features::require('coursereports');
     if (optional_param('suggest', 0, PARAM_BOOL)) {
         require_sesskey();
         header('Content-Type: application/json; charset=utf-8');
@@ -87,6 +89,7 @@ $PAGE->set_context(context_system::instance());
     $url,
     get_string('report:title', 'local_chronifycompliance') . ': ' . format_string($course->shortname)
 );
+\local_chronifycompliance\local\features::require('coursereports');
 $PAGE->set_heading(format_string($course->fullname));
 
 // Every action only queues work: the check runs in a background task and the page waits for it.
@@ -312,9 +315,37 @@ if ($action === 'checklinks') {
     );
 }
 
+// Change who gets it (from the message panel) and the choice made (from the chooser): the draft travels in the form, so
+// the text keeps its changes, and the page is drawn again with the panel open.
+$draft = null;
+$draftkind = '';
+if ($action === 'choosewho' || $action === 'chosen') {
+    require_sesskey();
+    require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
+    $draftkind = required_param('kind', PARAM_ALPHA);
+    $group = optional_param('group', '', PARAM_ALPHA);
+    $skip = array_filter(array_map('intval', explode(',', optional_param('skip', '', PARAM_SEQUENCE))));
+    $drafttext = optional_param('text', null, PARAM_RAW);
+    $draft = ['text' => $drafttext === null ? null : \local_chronifycompliance\course\message::prepare($drafttext),
+        'managers' => optional_param('managers', 0, PARAM_BOOL),
+        'when' => optional_param('when', '', PARAM_ALPHA), 'choose' => $action === 'choosewho', 'skip' => $skip];
+    if ($group !== '' && $group !== $draftkind && in_array($group, \local_chronifycompliance\course\message::LEARNER_KINDS, true)) {
+        // Another group: its own message and everyone in it.
+        $draftkind = $group;
+        $draft = ['text' => null, 'managers' => $draft['managers'], 'when' => '', 'choose' => true, 'skip' => []];
+    } else if ($action === 'chosen' && !optional_param('back', 0, PARAM_BOOL)) {
+        // Everyone in the group not ticked is left out.
+        $keep = array_map('intval', optional_param_array('keep', [], PARAM_INT));
+        $all = array_keys(\local_chronifycompliance\course\message::recipients($course, $draftkind));
+        $draft['skip'] = array_values(array_diff($all, $keep));
+    }
+}
+
 if ($action === 'sendmessage') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
     $kind = required_param('kind', PARAM_ALPHA);
     if (!in_array($kind, \local_chronifycompliance\course\message::KINDS, true)) {
         throw new moodle_exception('invalidparameter');
@@ -323,10 +354,12 @@ if ($action === 'sendmessage') {
         $course,
         $USER,
         $kind,
-        required_param('text', PARAM_TEXT),
+        \local_chronifycompliance\course\message::prepare(required_param('text', PARAM_RAW)),
         optional_param('managers', 0, PARAM_BOOL),
         optional_param('teacher', 0, PARAM_INT),
-        optional_param('when', 'now', PARAM_ALPHA) === 'usual'
+        optional_param('when', 'now', PARAM_ALPHA) === 'usual',
+        null,
+        array_filter(array_map('intval', explode(',', optional_param('skip', '', PARAM_SEQUENCE))))
     );
     $back = \local_chronifycompliance\output\course_view::url(
         (int) $course->id,
@@ -397,6 +430,7 @@ if ($action === 'seqcourse') {
 if ($action === 'cancelmessage') {
     require_sesskey();
     require_capability('local/chronifycompliance:sendcoursemessage', $context);
+    \local_chronifycompliance\local\features::require('messages');
     $cancelled = \local_chronifycompliance\course\message::cancel(required_param('log', PARAM_INT), (int) $course->id);
     redirect(
         new moodle_url($url, ['tab' => 'timeline']),
@@ -457,7 +491,9 @@ if (audit_store::get_requested((int) $course->id)) {
 $renderer = $PAGE->get_renderer('local_chronifycompliance');
 echo $OUTPUT->header();
 // Always inside the plugin's frame, with its side menu, even when opened from the course.
-echo \local_chronifycompliance\local\page::open('completion', true, 'coursereport', 'courses');
+echo \local_chronifycompliance\local\features::on('completion')
+    ? \local_chronifycompliance\local\page::open('completion', true, 'coursereport', 'courses')
+    : \local_chronifycompliance\local\page::open('reports', true, 'coursereport');
 if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
     echo $renderer->render((new \local_chronifycompliance\output\course_view(
         $course,
@@ -466,10 +502,11 @@ if (in_array($tab, \local_chronifycompliance\output\course_view::TABS, true)) {
         optional_param('page', 0, PARAM_INT),
         optional_param('period', \local_chronifycompliance\course\timeline::DEFAULT_PERIOD, PARAM_INT),
         optional_param('timeline', 0, PARAM_BOOL) ? optional_param_array('k', [], PARAM_ALPHA) : null,
-        optional_param('message', '', PARAM_ALPHA),
+        $draft ? $draftkind : optional_param('message', '', PARAM_ALPHA),
         optional_param('teacher', 0, PARAM_INT)
-    ))->with_export(optional_param('export', 0, PARAM_BOOL))->with_why(optional_param('why', 0, PARAM_INT))
-        ->with_open(optional_param('open', 0, PARAM_INT))->with_nudges(optional_param('nudges', '', PARAM_ALPHA)));
+    ))->with_draft($draft ?? [])->with_export(optional_param('export', 0, PARAM_BOOL))
+        ->with_why(optional_param('why', 0, PARAM_INT))->with_open(optional_param('open', 0, PARAM_INT))
+        ->with_nudges(optional_param('nudges', '', PARAM_ALPHA)));
 } else {
     echo $renderer->course_report($course, $tab);
 }

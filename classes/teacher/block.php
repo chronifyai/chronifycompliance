@@ -101,7 +101,8 @@ class block {
         $f = self::figures($id, $now);
         $next = self::next($id, $f);
         $actions = [];
-        $canmessage = has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($id));
+        $canmessage = \local_chronifycompliance\local\features::on('messages')
+            && has_capability('local/chronifycompliance:sendcoursemessage', \context_course::instance($id));
         if ($f['stuck']['count'] && $canmessage) {
             $actions[] = ['text' => get_string('teacherblock:message', self::C, $f['stuck']['count']), 'button' => true,
                 'url' => course_view::url($id, course_view::TAB_LEARNERS, ['message' => message::STUCK, 'f' => message::STUCK])

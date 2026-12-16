@@ -1,0 +1,258 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/ai_chat
+
+    Ask Chronify: the person's chats, one chat with its answers and report snapshots, the reply box at the bottom, and
+    the full report beside the chat when a snapshot is open. Built from the AIChat, AIChatReport and AIChatDetail boards.
+
+    Example context (json):
+    {
+        "split": false, "title": "Learners in my courses", "newurl": "#", "formurl": "#", "sesskey": "x", "conv": 1,
+        "sees": "Your 6 courses", "keep": "Chats are kept 30 days.", "showmenuurl": "#",
+        "conversations": [{"label": "Today", "items": [{"title": "Learners in my courses", "url": "#", "active": true}]}],
+        "hasmessages": true, "examples": [{"text": "How many learners are in my courses?"}],
+        "messages": [
+            {"user": true, "text": "how many learners are in my courses?"},
+            {"assistant": true, "failed": false, "read": "READ COURSE PROGRESS", "paragraphs": [{"text": "1,284 learners.", "html": "<b>1,284 learners</b>."}],
+             "snapshot": {"title": "Learners in your courses", "url": "#", "open": false, "small": false,
+                "hasfigures": true, "figures": [{"label": "Learners", "value": "1,284"}],
+                "bars": [{"label": "Fire safety", "value": "412", "percent": 100}], "more": "and 3 more", "foot": "DATA OF 10 DEC"},
+             "next": {"paragraphs": [{"text": "Start with Fire safety.", "html": "Start with Fire safety."}], "actions": [{"label": "Open Fire safety", "url": "#", "primary": true}]},
+             "dropped": "1 figure could not be checked against the data and was left out.",
+             "sources": [{"label": "COURSE PROGRESS", "url": "#"}],
+             "hasfollowups": true, "followups": [{"text": "Who is overdue?"}]}
+        ],
+        "panel": null
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-chat{{#split}} is-split{{/split}}" data-region="ai-chat"{{#fixedheight}} style="height: {{fixedheight}}px"{{/fixedheight}}>
+    {{#split}}
+    <nav class="lcc-chat-rail" aria-label="{{#str}}pluginname, local_chronifycompliance{{/str}}">
+        <a class="lcc-chat-railbtn" href="{{showmenuurl}}" title="{{#str}}ai:chat:showmenu, local_chronifycompliance{{/str}}"><span class="sr-only visually-hidden">{{#str}}ai:chat:showmenu, local_chronifycompliance{{/str}}</span><span></span><span></span><span></span></a>
+        <span class="lcc-chat-railmark"><span class="lcc-ai-mark" aria-hidden="true">C<span>.</span></span></span>
+    </nav>
+    {{/split}}
+    {{^split}}
+    <aside class="lcc-chat-list" aria-label="{{#str}}ai:chat:yours, local_chronifycompliance{{/str}}">
+        <div class="lcc-chat-listtop">
+            <a class="lcc-tp-btn lcc-ai-primary lcc-chat-newmain" href="{{newurl}}">+ {{#str}}ai:chat:newbutton, local_chronifycompliance{{/str}}</a>
+            <label class="sr-only visually-hidden" for="lcc-chat-search">{{#str}}ai:chat:search, local_chronifycompliance{{/str}}</label>
+            <input id="lcc-chat-search" class="lcc-chat-search" type="search" data-region="chat-search" placeholder="{{#str}}ai:chat:search, local_chronifycompliance{{/str}}">
+        </div>
+        {{#conversations}}
+        <div class="lcc-chat-group">{{label}}</div>
+        {{#items}}<a class="lcc-chat-item{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="page"{{/active}} data-region="chat-item">{{title}}</a>{{/items}}
+        {{/conversations}}
+        <div class="lcc-chat-keep">{{keep}}</div>
+    </aside>
+    {{/split}}
+    <section class="lcc-chat-main" aria-label="{{title}}">
+        <div class="lcc-chat-head"><h1 class="lcc-chat-title">{{title}}</h1><a class="lcc-chat-newbtn" href="{{newurl}}">{{#str}}ai:chat:newbutton, local_chronifycompliance{{/str}}</a></div>
+        <div class="lcc-chat-scroll" data-region="chat-scroll">
+            <div class="lcc-chat-col" aria-live="polite" data-region="chat-messages">
+                {{^hasmessages}}
+                <div class="lcc-chat-empty">
+                    <span class="lcc-ai-mark lcc-chat-bigmark" aria-hidden="true">C<span>.</span></span>
+                    <h2>{{#str}}ai:chat:hello, local_chronifycompliance{{/str}}</h2>
+                    <p>{{#str}}ai:chat:hellonote, local_chronifycompliance{{/str}}</p>
+                    <div class="lcc-chat-chips">
+                        {{#examples}}
+                        <form method="post" action="{{formurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><button class="lcc-chat-chip" type="submit" name="q" value="{{text}}">{{text}}</button></form>
+                        {{/examples}}
+                    </div>
+                </div>
+                {{/hasmessages}}
+                {{#messages}}
+                {{#user}}{{#origin}}<div class="lcc-chat-origin"><span>{{#str}}ai:explain:from, local_chronifycompliance{{/str}} <b>{{origin}}</b></span></div>{{/origin}}<div class="lcc-chat-you"><div class="lcc-chat-bubble">{{text}}</div></div>{{/user}}
+                {{#pending}}
+                <div class="lcc-chat-ai" data-region="chat-pending" data-conv="{{conv}}" data-token="{{token}}" data-auto="{{#auto}}1{{/auto}}{{^auto}}0{{/auto}}">
+                    <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>
+                    <div class="lcc-chat-body">
+                        <div class="lcc-chat-read is-thinking" data-region="chat-pending-line"{{^auto}} hidden{{/auto}}><span aria-hidden="true"></span><span data-region="chat-progress">{{#str}}ai:chat:thinking, local_chronifycompliance{{/str}}</span> <span class="lcc-chat-elapsed" data-region="chat-elapsed"></span></div>
+                        <div data-region="chat-pending-again"{{#auto}} hidden{{/auto}}>
+                            <p data-region="chat-pending-why">{{#str}}ai:chat:noanswer, local_chronifycompliance{{/str}}</p>
+                            <button type="button" class="lcc-tp-btn lcc-chat-sbtn" data-action="chat-run">{{#str}}ai:chat:runagain, local_chronifycompliance{{/str}}</button>
+                        </div>
+                    </div>
+                </div>
+                {{/pending}}
+                {{#assistant}}
+                <div class="lcc-chat-ai{{#failed}} is-failed{{/failed}}">
+                    <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>
+                    <div class="lcc-chat-body">
+                        {{#read}}<div class="lcc-chat-read"><span aria-hidden="true"></span>{{read}}</div>{{/read}}
+                        {{#paragraphs}}<p>{{{html}}}</p>{{/paragraphs}}
+                        {{#permissions}}
+                        <div class="lcc-chat-permission{{^waiting}} is-done{{/waiting}}">
+                            <div class="lcc-chat-permkicker">{{kicker}}</div>
+                            <b>{{title}}</b>
+                            <p>{{text}}</p>
+                            {{#query}}<details open><summary>{{#str}}ai:read:showquery, local_chronifycompliance{{/str}}</summary><pre>{{query}}</pre></details>{{/query}}
+                            {{#checkedlabel}}<div class="lcc-chat-permchecked">{{checkedlabel}}</div>{{/checkedlabel}}
+                            <ul>{{#checks}}<li><span aria-hidden="true">&#10003;</span>{{text}}</li>{{/checks}}</ul>
+                            {{#waiting}}
+                            <form class="lcc-chat-actions" method="post" action="{{formurl}}">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="msg" value="{{msg}}">
+                                <button type="submit" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" name="read" value="allow">{{#str}}ai:read:allow, local_chronifycompliance{{/str}}</button>
+                                <button type="submit" class="lcc-tp-btn lcc-chat-sbtn" name="read" value="notnow">{{#str}}ai:read:notnow, local_chronifycompliance{{/str}}</button>
+                            </form>
+                            {{/waiting}}
+                            {{#done}}<div class="lcc-chat-permdone">{{done}}</div>{{/done}}
+                        </div>
+                        {{/permissions}}
+                        {{#refused}}<div class="lcc-chat-refused"><span>{{#str}}ai:read:refused, local_chronifycompliance{{/str}}</span>{{text}}</div>{{/refused}}
+                        {{#snapshot}}
+                        <div class="lcc-chat-snap{{#open}} is-open{{/open}}{{#small}} is-small{{/small}}">
+                            <div class="lcc-chat-snaphead">
+                                <span class="lcc-chat-snapicon" aria-hidden="true"><span></span><span></span><span></span></span>
+                                <div class="lcc-chat-snaptitle"><span>{{#str}}ai:chat:report, local_chronifycompliance{{/str}}</span><b>{{title}}</b></div>
+                                {{#open}}<span class="lcc-chat-snapopen">{{#str}}ai:chat:openright, local_chronifycompliance{{/str}} &#8594;</span>{{/open}}
+                                {{^open}}<a class="lcc-tp-btn lcc-chat-sbtn" href="{{url}}">{{#str}}ai:chat:openreport, local_chronifycompliance{{/str}}</a>{{/open}}
+                            </div>
+                            {{^small}}
+                            {{#hasfigures}}<div class="lcc-chat-ministats">{{#figures}}<div><span>{{label}}</span><b data-tone="{{tone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+                            {{#target}}<div class="lcc-chat-target"><div class="lcc-chat-targethead"><b>{{label}}</b><span class="lcc-dmono">{{value}}</span></div><div class="lcc-chat-targettrack" role="img" aria-label="{{label}}: {{value}}"><span style="width: {{percent}}%"></span><i style="left: {{goal}}%"></i></div>{{#note}}<div class="lcc-chat-targetnote">{{note}}</div>{{/note}}</div>{{/target}}
+                            {{#bars.0}}<div class="lcc-chat-minibars">{{#bars}}<div class="lcc-chat-bar"><span class="lcc-chat-barlabel">{{label}}</span><span class="lcc-chat-bartrack">{{#split}}{{#segments}}<span data-tone="{{tone}}" style="width: {{percent}}%"></span>{{/segments}}{{/split}}{{^split}}<span style="width: {{percent}}%"></span>{{/split}}</span><span class="lcc-chat-barvalue">{{value}}</span></div>{{/bars}}{{#more}}<div class="lcc-chat-more">{{more}}</div>{{/more}}</div>{{/bars.0}}
+                            {{/small}}
+                            {{#foot}}<div class="lcc-chat-snapfoot">{{foot}}</div>{{/foot}}
+                        </div>
+                        {{/snapshot}}
+                        {{#plan}}
+                        <div class="lcc-chat-snap lcc-chat-plancard{{#open}} is-open{{/open}}{{#small}} is-small{{/small}}">
+                            <div class="lcc-chat-snaphead">
+                                <span class="lcc-chat-snapicon" aria-hidden="true"><span></span><span></span><span></span></span>
+                                <div class="lcc-chat-snaptitle"><span>{{#str}}ai:plan:card, local_chronifycompliance{{/str}}</span><b>{{title}}</b></div>
+                                {{#open}}<span class="lcc-chat-snapopen">{{#str}}ai:chat:openright, local_chronifycompliance{{/str}} &#8594;</span>{{/open}}
+                                {{^open}}<a class="lcc-tp-btn lcc-chat-sbtn" href="{{url}}">{{#str}}ai:plan:open, local_chronifycompliance{{/str}}</a>{{/open}}
+                            </div>
+                            {{^small}}
+                            {{#hasfigures}}<div class="lcc-chat-ministats">{{#figures}}<div><span>{{label}}</span><b data-tone="{{cardtone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+                            <div class="lcc-chat-snapfoot">{{#str}}ai:plan:undo, local_chronifycompliance{{/str}}</div>
+                            {{/small}}
+                        </div>
+                        {{#first}}<p>{{{first}}}</p>{{/first}}
+                        <div class="lcc-chat-actions">{{#fix}}<button type="button" class="lcc-tp-btn lcc-chat-sbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button>{{/fix}}{{#addplan}}{{> local_chronifycompliance/plan_add }}{{/addplan}}</div>
+                        {{/plan}}
+                        {{#next}}
+                        {{#paragraphs}}<p>{{{html}}}</p>{{/paragraphs}}
+                        {{#actions.0}}<div class="lcc-chat-actions">{{#actions}}<a class="lcc-tp-btn lcc-chat-sbtn{{#primary}} lcc-ai-primary{{/primary}}" href="{{url}}">{{label}}</a>{{/actions}}</div>{{/actions.0}}
+                        {{/next}}
+                        {{#dropped}}<div class="lcc-chat-dropped">{{dropped}}</div>{{/dropped}}
+                        {{#sources.0}}<div class="lcc-chat-sources">{{#str}}ai:chat:from, local_chronifycompliance{{/str}} {{#sources}}<a href="{{url}}">{{label}}</a> · {{/sources}}{{#checked}}{{#str}}ai:chat:checked, local_chronifycompliance{{/str}}{{/checked}}</div>{{/sources.0}}
+                        {{^ask}}
+                        {{#hasfollowups}}
+                        <div class="lcc-chat-chips">
+                            {{#followups}}
+                            <form method="post" action="{{formurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="conv" value="{{conv}}"><button class="lcc-chat-chip" type="submit" name="q" value="{{text}}">{{text}}</button></form>
+                            {{/followups}}
+                        </div>
+                        {{/hasfollowups}}
+                        {{/ask}}
+                    </div>
+                </div>
+                {{#ask}}
+                <div class="lcc-chat-ai">
+                    <div class="lcc-chat-who"><span class="lcc-ai-mark lcc-chat-avatar" aria-hidden="true">C<span>.</span></span><b>Chronify</b></div>
+                    <div class="lcc-chat-body">
+                        <p>{{ask}}</p>
+                        {{#hasfollowups}}
+                        <div class="lcc-chat-chips">
+                            {{#followups}}
+                            <form method="post" action="{{formurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="conv" value="{{conv}}"><button class="lcc-chat-chip" type="submit" name="q" value="{{text}}">{{text}}</button></form>
+                            {{/followups}}
+                        </div>
+                        {{/hasfollowups}}
+                    </div>
+                </div>
+                {{/ask}}
+                {{/assistant}}
+                {{/messages}}
+            </div>
+        </div>
+        <div class="lcc-chat-composerwrap">
+            <form class="lcc-chat-composer" method="post" action="{{formurl}}" data-region="chat-form">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="conv" value="{{conv}}">
+                <label class="sr-only visually-hidden" for="lcc-chat-q">{{#str}}ai:chat:ask, local_chronifycompliance{{/str}}</label>
+                <textarea id="lcc-chat-q" name="q" rows="1" maxlength="1000" required placeholder="{{#waiting}}{{#str}}ai:read:orask, local_chronifycompliance{{/str}}{{/waiting}}{{^waiting}}{{#hasmessages}}{{#str}}ai:chat:reply, local_chronifycompliance{{/str}}{{/hasmessages}}{{^hasmessages}}{{#str}}ai:chat:ask, local_chronifycompliance{{/str}}{{/hasmessages}}{{/waiting}}" data-region="chat-input"></textarea>
+                <div class="lcc-chat-composerfoot">
+                    <span class="lcc-chat-sees">{{#str}}ai:chat:seeslabel, local_chronifycompliance, {{sees}}{{/str}}</span>
+                    <span class="lcc-chat-only">{{#str}}ai:chat:only, local_chronifycompliance{{/str}}</span>
+                    <button type="submit" class="lcc-chat-send" data-region="chat-send"><span aria-hidden="true">&#8593;</span><span class="sr-only visually-hidden">{{#str}}ai:chat:send, local_chronifycompliance{{/str}}</span></button>
+                </div>
+            </form>
+        </div>
+    </section>
+    {{#panel}}
+    <section class="lcc-chat-panel" aria-label="{{#str}}ai:chat:report, local_chronifycompliance{{/str}}">
+        <div class="lcc-chat-panelhead">
+            <span class="lcc-chat-panelkicker">{{kicker}}</span>
+            <span class="lcc-chat-pager">
+                {{#prevurl}}<a href="{{prevurl}}" title="{{#str}}ai:chat:prev, local_chronifycompliance{{/str}}">&#8249;</a>{{/prevurl}}{{^prevurl}}<span aria-hidden="true">&#8249;</span>{{/prevurl}}
+                <span>{{position}}</span>
+                {{#nexturl}}<a href="{{nexturl}}" title="{{#str}}ai:chat:nextreport, local_chronifycompliance{{/str}}">&#8250;</a>{{/nexturl}}{{^nexturl}}<span aria-hidden="true">&#8250;</span>{{/nexturl}}
+            </span>
+            <span class="lcc-chat-panelspace"></span>
+            {{#saveform}}<form class="lcc-plan-addform" method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="action" value="saveai"><input type="hidden" name="msg" value="{{msg}}"><button type="submit" class="lcc-tp-btn lcc-chat-sbtn">{{#str}}ai:saved:dashboard, local_chronifycompliance{{/str}}</button></form>{{/saveform}}
+            {{#pdfurl}}<a class="lcc-tp-btn lcc-chat-sbtn" href="{{pdfurl}}">{{#str}}ai:saved:pdf, local_chronifycompliance{{/str}}</a>{{/pdfurl}}
+            {{#messageurl}}<a class="lcc-tp-btn lcc-chat-sbtn" href="{{messageurl}}">{{#str}}ai:saved:message, local_chronifycompliance{{/str}}</a>{{/messageurl}}
+            {{#add}}{{> local_chronifycompliance/plan_add }}{{/add}}
+            <a class="lcc-chat-close" href="{{closeurl}}" title="{{#str}}ai:chat:close, local_chronifycompliance{{/str}}"><span aria-hidden="true">&#215;</span><span class="sr-only visually-hidden">{{#str}}ai:chat:close, local_chronifycompliance{{/str}}</span></a>
+        </div>
+        <div class="lcc-chat-panelbody">
+            <div><h2 class="lcc-chat-paneltitle">{{title}}</h2>{{#sub}}<p class="lcc-chat-panelsub">{{sub}}</p>{{/sub}}</div>
+            {{#isplan}}
+            <div class="lcc-chat-plancols">
+                {{#wrong}}<div><span class="lcc-chat-planlabel">{{#str}}ai:plan:wrong, local_chronifycompliance{{/str}}</span><p>{{{wrong}}}</p></div>{{/wrong}}
+                {{#why}}<div><span class="lcc-chat-planlabel">{{#str}}ai:plan:why, local_chronifycompliance{{/str}}</span><p>{{{why}}}</p></div>{{/why}}
+            </div>
+            {{#hasfigures}}<div class="lcc-chat-plantiles" style="grid-template-columns: repeat({{tiles}}, minmax(0, 1fr))">{{#figures}}<div><div class="lcc-chat-plantilelabel">{{label}}</div><b>{{value}}</b>{{#note}}<span data-tone="{{tone}}">{{note}}</span>{{/note}}</div>{{/figures}}</div>{{/hasfigures}}
+            <span class="lcc-chat-planlabel">{{#str}}ai:plan:order, local_chronifycompliance{{/str}}</span>
+            <ol class="lcc-chat-plansteps">{{#steps}}<li>{{{html}}}</li>{{/steps}}</ol>
+            <div class="lcc-chat-planbtns">
+                {{#fix}}<button type="button" class="lcc-tp-btn lcc-chat-planbtn lcc-ai-primary" {{#bulk}}data-action="cc-plan-bulk" data-courses="{{courses}}" data-findings="{{findings}}"{{/bulk}}{{^bulk}}data-action="cd-preview-fix" data-findingid="{{findingid}}"{{/bulk}}>{{label}}</button>{{/fix}}
+                {{#guidedurl}}<a class="lcc-tp-btn lcc-chat-planbtn" href="{{guidedurl}}">{{#str}}ai:plan:guided, local_chronifycompliance{{/str}}</a>{{/guidedurl}}
+                {{#expert}}{{> local_chronifycompliance/fix_for_me }}{{/expert}}
+            </div>
+            {{#sources.0}}<div class="lcc-chat-sources lcc-chat-panelsources lcc-chat-planfrom">{{#str}}ai:chat:from, local_chronifycompliance{{/str}} {{#sources}}<a href="{{url}}">{{label}}</a> {{/sources}}</div>{{/sources.0}}
+            {{/isplan}}
+            {{#isreport}}
+            {{#hasfigures}}<div class="lcc-tp-tiles" style="grid-template-columns: repeat({{tiles}}, minmax(0, 1fr))">{{#figures}}<div class="lcc-tp-tile"><div class="lcc-tp-tilelabel">{{label}}</div><b class="lcc-tp-tilevalue" data-tone="{{tone}}">{{value}}</b></div>{{/figures}}</div>{{/hasfigures}}
+            {{#target}}<div class="lcc-chat-target is-panel"><div class="lcc-chat-targethead"><b>{{label}}</b><span class="lcc-dmono">{{value}}</span></div><div class="lcc-chat-targettrack" role="img" aria-label="{{label}}: {{value}}"><span style="width: {{percent}}%"></span><i style="left: {{goal}}%"></i></div>{{#note}}<div class="lcc-chat-targetnote">{{note}}</div>{{/note}}</div>{{/target}}
+            {{#chart.0}}
+            <div class="lcc-chat-chart"><b>{{chartlabel}}</b>{{#chart}}<div class="lcc-chat-bar"><span class="lcc-chat-barlabel">{{label}}</span><span class="lcc-chat-bartrack">{{#split}}{{#segments}}<span data-tone="{{tone}}" style="width: {{percent}}%"></span>{{/segments}}{{/split}}{{^split}}<span style="width: {{percent}}%"></span>{{/split}}</span><span class="lcc-chat-barvalue">{{value}}</span></div>{{/chart}}</div>
+            {{/chart.0}}
+            {{#hasrows}}
+            <div class="lcc-tp-tablewrap" tabindex="0">
+                <table class="lcc-tp-table lcc-chat-table">
+                    <thead><tr>{{#columns}}<th scope="col"{{#number}} class="lcc-tp-right"{{/number}}>{{label}}</th>{{/columns}}</tr></thead>
+                    <tbody>{{#rows}}<tr>{{#cells}}<td{{#number}} class="lcc-tp-right"{{/number}}>{{value}}</td>{{/cells}}</tr>{{/rows}}</tbody>
+                </table>
+            </div>
+            {{#more}}<p class="lcc-chat-panelsub">{{more}}</p>{{/more}}
+            {{/hasrows}}
+            {{#next}}
+            <div class="lcc-chat-recommend"><div>{{#str}}ai:chat:recommended, local_chronifycompliance{{/str}}</div><p>{{{html}}}</p>{{#actions.0}}<div class="lcc-chat-actions">{{#actions}}<a class="lcc-tp-btn" href="{{url}}">{{label}}</a>{{/actions}}</div>{{/actions.0}}</div>
+            {{/next}}
+            {{#sources.0}}<div class="lcc-chat-sources lcc-chat-panelsources">{{#str}}ai:chat:from, local_chronifycompliance{{/str}} {{#sources}}<a href="{{url}}">{{label}}</a> {{/sources}}</div>{{/sources.0}}
+            {{/isreport}}
+        </div>
+    </section>
+    {{/panel}}
+</div>

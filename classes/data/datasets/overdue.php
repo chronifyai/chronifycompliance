@@ -179,7 +179,7 @@ class overdue extends row_dataset {
         }
         $rs = $DB->get_recordset_select(
             certifications::TABLE,
-            'pass = :pass AND expires <= :soon',
+            'pass = :pass AND expires > 0 AND expires <= :soon',
             ['pass' => $certpass, 'soon' => time() + self::SOON_DAYS * DAYSECS],
             '',
             'id, courseid, userid, name, timecompleted, expires'

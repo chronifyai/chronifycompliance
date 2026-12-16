@@ -1,0 +1,140 @@
+{
+    "template": "local_chronifycompliance/features",
+    "active": "data",
+    "ask": true,
+    "help": "features",
+    "kicker": "Data processing · Features",
+    "heading": "Features",
+    "note": "Choose what this site uses. A section you turn off leaves the menu for everyone, its pages close, its tasks and messages stop, and what it collected is kept.",
+    "formurl": "#",
+    "sesskey": "x",
+    "confirm": {
+        "title": "Turn off Completion?",
+        "intro": "Nobody on this site, you included, can use it until it is turned on again.",
+        "blocks": [
+            {
+                "name": "Completion",
+                "rows": [
+                    {
+                        "label": "In the menu",
+                        "text": "Completion leaves the menu, and its panels leave the Overview."
+                    },
+                    {
+                        "label": "Pages",
+                        "text": "Completion, SCORM, Renewal periods, Required training and Reach out close. Links to them say the section is off."
+                    },
+                    {
+                        "label": "Every night",
+                        "text": "Completion and SCORM checks, the course ranking, recertification and content findings stop. Risk labels are hidden."
+                    },
+                    {
+                        "label": "Health score",
+                        "text": "Made from Security and Site only, scaled to 100. Completion and SCORM checks no longer count."
+                    }
+                ],
+                "named": false
+            }
+        ],
+        "keep": "Nothing is deleted. What it collected is kept and comes back when you turn it on again.",
+        "button": "Turn off Completion",
+        "hidden": [
+            {
+                "name": "on[]",
+                "value": "security"
+            },
+            {
+                "name": "on[]",
+                "value": "reports"
+            },
+            {
+                "name": "on[]",
+                "value": "notifications"
+            },
+            {
+                "name": "on[]",
+                "value": "completionchecks"
+            },
+            {
+                "name": "on[]",
+                "value": "scormchecks"
+            },
+            {
+                "name": "on[]",
+                "value": "ranking"
+            },
+            {
+                "name": "on[]",
+                "value": "risk"
+            },
+            {
+                "name": "on[]",
+                "value": "reachout"
+            },
+            {
+                "name": "on[]",
+                "value": "recert"
+            },
+            {
+                "name": "on[]",
+                "value": "content"
+            },
+            {
+                "name": "on[]",
+                "value": "securitychecks"
+            },
+            {
+                "name": "on[]",
+                "value": "sitehealth"
+            },
+            {
+                "name": "on[]",
+                "value": "upgrades"
+            },
+            {
+                "name": "on[]",
+                "value": "frameworks"
+            },
+            {
+                "name": "on[]",
+                "value": "learningreports"
+            },
+            {
+                "name": "on[]",
+                "value": "assessmentreports"
+            },
+            {
+                "name": "on[]",
+                "value": "engagementreports"
+            },
+            {
+                "name": "on[]",
+                "value": "coursereports"
+            },
+            {
+                "name": "on[]",
+                "value": "dashboards"
+            },
+            {
+                "name": "on[]",
+                "value": "notify"
+            },
+            {
+                "name": "on[]",
+                "value": "sequences"
+            },
+            {
+                "name": "on[]",
+                "value": "messages"
+            },
+            {
+                "name": "on[]",
+                "value": "ask"
+            },
+            {
+                "name": "on[]",
+                "value": "teacherpanels"
+            }
+        ],
+        "cancelurl": "#"
+    }
+}

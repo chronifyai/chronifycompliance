@@ -28,6 +28,7 @@ require_once($CFG->libdir . '/adminlib.php');
 use local_chronifycompliance\warn\terms;
 
 admin_externalpage_setup('local_chronifycompliance_terms');
+\local_chronifycompliance\local\features::require('dashboards');
 $component = 'local_chronifycompliance';
 $url = new moodle_url('/local/chronifycompliance/terms.php');
 $PAGE->set_url($url);

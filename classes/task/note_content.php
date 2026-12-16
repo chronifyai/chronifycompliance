@@ -41,6 +41,10 @@ class note_content extends \core\task\scheduled_task {
      */
     public function execute(): void {
         global $DB;
+        if (!\local_chronifycompliance\local\features::on('content')) {
+            mtrace('Chronify.Compliance: Content findings is turned off.');
+            return;
+        }
         $ids = $DB->get_fieldset_sql(
             "SELECT DISTINCT courseid FROM {local_chronifycompliance_progress} WHERE pass = :pass",
             ['pass' => dataset::get_complete_pass('progress')]

@@ -53,6 +53,10 @@ $context = \local_chronifycompliance\local\page::setup_site(
     get_string('notify:title', $component),
     notifications_view::CAPABILITY
 );
+\local_chronifycompliance\local\features::require('notifications');
+if ($tab === 'sequences') {
+    \local_chronifycompliance\local\features::require('sequences');
+}
 $back = notifications_view::url(['f' => $filter]);
 
 $action = optional_param('action', '', PARAM_ALPHA);
@@ -182,8 +186,11 @@ if ($action !== '' && confirm_sesskey()) {
     }
     $text = optional_param('message', null, PARAM_RAW);
     if ($text !== null) {
-        $text = trim(str_replace("\r\n", "\n", $text));
-        $settings['text'] = $text === trim($n->get_standard_text()) ? '' : core_text::substr($text, 0, 5000);
+        // From the rich text editor: cleaned before it is kept (and again whenever it is sent or previewed).
+        $text = \local_chronifycompliance\local\richtext::clean(core_text::substr($text, 0, 20000));
+        $standard = \local_chronifycompliance\local\richtext::from_plain($n->get_standard_text());
+        $settings['text'] = $text === $standard ? '' : $text;
+        $settings['textformat'] = 'html';
     }
     if (optional_param('chosecourses', 0, PARAM_BOOL)) {
         $settings['courses'] = array_values(array_filter(optional_param_array('courseids', [], PARAM_INT)));

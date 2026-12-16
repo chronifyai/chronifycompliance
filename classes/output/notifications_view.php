@@ -80,6 +80,9 @@ class notifications_view implements \core\output\named_templatable, \renderable 
     public static function tabs(string $active): array {
         $tabs = [];
         foreach (self::TABS as $key) {
+            if ($key === 'sequences' && !\local_chronifycompliance\local\features::on('sequences')) {
+                continue;
+            }
             if ($key === 'list' || class_exists('\\local_chronifycompliance\\output\\notifications_' . $key)) {
                 $tabs[] = ['label' => get_string('notify:tab:' . $key, self::C), 'active' => $key === $active,
                     'url' => self::url(['tab' => $key])->out(false)];
@@ -284,7 +287,15 @@ class notifications_view implements \core\output\named_templatable, \renderable 
             }
         }
         $owntext = trim((string) $settings['text']) !== '';
-        $placeholders = array_map(fn($p) => get_string('notify:ph:' . $p, self::C), $n->get_placeholders());
+        $tokens = $n->tokens($user);
+        $editing = !empty($this->options['text']) || $owntext;
+        $text = $n->editor_text($settings);
+        // A placeholder the text uses that this notification does not fill goes out as written: say so before saving.
+        $unknown = array_diff(\local_chronifycompliance\local\richtext::tokens($text), $tokens);
+        if ($editing) {
+            editors_get_preferred_editor(FORMAT_HTML)->use_editor('lcc-nt-message', ['context' => \context_system::instance(),
+                'maxfiles' => 0, 'noclean' => false, 'trusttext' => false, 'enable_filemanagement' => false, 'autosave' => false]);
+        }
         $url = fn(array $extra) => self::url(['f' => $this->filter, 'edit' => $n->get_id(),
             'preview' => (int) ($this->options['preview'] ?? 0)] + $extra)->out(false);
         return [
@@ -317,15 +328,20 @@ class notifications_view implements \core\output\named_templatable, \renderable 
             'stop' => !empty($settings['stop']),
             'message' => $owntext ? get_string('notify:edit:owntext', self::C)
                 : get_string('notify:edit:standardtext', self::C, $n->get_name()),
-            'edittext' => !empty($this->options['text']) || $owntext,
-            'text' => $owntext ? $settings['text'] : $n->get_standard_text(),
+            'edittext' => $editing,
+            'text' => $text,
+            'tokens' => array_map(fn($t) => ['token' => '{' . $t . '}', 'label' => notification::token_label($t)], $tokens),
+            'unknown' => $unknown ? get_string('notify:edit:unknown', self::C, implode(', ', array_map(
+                fn($t) => '{' . $t . '}',
+                $unknown
+            ))) : '',
             'textopen' => !empty($this->options['text']),
             'texturl' => $url(['text' => 1]),
-            'placeholders' => implode(', ', $placeholders),
+            'placeholders' => implode(', ', array_map(fn($t) => '{' . $t . '}', $tokens)),
             'previewlabel' => get_string('notify:edit:previewas', self::C, (object) ['name' => fullname($user),
                 'channel' => $channel]),
             'subject' => $words['subject'],
-            'bodyhtml' => nl2br(s($words['text'])),
+            'bodyhtml' => $words['html'] ?? nl2br(s($words['text'])),
             'site' => format_string(get_site()->fullname),
             'chooseurl' => $url(['choose' => 1]),
             'choosing' => !empty($this->options['choose']),

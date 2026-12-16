@@ -42,6 +42,10 @@ class run_sequences extends \core\task\scheduled_task {
      */
     public function execute(): void {
         global $DB;
+        if (!\local_chronifycompliance\local\features::on('sequences')) {
+            mtrace('Chronify.Compliance: Nudge sequences is turned off.');
+            return;
+        }
         if (!sequence::site_on() && !$DB->record_exists(membership::TABLE, ['timestopped' => 0])) {
             return;
         }

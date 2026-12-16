@@ -1,0 +1,140 @@
+{
+ "template": "local_chronifycompliance/ai_chat",
+ "active": "chat",
+ "ask": false,
+ "help": "askchronify",
+ "fixedheight": 1268,
+ "split": false,
+ "title": "Quiz attempts in Fire safety",
+ "newurl": "#",
+ "formurl": "#",
+ "sesskey": "x",
+ "conv": 1,
+ "sees": "Fire safety",
+ "keep": "Chats are kept 30 days.",
+ "showmenuurl": "#",
+ "conversations": [
+  {
+   "label": "Today",
+   "items": [
+    {
+     "title": "Learners in my courses",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Quiz attempts in Fire safety",
+     "url": "#",
+     "active": true
+    },
+    {
+     "title": "No completion conditions",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "This week",
+   "items": [
+    {
+     "title": "Who is overdue on required training",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Security problems to fix first",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Compare terms in Business",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "Earlier",
+   "items": [
+    {
+     "title": "Renewals due in January",
+     "url": "#",
+     "active": false
+    }
+   ]
+  }
+ ],
+ "hasmessages": true,
+ "examples": [],
+ "messages": [
+  {
+   "user": true,
+   "text": "which quiz attempts in Fire safety were under 50% this month?"
+  },
+  {
+   "assistant": true,
+   "failed": false,
+   "read": "READ ASSESSMENT FOR FIRE SAFETY",
+   "paragraphs": [
+    {
+     "text": "x",
+     "html": "The plugin has each learner's final grade, but not every attempt. To answer exactly I need to read Moodle&#8482;'s records. Choose one:"
+    }
+   ],
+   "permissions": [
+    {
+     "kicker": "Needs your permission · Prepared read",
+     "title": "Read the grade book for Fire safety?",
+     "text": "The plugin keeps the final grade only. Your question is about each quiz attempt, so I need Moodle™'s own records: about 400 rows.",
+     "checks": [
+      {
+       "text": "Only learners you can see"
+      },
+      {
+       "text": "Nothing is changed"
+      },
+      {
+       "text": "Logged in What was sent"
+      }
+     ],
+     "waiting": true,
+     "msg": 1,
+     "done": ""
+    },
+    {
+     "kicker": "Needs your permission · A query I wrote",
+     "title": "Read quiz attempts in Fire safety since 1 November?",
+     "text": "Every finished attempt with its score and date, for learners you can see.",
+     "query": "SELECT u.id, qa.attempt, qa.sumgrades, qa.timefinish\nFROM {quiz_attempts} qa\nJOIN {quiz} q ON q.id = qa.quiz\nJOIN {user} u ON u.id = qa.userid\nWHERE q.course = :courseid\n  AND qa.timefinish > :since\n  AND u.id IN (:yourlearners)\nLIMIT 1000",
+     "checkedlabel": "Checked by the plugin",
+     "checks": [
+      {
+       "text": "Reads only, one statement"
+      },
+      {
+       "text": "Allowed tables: quiz_attempts, quiz, user"
+      },
+      {
+       "text": "Your scope added by the plugin"
+      },
+      {
+       "text": "Up to 1,000 rows and 10 seconds"
+      }
+     ],
+     "waiting": true,
+     "msg": 2,
+     "done": ""
+    }
+   ],
+   "refused": {
+    "text": "A query that read the table config was refused by the plugin before you saw it. I went on without it."
+   },
+   "checked": false,
+   "hasfollowups": false,
+   "followups": [],
+   "ask": ""
+  }
+ ],
+ "waiting": true
+}

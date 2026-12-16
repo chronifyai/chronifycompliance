@@ -1,0 +1,110 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/review_pages
+
+    See what is inside: the review file as pages to read or print. Built from the ReviewFile boards.
+
+    Example context (json):
+    {
+        "made": "16/12/26, 09:42", "sitename": "Northfield Learning", "siteline": "Moodle 4.5", "parts": "Site and server",
+        "score": {"overall": 49, "status": "At risk", "sections": [{"name": "Security", "score": 41}]},
+        "redflags": [{"severity": "Critical", "critical": true, "name": "No completion conditions", "where": "11 courses",
+            "items": 11}]
+    }
+}}
+<div class="lcc-rp" data-region="review-pages">
+    <div class="lcc-rp-bar"><button type="button" class="lcc-tp-btn lcc-ai-primary" data-action="print">{{#str}}review:p:print, local_chronifycompliance{{/str}}</button>
+        <span>{{#str}}review:p:bar, local_chronifycompliance{{/str}}</span></div>
+    <section class="lcc-rp-page">
+        <div class="lcc-rp-top"><b>{{#str}}review:p:title, local_chronifycompliance{{/str}}</b><span class="lcc-rp-mono">{{made}}</span></div>
+        <h1>{{sitename}}</h1>
+        <p class="lcc-rp-line">{{siteline}}</p>
+        {{#score}}
+        <div class="lcc-rp-score">
+            <div><span class="lcc-rp-big">{{overall}}</span><span class="lcc-rp-mono lcc-rp-red">{{status}}</span></div>
+            <div>{{#sections}}<div class="lcc-rp-row"><span>{{name}}</span><span class="lcc-rp-mono">{{score}}</span></div>{{/sections}}</div>
+        </div>
+        {{/score}}
+        {{#redflags.0}}<h2>{{#str}}review:part:redflags, local_chronifycompliance{{/str}}</h2>{{/redflags.0}}
+        {{#redflags}}
+        <div class="lcc-rp-flag"><span class="lcc-rp-mono{{#critical}} lcc-rp-red{{/critical}}{{^critical}} lcc-rp-amber{{/critical}}">{{severity}}</span><span>{{name}}</span><span class="lcc-rp-mono">{{where}}</span></div>
+        {{/redflags}}
+        {{#problemcounts.0}}<h2>{{#str}}review:part:problems, local_chronifycompliance{{/str}}</h2>{{/problemcounts.0}}
+        <div class="lcc-rp-grid">{{#problemcounts}}<div class="lcc-rp-row"><span>{{name}}</span><span class="lcc-rp-mono">{{value}}</span></div>{{/problemcounts}}</div>
+        {{#frameworks.0}}<h2>{{#str}}review:part:frameworks, local_chronifycompliance{{/str}}</h2>{{/frameworks.0}}
+        {{#frameworks}}<div class="lcc-rp-row"><span>{{name}}</span><span class="lcc-rp-mono">{{met}}</span><span class="lcc-rp-note">{{reviewed}}</span></div>{{/frameworks}}
+        <p class="lcc-rp-note">{{#str}}review:p:contents, local_chronifycompliance, {{parts}}{{/str}}</p>
+    </section>
+    {{#upgrades}}
+    <section class="lcc-rp-page">
+        <h1>{{title}}</h1>
+        <div class="lcc-rp-grid">{{#server}}<div class="lcc-rp-row"><span>{{need}}: {{now}}</span><span class="lcc-rp-mono">{{needs}} · {{state}}</span></div>{{/server}}</div>
+        <div class="lcc-rp-tiles">{{#counts}}<div><span class="lcc-rp-mono">{{name}}</span><b>{{value}}</b></div>{{/counts}}</div>
+        {{#hasplugins}}
+        <h2>{{#str}}review:p:toupdate, local_chronifycompliance{{/str}}</h2>
+        <table class="lcc-rp-table">
+            <thead><tr><th>{{#str}}review:p:plugin, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:installed, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:released, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:newer, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:todo, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:note, local_chronifycompliance{{/str}}</th></tr></thead>
+            <tbody>{{#plugins}}<tr><td>{{component}}</td><td>{{release}}</td><td>{{released}}</td><td>{{newer}}</td><td class="lcc-rp-mono">{{verdict}}</td><td>{{note}}</td></tr>{{/plugins}}</tbody>
+        </table>
+        {{/hasplugins}}
+        {{^hasplugins}}<p class="lcc-rp-note">{{#str}}review:p:allready, local_chronifycompliance{{/str}}</p>{{/hasplugins}}
+    </section>
+    {{/upgrades}}
+    {{#courses.0}}
+    <section class="lcc-rp-page">
+        <h1>{{#str}}review:part:courses, local_chronifycompliance{{/str}}</h1>
+        <p class="lcc-rp-line">{{#str}}review:p:coursesline, local_chronifycompliance, {{coursestotal}}{{/str}}</p>
+        <table class="lcc-rp-table">
+            <thead><tr><th>{{#str}}review:p:course, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:category, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:learners, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:why, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:issues, local_chronifycompliance{{/str}}</th></tr></thead>
+            <tbody>{{#courses}}<tr><td class="lcc-rp-nowrap">{{label}}</td><td>{{category}}</td><td>{{learners}}</td><td>{{reason}}</td><td>{{issues}}</td></tr>{{/courses}}</tbody>
+        </table>
+    </section>
+    {{/courses.0}}
+    {{#problems.0}}
+    <section class="lcc-rp-page">
+        <h1>{{#str}}review:p:everyproblem, local_chronifycompliance{{/str}}</h1>
+        <table class="lcc-rp-table">
+            <thead><tr><th>{{#str}}review:p:level, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:check, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:items, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:where, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:first, local_chronifycompliance{{/str}}</th></tr></thead>
+            <tbody>{{#problems}}<tr><td class="lcc-rp-mono">{{severity}}</td><td>{{name}}</td><td>{{items}}</td><td>{{where}}</td><td class="lcc-rp-nowrap">{{first}}</td></tr>{{/problems}}</tbody>
+        </table>
+    </section>
+    {{/problems.0}}
+    {{#plugins.0}}
+    <section class="lcc-rp-page">
+        <h1>{{#str}}review:part:plugins, local_chronifycompliance{{/str}}</h1>
+        <table class="lcc-rp-table">
+            <thead><tr><th>{{#str}}review:p:plugin, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:installed, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:released, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:newer, local_chronifycompliance{{/str}}</th><th>{{#str}}review:p:nextversion, local_chronifycompliance{{/str}}</th></tr></thead>
+            <tbody>{{#plugins}}<tr><td>{{component}}</td><td>{{release}}</td><td>{{released}}</td><td>{{newer}}</td><td class="lcc-rp-mono">{{next}}</td></tr>{{/plugins}}</tbody>
+        </table>
+    </section>
+    {{/plugins.0}}
+    {{#settings.0}}
+    <section class="lcc-rp-page">
+        <h1>{{#str}}review:part:settings, local_chronifycompliance{{/str}}</h1>
+        {{#settings}}<div class="lcc-rp-row"><span>{{name}}</span><span>{{value}}</span></div>{{/settings}}
+        {{#plan}}<h2>{{#str}}review:part:plan, local_chronifycompliance{{/str}}</h2><p>{{plan}}</p>{{/plan}}
+    </section>
+    {{/settings.0}}
+</div>
+{{#js}}
+document.querySelectorAll('[data-region="review-pages"] [data-action="print"]').forEach(function(button) {
+    button.addEventListener('click', function() {
+        window.print();
+    });
+});
+{{/js}}

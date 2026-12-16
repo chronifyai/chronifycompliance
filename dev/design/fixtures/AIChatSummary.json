@@ -1,0 +1,182 @@
+{
+ "template": "local_chronifycompliance/ai_chat",
+ "active": "chat",
+ "ask": false,
+ "help": "askchronify",
+ "fixedheight": 1038,
+ "split": false,
+ "title": "Fire safety summary",
+ "newurl": "#",
+ "formurl": "#",
+ "sesskey": "x",
+ "conv": 1,
+ "sees": "Your 6 courses",
+ "keep": "Chats are kept 30 days.",
+ "showmenuurl": "#",
+ "conversations": [
+  {
+   "label": "Today",
+   "items": [
+    {
+     "title": "Learners in my courses",
+     "url": "#",
+     "active": true
+    },
+    {
+     "title": "Quiz attempts in Fire safety",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "No completion conditions",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "This week",
+   "items": [
+    {
+     "title": "Who is overdue on required training",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Security problems to fix first",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Compare terms in Business",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "Earlier",
+   "items": [
+    {
+     "title": "Renewals due in January",
+     "url": "#",
+     "active": false
+    }
+   ]
+  }
+ ],
+ "hasmessages": true,
+ "examples": [],
+ "messages": [
+  {
+   "user": true,
+   "text": "show the course summary for fire safety"
+  },
+  {
+   "assistant": true,
+   "failed": false,
+   "read": "READ COURSE SUMMARY",
+   "paragraphs": [
+    {
+     "text": "x",
+     "html": "<b>Fire safety refresher</b> has 212 learners and 144 have completed (<b>68%</b>). <b>9 are overdue</b> and the health score is 84."
+    }
+   ],
+   "snapshot": {
+    "title": "Fire safety refresher: summary",
+    "url": "#",
+    "open": false,
+    "small": false,
+    "hasfigures": true,
+    "figures": [
+     {
+      "label": "Learners",
+      "value": "212",
+      "tone": ""
+     },
+     {
+      "label": "Completed",
+      "value": "68%",
+      "tone": "green"
+     },
+     {
+      "label": "Overdue",
+      "value": "9",
+      "tone": "red"
+     },
+     {
+      "label": "Health score",
+      "value": "84",
+      "tone": ""
+     }
+    ],
+    "bars": [],
+    "more": "",
+    "foot": "DATA OF 10 DEC, 5:21 AM",
+    "target": {
+     "label": "Completion against the target",
+     "value": "68% of 95%",
+     "percent": 68,
+     "goal": 95,
+     "note": "58 more completions reach the target."
+    }
+   },
+   "next": {
+    "paragraphs": [
+     {
+      "text": "Most of the trouble is in Fire safety: 31 of the 47 overdue learners are there, and 14 are stuck at Final quiz, where 82% get question 7 wrong.",
+      "html": "Most of the trouble is in <b>Fire safety</b>: 31 of the 47 overdue learners are there, and 14 are stuck at Final quiz, where 82% get question 7 wrong."
+     },
+     {
+      "text": "I'd start there: a reminder to the 31 overdue learners and a look at question 7 would close most of the gap.",
+      "html": "I'd start there: a reminder to the 31 overdue learners and a look at question 7 would close most of the gap."
+     }
+    ],
+    "actions": [
+     {
+      "label": "Prepare a reminder to 31",
+      "url": "#",
+      "primary": true
+     },
+     {
+      "label": "Open question 7",
+      "url": "#",
+      "primary": false
+     },
+     {
+      "label": "Add to my plan",
+      "url": "#",
+      "primary": false
+     }
+    ]
+   },
+   "sources": [
+    {
+     "label": "COURSE PROGRESS",
+     "url": "#"
+    },
+    {
+     "label": "OVERDUE TRAINING",
+     "url": "#"
+    }
+   ],
+   "hasfollowups": true,
+   "followups": [
+    {
+     "text": "Yes, each course in detail"
+    },
+    {
+     "text": "Only learners at risk"
+    },
+    {
+     "text": "Who is overdue"
+    },
+    {
+     "text": "Compare with last term"
+    }
+   ],
+   "checked": true,
+   "ask": "Would you like to see each course in detail?"
+  }
+ ]
+}

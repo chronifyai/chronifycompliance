@@ -73,6 +73,7 @@ class fixer {
 
         if ($result->success) {
             self::after_change($finding->courseid);
+            \local_chronifycompliance\plan\tasks::close_gone(\local_chronifycompliance\plan\tasks::BY_FIX);
             self::log_event(
                 \local_chronifycompliance\event\fix_applied::class,
                 (int) $result->fixlogid,

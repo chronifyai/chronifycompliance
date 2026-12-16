@@ -1,0 +1,37 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/notify_aibriefing
+
+    The weekly AI briefing as a message: what changed last week, what to do first, and a link to reply to Chronify.
+
+    Example context (json):
+    {"firstname": "Ana", "paragraphs": [{"text": "Health went up 3 points."}], "first": [{"text": "Fix Fire safety first."}],
+        "url": "#"}
+}}
+<div style="font-family: sans-serif; font-size: 15px; line-height: 1.5; color: #0d1117;">
+    <p>{{#str}}notify:weeklydigest:hi, local_chronifycompliance, {{firstname}}{{/str}}</p>
+    <p style="font-family: monospace; font-size: 11px; color: #5f646c; letter-spacing: .06em;">{{#str}}notify:aibriefing:kicker, local_chronifycompliance{{/str}}</p>
+    {{#paragraphs}}<p>{{text}}</p>{{/paragraphs}}
+    {{#first.0}}
+    <div style="border-left: 4px solid #8db600; background: #f6fbe6; padding: 12px 16px; margin: 16px 0;">
+        <div style="font-family: monospace; font-size: 11px; color: #2f6b00; letter-spacing: .06em;">{{#str}}notify:aibriefing:firstlabel, local_chronifycompliance{{/str}}</div>
+        {{#first}}<p style="margin: 6px 0 0;">{{text}}</p>{{/first}}
+    </div>
+    {{/first.0}}
+    <p><a href="{{url}}" style="display: inline-block; background: #0d1117; color: #ffffff; padding: 10px 16px; text-decoration: none; font-weight: 600;">{{#str}}notify:aibriefing:open, local_chronifycompliance{{/str}}</a></p>
+</div>

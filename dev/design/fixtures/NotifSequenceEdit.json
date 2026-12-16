@@ -197,7 +197,7 @@
     "bodytext": "",
     "message": "Stuck: what to do next",
     "texturl": "#",
-    "placeholders": "Placeholders: first name, course, activity, time left, teacher, learner, link.",
+    "placeholders": "Placeholders: {firstname}, {course}, {activity}, {timeleft}, {teacher}, {learner}, {link}, {fullname}, {site}.",
     "previewlabel": "Preview as Priya Shah · Email",
     "subject": "Your next step in Fire safety refresher",
     "bodyhtml": "Hi Priya,<br />\n<br />\nYou stopped at Module 3 a week ago. Most people finish it in about 25 minutes.<br />\n<br />\nNext: Module 3 lesson, then the Module 3 quiz.<br />\n<br />\nIf something is in the way, reply to Ana Ruiz, your teacher.<br />\n<br />\nNorthfield Learning",

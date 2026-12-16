@@ -1,0 +1,238 @@
+{
+    "template": "local_chronifycompliance/features",
+    "active": "data",
+    "ask": true,
+    "help": "features",
+    "kicker": "Data processing · Features",
+    "heading": "Features",
+    "note": "Choose what this site uses. A section you turn off leaves the menu for everyone, its pages close, its tasks and messages stop, and what it collected is kept.",
+    "formurl": "#",
+    "sesskey": "x",
+    "confirm": null,
+    "sections": [
+        {
+            "key": "completion",
+            "name": "Completion",
+            "desc": "Completion and SCORM checks, courses that need a look, risk labels, reach out, recertification and content findings.",
+            "on": false,
+            "state": "Not in the menu",
+            "count": "7 inside"
+        },
+        {
+            "key": "security",
+            "name": "Security and Compliance",
+            "desc": "Security and site health checks, upgrade readiness, plugins and frameworks.",
+            "on": false,
+            "state": "Not in the menu",
+            "count": "4 inside"
+        },
+        {
+            "key": "reports",
+            "name": "Reports",
+            "desc": "The report catalog, course and learner reports, dashboards and the Monday email.",
+            "on": true,
+            "state": "In the menu",
+            "count": "5 inside"
+        },
+        {
+            "key": "notifications",
+            "name": "Notifications",
+            "desc": "Notifications, nudge sequences and prepared messages.",
+            "on": false,
+            "state": "Not in the menu",
+            "count": "3 inside"
+        }
+    ],
+    "sectionscount": "1 of 4 on",
+    "groups": [
+        {
+            "key": "completion",
+            "number": 2,
+            "title": "Inside Completion",
+            "on": false,
+            "issection": true,
+            "count": "7 of 7 on",
+            "offstate": "Section off",
+            "offnote": "Completion checks, SCORM checks, Courses that need a look, Risk labels, Reach out, Recertification, Content findings and What works. Off with the section. Turn Completion on to choose among them.",
+            "items": [
+                {
+                    "key": "completionchecks",
+                    "name": "Completion checks",
+                    "desc": "Completion settings that keep learners from finishing, with Fix it for me.",
+                    "on": true
+                },
+                {
+                    "key": "scormchecks",
+                    "name": "SCORM checks",
+                    "desc": "SCORM packages and their tracking.",
+                    "on": true
+                },
+                {
+                    "key": "ranking",
+                    "name": "Courses that need a look",
+                    "desc": "The nightly ranking on Completion and the Overview.",
+                    "on": true
+                },
+                {
+                    "key": "risk",
+                    "name": "Risk labels",
+                    "desc": "Watch and At risk with reasons and Finish by.",
+                    "on": true
+                },
+                {
+                    "key": "reachout",
+                    "name": "Reach out",
+                    "desc": "Learners for teachers to contact each week. Needs Risk labels.",
+                    "on": true
+                },
+                {
+                    "key": "recert",
+                    "name": "Recertification",
+                    "desc": "Renewal periods, Reset when due and the renewal wave.",
+                    "on": true
+                },
+                {
+                    "key": "content",
+                    "name": "Content findings and What works",
+                    "desc": "The Content tab, its notifications and the What works report.",
+                    "on": true
+                }
+            ]
+        },
+        {
+            "key": "security",
+            "number": 3,
+            "title": "Inside Security and Compliance",
+            "on": false,
+            "issection": true,
+            "count": "4 of 4 on",
+            "offstate": "Section off",
+            "offnote": "Security checks, Site health checks, Upgrade readiness and Plugins, Frameworks. Off with the section. Turn Security and Compliance on to choose among them.",
+            "items": [
+                {
+                    "key": "securitychecks",
+                    "name": "Security checks",
+                    "desc": "Vulnerabilities, multi-factor authentication, passwords and site settings, with guided fixes.",
+                    "on": true
+                },
+                {
+                    "key": "sitehealth",
+                    "name": "Site health checks",
+                    "desc": "Cron, backups, disk space, OPcache, temporary files and the task backlog.",
+                    "on": true
+                },
+                {
+                    "key": "upgrades",
+                    "name": "Upgrade readiness and Plugins",
+                    "desc": "What an upgrade of Moodle™ needs and each plugin's verdict.",
+                    "on": true
+                },
+                {
+                    "key": "frameworks",
+                    "name": "Frameworks",
+                    "desc": "NIST CSF 2.0, GDPR and FERPA controls, your reviews and the audit export. Needs Security checks.",
+                    "on": true
+                }
+            ]
+        },
+        {
+            "key": "reports",
+            "number": 4,
+            "title": "Inside Reports",
+            "on": true,
+            "issection": true,
+            "count": "5 of 5 on",
+            "offstate": "Section off",
+            "offnote": "Learning reports, Assessment reports, Engagement reports, Course and learner reports, Dashboards. Off with the section. Turn Reports on to choose among them.",
+            "items": [
+                {
+                    "key": "learningreports",
+                    "name": "Learning reports",
+                    "desc": "Course progress, User access, Overdue training, Drop off points, Time to complete and more.",
+                    "on": true
+                },
+                {
+                    "key": "assessmentreports",
+                    "name": "Assessment reports",
+                    "desc": "Assignments, Grades, Quizzes, Question bank, Needs grading, Grade distribution.",
+                    "on": true
+                },
+                {
+                    "key": "engagementreports",
+                    "name": "Engagement reports",
+                    "desc": "Forums, H5P content, Feedback and surveys, Messages, Attendance.",
+                    "on": true
+                },
+                {
+                    "key": "coursereports",
+                    "name": "Course and learner reports",
+                    "desc": "One course in eleven tabs, one person across every course, PDF exports.",
+                    "on": true
+                },
+                {
+                    "key": "dashboards",
+                    "name": "Dashboards",
+                    "desc": "Ready made and your own dashboards, the briefing and the Monday email.",
+                    "on": true
+                }
+            ]
+        },
+        {
+            "key": "notifications",
+            "number": 5,
+            "title": "Inside Notifications",
+            "on": false,
+            "issection": true,
+            "count": "3 of 3 on",
+            "offstate": "Section off",
+            "offnote": "Notifications, Nudge sequences, Prepared messages. Off with the section. Turn Notifications on to choose among them.",
+            "items": [
+                {
+                    "key": "notify",
+                    "name": "Notifications",
+                    "desc": "Notifications for administrators, teachers, learners, managers and the compliance contact.",
+                    "on": true
+                },
+                {
+                    "key": "sequences",
+                    "name": "Nudge sequences",
+                    "desc": "Not started, Stuck and Due soon, step by step, for the courses you choose.",
+                    "on": true
+                },
+                {
+                    "key": "messages",
+                    "name": "Prepared messages",
+                    "desc": "Reminders and notes you edit and send from your own account.",
+                    "on": true
+                }
+            ]
+        }
+    ],
+    "everywhere": {
+        "key": "everywhere",
+        "number": 6,
+        "title": "On every page",
+        "on": true,
+        "issection": false,
+        "count": "2 of 2 on",
+        "offstate": "Section off",
+        "offnote": "",
+        "items": [
+            {
+                "key": "ask",
+                "name": "Ask",
+                "desc": "The search box at the top of every page. It answers only from the sections that are on.",
+                "on": true
+            },
+            {
+                "key": "teacherpanels",
+                "name": "Teacher panels",
+                "desc": "This course this week, on course pages and the Dashboard, where they are turned on.",
+                "on": true
+            }
+        ]
+    },
+    "menu": "Reports, Data processing and Help.",
+    "opens": "Reports. The Overview comes back when two sections are on.",
+    "score": "Hidden. It needs Completion or Security and Compliance, and is made only from the sections that are on."
+}

@@ -1,0 +1,224 @@
+{
+ "template": "local_chronifycompliance/ai_chat",
+ "active": "chat",
+ "ask": false,
+ "help": "askchronify",
+ "fixedheight": 1038,
+ "split": false,
+ "title": "Learners in my courses",
+ "newurl": "#",
+ "formurl": "#",
+ "sesskey": "x",
+ "conv": 1,
+ "sees": "Your 6 courses",
+ "keep": "Chats are kept 30 days.",
+ "showmenuurl": "#",
+ "conversations": [
+  {
+   "label": "Today",
+   "items": [
+    {
+     "title": "Learners in my courses",
+     "url": "#",
+     "active": true
+    },
+    {
+     "title": "Quiz attempts in Fire safety",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "No completion conditions",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "This week",
+   "items": [
+    {
+     "title": "Who is overdue on required training",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Security problems to fix first",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Compare terms in Business",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "Earlier",
+   "items": [
+    {
+     "title": "Renewals due in January",
+     "url": "#",
+     "active": false
+    }
+   ]
+  }
+ ],
+ "hasmessages": true,
+ "examples": [],
+ "messages": [
+  {
+   "user": true,
+   "text": "how many learners are in my courses?"
+  },
+  {
+   "assistant": true,
+   "failed": false,
+   "read": "READ COURSE PROGRESS, OVERDUE TRAINING, 6 COURSE REPORTS",
+   "paragraphs": [
+    {
+     "text": "x",
+     "html": "<b>1,284 learners</b> are in your 6 courses. 605 have completed (47%), <b>212 are at risk</b> and <b>47 are overdue</b>."
+    }
+   ],
+   "snapshot": {
+    "title": "Learners in your courses",
+    "url": "#",
+    "open": false,
+    "small": false,
+    "hasfigures": true,
+    "figures": [
+     {
+      "label": "Learners",
+      "value": "1,284",
+      "tone": ""
+     },
+     {
+      "label": "Completed",
+      "value": "47%",
+      "tone": "green"
+     },
+     {
+      "label": "At risk",
+      "value": "212",
+      "tone": "red"
+     },
+     {
+      "label": "Overdue",
+      "value": "47",
+      "tone": "amber"
+     }
+    ],
+    "bars": [
+     {
+      "label": "Fire safety",
+      "value": "412",
+      "percent": 100,
+      "split": true,
+      "segments": [
+       {
+        "percent": 38,
+        "tone": "base"
+       },
+       {
+        "percent": 23,
+        "tone": "bad"
+       }
+      ]
+     },
+     {
+      "label": "Data protection",
+      "value": "288",
+      "percent": 70,
+      "split": true,
+      "segments": [
+       {
+        "percent": 52,
+        "tone": "base"
+       },
+       {
+        "percent": 14,
+        "tone": "bad"
+       }
+      ]
+     },
+     {
+      "label": "Onboarding 2027",
+      "value": "204",
+      "percent": 50,
+      "split": true,
+      "segments": [
+       {
+        "percent": 12,
+        "tone": "base"
+       },
+       {
+        "percent": 19,
+        "tone": "bad"
+       }
+      ]
+     }
+    ],
+    "more": "and 3 more courses",
+    "foot": "DATA OF 10 DEC, 5:21 AM · 6 COURSES"
+   },
+   "next": {
+    "paragraphs": [
+     {
+      "text": "Most of the trouble is in Fire safety: 31 of the 47 overdue learners are there, and 14 are stuck at Final quiz, where 82% get question 7 wrong.",
+      "html": "Most of the trouble is in <b>Fire safety</b>: 31 of the 47 overdue learners are there, and 14 are stuck at Final quiz, where 82% get question 7 wrong."
+     },
+     {
+      "text": "I'd start there: a reminder to the 31 overdue learners and a look at question 7 would close most of the gap.",
+      "html": "I'd start there: a reminder to the 31 overdue learners and a look at question 7 would close most of the gap."
+     }
+    ],
+    "actions": [
+     {
+      "label": "Prepare a reminder to 31",
+      "url": "#",
+      "primary": true
+     },
+     {
+      "label": "Open question 7",
+      "url": "#",
+      "primary": false
+     },
+     {
+      "label": "Add to my plan",
+      "url": "#",
+      "primary": false
+     }
+    ]
+   },
+   "sources": [
+    {
+     "label": "COURSE PROGRESS",
+     "url": "#"
+    },
+    {
+     "label": "OVERDUE TRAINING",
+     "url": "#"
+    }
+   ],
+   "hasfollowups": true,
+   "followups": [
+    {
+     "text": "Yes, each course in detail"
+    },
+    {
+     "text": "Only learners at risk"
+    },
+    {
+     "text": "Who is overdue"
+    },
+    {
+     "text": "Compare with last term"
+    }
+   ],
+   "checked": true,
+   "ask": "Would you like to see each course in detail?"
+  }
+ ]
+}

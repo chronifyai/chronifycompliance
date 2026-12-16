@@ -101,7 +101,8 @@ class security_view implements \core\output\named_templatable, \renderable {
             'canignore' => has_capability('local/chronifycompliance:ignorefinding', $context),
         ];
         $url = new moodle_url('/local/chronifycompliance/security.php', ['tab' => 'checks']);
-        $checks = check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY]);
+        // Security checks and the site's health checks (cron, tasks, server), grouped below.
+        $checks = check_registry::get_checks([base_check::SCOPE_SITE], true, [base_check::PACK_SECURITY, base_check::PACK_SITE]);
         $audit = audit_store::get((int) SITEID);
         $audited = $audit && $audit->timeaudited;
 

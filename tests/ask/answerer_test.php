@@ -98,6 +98,8 @@ final class answerer_test extends \advanced_testcase {
     public function test_every_question(): void {
         $fill = $this->demo();
         $generic = [];
+        $guided = 0;
+        $cards = 0;
         foreach (pool::questions() as $id => $q) {
             $details = array_intersect_key($fill, array_flip($q['blanks']));
             $answer = answerer::answer($id, $details);
@@ -105,12 +107,30 @@ final class answerer_test extends \advanced_testcase {
             $this->assertNotSame('', trim($answer['sentence']), $id);
             $this->assertStringNotContainsString('{', $answer['question'], $id);
             $this->assertTrue((bool) ($answer['links'] || $answer['items']), $id . ' leads nowhere');
+            // A guided setup link only for a problem whose check has one (no "This finding has no guided setup").
+            foreach (array_merge($answer['links'], $answer['items']) as $link) {
+                $url = (string) ($link['url'] ?? '');
+                if (preg_match('~/guided\.php\?id=(\d+)~', $url, $m)) {
+                    $f = \local_chronifycompliance\local\finding_store::get((int) $m[1]);
+                    $this->assertInstanceOf(
+                        \local_chronifycompliance\check\guided_fix::class,
+                        \local_chronifycompliance\check\check_registry::get_check($f->checkid),
+                        $id . ' ' . $url
+                    );
+                    $guided++;
+                }
+                if (preg_match('~#finding-(\d+)~', $url)) {
+                    $cards++;
+                }
+            }
             if (str_starts_with($answer['sentence'], 'Open ')) {
                 $generic[] = $id;
             }
         }
         // Most answers are worked out from the numbers; the rest point to the page that has them.
         $this->assertLessThan(10, count($generic), implode(', ', $generic));
+        // Site problems without a guided setup open their own card.
+        $this->assertGreaterThan(0, $cards);
     }
 
     /**

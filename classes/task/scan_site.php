@@ -53,6 +53,7 @@ class scan_site extends \core\task\scheduled_task {
         }
         $result = site_auditor::audit(true);
         mtrace('Site checks: ' . count($result->findings) . ' findings.');
+        \local_chronifycompliance\plan\tasks::close_gone(\local_chronifycompliance\plan\tasks::BY_SCAN);
         $scanid = scan_manager::start_scan(0);
         $scan = scan_manager::get_scan($scanid);
         mtrace("Scan {$scanid} queued {$scan->totalitems} courses.");

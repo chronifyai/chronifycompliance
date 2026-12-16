@@ -34,6 +34,7 @@ $url = askwords_view::url();
     get_string('ask:words:title', 'local_chronifycompliance'),
     'moodle/site:config'
 );
+\local_chronifycompliance\local\features::require('ask');
 $component = 'local_chronifycompliance';
 
 if (data_submitted() && confirm_sesskey() && ($word = trim(optional_param('word', '', PARAM_TEXT))) !== '') {

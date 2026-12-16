@@ -115,7 +115,7 @@ class certifications extends designed_report {
         global $DB;
         $component = 'local_chronifycompliance';
         $certs = $DB->get_records_sql_menu(
-            "SELECT certkey, MAX(name) FROM {" . certs::TABLE . "} WHERE pass = :pass GROUP BY certkey",
+            "SELECT certkey, MAX(name) FROM {" . certs::TABLE . "} WHERE pass = :pass AND expires > 0 GROUP BY certkey",
             ['pass' => $this->pass()]
         );
         \core_collator::asort($certs);
@@ -153,9 +153,10 @@ class certifications extends designed_report {
      */
     private function where(filters $filters, string $alias, bool $pass = true): array {
         [$scopesql, $params] = self::scope_where($alias);
-        $where = $scopesql;
+        // Renewals only: certificates that never expire show on the learner report, not here.
+        $where = "{$alias}.expires > 0 AND {$scopesql}";
         if ($pass) {
-            $where = "{$alias}.pass = :pass AND {$scopesql}";
+            $where = "{$alias}.pass = :pass AND {$alias}.expires > 0 AND {$scopesql}";
             $params['pass'] = $this->pass();
         }
         if ($cert = self::extra($filters, 'cert')) {

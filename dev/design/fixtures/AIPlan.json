@@ -1,0 +1,149 @@
+{
+ "template": "local_chronifycompliance/plan_view",
+ "active": "plan",
+ "help": "myplan",
+ "heading": "4 things to do this week",
+ "tabs": [
+  {
+   "label": "Open 4",
+   "url": "#",
+   "active": true
+  },
+  {
+   "label": "Done 1",
+   "url": "#",
+   "active": false
+  },
+  {
+   "label": "My team 9",
+   "url": "#",
+   "active": false
+  }
+ ],
+ "rows": [
+  {
+   "id": 1,
+   "title": "Send a reminder to the 31 overdue learners",
+   "url": "#",
+   "where": "Fire safety",
+   "from": "Chronify answer, 10 Dec",
+   "owner": "You",
+   "due": "12 Dec",
+   "late": false,
+   "status": "todo",
+   "statuslabel": "To do",
+   "closednote": "",
+   "statuses": [
+    {
+     "value": "doing",
+     "label": "Doing"
+    }
+   ],
+   "canedit": true,
+   "back": "/",
+   "sesskey": "x",
+   "action": "#"
+  },
+  {
+   "id": 2,
+   "title": "Review question 7 of Final quiz",
+   "url": "#",
+   "where": "Fire safety",
+   "from": "Content finding",
+   "owner": "Maria Lopez",
+   "due": "17 Dec",
+   "late": false,
+   "status": "doing",
+   "statuslabel": "Doing",
+   "closednote": "",
+   "statuses": [
+    {
+     "value": "doing",
+     "label": "Doing"
+    }
+   ],
+   "canedit": true,
+   "back": "/",
+   "sesskey": "x",
+   "action": "#"
+  },
+  {
+   "id": 3,
+   "title": "Turn on completion in 12 required courses",
+   "url": "#",
+   "where": "12 courses",
+   "from": "Problem: no completion conditions",
+   "owner": "You",
+   "due": "15 Dec",
+   "late": false,
+   "status": "todo",
+   "statuslabel": "To do",
+   "closednote": "",
+   "statuses": [
+    {
+     "value": "doing",
+     "label": "Doing"
+    }
+   ],
+   "canedit": true,
+   "back": "/",
+   "sesskey": "x",
+   "action": "#"
+  },
+  {
+   "id": 4,
+   "title": "Reach out to the 5 most at risk",
+   "url": "#",
+   "where": "Fire safety",
+   "from": "Chronify answer, 10 Dec",
+   "owner": "Maria Lopez",
+   "due": "11 Dec",
+   "late": false,
+   "status": "todo",
+   "statuslabel": "To do",
+   "closednote": "",
+   "statuses": [
+    {
+     "value": "doing",
+     "label": "Doing"
+    }
+   ],
+   "canedit": true,
+   "back": "/",
+   "sesskey": "x",
+   "action": "#"
+  },
+  {
+   "id": 5,
+   "title": "Turn on multi-factor authentication for administrators",
+   "url": "#",
+   "where": "Site",
+   "from": "Problem: MFA off",
+   "owner": "You",
+   "due": "8 Dec",
+   "late": false,
+   "status": "done",
+   "statuslabel": "Done",
+   "closednote": "Closed by the nightly scan",
+   "statuses": [
+    {
+     "value": "doing",
+     "label": "Doing"
+    }
+   ],
+   "canedit": true,
+   "back": "/",
+   "sesskey": "x",
+   "action": "#"
+  }
+ ],
+ "hasrows": true,
+ "empty": "",
+ "add": {
+  "action": "#",
+  "sesskey": "x",
+  "courses": [],
+  "due": "2026-12-17"
+ },
+ "ask": true
+}

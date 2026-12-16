@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/offer_card
+
+    The free review card on the Overview. Built from the OfferOverview board.
+
+    Example context (json):
+    {
+        "kicker": "Free compliance review", "title": "Your score is 49. Walk through it with us, at no cost.",
+        "text": "Thirty minutes with an expert.", "geturl": "#", "notnowurl": "#", "neverurl": "#"
+    }
+}}
+<section class="lcc-offer" aria-labelledby="lcc-offer-title" data-region="offer">
+    <div class="lcc-offer-text">
+        <span class="lcc-offer-kicker">{{kicker}}</span>
+        <h2 id="lcc-offer-title">{{title}}</h2>
+        <p>{{text}}</p>
+    </div>
+    <div class="lcc-offer-act">
+        <div class="lcc-ai-actions">
+            <a class="lcc-tp-btn lcc-ai-primary" href="{{geturl}}">{{#str}}offer:get, local_chronifycompliance{{/str}}</a>
+            <a class="lcc-offer-link" href="{{notnowurl}}">{{#str}}offer:notnow, local_chronifycompliance{{/str}}</a>
+        </div>
+        <span class="lcc-offer-note">{{#str}}offer:note, local_chronifycompliance{{/str}}</span>
+        <a class="lcc-offer-never" href="{{neverurl}}">{{#str}}offer:never, local_chronifycompliance{{/str}}</a>
+    </div>
+</section>

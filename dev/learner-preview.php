@@ -44,7 +44,11 @@ $context = json_decode(file_get_contents($file), true);
 \local_chronifycompliance\local\page::$ask = !empty($context['ask']);
 $_GET['q'] = $context['typed'] ?? '';
 echo $OUTPUT->header();
-echo \local_chronifycompliance\local\page::open($context['active'] ?? 'reports', true, $context['help'] ?? null);
+echo \local_chronifycompliance\local\page::open(
+    $context['active'] ?? 'reports',
+    $context['sidemenu'] ?? true,
+    $context['help'] ?? null
+);
 echo $OUTPUT->render_from_template($context['template'] ?? 'local_chronifycompliance/learner_person', $context);
 echo \local_chronifycompliance\local\page::close();
 echo $OUTPUT->footer();

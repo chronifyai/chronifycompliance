@@ -208,7 +208,8 @@ class view {
                 $number = (string) (int) $value;
                 $unit = get_string('content:unit:blocked', self::C);
                 $action = [get_string('dashboard:fixforme', self::C),
-                    new moodle_url('/local/chronifycompliance/guided.php', ['id' => (int) ($f->facts['finding'] ?? 0)])];
+                    \local_chronifycompliance\local\finding_link::url_of((int) ($f->facts['finding'] ?? 0))
+                        ?? new moodle_url('/local/chronifycompliance/course.php', ['id' => $f->courseid, 'tab' => 'problems'])];
                 $primary = true;
                 break;
             case finder::TROUBLE:

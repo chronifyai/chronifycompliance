@@ -77,10 +77,16 @@ class briefing {
             $this->explained($out);
         } else {
             foreach ($this->items as $item) {
-                if (!pool::allowed($item['q'])) {
+                if (isset($item['t'])) {
+                    $answer = \local_chronifycompliance\ai\saved::answer($item, $this->now);
+                    if (!$answer) {
+                        continue;
+                    }
+                } else if (!pool::allowed($item['q'])) {
                     continue;
+                } else {
+                    $answer = answerer::answer($item['q'], $item['d'], $this->now);
                 }
-                $answer = answerer::answer($item['q'], $item['d'], $this->now);
                 $out['changed'][] = $answer['question'] . ' ' . $answer['sentence'];
                 foreach ($answer['links'] as $link) {
                     if (count($out['actions']) < self::ACTIONS) {

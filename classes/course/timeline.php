@@ -237,6 +237,24 @@ final class timeline {
                     'extra' => $n];
             }
         }
+        if (isset($want[self::MESSAGES])) {
+            // Tasks of My plan about the course that closed by themselves: the problem behind them is gone.
+            foreach (
+                $DB->get_records_select(
+                    \local_chronifycompliance\plan\tasks::TABLE,
+                    'courseid = :courseid AND status = :done AND closedhow <> :person AND timeclosed >= :from',
+                    ['courseid' => $id, 'done' => \local_chronifycompliance\plan\tasks::DONE,
+                        'person' => \local_chronifycompliance\plan\tasks::BY_PERSON, 'from' => $from],
+                    'timeclosed DESC',
+                    'id, title, closedhow, timeclosed',
+                    0,
+                    self::MAX_EVENTS
+                ) as $t
+            ) {
+                $events[] = ['time' => (int) $t->timeclosed, 'kind' => self::MESSAGES, 'type' => 'task', 'tone' => 'lime',
+                    'extra' => ['title' => $t->title, 'closedhow' => $t->closedhow]];
+            }
+        }
         usort($events, fn($a, $b) => $b['time'] <=> $a['time']);
         return array_slice($events, 0, self::MAX_EVENTS);
     }

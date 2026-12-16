@@ -333,6 +333,42 @@ abstract class sequence extends notification {
         ];
     }
 
+    /** @var string[] Placeholders a step's message can use. */
+    public const STEP_TOKENS = ['firstname', 'course', 'learner', 'activity', 'nextstep', 'reasons', 'teacher', 'due',
+        'timeleft', 'link'];
+
+    /** @var string[][] Placeholders each sequence fills, by its key. */
+    private const KIND_TOKENS = [
+        'duesoon' => ['firstname', 'course', 'due', 'teacher', 'learner', 'link'],
+        'notstarted' => ['firstname', 'course', 'nextstep', 'teacher', 'learner', 'link'],
+        'stuck' => ['firstname', 'course', 'activity', 'timeleft', 'teacher', 'learner', 'link'],
+    ];
+
+    /**
+     * The placeholders a step's message can use, with the two every notification has.
+     *
+     * @param string $key A sequence's key, '' for every placeholder any step can use.
+     * @return string[]
+     */
+    public static function step_tokens(string $key = ''): array {
+        return array_values(array_unique(array_merge(self::KIND_TOKENS[$key] ?? self::STEP_TOKENS, ['fullname', 'site'])));
+    }
+
+    /**
+     * The text the editor opens with for a step: its own, or its standard one, as HTML.
+     *
+     * @param array $step
+     * @return string
+     */
+    public function step_editor_text(array $step): string {
+        $own = trim((string) ($step['text'] ?? ''));
+        if ($own === '') {
+            return \local_chronifycompliance\local\richtext::from_plain($this->standard_step($step)['text']);
+        }
+        return ($step['textformat'] ?? '') === 'html' ? \local_chronifycompliance\local\richtext::clean($own)
+            : \local_chronifycompliance\local\richtext::from_plain($own);
+    }
+
     /**
      * The subject and text of the step an item is at: the edited text, or the standard one.
      *
@@ -354,8 +390,15 @@ abstract class sequence extends notification {
                 $pairs['{' . $key . '}'] = (string) $value;
             }
         }
-        $subject = trim((string) $step['subject']) !== '' ? strtr((string) $step['subject'], $pairs)
-            : get_string('seq:' . $this->kind($step) . ':subject', self::C, $object);
+        $subject = \local_chronifycompliance\local\richtext::subject(trim((string) $step['subject']) !== ''
+            ? strtr((string) $step['subject'], $pairs) : get_string('seq:' . $this->kind($step) . ':subject', self::C, $object));
+        if (trim((string) $step['text']) !== '' && ($step['textformat'] ?? '') === 'html') {
+            // Written in the editor: cleaned, its placeholders filled as words, links only to this site, cleaned again.
+            $values = array_filter($a, fn($v) => is_scalar($v));
+            $html = \local_chronifycompliance\local\richtext::fill((string) $step['text'], $values, ['link']);
+            return ['subject' => $subject, 'text' => \local_chronifycompliance\local\richtext::to_text($html),
+                'url' => $item->url, 'html' => $html];
+        }
         $text = trim((string) $step['text']) !== '' ? strtr((string) $step['text'], $pairs)
             : get_string('seq:' . $this->kind($step) . ':text', self::C, $object);
         return ['subject' => $subject, 'text' => $text, 'url' => $item->url, 'html' => null];
@@ -369,7 +412,7 @@ abstract class sequence extends notification {
      */
     public function standard_step(array $step): array {
         $a = new \stdClass();
-        $keys = ['firstname', 'course', 'learner', 'activity', 'nextstep', 'reasons', 'teacher', 'due', 'timeleft', 'link'];
+        $keys = self::STEP_TOKENS;
         foreach ($keys as $key) {
             $a->{$key} = '{' . $key . '}';
         }

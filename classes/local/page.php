@@ -135,8 +135,9 @@ class page {
         return \html_writer::start_div($class, ['data-region' => 'lcc-app', 'style' => palette::style($vars)])
             . ($sidemenu ? $OUTPUT->render(new \local_chronifycompliance\output\app_shell($active, $tab)) : '')
             . \html_writer::start_div('lcc-main')
-            . (self::$ask ? self::ask_strip($active === 'help' ? null : ($help ?? help_content::anchor_for($active)))
-                : ($active === 'help' ? '' : self::help_link($help ?? help_content::anchor_for($active))))
+            . (self::$ask && features::on('ask')
+                ? self::ask_strip($active === 'help' && $help === null ? null : ($help ?? help_content::anchor_for($active)))
+                : ($active === 'help' && $help === null ? '' : self::help_link($help ?? help_content::anchor_for($active))))
             . self::time_notice();
     }
 

@@ -96,7 +96,12 @@ class suggest {
     public static function for(string $typed): array {
         $typed = \core_text::substr(trim($typed), 0, 200);
         $result = matcher::match($typed, self::QUESTIONS + 1);
-        $out = ['typed' => $typed, 'best' => null, 'items' => [], 'nothing' => $result['nothing']];
+        $out = ['typed' => $typed, 'best' => null, 'items' => [], 'nothing' => $result['nothing'], 'ai' => null];
+        if ($typed !== '' && \local_chronifycompliance\ai\settings::can_ask()) {
+            // Ask Chronify comes first: it answers anything about the site's data, in a chat.
+            $out['ai'] = ['url' => (new moodle_url('/local/chronifycompliance/chat.php', ['q' => $typed, 'sesskey' => sesskey()]))
+                ->out(false), 'text' => $typed];
+        }
         if (!$result['matches']) {
             return $out;
         }

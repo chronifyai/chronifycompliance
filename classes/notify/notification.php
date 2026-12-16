@@ -122,7 +122,7 @@ abstract class notification {
      */
     public function default_settings(): array {
         return ['hour' => 8, 'weekday' => 1, 'limit' => 1, 'weekends' => false, 'stop' => true, 'text' => '',
-            'courses' => [], 'skip' => 0];
+            'textformat' => '', 'courses' => [], 'skip' => 0];
     }
 
     /**
@@ -228,6 +228,63 @@ abstract class notification {
         return ['firstname', 'link'];
     }
 
+    /** @var string[] Placeholders every notification fills. */
+    public const BASE_TOKENS = ['firstname', 'fullname', 'link', 'site'];
+
+    /**
+     * The placeholders this notification really fills, in the order to show them: its own first, then the four every
+     * notification has, then any other its message is given.
+     *
+     * @param \stdClass $user Who it would go to (for the sample).
+     * @return string[]
+     */
+    public function tokens(\stdClass $user): array {
+        $sample = array_keys(array_filter($this->sample($user)->a, fn($v) => is_scalar($v)));
+        return array_values(array_unique(array_merge(
+            array_intersect($this->get_placeholders(), array_merge($sample, self::BASE_TOKENS)),
+            self::BASE_TOKENS,
+            $sample
+        )));
+    }
+
+    /**
+     * Placeholders that are addresses, so a link may point at them.
+     *
+     * @param string[] $tokens
+     * @return string[]
+     */
+    public static function link_tokens(array $tokens): array {
+        return array_values(array_filter($tokens, fn($t) => $t === 'link' || str_ends_with($t, 'link')
+            || str_ends_with($t, 'url')));
+    }
+
+    /**
+     * What a placeholder stands for, in words.
+     *
+     * @param string $token
+     * @return string
+     */
+    public static function token_label(string $token): string {
+        $key = 'notify:ph:' . $token;
+        return get_string_manager()->string_exists($key, self::C) ? get_string($key, self::C)
+            : str_replace('_', ' ', $token);
+    }
+
+    /**
+     * The text the editor opens with: the notification's own text, or its standard one, as HTML.
+     *
+     * @param array $settings
+     * @return string
+     */
+    public function editor_text(array $settings): string {
+        $own = trim((string) ($settings['text'] ?? ''));
+        if ($own === '') {
+            return \local_chronifycompliance\local\richtext::from_plain($this->get_standard_text());
+        }
+        return ($settings['textformat'] ?? '') === 'html' ? \local_chronifycompliance\local\richtext::clean($own)
+            : \local_chronifycompliance\local\richtext::from_plain($own);
+    }
+
     /**
      * Who gets it, in more words for the edit panel.
      *
@@ -318,7 +375,20 @@ abstract class notification {
         $a = $item->a + ['firstname' => $user->firstname, 'fullname' => fullname($user), 'link' => $item->url->out(false),
             'site' => format_string($SITE->fullname)];
         $object = (object) array_map(fn($v) => is_scalar($v) ? $v : '', $a);
-        $subject = get_string('notify:' . $this->get_id() . ':subject', self::C, $object);
+        $subject = \local_chronifycompliance\local\richtext::subject(
+            get_string('notify:' . $this->get_id() . ':subject', self::C, $object)
+        );
+        if (trim((string) ($settings['text'] ?? '')) !== '' && ($settings['textformat'] ?? '') === 'html') {
+            // Written in the editor: cleaned, its placeholders filled as words, links only to this site, cleaned again.
+            $values = array_filter($a, fn($v) => is_scalar($v));
+            $html = \local_chronifycompliance\local\richtext::fill(
+                (string) $settings['text'],
+                $values,
+                self::link_tokens(array_keys($values))
+            );
+            return ['subject' => $subject, 'text' => \local_chronifycompliance\local\richtext::to_text($html),
+                'url' => $item->url, 'html' => $html];
+        }
         if (trim((string) ($settings['text'] ?? '')) !== '') {
             $pairs = [];
             foreach ($a as $key => $value) {

@@ -39,6 +39,10 @@ class evaluate_frameworks extends \core\task\scheduled_task {
      * Evaluate.
      */
     public function execute(): void {
+        if (!\local_chronifycompliance\local\features::on('frameworks')) {
+            mtrace('Chronify.Compliance: Frameworks is turned off.');
+            return;
+        }
         mtrace('Frameworks evaluated: ' . evaluator::evaluate_chosen());
     }
 }

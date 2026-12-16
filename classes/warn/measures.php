@@ -71,7 +71,7 @@ class measures {
     public static function for_items(array $items): array {
         $out = [];
         foreach ($items as $item) {
-            if (isset(self::QUESTIONS[$item['q']])) {
+            if (isset($item['q']) && isset(self::QUESTIONS[$item['q']])) {
                 $out[self::QUESTIONS[$item['q']]] = true;
             }
         }
@@ -86,7 +86,7 @@ class measures {
      */
     public static function details_of(array $items): array {
         foreach ($items as $item) {
-            $details = array_intersect_key($item['d'], array_flip(['course', 'category', 'group']));
+            $details = array_intersect_key($item['d'] ?? [], array_flip(['course', 'category', 'group']));
             if ($details) {
                 return $details;
             }

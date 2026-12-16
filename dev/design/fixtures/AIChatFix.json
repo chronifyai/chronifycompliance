@@ -1,0 +1,228 @@
+{
+ "template": "local_chronifycompliance/ai_chat",
+ "active": "chat",
+ "ask": false,
+ "help": "askchronify",
+ "fixedheight": 978,
+ "split": true,
+ "title": "No completion conditions",
+ "newurl": "#",
+ "formurl": "#",
+ "sesskey": "x",
+ "conv": 1,
+ "sees": "Whole site",
+ "keep": "Chats are kept 30 days.",
+ "showmenuurl": "#",
+ "conversations": [
+  {
+   "label": "Today",
+   "items": [
+    {
+     "title": "Learners in my courses",
+     "url": "#",
+     "active": true
+    },
+    {
+     "title": "Quiz attempts in Fire safety",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "No completion conditions",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "This week",
+   "items": [
+    {
+     "title": "Who is overdue on required training",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Security problems to fix first",
+     "url": "#",
+     "active": false
+    },
+    {
+     "title": "Compare terms in Business",
+     "url": "#",
+     "active": false
+    }
+   ]
+  },
+  {
+   "label": "Earlier",
+   "items": [
+    {
+     "title": "Renewals due in January",
+     "url": "#",
+     "active": false
+    }
+   ]
+  }
+ ],
+ "hasmessages": true,
+ "examples": [],
+ "messages": [
+  {
+   "user": true,
+   "text": "Explain this problem and how to fix it",
+   "origin": "Completion › Problems › No completion conditions"
+  },
+  {
+   "assistant": true,
+   "failed": false,
+   "read": "READ THE CHECK, COURSE PROGRESS, REQUIRED TRAINING",
+   "paragraphs": [
+    {
+     "text": "x",
+     "html": "<b>317 courses</b> track activities but never mark the course complete. On your site it matters most for <b>12 required courses</b>: 2,140 learners there show as overdue even when they did the work."
+    }
+   ],
+   "plan": {
+    "title": "No completion conditions: 3 steps",
+    "url": "#",
+    "open": true,
+    "small": false,
+    "figures": [
+     {
+      "label": "Courses",
+      "value": "317",
+      "cardtone": "red"
+     },
+     {
+      "label": "Required",
+      "value": "12",
+      "cardtone": "red"
+     },
+     {
+      "label": "Score",
+      "value": "+25",
+      "cardtone": "green"
+     }
+    ],
+    "hasfigures": true,
+    "tiles": 3,
+    "first": "Fix the 12 required courses first. It is the one step that changes what learners and managers see this week.",
+    "fix": {
+     "label": "Fix it for me: 12 courses",
+     "bulk": true,
+     "courses": "1",
+     "findings": "1",
+     "findingid": 1
+    },
+    "addplan": {
+     "action": "#",
+     "sesskey": "x",
+     "from": "message",
+     "id": 1,
+     "label": "Add the plan to my plan",
+     "classes": "lcc-tp-btn lcc-chat-sbtn",
+     "back": "/"
+    }
+   },
+   "checked": false,
+   "hasfollowups": true,
+   "ask": "Want me to list the 12 courses with their teachers?",
+   "followups": [
+    {
+     "text": "Yes, list them"
+    },
+    {
+     "text": "Which activities would count"
+    },
+    {
+     "text": "What changes for learners"
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "isplan": true,
+  "kicker": "Fix plan · by Chronify",
+  "position": "1 of 1",
+  "prevurl": null,
+  "nexturl": null,
+  "closeurl": "#",
+  "title": "No completion conditions in 317 courses",
+  "sub": "Fixes still go through preview, confirm and undo.",
+  "wrong": "317 courses track activities but have no course completion conditions. Learners can finish every activity and still never complete the course.",
+  "why": "12 of them are required training. Overdue counts and certificates depend on course completion, so those learners show as overdue even when they did the work.",
+  "figures": [
+   {
+    "label": "Courses",
+    "value": "317",
+    "note": "12 REQUIRED",
+    "tone": "bad"
+   },
+   {
+    "label": "Learners affected",
+    "value": "2,140",
+    "note": "IN 53 COURSES",
+    "tone": "warn"
+   },
+   {
+    "label": "Score after fixing",
+    "value": "+25",
+    "note": "49 TO 74",
+    "tone": "good"
+   }
+  ],
+  "hasfigures": true,
+  "tiles": 3,
+  "steps": [
+   {
+    "html": "<b>The 12 required courses with learners now</b> (2,140 learners). Turn on completion with the activities already tracked. Fix it for me does it with a preview and undo."
+   },
+   {
+    "html": "<b>The 41 courses that start in the next 30 days.</b> Their teachers check the conditions before learners arrive."
+   },
+   {
+    "html": "<b>The 264 archived courses:</b> nobody is enrolled. Leave them or hide them."
+   }
+  ],
+  "fix": {
+   "label": "Fix it for me: 12 courses",
+   "bulk": true,
+   "courses": "1",
+   "findings": "1",
+   "findingid": 1
+  },
+  "guidedurl": "#",
+  "expert": {
+   "label": "Ask an expert",
+   "classes": "lcc-tp-btn lcc-chat-planbtn",
+   "findingid": 1,
+   "contextid": 1,
+   "view": "expert"
+  },
+  "sources": [
+   {
+    "label": "CHECK: NO COMPLETION CONDITIONS",
+    "url": "#"
+   },
+   {
+    "label": "COURSE PROGRESS",
+    "url": "#"
+   },
+   {
+    "label": "REQUIRED TRAINING",
+    "url": "#"
+   }
+  ],
+  "add": {
+   "action": "#",
+   "sesskey": "x",
+   "from": "message",
+   "id": 1,
+   "label": "Add to my plan",
+   "classes": "lcc-tp-btn lcc-chat-sbtn",
+   "back": "/"
+  }
+ },
+ "sidemenu": false
+}

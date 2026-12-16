@@ -45,6 +45,7 @@ $url = new moodle_url(dash_gallery::URL, array_filter(['id' => $id, 'ready' => $
     get_string('dash:gallery:heading', $component),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('dashboards');
 $userid = (int) $USER->id;
 
 // Save an answer of Ask as a new dashboard.
@@ -75,6 +76,32 @@ if ($action === 'save') {
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );
+}
+// Save an answer of Chronify: its report, read again with new data each time the dashboard opens.
+if ($action === 'saveai') {
+    require_sesskey();
+    $item = \local_chronifycompliance\ai\saved::item_from_message(required_param('msg', PARAM_INT), $userid);
+    if (!$item) {
+        throw new moodle_exception('plan:notfound', $component);
+    }
+    $newid = store::create($userid, $item['s']['title'], [$item]);
+    redirect(
+        new moodle_url(dash_gallery::URL, ['id' => $newid]),
+        get_string('dash:savedmessage', $component),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
+}
+// An answer of Chronify as a one page PDF, from today's data.
+if ($action === 'aipdf') {
+    require_sesskey();
+    $item = \local_chronifycompliance\ai\saved::item_from_message(required_param('msg', PARAM_INT), $userid);
+    if (!$item) {
+        throw new moodle_exception('plan:notfound', $component);
+    }
+    $briefing = new \local_chronifycompliance\dash\briefing($item['s']['title'], [$item], []);
+    \core\session\manager::write_close();
+    send_file($briefing->pdf(), clean_filename($item['s']['title'] . '.pdf'), 0, 0, true, true, 'application/pdf');
 }
 // Copy a ready made dashboard to make it the person's own.
 if ($action === 'copy') {
@@ -200,6 +227,7 @@ if (($action === 'csv' || $action === 'advisors') && $view instanceof dash_view 
         die();
     }
     require_capability('local/chronifycompliance:sendcoursemessage', context_system::instance());
+    \local_chronifycompliance\local\features::require('messages');
     $grouped = \local_chronifycompliance\warn\advisors::by_advisor($rows);
     $title = get_string('warn:advisors:title', $component, (object) ['dashboard' => $view->get_name(),
         'measure' => $view->get_measure_name()]);

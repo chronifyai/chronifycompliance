@@ -194,6 +194,10 @@ class scan_manager {
               WHERE id = :id AND status = :running AND processed + failed >= totalitems",
             ['finished' => self::STATUS_FINISHED, 'now' => $now, 'id' => $scanid, 'running' => self::STATUS_RUNNING]
         );
+        if ($DB->record_exists(self::TABLE, ['id' => $scanid, 'status' => self::STATUS_FINISHED, 'timefinished' => $now])) {
+            // Tasks of My plan whose problems the scan no longer finds close by themselves.
+            \local_chronifycompliance\plan\tasks::close_gone(\local_chronifycompliance\plan\tasks::BY_SCAN, $now);
+        }
     }
 
     /**

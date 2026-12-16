@@ -68,10 +68,15 @@ class section_dashboard {
         $component = 'local_chronifycompliance';
         $data = self::panel_data();
         $data['scan'] = $more['scan'] ?? null;
+        // Panels of sections and features that are turned off are left out.
+        $on = fn(string $key) => \local_chronifycompliance\local\features::on($key);
         $groups = [
-            'learning' => [self::panel_completion(), self::panel_reports(), self::panel_wave()],
-            'site' => [self::panel_security(), $more['upgrade'] ?? null, $more['plugins'] ?? null],
-            'plugin' => [$more['notifications'] ?? null, $data, $more['health'] ?? null],
+            'learning' => [$on('completion') ? self::panel_completion() : null, $on('reports') ? self::panel_reports() : null,
+                $on('recert') ? self::panel_wave() : null],
+            'site' => [$on('security') ? self::panel_security() : null, $on('upgrades') ? $more['upgrade'] ?? null : null,
+                $on('upgrades') ? $more['plugins'] ?? null : null],
+            'plugin' => [$on('notifications') ? $more['notifications'] ?? null : null, $data,
+                $score->overall !== null ? $more['health'] ?? null : null],
         ];
         $export = [];
         foreach ($groups as $key => $panels) {
@@ -85,6 +90,9 @@ class section_dashboard {
             'kicker' => get_string('nav:dashboard', $component),
             'headline' => get_string('overview:headline', $component),
             'note' => get_string('overview:note', $component),
+            // Ask Chronify, once AI is connected and the person may ask.
+            'askurl' => \local_chronifycompliance\ai\settings::can_ask()
+                ? (new \moodle_url('/local/chronifycompliance/chat.php'))->out(false) : null,
             'groups' => $export,
         ];
     }
@@ -366,6 +374,9 @@ class section_dashboard {
     public static function export_week(bool $all = false): ?array {
         global $DB;
         $component = 'local_chronifycompliance';
+        if (!\local_chronifycompliance\local\features::on('ranking')) {
+            return null;
+        }
         $week = \local_chronifycompliance\course\week::get($all ? 0 : \local_chronifycompliance\course\week::SHOWN);
         if (!$week['courses']) {
             return null;

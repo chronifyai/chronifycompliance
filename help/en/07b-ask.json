@@ -4,7 +4,7 @@
  "number": 8,
  "blocks": [
   {
-   "p": "Ask is the search box at the top of every page of the plugin. Type a question in your own words; Ask finds the closest question it knows and answers it from the plugin's own data. It uses no AI and sends nothing outside your site. Press / on any page of the site to start typing."
+   "p": "Ask is the search box at the top of every page of the plugin. Type a question in your own words; Ask finds the closest question it knows and answers it from the plugin's own data. Ask itself uses no AI and sends nothing outside your site; Ask Chronify, below, uses AI once an administrator connects it. Press / on any page of the site to start typing."
   },
   {
    "figure": "askanswer",
@@ -415,6 +415,22 @@
    "p": "Add the Chronify.Compliance block (a separate small plugin, block_chronifycompliance) to course pages and the Dashboard, or turn on This course this week on course pages and My courses this week on the Dashboard in the settings to show the same panel without the block. Each is off by default."
   },
   {
+   "h3": "Ask Chronify",
+   "id": "askchronify"
+  },
+  {
+   "p": "Ask Chronify is a chat that answers any question about your site's learning records, training, compliance and problems with AI, from the plugin's own data and within what you may see. It is in the menu once an administrator connects AI (Data processing, Connect AI) and gives you the capability Ask Chronify. In Ask, type a question and choose Ask Chronify, the first suggestion."
+  },
+  {
+   "ul": [
+    "Answers are short, with a report snapshot when a table helps: the key figures and the top rows. Open full report shows the whole report beside the chat; the arrows step between the reports of the chat, and the cross closes it.",
+    "Every figure comes from the plugin's tools. A figure Chronify wrote that is not in the data is left out, and the answer says how many were.",
+    "Each answer ends with where the figures come from, a recommended next step with buttons to the plugin's own pages, and questions you may want to ask next.",
+    "Chronify reads, it never changes anything. Fixes and messages still go through their own pages, with preview, confirm and undo.",
+    "Your chats are kept for the days set on Connect AI, then removed. When a limit is reached, Ask still answers the questions it knows."
+   ]
+  },
+  {
    "related": [
     [
      "reports",
@@ -429,6 +445,53 @@
      "Settings"
     ]
    ]
+  },
+  {
+   "h3": "When Chronify asks to read more",
+   "id": "preparedreads"
+  },
+  {
+   "p": "Chronify answers from the plugin's own tables first. When they do not have what a question needs, such as each quiz attempt or each grade item, Chronify may ask to read Moodle™'s own records with a prepared read: quiz attempts, the grade book, assignment submissions, a course's log in a date range, or a course's enrolment methods. The chat pauses on a card that names the read and about how many rows it would bring."
+  },
+  {
+   "p": "Nothing is read until you choose Allow once, and only for that question. Each read is a fixed, read only query, limited to the course and people you may see and to 1,000 rows. Not now lets Chronify answer without it, or you can ask something else instead. Every choice and the number of rows read are listed in What was sent."
+  },
+  {
+   "p": "People with the capability Allow AI queries (site administrators, unless you give it to another role) may also see a query Chronify wrote, when no prepared read fits. The plugin checks it before you see it: one read only statement, learning record tables only (never passwords, sessions, keys or configuration), columns named one by one with no emails or contact details, and about one course you may see. The card shows the question, the query and what was checked. After Allow once it runs within your scope, at most 1,000 rows and 10 seconds. A query that fails the check is refused before you see it, and the answer says so."
+  },
+  {
+   "h3": "Save an answer",
+   "id": "saveanswer"
+  },
+  {
+   "p": "Beside a report of Chronify, Save as dashboard keeps it on your dashboards. The dashboard reads the same data again each time it opens, so it stays current without asking AI again, and it can be emailed every Monday like any dashboard. PDF makes a one page briefing of the report from today's data. When the report is about one course you may message, Prepare a message opens that course's prepared reminder to overdue, stuck or at risk learners, ready to edit and send."
+  },
+  {
+   "h3": "Explain and fix",
+   "id": "explainfix"
+  },
+  {
+   "p": "Every open problem has Explain and fix in its menu, and so does each line of Do these first. On the Completion and the Security and Compliance dashboards, Explain all criticals sits next to Fix all criticals. Each starts a chat with Chronify that reads the problem, the courses that have it and the people it affects, and opens a fix plan beside the chat: what is wrong, why it matters on your site, the figures behind it and the order to work in."
+  },
+  {
+   "p": "The plan offers only the fixes the plugin already has. Fix it for me shows the same preview as on the dashboards, applies nothing until you confirm, and keeps an undo for every course it changes. Guided fix and Ask an expert work as on the problem itself. Figures and sentences that are not in your site's data are left out of the plan."
+  },
+  {
+   "h3": "My plan",
+   "id": "myplan"
+  },
+  {
+   "p": "My plan in the menu keeps your tasks: what to do, the course or person, where it came from, the owner, the due date and the status (To do, Doing, Done, Dropped). Add to my plan on an answer of Chronify, a fix plan or a problem adds one, due in a week; Add a task adds one by hand. Change the status from the status itself."
+  },
+  {
+   "p": "A task that comes from problems closes by itself when none of them is open any more: after the nightly scan, Check again or Fix it for me. It stays on the Open tab for a week with what closed it. My team shows the tasks of others: everyone's for site administrators, otherwise those you added and those about your courses. Closed tasks are kept for 12 months."
+  },
+  {
+   "h3": "Your week with Chronify",
+   "id": "aibriefing"
+  },
+  {
+   "p": "While AI is connected, Chronify writes each site administrator a briefing early every Monday: what changed last week (the health score, completions, problems found or fixed, courses that need a look) and the one thing to do first. It reads only what that administrator may see, checks every figure like any answer, and counts toward the site's AI limits. The notification Your week with Chronify sends it at 7:00; choose web, email or the app in your notification preferences. Reply to Chronify opens the briefing as a chat, so you can ask more."
   }
  ]
 }

@@ -386,6 +386,8 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
             $summary .= ' ' . get_string('frameworks:summarynotchecked', $component, $counts[evaluator::NOT_CHECKED]);
         }
         $invite = invitation::for_page('security', new moodle_url('https://kanonik.ai'));
+        // With controls not met, one line offers a free review with Kanonik.
+        $offerline = $counts[evaluator::NOT_MET] ? \local_chronifycompliance\review\offer::line('frameworks') : null;
         $sorts = [];
         foreach (self::SORTS as $sort) {
             $sorts[] = ['label' => get_string('frameworks:sort:' . $sort, $component), 'active' => $sort === $this->sort,
@@ -432,7 +434,8 @@ class frameworks_view implements \core\output\named_templatable, \renderable {
                 '/local/chronifycompliance/frameworkexport.php',
                 ['fw' => $framework->id, 'format' => 'csv']
             ))->out(false),
-            'invitation' => $invite ? $output->render($invite) : null,
+            'invitation' => $offerline ? $output->render_from_template('local_chronifycompliance/offer_line', $offerline)
+                : ($invite ? $output->render($invite) : null),
         ];
     }
 }

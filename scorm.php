@@ -43,6 +43,7 @@ $PAGE->set_context(context_system::instance());
     $url,
     get_string('panel:title', 'local_chronifycompliance') . ': ' . $cm->get_formatted_name()
 );
+\local_chronifycompliance\local\features::require('scormchecks');
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->activityheader->disable();
 

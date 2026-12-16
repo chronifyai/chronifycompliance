@@ -276,7 +276,7 @@
   "text": "",
   "textopen": false,
   "texturl": "#",
-  "placeholders": "first name, course, due date, progress, next activity",
+  "placeholders": "{firstname}, {course}, {due}, {progress}, {next}, {fullname}, {link}, {site}",
   "previewlabel": "Preview as Maria Lopez · Email",
   "subject": "Fire safety refresher is due in 7 days",
   "bodyhtml": "Hi Maria,<br>\n<br>\nFire safety refresher is due on 21 January and is required for your role. You are 35% through. It takes about 2.4 hours.<br>\n<br>\nContinue where you stopped: Module 3<br>\n<br>\nNorthfield Learning",

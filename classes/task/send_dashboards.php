@@ -41,6 +41,10 @@ class send_dashboards extends \core\task\scheduled_task {
      * Send the dashboards of the day.
      */
     public function execute(): void {
+        if (!\local_chronifycompliance\local\features::on('dashboards')) {
+            mtrace('Chronify.Compliance: Dashboards is turned off.');
+            return;
+        }
         $sent = 0;
         foreach (store::scheduled() as $dash) {
             try {

@@ -95,9 +95,14 @@
             {{#showstop}}<label class="lcc-nt-check"><input type="checkbox" name="stop" value="1"{{#stop}} checked{{/stop}}><span>{{#str}}notify:edit:stop, local_chronifycompliance{{/str}}</span></label>{{/showstop}}
             {{#edittext}}
             <label class="lcc-nt-field" for="lcc-nt-message">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}
-                <textarea class="lcc-nt-box" id="lcc-nt-message" name="message" rows="9" maxlength="5000">{{text}}</textarea>
-                <span class="lcc-nt-hint">{{#str}}notify:edit:placeholders, local_chronifycompliance, {{placeholders}}{{/str}}</span>
+                <textarea class="lcc-nt-box" id="lcc-nt-message" name="message" rows="12">{{text}}</textarea>
             </label>
+            <div class="lcc-nt-tokens" data-region="nt-tokens" data-target="lcc-nt-message">
+                <span class="lcc-nt-hint">{{#str}}notify:edit:insert, local_chronifycompliance{{/str}}</span>
+                {{#tokens}}<button type="button" class="lcc-nt-token" data-token="{{token}}" title="{{label}}">{{token}}</button>{{/tokens}}
+            </div>
+            <span class="lcc-nt-hint">{{#str}}notify:edit:linkhint, local_chronifycompliance{{/str}}</span>
+            {{#unknown}}<div class="lcc-nt-unknown" role="status">{{unknown}}</div>{{/unknown}}
             {{/edittext}}
             {{^edittext}}
             <div class="lcc-nt-field">{{#str}}notify:edit:message, local_chronifycompliance{{/str}}<span class="lcc-nt-box">{{message}}</span>
@@ -128,3 +133,10 @@
     </form>
     </div>
 </div>
+{{#edittext}}
+{{#js}}
+require(['local_chronifycompliance/token_chips'], function(chips) {
+    chips.init();
+});
+{{/js}}
+{{/edittext}}

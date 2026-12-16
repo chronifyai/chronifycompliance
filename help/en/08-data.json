@@ -96,6 +96,52 @@
    ]
   },
   {
+   "h3": "Connect AI",
+   "id": "connectai"
+  },
+  {
+   "p": "Connect AI, under Data processing for administrators who manage AI, lets Chronify answer questions with AI from the plugin's data. It is off until you turn it on, and nothing leaves your site before that."
+  },
+  {
+   "ul": [
+    "Connection: Claude or OpenAI with your organization's own key, or one of the AI providers set up in Moodle™. Test connection tries the provider, model and key on the page with one short request and shows how long it took, without saving them: only Save keeps them. A stored key shows as its last four characters with Change key, and a key that does not look like one for the chosen service (sk-ant- for Claude, sk- for OpenAI) is refused while the stored one stays.",
+    "What is sent: the question and the conversation, results of the plugin's tools within what the person may see, and rows of live reads they approved. People's names are sent unless you uncheck Send people's names; then Chronify sees Person 1, Person 2 and the screen puts the names back. Emails, phone numbers, addresses, ID numbers, passwords and the site's settings are never sent.",
+    "Who and how much: questions per person per day, tokens per month for the whole site, and how many days question text is kept. When a limit is reached, Ask answers without AI.",
+    "Live reads: Chronify may ask to read Moodle™'s own records from a fixed list, or a query it wrote that the plugin checked. Each is allowed once by the person asking."
+   ]
+  },
+  {
+   "p": "Only people with the capability Ask Chronify can use it, each within what they may see; site administrators have it. Allow AI queries is separate."
+  },
+  {
+   "h3": "What was sent",
+   "id": "ailog"
+  },
+  {
+   "p": "What was sent lists every request: when, who asked, the question, how many tools ran, live reads, tokens and how many people were named in what was sent (None, or Not sent when nothing reached the service), with this month's totals against the monthly limit. Open a question to see what was read, the names, where it was sent with its tokens, live reads and any error. Question text is removed after the days set on Connect AI; the counts stay 12 months. The Privacy API exports and deletes a person's rows."
+  },
+  {
+   "h3": "Features",
+   "id": "features"
+  },
+  {
+   "p": "Features, under Data processing for site administrators, chooses what this site uses. Everything starts on."
+  },
+  {
+   "ul": [
+    "Sections: Completion, Security and Compliance, Reports and Notifications are the links in the menu. A section turned off leaves the menu for everyone, its pages say it is off, its tasks and messages stop and its checks no longer count. The plugin asks before it turns a section off.",
+    "Inside each section: the features you can turn off on their own, such as SCORM checks, Risk labels, Dashboards or Nudge sequences. They show while their section is on.",
+    "On every page: Ask, which answers only from the sections that are on, and the Teacher panels.",
+    "With fewer than two sections on, the Overview is hidden and the plugin opens on the section that is on. The health score is made only from the sections that are on."
+   ]
+  },
+  {
+   "tip": [
+    "Nothing is deleted",
+    "Turning something off keeps what it collected. Turned back on, it picks up where it stopped; Refresh now brings its data up to date at once."
+   ]
+  },
+  {
    "related": [
     [
      "reports",
@@ -105,6 +151,21 @@
      "settings",
      "Settings"
     ]
+   ]
+  },
+  {
+   "h3": "Your free compliance review",
+   "id": "freereview"
+  },
+  {
+   "p": "Your free compliance review, under Help, offers thirty minutes with the people who built this plugin, about your own site, at no cost. Make your review file there, then send it with the form on www.chronifyai.com/freereview. The plugin sends nothing itself: you choose what to upload."
+  },
+  {
+   "ul": [
+    "The review file is one JSON file made on your site in a few seconds: site and server, health score, red flags, every open problem, upgrade readiness with every plugin to update, plugins, frameworks, courses that need a look with every issue they have, and your settings. My plan is left out unless you tick it.",
+    "Courses are numbered, never named, unless you turn on Include course names. People are always counted, never named. Passwords, keys, email addresses, IP addresses, file contents, messages and your server paths are never in the file.",
+    "See what is inside shows the same content as pages you can read or print before you send anything.",
+    "The offer shows to site administrators only: a card on the Overview, and one line under Do these first, on Upgrade readiness when something blocks the upgrade, and on Frameworks when controls are not met. Not now hides it for 30 days, Do not show this again for good. To hide it for everyone, turn off Free review offer on the Features page."
    ]
   }
  ],

@@ -1,0 +1,117 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_chronifycompliance/features
+
+    Features, under Data processing: the sections in the menu and what is inside them, and the confirmation of sections
+    turned off. Built from the Features and FeaturesConfirm boards.
+
+    Example context (json):
+    {
+        "kicker": "Data processing · Features", "heading": "Features", "note": "Choose what this site uses.",
+        "formurl": "#", "sesskey": "x", "confirm": null,
+        "sections": [{"key": "reports", "name": "Reports", "desc": "The report catalog.", "on": true,
+            "state": "In the menu", "count": "5 inside"}],
+        "sectionscount": "1 of 4 on", "menu": "Reports", "opens": "Reports.", "score": "Hidden.",
+        "groups": [{"key": "reports", "number": 2, "title": "Inside Reports", "on": true, "issection": true,
+            "count": "5 of 5 on", "offstate": "Section off", "offnote": "",
+            "items": [{"key": "dashboards", "name": "Dashboards", "desc": "Ready made dashboards.", "on": true}]}],
+        "everywhere": {"key": "everywhere", "number": 6, "title": "On every page", "on": true, "issection": false,
+            "count": "2 of 2 on", "offstate": "", "offnote": "",
+            "items": [{"key": "ask", "name": "Ask", "desc": "The search box.", "on": true}]}
+    }
+}}
+<div class="local-chronifycompliance-reports lcc-designed lcc-tp lcc-ft" data-region="features">
+    <header class="lcc-head lcc-tp-head">
+        <div class="lcc-head-text">
+            <div class="lcc-kicker">{{kicker}}</div>
+            <h1 class="lcc-h1">{{heading}}</h1>
+            <p class="lcc-tp-note">{{note}}</p>
+        </div>
+    </header>
+    {{#confirm}}
+    <section class="lcc-ft-dim">
+        <form class="lcc-ft-dialog" method="post" action="{{formurl}}" role="dialog" aria-modal="true" aria-labelledby="lcc-ft-confirm">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            {{#hidden}}<input type="hidden" name="{{name}}" value="{{value}}">{{/hidden}}
+            <span class="lcc-ft-mono">{{#str}}features:confirm:kicker, local_chronifycompliance{{/str}}</span>
+            <h2 id="lcc-ft-confirm">{{title}}</h2>
+            <p>{{intro}}</p>
+            {{#blocks}}
+            {{#named}}<h3 class="lcc-ft-blockname">{{name}}</h3>{{/named}}
+            <dl class="lcc-ft-rows">
+                {{#rows}}<div><dt>{{label}}</dt><dd>{{text}}</dd></div>{{/rows}}
+            </dl>
+            {{/blocks}}
+            <p>{{keep}}</p>
+            <div class="lcc-ai-actions">
+                <button type="submit" name="action" value="confirm" class="lcc-tp-btn lcc-ai-primary">{{button}}</button>
+                <a class="lcc-tp-btn" href="{{cancelurl}}">{{#str}}cancel{{/str}}</a>
+            </div>
+        </form>
+    </section>
+    {{/confirm}}
+    {{^confirm}}
+    <form class="lcc-tp-body" method="post" action="{{formurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <section class="lcc-ai-step" aria-labelledby="lcc-ft-sections">
+            <div class="lcc-ai-steptitle"><span>1</span><h2 id="lcc-ft-sections">{{#str}}features:sections, local_chronifycompliance{{/str}}</h2>
+                <span class="lcc-ft-sub">{{#str}}features:sections:note, local_chronifycompliance{{/str}}</span>
+                <span class="lcc-ft-count">{{sectionscount}}</span></div>
+            <div class="lcc-ft-cards">
+                {{#sections}}
+                <label class="lcc-ft-card{{#on}} is-on{{/on}}">
+                    <span class="lcc-ft-cardtop"><input type="checkbox" class="lcc-nt-toggle" role="switch" name="on[]" value="{{key}}" id="lcc-ft-{{key}}"{{#on}} checked{{/on}}><b>{{name}}</b></span>
+                    <span class="lcc-ft-desc">{{desc}}</span>
+                    <span class="lcc-ft-cardfoot"><span>{{state}}</span><span>{{count}}</span></span>
+                </label>
+                {{/sections}}
+            </div>
+            <div class="lcc-ft-summary">
+                <div><span class="lcc-ft-mono">{{#str}}features:menunow, local_chronifycompliance{{/str}}</span><span>{{menu}}</span></div>
+                <div><span class="lcc-ft-mono">{{#str}}features:openson, local_chronifycompliance{{/str}}</span><span>{{opens}}</span></div>
+                <div><span class="lcc-ft-mono">{{#str}}features:healthscore, local_chronifycompliance{{/str}}</span><span>{{score}}</span></div>
+            </div>
+        </section>
+        {{#groups}}{{> local_chronifycompliance/features_group}}{{/groups}}
+        {{#everywhere}}{{> local_chronifycompliance/features_group}}{{/everywhere}}
+        <div class="lcc-ai-actions">
+            <button type="submit" name="action" value="save" class="lcc-tp-btn lcc-ai-primary">{{#str}}features:save, local_chronifycompliance{{/str}}</button>
+            <button type="submit" name="action" value="allon" class="lcc-tp-btn">{{#str}}features:allon, local_chronifycompliance{{/str}}</button>
+            <span>{{#str}}features:footnote, local_chronifycompliance{{/str}}</span>
+        </div>
+    </form>
+    {{/confirm}}
+</div>
+{{#js}}
+(function() {
+    // A section switched off folds its group to one line, and its card shows it, before saving.
+    var root = document.querySelector('[data-region="features"]');
+    if (!root) {
+        return;
+    }
+    root.querySelectorAll('.lcc-ft-card input[type="checkbox"]').forEach(function(box) {
+        box.addEventListener('change', function() {
+            box.closest('.lcc-ft-card').classList.toggle('is-on', box.checked);
+            var group = root.querySelector('.lcc-ft-group[data-section="' + box.value + '"]');
+            if (group) {
+                group.classList.toggle('is-off', !box.checked);
+            }
+        });
+    });
+})();
+{{/js}}

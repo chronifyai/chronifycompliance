@@ -196,7 +196,7 @@ final class scope_test extends \advanced_testcase {
         $this->setUser($s['users']['teacher']);
         $this->assertTrue(page::show_primary_item());
         $pages = \local_chronifycompliance\output\workspace_nav::get_pages();
-        $this->assertSame(['reports', 'help'], array_keys($pages));
+        $this->assertSame(['plan', 'reports', 'help'], array_keys($pages));
         $person = new \local_chronifycompliance\learner\person((int) $s['users']['l2']->id);
         $rows = [(object) ['courseid' => (int) $s['c2']->id], (object) ['courseid' => (int) $s['c3']->id],
             (object) ['courseid' => 0]];

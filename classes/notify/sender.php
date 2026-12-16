@@ -188,6 +188,11 @@ final class sender {
      * @return bool
      */
     public static function send(notification $n, item $item, \stdClass $user, array $settings, bool $test = false): bool {
+        // Nothing goes out while Notifications (or, for a nudge, Nudge sequences) is turned off; a test still does.
+        $feature = $n instanceof \local_chronifycompliance\notify\sequences\sequence ? 'sequences' : 'notify';
+        if (!$test && !\local_chronifycompliance\local\features::on($feature)) {
+            return false;
+        }
         $words = $n->compose($item, $user, $settings);
         $message = new \core\message\message();
         $message->component = 'local_chronifycompliance';

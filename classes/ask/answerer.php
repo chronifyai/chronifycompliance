@@ -80,6 +80,12 @@ class answerer {
         'ask' => ['/local/chronifycompliance/index.php', [], 'ask:title', 'ask'],
         'askwords' => ['/local/chronifycompliance/askwords.php', [], 'ask:words:title'],
         'riskscore' => ['/admin/settings.php', ['section' => 'local_chronifycompliance_risk'], 'settings:risk'],
+        'connectai' => ['/local/chronifycompliance/ai.php', ['tab' => 'connect'], 'ai:tab:connect'],
+        'ailog' => ['/local/chronifycompliance/ai.php', ['tab' => 'log'], 'ai:tab:log'],
+        'chat' => ['/local/chronifycompliance/chat.php', [], 'nav:chat'],
+        'plan' => ['/local/chronifycompliance/plan.php', [], 'nav:plan'],
+        'features' => ['/local/chronifycompliance/features.php', [], 'features:title'],
+        'review' => ['/local/chronifycompliance/review.php', [], 'review:title'],
     ];
     /** @var array Help sections that answer the How to questions. */
     private const HELP = [
@@ -224,15 +230,16 @@ class answerer {
             }
         } else if ($total) {
             foreach (array_slice($rows, 0, self::ITEMS) as $row) {
-                $a->item(finding::from_record($row)->get_message(), $row->courseid == SITEID
-                    ? new moodle_url('/local/chronifycompliance/guided.php', ['id' => $row->id]) : null);
+                // Each problem opens its guided setup when its check has one, otherwise its own card.
+                $f = finding::from_record($row);
+                $a->item($f->get_message(), \local_chronifycompliance\local\finding_link::url($f));
             }
         }
         if ($total && count($rows) && has_capability('local/chronifycompliance:applyfix', \context_system::instance())) {
-            $a->link(get_string('ask:link:fixit', self::C), new moodle_url(
-                '/local/chronifycompliance/guided.php',
-                ['id' => reset($rows)->id]
-            ));
+            $a->link(
+                get_string('ask:link:fixit', self::C),
+                \local_chronifycompliance\local\finding_link::url(finding::from_record(reset($rows)))
+            );
         }
         if ($scope->limited()) {
             return;
@@ -534,6 +541,23 @@ class answerer {
                 break;
             case 'data':
                 self::data($a);
+                break;
+            case 'ailog':
+                $now = $a->now;
+                $month = $DB->get_record_sql(
+                    'SELECT COUNT(1) AS requests, COUNT(DISTINCT userid) AS people FROM {'
+                        . \local_chronifycompliance\ai\usage::TABLE . '} WHERE kind = :kind AND timecreated >= :since',
+                    ['kind' => \local_chronifycompliance\ai\usage::ANSWER,
+                        'since' => \local_chronifycompliance\ai\usage::month_start($now)]
+                );
+                $a->sentence = get_string(
+                    \local_chronifycompliance\ai\settings::enabled() ? 'ask:answer:ailog' : 'ask:answer:ailog:off',
+                    self::C,
+                    (object) ['requests' => (int) $month->requests, 'people' => (int) $month->people,
+                        'tokens' => \local_chronifycompliance\report\base_report::number(
+                            \local_chronifycompliance\ai\usage::month_tokens($now)
+                        )]
+                );
                 break;
             case 'coursereport':
                 if (isset($a->details['course'])) {
@@ -986,7 +1010,8 @@ class answerer {
             in_array($a->q['id'], ['teachaskword', 'whatcanask', 'buildquestion', 'savedashboard', 'settermdates',
                 'sendeverymonday', 'makebriefingmeeting', 'whylearneratrisk', 'howriskscoreworks', 'dismissrisklabel',
                 'comparelastrun', 'fixcoursecontent', 'contentskippedslow', 'usuallyactive', 'sendatusualtime',
-                'turnonsequences', 'suggestedresets'], true)
+                'turnonsequences', 'suggestedresets', 'connectai', 'askchronify', 'myplan', 'aibriefing', 'turnofffeatures',
+                'freereview'], true)
         ) {
             $a->sentence = get_string('ask:answer:' . $a->q['id'], self::C);
             self::page_link($a, $a->q['reads']);

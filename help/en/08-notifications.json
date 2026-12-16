@@ -182,7 +182,7 @@
    ]
   },
   {
-   "p": "Edit the text to write your own message with placeholders such as first name and course. Send me a test sends the message, with your unsaved changes, to your own account."
+   "p": "Edit the text in the rich text editor to write your own message: bold, italic, lists, headings, quotes and links. The placeholder buttons under it insert {firstname}, {course}, {link} and the others this notification fills; one it does not fill is pointed out before you save. To link to the page, select the words, choose Link and type {link}. Messages are cleaned when saved and again when sent: no scripts, images or frames, and links only to https, http and mailto addresses. Send me a test sends the message, with your unsaved changes, to your own account. Nudge sequence steps use the same editor."
   },
   {
    "h3": "Sent log",

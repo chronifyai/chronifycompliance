@@ -162,7 +162,7 @@
                                 {{#recentall}}<a href="{{recentall}}" class="lcc-panel-link">{{#str}}report:activeusers:recent:all, local_chronifycompliance{{/str}}</a>{{/recentall}}
                             </div>
                             {{#recent.0}}
-                                <ol class="lcc-feed">
+                                <ol class="lcc-feed lcc-feed-dated">
                                     {{#recent}}
                                         <li><span class="lcc-mono lcc-feed-time" title="{{date}}">{{time}}</span><span><strong>{{#str}}report:activeusers:recent:item, local_chronifycompliance, {"name": {{#quote}}{{name}}{{/quote}} }{{/str}}</strong> <a href="{{url}}">{{course}}</a></span></li>
                                     {{/recent}}

@@ -213,6 +213,17 @@ class store {
         $questions = \local_chronifycompliance\ask\pool::questions();
         $out = [];
         foreach ($items as $item) {
+            if (isset($item['t'])) {
+                // An answer of Chronify, read again each time from its tool.
+                $saved = \local_chronifycompliance\ai\saved::clean($item);
+                if ($saved) {
+                    $out[] = $saved;
+                }
+                if (count($out) >= self::MAX_ITEMS) {
+                    break;
+                }
+                continue;
+            }
             $id = (string) ($item['q'] ?? '');
             if (!isset($questions[$id])) {
                 continue;

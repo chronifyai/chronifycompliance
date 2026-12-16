@@ -76,9 +76,9 @@ final class admin_notifications_test extends \advanced_testcase {
             $this->assertNotEmpty($n->get_limit($settings));
             $this->assertStringContainsString('{firstname}', $n->get_standard_text(), $n->get_id());
         }
-        // Only the two critical alerts start on.
+        // The two critical alerts and Your week with Chronify start on.
         $on = array_keys(array_filter($all, fn($n) => registry::rule($n)->enabled));
-        $this->assertSame(['critsecurity', 'tasksfailing'], $on);
+        $this->assertSame(['critsecurity', 'tasksfailing', 'aibriefing'], $on);
     }
 
     public function test_critical_alerts(): void {

@@ -43,11 +43,17 @@ const selectedCourses = () => Array.from(document.querySelectorAll('input[name="
  * Show the combined preview and apply on save.
  *
  * @param {Number[]} courseids
+ * @param {Number[]|null} only Fix only these problems of the courses (a fix plan), or all that can be fixed.
  */
-const showPreview = async(courseids) => {
+const showPreview = async(courseids, only = null) => {
     const pending = new Pending('local_chronifycompliance/bulk_preview');
     try {
         const preview = await previewBulkFix(courseids);
+        if (only) {
+            preview.items = preview.items.filter((item) => only.includes(item.findingid));
+            preview.count = preview.items.filter((item) => item.error === '').length;
+            preview.canapply = preview.count > 0;
+        }
         preview.hasitems = preview.items.length > 0;
         const modal = await ModalSaveCancel.create({
             title: getString('bulk:button', 'local_chronifycompliance'),
@@ -82,6 +88,17 @@ const showPreview = async(courseids) => {
     } finally {
         pending.resolve();
     }
+};
+
+/**
+ * Preview and fix some problems of some courses, as a fix plan of Ask Chronify names them.
+ *
+ * @param {Number[]} courseids
+ * @param {Number[]} findingids
+ */
+export const previewFindings = async(courseids, findingids) => {
+    UndoToast.init();
+    await showPreview(courseids, findingids);
 };
 
 /**

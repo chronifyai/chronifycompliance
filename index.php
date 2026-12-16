@@ -39,6 +39,10 @@ if (\local_chronifycompliance\local\scope::for_user()->limited()) {
     redirect(new moodle_url('/local/chronifycompliance/reports.php'));
 }
 $url = new moodle_url('/local/chronifycompliance/index.php');
+// With fewer than two sections on, the plugin opens on the one that is on.
+if (!\local_chronifycompliance\local\features::overview_on()) {
+    redirect(\local_chronifycompliance\local\features::home());
+}
 
 scan_controls::handle(optional_param('action', '', PARAM_ALPHA), $url);
 if (\local_chronifycompliance\local\setup::needs_wizard() && has_capability('local/chronifycompliance:runscan', $context)) {

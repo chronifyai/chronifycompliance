@@ -36,6 +36,7 @@ $search = trim(optional_param('search', '', PARAM_TEXT));
 $confirm = renewals_view::parse_confirm(optional_param('confirm', '', PARAM_RAW_TRIMMED));
 $url = renewals_view::url(['search' => $search]);
 \local_chronifycompliance\local\page::setup_site($url, get_string('renewals:title', $component), 'moodle/site:config');
+\local_chronifycompliance\local\features::require('recert');
 
 if (optional_param('save', 0, PARAM_BOOL) && confirm_sesskey()) {
     $months = optional_param_array('months', [], PARAM_INT);

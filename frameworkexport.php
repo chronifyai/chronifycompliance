@@ -31,6 +31,7 @@ require_once($CFG->libdir . '/filelib.php');
 require_login();
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
+\local_chronifycompliance\local\features::require('frameworks');
 $fw = required_param('fw', PARAM_ALPHANUM);
 $format = optional_param('format', 'pdf', PARAM_ALPHA) === 'csv' ? 'csv' : 'pdf';
 $PAGE->set_context($context);

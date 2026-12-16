@@ -42,6 +42,7 @@ $url = new moodle_url('/local/chronifycompliance/builder.php', array_filter($cho
     get_string('ask:build:heading', 'local_chronifycompliance'),
     \local_chronifycompliance\local\page::SCOPED
 );
+\local_chronifycompliance\local\features::require('ask');
 if (optional_param('go', 0, PARAM_BOOL) && ($answer = builder_view::answer_url($choice))) {
     redirect($answer);
 }

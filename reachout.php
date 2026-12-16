@@ -43,6 +43,7 @@ $contacted = optional_param('contacted', 0, PARAM_BOOL);
 $url = reachout_view::url(['course' => $course, 'contacted' => (int) $contacted]);
 $PAGE->set_context(context_system::instance());
 \local_chronifycompliance\local\page::setup_course($url, get_string('reachout:title', $component));
+\local_chronifycompliance\local\features::require('reachout');
 
 $action = optional_param('action', '', PARAM_ALPHA);
 if ($action !== '' && confirm_sesskey()) {

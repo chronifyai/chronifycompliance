@@ -71,6 +71,8 @@ final class dashboard_test extends \advanced_testcase {
         $this->assertSame(count($look), dashboard::look_count());
         set_config(registry::PAUSED, 0, 'local_chronifycompliance');
 
+        // Your week with Chronify is on from the start and goes at the same hour: off here.
+        registry::save(registry::get('aibriefing'), ['enabled' => false]);
         $n = registry::get('weeklydigest');
         registry::save($n, ['enabled' => true]);
         $now = time();
@@ -97,6 +99,6 @@ final class dashboard_test extends \advanced_testcase {
         $this->assertCount(4, $data['receivers']);
         $this->assertCount(notifications_dashboard::WEEKS, $data['weeks']);
         $panel = notifications_dashboard::overview();
-        $this->assertSame('2 on', $panel['ontext']);
+        $this->assertSame('3 on', $panel['ontext']);
     }
 }

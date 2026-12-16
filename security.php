@@ -24,12 +24,17 @@
  */
 
 require(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 require_login(null, false);
 \local_chronifycompliance\local\page::setup_site(
     new moodle_url('/local/chronifycompliance/security.php'),
     get_string('nav:security', 'local_chronifycompliance')
 );
+\local_chronifycompliance\local\features::require('security');
+if (in_array(optional_param('tab', '', PARAM_ALPHA), ['upgrade', 'plugins'], true)) {
+    \local_chronifycompliance\local\features::require('upgrades');
+}
 $context = context_system::instance();
 require_capability('local/chronifycompliance:viewsitereport', $context);
 $url = new moodle_url('/local/chronifycompliance/security.php');

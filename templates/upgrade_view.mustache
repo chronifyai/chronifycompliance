@@ -47,6 +47,7 @@
         {{#tabs}}{{> local_chronifycompliance/section_tabs }}{{/tabs}}
     </header>
     <div class="lcc-tp-body">
+        {{#offerline}}<div class="lcc-offer-top">{{> local_chronifycompliance/offer_line }}</div>{{/offerline}}
         {{^newest}}
         <div class="lcc-tp-target">
             <span class="lcc-tp-from">{{from}}</span>

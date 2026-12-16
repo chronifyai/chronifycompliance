@@ -450,7 +450,7 @@
     ],
     [
      472,
-     640
+     671
     ]
    ],
    "legend": [
@@ -460,11 +460,11 @@
     ],
     [
      "The message.",
-     "Edit it freely. {firstname}, {progress}, {due} and {courselink} are filled in for each person."
+     "Edit it in the rich text editor: bold, lists and links. Insert places a placeholder such as {firstname}, {progress}, {due} or {courselink}, filled in for each person; to link to the course, select the words, choose Link and type {courselink}."
     ],
     [
-     "Managers.",
-     "A copy to each learner's manager, from the Manager profile field."
+     "Insert.",
+     "Each button puts a placeholder where the cursor is. A copy to each learner's manager, from the Manager profile field, is further down."
     ]
    ]
   },
@@ -827,7 +827,7 @@
    "id": "report-certifications"
   },
   {
-   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period on the Renewal periods page (Reports, then Renewal periods, or Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods): enter how many months a completion stays valid. Certificates with an expiry date from the certificate tool (tool_certificate) count too. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
+   "p": "Shows whose certification is valid, expires soon or has lapsed. A course counts once you give it a renewal period on the Renewal periods page (Reports, then Renewal periods, or Site administration, Plugins, Local plugins, Chronify.Compliance, Renewal periods): enter how many months a completion stays valid. Certificates with an expiry date from Moodle™'s Certificate manager (tool_certificate) count too. Certificates that never expire, and those from Custom certificate (mod_customcert), show on each person's learner report under Training instead. Only the latest completion or certificate of each person counts. The table shows the profile field you choose on the same page, Department by default."
   },
   {
    "figure": "renewals",

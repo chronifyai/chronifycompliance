@@ -46,8 +46,11 @@ final class report_registry {
             uasort($reports, fn(base_report $a, base_report $b) => $a->get_order() <=> $b->get_order());
             self::$reports = $reports;
         }
-        // A report that needs another plugin shows once it is installed.
-        return array_filter(self::$reports, fn(base_report $report) => $report->is_available());
+        // A report that needs another plugin shows once it is installed, and only while its feature is on.
+        return array_filter(
+            self::$reports,
+            fn(base_report $report) => $report->is_available() && \local_chronifycompliance\local\features::report_on($report)
+        );
     }
 
     /**

@@ -225,23 +225,42 @@ class notifications_sequences implements \core\output\named_templatable, \render
                     : 'none'), self::C);
                 $own = trim((string) $step['subject']) !== '' || trim((string) $step['text']) !== '';
                 $standard = $s->standard_step($step);
+                $tokens = sequence::step_tokens($key);
+                $bodytext = $s->step_editor_text($step);
+                $unknown = array_diff(\local_chronifycompliance\local\richtext::tokens($bodytext), $tokens);
+                $editing = !empty($this->options['text']) || $own;
+                if ($editing) {
+                    editors_get_preferred_editor(FORMAT_HTML)->use_editor('lcc-nt-message-' . $n, ['context' =>
+                        \context_system::instance(), 'maxfiles' => 0, 'noclean' => false, 'trusttext' => false,
+                        'enable_filemanagement' => false, 'autosave' => false]);
+                }
                 $row += [
                     'wait' => abs((int) $step['wait']),
                     'before' => (int) $step['wait'] < 0,
                     'waitlabel' => get_string('seq:wait:' . $key, self::C),
                     'learner' => $step['to'] === sequence::TO_LEARNER,
-                    'edittext' => !empty($this->options['text']) || $own,
+                    'edittext' => $editing,
                     'subjecttext' => $own && trim((string) $step['subject']) !== '' ? $step['subject'] : $standard['subject'],
-                    'bodytext' => $own && trim((string) $step['text']) !== '' ? $step['text'] : $standard['text'],
+                    'bodytext' => $bodytext,
+                    'editorid' => 'lcc-nt-message-' . $n,
+                    'tokens' => array_map(fn($t) => ['token' => '{' . $t . '}',
+                        'label' => \local_chronifycompliance\notify\notification::token_label($t)], $tokens),
+                    'unknown' => $unknown ? get_string('notify:edit:unknown', self::C, implode(', ', array_map(
+                        fn($t) => '{' . $t . '}',
+                        $unknown
+                    ))) : '',
                     'message' => $own ? get_string('notify:edit:owntext', self::C)
                         : get_string('seq:standardtext', self::C, (object) ['name' => $s->get_name(),
                             'step' => \core_text::strtolower($row['title'])]),
                     'texturl' => $url(['text' => 1]),
-                    'placeholders' => get_string('seq:placeholders:' . $key, self::C),
+                    'placeholders' => get_string('notify:edit:placeholders', self::C, implode(', ', array_map(
+                        fn($t) => '{' . $t . '}',
+                        $tokens
+                    ))),
                     'previewlabel' => get_string('notify:edit:previewas', self::C, (object) ['name' => fullname($user),
                         'channel' => $channel]),
                     'subject' => $words['subject'],
-                    'bodyhtml' => nl2br(s($words['text'])),
+                    'bodyhtml' => $words['html'] ?? nl2br(s($words['text'])),
                 ];
             }
             $list[] = $row;
@@ -317,9 +336,13 @@ class notifications_sequences implements \core\output\named_templatable, \render
             if (isset($posted['message'])) {
                 $standard = $s->standard_step($current);
                 $subject = trim((string) ($posted['subject'] ?? ''));
-                $text = trim(str_replace("\r\n", "\n", (string) $posted['message']));
-                $current['subject'] = $subject === $standard['subject'] ? '' : \core_text::substr($subject, 0, 255);
-                $current['text'] = $text === trim($standard['text']) ? '' : \core_text::substr($text, 0, 5000);
+                // From the rich text editor: cleaned before it is kept, and again whenever it is sent or previewed.
+                $text = \local_chronifycompliance\local\richtext::clean(\core_text::substr((string) $posted['message'], 0, 20000));
+                $plain = \local_chronifycompliance\local\richtext::from_plain($standard['text']);
+                $current['subject'] = $subject === $standard['subject'] ? ''
+                    : \core_text::substr(\local_chronifycompliance\local\richtext::subject($subject), 0, 255);
+                $current['text'] = $text === $plain ? '' : $text;
+                $current['textformat'] = 'html';
             }
             $steps[$step - 1] = $current;
             usort($steps, fn($a, $b) => (int) $a['wait'] <=> (int) $b['wait']);

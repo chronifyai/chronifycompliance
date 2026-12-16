@@ -96,6 +96,8 @@ class app_shell implements \core\output\named_templatable, \renderable {
         if (!$limited) {
             $counts['notifications'] = \local_chronifycompliance\notify\dashboard::look_count();
         }
+        // My plan counts the person's own open tasks, in every view.
+        $counts['plan'] = \local_chronifycompliance\plan\tasks::open_count((int) $GLOBALS['USER']->id);
         foreach (workspace_nav::get_pages() as $key => $url) {
             $count = $counts[$key] ?? 0;
             $active = $key === $this->active;
@@ -104,6 +106,9 @@ class app_shell implements \core\output\named_templatable, \renderable {
             if ($active && $key === 'reports') {
                 $subs = self::report_items($this->tab ?? 'overview');
             }
+            if ($active && $key === 'data') {
+                $subs = self::data_items($this->tab ?? 'datasets');
+            }
             $items[] = [
                 'key' => $key,
                 'label' => get_string('nav:' . $key, $component),
@@ -111,9 +116,14 @@ class app_shell implements \core\output\named_templatable, \renderable {
                 'active' => $active && !$subs,
                 'open' => (bool) $subs,
                 'subs' => $subs,
+                'mark' => $key === 'chat',
                 'count' => $count ?: null,
-                'countlabel' => $count ? get_string($key === 'notifications' ? 'nav:look' : 'nav:critical', $component, $count)
-                    : null,
+                'countlabel' => $count ? get_string(
+                    $key === 'notifications' ? 'nav:look' : ($key === 'plan' ? 'nav:open' : 'nav:critical'),
+                    $component,
+                    $count
+                ) : null,
+                'plain' => $key === 'plan',
             ];
         }
         $lastdata = (int) $DB->get_field_sql('SELECT MAX(timefinished) FROM {' . refresher::TABLE . '}');
@@ -128,6 +138,34 @@ class app_shell implements \core\output\named_templatable, \renderable {
     }
 
     /**
+     * Under Data processing in the side menu, for people who manage AI: the datasets, Connect AI and What was sent.
+     *
+     * @param string $tab The open one: datasets, connectai or ailog.
+     * @return array Empty for people who do not manage AI: Data processing then has no sub-items.
+     */
+    public static function data_items(string $tab): array {
+        $context = \context_system::instance();
+        $pages = [];
+        if (has_capability('local/chronifycompliance:manageai', $context)) {
+            $pages = [
+                'datasets' => new \moodle_url('/local/chronifycompliance/data.php'),
+                'connectai' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'connect']),
+                'ailog' => new \moodle_url('/local/chronifycompliance/ai.php', ['tab' => 'log']),
+            ];
+        }
+        if (has_capability(\local_chronifycompliance\local\features::CAPABILITY, $context)) {
+            $pages = ($pages ?: ['datasets' => new \moodle_url('/local/chronifycompliance/data.php')])
+                + ['features' => new \moodle_url('/local/chronifycompliance/features.php')];
+        }
+        $items = [];
+        foreach ($pages as $key => $url) {
+            $items[] = ['key' => $key, 'label' => get_string('nav:data:' . $key, 'local_chronifycompliance'),
+                'url' => $url->out(false), 'active' => $key === $tab];
+        }
+        return $items;
+    }
+
+    /**
      * Under Reports in the side menu: the reports Overview and Dashboards.
      *
      * @param string $tab The open one: overview or dashboards.
@@ -138,6 +176,9 @@ class app_shell implements \core\output\named_templatable, \renderable {
             'overview' => new \moodle_url('/local/chronifycompliance/reports.php'),
             'dashboards' => new \moodle_url('/local/chronifycompliance/dashboards.php'),
         ];
+        if (!\local_chronifycompliance\local\features::on('dashboards')) {
+            unset($pages['dashboards']);
+        }
         $items = [];
         foreach ($pages as $key => $url) {
             $items[] = ['key' => $key, 'label' => get_string('nav:reports:' . $key, 'local_chronifycompliance'),

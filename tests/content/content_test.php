@@ -180,7 +180,8 @@ final class content_test extends \advanced_testcase {
 
         $data = view::export($this->course, '', 30, true);
         $this->assertSame('Learners cannot get past Step 4', $data['rows'][0]['title']);
-        $this->assertStringContainsString('guided.php', $data['rows'][0]['action']['url']);
+        // A course problem has no guided setup: Fix it for me opens its card on the course report.
+        $this->assertStringContainsString('tab=problems#finding-', $data['rows'][0]['action']['url']);
         $this->assertStringContainsString(
             'by Ana Ruiz, 50% of learners who reach it leave the course here, up from 17%.',
             $data['rows'][1]['detail']
